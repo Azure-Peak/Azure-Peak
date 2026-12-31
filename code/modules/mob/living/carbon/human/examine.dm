@@ -563,9 +563,9 @@
 				var/total_seconds = round(max(0, bestowed_ward.expires_at - world.time) / 10)
 				var/minutes = floor(total_seconds / 60)
 				var/seconds = total_seconds % 60
-				ward_duration_text = " It will last for [minutes > 0 ? "[minutes] minute[minutes == 1 ? "" : "s"], " : ""][seconds] second[seconds == 1 ? "" : "s"]."
+				ward_duration_text = " <font color='#ffbd09'>It will last for [minutes > 0 ? "[minutes] minute[minutes == 1 ? "" : "s"], " : ""][seconds] second[seconds == 1 ? "" : "s"].</font>"
 			linked_items += REF(ward)
-			gear += "[they_have] <font color='[ward.ward_color]'>[ward.generate_tooltip("<a class='examine_item' href='?src=[REF(src)];examine_item=[REF(ward)]'>[ward.get_examine_string(user)]</a>")] shimmering around [them].</font>[ward_duration_text][integrity_text ? " [integrity_text]" : ""]"
+			gear += "[they_have] <font color='[ward.ward_color]'>[ward.generate_tooltip("<font color='[ward.ward_color]'><a class='examine_item' href='?src=[REF(src)];examine_item=[REF(ward)]'>[ward.get_examine_string(user)]</a></font>")] shimmering around [them].</font>[ward_duration_text][integrity_text ? " [integrity_text]" : ""]"
 
 	// Each viewer's latest examine replaces their earlier links, so stale ones stop working.
 	if(length(linked_items))
@@ -645,7 +645,7 @@
 	if(!(gloves && !(SLOT_GLOVES in obscured)) && length(forensics?.blood_DNA))
 		var/hand_count = get_num_arms(FALSE)
 		if(hand_count)
-			condition += is_stupid ? "[they_have] got weird hands! They don't look right!" : "[they_have] [hand_count > 1 ? "" : "a "]blood-stained hand[hand_count > 1 ? "s" : ""]!"
+			condition += is_stupid ? "[they_have] got weird hands! They don't look right!" : "[they_have] [hand_count > 1 ? "" : "a "][span_bloody("blood-stained")] hand[hand_count > 1 ? "s" : ""]!"
 
 	var/list/missing_limbs = list()
 	for(var/missing_zone in get_missing_limbs())
@@ -665,13 +665,13 @@
 
 	if(handcuffed)
 		var/handcuff_text = "[they_are] tied up with <b>\a [handcuffed]</b>!"
-		interactions += self ? handcuff_text : "<A href='?src=[REF(src)];item=[SLOT_HANDCUFFED]'>[handcuff_text]</A>"
+		interactions += self ? handcuff_text : "<A href='?src=[REF(src)];item=[SLOT_HANDCUFFED]'>[span_warning(handcuff_text)]</A>"
 	if(legcuffed)
-		interactions += "<A href='?src=[REF(src)];item=[SLOT_LEGCUFFED]'>[they_have] <b>\a [legcuffed]</b> around [their] legs!</A>"
+		interactions += "<A href='?src=[REF(src)];item=[SLOT_LEGCUFFED]'>[span_warning("[they_have] <b>\a [legcuffed]</b> around [their] legs!")]</A>"
 
 	var/datum/status_effect/bugged/bug_effect = has_status_effect(/datum/status_effect/bugged)
 	if(bug_effect && HAS_TRAIT(user, TRAIT_INQUISITION))
-		interactions += "<A href='?src=[REF(src)];item=[bug_effect.device]'>[they_have] <b>\a [bug_effect.device]</b> implanted.</A>"
+		interactions += "<A href='?src=[REF(src)];item=[bug_effect.device]'>[span_warning("[they_have] <b>\a [bug_effect.device]</b> implanted.")]</A>"
 
 	if(pulledby?.grab_state)
 		state += "[they_are] being grabbed by [pulledby]."

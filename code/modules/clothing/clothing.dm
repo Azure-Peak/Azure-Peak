@@ -742,6 +742,9 @@ BLIND		// can't see anything
 	if(examine_highlight_status)
 		tooltip += get_examine_highlight_tooltip_string(examine_highlight_status)
 		examine_text = get_examine_highlight_labeled_string(examine_highlight_status[1], examine_text)
+	else if(armor && (armor.blunt || armor.slash || armor.stab || armor.piercing))
+		// Darker than the rest of the examine text, to draw the cursor to the armor stats.
+		examine_text = "<font color='#808080'>[examine_text]</font>"
 	return tooltip ? SPAN_TOOLTIP_DANGEROUS_HTML(tooltip, examine_text) : examine_text
 
 /obj/item/clothing/proc/get_armor_integ()
