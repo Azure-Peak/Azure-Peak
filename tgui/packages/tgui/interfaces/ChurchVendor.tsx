@@ -13,7 +13,6 @@ import {
   subtitleStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 
 type Requisition = {
@@ -60,10 +59,14 @@ export const ChurchVendor = () => {
     categories.find((category) => category.id === tab) ?? categories[0];
 
   return (
-    <Window width={600} height={540} theme="parchment">
+    <Window
+      title="Holy See Requisitions"
+      width={600}
+      height={540}
+      theme="parchment"
+    >
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>HOLY SEE REQUISITIONS</div>
           <div style={subtitleStyle}>
             Divine Favor:{' '}
             <b style={{ color: SEAL_AMBER }}>{data.divine_favor}</b>

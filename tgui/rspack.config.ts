@@ -73,6 +73,10 @@ export default defineConfig({
         test: /\.(png|jpg)$/,
         oneOf: [
           {
+            include: /assets[\\/]parchment[\\/]/,
+            type: 'asset/resource',
+          },
+          {
             issuer: /\.(s)?css$/,
             type: 'asset/inline',
           },

@@ -18,7 +18,6 @@ import {
   SEAL_RED,
   SERIF,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type DemandLine = {
@@ -379,7 +378,12 @@ export const ShipFulfillment = () => {
   );
 
   return (
-    <Window width={620} height={680} theme="parchment">
+    <Window
+      title="Manifest of Bulk Demands"
+      width={620}
+      height={680}
+      theme="parchment"
+    >
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
           <button
@@ -395,7 +399,6 @@ export const ShipFulfillment = () => {
           >
             ?
           </button>
-          <div style={titleStyle}>Manifest of Bulk Demands</div>
           <div style={subtitleStyle}>
             Drop matching goods at the crate to fulfill. The Merchant takes{' '}
             {middleman_cut_percent}% as middleman.

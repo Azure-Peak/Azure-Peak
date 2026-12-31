@@ -20,7 +20,6 @@ import {
   subtitleStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 
 type DecreeCategory = 'ancient' | 'new';
@@ -248,7 +247,6 @@ export const DecreeSetter = () => {
     >
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>Charters of the Realm</div>
           <div style={subtitleStyle}>
             Speak by ancient writ, or proclaim a new charter.
           </div>

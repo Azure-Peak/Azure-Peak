@@ -12,13 +12,11 @@ import {
   inkButtonStyle,
   inkInputStyle,
   pageStyle,
-  rulerStyle,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 
 type BountyFaction = 'crown' | 'church' | 'inquisition';
@@ -86,11 +84,14 @@ export const Bounty = () => {
     !!reason.trim();
 
   return (
-    <Window width={560} height={480} theme="parchment">
+    <Window
+      title="Wanted by the Excidium"
+      width={560}
+      height={480}
+      theme="parchment"
+    >
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>Wanted by the Excidium</div>
-          <div style={rulerStyle} />
           <div style={tabBarStyle}>
             {FACTION_TABS.map((tab) => (
               <button

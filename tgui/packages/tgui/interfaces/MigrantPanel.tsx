@@ -20,7 +20,6 @@ import {
   subtitleStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 
 type RoleOption = {
@@ -430,10 +429,9 @@ export const MigrantPanel = () => {
     : undefined;
 
   return (
-    <Window width={760} height={680} theme="parchment">
+    <Window title="Find a Purpose" width={760} height={680} theme="parchment">
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>Find a Purpose</div>
           <div style={subtitleStyle}>
             The mist parts, and travellers find their way to Azure Peak.
           </div>

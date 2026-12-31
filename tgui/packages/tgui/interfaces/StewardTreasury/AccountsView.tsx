@@ -3,14 +3,21 @@ import { formatMammon } from '../common/format';
 import {
   compactButtonStyle,
   INK,
-  INK_FAINT,
   INK_SOFT,
   SEAL_AMBER,
   SEAL_RED,
-  sectionHeaderStyle,
 } from '../common/parchment';
 import { StatusTags } from './StatusTags';
-import { bodyCell, buttonCell, headCell, rowStyle, tableStyle } from './table';
+import {
+  bodyCell,
+  buttonCell,
+  emptyStyle,
+  headCell,
+  headerStyle,
+  rowClass,
+  rowStyle,
+  tableStyle,
+} from './table';
 import type { AccountRow, Data } from './types';
 
 const COLUMNS = 'minmax(0, 1.2fr) minmax(0, 1fr) auto auto';
@@ -23,15 +30,8 @@ export const AccountsView = (props: { data: Data }) => {
   const sorted = [...accounts].sort((a, b) => flagged(b) - flagged(a));
 
   return (
-    <div>
-      <div
-        style={{
-          ...sectionHeaderStyle,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'baseline',
-        }}
-      >
+    <div className="Parchment__Sheet">
+      <div className="Parchment__Header" style={headerStyle}>
         <span>Accounts</span>
         <button
           type="button"
@@ -43,15 +43,16 @@ export const AccountsView = (props: { data: Data }) => {
       </div>
       {sorted.length ? (
         <div style={tableStyle(COLUMNS)}>
-          <span style={headCell()}>Name</span>
-          <span style={headCell()}>Job</span>
-          <span style={headCell('right')}>Balance</span>
-          <span style={headCell()} />
+          <div style={rowStyle}>
+            <span style={headCell()}>Name</span>
+            <span style={headCell()}>Job</span>
+            <span style={headCell('right')}>Balance</span>
+            <span style={headCell()} />
+          </div>
           {sorted.map((row, i) => {
-            const first = i === 0;
             return (
-              <div key={row.ref} style={rowStyle}>
-                <div style={bodyCell(first)}>
+              <div key={row.ref} className={rowClass(i)} style={rowStyle}>
+                <div style={bodyCell()}>
                   <span style={{ color: INK, overflowWrap: 'anywhere' }}>
                     {row.name}
                     {!!row.suspended && (
@@ -62,13 +63,13 @@ export const AccountsView = (props: { data: Data }) => {
                   </span>
                   <StatusTags row={row} />
                 </div>
-                <span style={{ ...bodyCell(first), color: INK_SOFT }}>
+                <span style={{ ...bodyCell(), color: INK_SOFT }}>
                   <span style={{ overflowWrap: 'anywhere' }}>{row.job}</span>
                 </span>
-                <span style={{ ...bodyCell(first, 'right'), color: INK }}>
+                <span style={{ ...bodyCell('right'), color: INK }}>
                   {formatMammon(row.balance)}m
                 </span>
-                <div style={buttonCell(first)}>
+                <div style={buttonCell}>
                   <button
                     type="button"
                     style={compactButtonStyle()}
@@ -128,7 +129,7 @@ export const AccountsView = (props: { data: Data }) => {
           })}
         </div>
       ) : (
-        <div style={{ color: INK_FAINT, fontStyle: 'italic' }}>No accounts.</div>
+        <div style={emptyStyle}>No accounts.</div>
       )}
     </div>
   );

@@ -18,7 +18,6 @@ import {
   SEAL_RED,
   SERIF,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type MaterialRow = {
@@ -177,10 +176,14 @@ export const Scrapper = () => {
   const { act, data } = useBackend<Data>();
   const isKeyholder = !!data.is_keyholder;
   return (
-    <Window width={isKeyholder ? 780 : 480} height={620} theme="parchment">
+    <Window
+      title="The Scrapper"
+      width={isKeyholder ? 780 : 480}
+      height={620}
+      theme="parchment"
+    >
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>The Scrapper</div>
           <div style={subtitleStyle}>
             Bring rag and broken stock. The scrapper weighs, pays, and melts
             down. The proprietor sets the rate.

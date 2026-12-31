@@ -14,7 +14,6 @@ import {
   pageStyle,
   rulerStyle,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type HeldMail = {
@@ -90,7 +89,6 @@ export const MasterOfMails = () => {
     <Window width={480} height={600} title="Master of Mails" theme="parchment">
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>Master of Mails</div>
           <div style={subtitleStyle}>
             {mail.length} piece{mail.length === 1 ? '' : 's'} of mail for{' '}
             {recipients.length} recipient{recipients.length === 1 ? '' : 's'}

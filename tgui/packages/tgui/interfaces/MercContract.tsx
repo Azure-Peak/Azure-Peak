@@ -13,7 +13,6 @@ import {
   SEAL_RED,
   subTabStyle,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type Data = {
@@ -165,7 +164,6 @@ export const MercContract = () => {
     >
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>Mercenary Contract</div>
           <div style={subtitleStyle}>{data.merc_name}</div>
           <hr style={rulerStyle} />
           {data.signed ? (

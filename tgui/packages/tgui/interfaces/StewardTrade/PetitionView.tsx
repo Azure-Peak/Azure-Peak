@@ -1,7 +1,7 @@
 import { useBackend } from '../../backend';
 import {
   badgeStyle,
-  cardStyle,
+  choiceButtonStyle,
   FONT_BODY,
   INK,
   INK_FAINT,
@@ -10,13 +10,13 @@ import {
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
-  sectionHeaderStyle,
   subTabBarStyle,
   subTabStyle,
+  tintedInk,
 } from '../common/parchment';
 import type { Data, PetitionTarget } from './types';
 
-const PETITION_PURPLE = '#a872c4';
+const PETITION_PURPLE = tintedInk('#a872c4');
 
 export const PetitionView = (props: { data: Data }) => {
   const { act } = useBackend<Data>();
@@ -36,14 +36,14 @@ export const PetitionView = (props: { data: Data }) => {
   const cannotAct = !props.data.is_steward_role;
 
   const cannotActReason = cannotAct
-    ? "Only Crown officials can petition regions."
+    ? 'Only Crown officials can petition regions.'
     : '';
 
   const select = (template: string) => act('petition_select', { template });
 
   return (
-    <div>
-      <div style={sectionHeaderStyle}>Petition a Region</div>
+    <div className="Parchment__Card Parchment__Sheet">
+      <div className="Parchment__Header">Petition a Region</div>
 
       <div
         style={{
@@ -55,8 +55,8 @@ export const PetitionView = (props: { data: Data }) => {
       >
         Petition a region for a Standing Order of your choice. Costs Burgher
         Pledge. The order pays {petition_tax_pct}% less to cover the cost of
-        searching for such demands. The exact item mix is still set by
-        the region.
+        searching for such demands. The exact item mix is still set by the
+        region.
       </div>
 
       <PetitionStatusStrip data={props.data} />
@@ -64,7 +64,7 @@ export const PetitionView = (props: { data: Data }) => {
       {cannotAct && (
         <div
           style={{
-            ...cardStyle,
+            padding: '4px 12px',
             borderLeft: `4px solid ${SEAL_RED}`,
             color: SEAL_RED,
           }}
@@ -98,8 +98,8 @@ export const PetitionView = (props: { data: Data }) => {
                     type="button"
                     key={t.id}
                     style={{
-                      ...subTabStyle(active),
-                      borderColor: active ? PETITION_PURPLE : INK_FAINT,
+                      ...choiceButtonStyle(active),
+                      marginRight: 0,
                       color: t.region_ids.length ? INK : INK_FAINT,
                     }}
                     onClick={() => select(t.id)}
@@ -130,7 +130,7 @@ export const PetitionView = (props: { data: Data }) => {
 
       <div
         style={{
-          marginTop: '14px',
+          marginTop: '10px',
           color: INK_SOFT,
           fontSize: FONT_BODY,
           lineHeight: '1.5em',
@@ -152,10 +152,9 @@ const PetitionStatusStrip = (props: { data: Data }) => {
       style={{
         display: 'flex',
         gap: '14px',
-        padding: '6px 10px',
-        marginBottom: '10px',
-        background: 'rgba(120,90,40,0.08)',
-        border: `1px solid ${INK_FAINT}`,
+        margin: '0 -12px 10px',
+        padding: '6px 12px',
+        background: 'var(--pm-sheet-stripe)',
         fontSize: FONT_BODY,
         color: INK,
       }}
@@ -235,20 +234,10 @@ const TargetTable = (props: {
           <div style={{ color: INK_SOFT, fontSize: FONT_BODY }}>
             May come from:
           </div>
-          <table
-            style={{
-              width: '100%',
-              borderCollapse: 'collapse',
-              fontSize: FONT_BODY,
-              marginTop: '4px',
-            }}
-          >
+          <table className="Parchment__Table" style={{ marginTop: '4px' }}>
             <tbody>
               {sorted.map((target) => (
-                <tr
-                  key={target.region_id}
-                  style={{ borderBottom: `1px dotted ${INK_FAINT}` }}
-                >
+                <tr key={target.region_id}>
                   <td
                     style={{
                       padding: '4px 6px',
@@ -263,7 +252,11 @@ const TargetTable = (props: {
                     )}
                   </td>
                   <td
-                    style={{ padding: '4px 6px', width: '100%', color: INK_SOFT }}
+                    style={{
+                      padding: '4px 6px',
+                      width: '100%',
+                      color: INK_SOFT,
+                    }}
                   >
                     {target.replaces ? `Replaces ${target.replaces}` : ''}
                   </td>

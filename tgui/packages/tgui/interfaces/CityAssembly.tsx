@@ -19,7 +19,7 @@ import {
   SEAL_RED,
   SERIF,
   subtitleStyle,
-  titleStyle,
+  tabFace,
 } from './common/parchment';
 
 type Warrant = {
@@ -117,11 +117,8 @@ const formatCountdown = (seconds: number): string => {
 };
 
 const ballotRowStyle: CSSProperties = {
-  display: 'flex',
-  alignItems: 'baseline',
   gap: '6px',
-  padding: '6px 0',
-  borderBottom: `1px dotted ${INK_FAINT}`,
+  padding: '8px 12px',
   flexWrap: 'wrap',
 };
 
@@ -147,33 +144,33 @@ const previewStyle: CSSProperties = {
   marginTop: '2px',
 };
 
+const voteStyle = (
+  selected: boolean,
+  color: string,
+  disabled?: boolean,
+): CSSProperties => ({
+  ...inkButtonStyle({ color: selected ? color : INK, disabled }),
+  ...(selected && tabFace(true)),
+  minWidth: '42px',
+});
+
 const headerBarStyle: CSSProperties = {
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'baseline',
-  color: INK_SOFT,
   fontSize: FONT_BODY,
-  marginBottom: '4px',
+  fontWeight: 'normal',
 };
 
 const quorumBannerStyle = (quorate: boolean): CSSProperties => ({
   background: quorate ? 'rgba(60, 130, 60, 0.12)' : 'rgba(180, 60, 40, 0.12)',
-  border: `1px solid ${quorate ? SEAL_GREEN : SEAL_RED}`,
   color: quorate ? SEAL_GREEN : SEAL_RED,
-  padding: '4px 10px',
-  marginBottom: '10px',
+  margin: '-6px -12px 0',
+  padding: '4px 12px',
   fontWeight: 'bold',
   fontSize: FONT_BODY,
   textAlign: 'center',
 });
-
-const aldermanPanelStyle: CSSProperties = {
-  background: 'rgba(200,170,100,0.18)',
-  border: `1px solid ${SEAL_AMBER}`,
-  padding: '8px 12px',
-  marginBottom: '14px',
-  fontFamily: SERIF,
-};
 
 const aldermanRowStyle: CSSProperties = {
   display: 'flex',
@@ -246,33 +243,11 @@ export const CityAssembly = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div style={pageStyle}>
-          <div style={titleStyle}>The City Assembly</div>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <div style={subtitleStyle}>
             Voice of the respectable citizenry of Azuria
           </div>
           <hr style={rulerStyle} />
-
-          <div style={headerBarStyle}>
-            <span>
-              Session #{data.session_number}
-              {countdown > 0
-                ? ` • resolves in ${formatCountdown(countdown)}`
-                : ` • resolves at ${data.next_resolution}`}
-            </span>
-            <span>
-              {data.voter_count} voter{data.voter_count === 1 ? '' : 's'}{' '}
-              &middot; your weight {formatWeight(data.my_weight_doubled)}
-              {data.is_censured ? ' (censured)' : ''}
-              {data.is_outlaw ? ' (outlaw)' : ''}
-            </span>
-          </div>
-
-          <div style={quorumBannerStyle(!!data.quorate)}>
-            {data.quorate
-              ? `✓ QUORUM MET - motions will resolve as voted`
-              : `✗ QUORUM NOT MET - ${data.quorum_voters} voices required, only ${data.voter_count} cast. Status quo holds if the session resolves now.`}
-          </div>
 
           {data.is_alderman && data.warrant ? (
             <AldermanStrip
@@ -281,65 +256,90 @@ export const CityAssembly = () => {
             />
           ) : null}
 
-          <ElectionRow
-            data={data}
-            canVote={canVote}
-            standOpen={standOpen}
-            setStandOpen={setStandOpen}
-            pledgeDraft={pledgeDraft}
-            setPledgeDraft={setPledgeDraft}
-            onVote={(choice) =>
-              act('cast_vote', { motion: MOTION_ELECTION, choice })
-            }
-            onClear={() => act('retract_vote', { motion: MOTION_ELECTION })}
-            onDeclare={() => {
-              act('declare_candidacy', { pledge: pledgeDraft });
-              setPledgeDraft('');
-              setStandOpen(false);
-            }}
-            onWithdraw={() => act('withdraw_candidacy')}
-          />
+          <div className="Parchment__Card Parchment__Sheet">
+            <div className="Parchment__Header" style={headerBarStyle}>
+              <span>
+                Session #{data.session_number}
+                {countdown > 0
+                  ? ` • resolves in ${formatCountdown(countdown)}`
+                  : ` • resolves at ${data.next_resolution}`}
+              </span>
+              <span>
+                {data.voter_count} voter{data.voter_count === 1 ? '' : 's'}{' '}
+                &middot; your weight {formatWeight(data.my_weight_doubled)}
+                {data.is_censured ? ' (censured)' : ''}
+                {data.is_outlaw ? ' (outlaw)' : ''}
+              </span>
+            </div>
 
-          <BracketRow
-            label="Defense"
-            hint="Set the Alderman's daily Pledge cap for defense writs."
-            motion={MOTION_DEFENSE}
-            brackets={data.defense_brackets}
-            suffix="p"
-            myVote={data.my_votes?.[MOTION_DEFENSE]}
-            tally={data.tallies?.defense_auth}
-            disabled={!canVote}
-          />
+            <div style={quorumBannerStyle(!!data.quorate)}>
+              {data.quorate
+                ? `✓ QUORUM MET - motions will resolve as voted`
+                : `✗ QUORUM NOT MET - ${data.quorum_voters} voices required, only ${data.voter_count} cast. Status quo holds if the session resolves now.`}
+            </div>
 
-          {hasAlderman ? (
-            <>
-              <YaeNayRow
-                label="Recall"
-                hint={`Remove ${data.current_alderman} from office. ${data.recall_threshold_pct}% YAE carries.`}
-                motion={MOTION_RECALL}
-                myVote={data.my_votes?.[MOTION_RECALL]}
-                tally={data.tallies?.recall}
-                disabled={!canVote}
-              />
-              <YaeNayRow
-                label="Censure"
-                hint={`Strike ${data.current_alderman}'s name - barred from office for the round. ${data.censure_threshold_pct}% YAE carries.`}
-                motion={MOTION_CENSURE}
-                myVote={data.my_votes?.[MOTION_CENSURE]}
-                tally={data.tallies?.censure}
-                disabled={!canVote}
-              />
-            </>
-          ) : null}
+            <ElectionRow
+              data={data}
+              canVote={canVote}
+              standOpen={standOpen}
+              setStandOpen={setStandOpen}
+              pledgeDraft={pledgeDraft}
+              setPledgeDraft={setPledgeDraft}
+              onVote={(choice) =>
+                act('cast_vote', { motion: MOTION_ELECTION, choice })
+              }
+              onClear={() => act('retract_vote', { motion: MOTION_ELECTION })}
+              onDeclare={() => {
+                act('declare_candidacy', { pledge: pledgeDraft });
+                setPledgeDraft('');
+                setStandOpen(false);
+              }}
+              onWithdraw={() => act('withdraw_candidacy')}
+            />
 
-          <div
-            style={{ ...standLinkStyle, marginTop: '12px' }}
+            <BracketRow
+              label="Defense"
+              hint="Set the Alderman's daily Pledge cap for defense writs."
+              motion={MOTION_DEFENSE}
+              brackets={data.defense_brackets}
+              suffix="p"
+              myVote={data.my_votes?.[MOTION_DEFENSE]}
+              tally={data.tallies?.defense_auth}
+              disabled={!canVote}
+            />
+
+            {hasAlderman ? (
+              <>
+                <YaeNayRow
+                  label="Recall"
+                  hint={`Remove ${data.current_alderman} from office. ${data.recall_threshold_pct}% YAE carries.`}
+                  motion={MOTION_RECALL}
+                  myVote={data.my_votes?.[MOTION_RECALL]}
+                  tally={data.tallies?.recall}
+                  disabled={!canVote}
+                />
+                <YaeNayRow
+                  label="Censure"
+                  hint={`Strike ${data.current_alderman}'s name - barred from office for the round. ${data.censure_threshold_pct}% YAE carries.`}
+                  motion={MOTION_CENSURE}
+                  myVote={data.my_votes?.[MOTION_CENSURE]}
+                  tally={data.tallies?.censure}
+                  disabled={!canVote}
+                />
+              </>
+            ) : null}
+          </div>
+
+          <button
+            type="button"
+            style={{ ...inkButtonStyle(), alignSelf: 'flex-start' }}
             onClick={() => setHistoryOpen(!historyOpen)}
           >
             {historyOpen ? 'Hide record' : 'Show record'} ({data.history.length}
             )
-          </div>
+          </button>
           {historyOpen && <HistoryBlock history={data.history} />}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--seal" />
         </div>
       </Window.Content>
     </Window>
@@ -348,16 +348,8 @@ export const CityAssembly = () => {
 
 const AldermanStrip = (props: { warrant: Warrant; onResign: () => void }) => {
   return (
-    <div style={aldermanPanelStyle}>
-      <div
-        style={{
-          color: SEAL_AMBER,
-          fontWeight: 'bold',
-          marginBottom: '4px',
-        }}
-      >
-        Alderman&apos;s Writ
-      </div>
+    <div className="Parchment__Card Parchment__Sheet">
+      <div className="Parchment__Header">Alderman&apos;s Writ</div>
       <div style={aldermanRowStyle}>
         <span>Defense warrant</span>
         <span>
@@ -414,7 +406,7 @@ const ElectionRow = (props: ElectionRowProps) => {
   })();
 
   return (
-    <div style={ballotRowStyle}>
+    <div className="Parchment__Field" style={ballotRowStyle}>
       <span style={rowLabelStyle}>Alderman</span>
       <div style={{ flex: 1, minWidth: 0 }}>
         {data.candidates.length === 0 && (
@@ -427,10 +419,7 @@ const ElectionRow = (props: ElectionRowProps) => {
             <div key={c.ref} style={candidateLineStyle}>
               <button
                 type="button"
-                style={inkButtonStyle({
-                  color: selected ? SEAL_AMBER : INK,
-                  disabled: !props.canVote,
-                })}
+                style={voteStyle(selected, SEAL_AMBER, !props.canVote)}
                 disabled={!props.canVote}
                 onClick={() => props.onVote(c.ref)}
               >
@@ -459,10 +448,11 @@ const ElectionRow = (props: ElectionRowProps) => {
         <div style={candidateLineStyle}>
           <button
             type="button"
-            style={inkButtonStyle({
-              color: mySelection === NO_ALDERMAN ? SEAL_AMBER : INK,
-              disabled: !props.canVote,
-            })}
+            style={voteStyle(
+              mySelection === NO_ALDERMAN,
+              SEAL_AMBER,
+              !props.canVote,
+            )}
             disabled={!props.canVote}
             onClick={() => props.onVote(NO_ALDERMAN)}
           >
@@ -574,14 +564,11 @@ const BracketRow = (props: BracketRowProps) => {
   })();
 
   return (
-    <div style={ballotRowStyle}>
+    <div className="Parchment__Field" style={ballotRowStyle}>
       <span style={rowLabelStyle}>{props.label}</span>
       <button
         type="button"
-        style={inkButtonStyle({
-          color: props.myVote === CHOICE_NAE ? SEAL_RED : INK,
-          disabled: props.disabled,
-        })}
+        style={voteStyle(props.myVote === CHOICE_NAE, SEAL_RED, props.disabled)}
         disabled={props.disabled}
         onClick={() =>
           act('cast_vote', { motion: props.motion, choice: CHOICE_NAE })
@@ -597,10 +584,7 @@ const BracketRow = (props: BracketRowProps) => {
           <button
             type="button"
             key={choiceStr}
-            style={inkButtonStyle({
-              color: selected ? SEAL_AMBER : INK,
-              disabled: props.disabled,
-            })}
+            style={voteStyle(selected, SEAL_AMBER, props.disabled)}
             disabled={props.disabled}
             onClick={() =>
               act('cast_vote', { motion: props.motion, choice: choiceStr })
@@ -648,14 +632,15 @@ const YaeNayRow = (props: YaeNayProps) => {
   })();
 
   return (
-    <div style={ballotRowStyle}>
+    <div className="Parchment__Field" style={ballotRowStyle}>
       <span style={rowLabelStyle}>{props.label}</span>
       <button
         type="button"
-        style={inkButtonStyle({
-          color: props.myVote === CHOICE_YAE ? SEAL_GREEN : INK,
-          disabled: props.disabled,
-        })}
+        style={voteStyle(
+          props.myVote === CHOICE_YAE,
+          SEAL_GREEN,
+          props.disabled,
+        )}
         disabled={props.disabled}
         onClick={() =>
           act('cast_vote', { motion: props.motion, choice: CHOICE_YAE })
@@ -665,10 +650,7 @@ const YaeNayRow = (props: YaeNayProps) => {
       </button>
       <button
         type="button"
-        style={inkButtonStyle({
-          color: props.myVote === CHOICE_NAY ? SEAL_RED : INK,
-          disabled: props.disabled,
-        })}
+        style={voteStyle(props.myVote === CHOICE_NAY, SEAL_RED, props.disabled)}
         disabled={props.disabled}
         onClick={() =>
           act('cast_vote', { motion: props.motion, choice: CHOICE_NAY })
@@ -695,27 +677,25 @@ const YaeNayRow = (props: YaeNayProps) => {
 const HistoryBlock = (props: { history: HistoryEntry[] }) => {
   if (props.history.length === 0) {
     return (
-      <div style={{ color: INK_SOFT, marginTop: '6px' }}>
+      <div
+        className="Parchment__Sheet"
+        style={{ marginTop: '10px', padding: '6px 12px', color: INK_SOFT }}
+      >
         No sessions have yet been written into the record.
       </div>
     );
   }
   return (
-    <div style={{ marginTop: '6px' }}>
+    <div
+      className="Parchment__Sheet Parchment__Rows"
+      style={{ marginTop: '10px' }}
+    >
       {props.history.map((h) => (
-        <div
-          key={h.session}
-          style={{
-            borderLeft: `2px solid ${INK_FAINT}`,
-            paddingLeft: '8px',
-            marginBottom: '8px',
-          }}
-        >
+        <div key={h.session} style={{ padding: '6px 12px' }}>
           <div
             style={{
               color: INK_SOFT,
               fontSize: FONT_BODY,
-              letterSpacing: '1px',
             }}
           >
             Session {h.session} &mdash; Day {h.day}

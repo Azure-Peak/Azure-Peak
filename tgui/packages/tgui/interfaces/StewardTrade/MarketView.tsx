@@ -5,11 +5,10 @@ import { DawnForecast } from '../common/DawnForecast';
 import { MarketBand } from '../common/MarketBand';
 import { MinutesLeft } from '../common/MinutesLeft';
 import {
-  cardStyle,
+  choiceButtonStyle,
   compactButtonStyle,
   FONT_BODY,
   INK,
-  INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
   inkInputStyle,
@@ -17,7 +16,6 @@ import {
   SEAL_BLUE,
   SEAL_GREEN,
   SEAL_RED,
-  sectionHeaderStyle,
   subTabBarStyle,
   subTabStyle,
 } from '../common/parchment';
@@ -39,54 +37,59 @@ export const MarketView = (props: { data: Data }) => {
   return (
     <div>
       <MarketDae data={props.data} />
-      <div style={sectionHeaderStyle}>Market</div>
-      {market_rows.length === 0 ? (
-        <div style={{ textAlign: 'center', color: INK_SOFT }}>
-          The stockpile isn&apos;t taking any goods right now.
-        </div>
-      ) : (
-        <>
-          <div style={subTabBarStyle}>
-            {groups.map((g) => (
-              <div
-                key={g.category}
-                style={subTabStyle(g.category === activeGroup?.category)}
-                onClick={() => setActiveCategory(g.category)}
-              >
-                {g.label} ({g.rows.length})
-              </div>
-            ))}
+      <div className="Parchment__Card Parchment__Sheet">
+        <div className="Parchment__Header">Market</div>
+        {market_rows.length === 0 ? (
+          <div style={{ textAlign: 'center', color: INK_SOFT }}>
+            The stockpile isn&apos;t taking any goods right now.
           </div>
-          {activeGroup && (
-            <div style={{ marginTop: '6px', minHeight: '650px' }}>
-              {activeGroup.rows.map((row) => {
-                const good = good_catalog[row.good_id];
-                const name = good?.name ?? row.good_id;
-                return (
-                  <div key={row.good_id} style={cardStyle}>
-                    <div style={{ marginBottom: '4px' }}>
-                      <span style={{ fontWeight: 'bold' }}>{name}</span>
-                      <span
-                        style={{
-                          color: INK_SOFT,
-                          marginLeft: '8px',
-                          fontSize: FONT_BODY,
-                        }}
-                      >
-                        Royal stock:{' '}
-                        <span style={{ color: INK, fontWeight: 'bold' }}>
-                          {row.stock}
-                        </span>
-                      </span>
-                    </div>
-                    <StockpileStrip row={row} />
-                  </div>
-                );
-              })}
+        ) : (
+          <>
+            <div style={subTabBarStyle}>
+              {groups.map((g) => (
+                <div
+                  key={g.category}
+                  style={subTabStyle(g.category === activeGroup?.category)}
+                  onClick={() => setActiveCategory(g.category)}
+                >
+                  {g.label} ({g.rows.length})
+                </div>
+              ))}
             </div>
-          )}
-        </>
-      )}
+            {activeGroup && (
+              <div
+                className="Parchment__Rows"
+                style={{ margin: '6px -12px -10px' }}
+              >
+                {activeGroup.rows.map((row) => {
+                  const good = good_catalog[row.good_id];
+                  const name = good?.name ?? row.good_id;
+                  return (
+                    <div key={row.good_id} style={{ padding: '8px 12px' }}>
+                      <div style={{ marginBottom: '4px' }}>
+                        <span style={{ fontWeight: 'bold' }}>{name}</span>
+                        <span
+                          style={{
+                            color: INK_SOFT,
+                            marginLeft: '8px',
+                            fontSize: FONT_BODY,
+                          }}
+                        >
+                          Royal stock:{' '}
+                          <span style={{ color: INK, fontWeight: 'bold' }}>
+                            {row.stock}
+                          </span>
+                        </span>
+                      </div>
+                      <StockpileStrip row={row} />
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 };
@@ -116,8 +119,8 @@ const MarketDae = (props: { data: Data }) => {
         : 'No caravans are rented.'
       : '';
   return (
-    <div>
-      <div style={sectionHeaderStyle}>Market Dae</div>
+    <div className="Parchment__Card Parchment__Sheet">
+      <div className="Parchment__Header">Market Dae</div>
       <div style={{ color: INK, marginBottom: '4px' }}>
         Next market dae in <MinutesLeft seconds={dae.next_seconds} />.{' '}
         <span title={tradeHover} style={{ cursor: 'help' }}>
@@ -173,9 +176,6 @@ const stripStyle: React.CSSProperties = {
   flexWrap: 'wrap',
   alignItems: 'center',
   gap: '8px',
-  marginTop: '6px',
-  paddingTop: '6px',
-  borderTop: `1px dashed ${INK_FAINT}`,
   fontSize: FONT_BODY,
   color: INK_SOFT,
 };
@@ -237,7 +237,8 @@ const tradePanelStyle: React.CSSProperties = {
   gap: '6px 10px',
   marginTop: '6px',
   padding: '6px 8px',
-  border: `1px dashed ${INK_FAINT}`,
+  border: '1px solid var(--p-button-edge)',
+  background: 'var(--pm-sheet)',
   fontSize: FONT_BODY,
   color: INK_SOFT,
 };
@@ -466,10 +467,9 @@ const RoyalBuyPanel = (props: { row: MarketRow; onClose: () => void }) => {
             key={pct}
             type="button"
             style={{
-              ...compactButtonStyle({
-                color: pctPrice(pct) === price ? SEAL_AMBER : INK,
-              }),
-              opacity: pctPrice(pct) === price ? 1 : 0.7,
+              ...choiceButtonStyle(pctPrice(pct) === price),
+              marginRight: 0,
+              padding: '1px 7px',
             }}
             onClick={() => setPriceText(String(pctPrice(pct)))}
             title={

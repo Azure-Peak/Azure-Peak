@@ -21,7 +21,6 @@ import {
   subtitleStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 
 type RosterEntry = {
@@ -433,10 +432,14 @@ export const Talkstatue = () => {
   const [tab, setTab] = useState<Tab>('mercs');
   const activeTab: Tab = tab === 'wretches' && !wretchVisible ? 'mercs' : tab;
   return (
-    <Window width={620} height={680} theme="parchment">
+    <Window
+      title="The Talking Statue"
+      width={620}
+      height={680}
+      theme="parchment"
+    >
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>The Talking Statue</div>
           <div style={subtitleStyle}>
             The stone speaks in your name to those who pass.
           </div>

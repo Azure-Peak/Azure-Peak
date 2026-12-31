@@ -21,10 +21,18 @@ export const StewardTrade = () => {
   const [tab, setTab] = useState<TabKey>('caravans');
 
   return (
-    <Window title="Market Scroll" width={860} height={820} theme="parchment">
+    <Window
+      title="Market & Stockpile"
+      width={860}
+      height={820}
+      theme="parchment"
+    >
       <Window.Content scrollable>
-        <div style={{ ...pageStyle, padding: '12px 20px 16px 20px' }}>
-          <StewardHeader title="Market & Stockpile" current="trade">
+        <div
+          className="Parchment Parchment--page"
+          style={{ ...pageStyle, padding: '12px 20px 16px 20px' }}
+        >
+          <StewardHeader current="trade">
             <span>Day {data.day}</span>
             <span>
               Treasury:{' '}
@@ -51,6 +59,7 @@ export const StewardTrade = () => {
           )}
           {tab === 'regions' && <RegionsView data={data} />}
           {tab === 'petition' && <PetitionView data={data} />}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--merchants" />
         </div>
       </Window.Content>
     </Window>

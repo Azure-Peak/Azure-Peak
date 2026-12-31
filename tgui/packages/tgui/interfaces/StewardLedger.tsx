@@ -12,8 +12,11 @@ export const StewardLedger = () => {
   return (
     <Window title="Ledger" width={860} height={820} theme="parchment">
       <Window.Content scrollable>
-        <div style={{ ...pageStyle, padding: '12px 20px 16px 20px' }}>
-          <StewardHeader title="Ledger" current="ledger">
+        <div
+          className="Parchment Parchment--page"
+          style={{ ...pageStyle, padding: '12px 20px 16px 20px' }}
+        >
+          <StewardHeader current="ledger">
             <span>
               Treasury:{' '}
               <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
@@ -22,6 +25,7 @@ export const StewardLedger = () => {
             </span>
           </StewardHeader>
           <LedgerView data={data} />
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--mint" />
         </div>
       </Window.Content>
     </Window>

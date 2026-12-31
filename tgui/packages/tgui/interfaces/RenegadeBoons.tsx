@@ -24,7 +24,6 @@ import {
   subTabBarStyle,
   subTabStyle,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type Boon = {
@@ -65,10 +64,9 @@ export const RenegadeBoons = () => {
   const browsing = !!data.category || !!data.search;
 
   return (
-    <Window width={760} height={720} theme="parchment">
+    <Window title="Renegade Boons" width={760} height={720} theme="parchment">
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>RENEGADE BOONS</div>
           <div style={subtitleStyle}>
             The Vile Vheslie hears you. Psila on the tongue:{' '}
             <b style={{ color: SEAL_AMBER }}>{data.psila}</b>

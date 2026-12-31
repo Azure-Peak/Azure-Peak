@@ -18,7 +18,6 @@ import {
   SEAL_RED,
   SERIF,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type AdvertEntry = {
@@ -187,10 +186,9 @@ export const Rosewall = () => {
       a.name.localeCompare(b.name),
   );
   return (
-    <Window width={620} height={600} theme="parchment">
+    <Window title="The Rosewall" width={620} height={600} theme="parchment">
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>The Rosewall</div>
           <div style={subtitleStyle}>
             Perfumed slips pinned by the bathhouse&apos;s workers. Peruse, and
             send an offer.

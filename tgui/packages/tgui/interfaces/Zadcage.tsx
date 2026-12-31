@@ -18,7 +18,6 @@ import {
   SEAL_RED,
   SERIF,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type PayloadItem = { name: string; ref: string; w_class?: number };
@@ -84,7 +83,6 @@ export const Zadcage = () => {
           <button style={helpButtonStyle} onClick={() => act('help')}>
             ?
           </button>
-          <div style={titleStyle}>Zadcage</div>
           <div style={subtitleStyle}>
             {data.bonded
               ? `${data.cote_name} - Slot ${data.slot_index}: ${decodeHtmlEntities(data.slot_label)}`

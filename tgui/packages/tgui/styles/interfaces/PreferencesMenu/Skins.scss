@@ -1,12 +1,12 @@
 @use './Mixins' as *;
 
 :root {
-  --pm-grain: url('~tgui/assets/stone_grain.png');
+  --pm-grain: url('~tgui/assets/parchment/art_stone_grain.png');
   --pm-marginalia: linear-gradient(transparent, transparent);
-  --pm-dragons: url('~tgui/assets/character_setup/ornaments/dragons.png');
-  --pm-archer: url('~tgui/assets/character_setup/ornaments/archer.png');
-  --pm-cockatrice: url('~tgui/assets/character_setup/ornaments/cockatrice.png');
-  --pm-unicorn: url('~tgui/assets/character_setup/ornaments/unicorn.png');
+  --pm-dragons: url('~tgui/assets/parchment/art_dragons.png');
+  --pm-archer: url('~tgui/assets/parchment/art_archer.png');
+  --pm-cockatrice: url('~tgui/assets/parchment/art_cockatrice.png');
+  --pm-unicorn: url('~tgui/assets/parchment/art_unicorn.png');
   --pm-frame: var(--pm-gilt);
   --pm-sprite-light: 1.5;
   --pm-gilt-light: #f6e3a6;
@@ -82,7 +82,7 @@
 
 .theme-parchment:root,
 .theme-parchment-vellum:root {
-  --pm-grain: url('~tgui/assets/parchment_grain.png');
+  --pm-grain: url('~tgui/assets/parchment/art_parchment_grain.png');
   --pm-raised:
     inset 0 0 6px var(--pm-groove-dark), 0 1px 1px var(--pm-groove-dark);
   --pm-raised-text: none;
@@ -136,7 +136,7 @@
 }
 
 .theme-parchment-leatherbound:root {
-  --pm-grain: url('~tgui/assets/leather_grain.png');
+  --pm-grain: url('~tgui/assets/parchment/art_leather_grain.png');
   --pm-marginalia: var(--pm-unicorn);
   --pm-row-text: #c9b88f;
   --pm-link: #cc8a4a;

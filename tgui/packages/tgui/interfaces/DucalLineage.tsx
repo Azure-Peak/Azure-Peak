@@ -6,10 +6,8 @@ import {
   cardStyle,
   inkButtonStyle,
   pageStyle,
-  rulerStyle,
   subTabBarStyle,
   subTabStyle,
-  titleStyle,
 } from './common/parchment';
 
 type Data = {
@@ -64,11 +62,15 @@ export const DucalLineage = () => {
     (!consortEligible || data.affections.length > 0);
 
   return (
-    <Window width={580} height={590} theme="parchment" canClose={false}>
+    <Window
+      title="Your Story & Lineage"
+      width={580}
+      height={590}
+      theme="parchment"
+      canClose={false}
+    >
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
-          <div style={titleStyle}>Your Story & Lineage</div>
-          <hr style={rulerStyle} />
           <div style={cardStyle}>
             You are encouraged to write your own story as to how your character
             ascended to the throne. Perhaps your house has ruled for

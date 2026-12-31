@@ -20,6 +20,13 @@
   --p-field-sunken:
     inset 1px 1px 3px var(--pm-groove-dark), 1px 1px 0 var(--pm-groove-light);
 
+  .TitleBar__title {
+    font-family: var(--p-title-font);
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 30px;
+  }
+
   .Window__rest {
     margin: 0 4px 4px;
     background: var(--pm-grain) var(--pm-face-bottom) !important;
@@ -223,17 +230,17 @@
     }
 
     &--carpenter {
-      --figure: url('~tgui/assets/character_setup/ornaments/carpenter.png');
+      --figure: url('~tgui/assets/parchment/art_carpenter.png');
     }
 
     &--griffin {
-      --figure: url('~tgui/assets/character_setup/ornaments/griffin.png');
+      --figure: url('~tgui/assets/parchment/art_griffin.png');
       flex: 0 1 330px;
       margin-top: 90px;
     }
 
     &--phoenix {
-      --figure: url('~tgui/assets/character_setup/ornaments/phoenix.png');
+      --figure: url('~tgui/assets/parchment/art_phoenix.png');
     }
 
     &--dragons {
@@ -253,27 +260,35 @@
     }
 
     &--ship {
-      --figure: url('~tgui/assets/character_setup/ornaments/ship.png');
+      --figure: url('~tgui/assets/parchment/art_ship.png');
     }
 
     &--merchants {
-      --figure: url('~tgui/assets/character_setup/ornaments/merchants.png');
+      --figure: url('~tgui/assets/parchment/art_merchants.png');
     }
 
     &--fox {
-      --figure: url('~tgui/assets/character_setup/ornaments/fox_pulpit.png');
+      --figure: url('~tgui/assets/parchment/art_fox_pulpit.png');
     }
 
     &--spearman {
-      --figure: url('~tgui/assets/character_setup/ornaments/spearman.png');
+      --figure: url('~tgui/assets/parchment/art_spearman.png');
     }
 
     &--tigre {
-      --figure: url('~tgui/assets/character_setup/ornaments/tigre.png');
+      --figure: url('~tgui/assets/parchment/art_tigre.png');
     }
 
     &--ale-drawer {
-      --figure: url('~tgui/assets/character_setup/ornaments/ale_drawer.png');
+      --figure: url('~tgui/assets/parchment/art_ale_drawer.png');
+    }
+
+    &--mint {
+      --figure: url('~tgui/assets/parchment/art_mint.png');
+    }
+
+    &--seal {
+      --figure: url('~tgui/assets/parchment/art_seal.png');
     }
 
     &--foot {

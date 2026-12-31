@@ -9,7 +9,6 @@ import {
   subtitleStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 import { InstitutionalTab } from './MeisterPanel/InstitutionalTab';
 import { LedgerTab } from './MeisterPanel/LedgerTab';
@@ -38,13 +37,12 @@ export const MeisterPanel = () => {
   );
 
   return (
-    <Window title="Meister" width={620} height={680} theme="parchment">
+    <Window title="The Meister" width={620} height={680} theme="parchment">
       <Window.Content scrollable>
         <div
           className="Parchment Parchment--page"
           style={{ ...pageStyle, padding: '18px 20px 14px' }}
         >
-          <div style={titleStyle}>The Meister</div>
           <div style={subtitleStyle}>
             Day {data.day} &middot; Personal balance:{' '}
             <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>

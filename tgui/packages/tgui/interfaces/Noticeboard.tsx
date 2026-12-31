@@ -9,7 +9,6 @@ import {
   subtitleStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 import { AvisaTab } from './Noticeboard/AvisaTab';
 import { PostingsTab } from './Noticeboard/PostingsTab';
@@ -21,7 +20,12 @@ export const Noticeboard = () => {
   const [tab, setTab] = useState<TabKey>('postings');
 
   return (
-    <Window title="Noticeboard" width={1000} height={760} theme="parchment">
+    <Window
+      title={`The Notice Board of ${data.realm_name || 'the realm'}`}
+      width={1000}
+      height={760}
+      theme="parchment"
+    >
       <Window.Content scrollable>
         <div className="Parchment Parchment--page" style={pageStyle}>
           <button
@@ -37,11 +41,7 @@ export const Noticeboard = () => {
           >
             ↻
           </button>
-          <div style={titleStyle}>The Notice Board</div>
-          <div style={subtitleStyle}>
-            of {data.realm_name || 'the realm'} &middot; postings of the realm
-            and her commons
-          </div>
+          <div style={subtitleStyle}>Postings of the realm and her commons</div>
           <hr style={rulerStyle} />
 
           <div style={tabBarStyle}>

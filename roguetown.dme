@@ -1771,6 +1771,7 @@
 #include "code\modules\asset_cache\assets\fontawesome.dm"
 #include "code\modules\asset_cache\assets\icon_ref_map.dm"
 #include "code\modules\asset_cache\assets\jquery.dm"
+#include "code\modules\asset_cache\assets\parchment_art.dm"
 #include "code\modules\asset_cache\assets\particle_editor.dm"
 #include "code\modules\asset_cache\assets\plane_debug.dm"
 #include "code\modules\asset_cache\assets\pumpkin_carvings.dm"
