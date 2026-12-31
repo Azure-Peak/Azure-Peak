@@ -319,6 +319,10 @@
 	voice = /datum/npc_voice/bandit/duelist
 	voicepacks = list(list(/datum/voicepack/male/evil, /datum/voicepack/female/haughty))
 
+/datum/npc_body/northern_commoner/outlaw/duelist/etruscan
+	voice = /datum/npc_voice/bandit/duelist/etruscan
+	languages = list(/datum/language/etruscan)
+
 /datum/npc_body/northern_commoner/outlaw/duelist/aavnic
 	voice = /datum/npc_voice/bandit/duelist/aavnic
 	languages = list(/datum/language/aavnic)
@@ -326,6 +330,10 @@
 /datum/npc_body/northern_commoner/outlaw/ranger
 	voice = /datum/npc_voice/bandit/ranger
 	voicepacks = list(list(/datum/voicepack/male/evil, /datum/voicepack/female/haughty))
+
+/datum/npc_body/northern_commoner/outlaw/ranger/etruscan
+	voice = /datum/npc_voice/bandit/ranger/etruscan
+	languages = list(/datum/language/etruscan)
 
 /datum/npc_body/northern_commoner/outlaw/ranger/aavnic
 	voice = /datum/npc_voice/bandit/ranger/aavnic

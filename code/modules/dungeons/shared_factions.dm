@@ -710,6 +710,46 @@
 		/obj/item/rogueweapon/shield/tower/metal/artifact = 1,
 	)
 
+/datum/dungeon_faction/rogue_etruscans
+	name = "rogue Etruscans"
+	faction_id = QUEST_FACTION_ROGUE_ETRUSCAN
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/condottiero = 1,
+		/mob/living/carbon/human/species/human/northern/vaquero = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/condottiero/rogue = 1,
+		/mob/living/carbon/human/species/human/northern/vaquero/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/duelist = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/levy = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/duelist = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/crossbowman = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/elite = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/rapier/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
+		/obj/item/rogueweapon/spear/partizan/artifact = 1,
+		/obj/item/rogueweapon/sword/long/artifact = 1,
+	)
+
 /datum/dungeon_faction/poachers
 	name = "Azurian poachers"
 	faction_id = QUEST_FACTION_POACHER

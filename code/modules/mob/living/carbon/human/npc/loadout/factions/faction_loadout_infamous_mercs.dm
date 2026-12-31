@@ -1245,11 +1245,12 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/etrusca
+	patron = NPC_MARTIAL_PATRONS
 
 /datum/npc_archetype/infamous/etrusca/condottiero
 	name = "Condottiero Ringleader"
 	job = "Condottiero Ringleader"
-	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	body = /datum/npc_body/northern_commoner/outlaw/duelist/etruscan
 	stat_modifiers = list("strength" = 2, "constitution" = 2, "intelligence" = 2, "willpower" = 1)
 	armor_training = ARMOR_CLASS_MEDIUM
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -1269,7 +1270,7 @@
 /datum/npc_archetype/infamous/etrusca/balestriero
 	name = "Balestriero Guildsman"
 	job = "Balestriero Guildsman"
-	body = /datum/npc_body/northern_commoner/outlaw/ranger
+	body = /datum/npc_body/northern_commoner/outlaw/ranger/etruscan
 	stat_modifiers = list("perception" = 3, "willpower" = 2, "speed" = 2)
 	player_statpack = /datum/statpack/mental/aware
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -1292,7 +1293,7 @@
 /datum/npc_archetype/infamous/etrusca/vaquero
 	name = "Vaquero"
 	job = "Vaquero"
-	body = /datum/npc_body/northern_commoner/outlaw/duelist/vaquero
+	body = /datum/npc_body/northern_commoner/outlaw/duelist/etruscan/vaquero
 	name_culture = /datum/name_culture/vaquero
 	stat_modifiers = list("speed" = 3, "intelligence" = 2, "willpower" = 1)
 	player_statpack = /datum/statpack/agile/deft
@@ -1310,7 +1311,7 @@
 		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
-/datum/npc_body/northern_commoner/outlaw/duelist/vaquero
+/datum/npc_body/northern_commoner/outlaw/duelist/etruscan/vaquero
 	excluded_species = list(RACES_SMALL /datum/species/goblinp)
 
 /datum/npc_loadout/armor/medium/condottiero
@@ -1351,6 +1352,7 @@
 
 /datum/npc_loadout/armor/light/vaquero
 	head = /obj/item/clothing/head/roguetown/bardhat
+	mouth = /obj/item/alch/rosa
 	mask = /obj/item/clothing/mask/rogue/facemask/steel
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
 	cloak = /obj/item/clothing/cloak/half/rider/red

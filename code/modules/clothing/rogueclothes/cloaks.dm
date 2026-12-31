@@ -969,6 +969,11 @@
 	icon_state = "surcoat_short"
 	body_parts_covered = CHEST
 
+/obj/item/clothing/cloak/tabard/stabard/surcoat/short/etruscan
+	color = CLOTHING_GREEN
+	detail_color = CLOTHING_RED
+	detail_tag = "_spl"
+
 /obj/item/clothing/cloak/tabard/stabard/surcoat/guard
 	desc = "A jupon with the lord's heraldic colors."
 	color = CLOTHING_AZURE
@@ -1512,6 +1517,9 @@
 /obj/item/clothing/cloak/thief_cloak/yoruku
 	color = CLOTHING_BLACK
 
+/obj/item/clothing/cloak/thief_cloak/green
+	color = CLOTHING_GREEN
+
 /obj/item/clothing/cloak/thief_cloak/mageblue
 	color = CLOTHING_MAGE_BLUE
 
@@ -1869,6 +1877,10 @@
 	color = CLOTHING_WHITE
 	detail_tag = "_detail"
 	detail_color = CLOTHING_WHITE
+
+/obj/item/clothing/cloak/poncho/etruscan
+	color = CLOTHING_RED
+	detail_color = CLOTHING_YELLOW_OCHRE
 
 /obj/item/clothing/cloak/poncho/fancycoat
 	name = "fancy coat"

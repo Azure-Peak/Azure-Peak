@@ -36,6 +36,8 @@
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_APEX
 	boss_class = BOSS_CLASS_VAQUERO
+	boss_name_file = "strings/rt/names/human/etruscaspanishm.txt"
+	boss_female_name_file = "strings/rt/names/human/etruscaspanishf.txt"
 	npc_archetype = /datum/npc_archetype/infamous/etrusca/vaquero
 
 /mob/living/carbon/human/species/human/northern/vaquero/after_creation()
