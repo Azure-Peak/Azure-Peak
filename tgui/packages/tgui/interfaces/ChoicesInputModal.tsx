@@ -6,7 +6,6 @@ import { Window } from '../layouts';
 import {
   FONT_SMALL,
   fieldLabelStyle,
-  fieldRowStyle,
   INK_SOFT,
   inkButtonStyle,
   inkInputStyle,
@@ -62,13 +61,7 @@ const estimateHeight = (question: Question) => {
 
 export const ChoicesInputModal = () => {
   const { act, data } = useBackend<Data>();
-  const {
-    title,
-    message,
-    questions = [],
-    answers = {},
-    errors = {},
-  } = data;
+  const { title, message, questions = [], answers = {}, errors = {} } = data;
 
   const [texts, setTexts] = useState<Record<string, string>>(() =>
     Object.fromEntries(
@@ -98,84 +91,96 @@ export const ChoicesInputModal = () => {
         MAX_WINDOW_HEIGHT,
         questions.reduce(
           (sum, question) => sum + estimateHeight(question),
-          message ? 160 : 110,
+          message ? 186 : 136,
         ),
       )}
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment" style={pageStyle}>
           {!!message && (
             <>
               <div style={subtitleStyle}>{decodeHtmlEntities(message)}</div>
               <hr style={rulerStyle} />
             </>
           )}
-          {questions.filter(isShown).map((question) => (
-            <div key={question.name} style={fieldRowStyle}>
-              <div style={{ ...fieldLabelStyle, paddingTop: '3px' }}>
-                {question.name}
-              </div>
-              <div style={{ flex: 1 }}>
-                {!!question.desc && (
-                  <div style={{ ...noteStyle, marginTop: 0, marginBottom: '3px' }}>
-                    {question.desc}
-                  </div>
-                )}
-                {question.options ? (
-                  <div style={{ ...subTabBarStyle, margin: 0 }}>
-                    {question.options.map((option) => (
-                      <div
-                        key={option}
-                        style={subTabStyle(answers[question.name] === option)}
-                        onClick={() =>
-                          act('select', { question: question.name, option })
-                        }
-                      >
-                        {option}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <input
-                    type="text"
-                    autoFocus
-                    value={texts[question.name] || ''}
-                    maxLength={question.max_length || undefined}
-                    style={{
-                      ...inkInputStyle,
-                      width: '100%',
-                      boxSizing: 'border-box',
-                    }}
-                    onChange={(e) =>
-                      setTexts({ ...texts, [question.name]: e.target.value })
-                    }
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        submit();
+          <div className="Parchment__Sheet Parchment__Card">
+            {questions.filter(isShown).map((question) => (
+              <div
+                key={question.name}
+                className="Parchment__Field"
+                style={{ alignItems: 'flex-start' }}
+              >
+                <div style={{ ...fieldLabelStyle, paddingTop: '3px' }}>
+                  {question.name}
+                </div>
+                <div style={{ flex: 1 }}>
+                  {!!question.desc && (
+                    <div
+                      style={{
+                        ...noteStyle,
+                        marginTop: 0,
+                        marginBottom: '3px',
+                      }}
+                    >
+                      {question.desc}
+                    </div>
+                  )}
+                  {question.options ? (
+                    <div style={{ ...subTabBarStyle, margin: 0 }}>
+                      {question.options.map((option) => (
+                        <div
+                          key={option}
+                          style={subTabStyle(answers[question.name] === option)}
+                          onClick={() =>
+                            act('select', { question: question.name, option })
+                          }
+                        >
+                          {option}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <input
+                      type="text"
+                      autoFocus
+                      value={texts[question.name] || ''}
+                      maxLength={question.max_length || undefined}
+                      style={{
+                        ...inkInputStyle,
+                        width: '100%',
+                        boxSizing: 'border-box',
+                      }}
+                      onChange={(e) =>
+                        setTexts({ ...texts, [question.name]: e.target.value })
                       }
-                    }}
-                  />
-                )}
-                {!!question.option_descs?.[answers[question.name]] && (
-                  <div style={noteStyle}>
-                    {question.option_descs[answers[question.name]]}
-                  </div>
-                )}
-                {!!errors[question.name] && (
-                  <div
-                    style={{
-                      color: SEAL_RED,
-                      fontSize: FONT_SMALL,
-                      marginTop: '3px',
-                    }}
-                  >
-                    {errors[question.name]}
-                  </div>
-                )}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          submit();
+                        }
+                      }}
+                    />
+                  )}
+                  {!!question.option_descs?.[answers[question.name]] && (
+                    <div style={noteStyle}>
+                      {question.option_descs[answers[question.name]]}
+                    </div>
+                  )}
+                  {!!errors[question.name] && (
+                    <div
+                      style={{
+                        color: SEAL_RED,
+                        fontSize: FONT_SMALL,
+                        marginTop: '3px',
+                      }}
+                    >
+                      {errors[question.name]}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
           <div style={{ textAlign: 'center', marginTop: '14px' }}>
             <button type="button" style={inkButtonStyle({})} onClick={submit}>
               Confirm

@@ -5,7 +5,6 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_SOFT,
   inkButtonStyle,
@@ -132,16 +131,14 @@ const HirerView = () => {
   return (
     <>
       <Lines lines={data.offer_lines} />
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>MEISTER account</div>
         <div style={fieldValueStyle}>
           {hasAccount ? `${data.balance} mammon` : 'None'}
         </div>
       </div>
       {blocked && (
-        <div style={{ color: SEAL_RED, marginTop: 8 }}>
-          {data.hire_blocker}
-        </div>
+        <div style={{ color: SEAL_RED, marginTop: 8 }}>{data.hire_blocker}</div>
       )}
       <div style={{ marginTop: 10, textAlign: 'right' }}>
         <button
@@ -167,24 +164,29 @@ export const MercContract = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <div style={titleStyle}>Mercenary Contract</div>
           <div style={subtitleStyle}>{data.merc_name}</div>
           <hr style={rulerStyle} />
           {data.signed ? (
-            <SignedView />
+            <div className="Parchment__Sheet Parchment__Card">
+              <SignedView />
+            </div>
           ) : (
             <>
-              <div style={{ fontWeight: 'bold', marginBottom: 10 }}>
-                {data.headline}
+              <div className="Parchment__Sheet Parchment__Card">
+                <div className="Parchment__Header">{data.headline}</div>
+                {data.is_merc ? <MercView /> : <HirerView />}
               </div>
-              {data.is_merc ? <MercView /> : <HirerView />}
-              <hr style={rulerStyle} />
-              <div style={{ color: INK_SOFT }}>
+              <div
+                className="Parchment__Sheet Parchment__Card"
+                style={{ color: INK_SOFT }}
+              >
                 <Lines lines={data.rules} />
               </div>
             </>
           )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--spearman" />
         </div>
       </Window.Content>
     </Window>

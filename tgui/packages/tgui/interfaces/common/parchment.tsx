@@ -246,7 +246,7 @@ export const inkInputStyle: CSSProperties = {
 export const fieldRowStyle: CSSProperties = {
   display: 'flex',
   padding: '5px 0',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
   fontSize: FONT_BODY,
 };
 
@@ -281,7 +281,7 @@ export const denseRowStyle: CSSProperties = {
   alignItems: 'center',
   gap: '6px',
   padding: '4px 6px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
   fontFamily: SERIF,
   lineHeight: 1.3,
 };

@@ -11,14 +11,12 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
   pageStyle,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
   subtitleStyle,
   titleStyle,
 } from './common/parchment';
@@ -66,8 +64,7 @@ const AdvertRow = (props: {
         display: 'flex',
         alignItems: 'baseline',
         gap: '8px',
-        padding: '4px 8px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        padding: '6px 12px',
         fontFamily: SERIF,
       }}
     >
@@ -192,7 +189,7 @@ export const Rosewall = () => {
   return (
     <Window width={620} height={600} theme="parchment">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <div style={titleStyle}>The Rosewall</div>
           <div style={subtitleStyle}>
             Perfumed slips pinned by the bathhouse&apos;s workers. Peruse, and
@@ -208,29 +205,34 @@ export const Rosewall = () => {
             />
           )}
 
-          <div style={sectionHeaderStyle}>
-            Pinned Adverts ({data.adverts.length})
-          </div>
-          {data.adverts.length === 0 ? (
-            <div
-              style={{
-                ...cardStyle,
-                textAlign: 'center',
-                color: INK_SOFT,
-              }}
-            >
-              No adverts have been pinned.
+          <div className="Parchment__Sheet">
+            <div className="Parchment__Header">
+              Pinned Adverts ({data.adverts.length})
             </div>
-          ) : (
-            sortedAdverts.map((entry) => (
-              <AdvertRow
-                key={entry.key}
-                entry={entry}
-                isOwn={entry.key === data.my_key}
-                act={act}
-              />
-            ))
-          )}
+            {data.adverts.length === 0 ? (
+              <div
+                style={{
+                  padding: '10px 12px',
+                  textAlign: 'center',
+                  color: INK_SOFT,
+                }}
+              >
+                No adverts have been pinned.
+              </div>
+            ) : (
+              <div className="Parchment__Rows">
+                {sortedAdverts.map((entry) => (
+                  <AdvertRow
+                    key={entry.key}
+                    entry={entry}
+                    isOwn={entry.key === data.my_key}
+                    act={act}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--unicorn" />
         </div>
       </Window.Content>
     </Window>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Dropdown, TextArea } from 'tgui-core/components';
+import { Dropdown, TextArea } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
@@ -7,12 +7,14 @@ import { Window } from '../layouts';
 import {
   cardStyle,
   FONT_BODY,
-  FONT_TITLE,
   INK,
   INK_SOFT,
+  inkButtonStyle,
+  inkInputStyle,
   pageStyle,
   rulerStyle,
   SEAL_GREEN,
+  SEAL_RED,
   SERIF,
   tabBarStyle,
   tabStyle,
@@ -86,7 +88,7 @@ export const Bounty = () => {
   return (
     <Window width={560} height={480} theme="parchment">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <div style={titleStyle}>Wanted by the Excidium</div>
           <div style={rulerStyle} />
           <div style={tabBarStyle}>
@@ -105,30 +107,18 @@ export const Bounty = () => {
             factionBounties.map((bounty) => (
               <div
                 key={bounty.ref}
-                style={{
-                  ...cardStyle,
-                  fontFamily: SERIF,
-                  fontSize: FONT_BODY,
-                }}
+                className="Parchment__Sheet Parchment__Card"
               >
                 <div
+                  className="Parchment__Header"
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
-                    alignItems: 'baseline',
+                    alignItems: 'center',
                     gap: '8px',
-                    marginBottom: '6px',
                   }}
                 >
-                  <span
-                    style={{
-                      color: INK,
-                      fontSize: FONT_TITLE,
-                      fontWeight: 'bold',
-                    }}
-                  >
-                    {bounty.target}
-                  </span>
+                  <span style={{ flex: 1 }}>{bounty.target}</span>
                   <span
                     style={{
                       color: SEAL_GREEN,
@@ -139,9 +129,12 @@ export const Bounty = () => {
                     {bounty.amount} mammon
                   </span>
                   {canManageFaction && !bounty.unremovable && (
-                    <Button
-                      color="bad"
-                      icon="trash"
+                    <button
+                      type="button"
+                      style={{
+                        ...inkButtonStyle({ color: SEAL_RED }),
+                        padding: '0 8px',
+                      }}
                       onClick={() => {
                         if (confirmingRemoval === bounty.ref) {
                           act('remove_bounty', { ref: bounty.ref });
@@ -154,7 +147,7 @@ export const Bounty = () => {
                       {confirmingRemoval === bounty.ref
                         ? 'Confirm removal?'
                         : 'Remove'}
-                    </Button>
+                    </button>
                   )}
                 </div>
                 <div style={{ color: INK_SOFT }}>
@@ -201,18 +194,8 @@ export const Bounty = () => {
             </div>
           )}
           {canManageFaction && (
-            <div
-              style={{ ...cardStyle, fontFamily: SERIF, fontSize: FONT_BODY }}
-            >
-              <div
-                style={{
-                  color: INK,
-                  fontSize: FONT_TITLE,
-                  fontWeight: 'bold',
-                  marginBottom: '8px',
-                  textAlign: 'center',
-                }}
-              >
+            <div className="Parchment__Sheet Parchment__Card">
+              <div className="Parchment__Header">
                 Create a bounty on behalf of{' '}
                 {FACTION_TABS.find((tab) => tab.id === faction)?.label}
               </div>
@@ -256,16 +239,11 @@ export const Bounty = () => {
                         : 'Bounty amount'
                     }
                     style={{
+                      ...inkInputStyle,
                       width: '100%',
                       boxSizing: 'border-box',
                       marginTop: '0.5rem',
                       padding: '0.4rem',
-                      color: INK,
-                      background: 'var(--p-bg-deep)',
-                      border: '1px solid var(--p-ink-faint)',
-                      borderRadius: '2px',
-                      fontFamily: SERIF,
-                      fontSize: FONT_BODY,
                     }}
                   />
                   {existingTargetBounty && (
@@ -290,8 +268,12 @@ export const Bounty = () => {
                     placeholder="Reason for the bounty"
                   />
                   <div style={{ textAlign: 'right', marginTop: '8px' }}>
-                    <Button
-                      color="good"
+                    <button
+                      type="button"
+                      style={inkButtonStyle({
+                        color: SEAL_GREEN,
+                        disabled: !canSubmit,
+                      })}
                       disabled={!canSubmit}
                       onClick={() =>
                         act('set_bounty', {
@@ -302,7 +284,7 @@ export const Bounty = () => {
                       }
                     >
                       Post bounty
-                    </Button>
+                    </button>
                   </div>
                 </>
               ) : (
@@ -317,6 +299,7 @@ export const Bounty = () => {
               )}
             </div>
           )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--tigre" />
         </div>
       </Window.Content>
     </Window>

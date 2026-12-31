@@ -94,6 +94,10 @@
     }
   }
 
+  &__Rows > :nth-child(odd) {
+    background: var(--pm-sheet-stripe);
+  }
+
   &__Books {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -221,6 +225,18 @@
 
     &--dragons {
       --figure: var(--pm-dragons);
+    }
+
+    &--archer {
+      --figure: var(--pm-archer);
+    }
+
+    &--cockatrice {
+      --figure: var(--pm-cockatrice);
+    }
+
+    &--unicorn {
+      --figure: var(--pm-unicorn);
     }
 
     &--fox {

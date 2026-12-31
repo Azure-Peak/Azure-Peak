@@ -67,7 +67,7 @@ export const RenegadeBoons = () => {
   return (
     <Window width={760} height={720} theme="parchment">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <div style={titleStyle}>RENEGADE BOONS</div>
           <div style={subtitleStyle}>
             The Vile Vheslie hears you. Psila on the tongue:{' '}
@@ -144,41 +144,49 @@ export const RenegadeBoons = () => {
           {browsing && !data.items.length && (
             <div style={noticeStyle}>Nothing here.</div>
           )}
-          {data.items.map((boon) => {
-            const cantAfford = data.psila < boon.price;
-            return (
-              <div key={boon.ref} style={denseRowStyle}>
-                <div style={{ ...ellipsisCellStyle, color: INK }}>
-                  <div style={{ fontSize: FONT_TITLE }}>{boon.name}</div>
-                  {(!!boon.desc || !data.category) && (
-                    <div style={{ fontSize: FONT_SMALL, color: INK_SOFT }}>
-                      {!data.category && <i>{boon.category}. </i>}
-                      {boon.desc}
+          {data.items.length > 0 && (
+            <div className="Parchment__Sheet Parchment__Rows">
+              {data.items.map((boon) => {
+                const cantAfford = data.psila < boon.price;
+                return (
+                  <div
+                    key={boon.ref}
+                    style={{ ...denseRowStyle, padding: '6px 12px' }}
+                  >
+                    <div style={{ ...ellipsisCellStyle, color: INK }}>
+                      <div style={{ fontSize: FONT_TITLE }}>{boon.name}</div>
+                      {(!!boon.desc || !data.category) && (
+                        <div style={{ fontSize: FONT_SMALL, color: INK_SOFT }}>
+                          {!data.category && <i>{boon.category}. </i>}
+                          {boon.desc}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-                <div
-                  style={{
-                    fontSize: FONT_LEAD,
-                    color: cantAfford ? INK_FAINT : INK,
-                    flexShrink: 0,
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  {boon.price} psila
-                </div>
-                <button
-                  type="button"
-                  style={compactButtonStyle({ disabled: cantAfford })}
-                  disabled={cantAfford}
-                  onClick={() => act('buy', { ref: boon.ref })}
-                  title={`Buy ${boon.name} for ${boon.price} psila`}
-                >
-                  Buy
-                </button>
-              </div>
-            );
-          })}
+                    <div
+                      style={{
+                        fontSize: FONT_LEAD,
+                        color: cantAfford ? INK_FAINT : INK,
+                        flexShrink: 0,
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {boon.price} psila
+                    </div>
+                    <button
+                      type="button"
+                      style={compactButtonStyle({ disabled: cantAfford })}
+                      disabled={cantAfford}
+                      onClick={() => act('buy', { ref: boon.ref })}
+                      title={`Buy ${boon.name} for ${boon.price} psila`}
+                    >
+                      Buy
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--cockatrice" />
         </div>
       </Window.Content>
     </Window>

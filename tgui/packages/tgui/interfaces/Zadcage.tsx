@@ -7,6 +7,7 @@ import { Window } from '../layouts';
 import {
   bannerStyle,
   cardStyle,
+  choiceButtonStyle,
   FONT_BODY,
   INK,
   INK_FAINT,
@@ -16,7 +17,6 @@ import {
   rulerStyle,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
   subtitleStyle,
   titleStyle,
 } from './common/parchment';
@@ -80,7 +80,7 @@ export const Zadcage = () => {
   return (
     <Window title="Zadcage" width={480} height={560} theme="parchment">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <button style={helpButtonStyle} onClick={() => act('help')}>
             ?
           </button>
@@ -102,10 +102,10 @@ export const Zadcage = () => {
             data.stored_payload.length === 0 && (
               <div
                 style={{
+                  ...cardStyle,
                   color: INK_SOFT,
                   fontStyle: 'italic',
                   textAlign: 'center',
-                  margin: '14px 0',
                 }}
               >
                 No zad in the cage. Wait for one to arrive.
@@ -114,6 +114,7 @@ export const Zadcage = () => {
           <SummonPanel />
           {data.stored_payload.length > 0 && <StoredPanel />}
           {!!data.occupied && <OccupancyPanel />}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--cockatrice" />
         </div>
       </Window.Content>
     </Window>
@@ -131,10 +132,8 @@ const SummonPanel = () => {
   if (!may_summon) return null;
 
   return (
-    <div style={cardStyle}>
-      <div style={{ fontWeight: 'bold', color: INK, marginBottom: '4px' }}>
-        Summon a flight
-      </div>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div className="Parchment__Header">Summon a flight</div>
       <div
         style={{ color: INK_SOFT, fontSize: FONT_BODY, marginBottom: '6px' }}
       >
@@ -153,20 +152,14 @@ const SummonPanel = () => {
           >
             Zads
           </div>
-          <div style={{ display: 'flex', gap: '4px' }}>
+          <div style={{ display: 'flex' }}>
             {[1, 2, 3].map((opt) => {
               const active = opt === zads;
               return (
                 <button
                   key={opt}
                   type="button"
-                  style={{
-                    ...inkButtonStyle(),
-                    padding: '2px 12px',
-                    fontWeight: active ? 'bold' : 'normal',
-                    borderColor: active ? INK : INK_FAINT,
-                    color: active ? INK : INK_SOFT,
-                  }}
+                  style={{ ...choiceButtonStyle(active), padding: '2px 12px' }}
                   onClick={() => setZads(opt)}
                 >
                   {opt}
@@ -207,10 +200,8 @@ const StoredPanel = () => {
   const { act, data } = useBackend<ZadcageData>();
   if (!data.stored_payload.length) return null;
   return (
-    <div style={cardStyle}>
-      <div style={{ fontWeight: 'bold', color: INK, marginBottom: '4px' }}>
-        Held in the cage
-      </div>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div className="Parchment__Header">Held in the cage</div>
       {data.stored_payload.map((item, idx) => (
         <div key={idx} style={{ fontSize: FONT_BODY, color: INK }}>
           - {item.name}
@@ -252,8 +243,8 @@ const OccupancyPanel = () => {
   const dirty = draft.trim() !== serverReply.trim();
   const tierMax = maxWeightForTier(capacity);
   return (
-    <div>
-      <div style={cardStyle}>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div>
         <div
           style={{
             display: 'flex',
@@ -291,14 +282,11 @@ const OccupancyPanel = () => {
       </div>
       {incoming.length > 0 && (
         <div>
-          <div style={sectionHeaderStyle}>Message</div>
+          <div className="Parchment__Header">Message</div>
           <div
             style={{
               color: INK,
               fontStyle: 'italic',
-              padding: '4px 8px',
-              background: 'rgba(0,0,0,0.04)',
-              borderLeft: `2px solid ${INK_FAINT}`,
               fontSize: FONT_BODY,
               whiteSpace: 'pre-wrap',
               wordBreak: 'break-word',
@@ -308,7 +296,7 @@ const OccupancyPanel = () => {
           </div>
         </div>
       )}
-      <div style={sectionHeaderStyle}>Reply</div>
+      <div className="Parchment__Header">Reply</div>
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
         <Input
           fluid
@@ -329,7 +317,7 @@ const OccupancyPanel = () => {
           Set
         </button>
       </div>
-      <div style={sectionHeaderStyle}>Return Package</div>
+      <div className="Parchment__Header">Return Package</div>
       <div
         style={{ color: INK_FAINT, fontSize: FONT_BODY, marginBottom: '6px' }}
       >

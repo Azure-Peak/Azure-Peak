@@ -26,7 +26,7 @@ export const ItemPreview = () => {
   return (
     <Window width={460} height={680} theme="parchment" title="Item Properties">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           {choices.length > 1 && (
             <div style={subTabBarStyle}>
               {choices.map((choice) => (
@@ -48,6 +48,7 @@ export const ItemPreview = () => {
               Nothing to show.
             </div>
           )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--archer" />
         </div>
       </Window.Content>
     </Window>

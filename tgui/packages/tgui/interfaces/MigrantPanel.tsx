@@ -17,7 +17,6 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
   subtitleStyle,
   tabBarStyle,
   tabStyle,
@@ -113,9 +112,7 @@ const roleTooltip = (role: Role): string => {
     lines.push(`[${KIND_LABEL[role.kind]}] ${role.desc}`);
   }
   if (role.options && role.options.length > 0) {
-    const playable = role.options
-      .filter((o) => o.playable)
-      .map((o) => o.name);
+    const playable = role.options.filter((o) => o.playable).map((o) => o.name);
     const locked = role.options
       .filter((o) => !o.playable)
       .map((o) => `${o.name}${o.reason ? ` (${o.reason})` : ''}`);
@@ -211,7 +208,10 @@ const StaticRoleLine = (props: { roles: Role[] }) => {
           {r.amount > 1 ? ` x${r.amount}` : ''}
           {r.option_count > 0 && (
             <span
-              style={{ color: r.playable_count < r.option_count ? SEAL_AMBER : INK_FAINT }}
+              style={{
+                color:
+                  r.playable_count < r.option_count ? SEAL_AMBER : INK_FAINT,
+              }}
             >
               {' '}
               ({r.playable_count}/{r.option_count})
@@ -225,7 +225,6 @@ const StaticRoleLine = (props: { roles: Role[] }) => {
 
 const sectionLabelStyle = (color: string) => ({
   fontSize: '13px',
-  fontVariant: 'small-caps' as const,
   fontWeight: 'bold' as const,
   color: color,
   marginTop: '4px',
@@ -256,7 +255,7 @@ const FormingRoster = (props: {
     />
   );
   return (
-    <div style={{ ...cardStyle, marginBottom: 0, padding: '6px 8px' }}>
+    <div style={{ padding: '6px 8px' }}>
       <div style={{ fontWeight: 'bold', color: INK, fontSize: '13px' }}>
         {forming.name}
       </div>
@@ -299,17 +298,8 @@ const FormingCard = (props: {
 }) => {
   const { label, color, forming, emptyText, now, act } = props;
   return (
-    <div style={{ flex: 1, minWidth: 0 }}>
-      <div
-        style={{
-          textAlign: 'center',
-          fontVariant: 'small-caps',
-          fontWeight: 'bold',
-          color: color,
-          borderBottom: `1px solid ${color}`,
-          marginBottom: '4px',
-        }}
-      >
+    <div className="Parchment__Sheet" style={{ flex: 1, minWidth: 0 }}>
+      <div className="Parchment__Header" style={{ textAlign: 'center', color }}>
         {label}
       </div>
       {forming ? (
@@ -317,11 +307,9 @@ const FormingCard = (props: {
       ) : (
         <div
           style={{
-            ...cardStyle,
-            marginBottom: 0,
             color: INK_FAINT,
             textAlign: 'center',
-            padding: '6px 8px',
+            padding: '10px 8px',
           }}
         >
           {emptyText}
@@ -444,7 +432,7 @@ export const MigrantPanel = () => {
   return (
     <Window width={760} height={680} theme="parchment">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <div style={titleStyle}>Find a Purpose</div>
           <div style={subtitleStyle}>
             The mist parts, and travellers find their way to Azure Peak.
@@ -452,10 +440,10 @@ export const MigrantPanel = () => {
 
           <div
             style={{
+              ...cardStyle,
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
-              marginBottom: '8px',
             }}
           >
             <span>
@@ -481,7 +469,9 @@ export const MigrantPanel = () => {
 
           <div style={rulerStyle} />
 
-          <div style={sectionHeaderStyle}>Active Tracks - Queue Here</div>
+          <div className="Parchment__Header Parchment__Header--bar">
+            Active Tracks - Queue Here
+          </div>
           <div
             style={{
               display: 'flex',
@@ -563,6 +553,7 @@ export const MigrantPanel = () => {
               ))}
             </div>
           )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--spearman" />
         </div>
       </Window.Content>
     </Window>

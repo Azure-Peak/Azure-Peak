@@ -11,7 +11,6 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
   pageStyle,
   rulerStyle,
   SEAL_AMBER,
@@ -19,7 +18,6 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
   subtitleStyle,
   tabBarStyle,
   tabStyle,
@@ -77,8 +75,7 @@ const RosterRow = (props: {
         display: 'flex',
         alignItems: 'baseline',
         gap: '8px',
-        padding: '4px 8px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        padding: '6px 12px',
         fontFamily: SERIF,
       }}
     >
@@ -230,24 +227,28 @@ const MercTab = (props: { data: Data; act: ActFn }) => {
         </button>
       </div>
 
-      <div style={sectionHeaderStyle}>
-        Mercenary Roster ({data.mercenaries.length})
-      </div>
-      {data.mercenaries.length === 0 ? (
-        <div
-          style={{
-            ...cardStyle,
-            textAlign: 'center',
-            color: INK_SOFT,
-          }}
-        >
-          No mercenaries have registered.
+      <div className="Parchment__Sheet">
+        <div className="Parchment__Header">
+          Mercenary Roster ({data.mercenaries.length})
         </div>
-      ) : (
-        sortedByStatus.map((entry) => (
-          <RosterRow key={entry.key} entry={entry} showAdvjob />
-        ))
-      )}
+        {data.mercenaries.length === 0 ? (
+          <div
+            style={{
+              padding: '10px 12px',
+              textAlign: 'center',
+              color: INK_SOFT,
+            }}
+          >
+            No mercenaries have registered.
+          </div>
+        ) : (
+          <div className="Parchment__Rows">
+            {sortedByStatus.map((entry) => (
+              <RosterRow key={entry.key} entry={entry} showAdvjob />
+            ))}
+          </div>
+        )}
+      </div>
     </>
   );
 };
@@ -285,14 +286,7 @@ const AdventurerTab = (props: { data: Data; act: ActFn }) => {
         />
       )}
 
-      <div
-        style={{
-          ...subtitleStyle,
-          fontSize: FONT_BODY,
-          marginBottom: '8px',
-          color: INK_SOFT,
-        }}
-      >
+      <div style={cardStyle}>
         Adventurers post here when seeking work. Anyone may send them a single
         message; they cannot reach you back through this stone.
       </div>
@@ -307,37 +301,41 @@ const AdventurerTab = (props: { data: Data; act: ActFn }) => {
         </button>
       </div>
 
-      <div style={sectionHeaderStyle}>
-        Adventurer Roster ({data.adventurers.length})
-      </div>
-      {data.adventurers.length === 0 ? (
-        <div
-          style={{
-            ...cardStyle,
-            textAlign: 'center',
-            color: INK_SOFT,
-          }}
-        >
-          No adventurers have registered.
+      <div className="Parchment__Sheet">
+        <div className="Parchment__Header">
+          Adventurer Roster ({data.adventurers.length})
         </div>
-      ) : (
-        sortedByStatus.map((entry) => (
-          <RosterRow
-            key={entry.key}
-            entry={entry}
-            showAdvjob
-            action={
-              entry.status !== 'Do not Disturb'
-                ? {
-                    label: 'Message',
-                    onClick: () =>
-                      act('contact_adventurer', { key: entry.key }),
-                  }
-                : undefined
-            }
-          />
-        ))
-      )}
+        {data.adventurers.length === 0 ? (
+          <div
+            style={{
+              padding: '10px 12px',
+              textAlign: 'center',
+              color: INK_SOFT,
+            }}
+          >
+            No adventurers have registered.
+          </div>
+        ) : (
+          <div className="Parchment__Rows">
+            {sortedByStatus.map((entry) => (
+              <RosterRow
+                key={entry.key}
+                entry={entry}
+                showAdvjob
+                action={
+                  entry.status !== 'Do not Disturb'
+                    ? {
+                        label: 'Message',
+                        onClick: () =>
+                          act('contact_adventurer', { key: entry.key }),
+                      }
+                    : undefined
+                }
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </>
   );
 };
@@ -370,14 +368,7 @@ const WretchTab = (props: { data: Data; act: ActFn }) => {
         />
       )}
 
-      <div
-        style={{
-          ...subtitleStyle,
-          fontSize: FONT_BODY,
-          marginBottom: '8px',
-          color: INK_SOFT,
-        }}
-      >
+      <div style={cardStyle}>
         This roster is visible only to wretches and the bathhouse staff. The
         bathhouse may reach a wretch under their chosen nom de guerre for
         discreet work.
@@ -395,38 +386,43 @@ const WretchTab = (props: { data: Data; act: ActFn }) => {
         </div>
       )}
 
-      <div style={sectionHeaderStyle}>
-        Wretch Roster ({data.wretches.length})
-      </div>
-      {data.wretches.length === 0 ? (
-        <div
-          style={{
-            ...cardStyle,
-            textAlign: 'center',
-            color: INK_SOFT,
-          }}
-        >
-          No wretches have registered.
+      <div className="Parchment__Sheet">
+        <div className="Parchment__Header">
+          Wretch Roster ({data.wretches.length})
         </div>
-      ) : (
-        sortedByStatus.map((entry) => (
-          <RosterRow
-            key={entry.key}
-            entry={entry}
-            showAdvjob={false}
-            action={
-              data.is_bathhouse &&
-              entry.status !== 'Do not Disturb' &&
-              entry.key !== data.my_key
-                ? {
-                    label: 'Message',
-                    onClick: () => act('contact_wretch', { key: entry.key }),
-                  }
-                : undefined
-            }
-          />
-        ))
-      )}
+        {data.wretches.length === 0 ? (
+          <div
+            style={{
+              padding: '10px 12px',
+              textAlign: 'center',
+              color: INK_SOFT,
+            }}
+          >
+            No wretches have registered.
+          </div>
+        ) : (
+          <div className="Parchment__Rows">
+            {sortedByStatus.map((entry) => (
+              <RosterRow
+                key={entry.key}
+                entry={entry}
+                showAdvjob={false}
+                action={
+                  data.is_bathhouse &&
+                  entry.status !== 'Do not Disturb' &&
+                  entry.key !== data.my_key
+                    ? {
+                        label: 'Message',
+                        onClick: () =>
+                          act('contact_wretch', { key: entry.key }),
+                      }
+                    : undefined
+                }
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </>
   );
 };
@@ -439,7 +435,7 @@ export const Talkstatue = () => {
   return (
     <Window width={620} height={680} theme="parchment">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <div style={titleStyle}>The Talking Statue</div>
           <div style={subtitleStyle}>
             The stone speaks in your name to those who pass.
@@ -479,6 +475,7 @@ export const Talkstatue = () => {
           {activeTab === 'wretches' && wretchVisible && (
             <WretchTab data={data} act={act} />
           )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--archer" />
         </div>
       </Window.Content>
     </Window>
