@@ -693,6 +693,103 @@
     }
   }
 
+  &__Politics {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    height: 100%;
+
+    .Section {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      margin: 0;
+    }
+
+    .Section__rest {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+    }
+
+    .Section__content {
+      box-sizing: border-box;
+      height: 100%;
+    }
+
+    &__Card {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 12px;
+      height: 100%;
+    }
+
+    &__List,
+    &__Detail {
+      overflow-y: auto;
+      min-height: 0;
+      line-height: 1.4;
+    }
+
+    &__List {
+      padding-right: 6px;
+      border-right: 1px solid var(--color-border);
+
+      .PreferencesMenu__Nav {
+        display: flex;
+        align-items: center;
+        width: 100%;
+      }
+
+      .Icon {
+        margin-left: auto;
+      }
+    }
+
+    &__Card--horizontal {
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+
+      .PreferencesMenu__Politics__List {
+        display: grid;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        gap: 4px;
+        padding: 0 0 8px;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .PreferencesMenu__Nav {
+        border: 1px solid var(--color-border);
+      }
+    }
+  }
+
+  &__Villain {
+    .Section {
+      margin: 0;
+    }
+
+    &__Columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 8px;
+    }
+
+    &__Column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &__Wide {
+      --pm-row-label: 186px;
+    }
+  }
+
   &__FlavorText {
     &__Main {
       display: flex;

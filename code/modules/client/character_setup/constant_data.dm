@@ -137,6 +137,10 @@ Add a new override in your modular folder that looks like this:
 		"descriptor_prefix" = CUSTOM_PREFIX_INPUT_LIST,
 		"descriptor_article" = CUSTOM_ARTICLE_INPUT_LIST,
 		"examine_theme" = get_examine_theme_choices(),
+		"bounty_poster" = get_bounty_choices(GLOB.bounty_posters),
+		"wretch_severity" = get_bounty_choices(GLOB.wretch_severities),
+		"bandit_severity" = get_bounty_choices(GLOB.bandit_severities),
+		"vagabond_severity" = get_bounty_choices(GLOB.vagabond_severities),
 	)
 	. = list()
 	for(var/option in sources)

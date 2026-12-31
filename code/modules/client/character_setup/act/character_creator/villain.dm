@@ -23,8 +23,10 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("lich_headshot_artist_credit")
-			to_chat(user, span_notice("This space is for the name of the artist who made this headshot; it'll be displayed underneath the headshot in the examine window."))
-			var/new_artist_credit = tgui_input_text(user, "Input the credit for the Lich headshot's artist:", "Lich Headshot", lich_headshot_artist_credit, max_length = MAX_NAME_LEN, encode = TRUE)
+			var/new_artist_credit = get_submitted_text(params, MAX_NAME_LEN, encode = TRUE)
+			if(isnull(new_artist_credit))
+				to_chat(user, span_notice("This space is for the name of the artist who made this headshot; it'll be displayed underneath the headshot in the examine window."))
+				new_artist_credit = tgui_input_text(user, "Input the credit for the Lich headshot's artist:", "Lich Headshot", lich_headshot_artist_credit, max_length = MAX_NAME_LEN, encode = TRUE)
 			if(new_artist_credit == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_artist_credit == "")
@@ -37,8 +39,10 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("lich_headshot_artist_link")
-			to_chat(user, span_notice("If this is set alongside an artist credit, clicking the artist's name will open this link in a browser. It should be used for their website, donation page, or some other way to reach them."))
-			var/new_artist_link = tgui_input_text(user, "Input the link for the Lich headshot's artist:", "Lich Headshot", lich_headshot_artist_link, max_length = MAX_MESSAGE_LEN, encode = FALSE)
+			var/new_artist_link = get_submitted_text(params, MAX_MESSAGE_LEN)
+			if(isnull(new_artist_link))
+				to_chat(user, span_notice("If this is set alongside an artist credit, clicking the artist's name will open this link in a browser. It should be used for their website, donation page, or some other way to reach them."))
+				new_artist_link = tgui_input_text(user, "Input the link for the Lich headshot's artist:", "Lich Headshot", lich_headshot_artist_link, max_length = MAX_MESSAGE_LEN, encode = FALSE)
 			if(new_artist_link == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_artist_link == "")
@@ -74,8 +78,10 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("vampire_headshot_artist_credit")
-			to_chat(user, span_notice("This space is for the name of the artist who made this headshot; it'll be displayed underneath the headshot in the examine window."))
-			var/new_artist_credit = tgui_input_text(user, "Input the credit for the Vampire headshot's artist:", "Vampire Headshot", vampire_headshot_artist_credit, max_length = MAX_NAME_LEN, encode = TRUE)
+			var/new_artist_credit = get_submitted_text(params, MAX_NAME_LEN, encode = TRUE)
+			if(isnull(new_artist_credit))
+				to_chat(user, span_notice("This space is for the name of the artist who made this headshot; it'll be displayed underneath the headshot in the examine window."))
+				new_artist_credit = tgui_input_text(user, "Input the credit for the Vampire headshot's artist:", "Vampire Headshot", vampire_headshot_artist_credit, max_length = MAX_NAME_LEN, encode = TRUE)
 			if(new_artist_credit == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_artist_credit == "")
@@ -88,8 +94,10 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("vampire_headshot_artist_link")
-			to_chat(user, span_notice("If this is set alongside an artist credit, clicking the artist's name will open this link in a browser. It should be used for their website, donation page, or some other way to reach them."))
-			var/new_artist_link = tgui_input_text(user, "Input the link for the Vampire headshot's artist:", "Vampire Headshot", vampire_headshot_artist_link, max_length = MAX_MESSAGE_LEN, encode = FALSE)
+			var/new_artist_link = get_submitted_text(params, MAX_MESSAGE_LEN)
+			if(isnull(new_artist_link))
+				to_chat(user, span_notice("If this is set alongside an artist credit, clicking the artist's name will open this link in a browser. It should be used for their website, donation page, or some other way to reach them."))
+				new_artist_link = tgui_input_text(user, "Input the link for the Vampire headshot's artist:", "Vampire Headshot", vampire_headshot_artist_link, max_length = MAX_MESSAGE_LEN, encode = FALSE)
 			if(new_artist_link == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_artist_link == "")
@@ -164,47 +172,49 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("preset_bounty_poster_key")
-			var/list/poster_choices = list()
-			for(var/key in GLOB.bounty_posters)
-				poster_choices[GLOB.bounty_posters[key]] = key
-			var/choice = tgui_input_list(user, "Who placed a bounty on you?", "Bounty Poster", poster_choices, GLOB.bounty_posters[preset_bounty_poster_key])
-			if(choice)
+			var/list/poster_choices = get_bounty_choices(GLOB.bounty_posters)
+			var/choice = params["value"]
+			if(isnull(choice))
+				choice = tgui_input_list(user, "Who placed a bounty on you?", "Bounty Poster", poster_choices, GLOB.bounty_posters[preset_bounty_poster_key])
+			if(choice in poster_choices)
 				verbose_pref_log_change(user, "notice", "Bounty Poster", GLOB.bounty_posters[preset_bounty_poster_key], choice)
 				preset_bounty_poster_key = poster_choices[choice]
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("preset_bounty_severity_key")
-			var/list/sev_choices = list()
-			for(var/key in GLOB.wretch_severities)
-				sev_choices[GLOB.wretch_severities[key]] = key
-			var/choice = tgui_input_list(user, "How severe are your crimes?", "Wretch Bounty Amount", sev_choices, GLOB.wretch_severities[preset_bounty_severity_key])
-			if(choice)
+			var/list/sev_choices = get_bounty_choices(GLOB.wretch_severities)
+			var/choice = params["value"]
+			if(isnull(choice))
+				choice = tgui_input_list(user, "How severe are your crimes?", "Wretch Bounty Amount", sev_choices, GLOB.wretch_severities[preset_bounty_severity_key])
+			if(choice in sev_choices)
 				verbose_pref_log_change(user, "notice", "Bounty Amount", GLOB.wretch_severities[preset_bounty_severity_key], choice)
 				preset_bounty_severity_key = sev_choices[choice]
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("preset_bounty_severity_b_key")
-			var/list/sev_choices = list()
-			for(var/key in GLOB.bandit_severities)
-				sev_choices[GLOB.bandit_severities[key]] = key
-			var/choice = tgui_input_list(user, "How notorious are you?", "Bounty Amount", sev_choices, GLOB.bandit_severities[preset_bounty_severity_b_key])
-			if(choice)
+			var/list/sev_choices = get_bounty_choices(GLOB.bandit_severities)
+			var/choice = params["value"]
+			if(isnull(choice))
+				choice = tgui_input_list(user, "How notorious are you?", "Bounty Amount", sev_choices, GLOB.bandit_severities[preset_bounty_severity_b_key])
+			if(choice in sev_choices)
 				verbose_pref_log_change(user, "notice", "Bandit Bounty Amount", GLOB.bandit_severities[preset_bounty_severity_b_key], choice)
 				preset_bounty_severity_b_key = sev_choices[choice]
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("preset_bounty_severity_v_key")
-			var/list/sev_choices = list()
-			for(var/key in GLOB.vagabond_severities)
-				sev_choices[GLOB.vagabond_severities[key]] = key
-			var/choice = tgui_input_list(user, "How notorious are you?", "Bounty Amount", sev_choices, GLOB.vagabond_severities[preset_bounty_severity_v_key])
-			if(choice)
+			var/list/sev_choices = get_bounty_choices(GLOB.vagabond_severities)
+			var/choice = params["value"]
+			if(isnull(choice))
+				choice = tgui_input_list(user, "How notorious are you?", "Bounty Amount", sev_choices, GLOB.vagabond_severities[preset_bounty_severity_v_key])
+			if(choice in sev_choices)
 				verbose_pref_log_change(user, "notice", "Vagabound Bounty Amount", GLOB.vagabond_severities[preset_bounty_severity_v_key], choice)
 				preset_bounty_severity_v_key = sev_choices[choice]
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("preset_bounty_crime")
-			var/new_crime = tgui_input_text(user, "What is your crime?", "Crime", preset_bounty_crime, max_length = MAX_NOTE_SIZE)
+			var/new_crime = get_submitted_text(params, MAX_NOTE_SIZE, encode = TRUE)
+			if(isnull(new_crime))
+				new_crime = tgui_input_text(user, "What is your crime?", "Crime", preset_bounty_crime, max_length = MAX_NOTE_SIZE)
 			if(new_crime == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_crime == "")
@@ -214,3 +224,8 @@
 			verbose_pref_log_change(user, "notice", "Bounty Crime", "[length(preset_bounty_crime)] characters", "[length(new_crime)] characters")
 			preset_bounty_crime = new_crime
 			return CHARACTER_ACT_DATA_UPDATE
+
+/proc/get_bounty_choices(list/options)
+	. = list()
+	for(var/key in options)
+		.[options[key]] = key

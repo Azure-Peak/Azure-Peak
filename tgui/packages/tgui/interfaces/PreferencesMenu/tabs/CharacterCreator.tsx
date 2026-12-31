@@ -11,7 +11,7 @@ import { SubtabMarkings } from './CharacterCreator/subtabs/Markings';
 import { SubtabPolitics } from './CharacterCreator/subtabs/Politics';
 import { SubtabVillain } from './CharacterCreator/subtabs/Villains';
 
-const FULL_WIDTH = [Subtab.CLASS, Subtab.FLAVOR_TEXT];
+const FULL_WIDTH = [Subtab.CLASS, Subtab.FLAVOR_TEXT, Subtab.POLITICS];
 
 export const CharacterCreator = () => {
   const [subtab, setSubtab] = useSharedState(

@@ -10,7 +10,11 @@ export type FeatureOption =
   | 'breast_size'
   | 'descriptor_prefix'
   | 'descriptor_article'
-  | 'examine_theme';
+  | 'examine_theme'
+  | 'bounty_poster'
+  | 'wretch_severity'
+  | 'bandit_severity'
+  | 'vagabond_severity';
 
 export type ConstantData = {
   MAX_VICES: number;

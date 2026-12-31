@@ -220,28 +220,29 @@ const Entry = (props: EntryProps) => {
 };
 
 type ColorRowProps = RowProps & {
-  color: Color;
+  color: Color | null;
   onClick: () => void;
 };
 
 const ColorRow = (props: ColorRowProps) => {
   const { color, onClick, ...row } = props;
-  const hex = ensureColorHash(color);
 
   return (
     <PrefRow {...row}>
       <ValueButton className="PreferencesMenu__Row__Color" onClick={onClick}>
         <ColorSwatch color={color} />
-        {hex}
+        {color ? ensureColorHash(color) : 'Unset'}
       </ValueButton>
     </PrefRow>
   );
 };
 
-export const ColorSwatch = (props: { color: Color }) => (
+export const ColorSwatch = (props: { color: Color | null }) => (
   <span
     className="PreferencesMenu__Row__Swatch"
-    style={{ backgroundColor: ensureColorHash(props.color) }}
+    style={{
+      backgroundColor: props.color ? ensureColorHash(props.color) : undefined,
+    }}
   />
 );
 

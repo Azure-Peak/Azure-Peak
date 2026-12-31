@@ -1,20 +1,16 @@
+import { LabeledListLikeTooltip } from 'pm/components';
 import {
   type ConstantData,
+  type ConstantEstateRegion,
   type ConstantPoliticalFaction,
   useConstantPrefs,
 } from 'pm/constant_data';
-import { useState } from 'react';
+import { NavButton } from 'pm/shell/NavButton';
+import { type PropsWithChildren, type ReactNode, useState } from 'react';
 import { useBackendStrict } from 'tgui/backend';
 import { LoadingScreen } from 'tgui/interfaces/common/LoadingScreen';
-import {
-  Box,
-  Button,
-  Icon,
-  NoticeBox,
-  Section,
-  Stack,
-  Tabs,
-} from 'tgui-core/components';
+import { Box, Button, Icon, NoticeBox, Section } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 import type { PoliticsData } from '../data';
 
 const factionLabel = (faction: ConstantPoliticalFaction) =>
@@ -33,29 +29,73 @@ const ESTATE_HELP =
 
 const LANDLESS = 'landless';
 
-const HelpButton = (props: { text: string }) => (
-  <Button
-    color="transparent"
-    icon="circle-question-o"
-    tooltipPosition="bottom-end"
-    tooltip={props.text}
-  />
-);
-
 export const SubtabPolitics = () => {
   const [constantData] = useConstantPrefs();
   if (!constantData) {
     return <LoadingScreen label="Loading Politics..." />;
   }
   return (
-    <Stack vertical fill>
-      <Stack.Item>
-        <FactionSection constantData={constantData} />
-      </Stack.Item>
-      <Stack.Item grow basis={0} style={{ minHeight: 0 }}>
-        <EstateSection constantData={constantData} />
-      </Stack.Item>
-    </Stack>
+    <Box className="PreferencesMenu__Politics">
+      <FactionSection constantData={constantData} />
+      <EstateSection constantData={constantData} />
+    </Box>
+  );
+};
+
+type PoliticsCardProps = PropsWithChildren<{
+  title: string;
+  help: string;
+  buttons: ReactNode;
+  list: ReactNode;
+  horizontal?: boolean;
+}>;
+
+const PoliticsCard = (props: PoliticsCardProps) => {
+  const { title, help, buttons, list, horizontal, children } = props;
+
+  return (
+    <Section
+      fill
+      title={
+        <LabeledListLikeTooltip tooltip={help}>{title}</LabeledListLikeTooltip>
+      }
+      buttons={buttons}
+    >
+      <Box
+        className={classes([
+          'PreferencesMenu__Politics__Card',
+          horizontal && 'PreferencesMenu__Politics__Card--horizontal',
+        ])}
+      >
+        <Box className="PreferencesMenu__Politics__List">{list}</Box>
+        <Box className="PreferencesMenu__Politics__Detail">{children}</Box>
+      </Box>
+    </Section>
+  );
+};
+
+type PoliticsOptionProps = {
+  name: string;
+  color?: string;
+  viewing: boolean;
+  held: boolean;
+  onView: () => void;
+};
+
+const PoliticsOption = (props: PoliticsOptionProps) => {
+  const { name, color, viewing, held, onView } = props;
+
+  return (
+    <NavButton variant="rail" selected={viewing} onClick={onView}>
+      {color ? (
+        <span
+          className="PreferencesMenu__Class__Pip"
+          style={{ backgroundColor: color }}
+        />
+      ) : null}
+      {name}
+      {held ? <Icon name="check" /> : null}
+    </NavButton>
   );
 };
 
@@ -70,14 +110,23 @@ const FactionSection = (props: { constantData: ConstantData }) => {
   const heldBarred = !!held?.psydonite_only && !data.psydonite;
 
   return (
-    <Section
+    <PoliticsCard
+      horizontal
       title="Political Faction"
+      help={FACTION_HELP}
       buttons={
         <>
-          <HelpButton text={FACTION_HELP} />
+          <Button
+            icon="book"
+            style={faction.has_wiki ? undefined : { visibility: 'hidden' }}
+            onClick={() => act('open_faction_wiki', { faction_id: faction.id })}
+          >
+            Wiki
+          </Button>
           <Button
             disabled={selected || barred}
-            color="justNotTransparent"
+            width="150px"
+            textAlign="center"
             tooltip={barred ? 'Only Psydonites can join.' : undefined}
             onClick={() =>
               act('set_political_faction', { faction_id: faction.id })
@@ -87,57 +136,25 @@ const FactionSection = (props: { constantData: ConstantData }) => {
           </Button>
         </>
       }
+      list={factions.map((f) => (
+        <PoliticsOption
+          key={f.id}
+          name={f.name}
+          color={f.color}
+          viewing={f.id === faction.id}
+          held={f.id === data.political_faction}
+          onView={() => setViewing(f.id)}
+        />
+      ))}
     >
       {heldBarred ? (
         <NoticeBox danger>
           {held?.name} only takes Psydonites. You will be Neutral.
         </NoticeBox>
       ) : null}
-      <Stack>
-        {factions.map((f) => (
-          <Stack.Item grow basis={0} key={f.id}>
-            <Button
-              fluid
-              textAlign="center"
-              selected={f.id === viewing}
-              onClick={() => setViewing(f.id)}
-            >
-              <Box
-                inline
-                mr={1}
-                style={{
-                  width: '0.7em',
-                  height: '0.7em',
-                  backgroundColor: f.color,
-                  border: '1px solid rgba(0, 0, 0, 0.6)',
-                }}
-              />
-              {f.name}
-              {f.id === data.political_faction ? (
-                <Icon name="check" ml={1} />
-              ) : null}
-            </Button>
-          </Stack.Item>
-        ))}
-      </Stack>
-      <Box mt={1}>
-        <Stack align="center">
-          <Stack.Item grow bold fontSize={1.1}>
-            {factionLabel(faction)}
-          </Stack.Item>
-          {faction.has_wiki ? (
-            <Stack.Item>
-              <Button
-                icon="book"
-                onClick={() =>
-                  act('open_faction_wiki', { faction_id: faction.id })
-                }
-              >
-                Wiki
-              </Button>
-            </Stack.Item>
-          ) : null}
-        </Stack>
+      <Box bold fontSize={1.1}>
+        {factionLabel(faction)}
+      </Box>
         {faction.motto ? (
           <Box italic mt={0.5}>
             &quot;{faction.motto}&quot;
@@ -161,25 +178,9 @@ const FactionSection = (props: { constantData: ConstantData }) => {
             Always held by the {englishList(faction.forced_by)}.
           </Box>
         ) : null}
-      </Box>
-    </Section>
+    </PoliticsCard>
   );
 };
-
-const EstateTab = (props: {
-  id: string;
-  name: string;
-  viewing: string;
-  held: string;
-  onView: (id: string) => void;
-}) => (
-  <Tabs.Tab
-    selected={props.viewing === props.id}
-    onClick={() => props.onView(props.id)}
-    leftSlot={props.name}
-    rightSlot={<Icon name={props.held === props.id ? 'check' : ''} />}
-  />
-);
 
 const EstateSection = (props: { constantData: ConstantData }) => {
   const { act, data } = useBackendStrict<PoliticsData>();
@@ -210,84 +211,62 @@ const EstateSection = (props: { constantData: ConstantData }) => {
   const viewingId = landless ? LANDLESS : found?.region.id;
   const selected = viewingId === data.estate_region;
 
+  const options = (regions: ConstantEstateRegion[]) =>
+    regions.map((region) => (
+      <PoliticsOption
+        key={region.id}
+        name={region.name}
+        viewing={region.id === viewingId}
+        held={region.id === data.estate_region}
+        onView={() => setViewing(region.id)}
+      />
+    ));
+
   return (
-    <Stack fill>
-      <Stack.Item width="16em">
-        <Section
-          fill
-          scrollable
-          title="Estate"
-          buttons={<HelpButton text={ESTATE_HELP} />}
+    <PoliticsCard
+      title="Estate"
+      help={ESTATE_HELP}
+      buttons={
+        <Button
+          disabled={selected || !viewingId}
+          width="150px"
+          textAlign="center"
+          onClick={() => act('set_estate_region', { region_id: viewingId })}
         >
-          <Tabs vertical mt={0} mb={1}>
-            <EstateTab
-              id={LANDLESS}
-              name="Landless"
-              viewing={viewing}
-              held={data.estate_region}
-              onView={setViewing}
-            />
-          </Tabs>
+          {selected ? 'Already Selected' : 'Select This Estate'}
+        </Button>
+      }
+      list={
+        <>
+          <PoliticsOption
+            name="Landless"
+            viewing={landless}
+            held={data.estate_region === LANDLESS}
+            onView={() => setViewing(LANDLESS)}
+          />
           {routes.map((route) => (
-            <Box key={route.name} mb={1}>
+            <Box key={route.name} mt={1}>
               <Box bold>{route.name}</Box>
               {route.subroutes.map((sub) => (
-                <Box key={sub.name} ml={1} mt={0.5}>
+                <Box key={sub.name}>
                   <Box color="label">{sub.name}</Box>
-                  <Tabs vertical mt={0}>
-                    {sub.regions.map((region) => (
-                      <EstateTab
-                        key={region.id}
-                        id={region.id}
-                        name={region.name}
-                        viewing={viewing}
-                        held={data.estate_region}
-                        onView={setViewing}
-                      />
-                    ))}
-                  </Tabs>
+                  {options(sub.regions)}
                 </Box>
               ))}
             </Box>
           ))}
           {realms.length ? (
-            <Box mb={1}>
+            <Box mt={1}>
               <Box bold>Foreign</Box>
-              <Tabs vertical mt={0.5} ml={1}>
-                {realms.map((region) => (
-                  <EstateTab
-                    key={region.id}
-                    id={region.id}
-                    name={region.name}
-                    viewing={viewing}
-                    held={data.estate_region}
-                    onView={setViewing}
-                  />
-                ))}
-              </Tabs>
+              {options(realms)}
             </Box>
           ) : null}
-        </Section>
-      </Stack.Item>
-      <Stack.Item grow basis={0}>
-        <Section
-          fill
-          scrollable
-          title={landless ? 'Landless' : found?.region.name}
-          buttons={
-            viewingId ? (
-              <Button
-                disabled={selected}
-                color="justNotTransparent"
-                onClick={() =>
-                  act('set_estate_region', { region_id: viewingId })
-                }
-              >
-                {selected ? 'Already Selected' : 'Select This Estate'}
-              </Button>
-            ) : null
-          }
-        >
+        </>
+      }
+    >
+      <Box bold fontSize={1.1}>
+        {landless ? 'Landless' : found?.region.name}
+      </Box>
           {landless ? (
             <Box>
               Landless nobles only receive noble income and gain noble
@@ -330,8 +309,6 @@ const EstateSection = (props: { constantData: ConstantData }) => {
               ) : null}
             </>
           ) : null}
-        </Section>
-      </Stack.Item>
-    </Stack>
+    </PoliticsCard>
   );
 };
