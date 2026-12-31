@@ -397,3 +397,21 @@
 		return
 	log_game("DUNGEON PARLEY: [dungeon.name] ended by [instigator ? key_name(instigator) : "time or damage to a boss"].")
 	announce(span_userdanger("No more parleying! Time to fight!"))
+
+/datum/challenge_vote/dungeon
+	voter_label = "people in dungeon"
+	var/datum/dungeon/dungeon
+
+/datum/challenge_vote/dungeon/New(datum/dungeon/dungeon)
+	src.dungeon = dungeon
+	return ..()
+
+/datum/challenge_vote/dungeon/Destroy()
+	. = ..()
+	dungeon = null
+
+/datum/challenge_vote/dungeon/get_voters()
+	return dungeon.get_players()
+
+/datum/challenge_vote/dungeon/can_summon()
+	return dungeon.can_challenge()

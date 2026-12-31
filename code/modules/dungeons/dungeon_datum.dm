@@ -64,6 +64,7 @@
 	var/recommended_size
 	var/clear_count = 0
 	var/datum/dungeon_challenge/challenge
+	var/datum/challenge_vote/dungeon/challenge_vote
 	var/list/spawned_refs = list()
 	var/list/claimed_spawn_turfs = list()
 	var/queued_mobs = 0
@@ -137,6 +138,7 @@
 	if(!arrived_mob.client || arrived_mob.stat == DEAD)
 		return
 	challenge?.enlist(arrived_mob)
+	challenge_vote?.invite(arrived_mob)
 	if(!active)
 		activate()
 
@@ -515,6 +517,7 @@
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
 		return
 	boss_fight_active = TRUE
+	challenge_vote?.finish()
 	release_boss()
 	INVOKE_ASYNC(src, PROC_REF(scale_boss_fight))
 	if(!challenge)
@@ -527,6 +530,9 @@
 	return boss && boss.stat != DEAD && !boss.key
 
 /datum/dungeon/proc/offer_challenge(mob/living/user, obj/structure/trigger)
+	if(challenge_vote)
+		to_chat(user, span_warning("A vote for a greater challenge is underway."))
+		return DUNGEON_TRIGGER_BLOCKED
 	if(challenge?.polling)
 		to_chat(user, span_warning("[trigger] seems stuck."))
 		return DUNGEON_TRIGGER_BLOCKED
@@ -535,13 +541,20 @@
 		return DUNGEON_TRIGGER_BLOCKED
 	if(!can_challenge())
 		return DUNGEON_TRIGGER_PROCEED
-	var/accepted = tgui_alert(user, "You pull at the [trigger.name]... DO YOU WISH TO SUMMON A GREATER CHALLENGE?", name, list("Yes", "No")) == "Yes"
-	if(QDELETED(trigger) || !user.Adjacent(trigger) || !can_challenge())
+	var/accepted = tgui_alert(user, "You pull at the [trigger.name]... DO YOU WISH TO CALL A VOTE FOR A GREATER CHALLENGE (PVP)?", name, list("Yes", "No")) == "Yes"
+	if(QDELETED(trigger) || !user.Adjacent(trigger) || challenge_vote || !can_challenge())
 		return DUNGEON_TRIGGER_BLOCKED
 	if(!accepted)
 		return DUNGEON_TRIGGER_PROCEED
+	if(!hold_challenge_vote(user) || QDELETED(trigger) || !can_challenge())
+		return DUNGEON_TRIGGER_BLOCKED
 	challenge = new /datum/dungeon_challenge(src)
 	return DUNGEON_TRIGGER_CHALLENGED
+
+/datum/dungeon/proc/hold_challenge_vote(mob/living/user)
+	challenge_vote = new(src)
+	. = challenge_vote.hold(user)
+	challenge_vote = null
 
 /datum/dungeon/proc/evict()
 	challenge?.end()
