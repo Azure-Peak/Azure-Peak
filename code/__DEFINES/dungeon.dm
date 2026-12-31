@@ -70,6 +70,9 @@
 #define DUNGEON_PARLEY_MEET_RANGE NOTORIOUS_BOUNTY_ENGAGE_RANGE
 #define GHOST_BOSS_KILL_LINE "You may kill them. Do not remove them from the round or do unnecessary damage beyond what an NPC would do."
 #define GHOST_BOSS_RULES_LINE GHOST_BOSS_KILL_LINE + " You may choose to follow escalation rules - or not, and you may attack immediately if you wish. Though, if the party wishes to talk a bit, you are encouraged to do so."
+#define DUNGEON_BOSS_INTRO_NAME_STYLE "color: #b01414; text-shadow: none; -dm-text-outline: 1px black"
+#define DUNGEON_BOSS_INTRO_CLASS_STYLE "color: #c9a45c; text-shadow: none; -dm-text-outline: 1px black"
+#define DUNGEON_BOSS_INTRO_EXTRA_STYLE "font-family: Pterra; font-size: 14px; color: #d8d0c0; text-shadow: none; -dm-text-outline: 1px black"
 #define DUNGEON_BOSS_OUTLINE "dungeon_boss_outline"
 #define DUNGEON_BOSS_OUTLINE_COLOR "#ffee00"
 #define DUNGEON_LEVER_OUTLINE "dungeon_lever_outline"

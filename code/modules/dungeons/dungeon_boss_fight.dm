@@ -159,15 +159,15 @@
 	if(state != DUNGEON_STATE_OCCUPIED || !boss_fight_active || !main_boss || main_boss.stat == DEAD)
 		return
 	var/title = get_boss_title(main_boss)
-	var/list/lines = list(capitalize(main_boss.real_name || main_boss.name))
+	var/list/lines = list("<span style='[DUNGEON_BOSS_INTRO_NAME_STYLE]'>[capitalize(main_boss.real_name || main_boss.name)]</span>")
 	if(title)
-		lines += "<span style='font-size: 50%'>[title]</span>"
+		lines += "<span style='[DUNGEON_BOSS_INTRO_CLASS_STYLE]'>[title]</span>"
 	for(var/datum/weakref/living_ref as anything in living_bosses)
 		var/mob/living/other = living_ref.resolve()
 		if(!other || other == main_boss || other.stat == DEAD)
 			continue
 		title = get_boss_title(other)
-		lines += "<span style='font-size: 40%'>[capitalize(other.real_name || other.name)][title ? ", [title]" : ""]</span>"
+		lines += "<span style='[DUNGEON_BOSS_INTRO_EXTRA_STYLE]'>[capitalize(other.real_name || other.name)][title ? ", [title]" : ""]</span>"
 	var/text = lines.Join("<br>")
 	for(var/mob/living/player as anything in get_players())
 		if(!is_boss(player))
