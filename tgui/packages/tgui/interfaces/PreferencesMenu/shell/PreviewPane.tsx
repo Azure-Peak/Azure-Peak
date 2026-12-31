@@ -76,6 +76,7 @@ export const PreviewPane = () => {
               {constantData ? (
                 <Dropdown
                   fluid
+                  noChevron
                   selected={preview_background}
                   options={constantData.preview_backgrounds}
                   onSelected={(bg) => act('set_preview_background', { bg })}

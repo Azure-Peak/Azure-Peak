@@ -95,7 +95,6 @@ export const SubtabIdentityCardInfo = () => {
   return (
     <Section title="Info">
       <PrefRow.Pick
-        className="PreferencesMenu__Row--required"
         label="Race"
         tooltip="SELECT THIS FIRST! Selecting race will reset all visual features and some gameplay options."
         value={[
@@ -568,7 +567,7 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
         onClick={() => setPopupId('Virtue', { id })}
         extra={
           virtue.tricost > 0 ? (
-            <Box inline textColor="var(--pm-cost)">
+            <Box inline textColor="var(--pm-row-text)">
               {virtue.tricost} TRI
             </Box>
           ) : null

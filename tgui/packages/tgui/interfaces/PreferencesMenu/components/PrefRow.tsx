@@ -10,7 +10,6 @@ import {
   Box,
   Button,
   Dropdown as CoreDropdown,
-  Icon,
   Slider as CoreSlider,
   Input,
 } from 'tgui-core/components';
@@ -154,6 +153,7 @@ const Dropdown = (props: DropdownProps) => {
     <PrefRow {...row}>
       <CoreDropdown
         fluid
+        noChevron
         options={options}
         selected={selected}
         onSelected={onSelected}
@@ -208,7 +208,6 @@ const PickRow = (props: PickProps) => {
           {value}
           {warning ? ' (!)' : null}
         </span>
-        <Icon name="angle-right" />
       </ValueButton>
     </PrefRow>
   );
@@ -305,10 +304,7 @@ const Field = (props: FieldProps) => {
         />
       ) : (
         <ValueButton
-          className={classes([
-            'PreferencesMenu__Row__Field',
-            !current && 'PreferencesMenu__Row__Field--empty',
-          ])}
+          className="PreferencesMenu__Row__Field"
           title={current}
           onClick={() => {
             cancelled.current = false;

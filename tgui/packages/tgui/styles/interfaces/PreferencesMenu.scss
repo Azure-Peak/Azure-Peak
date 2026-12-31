@@ -17,10 +17,6 @@
     color: var(#{$color}-light);
   }
 
-  .PreferencesMenu__Row__Label {
-    color: var(#{$color}-light);
-  }
-
   .Button {
     background-color: var(#{$color}-fill, var(#{$color})) !important;
     border-color: var(#{$color}-fill-border, var(#{$color}-light)) !important;
@@ -189,11 +185,11 @@
     border: 0;
     background: none !important;
     box-shadow: none;
-    color: var(--color-label);
+    color: var(--pm-link);
     line-height: 24px;
 
     &:hover {
-      color: var(--color-text);
+      color: var(--pm-link-hover);
       text-decoration: underline;
     }
 
@@ -206,10 +202,20 @@
     --pm-row-label: 112px;
   }
 
+  &__Hint {
+    border-bottom: 2px dotted var(--pm-hint-underline);
+  }
+
+  .Section__title:not(:hover) .PreferencesMenu__Hint,
+  &__Row:not(:hover) .PreferencesMenu__Hint {
+    border-bottom-color: transparent;
+  }
+
   &__PreviewPane {
     .Dropdown__control {
       border: 0 !important;
       background: none !important;
+      color: var(--pm-link) !important;
 
       &:hover .Dropdown__selected-text {
         text-decoration: underline;
@@ -764,16 +770,17 @@
     width: 100%;
     height: 20px;
     margin: 0;
-    padding: 0 6px 0 0;
+    padding: 0;
     border: 0;
     background: none;
-    color: var(--color-text);
+    color: var(--pm-link);
     font: inherit;
     line-height: 20px;
     text-align: left;
     cursor: var(--cursor-pointer);
 
-    &:hover > span {
+    &:hover {
+      color: var(--pm-link-hover);
       text-decoration: underline;
     }
 
@@ -782,11 +789,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-    }
-
-    > .Icon {
-      color: var(--color-label);
-      font-size: 11px;
     }
 
     &__Panel {
@@ -1277,7 +1279,9 @@
     min-height: 24px;
 
     &__Label {
-      color: var(--color-label);
+      color: var(--pm-row-text);
+      font-weight: bold;
+      font-synthesis: weight;
       line-height: 1.3;
     }
 
@@ -1301,8 +1305,13 @@
         height: 20px;
         border: 0 !important;
         background: none !important;
+        color: var(--pm-link) !important;
         line-height: 20px;
         font-size: inherit;
+
+        &:hover {
+          color: var(--pm-link-hover) !important;
+        }
 
         &:hover .Dropdown__selected-text {
           text-decoration: underline;
@@ -1343,7 +1352,12 @@
       .Button:not([style*='background-color']) {
         border-color: transparent !important;
         background: none !important;
+        color: var(--pm-link);
         outline: none;
+
+        &:hover {
+          color: var(--pm-link-hover);
+        }
       }
     }
 
@@ -1354,7 +1368,7 @@
       border: 0;
       border-bottom: 1px solid transparent;
       background: none;
-      color: var(--color-text);
+      color: var(--pm-link);
       font: inherit;
       line-height: 1.3;
       text-align: left;
@@ -1362,13 +1376,13 @@
 
       &:hover {
         border-bottom-color: currentColor;
+        color: var(--pm-link-hover);
       }
     }
 
     &__Choice {
       flex: 1 1 0;
       border-bottom: 0;
-      color: var(--color-label);
       text-underline-offset: 4px;
 
       &:hover {
@@ -1376,25 +1390,19 @@
       }
 
       &--selected {
-        color: var(--pm-strong);
-        text-decoration: underline var(--section-title-color);
+        color: var(--pm-link-hover);
+        text-decoration: underline;
       }
     }
 
     &__Pick {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      overflow: hidden;
       min-width: 0;
-
-      span {
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
+      text-overflow: ellipsis;
+      white-space: nowrap;
 
       &--warning {
-        color: var(--color-bad);
+        color: var(--pm-warning);
       }
     }
 
@@ -1417,7 +1425,7 @@
     &__Entry {
       overflow: hidden;
       min-width: 0;
-      color: var(--color-text);
+      color: var(--pm-row-text);
       text-overflow: ellipsis;
       white-space: nowrap;
     }
@@ -1434,12 +1442,7 @@
       padding-left: 16px;
     }
 
-    &--required .PreferencesMenu__Row__Label {
-      color: var(--pm-required);
-    }
-
     &.PreferencesMenu__PatronSelection {
-      .PreferencesMenu__Row__Label,
       .PreferencesMenu__Row__Button {
         color: var(--color-faith-used-light);
       }
@@ -1447,13 +1450,8 @@
 
     &__Field {
       overflow: hidden;
-      border-bottom: 1px dotted var(--pm-hint-underline);
       text-overflow: ellipsis;
       white-space: nowrap;
-
-      &--empty {
-        color: var(--color-label);
-      }
     }
   }
 
@@ -1514,6 +1512,10 @@
   --pm-nav-selected-text: var(--color-white);
   --pm-strong: var(--color-white);
   --pm-required: var(--color-yellow);
+  --pm-row-text: var(--color-text);
+  --pm-link: #eda04a;
+  --pm-link-hover: var(--color-white);
+  --pm-warning: var(--color-bad);
   --pm-cost: var(--color-white);
   --pm-hint-underline: rgba(255, 255, 255, 0.8);
   --pm-swatch-border: #fff;
@@ -1551,6 +1553,33 @@
       'faith-geneism': var(--p-ink-soft),
     )
   );
+}
+
+.theme-parchment:root {
+  --pm-row-text: #2e2010;
+  --pm-link: #8e1712;
+  --pm-link-hover: #120a02;
+  --pm-warning: #6b4200;
+}
+
+.theme-parchment-vellum:root {
+  --pm-row-text: #3a2a14;
+  --pm-link: #a3201a;
+  --pm-link-hover: #120a02;
+  --pm-warning: #7d5200;
+}
+
+.theme-parchment-leatherbound:root {
+  --pm-row-text: #cfc4ab;
+  --pm-link: #eda04a;
+  --pm-link-hover: #fff3d8;
+}
+
+.theme-parchment-classic-black:root {
+  --pm-row-text: #a89391;
+  --pm-link: #bf5750;
+  --pm-link-hover: #eac0b9;
+  --pm-warning: #c2952f;
 }
 
 // These define the cs-colors for each theme supported, add new entries with new

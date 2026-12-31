@@ -15,13 +15,7 @@ export const LabeledListLikeTooltip = (props: LabeledListLikeTooltipProps) => {
 
   return (
     <Tooltip content={tooltip} position={tooltipPosition}>
-      <Box
-        {...boxProps}
-        as="span"
-        style={{
-          borderBottom: '2px dotted var(--pm-hint-underline)',
-        }}
-      >
+      <Box {...boxProps} as="span" className="PreferencesMenu__Hint">
         {children}
       </Box>
     </Tooltip>

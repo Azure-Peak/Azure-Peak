@@ -1,5 +1,5 @@
 import { type ComponentRef, useRef, useState } from 'react';
-import { Box, Floating, Icon, Input } from 'tgui-core/components';
+import { Box, Floating, Input } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 
 const UNGROUPED = 'Other';
@@ -139,7 +139,6 @@ export const SearchPicker = (props: SearchPickerProps) => {
         className="PreferencesMenu__SearchPicker"
       >
         <span>{selected}</span>
-        <Icon name="magnifying-glass" />
       </button>
     </Floating>
   );
