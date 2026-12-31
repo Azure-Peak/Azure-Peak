@@ -1,11 +1,16 @@
 import { type KeyboardEvent, useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Window } from 'tgui/layouts';
-import { Autofocus, Box, Button, Section, Stack } from 'tgui-core/components';
+import { Autofocus, Button } from 'tgui-core/components';
 import { isEscape, KEY } from 'tgui-core/keys';
-import type { BooleanLike } from 'tgui-core/react';
+import { type BooleanLike, classes } from 'tgui-core/react';
 
-import { Loader } from './common/Loader';
+import {
+  PROMPT_BUTTONS,
+  PROMPT_FRAME,
+  Prompt,
+  PromptMessage,
+  promptMessageHeight,
+} from './common/Prompt';
 
 type Data = {
   autofocus: BooleanLike;
@@ -22,6 +27,15 @@ enum DIRECTION {
   Decrement = -1,
 }
 
+function textWidth(text: string) {
+  const context = document.createElement('canvas').getContext('2d');
+  if (!context) {
+    return 0;
+  }
+  context.font = '15px Lora, serif';
+  return context.measureText(text).width;
+}
+
 export function AlertModal() {
   const { act, data } = useBackend<Data>();
   const {
@@ -33,37 +47,20 @@ export function AlertModal() {
     title,
   } = data;
 
-  // Stolen wholesale from fontcode
-  function textWidth(text: string, font: string, fontsize: number) {
-    // default font height is 12 in tgui
-    font = `${fontsize}x ${font}`;
-    const c = document.createElement('canvas');
-    const ctx = c.getContext('2d') as CanvasRenderingContext2D;
-    ctx.font = font;
-    return ctx.measureText(text).width;
-  }
-
   const [selected, setSelected] = useState(0);
 
   const windowWidth = 345 + (buttons.length > 2 ? 55 : 0);
 
-  // very accurate estimate of padding for each num of buttons
-  const paddingMagicNumber = 67 / buttons.length + 23;
-
-  // At least one of the buttons has a long text message
   const isVerbose = buttons.some(
     (button) =>
-      textWidth(button, '', large_buttons ? 14 : 12) > // 14 is the larger font size for large buttons
-      windowWidth / buttons.length - paddingMagicNumber,
+      textWidth(large_buttons ? button.toUpperCase() : button) >
+      (windowWidth - 24) / buttons.length - 36,
   );
-  const largeSpacing = isVerbose && large_buttons ? 20 : 15;
 
-  // Dynamically sets window dimensions
   const windowHeight =
-    140 +
-    (isVerbose ? largeSpacing * buttons.length : 0) +
-    (message.length > 30 ? Math.ceil(message.length / 4) : 0) +
-    (message.length && large_buttons ? 5 : 0);
+    PROMPT_FRAME +
+    Math.max(promptMessageHeight(message, windowWidth), 44) +
+    (isVerbose ? 36 * buttons.length + 8 : PROMPT_BUTTONS);
 
   /** Changes button selection, etc */
   function keyDownHandler(event: KeyboardEvent<HTMLDivElement>) {
@@ -97,103 +94,55 @@ export function AlertModal() {
   }
 
   return (
-    <Window height={windowHeight} title={title} width={windowWidth}>
-      {!!timeout && <Loader value={timeout} />}
-      <Window.Content onKeyDown={keyDownHandler}>
-        <Section fill>
-          <Stack fill vertical>
-            <Stack.Item m={1} grow>
-              <Box color="label" overflow="hidden">
-                {message}
-              </Box>
-            </Stack.Item>
-            <Stack.Item grow>
-              {!!autofocus && <Autofocus />}
-              {isVerbose ? (
-                <VerticalButtons selected={selected} />
-              ) : (
-                <HorizontalButtons selected={selected} />
-              )}
-            </Stack.Item>
-          </Stack>
-        </Section>
-      </Window.Content>
-    </Window>
+    <Prompt
+      title={title}
+      width={windowWidth}
+      height={windowHeight}
+      timeout={timeout}
+      onKeyDown={keyDownHandler}
+    >
+      <PromptMessage>{message}</PromptMessage>
+      {!!autofocus && <Autofocus />}
+      <Choices selected={selected} column={isVerbose} />
+    </Prompt>
   );
 }
 
-type ButtonDisplayProps = {
+type ChoicesProps = {
   selected: number;
+  column: boolean;
 };
 
 /**
  * Displays a list of buttons ordered by user prefs.
  */
-function HorizontalButtons(props: ButtonDisplayProps) {
+function Choices(props: ChoicesProps) {
   const { act, data } = useBackend<Data>();
   const { buttons = [], large_buttons, swapped_buttons } = data;
-  const { selected } = props;
-
-  return (
-    <Stack fill justify="space-around" reverse={!swapped_buttons}>
-      {buttons.map((button, index) => (
-        <Stack.Item grow={large_buttons ? 1 : undefined} key={index}>
-          <Button
-            fluid={!!large_buttons}
-            minWidth={5}
-            onClick={() => act('choose', { choice: button })}
-            overflowX="hidden"
-            px={2}
-            py={large_buttons ? 0.5 : 0}
-            selected={selected === index}
-            textAlign="center"
-          >
-            {!large_buttons ? button : button.toUpperCase()}
-          </Button>
-        </Stack.Item>
-      ))}
-    </Stack>
-  );
-}
-
-/**
- * Technically the parent handles more than 2 buttons, but you
- * should just be using a list input in that case.
- */
-function VerticalButtons(props: ButtonDisplayProps) {
-  const { act, data } = useBackend<Data>();
-  const { buttons = [], large_buttons, swapped_buttons } = data;
-  const { selected } = props;
-
-  return (
-    <Stack
-      align="center"
-      fill
-      justify="space-around"
-      reverse={!swapped_buttons}
-      vertical
+  const { selected, column } = props;
+  const choices = buttons.map((button, index) => (
+    <Button
+      key={index}
+      fluid={column || !!large_buttons}
+      minWidth={7}
+      onClick={() => act('choose', { choice: button })}
+      px={2}
+      py={large_buttons ? 0.25 : 0}
+      selected={selected === index}
+      textAlign="center"
     >
-      {buttons.map((button, index) => (
-        <Stack.Item
-          grow
-          width={large_buttons ? '100%' : undefined}
-          key={index}
-          m={0}
-        >
-          <Button
-            fluid
-            minWidth={20}
-            onClick={() => act('choose', { choice: button })}
-            overflowX="hidden"
-            px={2}
-            py={large_buttons ? 0.5 : 0}
-            selected={selected === index}
-            textAlign="center"
-          >
-            {!large_buttons ? button : button.toUpperCase()}
-          </Button>
-        </Stack.Item>
-      ))}
-    </Stack>
+      {!large_buttons ? button : button.toUpperCase()}
+    </Button>
+  ));
+
+  return (
+    <div
+      className={classes([
+        'Prompt__Choices',
+        column && 'Prompt__Choices--column',
+      ])}
+    >
+      {swapped_buttons ? choices : choices.reverse()}
+    </div>
   );
 }

@@ -1,0 +1,112 @@
+@use './PreferencesMenu/Mixins' as *;
+
+.Prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 8px;
+  color: var(--p-ink);
+  font-family: var(--p-font-family);
+  font-size: var(--p-font-body);
+
+  &__Message {
+    display: flex;
+    flex: 0 1 auto;
+    gap: 8px;
+    justify-content: space-between;
+    min-height: 34px;
+    padding: 6px 12px;
+    overflow-y: auto;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+
+    > :first-child {
+      flex: 1;
+      min-width: 0;
+    }
+
+    > .Button {
+      flex: none;
+      align-self: flex-start;
+      margin: 0;
+      border-color: transparent !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--p-ink-soft);
+    }
+  }
+
+  &__Fill {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  &__Foot {
+    flex: none;
+    margin-top: auto;
+  }
+
+  &__Choices {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    justify-content: space-around;
+    margin-top: auto;
+
+    &--column {
+      flex-direction: column;
+    }
+
+    .Button {
+      margin: 0;
+    }
+
+    .Button--selected:not(.Button--color--transparent) {
+      @include raised;
+      outline: 1px solid var(--pm-link);
+      outline-offset: 1px;
+      color: var(--pm-link) !important;
+    }
+  }
+
+  .Input,
+  .TextArea {
+    background: var(--pm-sheet) !important;
+  }
+
+  &__Search {
+    flex: none;
+  }
+
+  &__List .Section__content {
+    padding: 0;
+  }
+
+  &__List .Button {
+    line-height: 24px;
+    transition: none;
+    animation: none;
+  }
+
+  &__List .Button,
+  &__List .Button__content {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .input-button__submit,
+  .input-button__cancel {
+    @include raised;
+    min-width: 104px;
+    color: var(--p-ink) !important;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+  }
+}
+
+.Window:has(.Prompt) .AlertModal__LoaderProgress {
+  background-color: var(--pm-link);
+}

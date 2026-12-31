@@ -1,15 +1,19 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Window } from 'tgui/layouts';
-import { Box, Section, Stack, TextArea } from 'tgui-core/components';
+import { TextArea } from 'tgui-core/components';
 import { isEscape, KEY } from 'tgui-core/keys';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { InputButtons } from './common/InputButtons';
-import { Loader } from './common/Loader';
+import {
+  PROMPT_BUTTONS,
+  PROMPT_FRAME,
+  Prompt,
+  PromptMessage,
+  promptMessageHeight,
+} from './common/Prompt';
 
 type TextInputData = {
-  large_buttons: boolean;
   max_length: number;
   message: string;
   multiline: boolean;
@@ -33,7 +37,6 @@ export const removeAllSkiplines = (toSanitize: string) => {
 export const TextInputModal = () => {
   const { act, data } = useBackend<TextInputData>();
   const {
-    large_buttons,
     max_length,
     message = '',
     multiline,
@@ -59,18 +62,15 @@ export const TextInputModal = () => {
   };
 
   const visualMultiline = multiline || input.length >= 30;
-  // Dynamically changes the window height based on the message.
-  const dynamicHeight = message.length > 30 ? (message.length / 40) * 18 : 18;
-
-  let windowHeight =
-    135 +
-    dynamicHeight +
-    (visualMultiline ? 75 : 0) +
-    (message.length && large_buttons ? 5 : 0);
-  if (bigmodal) windowHeight = 425; // Override and just make a big modal for FT / OOC Notes
-  let windowWidth = bigmodal ? 530 : 325;
-  if (width) windowWidth = width;
-  if (height) windowHeight = height;
+  const windowWidth = width || (bigmodal ? 530 : 325);
+  const windowHeight =
+    height ||
+    (bigmodal
+      ? 425
+      : PROMPT_FRAME +
+        promptMessageHeight(message, windowWidth) +
+        (visualMultiline ? 110 : 36) +
+        PROMPT_BUTTONS);
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.key === KEY.Enter && (!visualMultiline || !event.shiftKey)) {
@@ -81,34 +81,31 @@ export const TextInputModal = () => {
     }
   }
   return (
-    <Window title={title} width={windowWidth} height={windowHeight}>
-      {timeout && <Loader value={timeout} />}
-      <Window.Content onKeyDown={handleKeyDown}>
-        <Section fill>
-          <Stack fill vertical>
-            <Stack.Item>
-              <Box color="label">{message}</Box>
-            </Stack.Item>
-            <Stack.Item grow>
-              <TextArea
-                autoFocus
-                autoSelect
-                fluid
-                userMarkup={{ u: '_', i: '|', b: '+' }}
-                height={multiline || input.length >= 30 ? '100%' : '1.8rem'}
-                maxLength={max_length}
-                onEscape={() => act('cancel')}
-                onChange={onType}
-                placeholder="Type something..."
-                value={input}
-              />
-            </Stack.Item>
-            <Stack.Item>
-              <InputButtons input={input} message={`${input.length}`} />
-            </Stack.Item>
-          </Stack>
-        </Section>
-      </Window.Content>
-    </Window>
+    <Prompt
+      title={title}
+      width={windowWidth}
+      height={windowHeight}
+      timeout={timeout}
+      onKeyDown={handleKeyDown}
+    >
+      <PromptMessage>{message}</PromptMessage>
+      <div className="Prompt__Fill">
+        <TextArea
+          autoFocus
+          autoSelect
+          fluid
+          userMarkup={{ u: '_', i: '|', b: '+' }}
+          height={visualMultiline ? '100%' : '1.8rem'}
+          maxLength={max_length}
+          onEscape={() => act('cancel')}
+          onChange={onType}
+          placeholder="Type something..."
+          value={input}
+        />
+      </div>
+      <div className="Prompt__Foot">
+        <InputButtons input={input} message={`${input.length}`} />
+      </div>
+    </Prompt>
   );
 };

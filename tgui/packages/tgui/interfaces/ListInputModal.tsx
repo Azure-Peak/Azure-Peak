@@ -1,30 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
 import { focusWindow } from 'tgui/focus';
-import { Window } from 'tgui/layouts';
-import {
-  Autofocus,
-  Button,
-  Input,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { Autofocus, Button, Input, Section } from 'tgui-core/components';
 import { globalEvents } from 'tgui-core/events';
 import { KEY } from 'tgui-core/keys';
 
 import { InputButtons } from './common/InputButtons';
-import { Loader } from './common/Loader';
+import { Prompt, PromptMessage, promptMessageHeight } from './common/Prompt';
 
 type ListInputData = {
   init_value: string;
   items: string[];
   descriptions?: Record<string, string>;
-  large_buttons: boolean;
   message: string;
   timeout: number;
   title: string;
 };
 
+const WINDOW_WIDTH = 400;
 const TYPEAHEAD_RESET_MS = 1000;
 
 export const ListInputModal = () => {
@@ -34,7 +27,6 @@ export const ListInputModal = () => {
     descriptions,
     message = '',
     init_value,
-    large_buttons,
     timeout,
     title,
   } = data;
@@ -127,9 +119,7 @@ export const ListInputModal = () => {
   const filteredItems = items.filter((item) =>
     item?.toLowerCase().includes(searchQuery.toLowerCase()),
   );
-  // Dynamically changes the window height based on the message.
-  const windowHeight =
-    340 + Math.ceil(message.length / 3) + (large_buttons ? 5 : 0);
+  const windowHeight = 320 + promptMessageHeight(message, WINDOW_WIDTH);
 
   function handleKeyDown<T>(event: React.KeyboardEvent<T>) {
     const key = event.key;
@@ -164,54 +154,41 @@ export const ListInputModal = () => {
   }
 
   return (
-    <Window title={title} width={400} height={windowHeight}>
-      {timeout && <Loader value={timeout} />}
-      <Window.Content
-        onKeyDown={(event) => {
-          handleKeyDown(event);
-        }}
-      >
-        <Section
-          buttons={
-            <Button
-              compact
-              color="transparent"
-              icon="question-circle"
-              tooltip="Type to jump to an item. Repeat a letter to cycle. Press Ctrl+F or click the search bar to filter."
-              tooltipPosition="left"
-            />
-          }
-          className="ListInput__Section"
-          fill
-          title={message}
-        >
-          <Stack fill vertical>
-            <Stack.Item grow>
-              <ListDisplay
-                descriptions={descriptions}
-                filteredItems={filteredItems}
-                onClick={onClick}
-                selected={selected}
-              />
-            </Stack.Item>
-            <Input
-              fluid
-              expensive
-              onEnter={() => {
-                act('submit', { entry: filteredItems[selected] });
-              }}
-              onChange={onSearch}
-              placeholder="Search... (Ctrl+F)"
-              ref={searchInput}
-              value={searchQuery}
-            />
-            <Stack.Item>
-              <InputButtons input={filteredItems[selected]} />
-            </Stack.Item>
-          </Stack>
-        </Section>
-      </Window.Content>
-    </Window>
+    <Prompt
+      title={title}
+      width={WINDOW_WIDTH}
+      height={windowHeight}
+      timeout={timeout}
+      onKeyDown={handleKeyDown}
+    >
+      <PromptMessage help="Type to jump to an item. Repeat a letter to cycle. Press Ctrl+F or click the search bar to filter.">
+        {message}
+      </PromptMessage>
+      <div className="Prompt__Fill Prompt__List">
+        <ListDisplay
+          descriptions={descriptions}
+          filteredItems={filteredItems}
+          onClick={onClick}
+          selected={selected}
+        />
+      </div>
+      <div className="Prompt__Search">
+        <Input
+          fluid
+          expensive
+          onEnter={() => {
+            act('submit', { entry: filteredItems[selected] });
+          }}
+          onChange={onSearch}
+          placeholder="Search... (Ctrl+F)"
+          ref={searchInput}
+          value={searchQuery}
+        />
+      </div>
+      <div className="Prompt__Foot">
+        <InputButtons input={filteredItems[selected]} />
+      </div>
+    </Prompt>
   );
 };
 
@@ -231,32 +208,28 @@ const ListDisplay = (props: ListDisplayProps) => {
   return (
     <Section fill scrollable>
       <Autofocus />
-      {filteredItems.map((item, index) => {
-        const tooltip = descriptions?.[item] || null;
-        return (
-          <Button
-            className="candystripe"
-            color="transparent"
-            fluid
-            id={`${index}`}
-            key={index}
-            onClick={() => onClick(index)}
-            onDoubleClick={(event) => {
-              event.preventDefault();
-              act('submit', { entry: filteredItems[selected] });
-            }}
-            selected={index === selected}
-            style={{
-              animation: 'none',
-              transition: 'none',
-            }}
-            tooltip={tooltip}
-            tooltipPosition="bottom"
-          >
-            {item.replace(/^\w/, (c) => c.toUpperCase())}
-          </Button>
-        );
-      })}
+      <div className="Parchment__Pick">
+        {filteredItems.map((item, index) => {
+          const tooltip = descriptions?.[item] || null;
+          return (
+            <Button
+              fluid
+              id={`${index}`}
+              key={index}
+              onClick={() => onClick(index)}
+              onDoubleClick={(event) => {
+                event.preventDefault();
+                act('submit', { entry: filteredItems[selected] });
+              }}
+              selected={index === selected}
+              tooltip={tooltip}
+              tooltipPosition="bottom"
+            >
+              {item.replace(/^\w/, (c) => c.toUpperCase())}
+            </Button>
+          );
+        })}
+      </div>
     </Section>
   );
 };

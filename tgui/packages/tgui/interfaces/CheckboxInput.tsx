@@ -1,20 +1,12 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Window } from 'tgui/layouts';
-import {
-  Button,
-  Icon,
-  Input,
-  NoticeBox,
-  Section,
-  Stack,
-  Table,
-  Tooltip,
-} from 'tgui-core/components';
+import { Button, Input, Section } from 'tgui-core/components';
 import { createSearch, decodeHtmlEntities } from 'tgui-core/string';
 
 import { InputButtons } from './common/InputButtons';
-import { Loader } from './common/Loader';
+import { Prompt, PromptMessage, promptMessageHeight } from './common/Prompt';
+
+const WINDOW_WIDTH = 425;
 
 type Data = {
   items: string[];
@@ -52,57 +44,50 @@ export const CheckboxInput = () => {
   };
 
   return (
-    <Window title={title} width={425} height={300}>
-      {!!timeout && <Loader value={timeout} />}
-      <Window.Content>
-        <Stack fill vertical g={0}>
-          <Stack.Item>
-            <NoticeBox info textAlign="center">
-              {decodeHtmlEntities(message)}{' '}
-              {min_checked > 0 && ` (Min: ${min_checked})`}
-              {max_checked < 50 && ` (Max: ${max_checked})`}
-            </NoticeBox>
-          </Stack.Item>
-          <Stack.Item grow>
-            <Section fill scrollable>
-              <Table>
-                {toDisplay.map((item, index) => (
-                  <Table.Row className="candystripe" key={index}>
-                    <Table.Cell>
-                      <Button.Checkbox
-                        checked={selections.includes(item)}
-                        disabled={
-                          selections.length >= max_checked &&
-                          !selections.includes(item)
-                        }
-                        fluid
-                        onClick={() => selectItem(item)}
-                      >
-                        {item}
-                      </Button.Checkbox>
-                    </Table.Cell>
-                  </Table.Row>
-                ))}
-              </Table>
-            </Section>
-          </Stack.Item>
-          <Stack m={1}>
-            <Stack.Item>
-              <Tooltip content="Search" position="bottom">
-                <Icon name="search" mt={0.5} />
-              </Tooltip>
-            </Stack.Item>
-            <Stack.Item grow>
-              <Input fluid value={searchQuery} onChange={setSearchQuery} />
-            </Stack.Item>
-          </Stack>
-          <Stack.Item>
-            <Section>
-              <InputButtons input={selections} />
-            </Section>
-          </Stack.Item>
-        </Stack>
-      </Window.Content>
-    </Window>
+    <Prompt
+      title={title}
+      width={WINDOW_WIDTH}
+      height={280 + promptMessageHeight(message, WINDOW_WIDTH)}
+      timeout={timeout}
+    >
+      <PromptMessage>
+        {decodeHtmlEntities(message)}
+        {min_checked > 0 && ` (Min: ${min_checked})`}
+        {max_checked < 50 && ` (Max: ${max_checked})`}
+      </PromptMessage>
+      <div className="Prompt__Fill Prompt__List">
+        <Section fill scrollable>
+          <div className="Parchment__Pick">
+            {toDisplay.map((item, index) => {
+              const checked = selections.includes(item);
+              return (
+                <Button.Checkbox
+                  key={index}
+                  color="default"
+                  checked={checked}
+                  selected={checked}
+                  disabled={selections.length >= max_checked && !checked}
+                  fluid
+                  onClick={() => selectItem(item)}
+                >
+                  {item}
+                </Button.Checkbox>
+              );
+            })}
+          </div>
+        </Section>
+      </div>
+      <div className="Prompt__Search">
+        <Input
+          fluid
+          placeholder="Search..."
+          value={searchQuery}
+          onChange={setSearchQuery}
+        />
+      </div>
+      <div className="Prompt__Foot">
+        <InputButtons input={selections} />
+      </div>
+    </Prompt>
   );
 };
