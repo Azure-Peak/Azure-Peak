@@ -13,6 +13,18 @@
     border-radius: 3px;
     background: var(--pm-panel);
 
+    &::after {
+      content: '';
+      flex: 0 1 150px;
+      min-height: 0;
+      margin: auto 0 4px;
+      background: var(--color-label);
+      -webkit-mask: var(--pm-marginalia) center bottom / contain no-repeat;
+      mask: var(--pm-marginalia) center bottom / contain no-repeat;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
     .PreferencesMenu__Nav--link {
       color: var(--pm-link);
       font-size: 12px;

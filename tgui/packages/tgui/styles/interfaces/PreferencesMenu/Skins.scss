@@ -2,6 +2,8 @@
 
 :root {
   --pm-grain: url('~tgui/assets/stone_grain.png');
+  --pm-marginalia: linear-gradient(transparent, transparent);
+  --pm-frame: var(--pm-gilt);
   --pm-sprite-light: 1.5;
   --pm-gilt-light: #f6e3a6;
   --pm-gilt: #c0913e;
@@ -82,6 +84,8 @@
 }
 
 .theme-parchment:root {
+  --pm-marginalia: url('~tgui/assets/character_setup/ornaments/cockatrice.png');
+  --pm-frame: var(--pm-gilt-dark);
   --pm-sprite-light: 1;
   --pm-gilt-light: #c99a45;
   --pm-gilt: #8a5f1f;
@@ -103,6 +107,8 @@
 }
 
 .theme-parchment-vellum:root {
+  --pm-marginalia: url('~tgui/assets/character_setup/ornaments/archer.png');
+  --pm-frame: var(--pm-gilt-dark);
   --pm-sprite-light: 1;
   --pm-gilt-light: #c99a45;
   --pm-gilt: #8a5f1f;
@@ -124,6 +130,8 @@
 }
 
 .theme-parchment-leatherbound:root {
+  --pm-grain: url('~tgui/assets/leather_grain.png');
+  --pm-marginalia: url('~tgui/assets/character_setup/ornaments/unicorn.png');
   --pm-row-text: #c9b88f;
   --pm-link: #cc8a4a;
   --pm-link-hover: #efdfb8;
@@ -139,6 +147,7 @@
 }
 
 .theme-parchment-classic-black:root {
+  --pm-marginalia: url('~tgui/assets/character_setup/ornaments/dragons.png');
   --pm-row-text: #a89391;
   --pm-link: #bf5750;
   --pm-link-hover: #eac0b9;

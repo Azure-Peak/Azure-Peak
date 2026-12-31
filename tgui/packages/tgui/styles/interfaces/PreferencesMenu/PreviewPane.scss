@@ -26,11 +26,24 @@
     border-radius: 3px;
 
     &__View {
+      position: relative;
+      box-sizing: border-box;
       width: 216px;
       height: 216px;
+      padding: 16px;
       box-shadow:
         0 0 0 1px var(--pm-edge),
         1px 1px 0 1px var(--pm-groove-light);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--pm-frame);
+        -webkit-mask-box-image: url('~tgui/assets/character_setup/ornaments/knotwork_frame.png')
+          48 / 16px round;
+        pointer-events: none;
+      }
     }
   }
 
