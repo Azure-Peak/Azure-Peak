@@ -42,4 +42,5 @@
 /datum/preferences/ui_assets(mob/user)
 	. = ..()
 	. += get_asset_datum(/datum/asset/json/preferences)
+	. += get_asset_datum(/datum/asset/json/loadout)
 	. += get_asset_datum(/datum/asset/simple/webworkers)

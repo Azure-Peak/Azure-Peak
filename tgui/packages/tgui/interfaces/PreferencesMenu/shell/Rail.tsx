@@ -7,6 +7,7 @@ import { NavButton } from './NavButton';
 export enum Subtab {
   IDENTITY = 'identity',
   VIRTUES = 'virtues',
+  LOADOUT = 'loadout',
   APPEARANCE = 'appearance',
   MARKINGS = 'markings',
   DESCRIPTORS = 'descriptors',
@@ -46,9 +47,7 @@ export const Rail = (props: RailProps) => {
       <Box className="PreferencesMenu__Rail__Group">Character</Box>
       {page('Sheet', Subtab.IDENTITY)}
       {page('Virtues & Vices', Subtab.VIRTUES)}
-      <NavButton variant="rail" onClick={() => act('open_loadout')}>
-        Loadout <Icon name="angle-right" />
-      </NavButton>
+      {page('Loadout', Subtab.LOADOUT)}
       <NavButton variant="rail" onClick={() => act('familiar_prefs')}>
         Familiar <Icon name="angle-right" />
       </NavButton>

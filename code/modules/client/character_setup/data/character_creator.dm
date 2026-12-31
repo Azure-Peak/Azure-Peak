@@ -9,6 +9,8 @@
 		data += ui_data_character_creator_classes(user)
 	data += ui_data_character_creator_descriptors(user)
 	data += ui_data_character_creator_identity(user)
+	if(LAZYACCESS(tgui_shared_states, "charactercreatorsubtab") == PREFERENCE_SUBTAB_LOADOUT)
+		data += ui_data_character_creator_loadout(user)
 	data += ui_data_character_creator_politics(user)
 	data += ui_data_character_creator_villain(user)
 

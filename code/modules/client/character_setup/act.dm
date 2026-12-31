@@ -3,6 +3,10 @@
 	if(.)
 		return
 
+	. = ui_act_character_creator_loadout(action, params, ui, state)
+	if(.)
+		return
+
 	// This is where we decide to update the UI and call ShowChoices to update it if we took any action
 	. = ui_act_all_pages(action, params, ui, state)
 	if(.)

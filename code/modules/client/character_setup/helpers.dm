@@ -53,7 +53,7 @@
 	user << browse(null, "window=capturekeypress")
 
 	for(var/datum/tgui/ui in user.tgui_open_uis)
-		if(istype(ui.src_object, /datum/loadout_menu) || istype(ui.src_object, /datum/formatting_help))
+		if(istype(ui.src_object, /datum/formatting_help))
 			ui.close()
 
 	migrant.hide_ui()

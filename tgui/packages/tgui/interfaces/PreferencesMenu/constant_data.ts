@@ -1,4 +1,5 @@
 import { atom, type ExtractAtomValue, useAtom } from 'jotai';
+import type { LoadoutItem } from 'pm/tabs/CharacterCreator/data';
 import type { BooleanLike } from 'tgui-core/react';
 import type { Path } from './data';
 
@@ -395,4 +396,10 @@ export function useConstantPrefs(): StateWithSetter<
   ExtractAtomValue<typeof constantDataAtom>
 > {
   return useAtom(constantDataAtom);
+}
+
+const loadoutItemsAtom = atom<LoadoutItem[] | undefined>(undefined);
+
+export function useLoadoutItems() {
+  return useAtom(loadoutItemsAtom);
 }

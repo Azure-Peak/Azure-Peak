@@ -147,3 +147,4 @@
 	// reset gameplay stuff
 	job_subprefs = list()
 	gear_list = list()
+	loadout_menu?.take_snapshot()

@@ -494,6 +494,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	for(var/item_name in gear_list)
 		if(!(item_name in GLOB.loadout_items_by_name))
 			gear_list -= item_name
+	loadout_menu?.take_snapshot()
 
 /datum/preferences/proc/load_loadout_library()
 	var/list/library = new /list(LOADOUT_LIBRARY_SIZE)
@@ -1026,6 +1027,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["nsfw_ooc_extra_img"], nsfw_ooc_extra_img)
 
 	WRITE_FILE(S["gear_list"], gear_list)
+	loadout_menu?.take_snapshot()
 
 	//Familiar Files
 	WRITE_FILE(S["familiar_names"] , familiar_prefs.familiar_names)

@@ -15,6 +15,52 @@ export type AllPagesData = {
   headshot_artist_link: string | null;
 };
 
+export type LoadoutData = {
+  loadout?: LoadoutState;
+};
+
+export type LoadoutChannel = 'primary' | 'detail' | 'altdetail';
+
+export type LoadoutItem = {
+  name: string;
+  desc: string;
+  category: string;
+  cost: number;
+  triumph_cost: number | null;
+  color_channels: LoadoutChannel[];
+  preview_layers:
+    | { icon: string; icon_state: string; color: string | null }[]
+    | null;
+  restricted: BooleanLike;
+};
+
+export type LoadoutPick = {
+  name: string;
+  color: Color | null;
+  detail_color: Color | null;
+  altdetail_color: Color | null;
+  custom_name: string | null;
+  custom_name_parsed: string | null;
+  custom_desc: string | null;
+  custom_desc_parsed: string | null;
+};
+
+export type LoadoutState = {
+  usable_restricted: string[];
+  max_points: number;
+  is_donator: BooleanLike;
+  triumph_discount: number;
+  donator_bonus: number;
+  can_revert: BooleanLike;
+  selected: LoadoutPick[];
+  total_cost: number;
+  total_triumph_cost: number;
+  effective_triumph_cost: number;
+  brush_color: Color | null;
+  can_undo: BooleanLike;
+  saved_loadouts: ({ name: string; count: number; cost: number } | null)[];
+};
+
 // --------------- AppearanceData ---------------
 export type AppearanceData = BodyData & FeaturesData & MarkingsData;
 
@@ -257,7 +303,6 @@ export type IdentityData = {
   favorite_cuisine: number; // bitflag
   favorite_dish: number; // bitflag
   favorite_drink: number; // bitflag
-
 
   virtue_origin: string;
   free_language: string;

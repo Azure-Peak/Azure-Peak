@@ -7,12 +7,18 @@ import { SubtabClass } from './CharacterCreator/subtabs/Class';
 import { SubtabDescriptors } from './CharacterCreator/subtabs/Descriptors';
 import { SubtabFlavorText } from './CharacterCreator/subtabs/FlavorText';
 import { SubtabIdentity } from './CharacterCreator/subtabs/Identity';
+import { SubtabLoadout } from './CharacterCreator/subtabs/Loadout';
 import { SubtabMarkings } from './CharacterCreator/subtabs/Markings';
 import { SubtabPolitics } from './CharacterCreator/subtabs/Politics';
 import { SubtabVillain } from './CharacterCreator/subtabs/Villains';
 import { SubtabVirtues } from './CharacterCreator/subtabs/Virtues';
 
-const FULL_WIDTH = [Subtab.CLASS, Subtab.FLAVOR_TEXT, Subtab.POLITICS];
+const FULL_WIDTH = [
+  Subtab.CLASS,
+  Subtab.FLAVOR_TEXT,
+  Subtab.LOADOUT,
+  Subtab.POLITICS,
+];
 
 export const CharacterCreator = () => {
   const [subtab, setSubtab] = useSharedState(
@@ -39,6 +45,8 @@ const CharacterCreatorSubtab = (props: { subtab: Subtab }) => {
       return <SubtabIdentity />;
     case Subtab.VIRTUES:
       return <SubtabVirtues />;
+    case Subtab.LOADOUT:
+      return <SubtabLoadout />;
     case Subtab.APPEARANCE:
       return <SubtabAppearance />;
     case Subtab.MARKINGS:
