@@ -127,6 +127,7 @@
     min-height: 0;
     padding: 8px;
     background: var(--pm-page) var(--pm-grain);
+    box-shadow: var(--pm-page-shade);
   }
 
   &__Body {

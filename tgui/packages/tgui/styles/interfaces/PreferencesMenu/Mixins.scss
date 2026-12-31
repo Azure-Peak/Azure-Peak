@@ -9,13 +9,8 @@
 @mixin raised {
   @include face;
   border-color: var(--pm-edge) !important;
-  box-shadow:
-    inset 1px 1px 0 var(--pm-groove-light),
-    inset 2px 2px 0 var(--pm-groove-light),
-    inset -1px -1px 0 var(--pm-groove-dark),
-    inset -2px -2px 0 var(--pm-groove-dark),
-    1px 2px 3px var(--pm-groove-dark) !important;
-  text-shadow: var(--pm-engraved);
+  box-shadow: var(--pm-raised) !important;
+  text-shadow: var(--pm-raised-text);
 }
 
 @mixin sunken {

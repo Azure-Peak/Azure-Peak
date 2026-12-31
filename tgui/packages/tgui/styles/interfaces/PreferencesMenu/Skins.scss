@@ -6,6 +6,13 @@
   --pm-gilt-light: #f6e3a6;
   --pm-gilt: #c0913e;
   --pm-gilt-dark: #8a6124;
+  --pm-raised:
+    inset 1px 1px 0 var(--pm-groove-light),
+    inset 2px 2px 0 var(--pm-groove-light),
+    inset -1px -1px 0 var(--pm-groove-dark),
+    inset -2px -2px 0 var(--pm-groove-dark), 1px 2px 3px var(--pm-groove-dark);
+  --pm-raised-text: var(--pm-engraved);
+  --pm-page-shade: none;
   --pm-row-label: 112px;
   --pm-panel: rgba(0, 0, 0, 0.25);
   --pm-page: transparent;
@@ -63,6 +70,15 @@
       'faith-geneism': var(--p-ink-soft),
     )
   );
+}
+
+.theme-parchment:root,
+.theme-parchment-vellum:root {
+  --pm-grain: url('~tgui/assets/parchment_grain.png');
+  --pm-raised:
+    inset 0 0 6px var(--pm-groove-dark), 0 1px 1px var(--pm-groove-dark);
+  --pm-raised-text: none;
+  --pm-page-shade: inset 0 0 46px rgba(90, 55, 15, 0.38);
 }
 
 .theme-parchment:root {
