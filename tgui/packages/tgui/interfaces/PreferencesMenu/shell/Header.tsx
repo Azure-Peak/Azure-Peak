@@ -3,7 +3,7 @@ import { TAB_CHARACTER, TAB_GAMESETTINGS, TAB_KEYBIND } from 'pm/constants';
 import type { AllPagesData } from 'pm/data';
 import { useBackendStrict } from 'tgui/backend';
 import { Box } from 'tgui-core/components';
-import { NavButton } from './NavButton';
+import { NavButton, NavStrip } from './NavButton';
 
 const TABS = [
   { name: 'Character', tab: TAB_CHARACTER, width: '4.9em' },
@@ -17,17 +17,19 @@ export const Header = () => {
 
   return (
     <Box className="PreferencesMenu__Header">
-      {TABS.map(({ name, tab, width }) => (
-        <NavButton
-          key={tab}
-          selected={current_tab === tab}
-          variant="tab"
-          width={width}
-          onClick={() => act('change_tab', { tab })}
-        >
-          {name}
-        </NavButton>
-      ))}
+      <NavStrip>
+        {TABS.map(({ name, tab, width }) => (
+          <NavButton
+            key={tab}
+            selected={current_tab === tab}
+            variant="tab"
+            width={width}
+            onClick={() => act('change_tab', { tab })}
+          >
+            {name}
+          </NavButton>
+        ))}
+      </NavStrip>
       <Box className="PreferencesMenu__Spacer" />
       {current_tab === TAB_KEYBIND ? null : <SaveUndo />}
     </Box>

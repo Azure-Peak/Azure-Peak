@@ -6,6 +6,13 @@
     border-bottom: 0;
   }
 
+  .TitleBar__title,
+  .Section__title,
+  .Section__titleText {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
   &::after {
     content: '';
     position: fixed;

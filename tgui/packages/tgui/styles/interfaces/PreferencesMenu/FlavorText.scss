@@ -8,11 +8,6 @@
       gap: 8px;
       height: 100%;
       min-height: 480px;
-
-      .PreferencesMenu__Nav--tab {
-        margin-right: 4px;
-        padding: 2px 8px;
-      }
     }
 
     &__Footer {
@@ -31,16 +26,28 @@
 
   &__TextEditor {
     display: flex;
+    @include sunken;
     flex: 1;
     flex-direction: column;
     gap: 6px;
     min-height: 300px;
+    padding: 1px 1px 6px;
+    border-radius: 3px;
+    background: var(--pm-panel);
+
+    > * {
+      margin: 0 7px;
+    }
 
     &__Header {
+      @include plate;
       display: flex;
       align-items: center;
       gap: 4px;
-      height: 24px;
+      height: 30px;
+      margin: 0;
+      padding: 0 4px 0 7px;
+      border-radius: 2px 2px 0 0;
 
       .Button,
       .Dropdown {
@@ -59,6 +66,9 @@
     }
 
     &__Warning {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       min-height: 4.05em;
       color: var(--color-label);
       font-style: italic;
@@ -80,8 +90,12 @@
       background: var(--pm-panel);
     }
 
+    .TextArea {
+      width: auto;
+    }
+
     &__Unsaved {
-      border-color: #f00 !important;
+      border-color: var(--color-bad) !important;
     }
   }
 }

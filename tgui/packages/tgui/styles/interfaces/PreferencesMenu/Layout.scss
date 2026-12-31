@@ -25,18 +25,91 @@
     height: 40px;
     gap: 6px;
 
+    .PreferencesMenu__Nav--tab {
+      flex: none;
+      font-size: 16px;
+    }
+
     .Button {
       min-width: 5.3em;
       margin: 0;
+      text-align: center;
     }
   }
 
   &__Footer {
     height: 30px;
-    gap: 18px;
     @include face;
     border-top: 1px solid var(--pm-edge);
     box-shadow: inset 0 1px 0 var(--pm-groove-light);
+
+    > .PreferencesMenu__Nav,
+    > .PreferencesMenu__Skins {
+      box-sizing: content-box;
+      padding: 0 10px;
+      line-height: 28px;
+
+      & + .PreferencesMenu__Nav,
+      & + .PreferencesMenu__Skins {
+        border-left: 1px solid var(--pm-groove-dark);
+        box-shadow: inset 1px 0 0 var(--pm-groove-light);
+      }
+    }
+
+    > .PreferencesMenu__Spacer + .PreferencesMenu__Nav {
+      border-left: 1px solid var(--pm-groove-dark);
+      box-shadow: inset 1px 0 0 var(--pm-groove-light);
+    }
+
+    > :first-child {
+      padding-left: 0;
+    }
+
+    > :last-child {
+      padding-right: 0;
+    }
+  }
+
+  &__Skins {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 116px;
+    color: var(--color-label);
+
+    &__Swatch {
+      flex: none;
+      box-sizing: border-box;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--color-label);
+      border-radius: 2px;
+      cursor: var(--cursor-pointer);
+
+      &--vellum {
+        background: #f5e9c9;
+      }
+
+      &--parchment {
+        background: #c6af7c;
+      }
+
+      &--leatherbound {
+        background: #5a432a;
+      }
+
+      &--classic_black {
+        background: #1a0b0b;
+      }
+
+      &:hover,
+      &--selected {
+        outline: 2px solid var(--pm-link);
+        outline-offset: 1px;
+      }
+    }
   }
 
   &__Spacer {

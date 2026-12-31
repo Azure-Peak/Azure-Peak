@@ -1,7 +1,7 @@
 import { atom, useAtom } from 'jotai';
 import { useConstantPrefs } from 'pm/constant_data';
 import { SubtabDescriptorsTextDescriptionsDownstream } from 'pm/downstream/tabs/CharacterCreator/subtabs/Descriptors';
-import { NavButton } from 'pm/shell/NavButton';
+import { NavButton, NavStrip } from 'pm/shell/NavButton';
 import { useState } from 'react';
 import { useBackendStrict } from 'tgui/backend';
 import { Box, Button, Dropdown, Section, Stack } from 'tgui-core/components';
@@ -111,7 +111,7 @@ export const SubtabFlavorText = () => {
       className="PreferencesMenu__Section__NoChildPadding PreferencesMenu__FlavorText"
     >
       <Box className="PreferencesMenu__FlavorText__Main">
-        <Box>
+        <NavStrip>
           {texts.map((text) => (
             <NavButton
               key={text.name}
@@ -136,7 +136,7 @@ export const SubtabFlavorText = () => {
           >
             {SECRETS}
           </NavButton>
-        </Box>
+        </NavStrip>
         {current ? (
           <TextEditor key={current.name} {...current} />
         ) : (

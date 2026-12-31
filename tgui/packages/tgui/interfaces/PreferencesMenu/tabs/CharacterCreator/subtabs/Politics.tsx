@@ -5,7 +5,7 @@ import {
   type ConstantPoliticalFaction,
   useConstantPrefs,
 } from 'pm/constant_data';
-import { NavButton } from 'pm/shell/NavButton';
+import { NavButton, NavStrip } from 'pm/shell/NavButton';
 import { type PropsWithChildren, type ReactNode, useState } from 'react';
 import { useBackendStrict } from 'tgui/backend';
 import { LoadingScreen } from 'tgui/interfaces/common/LoadingScreen';
@@ -67,7 +67,11 @@ const PoliticsCard = (props: PoliticsCardProps) => {
           horizontal && 'PreferencesMenu__Politics__Card--horizontal',
         ])}
       >
-        <Box className="PreferencesMenu__Politics__List">{list}</Box>
+        {horizontal ? (
+          <NavStrip>{list}</NavStrip>
+        ) : (
+          <Box className="PreferencesMenu__Politics__List">{list}</Box>
+        )}
         <Box className="PreferencesMenu__Politics__Detail">{children}</Box>
       </Box>
     </Section>
@@ -79,14 +83,20 @@ type PoliticsOptionProps = {
   color?: string;
   viewing: boolean;
   held: boolean;
+  variant?: 'tab' | 'rail';
   onView: () => void;
 };
 
 const PoliticsOption = (props: PoliticsOptionProps) => {
-  const { name, color, viewing, held, onView } = props;
+  const { name, color, viewing, held, variant = 'rail', onView } = props;
 
   return (
-    <NavButton variant="rail" selected={viewing} onClick={onView}>
+    <NavButton
+      accent={color}
+      variant={variant}
+      selected={viewing}
+      onClick={onView}
+    >
       {color ? (
         <span
           className="PreferencesMenu__Class__Pip"
@@ -153,6 +163,7 @@ const FactionSection = (props: { constantData: ConstantData }) => {
       list={factions.map((f) => (
         <PoliticsOption
           key={f.id}
+          variant="tab"
           name={f.name}
           color={f.color}
           viewing={f.id === faction.id}
@@ -172,7 +183,11 @@ const FactionSection = (props: { constantData: ConstantData }) => {
           &quot;{faction.motto}&quot;
         </Box>
       ) : null}
-      {faction.description ? <Box mt={0.5}>{faction.description}</Box> : null}
+      {faction.description ? (
+        <Box className="PreferencesMenu__Politics__Block">
+          {faction.description}
+        </Box>
+      ) : null}
       {faction.members ? (
         <DetailFact label="Members">{faction.members}</DetailFact>
       ) : null}
@@ -301,19 +316,21 @@ const EstateSection = (props: { constantData: ConstantData }) => {
             </DetailFact>
           ) : null}
           {found.region.parcels.length ? (
-            <Box mt={1} color="label">
+            <Box className="PreferencesMenu__Politics__Block" color="label">
               {found.raid
                 ? 'You get a random selection of goods mailed to you every dae through the HERMES from your estate.'
                 : 'You get a random selection of goods mailed to you through the HERMES from your estate.'}
             </Box>
           ) : null}
-          <Box mt={0.5} color="average">
+          <Box className="PreferencesMenu__Politics__Block" color="average">
             {found.raid
               ? `A raid on ${found.raid} will hold back estate income, and you will lose the parcel every dae it is not cleared.`
               : `Rent from foreign estates are handled by ${found.region.carrier} who remit it every other dae. Foreign Estates are immune to blockade, but the ATC will collect a third of the rent due to you as their fee for paying you by proxy. Each delivery carries the income, goods and gifts owed since the last.`}
           </Box>
           {found.region.description ? (
-            <Box mt={1}>{found.region.description}</Box>
+            <Box className="PreferencesMenu__Politics__Block">
+              {found.region.description}
+            </Box>
           ) : null}
         </>
       ) : null}
