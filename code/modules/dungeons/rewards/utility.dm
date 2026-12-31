@@ -502,7 +502,24 @@
 	resistance_flags = FIRE_PROOF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
-	COOLDOWN_DECLARE(regrow_cooldown)
+	var/meals_held = 1
+	var/max_bites
+	var/bites_left
+	var/regrow_timer
+	var/list/bites_eaten = list()
+
+/obj/item/reagent_containers/food/snacks/artifact/Initialize(mapload)
+	. = ..()
+	max_bites = bitesize * meals_held
+	bites_left = max_bites
+
+/obj/item/reagent_containers/food/snacks/artifact/examine(mob/user)
+	. = ..()
+	. += span_info("It has [bites_left] of [max_bites] bites left.")
+
+/obj/item/reagent_containers/food/snacks/artifact/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("It regrows a bite every [DisplayTimeText(ENDLESS_FOOD_BITE_DELAY)].")
 
 /obj/item/reagent_containers/food/snacks/artifact/ComponentInitialize()
 	. = ..()
@@ -515,19 +532,31 @@
 	return
 
 /obj/item/reagent_containers/food/snacks/artifact/attack(mob/living/M, mob/living/user, def_zone)
-	if(!COOLDOWN_FINISHED(src, regrow_cooldown))
+	if(!bites_left && user.used_intent.type != INTENT_HARM && !user.cmode)
+		to_chat(user, span_warning("[src] has not regrown yet."))
 		return FALSE
 	return ..()
 
 /obj/item/reagent_containers/food/snacks/artifact/On_Consume(mob/living/eater)
-	var/finished = bitecount >= bitesize
-	if(finished)
-		for(var/reagent_type in list_reagents)
-			reagents.add_reagent(reagent_type, list_reagents[reagent_type], tastes.Copy())
+	reagents.clear_reagents()
+	for(var/reagent_type in list_reagents)
+		reagents.add_reagent(reagent_type, list_reagents[reagent_type], tastes.Copy())
+	var/datum/weakref/eater_ref = WEAKREF(eater)
+	bites_eaten[eater_ref]++
+	bitecount = bites_eaten[eater_ref]
 	..()
-	if(finished)
-		bitecount = 0
-		COOLDOWN_START(src, regrow_cooldown, ENDLESS_FOOD_REGROW_DELAY)
+	if(bitecount >= bitesize)
+		bites_eaten -= eater_ref
+	bitecount = 0
+	bites_left = max(bites_left - 1, 0)
+	if(!regrow_timer)
+		regrow_timer = addtimer(CALLBACK(src, PROC_REF(regrow_bite)), ENDLESS_FOOD_BITE_DELAY, TIMER_STOPPABLE)
+
+/obj/item/reagent_containers/food/snacks/artifact/proc/regrow_bite()
+	regrow_timer = null
+	bites_left++
+	if(bites_left < max_bites)
+		regrow_timer = addtimer(CALLBACK(src, PROC_REF(regrow_bite)), ENDLESS_FOOD_BITE_DELAY, TIMER_STOPPABLE)
 
 /obj/item/reagent_containers/food/snacks/artifact/squyres_delight
 	name = "endless squyre's delight"
@@ -557,7 +586,7 @@
 
 /obj/item/reagent_containers/food/snacks/artifact/onigiri_kai
 	name = "Onigiri Kai"
-	desc = "Unlike the original Onigiri. This one is edible."
+	desc = "Unlike the original, this one is an infinite edible riceball."
 	artifact_glow = ARTIFACT_GLOW_SILVER
 	icon = 'modular/Neu_Food/icons/cooked/cooked_rice.dmi'
 	icon_state = "rice"
@@ -565,6 +594,97 @@
 	tastes = list("rice" = 1)
 	bitesize = 4
 	eat_effect = /datum/status_effect/buff/mealbuff
+
+/obj/item/reagent_containers/food/snacks/artifact/great_ham
+	name = "Great Haunch of Ham"
+	desc = "This seemingly infinite haunch of smoked ham will sate the hunger of anyone who eat it. How delicious!"
+	artifact_glow = ARTIFACT_GLOW_ORANGE
+	icon = 'modular/Neu_Food/icons/cooked/cooked_meat.dmi'
+	icon_state = "ham_s6"
+	dish_type = DISH_MEAT
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_MEAL_AND_HALF)
+	tastes = list("smoky hog" = 1)
+	w_class = WEIGHT_CLASS_NORMAL
+	bitesize = 6
+	meals_held = 2
+	eat_effect = /datum/status_effect/buff/greatmealbuff
+
+/obj/item/reagent_containers/food/snacks/artifact/cheese_wheel
+	name = "Ancyent Cheese Wheel"
+	desc = "An aged cheese wheel that is likely over century old, and yet, it seems to never, ever, deplete."
+	artifact_glow = ARTIFACT_GLOW_YELLOW
+	icon = 'modular/Neu_Food/icons/others/dairy.dmi'
+	icon_state = "blue_cheese"
+	cuisine = CUISINE_OTAVAIS|CUISINE_NORTHERN|CUISINE_ETRUSCAN
+	dish_type = DISH_DAIRY
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_FULL_MEAL)
+	tastes = list("cheese" = 1)
+	w_class = WEIGHT_CLASS_NORMAL
+	bitesize = 5
+	meals_held = 2
+	eat_effect = /datum/status_effect/buff/snackbuff
+
+/obj/item/reagent_containers/food/snacks/artifact/hardtack
+	name = "Squire Errant's Sustenance"
+	desc = "A stack of hardtack that whenever you divide, seems to regrow over and over and over. It is enough to feed an armee."
+	artifact_glow = ARTIFACT_GLOW_GREY
+	icon = 'modular/Neu_Food/icons/cooked/cooked_baked.dmi'
+	icon_state = "tack6"
+	cuisine = CUISINE_NORTH_IMPERIAL|CUISINE_NORTHERN
+	dish_type = DISH_BREAD
+	faretype = FARE_POOR
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_HALF_MEAL)
+	tastes = list("spelt" = 1)
+	w_class = WEIGHT_CLASS_TINY
+	bitesize = 6
+	meals_held = 4
+
+/obj/item/reagent_containers/food/snacks/artifact/frybird_bucket
+	name = "Kouken's Frybird Bucket"
+	desc = "Also known as \"karaage\", this is a Kazengunese style of frybird with crispy, thin skin made with potato flour, invented back in the dae of the Celestial Empire. This is a sign of Astrata's favor upon the nobles of Kazengun, for letting them eat such a delicious food. This bucket seems to be infinite. It is considered a sacred artifact."
+	artifact_glow = ARTIFACT_GLOW_GOLD
+	artifact_tag = ARTIFACT_TAG_SACRED
+	portable = FALSE
+	icon = 'modular/Neu_Food/icons/cooked/cooked_meat_meal.dmi'
+	icon_state = "frybirdbucket"
+	cuisine = CUISINE_SOUTHEASTERN
+	dish_type = DISH_POULTRY
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_MEAL_AND_QUARTER)
+	tastes = list("frybird" = 1)
+	w_class = WEIGHT_CLASS_NORMAL
+	bitesize = 4
+	meals_held = 3
+	eat_effect = /datum/status_effect/buff/mealbuff
+
+/obj/item/reagent_containers/food/snacks/artifact/dragees
+	name = "Infinite Dragees"
+	desc = "These candies never seems to end..."
+	artifact_glow = ARTIFACT_GLOW_TEAL
+	icon = 'modular/Neu_Food/icons/others/sweet.dmi'
+	icon_state = "dragee3"
+	cuisine = CUISINE_OTAVAIS
+	dish_type = DISH_SWEET|DISH_MEAT
+	faretype = FARE_LAVISH
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_QUARTER_MEAL)
+	tastes = list("nutty sugariness" = 1)
+	w_class = WEIGHT_CLASS_TINY
+	bitesize = 3
+	eat_effect = /datum/status_effect/buff/sweet
+
+/obj/item/reagent_containers/food/snacks/artifact/chocolate
+	name = "Abundant Chocolate"
+	desc = "This chocolate bar never seems to end..."
+	artifact_glow = ARTIFACT_GLOW_PURPLE
+	icon = 'modular/Neu_Food/icons/others/sweet.dmi'
+	icon_state = "chocolate"
+	cuisine = CUISINE_OTAVAIS
+	dish_type = DISH_SWEET|DISH_DAIRY
+	faretype = FARE_LAVISH
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_HALF_MEAL)
+	tastes = list("sugary richness" = 1)
+	w_class = WEIGHT_CLASS_TINY
+	bitesize = 4
+	eat_effect = /datum/status_effect/buff/sweet
 
 /obj/item/flashlight/flare/torch/lantern/artifact
 	name = "undying lamptern"
