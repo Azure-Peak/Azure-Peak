@@ -1,6 +1,7 @@
 /datum/preferences/proc/ui_data_character_creator_classes(mob/user)
 	var/list/data = list(
 		"joblessrole" = joblessrole,
+		"joblessrole_options" = list(RETURNTOLOBBY, BERANDOMJOB),
 		"classes" = list()
 	)
 

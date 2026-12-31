@@ -3,11 +3,12 @@
 
 	switch(action)
 		if("select_joblessrole")
-			switch(joblessrole)
-				if(RETURNTOLOBBY)
-					joblessrole = BERANDOMJOB
-				if(BERANDOMJOB)
-					joblessrole = RETURNTOLOBBY
+			var/new_role = params["value"]
+			if(isnull(new_role))
+				new_role = joblessrole == RETURNTOLOBBY ? BERANDOMJOB : RETURNTOLOBBY
+			if(new_role == joblessrole || !(new_role in list(RETURNTOLOBBY, BERANDOMJOB)))
+				return CHARACTER_ACT_DATA_UPDATE
+			joblessrole = new_role
 			verbose_pref_log_change(user, "notice", "If Role Unavailable", joblessrole == RETURNTOLOBBY ? "Get Random Job" : "Return To Lobby", joblessrole == BERANDOMJOB ? "Get Random Job" : "Return To Lobby")
 			return CHARACTER_ACT_DATA_UPDATE
 		if("set_job_preference")

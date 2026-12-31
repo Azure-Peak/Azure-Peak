@@ -96,6 +96,7 @@ export type Marking = {
 // --------------- ClassData ---------------
 export type ClassData = {
   joblessrole: string;
+  joblessrole_options: string[];
   classes: Class[];
 };
 
