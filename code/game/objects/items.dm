@@ -295,6 +295,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	/// A lazylist to store inhands data.
 	var/list/onprop
 	var/list/adopted_onmob_props
+	var/look_icon_state
 	var/look_name_text
 	var/look_desc_text
 	var/d_type = "blunt"
@@ -400,7 +401,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	if(ismob(loc))
 		if(altgripped)
 			if(gripsprite)
-				icon_state = "[initial(icon_state)]1"
+				icon_state = "[get_base_icon_state()]1"
 				var/datum/component/decal/blood/B = GetComponent(/datum/component/decal/blood)
 				if(B)
 					B.remove()
@@ -414,7 +415,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			return
 		if(wielded)
 			if(gripsprite)
-				icon_state = "[initial(icon_state)]1"
+				icon_state = "[get_base_icon_state()]1"
 				var/datum/component/decal/blood/B = GetComponent(/datum/component/decal/blood)
 				if(B)
 					B.remove()
@@ -428,7 +429,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 			return
 		if(gripsprite)
 			if(!override_state)
-				icon_state = initial(icon_state)
+				icon_state = get_base_icon_state()
 			else
 				icon_state = "[override_state]"
 			var/datum/component/decal/blood/B = GetComponent(/datum/component/decal/blood)

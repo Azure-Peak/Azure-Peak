@@ -1,5 +1,0 @@
-author: "Potatocrip"
-delete-after: True
-changes:
-  - bugfix: "Vital Essence from the Hemophage vice now metabolizes properly"
-  - bugfix: "Hemophage vice restricts species and overrides traits as intended"

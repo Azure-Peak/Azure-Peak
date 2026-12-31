@@ -5,9 +5,10 @@ import type {
   LoadoutPick,
   LoadoutState,
 } from 'pm/tabs/CharacterCreator/data';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useBackendStrict } from 'tgui/backend';
-import { Button, TextArea } from 'tgui-core/components';
+import { APMarkdownRichTextInput } from 'tgui/components';
+import { Button } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 
 const CHANNELS: {
@@ -111,6 +112,12 @@ const ItemEditor = (props: ItemEditorProps) => {
   const { slot, pick, channels, brushLoaded } = props;
   const { act } = useBackendStrict();
   const [preview, setPreview] = useState(false);
+  const savedDesc = pick?.custom_desc ?? '';
+  const [desc, setDesc] = useState(savedDesc);
+
+  useEffect(() => {
+    setDesc(savedDesc);
+  }, [savedDesc]);
 
   if (!pick) {
     return (
@@ -121,7 +128,7 @@ const ItemEditor = (props: ItemEditorProps) => {
   }
   const { name } = pick;
   const commitDesc = (custom_desc: string) => {
-    if (custom_desc !== (pick.custom_desc ?? '')) {
+    if (custom_desc !== savedDesc) {
       act('loadout_set_custom_desc', { slot, name, custom_desc });
     }
   };
@@ -202,12 +209,11 @@ const ItemEditor = (props: ItemEditorProps) => {
           dangerouslySetInnerHTML={{ __html: pick.custom_desc_parsed ?? '' }}
         />
       ) : (
-        <TextArea
-          fluid
-          dontUseTabForIndent
+        <APMarkdownRichTextInput
           maxLength={1024}
           placeholder="Custom description..."
-          value={pick.custom_desc ?? ''}
+          value={desc}
+          onChange={setDesc}
           onBlur={commitDesc}
         />
       )}

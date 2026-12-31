@@ -27,6 +27,10 @@
     opacity: 0.6;
   }
 
+  .APMRT .ProseMirror {
+    padding-right: 34px;
+  }
+
   .Button[style*='background-color'],
   .ProgressBar {
     border-color: var(--pm-edge) !important;
@@ -36,18 +40,17 @@
   }
 
   .Input,
-  .TextArea {
+  .TextArea,
+  .ProseMirror {
     outline: none !important;
     box-shadow:
       inset 1px 1px 3px var(--pm-groove-dark),
       1px 1px 0 var(--pm-groove-light) !important;
 
-    &:not(.PreferencesMenu__TextEditor__Unsaved) {
-      border: 1px solid var(--pm-edge) !important;
+    border: 1px solid var(--pm-edge) !important;
 
-      &:focus-within {
-        border-color: var(--pm-link) !important;
-      }
+    &:focus-within {
+      border-color: var(--pm-link) !important;
     }
   }
 }

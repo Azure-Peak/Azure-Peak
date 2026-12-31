@@ -5,8 +5,9 @@ import { LabeledListLikeTooltip } from 'pm/components';
 import type { AllPagesData } from 'pm/tabs/CharacterCreator/data';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useBackendStrict, useSharedState } from 'tgui/backend';
+import { APMarkdownRichTextInput } from 'tgui/components';
 import { gameDataAtom } from 'tgui/events/store';
-import { Box, Button, TextArea } from 'tgui-core/components';
+import { Box, Button } from 'tgui-core/components';
 
 type Drafts = Record<string, string>;
 
@@ -136,14 +137,12 @@ export const TextEditor = (props: TextEditorProps) => {
           Submit
         </Button>
       </Box>
-      <TextArea
+      <APMarkdownRichTextInput
         key={`${sharedStatePreview}-${loaded_slot}`}
-        fluid
         maxLength={maxLength}
         placeholder={warning}
         value={draft}
         className={unsaved ? 'PreferencesMenu__TextEditor__Unsaved' : undefined}
-        userMarkup={{ t: '|', b: '**', i: '*', '6': '^' }}
         onChange={(val) => setDraft(sharedStatePreview, val)}
       />
       {showPreview ? (

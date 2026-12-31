@@ -773,7 +773,7 @@
 
 /datum/loadout_item/donator/stinketh
 	name = "Donator Kit - Silver Shashka"
-	path = /obj/item/enchantingkit/stinketh_shashka
+	path = /obj/item/enchantingkit/weapon/stinketh_shashka
 	ckeywhitelist = list("stinkethstonketh")
 
 /datum/loadout_item/donator/stinketh/pike
@@ -1561,3 +1561,18 @@
 	name = "Donator Item - Stately Coat"
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	ckeywhitelist = list("teoti")
+
+/datum/loadout_item/donator/wazkatana
+	name = "Donator Kit - Shogyō Mujō"
+	path = /obj/item/enchantingkit/wazkatana
+	ckeywhitelist = list("limetease", "koruu")
+
+/datum/loadout_item/donator/limekatana
+	name = "Donator Kit - Sureiyā"
+	path = /obj/item/enchantingkit/limekatana
+	ckeywhitelist = list("limetease", "koruu")
+
+/datum/loadout_item/donator/limerobes
+	name = "Donator Clothing - Yukata"
+	path = /obj/item/clothing/cloak/eastcloak2/limerobes
+	ckeywhitelist = list("limetease", "koruu")

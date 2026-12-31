@@ -865,18 +865,18 @@
 		duration = new_dur
 	return ..()
 
-/atom/movable/screen/alert/status_effect/debuff/markedstepcd
-	name = "Marked Step Cooldown"
+/atom/movable/screen/alert/status_effect/debuff/jukecd
+	name = "Juke Cooldown"
 	desc = "I must wait. This hurts the joints, you know."
 	icon_state = "cd_markedstep"
 	icon = 'icons/mob/screen_alert_combat.dmi'
 
-/datum/status_effect/debuff/markedstepcd
+/datum/status_effect/debuff/jukecd
 	id = "markedstepcd"
-	alert_type = /atom/movable/screen/alert/status_effect/debuff/markedstepcd
+	alert_type = /atom/movable/screen/alert/status_effect/debuff/jukecd
 	duration = 45 SECONDS
 
-/datum/status_effect/debuff/markedstepcd/on_creation(mob/living/new_owner, new_dur)
+/datum/status_effect/debuff/jukecd/on_creation(mob/living/new_owner, new_dur)
 	if(new_dur)
 		duration = new_dur
 	return ..()

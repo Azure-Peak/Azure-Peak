@@ -98,7 +98,7 @@
       white-space: nowrap;
     }
 
-    .TextArea,
+    .APMRT,
     &__Preview {
       flex: 1 1 0;
       box-sizing: border-box;
@@ -113,17 +113,20 @@
       background: var(--pm-panel);
     }
 
-    .TextArea {
+    .APMRT {
       width: auto;
-
-      &::placeholder {
-        color: var(--color-label);
-        font-style: italic;
-        line-height: 1.35;
-      }
+      margin: 0 7px;
     }
 
-    &__Unsaved {
+    .TextArea::placeholder,
+    .ProseMirror-placeholder {
+      color: var(--color-label);
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    &__Unsaved .TextArea,
+    &__Unsaved .ProseMirror {
       border-color: var(--color-bad) !important;
     }
   }

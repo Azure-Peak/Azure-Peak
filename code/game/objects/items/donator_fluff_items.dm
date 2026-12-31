@@ -1447,6 +1447,8 @@
 	allow for it to be scarfed with ducal colors."
 	icon_state = "irockhillarmet"
 	item_state = "irockhillarmet"
+	smeltresult = /obj/item/ingot/iron
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
@@ -5797,3 +5799,54 @@
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	sheathe_icon = "litepurple_longsword"
 
+/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/wazkatana
+	name = "Shogyō Mujō"
+	desc = "An ornate Chokutō forged to be used by the Late Lord Shishido, a Sword Saint. \
+	A blade with a legacy of terror, pain, and brutality. \
+	Yet, the story of this blade is still being written. For good, for bad. Psydonia shall see. \
+	<i>'My boy. You are no slave to your blood. Be better than your terrible father.'</i> \
+	<i>'I love you.'</i>"
+	icon_state = "wazkatana"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "wazkatana"
+
+/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/limekatana
+	name = "Sureiyā"
+	desc = "An ornate Chokutō forged to be used by the Late Lord Shishido, a Sword Saint. \
+	A blade with a legacy of thievery, bloody, and brutality. \
+	Yet, the story of this blade is still being written. For good, for bad. Psydonia shall see. \
+	The sword shares a twin-blade with the Shogyō Mujō, forged for the same Sword Saint."
+	icon_state = "limekatana"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "limekatana"
+
+/obj/item/clothing/cloak/eastcloak2/limerobes
+	name = "Eastern Yukata"
+	desc = "The Yukata, a traditional Kazengun garment, is a casual summer kimono made of cotton or synthetic fabric. \
+	The Yukata is often seen at summer festivals, grand displays, and bathhouses."
+	body_parts_covered = null // Keyhole should show boob size and the outfit is too open to get in the way of sex
+	icon_state = "limerobes"
+	item_state = "limerobes"
+	flags_inv = null
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	sleevetype = "limerobes"
+	color = null
+
+/obj/item/clothing/cloak/eastcloak2/limerobes/equipped(mob/user, slot)
+	. = ..()
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		var/obj/item/organ/breasts/B = H.getorganslot(ORGAN_SLOT_BREASTS)
+
+		if(B && B.breast_size == 3)
+			flags_inv &= ~HIDEBOOB
+			boobed = TRUE
+			boobed_detail = TRUE
+		else
+			flags_inv |= HIDEBOOB
+			boobed = FALSE
+			boobed_detail = FALSE
+
+		H.update_inv_wear_suit()

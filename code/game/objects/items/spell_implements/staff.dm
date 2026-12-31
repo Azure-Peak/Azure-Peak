@@ -39,7 +39,7 @@
 /obj/item/rogueweapon/woodstaff/implement/proc/can_socket_gem()
 	if(!gem_socketable)
 		return FALSE
-	return initial(icon_state) in list("topazstaff", "amethyststaff", "emeraldstaff", "rubystaff", "quartzstaff", "sapphirestaff", "diamondstaff", "riddlestaff")
+	return get_base_icon_state() in list("topazstaff", "amethyststaff", "emeraldstaff", "rubystaff", "quartzstaff", "sapphirestaff", "diamondstaff", "riddlestaff")
 
 /obj/item/rogueweapon/woodstaff/implement/attackby(obj/item/I, mob/living/user, params)
 	if(!istype(I, /obj/item/roguegem) && !istype(I, /obj/item/riddleofsteel))
@@ -69,11 +69,11 @@
 	socketed_gem = null
 	old_gem.forceMove(drop_location())
 	user.put_in_hands(old_gem)
-	set_gem_icon(initial(icon_state), user)
+	set_gem_icon(get_base_icon_state(), user)
 	to_chat(user, span_notice("I pry [old_gem] out of [src]."))
 
 /obj/item/rogueweapon/woodstaff/implement/proc/set_gem_icon(new_state, mob/user)
-	override_state = (new_state == initial(icon_state)) ? null : new_state
+	override_state = (new_state == get_base_icon_state()) ? null : new_state
 	icon_state = new_state
 	update_transform()
 	update_icon()
