@@ -1307,6 +1307,12 @@
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/bandit_fortress)
+"iZ" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 4
+	},
+/turf/open/floor/rogue/ruinedwood/turned,
+/area/rogue/under/cave/bandit_fortress)
 "nT" = (
 /obj/effect/landmark/dungeon_guard,
 /turf/open/floor/rogue/grasscold,
@@ -1314,6 +1320,18 @@
 "pN" = (
 /obj/effect/landmark/dungeon_guard/mook,
 /turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/bandit_fortress)
+"vo" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 1
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/bandit_fortress)
+"yA" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 8
+	},
+/turf/open/floor/rogue/ruinedwood,
 /area/rogue/under/cave/bandit_fortress)
 "Ba" = (
 /obj/effect/landmark/dungeon_guard/mook,
@@ -2307,7 +2325,7 @@ aZ
 aZ
 be
 bf
-bf
+iZ
 ad
 ac
 bg
@@ -2507,7 +2525,7 @@ bM
 bN
 bO
 ax
-ax
+vo
 eE
 ax
 ax
@@ -2691,7 +2709,7 @@ cj
 cj
 cs
 ct
-ai
+yA
 ad
 ac
 cu
