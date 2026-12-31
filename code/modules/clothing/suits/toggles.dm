@@ -18,7 +18,7 @@
 
 /obj/item/clothing/proc/ResetAdjust(mob/user)
 	adjustable = initial(adjustable)
-	icon_state = "[initial(icon_state)]"
+	icon_state = "[get_base_icon_state()]"
 	slowdown = initial(slowdown)
 	body_parts_covered = initial(body_parts_covered)
 	body_parts_covered_dynamic = body_parts_covered
@@ -34,7 +34,7 @@
 	if(hoodtoggled)
 		hoodtoggled = FALSE
 		if(toggle_icon_state)
-			icon_state = initial(icon_state)
+			icon_state = get_base_icon_state()
 
 /obj/item/clothing/dropped(mob/user)
 	..()
@@ -45,7 +45,7 @@
 	// Reset dropped clothes to base state.
 	hoodtoggled = FALSE
 	if(toggle_icon_state)
-		icon_state = initial(icon_state)
+		icon_state = get_base_icon_state()
 
 	if(adjustable)
 		ResetAdjust()
@@ -54,7 +54,7 @@
 /obj/item/clothing/proc/RemoveHood()
 	hoodtoggled = FALSE
 	if(toggle_icon_state)
-		icon_state = initial(icon_state)
+		icon_state = get_base_icon_state()
 
 	// Update the mob's icons
 	if(ishuman(loc))
@@ -105,7 +105,7 @@
 
 		// redraw_mob = FALSE because we'll do that here.
 		if(toggle_icon_state)
-			src.icon_state = "[initial(icon_state)]_t"
+			src.icon_state = "[get_base_icon_state()]_t"
 
 		H.update_inv_wear_suit()
 		H.update_inv_cloak()

@@ -26,7 +26,7 @@
 	if(loc == user)
 		if(adjustable == CAN_CADJUST)
 			adjustable = CADJUSTED
-			icon_state = "[initial(icon_state)]_t"
+			icon_state = "[get_base_icon_state()]_t"
 			body_parts_covered = null
 			slowdown += 2
 			if(ishuman(user))

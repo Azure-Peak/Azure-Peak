@@ -124,23 +124,23 @@
 	if(!mob_overlay_icon)
 		return FALSE
 	var/icon/worn = new(mob_overlay_icon)
-	return ("[initial(icon_state)]_snout" in worn.IconStates())
+	return ("[get_base_icon_state()]_snout" in worn.IconStates())
 
 /obj/item/clothing/proc/toggle_snout()
 	if(snouted)
 		snouted = FALSE
-		icon_state = initial(icon_state)
+		icon_state = get_base_icon_state()
 	else
 		if(!is_snoutable())
 			return FALSE
 		snouted = TRUE
-		icon_state = "[initial(icon_state)]_snout"
+		icon_state = "[get_base_icon_state()]_snout"
 	update_icon()
 	return TRUE
 
 /obj/item/clothing/proc/restore_snout()
 	if(snouted)
-		icon_state = "[initial(icon_state)]_snout"
+		icon_state = "[get_base_icon_state()]_snout"
 
 /obj/item/proc/get_detail_state(base_state)
 	return base_state
@@ -167,7 +167,7 @@
 	if(get_detail_tag())
 		var/detail_state = "[icon_state][detail_tag]"
 		if(!icon_exists(icon, detail_state))
-			detail_state = "[initial(icon_state)][detail_tag]"
+			detail_state = "[get_base_icon_state()][detail_tag]"
 		var/mutable_appearance/pic = mutable_appearance(icon, detail_state)
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
@@ -177,7 +177,7 @@
 	if(get_altdetail_tag())
 		var/altdetail_state = "[icon_state][altdetail_tag]"
 		if(!icon_exists(icon, altdetail_state))
-			altdetail_state = "[initial(icon_state)][altdetail_tag]"
+			altdetail_state = "[get_base_icon_state()][altdetail_tag]"
 		var/mutable_appearance/pic2 = mutable_appearance(icon, altdetail_state)
 		pic2.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
@@ -638,7 +638,7 @@ BLIND		// can't see anything
 	clothing_flags ^= visor_flags
 	flags_inv ^= visor_flags_inv
 	flags_cover ^= initial(flags_cover)
-	icon_state = "[initial(icon_state)][up ? "up" : ""]"
+	icon_state = "[get_base_icon_state()][up ? "up" : ""]"
 	if(visor_vars_to_toggle & VISOR_FLASHPROTECT)
 		flash_protect ^= initial(flash_protect)
 	if(visor_vars_to_toggle & VISOR_TINT)

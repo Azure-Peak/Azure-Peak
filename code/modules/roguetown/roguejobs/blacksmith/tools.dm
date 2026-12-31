@@ -603,6 +603,7 @@
 
 /obj/item/rogueweapon/tongs/stone
 	name = "stone tongs"
+	desc = "A pair of stone tongs that'll (miraculously?) hold onto Psydonia's hottest metal, betwixt a hammering and an anvil's song to forge masterworks of craft. Seems flimsy, for all of its awesomeness."
 	icon_state = "stonetongs"
 	force = 5
 	smeltresult = null
