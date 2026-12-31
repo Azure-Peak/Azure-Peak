@@ -35,6 +35,16 @@ File: character_setup/ornaments/phoenix.png
 - License: Public Domain in the United States. From Project Gutenberg.
 - Changes: Cropped, cleaned and converted to a single color mask.
 
+File: character_setup/ornaments/fox_pulpit.png
+- Source: Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt. https://www.gutenberg.org/cache/epub/44566/images/cut045.jpg
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
+File: character_setup/ornaments/ale_drawer.png
+- Source: Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt. https://www.gutenberg.org/cache/epub/44566/images/cut090.jpg
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
 ## Frame
 
 File: character_setup/ornaments/knotwork_frame.png

@@ -1,6 +1,5 @@
 import {
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_FAINT,
   SEAL_AMBER,
@@ -27,7 +26,7 @@ export const FundView = ({
 
   return (
     <>
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Coffers</div>
         <div style={fieldValueStyle}>
           <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
@@ -40,7 +39,7 @@ export const FundView = ({
           )}
         </div>
       </div>
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Authority</div>
         <div style={fieldValueStyle}>{fund.authority_label}</div>
       </div>

@@ -1,11 +1,10 @@
 import { type CSSProperties, useState } from 'react';
 
-import { INK_SOFT, tintedInk } from '../common/parchment';
+import { INK_SOFT, subTabStyle, tintedInk } from '../common/parchment';
 import {
   CenteredEmpty,
   frameStyle,
   gridStyle,
-  subTabStyle,
   TabHeading,
 } from './shared';
 import type {
@@ -91,7 +90,7 @@ const DevotionSection = (props: { church: ChurchSnapshot }) => {
           {groups.map((group) => (
             <div
               key={group}
-              style={subTabStyle(GOLD, group === selected)}
+              style={subTabStyle(group === selected)}
               onClick={() => setSelected(group)}
             >
               {group}

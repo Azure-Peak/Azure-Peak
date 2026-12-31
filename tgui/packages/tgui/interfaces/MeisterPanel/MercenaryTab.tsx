@@ -1,12 +1,9 @@
 import {
-  cardStyle,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_SOFT,
   inkButtonStyle,
   SEAL_RED,
-  sectionHeaderStyle,
 } from '../common/parchment';
 import type { MercContractEntry, TabProps } from './types';
 
@@ -20,8 +17,8 @@ const ContractCard = ({
   const waiting = !!contract.end_wait;
   const pending = !!contract.agreed_end_pending;
   return (
-    <div style={cardStyle}>
-      <div style={sectionHeaderStyle}>{contract.title}</div>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div className="Parchment__Header">{contract.title}</div>
       {contract.lines.map((line) => (
         <div key={line} style={{ marginBottom: 6 }}>
           {line}
@@ -69,9 +66,9 @@ export const MercenaryTab = ({ data, act }: TabProps) => {
         <ContractCard key={contract.ref} contract={contract} act={act} />
       ))}
       {!!merc.is_merc && (
-        <div style={cardStyle}>
-          <div style={sectionHeaderStyle}>Mercenary Contracts</div>
-          <div style={fieldRowStyle}>
+        <div className="Parchment__Sheet Parchment__Card">
+          <div className="Parchment__Header">Mercenary Contracts</div>
+          <div className="Parchment__Field">
             <div style={fieldLabelStyle}>Status</div>
             <div style={fieldValueStyle}>
               {hired ? 'Under contract' : 'Not under contract'}

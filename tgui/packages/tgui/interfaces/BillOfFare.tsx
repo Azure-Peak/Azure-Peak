@@ -355,8 +355,8 @@ const Picker = () => {
   };
 
   return (
-    <div>
-      <div style={sectionHeaderStyle}>Add to the menu</div>
+    <>
+      <div className="Parchment__Header">Add to the menu</div>
       <div style={tabBarStyle}>
         {data.columns.map((c) => (
           <div
@@ -441,7 +441,7 @@ const Picker = () => {
           )}
         </div>
       )}
-    </div>
+    </>
   );
 };
 
@@ -480,8 +480,8 @@ const WriterList = (props: { info: ColumnInfo }) => {
   return (
     <div>
       <div
+        className="Parchment__Header"
         style={{
-          ...sectionHeaderStyle,
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
@@ -724,8 +724,11 @@ const SignaturePanel = () => {
 const WriterView = () => {
   const { act, data } = useBackend<Data>();
   return (
-    <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
-      <div style={{ flex: 1, minWidth: 0 }}>
+    <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+      <div
+        className="Parchment__Sheet Parchment__Card"
+        style={{ flex: 1, minWidth: 0 }}
+      >
         <SubLabel>Title</SubLabel>
         <CommitInput
           value={data.title}
@@ -738,7 +741,7 @@ const WriterView = () => {
         {data.columns.map((info) => (
           <WriterList key={info.key} info={info} />
         ))}
-        <div style={sectionHeaderStyle}>Notes</div>
+        <div className="Parchment__Header">Notes</div>
         <CommitTextArea
           value={data.notes}
           maxLength={data.notes_len}
@@ -748,8 +751,9 @@ const WriterView = () => {
         <CopyPanel canImport />
       </div>
       <div
+        className="Parchment__Sheet Parchment__Card"
         style={{
-          width: '360px',
+          width: '372px',
           flexShrink: 0,
           position: 'sticky',
           top: 0,
@@ -863,7 +867,16 @@ export const BillOfFare = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div style={pageStyle}>{editing ? <WriterView /> : <ReaderView />}</div>
+        <div className="Parchment Parchment--page" style={{ ...pageStyle, padding: '14px' }}>
+          {editing ? (
+            <WriterView />
+          ) : (
+            <div className="Parchment__Sheet Parchment__Card">
+              <ReaderView />
+            </div>
+          )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--ale-drawer" />
+        </div>
       </Window.Content>
     </Window>
   );

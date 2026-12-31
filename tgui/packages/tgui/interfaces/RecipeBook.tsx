@@ -5,14 +5,14 @@ import {
   useMemo,
   useState,
 } from 'react';
-import { Box, Section, Stack } from 'tgui-core/components';
+import { Stack } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import type { ItemStatCardData } from './common/ItemStatCard';
 import {
   INK,
-  INK_FAINT,
   INK_SOFT,
   rulerStyle,
   SERIF,
@@ -51,10 +51,9 @@ const chapterRowStyle: CSSProperties = {
   gap: '14px',
   width: '100%',
   textAlign: 'left',
-  background: 'transparent',
+  background: 'var(--p-toc-face, transparent)',
   border: 'none',
-  borderBottom: `1px dashed ${INK_FAINT}`,
-  padding: '10px 12px',
+  padding: '8px 12px',
   fontFamily: SERIF,
   fontSize: '17px',
   color: INK,
@@ -68,17 +67,6 @@ const chapterNumeralStyle: CSSProperties = {
   minWidth: '48px',
   textAlign: 'right',
   flexShrink: 0,
-};
-
-const libraryHeadingStyle: CSSProperties = {
-  fontFamily: SERIF,
-  fontSize: '20px',
-  fontWeight: 'bold',
-  color: INK,
-  textAlign: 'center',
-  letterSpacing: '2px',
-  marginTop: '20px',
-  marginBottom: '8px',
 };
 
 type BookEntry = {
@@ -131,8 +119,45 @@ export const RecipeBook = () => {
   );
 };
 
+const LibraryShelf = (props: { title: string; books: BookEntry[] }) => {
+  const { act } = useBackend();
+  const { title, books } = props;
+  if (!books.length) {
+    return null;
+  }
+  return (
+    <div className="Parchment__Sheet" style={{ marginBottom: '14px' }}>
+      <div className="Parchment__Header">{title}</div>
+      <div className="Parchment__Books">
+        {books.map((book, idx) => (
+          <button
+            key={book.path}
+            type="button"
+            className={classes([
+              'toc-link',
+              Math.floor(idx / 2) % 2 === 0 && 'Parchment__Row--odd',
+            ])}
+            style={chapterRowStyle}
+            onClick={() => act('open_book', { path: book.path })}
+          >
+            <span style={chapterNumeralStyle}>{ROMAN[idx + 1]}.</span>
+            <span>{book.wiki_name}</span>
+          </button>
+        ))}
+        {books.length % 2 === 1 && (
+          <div
+            className={classes([
+              Math.floor(books.length / 2) % 2 === 0 && 'Parchment__Row--odd',
+            ])}
+          />
+        )}
+      </div>
+    </div>
+  );
+};
+
 const LibraryPage = () => {
-  const { data, act } = useBackend<RecipeBookData>();
+  const { data } = useBackend<RecipeBookData>();
   const { books = [] } = data;
 
   const guides = useMemo(
@@ -145,65 +170,15 @@ const LibraryPage = () => {
   );
 
   return (
-    <div className="Parchment Parchment__Library">
-      <Section fill scrollable>
-        <Box style={{ padding: '20px 36px 28px 36px' }}>
-          <Box style={titleStyle}>Encyclop&aelig;dia Azurea</Box>
-          <hr style={rulerStyle} />
-          {guides.length > 0 && (
-            <>
-              <Box style={libraryHeadingStyle}>Guides</Box>
-              <Box
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 1fr',
-                  columnGap: '36px',
-                }}
-              >
-                {guides.map((book, idx) => (
-                  <button
-                    key={book.path}
-                    type="button"
-                    className="toc-link"
-                    style={chapterRowStyle}
-                    onClick={() => act('open_book', { path: book.path })}
-                  >
-                    <span style={chapterNumeralStyle}>{ROMAN[idx + 1]}.</span>
-                    <span>{book.wiki_name}</span>
-                  </button>
-                ))}
-              </Box>
-            </>
-          )}
-          {recipes.length > 0 && (
-            <>
-              <Box style={{ ...libraryHeadingStyle, marginTop: '32px' }}>
-                Crafting Recipes
-              </Box>
-              <Box
-                style={{
-                  display: 'grid',
-                  gridTemplateColumns: '1fr 1fr',
-                  columnGap: '36px',
-                }}
-              >
-                {recipes.map((book, idx) => (
-                  <button
-                    key={book.path}
-                    type="button"
-                    className="toc-link"
-                    style={chapterRowStyle}
-                    onClick={() => act('open_book', { path: book.path })}
-                  >
-                    <span style={chapterNumeralStyle}>{ROMAN[idx + 1]}.</span>
-                    <span>{book.wiki_name}</span>
-                  </button>
-                ))}
-              </Box>
-            </>
-          )}
-        </Box>
-      </Section>
+    <div
+      className="Parchment Parchment--page Parchment__Library"
+      style={{ fontFamily: SERIF }}
+    >
+      <div style={titleStyle}>Encyclop&aelig;dia Azurea</div>
+      <hr style={{ ...rulerStyle, width: '100%' }} />
+      <LibraryShelf title="Guides" books={guides} />
+      <LibraryShelf title="Crafting Recipes" books={recipes} />
+      <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--fox" />
     </div>
   );
 };

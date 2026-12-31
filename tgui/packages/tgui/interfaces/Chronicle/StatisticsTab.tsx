@@ -2,10 +2,9 @@ import { type CSSProperties, useState } from 'react';
 import { Icon } from 'tgui-core/components';
 
 import {
-  BUTTON_BG,
-  INK,
   INK_FAINT,
   SEAL_RED,
+  subTabStyle,
   tintedInk,
 } from '../common/parchment';
 import { pairStyle, rowStyle, StatList, TabHeading } from './shared';
@@ -63,14 +62,10 @@ const columnsStyle: CSSProperties = {
   alignItems: 'start',
 };
 
-const groupHeaderStyle: CSSProperties = {
-  cursor: 'pointer',
-  color: INK,
-  background: BUTTON_BG,
-  border: `1px solid ${INK_FAINT}`,
-  borderRadius: '2px',
-  padding: '1px 6px',
-};
+const groupHeaderStyle = (open: boolean): CSSProperties => ({
+  ...subTabStyle(open),
+  padding: '2px 6px',
+});
 
 const CollapseMark = (props: { open: boolean }) => (
   <Icon
@@ -188,7 +183,7 @@ const FeaturedCard = (props: { categories: FeaturedCategory[] }) => {
         return (
           <div key={group.name} style={{ marginBottom: '3px' }}>
             <div
-              style={groupHeaderStyle}
+              style={groupHeaderStyle(open)}
               onClick={() => setOpenGroup(open ? null : group.name)}
             >
               <CollapseMark open={open} />

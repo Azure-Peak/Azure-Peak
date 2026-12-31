@@ -1,10 +1,8 @@
 import { useState } from 'react';
 
 import {
-  BUTTON_BG,
-  cardStyle,
+  choiceButtonStyle,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_FAINT,
   INK_SOFT,
@@ -12,7 +10,6 @@ import {
   inkInputStyle,
   SEAL_AMBER,
   SEAL_RED,
-  sectionHeaderStyle,
 } from '../common/parchment';
 import type { TabProps } from './types';
 import { formatMammon } from '../common/format';
@@ -44,9 +41,9 @@ export const PersonalTab = ({ data, act }: TabProps) => {
   const repayDisabled = !loan || numericRepay <= 0 || numericRepay > repayCap;
 
   return (
-    <div style={cardStyle}>
-      <div style={sectionHeaderStyle}>Personal Account</div>
-      <div style={fieldRowStyle}>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div className="Parchment__Header">Personal Account</div>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Balance</div>
         <div style={fieldValueStyle}>
           <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
@@ -55,21 +52,15 @@ export const PersonalTab = ({ data, act }: TabProps) => {
         </div>
       </div>
 
-      <div style={sectionHeaderStyle}>Withdraw Coin</div>
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Header">Withdraw Coin</div>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Denomination</div>
         <div style={fieldValueStyle}>
           {DENOMS.map((d) => (
             <button
               type="button"
               key={d.id}
-              style={{
-                ...inkButtonStyle({}),
-                marginRight: 4,
-                fontWeight: denom === d.id ? 'bold' : 'normal',
-                background:
-                  denom === d.id ? 'var(--p-tab-active-bg)' : BUTTON_BG,
-              }}
+              style={choiceButtonStyle(denom === d.id)}
               onClick={() => setDenom(d.id)}
             >
               {d.label} ({d.value}m)
@@ -77,7 +68,7 @@ export const PersonalTab = ({ data, act }: TabProps) => {
           ))}
         </div>
       </div>
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Coins</div>
         <div style={fieldValueStyle}>
           <input
@@ -110,7 +101,7 @@ export const PersonalTab = ({ data, act }: TabProps) => {
         </button>
       </div>
 
-      <div style={sectionHeaderStyle}>Active Loan</div>
+      <div className="Parchment__Header">Active Loan</div>
       {!loan && (
         <div style={{ color: INK_SOFT }}>
           No outstanding loan on your record.
@@ -118,18 +109,18 @@ export const PersonalTab = ({ data, act }: TabProps) => {
       )}
       {!!loan && (
         <>
-          <div style={fieldRowStyle}>
+          <div className="Parchment__Field">
             <div style={fieldLabelStyle}>Creditor</div>
             <div style={fieldValueStyle}>{loan.creditor}</div>
           </div>
-          <div style={fieldRowStyle}>
+          <div className="Parchment__Field">
             <div style={fieldLabelStyle}>Owed</div>
             <div style={fieldValueStyle}>
               {formatMammon(loan.remaining)}m of {loan.principal}m principal
               at {loan.interest_pct}%/day
             </div>
           </div>
-          <div style={fieldRowStyle}>
+          <div className="Parchment__Field">
             <div style={fieldLabelStyle}>Status</div>
             <div style={fieldValueStyle}>
               {loan.defaulted ? (
@@ -144,7 +135,7 @@ export const PersonalTab = ({ data, act }: TabProps) => {
               )}
             </div>
           </div>
-          <div style={fieldRowStyle}>
+          <div className="Parchment__Field">
             <div style={fieldLabelStyle}>Repay</div>
             <div style={fieldValueStyle}>
               <input

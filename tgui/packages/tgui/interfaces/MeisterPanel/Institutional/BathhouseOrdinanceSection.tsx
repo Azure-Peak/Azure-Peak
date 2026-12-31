@@ -1,16 +1,14 @@
 import { useState } from 'react';
 
 import {
-  FONT_BODY,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
+  FONT_BODY,
   INK_FAINT,
   inkButtonStyle,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
-  sectionHeaderStyle,
 } from '../../common/parchment';
 import type { TabProps } from '../types';
 
@@ -40,8 +38,8 @@ export const BathhouseOrdinanceSection = ({
 
   return (
     <>
-      <div style={sectionHeaderStyle}>Ordinance of the Baths</div>
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Header">Ordinance of the Baths</div>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Status</div>
         <div style={fieldValueStyle}>
           {active ? (
@@ -53,7 +51,7 @@ export const BathhouseOrdinanceSection = ({
           )}
         </div>
       </div>
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Tithe this week</div>
         <div style={fieldValueStyle}>
           <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>

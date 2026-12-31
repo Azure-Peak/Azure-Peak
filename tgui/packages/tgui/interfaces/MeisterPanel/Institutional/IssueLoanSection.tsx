@@ -1,15 +1,13 @@
 import { useState } from 'react';
 
 import {
-  BUTTON_BG,
+  choiceButtonStyle,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_FAINT,
   inkButtonStyle,
   inkInputStyle,
   SEAL_AMBER,
-  sectionHeaderStyle,
   tabBarStyle,
   tabStyle,
 } from '../../common/parchment';
@@ -48,7 +46,7 @@ export const IssueLoanSection = ({
 
   return (
     <>
-      <div style={sectionHeaderStyle}>Draft a Loan</div>
+      <div className="Parchment__Header">Draft a Loan</div>
       {pastWindow && (
         <div style={{ color: INK_FAINT, marginBottom: 8 }}>
           You can't issue new loans after day {data.max_issuance_day}.
@@ -81,7 +79,7 @@ export const IssueLoanSection = ({
             The whole realm hears when an indenture is accepted and if it
             defaults.
           </div>
-          <div style={fieldRowStyle}>
+          <div className="Parchment__Field">
             <div style={fieldLabelStyle}>Target</div>
             <div style={fieldValueStyle}>
               {indentureTargets.length ? (
@@ -89,13 +87,7 @@ export const IssueLoanSection = ({
                   <button
                     type="button"
                     key={t.id}
-                    style={{
-                      ...inkButtonStyle({}),
-                      marginRight: 4,
-                      fontWeight: target === t.id ? 'bold' : 'normal',
-                      background:
-                        target === t.id ? 'var(--p-tab-active-bg)' : BUTTON_BG,
-                    }}
+                    style={choiceButtonStyle(target === t.id)}
                     onClick={() => setTarget(t.id)}
                   >
                     {t.label}
@@ -111,7 +103,7 @@ export const IssueLoanSection = ({
         </>
       )}
 
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Principal</div>
         <div style={fieldValueStyle}>
           <input
@@ -127,19 +119,14 @@ export const IssueLoanSection = ({
           </span>
         </div>
       </div>
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Term</div>
         <div style={fieldValueStyle}>
           {TERM_OPTIONS.map((t) => (
             <button
               type="button"
               key={t}
-              style={{
-                ...inkButtonStyle({}),
-                marginRight: 4,
-                fontWeight: term === t ? 'bold' : 'normal',
-                background: term === t ? 'var(--p-tab-active-bg)' : BUTTON_BG,
-              }}
+              style={choiceButtonStyle(term === t)}
               onClick={() => setTerm(t)}
             >
               {t} day{t > 1 ? 's' : ''}
@@ -147,19 +134,14 @@ export const IssueLoanSection = ({
           ))}
         </div>
       </div>
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Rate</div>
         <div style={fieldValueStyle}>
           {rateOptions.map((r) => (
             <button
               type="button"
               key={r}
-              style={{
-                ...inkButtonStyle({}),
-                marginRight: 4,
-                fontWeight: rate === r ? 'bold' : 'normal',
-                background: rate === r ? 'var(--p-tab-active-bg)' : BUTTON_BG,
-              }}
+              style={choiceButtonStyle(rate === r)}
               onClick={() => setRate(r)}
             >
               {r}%

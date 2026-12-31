@@ -62,7 +62,7 @@ export const ChurchVendor = () => {
   return (
     <Window width={600} height={540} theme="parchment">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <div style={titleStyle}>HOLY SEE REQUISITIONS</div>
           <div style={subtitleStyle}>
             Divine Favor:{' '}
@@ -107,7 +107,10 @@ export const ChurchVendor = () => {
               {showHistory ? (
                 data.purchase_history.length ? (
                   data.purchase_history.map((purchase) => (
-                    <div key={purchase.id} style={cardStyle}>
+                    <div
+                      key={purchase.id}
+                      className="Parchment__Sheet Parchment__Card"
+                    >
                       <div style={{ color: INK, fontWeight: 'bold' }}>
                         {purchase.item}
                       </div>
@@ -181,6 +184,7 @@ export const ChurchVendor = () => {
               )}
             </>
           )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--phoenix" />
         </div>
       </Window.Content>
     </Window>

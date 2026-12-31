@@ -3,6 +3,7 @@
 :root {
   --pm-grain: url('~tgui/assets/stone_grain.png');
   --pm-marginalia: linear-gradient(transparent, transparent);
+  --pm-dragons: url('~tgui/assets/character_setup/ornaments/dragons.png');
   --pm-frame: var(--pm-gilt);
   --pm-sprite-light: 1.5;
   --pm-gilt-light: #f6e3a6;
@@ -150,7 +151,7 @@
 }
 
 .theme-parchment-classic-black:root {
-  --pm-marginalia: url('~tgui/assets/character_setup/ornaments/dragons.png');
+  --pm-marginalia: var(--pm-dragons);
   --pm-row-text: #a89391;
   --pm-link: #bf5750;
   --pm-link-hover: #eac0b9;

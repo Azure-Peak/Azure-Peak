@@ -12,6 +12,7 @@
   --p-toc-pressed-shadow: inset 3px 0 0 var(--pm-link);
   --p-toc-line: none;
   --p-active-weight: normal;
+  --p-card-face: var(--pm-sheet);
   --p-field-sunken:
     inset 1px 1px 3px var(--pm-groove-dark), 1px 1px 0 var(--pm-groove-light);
 
@@ -34,6 +35,47 @@
 }
 
 .Parchment {
+  box-sizing: border-box;
+
+  &--page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__Card {
+    margin-bottom: 10px;
+    padding: 0 12px 10px;
+
+    &:not(:has(> .Parchment__Header:first-child)) {
+      padding-top: 10px;
+    }
+
+    .Parchment__Header {
+      margin: 10px -12px 6px;
+    }
+
+    > .Parchment__Header:first-child {
+      margin-top: 0;
+    }
+  }
+
+  &__Field {
+    display: flex;
+    align-items: baseline;
+    margin: 0 -12px;
+    padding: 5px 12px;
+    font-size: var(--p-font-body);
+
+    &:nth-child(odd of .Parchment__Field) {
+      background: var(--pm-sheet-stripe);
+    }
+  }
+
+  &__Books {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
   &__Sheet {
     @include sunken;
     box-sizing: border-box;
@@ -68,6 +110,8 @@
     box-shadow:
       inset 0 1px 0 var(--pm-groove-light),
       inset 0 -1px 0 var(--pm-groove-dark);
+    color: var(--p-title);
+    font-size: var(--p-font-title);
     font-weight: bold;
     line-height: 20px;
 
@@ -117,8 +161,24 @@
 
     &--phoenix {
       --figure: url('~tgui/assets/character_setup/ornaments/phoenix.png');
+    }
+
+    &--dragons {
+      --figure: var(--pm-dragons);
+    }
+
+    &--fox {
+      --figure: url('~tgui/assets/character_setup/ornaments/fox_pulpit.png');
+    }
+
+    &--ale-drawer {
+      --figure: url('~tgui/assets/character_setup/ornaments/ale_drawer.png');
+    }
+
+    &--foot {
       flex: 1 1 0;
-      max-height: 210px;
+      margin-top: auto;
+      max-height: 230px;
       padding-top: 14px;
     }
   }
@@ -134,7 +194,12 @@
   &__Library {
     box-sizing: border-box;
     height: 100%;
-    padding: 8px 10px 10px;
+    padding: 18px 28px 12px;
+    overflow-y: auto;
+
+    > :not(.Parchment__Figure) {
+      flex-shrink: 0;
+    }
   }
 
   &__Empty {

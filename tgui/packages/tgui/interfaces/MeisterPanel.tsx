@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -20,6 +20,12 @@ import { PollLevyTab } from './MeisterPanel/PollLevyTab';
 import type { Data, TabKey } from './MeisterPanel/types';
 import { formatMammon } from './common/format';
 
+const pageTabStyle = (active: boolean): CSSProperties => ({
+  ...tabStyle(active),
+  padding: '4px 10px',
+  whiteSpace: 'nowrap',
+});
+
 export const MeisterPanel = () => {
   const { data, act } = useBackend<Data>();
   const [tab, setTab] = useState<TabKey>('personal');
@@ -32,9 +38,12 @@ export const MeisterPanel = () => {
   );
 
   return (
-    <Window title="Meister" width={620} height={620} theme="parchment">
+    <Window title="Meister" width={620} height={680} theme="parchment">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div
+          className="Parchment Parchment--page"
+          style={{ ...pageStyle, padding: '18px 20px 14px' }}
+        >
           <div style={titleStyle}>The Meister</div>
           <div style={subtitleStyle}>
             Day {data.day} &middot; Personal balance:{' '}
@@ -46,14 +55,14 @@ export const MeisterPanel = () => {
 
           <div style={tabBarStyle}>
             <div
-              style={tabStyle(tab === 'personal')}
+              style={pageTabStyle(tab === 'personal')}
               onClick={() => setTab('personal')}
             >
               Personal
             </div>
             {accessibleInstitutional && (
               <div
-                style={tabStyle(tab === 'institutional')}
+                style={pageTabStyle(tab === 'institutional')}
                 onClick={() => setTab('institutional')}
               >
                 Institutional
@@ -61,27 +70,27 @@ export const MeisterPanel = () => {
             )}
             {accessiblePatronage && (
               <div
-                style={tabStyle(tab === 'patronage')}
+                style={pageTabStyle(tab === 'patronage')}
                 onClick={() => setTab('patronage')}
               >
                 Patronage
               </div>
             )}
             <div
-              style={tabStyle(tab === 'polllevy')}
+              style={pageTabStyle(tab === 'polllevy')}
               onClick={() => setTab('polllevy')}
             >
               Poll Levy
             </div>
             <div
-              style={tabStyle(tab === 'ledger')}
+              style={pageTabStyle(tab === 'ledger')}
               onClick={() => setTab('ledger')}
             >
               Ledger
             </div>
             {!!data.merc && (
               <div
-                style={tabStyle(tab === 'mercenary')}
+                style={pageTabStyle(tab === 'mercenary')}
                 onClick={() => setTab('mercenary')}
               >
                 Mercenary
@@ -101,6 +110,7 @@ export const MeisterPanel = () => {
           {tab === 'mercenary' && !!data.merc && (
             <MercenaryTab data={data} act={act} />
           )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--dragons" />
         </div>
       </Window.Content>
     </Window>

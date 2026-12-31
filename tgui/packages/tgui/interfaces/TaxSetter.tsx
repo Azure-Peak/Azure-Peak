@@ -15,7 +15,6 @@ import {
   SEAL_AMBER,
   SEAL_RED_SOFT,
   SERIF,
-  sectionHeaderStyle,
 } from './common/parchment';
 
 type CategoryRate = {
@@ -52,11 +51,8 @@ type Data = {
 };
 
 const rowStyle: React.CSSProperties = {
-  display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  padding: '3px 0',
-  borderBottom: '1px solid rgba(120,80,30,0.1)',
 };
 
 const labelStyle: React.CSSProperties = {
@@ -106,7 +102,7 @@ const PollLevyPanel = (props: {
 
   return (
     <>
-      <div style={sectionHeaderStyle}>Poll Levy</div>
+      <div className="Parchment__Header">Poll Levy</div>
       <div style={noteStyle}>
         Levies raised this week: {levy.levies_used} / {levy.levies_max}
       </div>
@@ -115,7 +111,7 @@ const PollLevyPanel = (props: {
       </div>
       {blocked && <div style={bannerStyle}>{levy.blocked_reason}</div>}
       {levy.classes.map((c) => (
-        <div key={c.category} style={rowStyle}>
+        <div key={c.category} className="Parchment__Field" style={rowStyle}>
           <span style={labelStyle}>
             {c.label}{' '}
             <span style={{ color: INK_FAINT }}>({c.heads})</span>
@@ -229,7 +225,7 @@ export const TaxSetter = (props: any, context: any) => {
   return (
     <Window width={760} height={640} title="Tax Roll" theme="parchment">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <div
             style={{
               display: 'flex',
@@ -237,8 +233,11 @@ export const TaxSetter = (props: any, context: any) => {
               alignItems: 'flex-start',
             }}
           >
-            <div style={{ flex: '0 0 300px' }}>
-              <div style={sectionHeaderStyle}>Crown Levies</div>
+            <div
+              className="Parchment__Sheet Parchment__Card"
+              style={{ flex: '0 0 326px' }}
+            >
+              <div className="Parchment__Header">Crown Levies</div>
               <div style={noteStyle}>
                 The Crown takes this share of contract rewards, head bounties,
                 imports, exports and recovered spoils. While the Concordat of
@@ -251,7 +250,7 @@ export const TaxSetter = (props: any, context: any) => {
                 </div>
               )}
               {data.categoryRates?.map((c) => (
-                <div key={c.category} style={rowStyle}>
+                <div key={c.category} className="Parchment__Field" style={rowStyle}>
                   <span style={labelStyle}>{c.category}</span>
                   <NumberInput
                     step={1}
@@ -282,8 +281,11 @@ export const TaxSetter = (props: any, context: any) => {
               </div>
             </div>
 
-            <div style={{ flex: '1 1 auto', minWidth: 0 }}>
-              {data.pollLevy && (
+            {data.pollLevy && (
+              <div
+                className="Parchment__Sheet Parchment__Card"
+                style={{ flex: '1 1 auto', minWidth: 0 }}
+              >
                 <PollLevyPanel
                   levy={data.pollLevy}
                   levyMax={data.pollLevyMax}
@@ -293,9 +295,10 @@ export const TaxSetter = (props: any, context: any) => {
                     act('enact_poll_levy', { amounts, reason })
                   }
                 />
-              )}
-            </div>
+              </div>
+            )}
           </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--dragons" />
         </div>
       </Window.Content>
     </Window>

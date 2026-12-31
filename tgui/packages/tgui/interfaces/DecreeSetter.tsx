@@ -5,7 +5,6 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   badgeStyle,
-  cardStyle,
   FONT_BODY,
   FONT_TITLE,
   INK,
@@ -187,7 +186,7 @@ const DecreeCard = (props: DecreeCardProps) => {
   };
 
   return (
-    <div style={cardStyle}>
+    <div className="Parchment__Sheet Parchment__Card">
       <div style={cardHeaderStyle}>
         <span style={cardTitleStyle}>{decree.name}</span>
         <span style={cardYearStyle}>of {decree.year}</span>
@@ -248,7 +247,7 @@ export const DecreeSetter = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <div style={titleStyle}>Charters of the Realm</div>
           <div style={subtitleStyle}>
             Speak by ancient writ, or proclaim a new charter.
@@ -297,6 +296,7 @@ export const DecreeSetter = () => {
               />
             ))
           )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--griffin" />
         </div>
       </Window.Content>
     </Window>

@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
 
 import {
-  FONT_BODY,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
+  FONT_BODY,
   INK_FAINT,
   inkButtonStyle,
   inkInputStyle,
-  sectionHeaderStyle,
 } from '../../common/parchment';
 import type {
   AllowanceGroup,
@@ -38,7 +36,7 @@ const AllowanceRow = ({
   const invalid = !Number.isInteger(limit) || limit < 0 || limit > LIMIT_MAX;
 
   return (
-    <div style={fieldRowStyle}>
+    <div className="Parchment__Field">
       <div style={fieldLabelStyle}>{group.label}</div>
       <div
         style={{
@@ -116,7 +114,7 @@ export const AllowanceSection = ({
 }) => {
   return (
     <>
-      <div style={sectionHeaderStyle}>{allowance.header}</div>
+      <div className="Parchment__Header">{allowance.header}</div>
       {allowance.groups.map((group) => (
         <AllowanceRow key={group.id} fund={fund} group={group} act={act} />
       ))}

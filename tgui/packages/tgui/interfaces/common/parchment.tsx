@@ -78,7 +78,7 @@ export const tabBarStyle: CSSProperties = {
   margin: '10px 0 6px 0',
 };
 
-const tabFace = (active: boolean): CSSProperties =>
+export const tabFace = (active: boolean): CSSProperties =>
   active
     ? {
         background: 'var(--p-tab-pressed, var(--p-tab-active-bg))',
@@ -147,12 +147,12 @@ export const tocLinkStyle = (active: boolean): CSSProperties => ({
 });
 
 export const cardStyle: CSSProperties = {
-  background: 'var(--p-card-bg)',
-  border: `1px solid ${INK_FAINT}`,
+  background: 'var(--p-card-face, var(--p-card-bg))',
+  border: `1px solid var(--p-button-edge, ${INK_FAINT})`,
   borderRadius: '2px',
   padding: '8px 12px',
   marginBottom: '10px',
-  boxShadow: '1px 1px 4px var(--p-card-shadow)',
+  boxShadow: 'var(--p-field-sunken, 1px 1px 4px var(--p-card-shadow))',
 };
 
 export const dashedFrameStyle: CSSProperties = {
@@ -206,6 +206,18 @@ export const inkButtonStyle = (
     transition: 'background-color 80ms linear',
   };
 };
+
+export const choiceButtonStyle = (active: boolean): CSSProperties => ({
+  ...inkButtonStyle(),
+  background: active
+    ? 'var(--p-tab-pressed, var(--p-tab-active-bg))'
+    : `var(--p-button-face, ${BUTTON_BG})`,
+  boxShadow: active
+    ? 'var(--p-tab-pressed-shadow, none)'
+    : 'var(--p-button-raised, none)',
+  fontWeight: active ? 'var(--p-active-weight, bold)' : 'normal',
+  marginRight: '4px',
+});
 
 export const glyphButtonStyle = (color: string): CSSProperties => ({
   ...inkButtonStyle({ color }),
@@ -395,7 +407,7 @@ export const RateSeals = (props: { seals: RateSeal[] }) => {
           style={{
             border: `1px solid ${seal.color}`,
             borderRadius: '2px',
-            background: 'var(--p-card-bg)',
+            background: 'var(--p-card-face, var(--p-card-bg))',
             padding: '4px 8px',
             textAlign: 'center',
             fontFamily: SERIF,
