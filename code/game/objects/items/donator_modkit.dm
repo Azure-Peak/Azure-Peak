@@ -1020,7 +1020,7 @@
 	result_item = /obj/item/rogueweapon/example/stinketh_sabre
 	replaces_item = TRUE
 
-/obj/item/enchantingkit/stinketh_pike
+/obj/item/enchantingkit/weapon/stinketh_pike
 	name = "'Kindness of Ravens Standard' morphing elixir"
 	target_items = list(/obj/item/rogueweapon/spear/boar/frei/pike)
 	result_item = /obj/item/rogueweapon/spear/boar/frei/pike/stinketh
