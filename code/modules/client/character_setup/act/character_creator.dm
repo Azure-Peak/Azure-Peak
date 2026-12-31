@@ -71,7 +71,10 @@ Add a new override in your modular folder that looks like this:
 			INVOKE_ASYNC(character_preview_view, TYPE_PROC_REF(/atom/movable/screen/map_view/char_preview, jiggle_map))
 			return CHARACTER_ACT_DATA_UPDATE
 		if("rotate_character_preview")
-			character_preview_view?.setDir(turn(character_preview_view.dir, -90))
+			character_preview_view?.rotate()
+			return CHARACTER_ACT_DATA_UPDATE
+		if("set_preview_four_facings")
+			character_preview_view?.set_four_facings(params["value"])
 			return CHARACTER_ACT_DATA_UPDATE
 		if("set_preview_background")
 			character_preview_view?.preview_background.set_background(params["bg"])

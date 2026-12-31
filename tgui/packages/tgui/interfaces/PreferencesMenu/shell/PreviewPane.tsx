@@ -7,6 +7,8 @@ import { useBackendStrict } from 'tgui/backend';
 import { Box, Button, ByondUi, Dropdown, Stack } from 'tgui-core/components';
 import { decodeHtmlEntities } from 'tgui-core/string';
 
+import { NavButton, NavStrip } from './NavButton';
+
 export const PreviewPane = () => {
   const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<AllPagesData>();
@@ -17,6 +19,7 @@ export const PreviewPane = () => {
     headshot_link,
     preview_background,
     preview_boner_state,
+    preview_four_facings,
   } = data;
   const [popupId] = usePopupId();
 
@@ -61,11 +64,32 @@ export const PreviewPane = () => {
             </Box>
           )}
         </Stack.Item>
+        <Stack.Item className="PreferencesMenu__PreviewPane__Sides">
+          <NavStrip>
+            <NavButton
+              variant="tab"
+              width="0"
+              selected={!preview_four_facings}
+              onClick={() => act('set_preview_four_facings', { value: 0 })}
+            >
+              One Side
+            </NavButton>
+            <NavButton
+              variant="tab"
+              width="0"
+              selected={!!preview_four_facings}
+              onClick={() => act('set_preview_four_facings', { value: 1 })}
+            >
+              Four Sides
+            </NavButton>
+          </NavStrip>
+        </Stack.Item>
         <Stack.Item>
           <Stack align="center" fill>
             <Stack.Item>
               <Button
                 icon="rotate-right"
+                disabled={!!preview_four_facings}
                 tooltip="Rotate"
                 onClick={() => act('rotate_character_preview')}
               />

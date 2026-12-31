@@ -45,6 +45,12 @@
         pointer-events: none;
       }
     }
+
+    &__Sides {
+      @include groove;
+      margin-bottom: 4px;
+      padding: 2px 0 8px;
+    }
   }
 
   &__Headshot.Button {
