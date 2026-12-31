@@ -17,8 +17,10 @@ import {
 import { classes } from 'tgui-core/react';
 import { ensureColorHash } from './ColorButton';
 import { LabeledListLikeTooltip } from './LabeledListLikeTooltip';
+import { SearchPicker } from './SearchPicker';
 
 const SEARCH_THRESHOLD = 10;
+const PINNED_OPTION = /^(None|Default)\b/;
 
 type RowProps = {
   label?: string;
@@ -50,7 +52,9 @@ export const PrefRow = (props: PropsWithChildren<RowProps>) => {
         </Box>
       )}
       <Box className="PreferencesMenu__Row__Value">{children}</Box>
-      {extra ? <Box className="PreferencesMenu__Row__Extra">{extra}</Box> : null}
+      {extra ? (
+        <Box className="PreferencesMenu__Row__Extra">{extra}</Box>
+      ) : null}
     </Box>
   );
 };
@@ -119,10 +123,32 @@ type DropdownProps = RowProps &
 const Dropdown = (props: DropdownProps) => {
   const { options, selected, onSelected, placeholder, displayText, ...row } =
     props;
-  const searchable = options.every(
-    (option) =>
-      typeof option === 'string' || typeof option.displayText === 'string',
+  const texts = options.map((option) =>
+    typeof option === 'string' ? option : option.displayText,
   );
+  const searchable =
+    options.length > SEARCH_THRESHOLD &&
+    texts.every((text): text is string => typeof text === 'string');
+
+  if (searchable) {
+    const current =
+      typeof displayText === 'string'
+        ? displayText
+        : (selected ?? placeholder ?? '');
+    return (
+      <PrefRow {...row}>
+        <SearchPicker
+          options={texts}
+          pinned={PINNED_OPTION.test(texts[0]) ? texts[0] : undefined}
+          selected={current}
+          onSelected={(text) => {
+            const option = options[texts.indexOf(text)];
+            onSelected?.(typeof option === 'string' ? option : option.value);
+          }}
+        />
+      </PrefRow>
+    );
+  }
 
   return (
     <PrefRow {...row}>
@@ -133,7 +159,6 @@ const Dropdown = (props: DropdownProps) => {
         onSelected={onSelected}
         placeholder={placeholder}
         displayText={displayText ?? selected}
-        searchInput={searchable && options.length > SEARCH_THRESHOLD}
       />
     </PrefRow>
   );

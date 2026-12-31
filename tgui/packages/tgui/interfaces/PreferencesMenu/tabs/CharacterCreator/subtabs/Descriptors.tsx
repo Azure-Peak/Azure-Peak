@@ -128,7 +128,11 @@ const MechanicalDescriptions = () => {
       {descriptors_custom.map((desc) => (
         <CustomDescriptorRow key={desc.index} descriptor={desc} />
       ))}
-      <Button fluid mt={1} onClick={() => act('print_descriptor_setup')}>
+      <Button
+        className="PreferencesMenu__LinkButton"
+        icon="print"
+        onClick={() => act('print_descriptor_setup')}
+      >
         Print Descriptor Setup to Chat
       </Button>
     </Section>
@@ -341,11 +345,7 @@ const ExtraImage = (props: ExtraImageProps) => {
         >
           {label}
         </LabeledListLikeTooltip>
-        <PrefRow.Field
-          value={value}
-          placeholder="Unset"
-          onCommit={onCommit}
-        />
+        <PrefRow.Field value={value} placeholder="Unset" onCommit={onCommit} />
       </Box>
     </Box>
   );

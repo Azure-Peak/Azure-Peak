@@ -7,9 +7,9 @@ const UNGROUPED = 'Other';
 type SearchPickerProps = {
   options: string[];
   groups?: Record<string, string | null>;
-  selected: string | null;
-  placeholder: string;
-  onSelected: (value: string | null) => void;
+  pinned?: string;
+  selected: string;
+  onSelected: (value: string) => void;
 };
 
 const byName = (a: string, b: string) => a.localeCompare(b);
@@ -30,7 +30,7 @@ const groupOptions = (
 };
 
 export const SearchPicker = (props: SearchPickerProps) => {
-  const { options, groups = {}, selected, placeholder, onSelected } = props;
+  const { options, groups = {}, pinned, selected, onSelected } = props;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const floating = useRef<ComponentRef<typeof Floating>>(null);
@@ -39,23 +39,24 @@ export const SearchPicker = (props: SearchPickerProps) => {
   const grouped = groupOptions(
     options.filter(
       (option) =>
-        option.toLowerCase().includes(search) ||
-        groups[option]?.toLowerCase().includes(search),
+        (option !== pinned || search) &&
+        (option.toLowerCase().includes(search) ||
+          groups[option]?.toLowerCase().includes(search)),
     ),
     groups,
   );
   const showGroups = options.some((option) => groups[option]);
 
-  const pick = (value: string | null) => {
+  const pick = (value: string) => {
     floating.current?.close();
     if (value !== selected) {
       onSelected(value);
     }
   };
 
-  const entry = (value: string | null) => (
+  const entry = (value: string) => (
     <button
-      key={value ?? placeholder}
+      key={value}
       type="button"
       aria-pressed={value === selected}
       className={classes([
@@ -64,7 +65,7 @@ export const SearchPicker = (props: SearchPickerProps) => {
       ])}
       onClick={() => pick(value)}
     >
-      {value ?? placeholder}
+      {value}
     </button>
   );
 
@@ -74,6 +75,7 @@ export const SearchPicker = (props: SearchPickerProps) => {
       contentAutoWidth
       contentClasses="Dropdown__menu--wrapper"
       contentOffset={2}
+      contentStyles={{ minWidth: '240px' }}
       placement="bottom-start"
       onOpenChange={(isOpen) => {
         setOpen(isOpen);
@@ -102,21 +104,25 @@ export const SearchPicker = (props: SearchPickerProps) => {
             }}
           />
           <Box className="PreferencesMenu__SearchPicker__List">
-            {search ? null : entry(null)}
+            {pinned && !search ? entry(pinned) : null}
             <Box className="PreferencesMenu__SearchPicker__Groups">
-            {grouped.map(([group, entries]) => (
-              <Box key={group} className={classes([
-                'PreferencesMenu__SearchPicker__Group',
-                showGroups && 'PreferencesMenu__SearchPicker__Group--titled',
-              ])}>
-                {showGroups ? (
-                  <Box className="PreferencesMenu__SearchPicker__Title">
-                    {group}
-                  </Box>
-                ) : null}
-                {entries.map(entry)}
-              </Box>
-            ))}
+              {grouped.map(([group, entries]) => (
+                <Box
+                  key={group}
+                  className={classes([
+                    'PreferencesMenu__SearchPicker__Group',
+                    showGroups &&
+                      'PreferencesMenu__SearchPicker__Group--titled',
+                  ])}
+                >
+                  {showGroups ? (
+                    <Box className="PreferencesMenu__SearchPicker__Title">
+                      {group}
+                    </Box>
+                  ) : null}
+                  {entries.map(entry)}
+                </Box>
+              ))}
             </Box>
             {search && !grouped.length ? (
               <Box className="PreferencesMenu__SearchPicker__Title">
@@ -132,9 +138,8 @@ export const SearchPicker = (props: SearchPickerProps) => {
         aria-expanded={open}
         className="PreferencesMenu__SearchPicker"
       >
+        <span>{selected}</span>
         <Icon name="magnifying-glass" />
-        <span>{selected ?? placeholder}</span>
-        <Icon name={open ? 'chevron-up' : 'chevron-down'} />
       </button>
     </Floating>
   );

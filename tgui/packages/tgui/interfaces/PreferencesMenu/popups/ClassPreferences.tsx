@@ -225,9 +225,9 @@ const ChoiceInput = (props: FieldProps<ChoiceField>) => {
         <SearchPicker
           groups={groups}
           options={options}
-          placeholder={UNSET}
-          selected={value}
-          onSelected={onSet}
+          pinned={UNSET}
+          selected={value ?? UNSET}
+          onSelected={(option) => onSet(option === UNSET ? null : option)}
         />
       </PrefRow>
     );

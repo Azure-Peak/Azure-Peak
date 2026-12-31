@@ -28,35 +28,37 @@ export const KeyBinds = () => {
   );
 
   return (
-    <Section
-      fill
-      scrollable
-      title="Keybinds (Auto-Saves on Change)"
-      buttons={
-        <>
-          <Input
-            className="PreferencesMenu__Keybinds__Search"
-            width="200px"
-            placeholder="Search..."
-            value={search}
-            onChange={setSearch}
-          />
-          <Button color="bad" onClick={() => act('keybindings_reset')}>
-            Reset to default
-          </Button>
-        </>
-      }
-    >
-      <Box className="PreferencesMenu__Keybinds">
-        {shown.map((kb) => (
-          <KeybindRow
-            key={kb.name}
-            kb={kb}
-            slots={constantData.MAX_KEYS_PER_KEYBIND}
-          />
-        ))}
-      </Box>
-    </Section>
+    <Box className="PreferencesMenu__Page">
+      <Section
+        fill
+        scrollable
+        title="Keybinds (Auto-Saves on Change)"
+        buttons={
+          <>
+            <Input
+              className="PreferencesMenu__Keybinds__Search"
+              width="200px"
+              placeholder="Search..."
+              value={search}
+              onChange={setSearch}
+            />
+            <Button color="bad" onClick={() => act('keybindings_reset')}>
+              Reset to default
+            </Button>
+          </>
+        }
+      >
+        <Box className="PreferencesMenu__Keybinds">
+          {shown.map((kb) => (
+            <KeybindRow
+              key={kb.name}
+              kb={kb}
+              slots={constantData.MAX_KEYS_PER_KEYBIND}
+            />
+          ))}
+        </Box>
+      </Section>
+    </Box>
   );
 };
 

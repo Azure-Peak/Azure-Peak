@@ -19,12 +19,7 @@ import {
 import { usePopupId } from 'pm/popups';
 import { useBackendStrict } from 'tgui/backend';
 import { LoadingScreen } from 'tgui/interfaces/common/LoadingScreen';
-import {
-  Box,
-  Button,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { Box, Button, Section, Stack } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 import type {
   AllPagesData,
@@ -105,7 +100,8 @@ export const SubtabIdentityCardInfo = () => {
         tooltip="SELECT THIS FIRST! Selecting race will reset all visual features and some gameplay options."
         value={[
           species_base_name,
-          species_base_name !== species_sub_name && `\u21D2 ${species_sub_name}`,
+          species_base_name !== species_sub_name &&
+            `\u21D2 ${species_sub_name}`,
           !species_check && '(!)',
         ]
           .filter(Boolean)
@@ -182,9 +178,8 @@ export const SubtabIdentityCardInfo = () => {
       <Button.Confirm
         confirmIcon="exclamation-triangle"
         confirmContent="This will scramble all characteristics!"
-        fluid
+        className="PreferencesMenu__LinkButton"
         icon="dice-d20"
-        mt={1}
         onClick={() => act('randomize_normal')}
         tooltip="Randomizes most appearance-related characteristics except species. Also randomizes name."
       >
@@ -193,7 +188,7 @@ export const SubtabIdentityCardInfo = () => {
       <Button.Confirm
         confirmIcon="exclamation-triangle"
         confirmContent="This will scramble EVERYTHING, including text!"
-        fluid
+        className="PreferencesMenu__LinkButton"
         icon="dice"
         onClick={() => act('randomize_full')}
         tooltip="Randomizes basically everything, including resetting flavortext and similar."
@@ -225,7 +220,10 @@ export const SubtabIdentityCardGameplay = () => {
   return (
     <Section title="Gameplay">
       <PrefRow.Pick
-        className={classes(['PreferencesMenu__PatronSelection', selected_faith])}
+        className={classes([
+          'PreferencesMenu__PatronSelection',
+          selected_faith,
+        ])}
         label={'\u16C9 Patron \u16E3'}
         value={`${selected_patron} - ${selected_faith}`}
         onClick={() => setPopupId('PatronSelect')}
@@ -266,16 +264,16 @@ export const SubtabIdentityCardGameplay = () => {
         onSelected={(value) => act('extra_language', { value })}
       />
       <SubtabIdentityCardGameplayCardCulinary />
-      <Button fluid icon="paw" mt={1} onClick={() => act('familiar_prefs')}>
-        Familiar Preferences
-      </Button>
-      <Button
-        fluid
-        icon="wand-sparkles"
+      <PrefRow.Pick
+        label="Familiar"
+        value="Preferences"
+        onClick={() => act('familiar_prefs')}
+      />
+      <PrefRow.Pick
+        label="Loadout"
+        value={`${loadout_cost || 0} points, ${loadout_tri_cost || 0} TRI`}
         onClick={() => act('open_loadout')}
-      >
-        Change Loadout ({loadout_cost || 0} points, {loadout_tri_cost || 0} TRI)
-      </Button>
+      />
     </Section>
   );
 };
@@ -679,9 +677,7 @@ export const SubtabIdentityCardVices = () => {
           onSelected={(value) => act('charflaw_averse_choice', { value })}
         />
       ) : null}
-      <Button fluid icon="bars" mt={0.5} onClick={() => setPopupId('CharFlaw')}>
-        Open Menu
-      </Button>
+      <PrefRow.Pick value="Open Menu" onClick={() => setPopupId('CharFlaw')} />
     </Section>
   );
 };
