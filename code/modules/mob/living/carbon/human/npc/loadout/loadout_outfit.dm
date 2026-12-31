@@ -24,7 +24,7 @@
 		return
 	for(var/obj/item/gear in H.get_equipped_items(TRUE) + H.held_items)
 		var/bound = (gear.type in bound_types)
-		if(bound || custom_fit_kit || (gear.type in custom_fit_types))
+		if(bound || (gear.type in custom_fit_types) || (custom_fit_kit && !(gear.type in GLOB.npc_custom_fit_exempt)))
 			gear.AddComponent(/datum/component/custom_fit, H, bound)
 			continue
 		var/source_type = steel_swaps?[gear.type]

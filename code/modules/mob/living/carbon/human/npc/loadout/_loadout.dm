@@ -54,6 +54,30 @@ GLOBAL_LIST_INIT(npc_gronn_talismans, list(
 	/datum/patron/divine/dendor = /obj/item/clothing/neck/roguetown/psicross/dendor/gronn,
 ))
 
+GLOBAL_LIST_INIT(npc_custom_fit_exempt, list(
+	/obj/item/clothing/head/roguetown/armingcap,
+	/obj/item/clothing/head/roguetown/helmet/leather,
+	/obj/item/clothing/neck/roguetown/coif,
+	/obj/item/clothing/neck/roguetown/leather,
+	/obj/item/clothing/wrists/roguetown/bracers/leather,
+	/obj/item/clothing/wrists/roguetown/bracers/leather/heavy,
+	/obj/item/clothing/gloves/roguetown/leather,
+	/obj/item/clothing/gloves/roguetown/fingerless_leather,
+	/obj/item/clothing/suit/roguetown/armor/leather,
+	/obj/item/clothing/suit/roguetown/armor/gambeson,
+	/obj/item/clothing/suit/roguetown/armor/gambeson/light,
+	/obj/item/clothing/suit/roguetown/shirt/undershirt/black,
+	/obj/item/clothing/under/roguetown/trou,
+	/obj/item/clothing/under/roguetown/trou/leather,
+	/obj/item/clothing/under/roguetown/heavy_leather_pants,
+	/obj/item/clothing/shoes/roguetown/boots/leather,
+	/obj/item/clothing/shoes/roguetown/boots/leather/reinforced,
+	/obj/item/storage/belt/rogue/leather,
+	/obj/item/storage/belt/rogue/leather/black,
+	/obj/item/storage/backpack/rogue/satchel,
+	/obj/item/storage/backpack/rogue/satchel/black,
+))
+
 GLOBAL_LIST_INIT(npc_steel_upgrades, list(
 	/obj/item/rogueweapon/shield/iron = /obj/item/rogueweapon/shield/tower/metal,
 	/obj/item/rogueweapon/shield/heater = /obj/item/rogueweapon/shield/tower/metal,
