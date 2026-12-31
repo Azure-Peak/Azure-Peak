@@ -94,6 +94,7 @@
 	for(var/agent_name in GLOB.court_agents)
 		if(GLOB.court_agents[agent_name] == src)
 			GLOB.court_agents -= agent_name
+	SStreasury.remove_person(src)
 	remove_verb(src, /mob/living/carbon/human/proc/mercenary_statusupdate)
 	remove_verb(src, /datum/job/roguetown/adventurer/courtagent/proc/remember_employer)
 

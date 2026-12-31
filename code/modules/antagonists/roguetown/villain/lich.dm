@@ -79,6 +79,11 @@
 	greet()
 	return ..()
 
+/datum/antagonist/lich/after_name_change()
+	. = ..()
+	var/mob/living/carbon/human/renamed_body = owner.current
+	renamed_body.leave_public_rosters()
+
 /datum/antagonist/lich/greet()
 	to_chat(owner.current, span_userdanger("An immortal king cries for new subjects. Subdue and conquer."))
 	owner.announce_objectives()
