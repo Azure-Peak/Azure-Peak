@@ -239,4 +239,9 @@
     text-decoration: underline;
     color: var(--p-ink);
   }
+
+  // Make sure this is still contrasting
+  .APMRT__Tooltip {
+    background: $bg;
+  }
 }
