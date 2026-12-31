@@ -916,7 +916,7 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/raneshen
-	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster/ranesheni
 
 /datum/npc_archetype/infamous/desert_rider/janissary
 	name = "Desert Rider Janissary"
@@ -1030,7 +1030,7 @@
 /datum/npc_archetype/infamous/desert_rider/sahir
 	abstract_type = /datum/npc_archetype/infamous/desert_rider/sahir
 	job = "Desert Rider Sahir"
-	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	body = /datum/npc_body/northern_commoner/outlaw/duelist/ranesheni
 	stat_modifiers = list("intelligence" = 3, "willpower" = 2, "perception" = 2, "speed" = 1)
 	player_statpack = /datum/statpack/mental/scholarly
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -1729,7 +1729,7 @@
 /datum/npc_archetype/infamous/naledi/hierophant
 	name = "Naledi Hierophant"
 	job = "Naledi Hierophant"
-	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	body = /datum/npc_body/northern_commoner/outlaw/duelist/naledi
 	stat_modifiers = list("intelligence" = 3, "willpower" = 2, "speed" = 2, "perception" = 1, "constitution" = -1)
 	player_statpack = /datum/statpack/mental/scholarly
 	survival = SKILL_LEVEL_NOVICE
@@ -1754,7 +1754,7 @@
 /datum/npc_archetype/infamous/naledi/pontifex
 	name = "Naledi Pontifex"
 	job = "Naledi Pontifex"
-	body = /datum/npc_body/northern_commoner/outlaw/pugilist
+	body = /datum/npc_body/northern_commoner/outlaw/pugilist/naledi
 	stat_modifiers = list("constitution" = 3, "strength" = 2, "willpower" = 2)
 	player_statpack = /datum/statpack/mental/zealous
 	brawl = SKILL_LEVEL_APPRENTICE

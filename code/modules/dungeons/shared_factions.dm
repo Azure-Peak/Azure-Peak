@@ -752,6 +752,47 @@
 		/obj/item/rogueweapon/sword/long/artifact = 1,
 	)
 
+/datum/dungeon_faction/rogue_naledi
+	name = "rogue Naledi"
+	faction_id = QUEST_FACTION_ROGUE_NALEDI
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/naledi_hierophant = 1,
+		/mob/living/carbon/human/species/human/northern/naledi_pontifex = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/naledi_hierophant/rogue = 1,
+		/mob/living/carbon/human/species/human/northern/naledi_pontifex/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_naledi = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/archer = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/caster = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/levy = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_naledi = 4,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/archer = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/caster = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/elite = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/pontifex = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/sabre/artifact = 1,
+		/obj/item/rogueweapon/spear/artifact = 1,
+		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact/janissary = 1,
+		/obj/item/clothing/gloves/roguetown/knuckles/artifact = 1,
+	)
+
 /datum/dungeon_faction/poachers
 	name = "Azurian poachers"
 	faction_id = QUEST_FACTION_POACHER

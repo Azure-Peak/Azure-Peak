@@ -4,6 +4,9 @@
 	var/species
 	var/list/species_pool
 	var/list/excluded_species
+	var/list/species_taurs
+	var/species_taur_chance = 100
+	var/list/species_taur_colors
 	var/body_gender
 	var/randomise_character = TRUE
 	var/random_hair = TRUE
@@ -35,7 +38,9 @@
 		return
 	var/chosen_species = species
 	if(!chosen_species && length(species_pool))
-		chosen_species = pick(species_pool - excluded_species)
+		var/list/choices = species_pool.Copy()
+		choices -= excluded_species
+		chosen_species = pickweight(choices)
 	if(chosen_species)
 		H.set_species(chosen_species)
 	apply_gender(H, body_gender ? body_gender : pick(MALE, FEMALE))
@@ -44,6 +49,12 @@
 	H.gender = new_gender
 	if(randomise_character)
 		H.dna.species.random_character(H)
+
+/datum/npc_body/proc/apply_taur(mob/living/carbon/human/H)
+	var/new_taur = species_taurs?[H.dna?.species?.type]
+	if(!new_taur || !prob(species_taur_chance))
+		return
+	H.Taurize(new_taur, length(species_taur_colors) ? pick(species_taur_colors) : "#ffffff")
 
 /datum/npc_body/proc/apply_setup(mob/living/carbon/human/H)
 	if(!H)

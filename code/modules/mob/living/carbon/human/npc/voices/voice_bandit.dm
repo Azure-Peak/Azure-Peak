@@ -206,3 +206,15 @@
 
 /datum/npc_voice/bandit/ranger/etruscan
 	language = ",u"
+
+/datum/npc_voice/bandit/naledi
+	language = ",c"
+
+/datum/npc_voice/bandit/duelist/naledi
+	language = ",c"
+
+/datum/npc_voice/bandit/ranesheni
+	language = ",j"
+
+/datum/npc_voice/bandit/duelist/ranesheni
+	language = ",j"

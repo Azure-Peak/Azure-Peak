@@ -1461,6 +1461,9 @@
 /obj/item/clothing/cloak/half/orange
 	color = CLOTHING_ORANGE
 
+/obj/item/clothing/cloak/half/naledi
+	color = CLOTHING_WOAD_BLUE
+
 /obj/item/clothing/cloak/half/otavan
 	color = CLOTHING_OTAVAN_BLUE
 

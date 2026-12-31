@@ -653,6 +653,9 @@
 	desc = "A long, continuous strip of cloth that is wrapped around the top of a persons head. It is worn mostly in the southern reaches of Psydonia."
 	icon_state = "turban"
 
+/obj/item/clothing/head/roguetown/turban/naledi
+	color = CLOTHING_YELLOW_OCHRE
+
 /obj/item/clothing/head/roguetown/articap
 	name = "artificer's cap"
 	desc = "A sporting cap with a small gear adornment. Popular fashion amongst engineers."

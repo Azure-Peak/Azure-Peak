@@ -319,6 +319,28 @@
 	voice = /datum/npc_voice/bandit/duelist
 	voicepacks = list(list(/datum/voicepack/male/evil, /datum/voicepack/female/haughty))
 
+/datum/npc_body/northern_commoner/outlaw/duelist/naledi
+	voice = /datum/npc_voice/bandit/duelist/naledi
+	languages = list(/datum/language/celestial)
+	species_pool = NPC_NALEDI_SPECIES
+	excluded_species = list(/datum/species/demihuman)
+
+/datum/npc_body/northern_commoner/outlaw/pugilist/naledi
+	voice = /datum/npc_voice/bandit/naledi
+	languages = list(/datum/language/celestial)
+	species_pool = NPC_NALEDI_SPECIES
+	excluded_species = list(/datum/species/demihuman)
+
+/datum/npc_body/northern_commoner/outlaw/duelist/ranesheni
+	voice = /datum/npc_voice/bandit/duelist/ranesheni
+	languages = list(/datum/language/raneshi)
+	species_pool = NPC_RANESHENI_SPECIES
+
+/datum/npc_body/northern_commoner/outlaw/battlemaster/ranesheni
+	voice = /datum/npc_voice/bandit/ranesheni
+	languages = list(/datum/language/raneshi)
+	species_pool = NPC_RANESHENI_SPECIES
+
 /datum/npc_body/northern_commoner/outlaw/duelist/etruscan
 	voice = /datum/npc_voice/bandit/duelist/etruscan
 	languages = list(/datum/language/etruscan)

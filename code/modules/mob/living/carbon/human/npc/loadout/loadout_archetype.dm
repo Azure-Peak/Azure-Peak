@@ -126,6 +126,8 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 	// Before the outfit, as Taurize drops worn shoes
 	if(taur_type)
 		H.Taurize(taur_type, length(taur_colors) ? pick(taur_colors) : "#ffffff")
+	else
+		npc_body?.apply_taur(H)
 	var/datum/outfit/npc/outfit = build_outfit()
 	H.equipOutfit(outfit)
 	outfit.add_aesthetics(H)

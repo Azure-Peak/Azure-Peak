@@ -117,6 +117,9 @@
 /obj/item/clothing/head/roguetown/roguehood/shalal/black
 	color = CLOTHING_BLACK
 
+/obj/item/clothing/head/roguetown/roguehood/shalal/naledi
+	color = CLOTHING_WOAD_BLUE
+
 /obj/item/clothing/head/roguetown/roguehood/shalal/purple
 	color = CLOTHING_PURPLE
 
@@ -134,6 +137,9 @@
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/white
 	color = CLOTHING_WHITE
+
+/obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen/naledi
+	color = CLOTHING_WOAD_BLUE
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen
 	name = "padded headscarf"
