@@ -18,6 +18,14 @@ GLOBAL_LIST_INIT(parchment_skins, list(
 	"classic_black" = "Charcoal",
 ))
 
+GLOBAL_LIST_INIT(menu_sound_sets, list(
+	"match" = "Auto",
+	"stone" = "Stone",
+	"leather" = "Leather",
+	"book" = "Book",
+	"paper" = "Paper",
+))
+
 GLOBAL_LIST_INIT(statbrowser_themes, list(
 	"dark" = "Matte Black",
 	"light" = "Leatherbound",

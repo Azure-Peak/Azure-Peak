@@ -44,4 +44,5 @@
 	. = ..()
 	. += get_asset_datum(/datum/asset/json/preferences)
 	. += get_asset_datum(/datum/asset/json/loadout)
+	. += get_asset_datum(/datum/asset/simple/menu_sounds)
 	. += get_asset_datum(/datum/asset/simple/webworkers)

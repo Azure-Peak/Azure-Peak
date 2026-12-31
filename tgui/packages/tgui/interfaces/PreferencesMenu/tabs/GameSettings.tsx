@@ -113,6 +113,8 @@ const InterfaceSettings = () => {
   const {
     tgui_theme,
     parchment_skin,
+    menu_sounds,
+    menu_sound_set,
     statbrowser_theme,
     tgui_lock,
     ambientocclusion,
@@ -146,6 +148,21 @@ const InterfaceSettings = () => {
         action="parchment_skin"
         names={constantData?.parchment_skins ?? {}}
         selected={parchment_skin}
+      />
+      <ToggleRow
+        label="Menu Sounds"
+        tooltip="Play sounds when you click things in this menu. Follows your master volume."
+        action="menu_sounds"
+        value={menu_sounds}
+        off="Off"
+        on="On"
+      />
+      <NamedChoiceRow
+        label="Button Sound"
+        tooltip="The sound buttons make. Auto picks one to suit your Parchment Theme."
+        action="menu_sound_set"
+        names={constantData?.menu_sound_sets ?? {}}
+        selected={constantData?.menu_sound_sets?.[menu_sound_set] ?? ''}
       />
       <NamedChoiceRow
         label="Panel Theme"

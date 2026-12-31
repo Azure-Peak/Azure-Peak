@@ -65,6 +65,14 @@
 			else if(new_skin in GLOB.parchment_skins)
 				parchment_skin = new_skin
 			return CHARACTER_ACT_DATA_UPDATE
+		if("menu_sounds")
+			menu_sounds = !menu_sounds
+			return CHARACTER_ACT_DATA_UPDATE
+		if("menu_sound_set")
+			var/new_set = params["value"]
+			if(new_set in GLOB.menu_sound_sets)
+				menu_sound_set = new_set
+			return CHARACTER_ACT_DATA_UPDATE
 		if("bancheck")
 			if(!COOLDOWN_FINISHED(src, bancheck_cooldown))
 				return CHARACTER_ACT_DATA_UPDATE

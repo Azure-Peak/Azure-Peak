@@ -6,6 +6,9 @@ export type Color = string; // Color, may or may not include #
 export type AllPagesData = {
   current_tab: number;
   parchment_skin: string;
+  menu_sounds: BooleanLike;
+  menu_sound_set: string;
+  menu_sound_volume: number;
 
   pq: TrustedHTML;
   hide_pq: BooleanLike;

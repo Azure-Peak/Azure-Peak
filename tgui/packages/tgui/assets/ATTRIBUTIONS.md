@@ -53,3 +53,21 @@ Changes: Cropped.
 - character_setup/quill.png: icons/roguetown/items/natural.dmi
 - character_setup/horn.png: icons/obj/musician.dmi
 - character_setup/page.png: icons/roguetown/items/misc.dmi
+
+## Menu sounds
+
+Changes: Trimmed, faded and matched in loudness. Page and paper sounds also have their treble reduced.
+
+Kenney Vleugels, "50 RPG sound effects". https://opengameart.org/content/50-rpg-sound-effects License: CC0 1.0.
+- menu_sounds/menu_leather_1.ogg: dropLeather.ogg
+- menu_sounds/menu_leather_2.ogg: handleSmallLeather.ogg
+- menu_sounds/menu_book.ogg: bookPlace3.ogg
+- menu_sounds/menu_page_1.ogg: bookFlip2.ogg
+- menu_sounds/menu_page_2.ogg: bookFlip3.ogg
+- menu_sounds/menu_open.ogg: bookOpen.ogg
+- menu_sounds/menu_close.ogg: bookClose.ogg
+
+From this repository:
+- menu_sounds/menu_stone.ogg: sound/items/stonestone.ogg
+- menu_sounds/menu_paper.ogg: sound/foley/dropsound/paper_drop.ogg
+- menu_sounds/menu_save.ogg: sound/items/inqslip_sealed.ogg

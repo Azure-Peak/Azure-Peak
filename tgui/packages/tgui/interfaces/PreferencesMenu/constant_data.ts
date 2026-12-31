@@ -49,6 +49,7 @@ export type ConstantData = {
   statpacks: Record<Path, ConstantStatpack>;
   taur_types: Record<Path, ConstantTaurType>;
   parchment_skins: Record<string, string>;
+  menu_sound_sets: Record<string, string>;
   tgui_themes: Record<string, string>;
   statbrowser_themes: Record<string, string>;
   virtues: Record<Path, ConstantVirtue>;

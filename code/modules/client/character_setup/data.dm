@@ -13,6 +13,9 @@
 	return list(
 		"current_tab" = current_tab,
 		"parchment_skin" = get_parchment_skin_display_name(),
+		"menu_sounds" = menu_sounds,
+		"menu_sound_set" = menu_sound_set,
+		"menu_sound_volume" = mastervol,
 
 		"pq" = get_playerquality(parent.ckey, text = TRUE),
 		"hide_pq" = should_hide_pq_for(user),

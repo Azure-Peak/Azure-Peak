@@ -12,12 +12,14 @@ import type { AllPagesData } from './data';
 import { getActivePopup } from './popups';
 import { Header } from './shell/Header';
 import { InfoBar } from './shell/InfoBar';
+import { useMenuSounds } from './sounds';
 import { CharacterCreator } from './tabs/CharacterCreator';
 import { GameSettings } from './tabs/GameSettings';
 import { KeyBinds } from './tabs/KeyBinds';
 
 export const PreferencesMenu = () => {
   const [, setConstantData] = useConstantPrefs();
+  useMenuSounds();
 
   let popup: ReactNode = null;
   try {

@@ -2,7 +2,7 @@ import { useConstantPrefs } from 'pm/constant_data';
 import type { AllPagesData } from 'pm/data';
 import { usePopupId } from 'pm/popups';
 import { useBackendStrict } from 'tgui/backend';
-import { Box, Tooltip } from 'tgui-core/components';
+import { Box, Icon, Tooltip } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 import { NavButton, NavConfirm } from './NavButton';
 
@@ -70,14 +70,41 @@ export const InfoBar = () => {
         Export Save
       </NavConfirm>
       <SkinPicker />
+      <SoundToggle />
     </Box>
+  );
+};
+
+const SoundToggle = () => {
+  const { act, data } = useBackendStrict<AllPagesData>();
+  const { menu_sounds } = data;
+
+  return (
+    <Tooltip
+      content={menu_sounds ? 'Menu sounds: On' : 'Menu sounds: Off'}
+      position="bottom-end"
+    >
+      <button
+        type="button"
+        aria-label="Menu sounds"
+        aria-pressed={!!menu_sounds}
+        data-sfx="none"
+        className={classes([
+          'PreferencesMenu__SoundToggle',
+          !menu_sounds && 'PreferencesMenu__SoundToggle--off',
+        ])}
+        onClick={() => act('menu_sounds')}
+      >
+        <Icon name="volume-up" />
+      </button>
+    </Tooltip>
   );
 };
 
 const SkinPicker = () => {
   const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<AllPagesData>();
-  const { parchment_skin } = data;
+  const { menu_sound_set, parchment_skin } = data;
 
   return (
     <Box className="PreferencesMenu__Skins">
@@ -88,6 +115,7 @@ const SkinPicker = () => {
             <button
               type="button"
               aria-label={name}
+              data-sfx={menu_sound_set === 'match' ? 'none' : undefined}
               aria-pressed={name === parchment_skin}
               className={classes([
                 'PreferencesMenu__Skins__Swatch',

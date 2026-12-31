@@ -9,7 +9,7 @@ export const SaveUndo = () => {
 
   return (
     <>
-      <Button icon="floppy-disk" onClick={() => act('save')}>
+      <Button data-sfx="save" icon="floppy-disk" onClick={() => act('save')}>
         Save
       </Button>
       <Button.Confirm
