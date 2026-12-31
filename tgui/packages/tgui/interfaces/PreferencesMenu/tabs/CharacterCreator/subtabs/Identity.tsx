@@ -21,12 +21,7 @@ import { useBackendStrict } from 'tgui/backend';
 import { LoadingScreen } from 'tgui/interfaces/common/LoadingScreen';
 import { Box, Button, Section, Stack } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
-import type {
-  AllPagesData,
-  IdentityData,
-  QuirkWithMetadata,
-  VirtueWithMetadata,
-} from '../data';
+import type { AllPagesData, IdentityData } from '../data';
 
 export const SubtabIdentity = () => {
   return (
@@ -41,25 +36,22 @@ export const SubtabIdentity = () => {
             <SubtabIdentityCardInfo />
           </Stack.Item>
           <Stack.Item>
-            <SubtabIdentityCardVoice />
-          </Stack.Item>
-          <Stack.Item>
-            <SubtabIdentityCardBark />
-          </Stack.Item>
-          <Stack.Item>
             <SubtabIdentityCardToggles />
           </Stack.Item>
           <SubtabIdentityDownstreamPaneLeft />
         </Stack>
         <Stack vertical>
           <Stack.Item>
-            <SubtabIdentityCardGameplay />
+            <SubtabIdentityCardBackstory />
           </Stack.Item>
           <Stack.Item>
-            <SubtabIdentityCardTraits />
+            <SubtabIdentityCardFavorites />
           </Stack.Item>
           <Stack.Item>
-            <SubtabIdentityCardVices />
+            <SubtabIdentityCardVoice />
+          </Stack.Item>
+          <Stack.Item>
+            <SubtabIdentityCardBark />
           </Stack.Item>
           <SubtabIdentityDownstreamPaneRight />
         </Stack>
@@ -75,10 +67,13 @@ export const SubtabIdentityCardInfo = () => {
   const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<AllPagesData & IdentityData>();
   const {
+    age,
     clothes_pref,
+    domhand,
     highlight_color,
     nickname,
     pen_name,
+    possible_ages,
     pronouns,
     race_bonus,
     race_bonus_options,
@@ -174,6 +169,20 @@ export const SubtabIdentityCardInfo = () => {
         selected={clothes_pref}
         onSelected={(value) => act('clothespref', { value })}
       />
+      <PrefRow.Dropdown
+        label="Age"
+        options={possible_ages}
+        selected={age}
+        onSelected={(value) => act('age', { value })}
+      />
+      <PrefRow.Choice
+        label="Dominance"
+        options={['Left', 'Right']}
+        selected={domhand === 2 ? 'Right' : 'Left'}
+        onSelected={(side) =>
+          act('domhand', { value: side === 'Right' ? 2 : 1 })
+        }
+      />
       <Button.Confirm
         confirmIcon="exclamation-triangle"
         confirmContent="This will scramble all characteristics!"
@@ -198,26 +207,19 @@ export const SubtabIdentityCardInfo = () => {
   );
 };
 
-export const SubtabIdentityCardGameplay = () => {
+export const SubtabIdentityCardBackstory = () => {
   const { act, data } = useBackendStrict<IdentityData>();
   const {
-    age,
-    combat_music,
-    domhand,
     free_language,
     free_language_options,
-    loadout_cost,
-    loadout_tri_cost,
-    possible_ages,
     selected_faith,
     selected_patron,
-    statpack_name,
     virtue_origin,
   } = data;
   const [, setPopupId] = usePopupId();
 
   return (
-    <Section title="Gameplay">
+    <Section title="Backstory">
       <PrefRow.Pick
         className={classes([
           'PreferencesMenu__PatronSelection',
@@ -232,52 +234,34 @@ export const SubtabIdentityCardGameplay = () => {
         value={virtue_origin}
         onClick={() => setPopupId('Origin')}
       />
-      <PrefRow.Pick
-        label="Statpack"
-        value={statpack_name}
-        onClick={() => setPopupId('Statpack')}
-      />
-      <PrefRow.Pick
-        label="Combat Music"
-        value={combat_music}
-        onClick={() => setPopupId('CombatMusic')}
-      />
-      <PrefRow.Dropdown
-        label="Age"
-        options={possible_ages}
-        selected={age}
-        onSelected={(value) => act('age', { value })}
-      />
-      <PrefRow.Choice
-        label="Dominance"
-        options={['Left', 'Right']}
-        selected={domhand === 2 ? 'Right' : 'Left'}
-        onSelected={(side) =>
-          act('domhand', { value: side === 'Right' ? 2 : 1 })
-        }
-      />
       <PrefRow.Dropdown
         label="Free Language"
         options={free_language_options}
         selected={free_language}
         onSelected={(value) => act('extra_language', { value })}
       />
-      <SubtabIdentityCardGameplayCardCulinary />
+    </Section>
+  );
+};
+
+export const SubtabIdentityCardFavorites = () => {
+  const { data } = useBackendStrict<IdentityData>();
+  const { combat_music } = data;
+  const [, setPopupId] = usePopupId();
+
+  return (
+    <Section title="Favorites">
+      <SubtabIdentityCardFavoritesCulinary />
       <PrefRow.Pick
-        label="Familiar"
-        value="Preferences"
-        onClick={() => act('familiar_prefs')}
-      />
-      <PrefRow.Pick
-        label="Loadout"
-        value={`${loadout_cost || 0} points, ${loadout_tri_cost || 0} TRI`}
-        onClick={() => act('open_loadout')}
+        label="Combat Music"
+        value={combat_music}
+        onClick={() => setPopupId('CombatMusic')}
       />
     </Section>
   );
 };
 
-const SubtabIdentityCardGameplayCardCulinary = () => {
+const SubtabIdentityCardFavoritesCulinary = () => {
   const [constantData] = useConstantPrefs();
   const { data } = useBackendStrict<IdentityData>();
   const { favorite_cuisine, favorite_dish, favorite_drink } = data;
@@ -526,157 +510,6 @@ const SubtabIdentityCardToggles = () => {
           onSelected={() => act('char_toggle', { flag: toggle.flag })}
         />
       ))}
-    </Section>
-  );
-};
-
-export const SubtabIdentityCardTraits = () => {
-  const { data } = useBackendStrict<IdentityData>();
-  const { quirks, virtues } = data;
-
-  return (
-    <Section
-      title="Virtues and Quirks"
-      className="PreferencesMenu__Section__Virtues"
-    >
-      {virtues.map((virtue) => (
-        <VirtueEntry key={virtue.id} entry={virtue} />
-      ))}
-      {quirks.map((quirk) => (
-        <QuirkEntry key={quirk.id} entry={quirk} />
-      ))}
-    </Section>
-  );
-};
-
-export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
-  const { entry } = props;
-  const { act } = useBackendStrict();
-  const { id, slot_name, virtue, spawn_error } = entry;
-  const [, setPopupId] = usePopupId();
-
-  return (
-    <>
-      <PrefRow.Pick
-        label={slot_name}
-        value={virtue.name}
-        warning={
-          spawn_error &&
-          `This virtue will not be applied on spawn: ${spawn_error}`
-        }
-        onClick={() => setPopupId('Virtue', { id })}
-        extra={
-          virtue.tricost > 0 ? (
-            <Box inline textColor="var(--pm-row-text)">
-              {virtue.tricost} TRI
-            </Box>
-          ) : null
-        }
-      />
-      {virtue.picked_choices.map((choice) => (
-        <PrefRow.Entry
-          key={choice.choice}
-          className="PreferencesMenu__Row--indented"
-          value={choice.choice}
-          tooltip={
-            choice.tooltip ? (
-              // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
-              <Box dangerouslySetInnerHTML={{ __html: choice.tooltip }} />
-            ) : null
-          }
-          onRemove={() =>
-            act('subvirtue', { id, task: 'remove', index: choice.index })
-          }
-        />
-      ))}
-      {virtue.max_choices > 0 ? (
-        <PrefRow.Pick
-          className="PreferencesMenu__Row--indented"
-          value={
-            virtue.picked_choices.length >= virtue.max_choices
-              ? 'Change Bonuses'
-              : virtue.next_cost > 0
-                ? `Pick Bonus (${virtue.next_cost} TRI)`
-                : 'Pick Bonus'
-          }
-          onClick={() => setPopupId('BonusSelect', { virtue: id })}
-        />
-      ) : null}
-    </>
-  );
-};
-
-export const QuirkEntry = (props: { entry: QuirkWithMetadata }) => {
-  const { entry } = props;
-  const { id, slot_name, quirk, spawn_error } = entry;
-  const [, setPopupId] = usePopupId();
-
-  return (
-    <PrefRow.Pick
-      label={slot_name}
-      value={quirk.name}
-      warning={
-        spawn_error && `This quirk will not be applied on spawn: ${spawn_error}`
-      }
-      onClick={() => setPopupId('Quirk', { id })}
-    />
-  );
-};
-
-export const SubtabIdentityCardVices = () => {
-  const [constantData] = useConstantPrefs();
-  const { act, data } = useBackendStrict<IdentityData>();
-  const { charflaws, has_averse, averse_chosen_faction } = data;
-  const [, setPopupId] = usePopupId();
-
-  return (
-    <Section title="Vices" className="PreferencesMenu__Section__Vices">
-      {charflaws.map((flaw) => (
-        <Box key={flaw.type}>
-          <PrefRow.Entry
-            value={`${flaw.name}${flaw.warning ? ' (Requires Extra Vice!)' : ''}`}
-            onRemove={
-              flaw.removable
-                ? () => act('toggle_charflaw', { flaw: flaw.type })
-                : undefined
-            }
-          />
-          {flaw.picked_choices.map((choice) => (
-            <PrefRow.Entry
-              key={choice.choice}
-              className="PreferencesMenu__Row--indented"
-              value={choice.choice}
-              onRemove={() =>
-                act('charflaw_subchoice', {
-                  flaw: flaw.type,
-                  task: 'remove',
-                  index: choice.index,
-                })
-              }
-            />
-          ))}
-          {flaw.max_choices > 0 ? (
-            <PrefRow.Pick
-              className="PreferencesMenu__Row--indented"
-              value={
-                flaw.picked_choices.length >= flaw.max_choices
-                  ? 'Change Options'
-                  : 'Pick Option'
-              }
-              onClick={() => setPopupId('BonusSelect', { flaw: flaw.type })}
-            />
-          ) : null}
-        </Box>
-      ))}
-      {has_averse ? (
-        <PrefRow.Dropdown
-          label="Loathed Group"
-          options={constantData?.averse_factions ?? []}
-          selected={averse_chosen_faction}
-          onSelected={(value) => act('charflaw_averse_choice', { value })}
-        />
-      ) : null}
-      <PrefRow.Pick value="Open Menu" onClick={() => setPopupId('CharFlaw')} />
     </Section>
   );
 };

@@ -26,8 +26,6 @@
 		"favorite_dish" = favorite_dish,
 		"favorite_drink" = favorite_drink,
 
-		"loadout_cost" = 0,
-		"loadout_tri_cost" = 0,
 
 		"selected_faith" = null,
 		"selected_patron" = null,
@@ -83,19 +81,6 @@
 	if(ispath(extra_language, /datum/language))
 		var/datum/language/selected_lang = extra_language
 		data["free_language"] = selected_lang::name
-
-	var/loadout_cost = 0
-	var/loadout_tri_cost = 0
-	for(var/item_name in gear_list)
-		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
-		if(!LI)
-			continue
-		loadout_cost += LI.cost
-		if(LI.triumph_cost)
-			loadout_tri_cost += LI.triumph_cost
-
-	data["loadout_cost"] = loadout_cost
-	data["loadout_tri_cost"] = loadout_tri_cost
 
 	var/datum/faith/selected_faith = GLOB.faithlist[selected_patron.associated_faith]
 	data["selected_faith"] = selected_faith.name

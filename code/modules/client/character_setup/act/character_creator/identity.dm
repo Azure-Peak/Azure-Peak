@@ -262,9 +262,13 @@
 			return ui_act_character_creator_identity_subcharflaw(params, user)
 
 		if("open_loadout")
+			for(var/datum/tgui/open_ui as anything in user.tgui_open_uis)
+				if(istype(open_ui.src_object, /datum/loadout_menu) && open_ui.window)
+					winset(user, open_ui.window.id, "focus=true")
+					return FALSE
 			var/datum/loadout_menu/LM = new(user.client)
 			LM.ui_interact(user)
-			return CHARACTER_ACT_DATA_UPDATE
+			return FALSE
 
 		if("set_barksound")
 			var/new_bork = params["barksound"]

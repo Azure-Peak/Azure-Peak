@@ -14,6 +14,29 @@ const scrollParentOf = (element: HTMLElement) => {
   return null;
 };
 
+export const useSeen = () => {
+  const [element, setElement] = useState<HTMLDivElement | null>(null);
+  const [seen, setSeen] = useState(false);
+
+  useEffect(() => {
+    if (seen || !element) {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setSeen(true);
+        }
+      },
+      { root: scrollParentOf(element), rootMargin: '100px 0px' },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [seen, element]);
+
+  return { seen, ref: setElement };
+};
+
 export const useIncrementalLimit = (total: number, resetKey?: string) => {
   const [limit, setLimit] = useState(CHUNK);
   const [end, setEnd] = useState<HTMLDivElement | null>(null);

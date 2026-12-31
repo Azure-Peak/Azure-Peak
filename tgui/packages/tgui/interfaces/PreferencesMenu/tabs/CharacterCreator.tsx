@@ -10,6 +10,7 @@ import { SubtabIdentity } from './CharacterCreator/subtabs/Identity';
 import { SubtabMarkings } from './CharacterCreator/subtabs/Markings';
 import { SubtabPolitics } from './CharacterCreator/subtabs/Politics';
 import { SubtabVillain } from './CharacterCreator/subtabs/Villains';
+import { SubtabVirtues } from './CharacterCreator/subtabs/Virtues';
 
 const FULL_WIDTH = [Subtab.CLASS, Subtab.FLAVOR_TEXT, Subtab.POLITICS];
 
@@ -36,6 +37,8 @@ const CharacterCreatorSubtab = (props: { subtab: Subtab }) => {
   switch (subtab) {
     case Subtab.IDENTITY:
       return <SubtabIdentity />;
+    case Subtab.VIRTUES:
+      return <SubtabVirtues />;
     case Subtab.APPEARANCE:
       return <SubtabAppearance />;
     case Subtab.MARKINGS:

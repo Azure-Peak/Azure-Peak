@@ -257,8 +257,6 @@ export type IdentityData = {
   favorite_dish: number; // bitflag
   favorite_drink: number; // bitflag
 
-  loadout_cost: number;
-  loadout_tri_cost: number;
 
   virtue_origin: string;
   free_language: string;

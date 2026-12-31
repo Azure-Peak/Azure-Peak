@@ -10,7 +10,7 @@ import {
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { useIncrementalLimit } from './common/IncrementalList';
+import { useIncrementalLimit, useSeen } from './common/IncrementalList';
 import {
   BUTTON_BG,
   compactButtonStyle,
@@ -223,32 +223,41 @@ const TintFilters = (props: { keys: string[] }) => (
   </svg>
 );
 
-const ItemIcon = (props: { layers: PreviewLayer[] | null }) => (
-  <Box
-    position="relative"
-    width={ITEM_ICON_SIZE}
-    height={ITEM_ICON_SIZE}
-    mr={0.5}
-    style={{ flexShrink: 0 }}
-  >
-    {props.layers?.map((layer) => {
-      const key = tintKey(layer.color);
-      return (
-        <DmIcon
-          key={layer.icon_state}
-          icon={layer.icon}
-          icon_state={layer.icon_state}
-          position="absolute"
-          top={0}
-          left={0}
-          width={ITEM_ICON_SIZE}
-          height={ITEM_ICON_SIZE}
-          style={key ? { filter: `url(#loadout-tint-${key})` } : undefined}
-        />
-      );
-    })}
-  </Box>
-);
+const ItemIcon = (props: { layers: PreviewLayer[] | null }) => {
+  const { seen, ref } = useSeen();
+
+  return (
+    <Box
+      position="relative"
+      width={ITEM_ICON_SIZE}
+      height={ITEM_ICON_SIZE}
+      mr={0.5}
+      style={{ flexShrink: 0 }}
+    >
+      <div ref={ref} style={{ height: '100%' }}>
+        {seen &&
+          props.layers?.map((layer) => {
+            const key = tintKey(layer.color);
+            return (
+              <DmIcon
+                key={layer.icon_state}
+                icon={layer.icon}
+                icon_state={layer.icon_state}
+                position="absolute"
+                top={0}
+                left={0}
+                width={ITEM_ICON_SIZE}
+                height={ITEM_ICON_SIZE}
+                style={
+                  key ? { filter: `url(#loadout-tint-${key})` } : undefined
+                }
+              />
+            );
+          })}
+      </div>
+    </Box>
+  );
+};
 
 type SelectedItem = {
   name: string;

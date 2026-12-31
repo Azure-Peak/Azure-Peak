@@ -56,6 +56,7 @@
 	ui = SStgui.try_update_ui(user, src, ui)
 	if(!ui)
 		ui = new(user, src, "LoadoutMenu", "Loadout")
+		ui.set_autoupdate(FALSE)
 		ui.open()
 
 /datum/loadout_menu/ui_static_data(mob/user)
