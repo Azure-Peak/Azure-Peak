@@ -48,6 +48,23 @@
 .Parchment {
   box-sizing: border-box;
 
+  .Button--color--default {
+    @include raised;
+    color: var(--p-ink) !important;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+
+    &.Button--selected {
+      @include pressed;
+    }
+  }
+
+  .Button--disabled {
+    opacity: 0.6;
+  }
+
   &--page {
     display: flex;
     flex-direction: column;
@@ -301,6 +318,14 @@
 
     &--druggist {
       --figure: url('~tgui/assets/parchment/art_druggist.png');
+    }
+
+    &--dice-maker {
+      --figure: url('~tgui/assets/parchment/art_dice_maker.png');
+    }
+
+    &--ploughmen {
+      --figure: url('~tgui/assets/parchment/art_ploughmen.png');
     }
 
     &--foot {

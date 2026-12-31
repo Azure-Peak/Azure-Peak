@@ -1,18 +1,12 @@
 import type { CSSProperties } from 'react';
 
-import { FONT_BODY, INK, INK_FAINT, SERIF } from '../common/parchment';
-import {
-  dashedHeaderStyle,
-  detailPanelStyle,
-  emptyHintStyle,
-} from './parchment_calendar';
+import { FONT_BODY, INK, INK_SOFT, tintedInk } from '../common/parchment';
 import type { CalendarEvent } from './shared';
 
 const eventTitleStyle = (color: string): CSSProperties => ({
-  fontFamily: SERIF,
   fontWeight: 'bold',
   fontSize: FONT_BODY,
-  color: color || INK,
+  color: color ? tintedInk(color) : INK,
   marginBottom: '2px',
 });
 
@@ -31,7 +25,14 @@ const splitParagraphs = (text: string): string[] =>
 
 const eventSpanStyle: CSSProperties = {
   fontSize: FONT_BODY,
-  color: INK_FAINT,
+  color: INK_SOFT,
+};
+
+const emptyHintStyle: CSSProperties = {
+  textAlign: 'center',
+  fontStyle: 'italic',
+  color: INK_SOFT,
+  fontSize: FONT_BODY,
 };
 
 const eventRowStyle: CSSProperties = {
@@ -48,15 +49,29 @@ type DayDetailProps = {
 export const DayDetail = (props: DayDetailProps) => {
   const { monthName, year, selectedDay, events } = props;
   return (
-    <div style={detailPanelStyle}>
-      {selectedDay === null ? (
-        <div style={emptyHintStyle}>Click a day to see its festivals.</div>
-      ) : (
-        <>
-          <div style={dashedHeaderStyle}>
-            {monthName} {selectedDay}, {year} AP
-          </div>
-          {events.length === 0 ? (
+    <div
+      className="Parchment__Sheet Parchment__Sheet--list"
+      style={{ flex: 1 }}
+    >
+      {selectedDay !== null && (
+        <div className="Parchment__Header">
+          {monthName} {selectedDay}, {year} AP
+        </div>
+      )}
+      <div
+        key={`${monthName}-${selectedDay}`}
+        className="Parchment__Scroll"
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          padding: '8px 12px',
+        }}
+      >
+        <div style={{ flexShrink: 0 }}>
+          {selectedDay === null ? (
+            <div style={emptyHintStyle}>Click a day to see its festivals.</div>
+          ) : events.length === 0 ? (
             <div style={emptyHintStyle}>No events on this date.</div>
           ) : (
             events.map((e) => (
@@ -78,8 +93,9 @@ export const DayDetail = (props: DayDetailProps) => {
               </div>
             ))
           )}
-        </>
-      )}
+        </div>
+        <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--ploughmen" />
+      </div>
     </div>
   );
 };

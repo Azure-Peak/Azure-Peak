@@ -1,101 +1,38 @@
-## Marginalia
+## Marginalia and frame
 
-File: parchment/art_archer.png
-- Source: Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt. https://www.gutenberg.org/cache/epub/44566/images/cut114.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
+License: Public Domain in the United States. From Project Gutenberg.
+Changes: Cropped, cleaned and converted to a single color mask.
 
-File: parchment/art_dragons.png
-- Source: Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt. https://www.gutenberg.org/cache/epub/44566/images/cut027.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
+Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt.
+- parchment/art_archer.png: https://www.gutenberg.org/cache/epub/44566/images/cut114.jpg
+- parchment/art_dragons.png: https://www.gutenberg.org/cache/epub/44566/images/cut027.jpg
+- parchment/art_carpenter.png: https://www.gutenberg.org/cache/epub/44566/images/cut093.jpg
+- parchment/art_fox_pulpit.png: https://www.gutenberg.org/cache/epub/44566/images/cut045.jpg
+- parchment/art_ale_drawer.png: https://www.gutenberg.org/cache/epub/44566/images/cut090.jpg
+- parchment/art_spearman.png: https://www.gutenberg.org/cache/epub/44566/images/cut115.jpg
 
-File: parchment/art_cockatrice.png
-- Source: John Vinycomb, "Fictitious & Symbolic Creatures in Art" (Chapman and Hall, 1906). https://www.gutenberg.org/cache/epub/40825/images/img040.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned, mirrored and converted to a single color mask.
+John Vinycomb, "Fictitious & Symbolic Creatures in Art" (Chapman and Hall, 1906).
+- parchment/art_cockatrice.png (mirrored): https://www.gutenberg.org/cache/epub/40825/images/img040.jpg
+- parchment/art_unicorn.png (mirrored): https://www.gutenberg.org/cache/epub/40825/images/img048.jpg
+- parchment/art_griffin.png: https://www.gutenberg.org/cache/epub/40825/images/img058.jpg
+- parchment/art_phoenix.png: https://www.gutenberg.org/cache/epub/40825/images/img071.jpg
+- parchment/art_tigre.png: https://www.gutenberg.org/cache/epub/40825/images/img083.jpg
 
-File: parchment/art_unicorn.png
-- Source: John Vinycomb, "Fictitious & Symbolic Creatures in Art" (Chapman and Hall, 1906). https://www.gutenberg.org/cache/epub/40825/images/img048.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned, mirrored and converted to a single color mask.
+George C. V. Holmes, "Ancient and Modern Ships, Part I: Wooden Sailing-Ships" (Wyman and Sons, 1906).
+- parchment/art_ship.png: https://www.gutenberg.org/cache/epub/33098/images/fig36.png
 
-File: parchment/art_carpenter.png
-- Source: Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt. https://www.gutenberg.org/cache/epub/44566/images/cut093.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
+Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period".
+- parchment/art_merchants.png: https://www.gutenberg.org/cache/epub/10940/images/fig203.png
+- parchment/art_mint.png: https://www.gutenberg.org/cache/epub/10940/images/fig286.png
+- parchment/art_seal.png: https://www.gutenberg.org/cache/epub/10940/images/fig204.png
+- parchment/art_tailor.png: https://www.gutenberg.org/cache/epub/10940/images/fig215.png
+- parchment/art_druggist.png: https://www.gutenberg.org/cache/epub/10940/images/fig218.png
+- parchment/art_smith.png: https://www.gutenberg.org/cache/epub/10940/images/fig220.png
+- parchment/art_dice_maker.png: https://www.gutenberg.org/cache/epub/10940/images/fig225.png
+- parchment/art_ploughmen.png: https://www.gutenberg.org/cache/epub/10940/images/fig018.png
 
-File: parchment/art_griffin.png
-- Source: John Vinycomb, "Fictitious & Symbolic Creatures in Art" (Chapman and Hall, 1906). https://www.gutenberg.org/cache/epub/40825/images/img058.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_phoenix.png
-- Source: John Vinycomb, "Fictitious & Symbolic Creatures in Art" (Chapman and Hall, 1906). https://www.gutenberg.org/cache/epub/40825/images/img071.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_fox_pulpit.png
-- Source: Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt. https://www.gutenberg.org/cache/epub/44566/images/cut045.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_ale_drawer.png
-- Source: Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt. https://www.gutenberg.org/cache/epub/44566/images/cut090.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_spearman.png
-- Source: Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt. https://www.gutenberg.org/cache/epub/44566/images/cut115.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_tigre.png
-- Source: John Vinycomb, "Fictitious & Symbolic Creatures in Art" (Chapman and Hall, 1906). https://www.gutenberg.org/cache/epub/40825/images/img083.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_ship.png
-- Source: George C. V. Holmes, "Ancient and Modern Ships, Part I: Wooden Sailing-Ships" (Wyman and Sons, 1906). https://www.gutenberg.org/cache/epub/33098/images/fig36.png
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_merchants.png
-- Source: Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period". https://www.gutenberg.org/cache/epub/10940/images/fig203.png
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_mint.png
-- Source: Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period". https://www.gutenberg.org/cache/epub/10940/images/fig286.png
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_seal.png
-- Source: Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period". https://www.gutenberg.org/cache/epub/10940/images/fig204.png
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_tailor.png
-- Source: Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period". https://www.gutenberg.org/cache/epub/10940/images/fig215.png
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_druggist.png
-- Source: Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period". https://www.gutenberg.org/cache/epub/10940/images/fig218.png
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-File: parchment/art_smith.png
-- Source: Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period". https://www.gutenberg.org/cache/epub/10940/images/fig220.png
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
-
-## Frame
-
-File: parchment/art_knotwork_frame.png
-- Source: J. Romilly Allen, "Celtic Art in Pagan and Christian Times" (Methuen & Co., 1904). https://www.gutenberg.org/cache/epub/76733/images/image264c.jpg https://www.gutenberg.org/cache/epub/76733/images/image274b.jpg
-- License: Public Domain in the United States. From Project Gutenberg.
-- Changes: Cropped, cleaned and converted to a single color mask.
+J. Romilly Allen, "Celtic Art in Pagan and Christian Times" (Methuen & Co., 1904).
+- parchment/art_knotwork_frame.png: https://www.gutenberg.org/cache/epub/76733/images/image264c.jpg, https://www.gutenberg.org/cache/epub/76733/images/image274b.jpg
 
 ## Textures
 
@@ -109,22 +46,10 @@ File: parchment/art_stone_grain.png, parchment/art_parchment_grain.png
 
 ## Icons
 
-File: character_setup/die.png, character_setup/gear.png, character_setup/book.png
-- Source: icons/emoji.dmi
-- Changes: Cropped.
+Changes: Cropped.
 
-File: character_setup/die_d20.png
-- Source: icons/obj/dice.dmi
-- Changes: Cropped.
-
-File: character_setup/quill.png
-- Source: icons/roguetown/items/natural.dmi
-- Changes: Cropped.
-
-File: character_setup/horn.png
-- Source: icons/obj/musician.dmi
-- Changes: Cropped.
-
-File: character_setup/page.png
-- Source: icons/roguetown/items/misc.dmi
-- Changes: Cropped.
+- character_setup/die.png, character_setup/gear.png, character_setup/book.png: icons/emoji.dmi
+- character_setup/die_d20.png: icons/obj/dice.dmi
+- character_setup/quill.png: icons/roguetown/items/natural.dmi
+- character_setup/horn.png: icons/obj/musician.dmi
+- character_setup/page.png: icons/roguetown/items/misc.dmi
