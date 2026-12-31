@@ -67,6 +67,8 @@
 	for(var/datum/mind/MF in get_minds())
 		owner.become_unknown_to(MF)
 	SSmapping.retainer.liches |= owner
+	var/mob/living/carbon/human/lich_body = owner.current
+	lich_body.leave_public_rosters()
 	. = ..()
 	owner.special_role = name
 	leave_class_selection()

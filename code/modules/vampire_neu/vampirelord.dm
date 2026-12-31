@@ -36,6 +36,7 @@
 		owner.person_knows_me(MF)
 
 	var/mob/living/carbon/human/H = owner.current
+	H.leave_public_rosters()
 	for(var/datum/charflaw/cf in H.charflaws) //flawless blank-slate. basically required to be doing things 24/7
 		H.charflaws.Remove(cf)
 		QDEL_NULL(cf)
