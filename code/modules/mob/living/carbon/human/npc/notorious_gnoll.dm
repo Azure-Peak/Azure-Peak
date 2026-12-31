@@ -5,6 +5,7 @@
 	d_intent = INTENT_PARRY
 	threat_point = THREAT_ELITE_PLUS
 	var/gnoll_class_type = /datum/advclass/gnoll/generic
+	var/gnoll_class_category = CTAG_GNOLL
 	var/datum/advclass/gnoll_class
 	var/list/gnoll_class_answers
 	var/class_worn = FALSE
@@ -20,6 +21,11 @@
 	boss_class = BOSS_CLASS_SHAMAN
 	d_intent = INTENT_DODGE
 	gnoll_class_type = /datum/advclass/gnoll/shaman
+
+/mob/living/carbon/human/species/gnoll/notorious/impure
+	threat_point = THREAT_TOUGH
+	gnoll_class_type = /datum/advclass/gnoll_impure
+	gnoll_class_category = CTAG_GNOLL_IMPURE
 
 /mob/living/carbon/human/species/gnoll/notorious/Initialize(mapload)
 	. = ..()
@@ -42,7 +48,7 @@
 /mob/living/carbon/human/species/gnoll/notorious/proc/roll_gnoll_class()
 	if(gnoll_class)
 		return
-	for(var/datum/advclass/candidate as anything in SSrole_class_handler.sorted_class_categories[CTAG_GNOLL])
+	for(var/datum/advclass/candidate as anything in SSrole_class_handler.sorted_class_categories[gnoll_class_category])
 		if(candidate.type == gnoll_class_type)
 			gnoll_class = candidate
 			break

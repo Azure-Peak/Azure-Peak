@@ -18,6 +18,8 @@
 	var/quality = 1
 	is_tool = TRUE
 	var/repair_busy = FALSE
+	var/repair_multiplier = 1
+	var/tireless = FALSE
 
 /obj/item/rogueweapon/hammer/get_mechanics_examine(mob/user)
 	. = ..()
@@ -61,9 +63,15 @@
 	. = ..()
 
 /obj/item/rogueweapon/hammer/proc/get_repair_percent(obj/attacked_object)
-	. = 0.025 // 2.5% Repairing per hammer smack
+	. = 0.025 * repair_multiplier // 2.5% Repairing per hammer smack
 	if(locate(/obj/machinery/anvil) in attacked_object.loc)
 		. *= 2 // Double the repair amount if we're using an anvil
+
+/obj/item/rogueweapon/hammer/proc/get_repair_skill(obj/item/attacked_item, mob/living/user)
+	. = user.get_skill_level(attacked_item.anvilrepair)
+	var/obj/machinery/anvil/anvil = locate() in attacked_item.loc
+	if(anvil)
+		. = max(., anvil.min_repair_skill)
 
 /obj/item/rogueweapon/hammer/proc/repair_bodypart(obj/item/bodypart/attacked_prosthetic, mob/living/user)
 	if(!attacked_prosthetic.anvilrepair) //No hammering flesh limbs
@@ -77,13 +85,13 @@
 
 	do
 		var/repair_percent = get_repair_percent(attacked_prosthetic)
-		if(user.get_skill_level(attacked_prosthetic.anvilrepair) <= 0)
+		if(get_repair_skill(attacked_prosthetic, user) <= 0)
 			if(prob(30))
 				repair_percent = 0.01
 			else
 				repair_percent = 0
 		else
-			repair_percent *= user.get_skill_level(attacked_prosthetic.anvilrepair)
+			repair_percent *= get_repair_skill(attacked_prosthetic, user)
 
 		playsound(src,'sound/items/bsmith3.ogg', 100, FALSE)
 		if(repair_percent)
@@ -122,7 +130,7 @@
 
 	do
 		var/repair_percent = get_repair_percent(attacked_item)
-		if(user.get_skill_level(attacked_item.anvilrepair) <= 0)
+		if(get_repair_skill(attacked_item, user) <= 0)
 			if(HAS_TRAIT(user, TRAIT_SQUIRE_REPAIR) || HAS_TRAIT(user, TRAIT_SELF_SUSTENANCE))
 				if(locate(/obj/machinery/anvil) in attacked_item.loc)
 					repair_percent = 0.035
@@ -134,7 +142,7 @@
 			else
 				repair_percent = 0
 		else
-			repair_percent *= user.get_skill_level(attacked_item.anvilrepair)
+			repair_percent *= get_repair_skill(attacked_item, user)
 
 		playsound(src,'sound/items/bsmithfail.ogg', 40, FALSE)
 		if(repair_percent)

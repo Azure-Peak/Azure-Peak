@@ -14,7 +14,7 @@
 	emote_see = null
 	speak_chance = 1
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/bite/volf)
+	base_intents = list(/datum/intent/simple/bite/volf/swift)
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/wolf = 1, /obj/item/alch/viscera = 1, /obj/item/alch/sinew = 1, /obj/item/natural/bone = 2)
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/wolf = 2,
 						/obj/item/natural/hide = 2,
@@ -64,7 +64,7 @@
 	ai_controller = /datum/ai_controller/volf
 	move_base_delay = MOVEMENT_DELAY_SPD_3
 
-/mob/living/simple_animal/hostile/retaliate/rogue/wolf/AttackingTarget() //7+1d6 vs con to knock ppl down
+/mob/living/simple_animal/hostile/retaliate/rogue/wolf/AttackingTarget() //7+1d6 vs con to slow ppl
 	. = ..()
 
 	if(. && prob(8) && iscarbon(target))
@@ -72,16 +72,16 @@
 		if(world.time >= chomp_cd + 120 SECONDS) //they can do it Once basically
 			chomp_roll = STASTR + (rand(0,6))
 			if(chomp_roll > C.STACON)
-				C.Knockdown(20)
+				C.apply_slowdown(2 SECONDS)
 				C.visible_message(
-					span_danger("\The [src] chomps \the [C]'s legs, knocking them down!"),
-					span_danger("\The [src] tugs me to the ground! I'm winded!")
+					span_danger("\The [src] chomps \the [C]'s legs, slowing them!"),
+					span_danger("\The [src] chomps my legs, slowing me! I'm winded!")
 				)
 				C.adjustOxyLoss(10) //less punishing than zfall bc simplemob
 				C.emote("gasp")
-				playsound(C, 'sound/foley/zfall.ogg', 100, FALSE)
+				playsound(C, 'sound/combat/hits/bladed/genstab (1).ogg', 80, TRUE)
 			else
-				C.visible_message(span_danger("\The [src] fails to drag \the [C] down!"))
+				C.visible_message(span_danger("\The [src] fails to catch \the [C]'s legs!"))
 			chomp_cd = world.time //this goes here i think? ...sure
 
 
@@ -149,3 +149,6 @@
 
 /datum/intent/simple/bite/volf
 	clickcd = WOLF_ATTACK_SPEED
+
+/datum/intent/simple/bite/volf/swift
+	wbalance = WBALANCE_SWIFT

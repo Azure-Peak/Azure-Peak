@@ -1,7 +1,8 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce
 	name = "Pounce"
-	desc = "Gathers momentum and leaps forward onto its target, knocking down anything in its trajectory."
+	desc = "Gathers momentum and leaps forward onto its target, striking the first foe in its trajectory."
 	button_icon_state = "pounce"
+	button_icon = 'icons/mob/actions/dungeon_mob_actions.dmi'
 	cooldown_time = 15 SECONDS
 	npc_min_range = 2
 	npc_max_range = 5
@@ -10,9 +11,10 @@
 	strike_sound = null
 	freeze_cast = FALSE
 
+	var/launch_text = "leaps forward"
+	var/wall_text = "leaps directly into the wall"
 	var/step_delay = 0.3
 	var/pounce_damage = 32
-	var/knockdown_duration = 3 SECONDS
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/get_pattern_offsets()
 	. = list()
@@ -23,7 +25,7 @@
 	clear_indicators(indicator)
 	if(QDELETED(cast_on) || H.buckled || H.incapacitated())
 		return
-	H.visible_message(span_danger("<b>[H]</b> leaps forward!"))
+	H.visible_message(span_danger("<b>[H]</b> [launch_text]!"))
 	INVOKE_ASYNC(src, PROC_REF(pounce_run), H, facing)
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/proc/pounce_run(mob/living/hound, facing)
@@ -64,12 +66,11 @@
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/proc/pounce_hit(mob/living/hound, mob/living/victim)
 	victim.visible_message(span_userdanger("[hound] pounces on [victim]!"))
-	victim.Knockdown(knockdown_duration)
 	victim.apply_status_effect(/datum/status_effect/debuff/vulnerable, 4 SECONDS)
 	arcyne_strike(hound, victim, null, pounce_damage, BODY_ZONE_CHEST, BCLASS_BLUNT, spell_name = name, skip_animation = TRUE, exact_zone = TRUE)
 	playsound(victim, 'sound/combat/hits/blunt/metalblunt (1).ogg', 75, TRUE)
 
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/deepone_pounce/proc/slam_impact(mob/living/hound, turf/impact_turf)
-	hound.visible_message(span_warning("[hound] leaps directly into the wall!"))
+	hound.visible_message(span_warning("[hound] [wall_text]!"))
 	playsound(impact_turf, 'sound/combat/hits/onwood/fence_hit3.ogg', 80, TRUE)
 	hound.Stun(1.5 SECONDS)

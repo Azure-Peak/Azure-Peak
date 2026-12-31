@@ -7,8 +7,10 @@
 	can_blockade = TRUE
 	category = FACTION_CAT_GRONN
 	mob_types = list(
-		/mob/living/carbon/human/species/human/northern/searaider/ambush = 70,
-		/mob/living/carbon/human/species/human/northern/searaider/archer/ambush = 30, // ~30%
+		/mob/living/carbon/human/species/human/northern/searaider/initiate = 35,
+		/mob/living/carbon/human/species/human/northern/searaider/archer/initiate = 15,
+		/mob/living/carbon/human/species/human/northern/searaider/ambush = 35,
+		/mob/living/carbon/human/species/human/northern/searaider/archer/ambush = 15,
 		/mob/living/carbon/human/species/human/northern/searaider/huscarl/ambush = 12,
 		/mob/living/carbon/human/species/human/northern/searaider/shaman = 12,
 	)

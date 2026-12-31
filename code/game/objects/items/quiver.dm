@@ -22,6 +22,8 @@
 	var/list/arrows = list()
 	var/preferred_ammo_type
 	var/allowed_ammo_type = /obj/item/ammo_casing/caseless/rogue/arrow
+	var/endless_ammo_type
+	var/endless_ammo_conjured = FALSE
 	sewrepair = TRUE
 	experimental_inhand = TRUE
 	experimental_onhip = TRUE
@@ -104,6 +106,23 @@
 					"westabove" = 0
 				)
 
+/obj/item/quiver/Initialize(mapload)
+	. = ..()
+	refill_endless()
+
+/obj/item/quiver/proc/refill_endless()
+	if(!endless_ammo_type)
+		return
+	var/obj/item/ammo_casing/caseless/rogue/ammo_path = endless_ammo_type
+	var/ammo_weight = initial(ammo_path.ammo_weight)
+	var/missing = round((max_storage - get_current_weight()) / ammo_weight)
+	for(var/i in 1 to missing)
+		var/obj/item/ammo_casing/caseless/rogue/ammo = new endless_ammo_type(src)
+		if(endless_ammo_conjured)
+			ammo.AddComponent(/datum/component/conjured_item, null, TRUE)
+		arrows += ammo
+	update_icon()
+
 /obj/item/quiver/Destroy()
 	QDEL_LIST(arrows)
 	return ..()
@@ -159,6 +178,7 @@
 	if(HAS_TRAIT(user, TRAIT_COMBAT_AWARE))
 		user.balloon_alert(user, "[length(arrows)] left...")
 	update_icon()
+	refill_endless()
 	return TRUE
 
 /obj/item/quiver/attack_turf(turf/T, mob/living/user)
@@ -185,7 +205,7 @@
 /obj/item/quiver/attack_self(mob/living/user)
 	..()
 
-	if (!arrows.len)
+	if (!arrows.len || endless_ammo_type)
 		return
 	to_chat(user, span_warning("I begin to take out the arrows from [src], one by one..."))
 	for(var/obj/item/ammo_casing/caseless/rogue/arrow in arrows)
@@ -225,6 +245,7 @@
 		O.forceMove(user.loc)
 		user.put_in_hands(O)
 		update_icon()
+		refill_endless()
 		return TRUE
 
 /obj/item/quiver/ShiftRightClick(mob/user)
@@ -272,8 +293,12 @@
 	. += span_info("Shift-Right-click to select which ammo type to load first.")
 	. += span_info("Ctrl-Click to drop all ammo on the ground one by one.")
 	. += span_info("Right-click to pull out a single piece of ammo.")
+	if(endless_ammo_type)
+		. += span_info("It never runs out of ammo.")
 
 /obj/item/quiver/held_contents()
+	if(endless_ammo_type)
+		return list()
 	return arrows.Copy()
 
 /obj/item/quiver/release_held(obj/item/I, atom/dest)
@@ -819,6 +844,7 @@
 		O.forceMove(user.loc)
 		user.put_in_hands(O)
 		update_icon()
+		refill_endless()
 		return TRUE
 
 /obj/item/quiver/sling/update_icon()

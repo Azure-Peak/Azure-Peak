@@ -23,6 +23,7 @@
 	var/auto_boulder = FALSE
 	/// Whether the boulder we mine out will be far weaker to destroy (usually with one hit). Steel / mid-tier.
 	var/weak_boulders = FALSE
+	var/plain_rock_multiplier = 1
 	is_tool = TRUE
 
 /obj/item/rogueweapon/pick/getonmobprop(tag)

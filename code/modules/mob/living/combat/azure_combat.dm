@@ -236,11 +236,50 @@
 	throw_item(target_turf, FALSE)
 	apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
 
-/mob/living/carbon/human/proc/try_guard()
+/mob/living/simple_animal/proc/guard_riposte(mob/living/attacker, obj/item/weapon)
+	if(attacker == src)
+		bad_guard(span_warning("I hit myself."))
+		return
+	SEND_SIGNAL(attacker, COMSIG_LIVING_RIPOSTED, src)
+	if(weapon)
+		if(weapon.max_blade_int)
+			weapon.remove_bintegrity((weapon.blade_int * RIPOSTE_SHARPNESS_FACTOR), attacker)
+		else
+			var/integdam = max((weapon.max_integrity / RIPOSTE_INTEG_DIVISOR), (INTEG_PARRY_DECAY_NOSHARP * 5))
+			if(weapon.blade_dulling == DULLING_SHAFT_CONJURED)
+				integdam *= 2
+			weapon.take_damage(integdam, BRUTE, "blunt")
+	visible_message(span_suicide("[src] ripostes [attacker]!"))
+	playsound(src, 'sound/combat/clash_struck.ogg', 100)
+	attacker.apply_status_effect(/datum/status_effect/debuff/exposed, 3 SECONDS)
+	attacker.apply_status_effect(/datum/status_effect/debuff/clickcd, 3 SECONDS)
+	if(attacker.mind)
+		attacker.dodgetime = clamp(attacker.dodgetime + 5, 0, CLICK_CD_HEAVY)
+	dodgetime = clamp(dodgetime - 5, 0, CLICK_CD_DODGE)
+	attacker.apply_slowdown(5 SECONDS)
+	to_chat(src, span_notice("[capitalize(attacker.p_theyre())] exposed!"))
+	remove_status_effect(/datum/status_effect/buff/clash)
+	apply_status_effect(/datum/status_effect/buff/adrenaline_rush/melee)
+	if(ishuman(attacker))
+		var/mob/living/carbon/human/human_attacker = attacker
+		human_attacker.reset_desert_rider_momentum_tier()
+
+/mob/living/proc/can_guard_unarmed()
+	return get_skill_level(/datum/skill/combat/unarmed) >= 3
+
+/mob/living/simple_animal/can_guard_unarmed()
+	return TRUE
+
+/mob/living/simple_animal/try_guard()
+	if(swinging)
+		return FALSE
+	return ..()
+
+/mob/living/proc/try_guard()
 	if(has_status_effect(/datum/status_effect/buff/clash) || has_status_effect(/datum/status_effect/debuff/clashcd) || has_status_effect(/datum/status_effect/buff/clash/limbguard))
 		return FALSE
 	if(!get_active_held_item())
-		if(get_skill_level(/datum/skill/combat/unarmed) < 3)
+		if(!can_guard_unarmed())
 			to_chat(src, span_warning("I'm not skilled enough in the art of unarmed combat to guard without a weapon!"))
 			return FALSE
 	if(r_grab || l_grab || length(grabbedby))
@@ -268,14 +307,15 @@
 	return TRUE
 
 ///Proc that cancels Riposte with a small stamina penalty, unless it's an extreme case.
-/mob/living/carbon/human/proc/bad_guard(msg, cheesy = FALSE, custom_value)
+/mob/living/proc/bad_guard(msg, cheesy = FALSE, custom_value)
 	stamina_add(((max_stamina * (custom_value ? custom_value : BAD_GUARD_FATIGUE_DRAIN)) / 100))
 	if(cheesy)	//We tried to hit someone with Riposte (Not Limb Guard) up. Unfortunately this must be super punishing to prevent cheese.
 		energy_add(-((max_energy * (custom_value ? custom_value : BAD_GUARD_FATIGUE_DRAIN)) / 100))
 		Immobilize(2 SECONDS)
 	if(msg)
 		to_chat(src, msg)
-		emote("strain", forced = TRUE)
+		if(ishuman(src))
+			emote("strain", forced = TRUE)
 	remove_status_effect(/datum/status_effect/buff/clash)
 	remove_status_effect(/datum/status_effect/buff/clash/limbguard)
 

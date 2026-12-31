@@ -31,8 +31,7 @@
 	if(!istype(H))
 		return FALSE
 
-	var/datum/status_effect/buff/arcyne_momentum/M = H.has_status_effect(/datum/status_effect/buff/arcyne_momentum)
-	var/obj/item/bound_weapon = M?.bound_weapon
+	var/obj/item/bound_weapon = get_recall_weapon()
 
 	if(!bound_weapon || QDELETED(bound_weapon))
 		to_chat(H, span_warning("I have no bound weapon to recall!"))
@@ -61,6 +60,8 @@
 				strap.update_icon(strapitem.loc)
 			else
 				strap.update_icon()
+		else
+			strapitem.release_held(bound_weapon, get_turf(strapitem))
 
 	var/turf/weapon_turf = get_turf(bound_weapon)
 	if(!weapon_turf)
@@ -79,3 +80,26 @@
 	playsound(get_turf(H), 'sound/magic/blink.ogg', 40, TRUE)
 	H.visible_message(span_notice("[bound_weapon] materializes in [H]'s hand."))
 	return TRUE
+
+/datum/action/cooldown/spell/recall_weapon/proc/get_recall_weapon()
+	var/mob/living/caster = owner
+	var/datum/status_effect/buff/arcyne_momentum/M = caster.has_status_effect(/datum/status_effect/buff/arcyne_momentum)
+	return M?.bound_weapon
+
+/datum/action/cooldown/spell/recall_weapon/bound
+	source_aspect = null
+	primary_resource_cost = 0
+	invocations = null
+	invocation_type = INVOCATION_NONE
+	cooldown_time = BOUND_RECALL_COOLDOWN
+	associated_stat = null
+	ignore_armor_penalty = TRUE
+
+/datum/action/cooldown/spell/recall_weapon/bound/New(Target)
+	. = ..()
+	var/obj/item/weapon = Target
+	if(istype(weapon))
+		name = "Recall [weapon.name]"
+
+/datum/action/cooldown/spell/recall_weapon/bound/get_recall_weapon()
+	return target

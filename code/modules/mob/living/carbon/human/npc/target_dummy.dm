@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/target_dummy
+	MAP_LABEL("DUMMY - TARGET")
 	ai_controller = /datum/ai_controller/human_npc/target_dummy
 	faction = list(FACTION_HOSTILE)
 	ambushable = FALSE

@@ -232,6 +232,9 @@
 	if(matched_quest.complete)
 		to_chat(user, span_warning("That contract is already complete. Turn it in instead."))
 		return
+	if(matched_quest.settled)
+		matched_quest.force_complete()
+		return
 	var/forfeited = matched_quest.forfeit_deposit()
 	log_quest(user.ckey, user.mind, user, "Abandon [matched_quest.quest_type]")
 	SSquestpool.mark_abandoned(user, matched_quest, forfeited)

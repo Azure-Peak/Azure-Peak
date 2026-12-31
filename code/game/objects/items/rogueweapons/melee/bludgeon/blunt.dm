@@ -783,6 +783,9 @@
 		silver_type = SILVER_PSYDONIAN\
 	)
 
+/obj/item/rogueweapon/mace
+	var/demolish_percent = 0.15
+
 /obj/item/rogueweapon/mace/attack_turf(turf/T, mob/living/user, multiplier)
 	. = ..()
 	if(. && istype(user?.used_intent, /datum/intent/mace/smash/crush/demolish))
@@ -804,7 +807,7 @@
 		to_chat(user, "Too hard, sire!")
 		return FALSE
 
-	var/bonus_damage = round(T.max_integrity * 0.15)
+	var/bonus_damage = round(T.max_integrity * demolish_percent)
 
 	T.take_damage(bonus_damage, BRUTE, d_type, 1)
 	return TRUE
@@ -820,7 +823,7 @@
 		to_chat(user, "Too hard, sire!")
 		return FALSE
 
-	var/bonus_damage = round(O.max_integrity * 0.15)
+	var/bonus_damage = round(O.max_integrity * demolish_percent)
 
 	O.take_damage(bonus_damage, BRUTE, d_type, 1)
 	return TRUE

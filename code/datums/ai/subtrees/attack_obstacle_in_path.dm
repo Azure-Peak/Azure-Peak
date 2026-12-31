@@ -71,10 +71,16 @@
 		controller.ai_interact(object, TRUE)
 		return TRUE
 
-	if (can_attack_turfs)
+	if (can_smash_turf(next_step))
 		controller.ai_interact(next_step, TRUE)
 		return TRUE
 	return FALSE
+
+/datum/ai_behavior/attack_obstructions/proc/can_smash_turf(turf/blocking)
+	if (can_attack_turfs)
+		return TRUE
+	var/turf/closed/wall/wall = blocking
+	return istype(wall) && wall.npc_breakable && !(wall.turf_flags & TURF_UNBREAKABLE)
 
 /datum/ai_behavior/attack_obstructions/proc/is_climbable(obj/object)
 	if(isstructure(object))

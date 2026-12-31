@@ -293,7 +293,7 @@
 	desc = "High Five?"
 	icon = 'icons/mob/roguehudgrabs.dmi'
 	icon_state = "grabbing_greyscale"
-	item_flags = NEEDS_PERMIT | ABSTRACT
+	item_flags = ABSTRACT
 	w_class = WEIGHT_CLASS_HUGE
 	force = 0
 	throwforce = 0

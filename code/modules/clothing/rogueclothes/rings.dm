@@ -16,6 +16,7 @@
 	alternate_worn_layer = NECK_LAYER
 	no_loot_taint = TRUE
 	var/overarmor
+	var/middle_click_layers = TRUE
 	materia = list(/datum/materia_aspect/solar) // in absence of other traits, they're valuable
 
 /obj/item/clothing/ring/MiddleClick(mob/user, params)
@@ -31,7 +32,8 @@
 
 /obj/item/clothing/ring/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Middle click to adjust whether the ring is layered above or below your character's sleeves. This is an experimental feature, and might require some fidgeting to get working.")
+	if(middle_click_layers)
+		. += span_info("Middle click to adjust whether the ring is layered above or below your character's sleeves. This is an experimental feature, and might require some fidgeting to get working.")
 
 /obj/item/clothing/ring/aalloy
 	name = "decrepit ring"
@@ -577,8 +579,6 @@
 		user.change_stat(STATKEY_CON, 1)
 		user.change_stat(STATKEY_WIL, 1)
 		user.change_stat(STATKEY_STR, 1)
-		ADD_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
-		ADD_TRAIT(user, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC)
 	return
 
 /obj/item/clothing/ring/statdorpel/dropped(mob/living/user)
@@ -592,8 +592,6 @@
 		user.change_stat(STATKEY_CON, -1)
 		user.change_stat(STATKEY_WIL, -1)
 		user.change_stat(STATKEY_STR, -1)
-		REMOVE_TRAIT(user, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC)
-		REMOVE_TRAIT(user, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC)
 		active_item = FALSE
 	return
 

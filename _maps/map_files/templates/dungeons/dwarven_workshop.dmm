@@ -1,0 +1,5189 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/dwarven_workshop)
+"ab" = (
+/turf/open/lava,
+/area/rogue/under/cave/dwarven_workshop)
+"ac" = (
+/turf/closed/wall/mineral/rogue/pipe,
+/area/rogue/under/cave/dwarven_workshop)
+"ad" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/obj/structure/bars/passage/shutter{
+	max_integrity = 999999;
+	redstone_id = "dwarfinner3"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"ae" = (
+/turf/closed/wall/mineral/rogue/decostone/cand{
+	max_integrity = 99999
+	},
+/area/rogue/under/cave/dwarven_workshop)
+"af" = (
+/turf/closed/wall/mineral/rogue/stone{
+	max_integrity = 50000
+	},
+/area/rogue/under/cave/dwarven_workshop)
+"ag" = (
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"ah" = (
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"ai" = (
+/obj/structure/lever/wall{
+	redstone_id = "dwarfinner3";
+	pixel_y = -23;
+	name = "side lockdown"
+	},
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aj" = (
+/obj/machinery/light/rogue/torchholder/l{
+	roundstart_forbid = 1
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"ak" = (
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"al" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/cheap_candle_spawner,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"am" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	name = "side exit"
+	},
+/obj/structure/bars/passage{
+	redstone_id = "dwarfinner3";
+	max_integrity = 50000
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"an" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"ao" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/obj/item/clothing/neck/roguetown/psicross/malum/bronze,
+/obj/effect/spawner/lootdrop/potion_stats,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ap" = (
+/obj/structure/mannequin/male{
+	dir = 4;
+	pixel_x = -10;
+	pixel_y = 0;
+	density = 0
+	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor/bronze,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor/bronze,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"aq" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket,
+/obj/item/clothing/suit/roguetown/shirt/undershirt/artificer,
+/obj/item/clothing/under/roguetown/trou/artipants,
+/obj/item/clothing/head/roguetown/articap,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ar" = (
+/obj/machinery/light/rogue/campfire/fireplace{
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"as" = (
+/obj/structure/bed/rogue/inn/wool{
+	dir = 1
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"at" = (
+/turf/closed/wall/mineral/rogue/stone/window/unbreakable,
+/area/rogue/under/cave/dwarven_workshop)
+"au" = (
+/obj/structure/table/finestone,
+/obj/machinery/light/rogue/torchholder/r,
+/obj/effect/spawner/lootdrop/cheap_candle_spawner,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"av" = (
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aw" = (
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"ax" = (
+/obj/machinery/light/rogue/candle{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ay" = (
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"az" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"aA" = (
+/obj/structure/chair/stool/rogue{
+	pixel_x = 6;
+	pixel_y = 3
+	},
+/obj/machinery/light/rogue/candle/r,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"aB" = (
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/valuable_candle_spawner,
+/obj/structure/mirror/fancy,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"aC" = (
+/obj/structure/table/finestone,
+/obj/item/candle/gold/lit{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/item/forgeable/bronze/ashtray{
+	pixel_x = 6;
+	pixel_y = 10
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aD" = (
+/obj/structure/lever/wall{
+	pixel_x = -20;
+	redstone_id = "dwarffort";
+	pixel_y = 0;
+	name = "forge lockdown";
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"aE" = (
+/obj/structure/closet/crate/roguecloset/inn,
+/obj/item/flashlight/flare/torch/lantern/bronzelamptern,
+/obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aF" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aG" = (
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aH" = (
+/obj/item/roguebin/water/gross,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aI" = (
+/obj/machinery/anvil/bronze,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aJ" = (
+/obj/machinery/light/rogue/forge,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aK" = (
+/obj/machinery/light/rogue/firebowl/church{
+	pixel_x = 0;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aL" = (
+/obj/structure/chair/stool/rogue{
+	pixel_x = -3;
+	pixel_y = 6
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aM" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/item/ingot/aaslag,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aN" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/item/rogueweapon/tongs/bronze,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aO" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/gibs/limb,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"aP" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"aQ" = (
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"aR" = (
+/obj/effect/decal/cleanable/debris/glassy,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"aS" = (
+/obj/structure/closet/crate/drawer/random,
+/obj/item/reagent_containers/glass/bottle/rogue/beer,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aT" = (
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aU" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/obj/item/reagent_containers/glass/bottle/rogue/beer,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aV" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/valuable_candle_spawner,
+/obj/item/reagent_containers/glass/bottle/rogue/beer,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"aW" = (
+/obj/item/rogueweapon/hammer/bronze,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"aX" = (
+/obj/effect/decal/cleanable/blood/gibs/torso,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor/bronze,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"aY" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	name = "forgemaster"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"aZ" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/cheap_candle_spawner,
+/obj/machinery/light/rogue/candle,
+/obj/item/reagent_containers/glass/bottle/rogue/beer,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ba" = (
+/obj/structure/table/finestone,
+/obj/item/ingot/bronze,
+/obj/item/ingot/bronze,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bb" = (
+/obj/machinery/light/rogue/smelter/hiron,
+/obj/structure/bars/passage/shutter{
+	max_integrity = 999999;
+	redstone_id = "dwarfinner1"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"bc" = (
+/obj/machinery/light/rogue/smelter/great,
+/obj/structure/bars/passage/shutter{
+	max_integrity = 999999;
+	redstone_id = "dwarfinner1"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"bd" = (
+/obj/machinery/light/rogue/smelter/bronze,
+/obj/structure/bars/passage/shutter{
+	max_integrity = 999999;
+	redstone_id = "dwarfinner1"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"be" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"bf" = (
+/obj/item/clothing/cloak/apron/blacksmith,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bg" = (
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bh" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor/bronze,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bi" = (
+/obj/structure/fluff/clockwork/clockgolem_remains,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bj" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"bk" = (
+/obj/item/natural/rock/gem,
+/turf/open/floor/rogue/volcanic,
+/area/rogue/under/cave/dwarven_workshop)
+"bl" = (
+/turf/open/floor/rogue/volcanic,
+/area/rogue/under/cave/dwarven_workshop)
+"bm" = (
+/obj/structure/mineral_door/wood/donjon/stone,
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"bn" = (
+/obj/structure/lever/wall{
+	pixel_x = -1;
+	redstone_id = "dwarfinner1";
+	pixel_y = -23;
+	name = "forge lockdown"
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bo" = (
+/obj/effect/decal/cleanable/debris/glassy,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bp" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bq" = (
+/obj/effect/decal/cleanable/blood/gibs/limb{
+	dir = 1
+	},
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"br" = (
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"bs" = (
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/volcanic,
+/area/rogue/under/cave/dwarven_workshop)
+"bt" = (
+/mob/living/simple_animal/hostile/retaliate/rogue/primordial/fire/lava_immune,
+/turf/open/lava,
+/area/rogue/under/cave/dwarven_workshop)
+"bu" = (
+/obj/effect/decal/cleanable/debris/stony,
+/obj/machinery/light/rogue/firebowl/church{
+	pixel_x = 0;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bv" = (
+/obj/structure/table/finestone,
+/obj/item/candle/gold/lit,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bw" = (
+/obj/effect/decal/cleanable/blood/gibs/limb{
+	dir = 8
+	},
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bx" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"by" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/obj/item/clothing/neck/roguetown/psicross/malum/bronze,
+/obj/effect/spawner/lootdrop/cheap_jewelry_spawner,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"bz" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/valuable_candle_spawner,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"bA" = (
+/obj/item/natural/rock/gem,
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"bB" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bC" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/valuable_candle_spawner,
+/obj/item/natural/bundle/fibers,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bD" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor/bronze,
+/obj/item/clothing/cloak/apron/blacksmith,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bE" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	name = "forgemaster's apprentice"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"bF" = (
+/obj/structure/chair/stool/rogue{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"bG" = (
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"bH" = (
+/obj/effect/spawner/lootdrop/random_gem,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"bI" = (
+/obj/structure/rack/rogue,
+/obj/item/natural/hide,
+/obj/item/natural/hide,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bJ" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/item/rogueweapon/tongs/bronze,
+/obj/item/rogueweapon/hammer/bronze,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bK" = (
+/obj/machinery/light/rogue/torchholder/c{
+	roundstart_forbid = 1
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bL" = (
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"bM" = (
+/obj/structure/fluff/walldeco/stone/stone6,
+/turf/closed/wall/mineral/rogue/stone{
+	max_integrity = 50000
+	},
+/area/rogue/under/cave/dwarven_workshop)
+"bN" = (
+/obj/structure/rack/rogue{
+	density = 0
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bO" = (
+/obj/machinery/light/rogue/candle/l,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bP" = (
+/obj/structure/rack/rogue,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bQ" = (
+/obj/machinery/light/rogue/torchholder/r{
+	roundstart_forbid = 1
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bR" = (
+/obj/machinery/light/rogue/torchholder/r,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bS" = (
+/obj/effect/decal/cleanable/debris/glassy,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bT" = (
+/obj/effect/decal/cleanable/blood/gibs/limb{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bU" = (
+/obj/structure/bed/rogue/inn/wool,
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"bV" = (
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/small,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"bW" = (
+/obj/machinery/light/rogue/torchholder/c{
+	roundstart_forbid = 1
+	},
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"bX" = (
+/obj/structure/bars/passage{
+	redstone_id = "dwarfinner1"
+	},
+/obj/structure/mineral_door/wood/donjon/stone,
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"bY" = (
+/obj/structure/bars/passage/shutter{
+	max_integrity = 999999;
+	redstone_id = "dwarfinner2"
+	},
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"bZ" = (
+/obj/effect/decal/cleanable/debris/stony,
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ca" = (
+/obj/structure/rack/rogue{
+	density = 0
+	},
+/obj/effect/spawner/lootdrop/armored_boots_spawner,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cb" = (
+/obj/machinery/light/rogue/candle/off/r,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cc" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cd" = (
+/obj/structure/minecart_rail{
+	layer = 5.1;
+	dir = 6
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ce" = (
+/obj/structure/minecart_rail,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cf" = (
+/obj/structure/minecart_rail{
+	dir = 5
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ch" = (
+/obj/structure/bars/passage/shutter{
+	max_integrity = 999999;
+	redstone_id = "dwarffort"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"ci" = (
+/obj/structure/bars/passage/shutter{
+	max_integrity = 999999;
+	redstone_id = "dwarfinner1"
+	},
+/obj/structure/stairs/stone,
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"cj" = (
+/obj/structure/minecart_rail/railbreak,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ck" = (
+/obj/structure/minecart_rail{
+	layer = 5.1;
+	dir = 9
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cl" = (
+/obj/structure/minecart_rail{
+	dir = 8
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cm" = (
+/obj/effect/decal/cleanable/debris/glassy,
+/obj/machinery/light/rogue/firebowl/church{
+	pixel_x = 0;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"cn" = (
+/obj/structure/lever/wall{
+	redstone_id = "dwarffort2";
+	pixel_y = 0;
+	name = "emergency release";
+	pixel_x = 22
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"co" = (
+/obj/structure/rack/rogue{
+	density = 0;
+	pixel_y = 18;
+	climb_offset = 0
+	},
+/obj/item/flashlight/flare/torch/lantern/bronze{
+	pixel_x = 0;
+	pixel_y = 15
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cp" = (
+/obj/structure/rack/rogue{
+	density = 0;
+	pixel_y = 18;
+	climb_offset = 0
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cq" = (
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cr" = (
+/obj/item/natural/rock,
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cs" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	name = "miner's dwellings"
+	},
+/obj/structure/bars/passage{
+	redstone_id = "dwarfinner4";
+	max_integrity = 50000
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"ct" = (
+/obj/structure/bars/passage{
+	redstone_id = "dwarfinner1";
+	max_integrity = 50000
+	},
+/obj/structure/mineral_door/wood/donjon/stone,
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"cu" = (
+/obj/structure/stairs/stone{
+	dir = 8
+	},
+/obj/structure/bars/passage/shutter{
+	max_integrity = 999999;
+	redstone_id = "dwarffort2"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"cv" = (
+/obj/structure/minecart_rail{
+	dir = 10
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cw" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/valuable_candle_spawner,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cx" = (
+/obj/structure/chair/stool/rogue,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cy" = (
+/obj/machinery/light/rogue/torchholder/l{
+	roundstart_forbid = 1
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cz" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cA" = (
+/obj/effect/decal/remains/human{
+	color = "#1E1E1E";
+	name = "charred remains";
+	pixel_x = -3;
+	pixel_y = -4
+	},
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cB" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	name = "miner's chamber"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"cC" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/obj/structure/bars/passage/shutter{
+	max_integrity = 999999;
+	redstone_id = "dwarfinner1"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"cD" = (
+/obj/structure/stairs/stone,
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"cE" = (
+/obj/structure/chair/stool/rogue{
+	pixel_x = 3;
+	pixel_y = 4
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cF" = (
+/obj/structure/chair/stool/rogue{
+	pixel_x = 7;
+	pixel_y = -1
+	},
+/obj/effect/decal/cleanable/debris/glassy,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cG" = (
+/obj/machinery/light/rogue/torchholder/c{
+	roundstart_forbid = 1
+	},
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cH" = (
+/obj/structure/bed/rogue/inn/wool,
+/obj/item/bedsheet/rogue/cloth,
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cI" = (
+/obj/structure/closet/crate/drawer,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cJ" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cL" = (
+/obj/structure/table/finestone,
+/obj/structure/fermentation_keg/beer{
+	pixel_x = -2;
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cM" = (
+/obj/structure/table/finestone,
+/obj/item/cooking/platter/bronze{
+	pixel_x = -1;
+	pixel_y = 2
+	},
+/obj/item/reagent_containers/food/snacks/rogue/meat_rotten{
+	pixel_x = -2;
+	pixel_y = 3
+	},
+/obj/item/kitchen/fork/bronze{
+	pixel_x = -4;
+	pixel_y = -1
+	},
+/obj/item/reagent_containers/glass/cup/bronzemug,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cN" = (
+/obj/structure/roguerock,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"cO" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
+/obj/item/reagent_containers/glass/bottle/rogue/beer,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"cP" = (
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cQ" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"cR" = (
+/obj/structure/closet/crate/drawer,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"cS" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/obj/item/reagent_containers/glass/bottle/rogue/beer,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cT" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/valuable_candle_spawner{
+	pixel_x = 0;
+	pixel_y = -12
+	},
+/obj/item/dmusicbox{
+	pixel_x = 0;
+	pixel_y = 6
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cU" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/blood/gibs/up,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor/bronze,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cV" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"cW" = (
+/obj/structure/table/finestone,
+/obj/item/reagent_containers/glass/bowl/bronze,
+/obj/item/kitchen/spoon/bronze{
+	pixel_x = 0;
+	pixel_y = 4
+	},
+/obj/item/reagent_containers/glass/cup/bronzemug,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cX" = (
+/obj/structure/table/finestone,
+/obj/item/reagent_containers/glass/bottle/rogue/beer,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cY" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 4
+	},
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"cZ" = (
+/obj/structure/closet/crate/roguecloset,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/item/reagent_containers/food/snacks/rogue/meat/steak,
+/obj/item/reagent_containers/food/snacks/rogue/meat/steak,
+/obj/item/reagent_containers/food/snacks/rogue/meat/steak,
+/obj/item/reagent_containers/food/snacks/rogue/meat/steak,
+/obj/item/reagent_containers/food/snacks/rogue/meat/steak,
+/obj/item/reagent_containers/powder/salt,
+/obj/item/reagent_containers/powder/salt,
+/obj/item/reagent_containers/powder/salt,
+/obj/item/reagent_containers/powder/salt,
+/obj/item/reagent_containers/powder/salt,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"da" = (
+/obj/structure/closet/crate/roguecloset,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/item/reagent_containers/food/snacks/rogue/meat/sausage,
+/obj/item/reagent_containers/food/snacks/rogue/meat/sausage,
+/obj/item/reagent_containers/food/snacks/rogue/meat/sausage,
+/obj/item/reagent_containers/food/snacks/rogue/meat/sausage,
+/obj/item/reagent_containers/food/snacks/rogue/meat/sausage,
+/obj/item/reagent_containers/powder/salt,
+/obj/item/reagent_containers/powder/salt,
+/obj/item/reagent_containers/powder/salt,
+/obj/item/reagent_containers/powder/salt,
+/obj/item/reagent_containers/powder/salt,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"db" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/reagent_containers/glass/bottle/rogue/beer/voddena,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dc" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/reagent_containers/food/snacks/butter,
+/obj/item/reagent_containers/food/snacks/butter,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dd" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/huntingknife/chefknife,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"de" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/structure/chair/stool/rogue{
+	pixel_x = -6;
+	pixel_y = 3
+	},
+/obj/effect/decal/cleanable/debris/glassy,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"df" = (
+/obj/structure/chair/stool/rogue{
+	pixel_x = -8;
+	pixel_y = 3
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"dg" = (
+/obj/structure/bed/rogue/inn/wool,
+/obj/item/bedsheet/rogue/cloth,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"dh" = (
+/obj/structure/closet/crate/drawer,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"di" = (
+/obj/machinery/light/rogue/candle/r,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dj" = (
+/obj/structure/mineral_door/wood/donjon/stone,
+/obj/structure/bars/passage{
+	redstone_id = "dwarfinner2";
+	max_integrity = 50000
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"dk" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/obj/structure/lever/wall{
+	redstone_id = "dwarfinner2";
+	pixel_y = -23;
+	name = "utilities lockdown"
+	},
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dl" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dm" = (
+/obj/structure/fermentation_keg/water{
+	icon_state = "barrel_tapless_ready";
+	pixel_x = 7;
+	pixel_y = 0
+	},
+/obj/structure/fermentation_keg/water{
+	icon_state = "barrel_tapless_ready";
+	pixel_x = -10;
+	pixel_y = 0
+	},
+/obj/structure/fermentation_keg/water{
+	icon_state = "barrel_tapless_ready";
+	pixel_x = -2;
+	pixel_y = 10
+	},
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dn" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/obj/effect/landmark/dungeon_guard/mook,
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"do" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/obj/machinery/tanningrack,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dp" = (
+/obj/machinery/light/rogue/candle,
+/obj/item/natural/ash,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"dq" = (
+/obj/structure/rack/rogue/shelf/big,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"dr" = (
+/obj/structure/closet/crate/roguecloset/inn,
+/obj/effect/spawner/lootdrop/general_loot_mid/x3,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"ds" = (
+/obj/structure/table/finestone,
+/obj/structure/rack/rogue/shelf/notdense{
+	pixel_x = 0;
+	pixel_y = 32
+	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"dt" = (
+/obj/effect/decal/cleanable/debris/stony,
+/obj/structure/table/finestone,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"du" = (
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dv" = (
+/obj/item/clothing/cloak/apron/cook,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dw" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/potion_vitals,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dx" = (
+/obj/effect/decal/cleanable/debris/stony,
+/mob/living/simple_animal/hostile/retaliate/rogue/primordial/fire/lava_immune,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"dy" = (
+/obj/effect/decal/remains/human{
+	color = "#1E1E1E";
+	name = "charred remains";
+	pixel_x = -3;
+	pixel_y = -4
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"dz" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	name = "miner's dwellings"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"dA" = (
+/obj/structure/closet/crate/chest/old_crate,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"dB" = (
+/obj/structure/table/finestone,
+/obj/structure/fermentation_keg/beer{
+	pixel_x = 3;
+	pixel_y = 6
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dC" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dD" = (
+/obj/structure/table/finestone,
+/obj/item/reagent_containers/glass/bottle/rogue/beer,
+/obj/item/reagent_containers/glass/bottle/rogue/beer,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dE" = (
+/obj/effect/decal/cleanable/debris/glassy,
+/obj/effect/spawner/lootdrop/general_loot_low,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dF" = (
+/obj/effect/decal/cleanable/blood/gibs/down,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor/bronze,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dG" = (
+/obj/structure/table/finestone,
+/obj/structure/rack/rogue/shelf/notdense{
+	pixel_x = 0;
+	pixel_y = 32
+	},
+/obj/item/rogueweapon/huntingknife/cleaver,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dH" = (
+/obj/item/natural/ash,
+/obj/item/natural/ash,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"dI" = (
+/obj/item/natural/ash,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"dJ" = (
+/obj/machinery/light/rogue/torchholder/c{
+	roundstart_forbid = 1
+	},
+/obj/effect/decal/cleanable/debris/glassy,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"dK" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"dL" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dM" = (
+/obj/item/clothing/head/roguetown/cookhat,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dN" = (
+/obj/structure/table/finestone,
+/obj/item/flint,
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dO" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"dP" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/effect/spawner/lootdrop/general_loot_mid,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"dQ" = (
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/decal/cleanable/blood/gibs/limb{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"dR" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/pick/bronze,
+/obj/item/rogueweapon/pick/bronze,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"dS" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/item/reagent_containers/glass/cup/bronzemug,
+/obj/item/kitchen/fork/bronze,
+/obj/item/kitchen/fork/bronze,
+/obj/item/kitchen/spoon/bronze,
+/obj/item/kitchen/spoon/bronze,
+/obj/item/kitchen/spoon/bronze,
+/obj/item/kitchen/fork/bronze,
+/obj/item/reagent_containers/glass/cup/bronzemug,
+/obj/item/kitchen/fork/bronze,
+/obj/item/kitchen/spoon/bronze,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dT" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/obj/item/cooking/platter/bronze,
+/obj/item/cooking/platter/bronze,
+/obj/item/reagent_containers/glass/bowl/bronze,
+/obj/item/reagent_containers/glass/bowl/bronze,
+/obj/item/reagent_containers/glass/bowl/bronze,
+/obj/item/cooking/platter/bronze,
+/obj/item/reagent_containers/glass/bowl/bronze,
+/obj/item/cooking/platter/bronze,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dU" = (
+/obj/structure/table/cooling,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dV" = (
+/obj/machinery/light/rogue/hearth,
+/obj/machinery/light/rogue/oven/west,
+/obj/item/reagent_containers/glass/bucket/pot/bronze,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dW" = (
+/obj/machinery/light/rogue/hearth,
+/obj/machinery/light/rogue/oven/west,
+/obj/item/cooking/pan/bronze,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dX" = (
+/obj/structure/table/cooling,
+/obj/item/reagent_containers/glass/cup/bronzemug,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dY" = (
+/obj/structure/minecart_rail{
+	dir = 8
+	},
+/obj/structure/closet/crate/miningcar,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"dZ" = (
+/obj/item/rogueweapon/pick/bronze,
+/turf/open/floor/rogue/volcanic,
+/area/rogue/under/cave/dwarven_workshop)
+"ea" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	name = "deep storage"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"eb" = (
+/obj/structure/lever/wall{
+	redstone_id = "dwarfinner4";
+	pixel_y = 23;
+	name = "Deep lockdown"
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"ec" = (
+/obj/item/natural/rock/silver,
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ed" = (
+/obj/structure/minecart_rail/railbreak{
+	dir = 4
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ee" = (
+/obj/structure/table/finestone,
+/obj/effect/spawner/lootdrop/valuable_candle_spawner,
+/obj/structure/rack/rogue/shelf/notdense{
+	pixel_x = 0;
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"ef" = (
+/mob/living/simple_animal/hostile/retaliate/rogue/primordial/fire,
+/turf/open/lava,
+/area/rogue/under/cave/dwarven_workshop)
+"eg" = (
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 6
+	},
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eh" = (
+/obj/effect/decal/cleanable/blood/tracks,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"ei" = (
+/obj/effect/decal/cleanable/blood/gibs/core,
+/obj/effect/decal/cleanable/blood/old,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor/bronze,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"ej" = (
+/obj/structure/closet/crate/roguecloset/inn{
+	pixel_x = 1;
+	pixel_y = 20
+	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/tools,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/tools,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"ek" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"el" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	name = "the seething path"
+	},
+/obj/structure/bars/passage{
+	redstone_id = "dwarfinner4";
+	max_integrity = 50000
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/dwarven_workshop)
+"em" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/obj/machinery/light/rogue/firebowl/church{
+	pixel_x = 0;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"en" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/obj/machinery/light/rogue/firebowl/church{
+	pixel_x = 0;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"eo" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"ep" = (
+/obj/structure/stairs/stone{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/dwarven_workshop)
+"eq" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/turf/open/floor/rogue/volcanic,
+/area/rogue/under/cave/dwarven_workshop)
+"er" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 9
+	},
+/turf/open/floor/rogue/volcanic,
+/area/rogue/under/cave/dwarven_workshop)
+"es" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f"
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"et" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eu" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 10
+	},
+/turf/open/floor/rogue/volcanic,
+/area/rogue/under/cave/dwarven_workshop)
+"ev" = (
+/obj/effect/decal/cleanable/debris/stony,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"ew" = (
+/obj/structure/closet/crate/chest/loot_chest,
+/turf/open/floor/rogue/volcanic,
+/area/rogue/under/cave/dwarven_workshop)
+"ex" = (
+/turf/closed/wall/mineral/rogue/stone/unbreakable,
+/area/rogue/under/cave/dwarven_workshop)
+"ey" = (
+/obj/structure/dungeontool/mover{
+	dir = 4
+	},
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/dwarven_workshop)
+"eA" = (
+/obj/structure/dungeontool/mover{
+	dir = 4
+	},
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/dwarven_workshop)
+"eB" = (
+/obj/structure/bars/passage/shutter{
+	max_integrity = 15000;
+	redstone_id = "dwarffort3"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/dwarven_workshop)
+"eC" = (
+/obj/effect/decal/edge_corner{
+	color = "#3f3f3f"
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eD" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eE" = (
+/obj/effect/decal/edge_corner{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eF" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eG" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eH" = (
+/obj/structure/fluff/statue/myth,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"eI" = (
+/obj/structure/closet/crate/chest,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"eJ" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"eK" = (
+/obj/structure/closet/crate/chest,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"eM" = (
+/obj/effect/dungeon_fight_trigger,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eN" = (
+/obj/structure/bars/passage{
+	max_integrity = 9000;
+	redstone_id = "dwarfinner4"
+	},
+/obj/effect/spawner/trap,
+/obj/structure/mineral_door/wood/donjon/stone,
+/obj/structure/bars/passage{
+	density = 0;
+	icon_state = "passage1";
+	max_integrity = 9000;
+	redstone_id = "dwarffort3"
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/dwarven_workshop)
+"eO" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eP" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eQ" = (
+/obj/structure/bars/passage{
+	max_integrity = 9000;
+	redstone_id = "dwarffort3"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/dwarven_workshop)
+"eR" = (
+/obj/structure/closet/crate/chest,
+/obj/machinery/light/rogue/candle/blue,
+/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"eS" = (
+/obj/effect/dungeon_fight_trigger,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eT" = (
+/obj/effect/landmark/dungeon_boss,
+/obj/effect/decal/cleanable/roguerune/arcyne/summoning/max,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"eU" = (
+/obj/structure/table/finestone,
+/obj/structure/fluff/walldeco/painting/queen{
+	pixel_y = 32
+	},
+/obj/item/candle/candlestick/gold/single{
+	pixel_x = -10;
+	pixel_y = 21
+	},
+/obj/item/candle/candlestick/gold/single{
+	pixel_x = 12;
+	pixel_y = 21
+	},
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/obj/effect/spawner/lootdrop/blacksteel_equipment_spawner,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"eV" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eW" = (
+/obj/effect/dungeon_fight_trigger,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eX" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eY" = (
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 5
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"eZ" = (
+/obj/structure/lever/wall{
+	redstone_id = "dwarffort3";
+	pixel_x = 0;
+	pixel_y = 25
+	},
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"fa" = (
+/obj/structure/closet/crate/chest,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/random_gem,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"fb" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/obj/effect/decal/edge{
+	color = "#3f3f3f";
+	dir = 5
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"fc" = (
+/obj/effect/decal/edge_corner{
+	color = "#3f3f3f";
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"fd" = (
+/obj/effect/decal/edge_corner{
+	color = "#3f3f3f";
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"fe" = (
+/obj/structure/dungeontool/mover{
+	dir = 8
+	},
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/dwarven_workshop)
+"fg" = (
+/obj/structure/dungeontool/mover{
+	dir = 8
+	},
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/dwarven_workshop)
+"ru" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"tw" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/hexstone,
+/area/rogue/under/cave/dwarven_workshop)
+"GE" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/dwarven_workshop)
+"LD" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+"Sb" = (
+/obj/structure/closet/crate/chest/dungeon,
+/obj/machinery/light/rogue/candle/blue,
+/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/turf/open/floor/rogue/concrete/bronze,
+/area/rogue/under/cave/dwarven_workshop)
+"TP" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/volcanic,
+/area/rogue/under/cave/dwarven_workshop)
+"XX" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/dwarven_workshop)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ae
+af
+af
+ae
+ac
+ad
+ad
+ad
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(7,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+ae
+af
+af
+af
+ae
+ac
+ae
+al
+ak
+aj
+ai
+ac
+ah
+ah
+ag
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(8,1,1) = {"
+aa
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+at
+as
+ar
+aq
+ap
+ao
+af
+af
+ag
+ah
+an
+ah
+am
+ah
+ah
+ah
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(9,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+at
+ay
+ay
+tw
+ay
+ax
+af
+ae
+ah
+aw
+ak
+av
+af
+ak
+au
+ak
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(10,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+aB
+aA
+ay
+ay
+ay
+ac
+ac
+az
+az
+ac
+af
+ac
+ae
+af
+ae
+ac
+ae
+af
+ae
+ac
+af
+ac
+af
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(11,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+af
+af
+ac
+ay
+ay
+af
+ah
+ah
+ah
+ak
+aK
+ae
+aj
+ak
+aJ
+aI
+aH
+aG
+aF
+ae
+aE
+aD
+aC
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(12,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+aR
+ay
+af
+aQ
+aP
+ah
+aO
+ak
+af
+aN
+ah
+ah
+ah
+ah
+ah
+aM
+af
+ak
+ru
+aL
+af
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(13,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+ab
+aa
+aa
+af
+aZ
+ay
+aY
+ah
+ah
+aX
+aW
+ak
+ac
+aV
+ah
+an
+ah
+ah
+ah
+aU
+af
+aT
+an
+aS
+af
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(14,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+bl
+ab
+aa
+aa
+bl
+ab
+bl
+bk
+aa
+ae
+bj
+ay
+af
+bi
+bh
+bg
+bf
+ah
+be
+ah
+ru
+bd
+bc
+bb
+ah
+ba
+ae
+ak
+ah
+ak
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(15,1,1) = {"
+aa
+aa
+ab
+ab
+bt
+bl
+bl
+br
+br
+bs
+aa
+aa
+br
+bl
+ab
+ab
+bl
+br
+ac
+af
+ac
+ac
+bq
+ah
+ah
+ah
+ah
+be
+ah
+ah
+ah
+bp
+bo
+bn
+ac
+ac
+af
+bm
+af
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+"}
+(16,1,1) = {"
+aa
+aa
+aa
+ab
+bl
+br
+br
+bA
+br
+aa
+aa
+aa
+br
+bl
+ab
+ab
+ab
+bl
+ae
+bz
+by
+af
+bx
+ah
+aw
+ah
+bw
+be
+ah
+ah
+bd
+bc
+bb
+bo
+bv
+ae
+aK
+ah
+av
+bu
+af
+aa
+aa
+aa
+aa
+aa
+"}
+(17,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+bH
+br
+GE
+bA
+aa
+aa
+aa
+aa
+bG
+bl
+ab
+ab
+bl
+af
+bF
+ay
+bE
+ah
+bD
+ah
+ah
+ah
+ac
+bC
+ah
+an
+ah
+ah
+ah
+bB
+af
+ak
+ah
+ah
+av
+af
+aa
+aa
+aa
+aa
+aa
+"}
+(18,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+br
+br
+aa
+aa
+aa
+aa
+aa
+bl
+ab
+bl
+bG
+af
+bL
+ay
+af
+bK
+ah
+ah
+ah
+bo
+af
+bJ
+ah
+ah
+ah
+ah
+bi
+bI
+af
+ak
+ah
+ah
+ak
+ac
+af
+af
+ac
+aa
+aa
+"}
+(19,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bG
+br
+aa
+aa
+aa
+aa
+aa
+bG
+bl
+bG
+br
+ae
+ay
+bU
+af
+ah
+ah
+bT
+bS
+aK
+ae
+bR
+ah
+aJ
+aI
+aH
+bQ
+bP
+ae
+ak
+ah
+ah
+ah
+be
+bO
+bN
+bM
+aa
+aa
+"}
+(20,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+br
+br
+aa
+aa
+aa
+aa
+bZ
+br
+br
+br
+ac
+af
+ac
+ac
+bY
+bY
+ac
+af
+af
+ac
+bM
+bX
+bM
+ac
+ae
+af
+ae
+ac
+bW
+ah
+an
+ah
+be
+bV
+ah
+aa
+aa
+aa
+"}
+(21,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+br
+br
+aa
+aa
+aa
+cf
+ce
+ce
+cd
+br
+cc
+af
+aK
+ah
+ah
+ak
+ak
+ak
+ak
+ak
+av
+bu
+ac
+aK
+ak
+ak
+av
+ak
+ah
+bo
+ah
+be
+cb
+ca
+bM
+aa
+aa
+"}
+(22,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bG
+bG
+aa
+aa
+cl
+bl
+bl
+ck
+ce
+cj
+ci
+ak
+ah
+ah
+bo
+ah
+ah
+ah
+ah
+an
+ah
+ch
+ah
+an
+ah
+ah
+ah
+ah
+ah
+ak
+ac
+af
+af
+ac
+aa
+aa
+"}
+(23,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+br
+aa
+aa
+cl
+aa
+ab
+bl
+br
+br
+ci
+av
+ah
+an
+ah
+ah
+ah
+ah
+bo
+ah
+ah
+ch
+ah
+ah
+ah
+an
+ah
+ah
+ah
+ak
+af
+aa
+aa
+aa
+aa
+aa
+"}
+(24,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+cr
+aa
+aa
+aa
+br
+br
+cq
+cl
+aa
+aa
+aa
+cp
+co
+af
+bu
+av
+ak
+ak
+ah
+ah
+cn
+ak
+ak
+aK
+ac
+cm
+ah
+ak
+ak
+ak
+ah
+ak
+bu
+af
+aa
+aa
+aa
+aa
+aa
+"}
+(25,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bG
+bZ
+aa
+aa
+br
+cf
+ce
+cv
+aa
+aa
+aa
+ac
+af
+ac
+ae
+af
+ae
+ac
+cu
+cu
+ac
+ae
+af
+ae
+ac
+af
+ct
+af
+ac
+af
+cs
+ac
+af
+ac
+ac
+aa
+aa
+aa
+aa
+"}
+(26,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bG
+br
+br
+cq
+cA
+cl
+br
+cz
+aa
+aa
+aa
+ae
+ag
+ag
+ah
+cy
+ah
+af
+ah
+ah
+av
+ak
+ak
+av
+af
+ak
+ah
+aK
+ae
+av
+ah
+af
+cx
+cw
+ae
+aa
+aa
+aa
+aa
+"}
+(27,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+br
+aa
+bl
+TP
+aa
+cl
+br
+aa
+aa
+aa
+aa
+af
+cG
+cF
+cE
+ah
+ah
+cD
+ah
+aw
+ah
+ah
+ah
+ah
+cC
+ah
+ah
+ak
+af
+av
+ah
+cB
+ah
+ah
+af
+aa
+aa
+aa
+aa
+"}
+(28,1,1) = {"
+aa
+aa
+br
+bG
+cN
+aa
+br
+br
+bl
+ab
+ab
+bl
+cl
+cq
+aa
+aa
+aa
+aa
+af
+ah
+cM
+cL
+cJ
+ah
+cD
+ag
+ah
+ah
+cJ
+ah
+ah
+cC
+XX
+an
+ak
+af
+ak
+ah
+af
+cI
+cH
+ae
+aa
+aa
+aa
+aa
+"}
+(29,1,1) = {"
+aa
+aa
+cz
+br
+br
+br
+bG
+bl
+ab
+ab
+bt
+bl
+cl
+br
+aa
+aa
+aa
+aa
+ae
+ah
+cT
+cS
+ah
+aw
+af
+bu
+ak
+cR
+cQ
+av
+aK
+af
+bS
+cP
+cO
+ae
+aT
+ah
+ac
+af
+af
+ac
+aa
+aa
+aa
+aa
+"}
+(30,1,1) = {"
+aa
+aa
+ab
+bl
+bl
+aa
+aa
+br
+aa
+bl
+ab
+aa
+cl
+br
+aa
+aa
+aa
+aa
+af
+ah
+cX
+cW
+ah
+ah
+ac
+ac
+ae
+af
+af
+af
+ae
+ac
+cV
+cU
+ak
+af
+ak
+ah
+af
+cx
+cw
+ae
+aa
+aa
+aa
+aa
+"}
+(31,1,1) = {"
+aa
+aa
+ab
+ab
+bl
+aa
+aa
+bG
+br
+br
+bl
+br
+cl
+bG
+aa
+aa
+aa
+aa
+af
+bK
+df
+de
+ah
+ah
+bo
+af
+dd
+dc
+db
+da
+cZ
+af
+ak
+cY
+bS
+af
+ak
+ah
+cB
+ah
+bo
+af
+aa
+aa
+aa
+aa
+"}
+(32,1,1) = {"
+aa
+aa
+ab
+ab
+bl
+aa
+aa
+aa
+bG
+cf
+ce
+ce
+cv
+aa
+aa
+aa
+aa
+aa
+ae
+ah
+aw
+ah
+bo
+ah
+ah
+dj
+ay
+di
+ay
+di
+ay
+af
+ak
+ah
+aK
+ae
+ak
+ah
+af
+dh
+dg
+ae
+aa
+aa
+aa
+aa
+"}
+(33,1,1) = {"
+aa
+aa
+ab
+aa
+aa
+aa
+aa
+aa
+br
+cl
+aa
+cr
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+do
+dn
+dl
+dm
+dl
+dk
+ac
+ae
+af
+af
+af
+ae
+ac
+af
+bm
+af
+ac
+ak
+ah
+ac
+af
+af
+ac
+aa
+aa
+aa
+aa
+"}
+(34,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+br
+cl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+dw
+dv
+du
+bz
+ay
+dt
+ae
+ds
+aG
+av
+dr
+dr
+ae
+dq
+ah
+aK
+af
+ak
+ah
+af
+dp
+cw
+ae
+aa
+aa
+aa
+aa
+"}
+(35,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bZ
+br
+cl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+at
+dG
+dF
+dE
+dD
+dC
+dB
+at
+dA
+ah
+ah
+ah
+bS
+at
+ak
+ah
+ah
+dz
+ah
+ah
+cB
+dy
+dx
+af
+aa
+aa
+aa
+aa
+"}
+(36,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+bG
+br
+br
+cl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+at
+dN
+dC
+dM
+aR
+ay
+dL
+at
+dK
+ah
+cJ
+ah
+ak
+at
+ak
+ah
+ak
+af
+dJ
+ah
+af
+dI
+dH
+ae
+aa
+aa
+aa
+aa
+"}
+(37,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+bs
+dZ
+br
+dY
+br
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+dX
+dW
+dV
+dU
+dT
+dS
+ae
+dR
+ah
+ah
+dQ
+ak
+ae
+dq
+ah
+aK
+af
+dP
+dO
+ac
+af
+af
+ac
+aa
+aa
+aa
+aa
+"}
+(38,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+bs
+ab
+bl
+bs
+ed
+ec
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ae
+af
+af
+af
+af
+ae
+ac
+eb
+ah
+ah
+ah
+ak
+ac
+af
+ea
+af
+ac
+af
+af
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(39,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+bs
+ab
+ef
+bl
+bl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ee
+aO
+LD
+ah
+ak
+ak
+aj
+cP
+ak
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(40,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+ej
+ah
+ei
+ah
+eh
+eh
+ah
+eg
+av
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(41,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+bu
+ek
+ah
+bR
+ak
+ak
+ak
+av
+bu
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(42,1,1) = {"
+aa
+aa
+aa
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ac
+ae
+af
+el
+af
+ae
+af
+af
+af
+ae
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(43,1,1) = {"
+aa
+aa
+aa
+ab
+bl
+br
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+en
+ah
+ah
+ah
+em
+br
+br
+br
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(44,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+bl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+eq
+ep
+ep
+ep
+eo
+br
+br
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(45,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+ab
+bl
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+eu
+et
+ah
+es
+er
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(46,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+bl
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+bl
+bl
+bl
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(47,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+et
+ah
+bl
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(48,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+bl
+bl
+ab
+ab
+bl
+bl
+es
+bl
+bl
+bl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(49,1,1) = {"
+aa
+aa
+aa
+ab
+bl
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+bl
+ab
+bl
+bl
+aa
+aa
+aa
+bl
+ah
+es
+bl
+ab
+bl
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(50,1,1) = {"
+aa
+aa
+aa
+bl
+br
+bl
+bl
+ab
+ab
+ab
+ab
+bl
+bl
+bl
+ab
+ab
+ab
+ab
+ab
+bl
+bl
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ag
+es
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(51,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+br
+br
+bl
+bl
+bl
+aa
+aa
+br
+br
+bl
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+ev
+bl
+bl
+bl
+ab
+bt
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(52,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+br
+br
+aa
+aa
+aa
+aa
+aa
+br
+aa
+aa
+ab
+ab
+bl
+bl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bl
+es
+ab
+ab
+bl
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(53,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ew
+aa
+aa
+aa
+aa
+aa
+aa
+ev
+ah
+ab
+bl
+ab
+bl
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(54,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+et
+bl
+ab
+bl
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(55,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ex
+ex
+ex
+ex
+ex
+ex
+ex
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bl
+ab
+bl
+et
+bl
+es
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(56,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ex
+eA
+ex
+ey
+ex
+ey
+ex
+aa
+aa
+aa
+aa
+aa
+bl
+bl
+bl
+bl
+ab
+ab
+ab
+ab
+ah
+es
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(57,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ex
+ex
+eB
+ex
+eB
+ex
+eB
+ex
+aa
+aa
+aa
+aa
+aa
+aa
+bl
+bl
+bl
+bl
+bt
+ab
+bl
+bl
+es
+bl
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(58,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ex
+ex
+ak
+ak
+aG
+ak
+ak
+ak
+ex
+ex
+aa
+aa
+aa
+aa
+bl
+bl
+ab
+ab
+ab
+ab
+ab
+et
+ah
+ab
+bl
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(59,1,1) = {"
+aa
+aa
+aa
+ex
+ex
+ex
+ex
+aT
+eE
+eD
+eD
+eD
+eD
+eC
+ak
+ex
+aa
+aa
+aa
+aa
+bl
+bl
+ab
+bl
+ab
+bl
+ab
+bl
+ab
+ah
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(60,1,1) = {"
+aa
+aa
+ex
+ex
+eI
+ex
+eH
+eE
+eG
+ah
+ah
+ah
+eF
+es
+ak
+ex
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ah
+ah
+ah
+bl
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(61,1,1) = {"
+aa
+aa
+ex
+eK
+eD
+ex
+ak
+et
+ah
+ah
+ah
+ah
+ah
+es
+eJ
+ex
+ex
+aa
+aa
+aa
+ab
+bl
+ab
+bl
+ab
+ab
+ah
+bl
+ah
+es
+ab
+ab
+bt
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(62,1,1) = {"
+aa
+aa
+ex
+Sb
+ah
+eQ
+eD
+eP
+ah
+ak
+ak
+ak
+ah
+eO
+eD
+eN
+eM
+eD
+eD
+bl
+ab
+bl
+eD
+eD
+eD
+ah
+bl
+bl
+ah
+ab
+bl
+bl
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(63,1,1) = {"
+aa
+aa
+ex
+eU
+ah
+eQ
+ah
+ah
+ah
+ak
+eT
+ak
+ah
+ah
+ah
+eN
+eS
+ah
+ah
+bl
+ab
+bl
+bl
+bl
+ah
+ah
+ah
+ah
+ah
+ab
+ab
+bl
+ab
+bl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(64,1,1) = {"
+aa
+aa
+ex
+eR
+ah
+eQ
+eV
+eY
+ah
+ak
+ak
+ak
+ah
+eX
+eV
+eN
+eW
+eV
+bl
+bl
+ab
+bl
+bl
+eV
+eV
+eV
+ab
+bl
+ab
+ab
+ab
+ab
+bl
+bl
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(65,1,1) = {"
+aa
+aa
+ex
+fa
+eV
+ex
+eZ
+et
+ah
+ah
+ah
+ah
+ah
+es
+eJ
+ex
+ex
+aa
+aa
+aa
+aa
+bl
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(66,1,1) = {"
+aa
+aa
+ex
+ex
+eI
+ex
+eH
+fc
+fb
+ah
+ah
+ah
+eF
+es
+ak
+ex
+aa
+aa
+aa
+aa
+aa
+bl
+bl
+bl
+ab
+bl
+bt
+bl
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(67,1,1) = {"
+aa
+aa
+aa
+ex
+ex
+ex
+ex
+aT
+fc
+eV
+eV
+eV
+eV
+fd
+ak
+ex
+aa
+aa
+aa
+aa
+aa
+aa
+bl
+bl
+ab
+ab
+bl
+bl
+bl
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(68,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+ex
+ex
+ak
+ak
+bR
+ak
+ak
+ak
+ex
+ex
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(69,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ex
+ex
+eB
+ex
+eB
+ex
+eB
+ex
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(70,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ex
+fg
+ex
+fe
+ex
+fe
+ex
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(71,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ex
+ex
+ex
+ex
+ex
+ex
+ex
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(72,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

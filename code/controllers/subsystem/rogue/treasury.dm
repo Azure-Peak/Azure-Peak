@@ -101,6 +101,7 @@ SUBSYSTEM_DEF(treasury)
 /datum/controller/subsystem/treasury/Initialize(mapload)
 	var/seed = CROWN_PURSE_SEED_BASE + rand(800, 1200)
 	SSticker.OnRoundstart(CALLBACK(src, PROC_REF(seed_treasury)))
+	SSticker.OnRoundstart(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(record_starting_vault_artifacts)))
 	init_chart_of_accounts()
 	discretionary_fund = new("Treasury", null, seed, CURRENCY_MAMMON)
 	discretionary_fund.ledger_book = LEDGER_BOOK_CROWN
@@ -152,15 +153,23 @@ SUBSYSTEM_DEF(treasury)
 			if(!initial_payment_done)
 				initial_payment_done = TRUE
 				distribute_daily_payments()
-		var/area/A = GLOB.areas_by_type[/area/rogue/indoors/town/vault]
-		for(var/obj/structure/roguemachine/vaultbank/VB in A)
-			if(istype(VB))
-				VB.update_icon()
+			tick_keep_vault_income()
+		var/obj/structure/roguemachine/vaultbank/jawbank = find_jawbank_for_fund_id("crown")
+		jawbank?.update_icon()
 
 	if(ledger_closed_day < GLOB.dayspassed - 1)
 		// Value the stockpile before the totals are frozen so the day closes with it included.
 		revalue_stockpile_inventory()
 		close_books_through(GLOB.dayspassed - 1)
+
+/datum/controller/subsystem/treasury/proc/tick_keep_vault_income()
+	if(!discretionary_fund)
+		return
+	pay_vault_bonus("crown")
+	var/income = get_vault_artifact_income("crown")
+	if(income > 0)
+		mint(discretionary_fund, income, "Keep Vault", null, LEDGER_CROWN_REV_OTHER)
+		record_round_statistic(STATS_KEEP_VAULT_TOTAL_REVENUE, income)
 
 /datum/controller/subsystem/treasury/proc/tick_rural_tax()
 	if(!discretionary_fund)

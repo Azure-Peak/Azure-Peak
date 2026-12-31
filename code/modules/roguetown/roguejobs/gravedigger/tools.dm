@@ -40,9 +40,9 @@
 /obj/item/rogueweapon/shovel/update_icon()
 	var/datum/component/spade/scoop = GetComponent(/datum/component/spade)
 	if(scoop?.heldclod)
-		icon_state = "dirt[initial(icon_state)]"
+		icon_state = "dirt[get_base_icon_state()]"
 	else
-		icon_state = "[initial(icon_state)]"
+		icon_state = "[get_base_icon_state()]"
 
 /datum/intent/mace/strike/shovel
 	hitsound = list('sound/combat/hits/blunt/shovel_hit.ogg', 'sound/combat/hits/blunt/shovel_hit2.ogg', 'sound/combat/hits/blunt/shovel_hit3.ogg')

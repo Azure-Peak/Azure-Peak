@@ -1447,6 +1447,8 @@
 	allow for it to be scarfed with ducal colors."
 	icon_state = "irockhillarmet"
 	item_state = "irockhillarmet"
+	smeltresult = /obj/item/ingot/iron
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 
@@ -2615,7 +2617,7 @@
 	sheathe_icon = "wazialong"
 	bigboy = TRUE
 
-/obj/item/rogueweapon/example/koruu_etrusca
+/obj/item/rogueweapon/example/pneumothorax_etrusc
 	name = "Colada"
 	desc = "The wounds received in battle bestow honor, they do not take it away..."
 	icon_state = "waziaetrusc"
@@ -2623,7 +2625,7 @@
 	sheathe_icon = "waziaetrusc"
 	bigboy = TRUE
 
-/obj/item/rogueweapon/example/koruu_judgement
+/obj/item/rogueweapon/example/pneumothorax_judgement
 	name = "A Durthurian Tale"
 	desc = "Strength Above All. To Protect What We Love."
 	icon_state = "waziajudgement"
@@ -5797,3 +5799,23 @@
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	sheathe_icon = "litepurple_longsword"
 
+/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/wazkatana
+	name = "Shogyō Mujō"
+	desc = "An ornate Chokutō forged to be used by the Late Lord Shishido, a Sword Saint. \
+	A blade with a legacy of terror, pain, and brutality. \
+	Yet, the story of this blade is still being written. For good, for bad. Psydonia shall see. \
+	<i>'My boy. You are no slave to your blood. Be better than your terrible father.'</i> \
+	<i>'I love you.'</i>"
+	icon_state = "wazkatana"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "wazkatana"
+
+/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/limekatana
+	name = "Sureiyā"
+	desc = "An ornate Chokutō forged to be used by the Late Lord Shishido, a Sword Saint. \
+	A blade with a legacy of thievery, bloody, and brutality. \
+	Yet, the story of this blade is still being written. For good, for bad. Psydonia shall see. \
+	The sword shares a twin-blade with the Shogyō Mujō, forged for the same Sword Saint."
+	icon_state = "limekatana"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "limekatana"

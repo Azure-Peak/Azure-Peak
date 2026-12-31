@@ -139,7 +139,99 @@
 	npc_min_range = 1
 	npc_max_range = 9
 	use_chance = 70
+	shared_cooldown = null
+	lockout_time = 0
 	damage_mult = 1.4
+
+/datum/action/cooldown/spell/projectile/fireball/mob_ability/watcher/great/npc_use_chance(atom/target)
+	if(npc_line_blocked(target) || npc_allies_in(get_impact_turfs(target)))
+		return 0
+	return ..()
+
+/datum/action/cooldown/spell/projectile/fireball/mob_ability/watcher/great/npc_is_big_spell()
+	return FALSE
+
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/flame_pulse
+	name = "Flame Pulse"
+	desc = "Bursts into flame, burning everyone around you and pushing them back."
+	button_icon = 'icons/mob/actions/mage_pyromancy.dmi'
+	button_icon_state = "fire_blast"
+	click_to_activate = FALSE
+	cooldown_time = 12 SECONDS
+	shared_cooldown = null
+	lockout_time = 0
+	npc_max_range = 9
+	npc_escape = TRUE
+	require_target_in_pattern = FALSE
+	use_chance = 80
+
+	windup_time = TELEGRAPH_DODGEABLE
+	freeze_cast = FALSE
+	track_target = FALSE
+	telegraph_type = /obj/effect/temp_visual/telegraph/hellfire
+	telegraph_sound = list('sound/magic/charging_fire.ogg')
+	sweep_step = 0
+
+	damage = 30
+	strike_damage_type = BURN
+	blade_class = BCLASS_BURN
+	strike_sound = 'sound/misc/explode/incendiary (1).ogg'
+	detonate_sound = null
+	hit_sound = list('sound/magic/repulse.ogg')
+	var/scorch_stacks = 1
+	var/push_dist = 2
+	var/npc_extra_foe_bonus = 15
+	var/npc_boxed_in_bonus = 40
+
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/flame_pulse/npc_use_chance(atom/target)
+	var/foes = npc_hostiles_in(get_pattern_turfs(owner, NORTH))
+	if(!foes)
+		return 0
+	. = use_chance + npc_extra_foe_bonus * (foes - 1)
+	if(npc_boxed_in())
+		. += npc_boxed_in_bonus
+
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/flame_pulse/proc/npc_boxed_in()
+	var/exits = 0
+	for(var/dir in GLOB.cardinals)
+		var/turf/exit = get_step(owner, dir)
+		if(exit && !exit.is_blocked_turf(source_atom = owner))
+			exits++
+	return exits <= 1
+
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/flame_pulse/get_pattern_offsets()
+	. = list()
+	for(var/x in -1 to 1)
+		for(var/y in -1 to 1)
+			if(!x && !y)
+				continue
+			. += list(list(x, y))
+
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/flame_pulse/get_sweep_bands()
+	return list(get_pattern_offsets())
+
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/flame_pulse/on_pattern_turf(turf/T, mob/living/H, facing)
+	new /obj/effect/temp_visual/dragonfire(T)
+
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/flame_pulse/on_hit_target(mob/living/H, mob/living/L, facing)
+	if(scorch_stacks)
+		apply_scorch_stack(L, scorch_stacks)
+	var/push_dir = get_dir(H, L)
+	var/turf/landing = get_turf(L)
+	if(!push_dir || !landing)
+		return
+	var/steps = 0
+	for(var/i in 1 to push_dist)
+		var/turf/next = get_step(landing, push_dir)
+		if(!next || next.density || islava(next))
+			break
+		var/turf/below = GET_TURF_BELOW(next)
+		if(below && next.can_zFall(L, 1, below))
+			break
+		landing = next
+		steps++
+	if(steps)
+		L.safe_throw_at(landing, steps, 2, H, force = MOVE_FORCE_STRONG)
 
 /*
 */
@@ -162,6 +254,7 @@
 	desc = "Spits a gobbet of flame."
 	button_icon = 'icons/mob/actions/mob_actions.dmi'
 	button_icon_state = "mob_ability"
+	hide_charge_effect = TRUE
 	panel = null
 	use_chance = 55
 	shared_cooldown = "mob_special"

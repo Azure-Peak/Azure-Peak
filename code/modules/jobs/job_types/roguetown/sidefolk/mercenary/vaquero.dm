@@ -77,7 +77,8 @@
 			"traits" = list(TRAIT_MEDIUMARMOR),
 		),
 		"Bardic Inspiration" = list(
-			"spells" = list(/datum/action/cooldown/spell/projectile/vicious_mockery), //I guess all the other bards have it too?
+			"stats" = list(STATKEY_SPD = -1),
+			"desc" = "T1 Bard.",
 		),
 	)
 

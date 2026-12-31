@@ -1165,6 +1165,12 @@
 		return TRUE
 	return Adjacent(A) && (get_skill_level(/datum/skill/craft/alchemy) >= SKILL_LEVEL_APPRENTICE || HAS_TRAIT(src, TRAIT_CICERONE))
 
+/mob/proc/get_full_class_title()
+	var/title = get_role_title() || job
+	if(!advjob || advjob == title)
+		return title
+	return title ? "[title], [advjob]" : advjob
+
 /mob/proc/get_role_title()
 	var/used_title
 	var/datum/migrant_role/migrant = migrant_type ? MIGRANT_ROLE(migrant_type) : null

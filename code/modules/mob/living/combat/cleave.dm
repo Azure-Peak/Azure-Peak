@@ -240,3 +240,24 @@
 	user_relative = TRUE
 	max_targets = 2
 	desc = "Cleaves in a T-shaped pattern directly ahead."
+
+/datum/cleave_pattern/frontal_square
+	tile_offsets = list(
+		list(-1, 1), list(0, 1), list(1, 1),
+		list(-1, 2), list(0, 2), list(1, 2),
+		list(-1, 3), list(0, 3), list(1, 3),
+	)
+	diagonal_offsets = list(
+		list(1, 1), list(2, 1), list(3, 1),
+		list(1, 2), list(2, 2), list(3, 2),
+		list(1, 3), list(2, 3), list(3, 3),
+	)
+	diagonal_desc = "Covers the 3x3 square diagonally ahead when swung diagonally."
+	user_relative = TRUE
+	max_targets = 0
+	desc = "Sweeps the 3x3 square ahead, hitting everyone in it."
+
+/datum/cleave_pattern/frontal_square/get_cleave_turfs(mob/living/user, turf/origin)
+	. = ..()
+	if(length(.))
+		. &= get_hear(3, get_turf(user))

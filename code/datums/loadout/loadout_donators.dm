@@ -773,7 +773,7 @@
 
 /datum/loadout_item/donator/stinketh
 	name = "Donator Kit - Silver Shashka"
-	path = /obj/item/enchantingkit/stinketh_shashka
+	path = /obj/item/enchantingkit/weapon/stinketh_shashka
 	ckeywhitelist = list("stinkethstonketh")
 
 /datum/loadout_item/donator/stinketh/pike
@@ -895,14 +895,14 @@
 	path = /obj/item/enchantingkit/weapon/koruu_longsword
 	ckeywhitelist = list("koruu", "pneumothorax")
 
-/datum/loadout_item/donator/koruu_etrusc
+/datum/loadout_item/donator/pneumothorax_etrusc
 	name = "Donator Kit - Colada"
-	path = /obj/item/enchantingkit/weapon/koruu_etrusca
+	path = /obj/item/enchantingkit/weapon/pneumothorax_etrusc
 	ckeywhitelist = list("koruu", "pneumothorax")
 
-/datum/loadout_item/donator/koruu_judgement
+/datum/loadout_item/donator/pneumothorax_judgement
 	name = "Donator Kit - A Durthurian Tale"
-	path = /obj/item/enchantingkit/weapon/koruu_judgement
+	path = /obj/item/enchantingkit/weapon/pneumothorax_judgement
 	ckeywhitelist = list("koruu", "pneumothorax")
 
 /datum/loadout_item/donator/magi1138
@@ -1561,3 +1561,13 @@
 	name = "Donator Item - Stately Coat"
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	ckeywhitelist = list("teoti")
+
+/datum/loadout_item/donator/wazkatana
+	name = "Donator Kit - Shogyō Mujō"
+	path = /obj/item/enchantingkit/wazkatana
+	ckeywhitelist = list("limetease", "koruu")
+
+/datum/loadout_item/donator/limekatana
+	name = "Donator Kit - Sureiyā"
+	path = /obj/item/enchantingkit/limekatana
+	ckeywhitelist = list("limetease", "koruu")

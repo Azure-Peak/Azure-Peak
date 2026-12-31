@@ -5,6 +5,14 @@
 	screen_max_rows = 4
 	max_w_class = WEIGHT_CLASS_NORMAL
 
+/datum/component/storage/concrete/roguetown/satchel/loot
+	screen_max_rows = 7
+	screen_max_columns = 5
+
+/datum/component/storage/concrete/roguetown/satchel/artifact_pack
+	screen_max_rows = ARTIFACT_PACK_ROWS
+	screen_max_columns = ARTIFACT_PACK_COLUMNS
+
 /datum/component/storage/concrete/roguetown/satchel/cloth
 	screen_max_rows = 3
 	screen_max_columns = 2
@@ -14,6 +22,10 @@
 	screen_max_columns = 5
 	max_w_class = WEIGHT_CLASS_NORMAL
 	not_while_equipped = TRUE
+
+/datum/component/storage/concrete/roguetown/backpack/loot
+	screen_max_rows = LOOT_BACKPACK_ROWS
+	screen_max_columns = LOOT_BACKPACK_COLUMNS
 
 /datum/component/storage/concrete/roguetown/surgery_bag
 	screen_max_rows = 5
@@ -103,6 +115,10 @@
 	max_w_class = WEIGHT_CLASS_NORMAL
 	screen_max_rows = 2
 	screen_max_columns = 2
+
+/datum/component/storage/concrete/roguetown/cloak/artifact_surcoat
+	screen_max_rows = ARTIFACT_SURCOAT_ROWS
+	screen_max_columns = ARTIFACT_SURCOAT_COLUMNS
 
 /datum/component/storage/concrete/roguetown/cloak/lord
 	max_w_class = WEIGHT_CLASS_BULKY
@@ -363,6 +379,10 @@
 	screen_max_columns = 2
 	insert_verb = "place"
 	insert_preposition = "on"
+
+/datum/component/storage/concrete/grid/food/cooking/pan/holding
+	screen_max_rows = HOLDING_PAN_ROWS
+	screen_max_columns = HOLDING_PAN_COLUMNS
 
 /datum/component/storage/concrete/grid/food/cooking/grill
 	screen_max_rows = 3

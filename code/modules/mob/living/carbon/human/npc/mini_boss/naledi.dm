@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/human/northern/naledi_hierophant
+	MAP_LABEL("NALEDI - HIERO")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/caster
 	faction = list(FACTION_DUNDEAD)
@@ -13,6 +14,7 @@
 	def_intent_change(INTENT_PARRY)
 
 /mob/living/carbon/human/species/human/northern/naledi_pontifex
+	MAP_LABEL("NALEDI - PONTI")
 	npc_tactics = NPC_TACTICS_ELITE
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
 	faction = list(FACTION_DUNDEAD)

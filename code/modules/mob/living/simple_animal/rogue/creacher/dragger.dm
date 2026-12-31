@@ -79,9 +79,9 @@
 	. = ..()
 	if(. && prob(8) && iscarbon(target))
 		var/mob/living/carbon/C = target
-		C.Immobilize(50)
-		C.visible_message(span_danger("\The [src] paralyzes \the [C] in fear!"), \
-				span_danger("\The [src] paralyzes me!"))
+		C.apply_slowdown(2 SECONDS)
+		C.visible_message(span_danger("\The [src] slows \the [C] with fear!"), \
+				span_danger("\The [src] slows me with fear!"))
 		emote("laugh")
 
 /obj/effect/landmark/underworldsafe/Crossed(atom/movable/AM, oldloc)

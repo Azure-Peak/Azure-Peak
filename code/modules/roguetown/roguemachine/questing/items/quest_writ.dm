@@ -325,6 +325,10 @@ GLOBAL_LIST_EMPTY(quest_scrolls)
 		var/datum/quest/kill/blockade_defense/blockade_quest = assigned_quest
 		if(istype(blockade_quest))
 			return blockade_quest.call_next_wave(usr)
+	if(action == "call_greater_challenge")
+		var/datum/quest/kill/blockade_defense/challenged_quest = assigned_quest
+		if(istype(challenged_quest))
+			return challenged_quest.call_greater_challenge(usr)
 	if(action == "refresh_roster")
 		var/mob/living/user = usr
 		if(!istype(user) || !assigned_quest?.can_refresh_roster(user))

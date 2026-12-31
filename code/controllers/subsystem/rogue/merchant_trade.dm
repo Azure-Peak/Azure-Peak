@@ -198,6 +198,28 @@ SUBSYSTEM_DEF(merchant_trade)
 /datum/controller/subsystem/merchant_trade/proc/get_bm_demand_multiplier(category)
 	return 1.0
 
+/datum/controller/subsystem/merchant_trade/proc/build_bm_market_data()
+	var/list/rows = list()
+	for(var/cat in bm_pool_capacity)
+		var/cap = bm_pool_capacity[cat] || 0
+		var/consumed = bm_pool_consumed[cat] || 0
+		rows += list(list(
+			"category" = cat,
+			"capacity" = cap,
+			"consumed" = consumed,
+			"fill_ratio" = cap > 0 ? min(1, consumed / cap) : 0,
+			"refused" = get_bm_saturation_factor(cat) <= 0,
+			"demand_mult" = get_bm_demand_multiplier(cat),
+			"pending_ship_demand" = 0,
+		))
+	return list(
+		"categories" = rows,
+		"category_count" = length(rows),
+		"pop_snapshot" = pool_pop_snapshot,
+		"bm_daily_clear_pct" = round(MARKET_BM_DAILY_SATURATION_REGEN * 100),
+		"bm_pool_pct" = round(MARKET_BM_POOL_FRACTION * 100),
+	)
+
 /datum/controller/subsystem/merchant_trade/proc/build_realm_demand_matrix()
 	var/list/out = list()
 	for(var/realm_id in realms)

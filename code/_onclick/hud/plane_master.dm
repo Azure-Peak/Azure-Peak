@@ -191,6 +191,11 @@
 		filters += filter(type = "alpha", render_source = CANOPY_CUTOUT_RENDER_TARGET, flags = MASK_INVERSE)
 		mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 
+/atom/movable/screen/plane_master/seethrough
+	name = "seethrough plane master"
+	plane = SEETHROUGH_PLANE
+	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
+
 /atom/movable/screen/plane_master/canopy_cutout
 	name = "canopy cutout plane master"
 	plane = CANOPY_CUTOUT_PLANE

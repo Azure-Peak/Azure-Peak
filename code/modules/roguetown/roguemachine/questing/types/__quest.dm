@@ -46,6 +46,7 @@ GLOBAL_LIST_INIT(quest_prototypes, build_quest_prototypes())
 	var/holds_landmark_on_board = TRUE
 	var/deposit_amount = 0
 	var/complete = FALSE
+	var/settled = FALSE
 
 	var/source
 	var/created_at = 0

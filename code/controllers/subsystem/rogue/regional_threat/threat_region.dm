@@ -11,11 +11,10 @@
 	var/list/faction_weights = list()
 	var/list/notorious_faction_weights = list()
 	var/list/infamous_faction_weights = list()
+	var/list/ambush_faction_weights = list()
 	var/tp_budget_multiplier = 1.0
 	var/delivery_reward_multiplier = 1.0
 	var/payout_multiplier = 1.0
-	// How much flat mammons you get for travelling to this region for a blockade
-	var/blockade_travel_fee = 0
 	// Ambush budget percent - uses the higher one for safer region so that they can still spawn some relevant ambushes without needing to adjust the max_ambush downward
 	var/ambush_budget_pct = AMBUSH_BUDGET_PCT_REGULAR
 	var/kill_target_floor = 2
@@ -26,7 +25,7 @@
 	var/banditry_hoard = 0
 	var/datum/weakref/active_hoard_recovery_ref
 
-/datum/threat_region/New(_region_name, _latent_ambush, _min_ambush, _max_ambush, _fixed_ambush, _lowpop_tick, _highpop_tick, _ambush_budget_pct = AMBUSH_BUDGET_PCT_REGULAR, _faction_weights, _tp_budget_multiplier = 1.0, _kill_target_floor = 2, _evergreen_target = 0, _notorious_target = 0, _delivery_reward_multiplier = 1.0, _payout_multiplier = 1.0, _blockade_travel_fee = 0, _notorious_faction_weights, _infamous_target = 0, _infamous_faction_weights)
+/datum/threat_region/New(_region_name, _latent_ambush, _min_ambush, _max_ambush, _fixed_ambush, _lowpop_tick, _highpop_tick, _ambush_budget_pct = AMBUSH_BUDGET_PCT_REGULAR, _faction_weights, _tp_budget_multiplier = 1.0, _kill_target_floor = 2, _evergreen_target = 0, _notorious_target = 0, _delivery_reward_multiplier = 1.0, _payout_multiplier = 1.0, _notorious_faction_weights, _infamous_target = 0, _infamous_faction_weights, _ambush_faction_weights)
 	region_name = _region_name
 	latent_ambush = _latent_ambush
 	min_ambush = _min_ambush
@@ -40,15 +39,19 @@
 		notorious_faction_weights = _notorious_faction_weights
 	if(_infamous_faction_weights)
 		infamous_faction_weights = _infamous_faction_weights
+	if(_ambush_faction_weights)
+		ambush_faction_weights = _ambush_faction_weights
 	tp_budget_multiplier = _tp_budget_multiplier
 	delivery_reward_multiplier = _delivery_reward_multiplier
 	payout_multiplier = _payout_multiplier
-	blockade_travel_fee = _blockade_travel_fee
 	ambush_budget_pct = _ambush_budget_pct
 	kill_target_floor = _kill_target_floor
 	evergreen_target = _evergreen_target
 	notorious_target = _notorious_target
 	infamous_target = _infamous_target
+
+/datum/threat_region/proc/get_blockade_reward()
+	return round(BLOCKADE_SCROLL_REWARD * payout_multiplier)
 
 /datum/threat_region/proc/has_active_blockade()
 	for(var/datum/blockade/B as anything in GLOB.active_blockades)
@@ -72,13 +75,20 @@
 		return 0
 	return latent_ambush / max_ambush
 
-/datum/threat_region/proc/reduce_latent_ambush(amount)
+/datum/threat_region/proc/reduce_latent_ambush(amount, relieves_blockade = FALSE)
 	if(fixed_ambush)
 		return
+	var/was_quiet = is_quiet()
 	if(latent_ambush - amount < min_ambush)
 		latent_ambush = min_ambush
 	else
 		latent_ambush -= amount
+	if(relieves_blockade && !was_quiet && is_quiet())
+		SSeconomy.relieve_blockade(region_name, "Threat in [region_name] is low, blockade has been cleared")
+
+/datum/threat_region/proc/is_quiet()
+	var/level = get_danger_level()
+	return level == DANGER_LEVEL_SAFE || level == DANGER_LEVEL_LOW
 
 /datum/threat_region/proc/increase_latent_ambush(amount)
 	if(fixed_ambush)
