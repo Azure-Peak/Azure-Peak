@@ -17,6 +17,7 @@
 		"marked-token-position": "^2.0.2",
 		"prosemirror-commands": "^1.7.3",
 		"prosemirror-history": "^1.5.3",
+		"prosemirror-keymap": "^1.2.3",
 		"prosemirror-model": "^1.26.0",
 		"prosemirror-schema-basic": "^1.2.5",
 		"prosemirror-state": "^1.4.4",
