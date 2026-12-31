@@ -108,6 +108,7 @@ export type Class = {
   unavailable_details: string;
   spawn_positions: number;
   pref: ClassPreference | null; // null means "NEVER"
+  subprefs_set: BooleanLike;
 };
 
 export enum ClassAvailability {

@@ -396,6 +396,17 @@ registerPopup("CharacterSelect", "cs", PopupCharacterSelect);
 
 4. Add a button somewhere that calls `setPopupId(PopupStateKey.YourNewKey)`
 
+## How to add new class preferences
+
+Class preferences (the gear next to a class on the Classes page) are
+`/datum/job_subpref` types, see [code/modules/jobs/job_subprefs.dm](/code/modules/jobs/job_subprefs.dm).
+
+1. Add a subtype of `choice`, `text` or `toggles` with a `key` and a `label`.
+2. Add it to `subpref_types` on your `/datum/job`.
+3. Read it at spawn from `job_subprefs[title][key]`.
+
+The popup and saving are handled for you. See `/datum/job/roguetown/mercenary` for an example.
+
 ## Fixing previews in customizer selection
 
 `/datum/sprite_accessory` does not support `get_icon_state` outside of an organ

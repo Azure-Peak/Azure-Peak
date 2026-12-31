@@ -44,93 +44,67 @@ GLOBAL_LIST_EMPTY(lord_titles)
 		/datum/advclass/lord/mage,
 		/datum/advclass/lord/inbred
 	)
-	default_subprefs = list("favorite_advclass" = null, "primcolor" = null, "seccolor" = null, "relationship" = null, "affections" = null, "heirs" = null)
+	subpref_types = list(
+		/datum/job_subpref/choice/subclass,
+		/datum/job_subpref/choice/ducal_color,
+		/datum/job_subpref/choice/ducal_color/secondary,
+		/datum/job_subpref/choice/ducal_relationship,
+		/datum/job_subpref/toggles/ducal_affections,
+		/datum/job_subpref/choice/ducal_heirs,
+	)
+
+/datum/job_subpref/choice/ducal_color
+	key = "primcolor"
+	label = "Primary color"
+	note = "You can choose your ducal colors here; this will only take effect if both are set."
+
+/datum/job_subpref/choice/ducal_color/get_choices(datum/job/job)
+	. = list()
+	for(var/name in COLOR_MAP)
+		.[name] = name
+
+/datum/job_subpref/choice/ducal_color/secondary
+	key = "seccolor"
+	label = "Secondary color"
+	note = null
+
+/datum/job_subpref/choice/ducal_relationship
+	key = "relationship"
+	label = "My relationship status is"
+	note = "Your story and lineage. Complete these choices to skip the lineage prompt on spawn."
+
+/datum/job_subpref/choice/ducal_relationship/get_choices(datum/job/job)
+	. = list()
+	for(var/name in GLOB.ducal_relationship_choices)
+		.[name] = name
+
+/datum/job_subpref/toggles/ducal_affections
+	key = "affections"
+	label = "My affections lay with"
+
+/datum/job_subpref/toggles/ducal_affections/get_options()
+	return GLOB.ducal_affection_choices
+
+/datum/job_subpref/toggles/ducal_affections/get_picked(list/roleprefs)
+	return normalize_ducal_affection_selection(roleprefs[key])
+
+/datum/job_subpref/toggles/ducal_affections/get_locked_reason(list/roleprefs)
+	if(roleprefs["relationship"] == DUCAL_RELATIONSHIP_MARRIED || roleprefs["relationship"] == DUCAL_RELATIONSHIP_POLYGAMOUS)
+		return null
+	return "Only applicable when married or polygamous"
+
+/datum/job_subpref/choice/ducal_heirs
+	key = "heirs"
+	label = "The heirs to the crown are my"
+
+/datum/job_subpref/choice/ducal_heirs/get_choices(datum/job/job)
+	. = list()
+	for(var/name in GLOB.ducal_heir_choices)
+		.[name] = name
 
 /datum/outfit/job/roguetown/lord
 	job_bitflag = BITFLAG_ROYALTY
 	has_loadout = TRUE
-
-/datum/job/roguetown/lord/update_subprefs_window(mob/user)
-	if(!advclass_cat_rolls)
-		return
-	var/client/C = usr.client
-	if(!C || !C.prefs)
-		return
-	var/list/roleprefs = get_roleprefs(C)
-	var/datum/advclass/favorite = roleprefs["favorite_advclass"]
-	var/favorite_name = favorite ? favorite::name : "Choose"
-	var/relationship = (roleprefs["relationship"] in GLOB.ducal_relationship_choices) ? roleprefs["relationship"] : "Choose"
-	var/list/affections = normalize_ducal_affection_selection(roleprefs["affections"])
-	roleprefs["affections"] = affections
-	var/affections_display = length(affections) ? english_list(affections) : "Choose"
-	var/heirs = (roleprefs["heirs"] in GLOB.ducal_heir_choices) ? roleprefs["heirs"] : "Choose"
-	var/HTML = {"
-		<i>You can choose a favorite subclass here. You'll automatically select this subclass on roundstart if possible.</i><br/><br/>
-		<b>Selected class:</b> <a href="?src=[REF(src)];class=1">[favorite_name]</a><br/>
-		<i>You can choose your ducal colors here; this will only take effect if both are set.</i><br/>
-		<b>Primary color:</b> <a href="?src=[REF(src)];primcolor=1">[roleprefs["primcolor"] || "Choose"]</a><br/>
-		<b>Secondary color:</b> <a href="?src=[REF(src)];seccolor=1">[roleprefs["seccolor"] || "Choose"]</a><br/>
-		<hr/><b>Your story and lineage</b><br/>
-		<i>Complete these choices to skip the lineage prompt on spawn.</i><br/>
-		<b>My relationship status is:</b> <a href="?src=[REF(src)];ducal_relationship=1">[relationship]</a><br/>"}
-	if(relationship == DUCAL_RELATIONSHIP_MARRIED || relationship == DUCAL_RELATIONSHIP_POLYGAMOUS)
-		HTML += {"<b>My affections lay with:</b> [affections_display]<br/>"}
-		for(var/choice_index in 1 to length(GLOB.ducal_affection_choices))
-			var/choice = GLOB.ducal_affection_choices[choice_index]
-			var/checkbox = (choice in affections) ? "&#x2611;" : "&#x2610;"
-			HTML += "<a href='?src=[REF(src)];ducal_affection_toggle=[choice_index]'>[checkbox] [choice]</a> "
-		HTML += "<br/>"
-	else
-		HTML += {"<b>My affections lay with:</b> Only applicable when married or polygamous<br/>"}
-	HTML += {"
-		<b>The heirs to the crown are my:</b> <a href="?src=[REF(src)];ducal_heirs=1">[heirs]</a><br/>
-		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>"}
-	// the fact that the window width/height will be different each time is the main reason this isn't all done in a parent proc on /datum/job
-	var/datum/browser/popup = new(user, "[JOB_SUBPREFS_WINDOW_ID]", "<div align='center'>[title] Preferences</div>", 500, 500)
-	popup.set_content(HTML)
-	popup.open(FALSE)
-	if(winexists(usr, "[JOB_SUBPREFS_WINDOW_ID]"))
-		winset(usr, "[JOB_SUBPREFS_WINDOW_ID]", "focus=true")
-
-/datum/job/roguetown/lord/Topic(href, list/href_list)
-	. = ..()
-	var/client/C = usr.client
-	if(!C || !C.prefs)
-		return
-	var/list/roleprefs = get_roleprefs(C)
-	if(href_list["primcolor"])
-		var/choice = tgui_input_list(usr, "Choose a Primary Color", "ROYAL STANDARD", COLOR_MAP)
-		if(choice)
-			roleprefs["primcolor"] = choice
-			update_subprefs_window(usr)
-	if(href_list["seccolor"])
-		var/choice = tgui_input_list(usr, "Choose a Secondary Color", "ROYAL STANDARD", COLOR_MAP)
-		if(choice)
-			roleprefs["seccolor"] = choice
-			update_subprefs_window(usr)
-	if(href_list["ducal_relationship"])
-		var/list/choices = GLOB.ducal_relationship_choices + list("Unset")
-		var/choice = tgui_input_list(usr, "My relationship status is...", "YOUR STORY AND LINEAGE", choices)
-		if(choice in choices)
-			roleprefs["relationship"] = choice == "Unset" ? null : choice
-			update_subprefs_window(usr)
-	if(href_list["ducal_affection_toggle"] && (roleprefs["relationship"] == DUCAL_RELATIONSHIP_MARRIED || roleprefs["relationship"] == DUCAL_RELATIONSHIP_POLYGAMOUS))
-		var/choice_index = text2num(href_list["ducal_affection_toggle"])
-		if(choice_index >= 1 && choice_index <= length(GLOB.ducal_affection_choices))
-			var/choice = GLOB.ducal_affection_choices[choice_index]
-			var/list/affections = normalize_ducal_affection_selection(roleprefs["affections"])
-			if(choice in affections)
-				affections -= choice
-			else
-				affections += choice
-			roleprefs["affections"] = affections
-			update_subprefs_window(usr)
-	if(href_list["ducal_heirs"])
-		var/list/choices = GLOB.ducal_heir_choices + list("Unset")
-		var/choice = tgui_input_list(usr, "The heirs to the crown are my...", "YOUR STORY AND LINEAGE", choices)
-		if(choice in choices)
-			roleprefs["heirs"] = choice == "Unset" ? null : choice
-			update_subprefs_window(usr)
 
 /datum/job/roguetown/lord/after_spawn(mob/living/L, mob/M, latejoin = TRUE)
 	. = ..()

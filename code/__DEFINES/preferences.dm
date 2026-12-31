@@ -221,6 +221,7 @@ GLOBAL_LIST_INIT(attack_blip_pref_list, list(
 #define PREFERENCE_POPUP_CUSTOMIZER_SELECT "\"customizer_select\""
 #define PREFERENCE_POPUP_STATPACK "\"statpack\""
 #define PREFERENCE_POPUP_TAUR_TYPE "\"taurtype\""
+#define PREFERENCE_POPUP_CLASS_PREFERENCES "\"class_preferences\""
 #define PREFERENCE_POPUP_COMBAT_MUSIC "\"combat_music\""
 #define PREFERENCE_POPUP_MARKING_SELECT "\"marking_select\""
 #define PREFERENCE_POPUP_VERBOSE_LOGS "\"verbose_logs\""

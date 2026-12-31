@@ -5,6 +5,9 @@
 	. = ui_act_popup_charflaw(action, params, ui, state)
 	if(.)
 		return
+	. = ui_act_popup_class_preferences(action, params, ui, state)
+	if(.)
+		return
 	. = ui_act_popup_combat_music(action, params, ui, state)
 	if(.)
 		return

@@ -8,6 +8,7 @@ import {
   useConstantPrefs,
 } from 'pm/constant_data';
 import { MAX_CLASS_TUTORIAL_LENGTH } from 'pm/constants';
+import { usePopupId } from 'pm/popups';
 import { useBackendStrict } from 'tgui/backend';
 import {
   Box,
@@ -90,7 +91,9 @@ export const SubtabClass = () => {
 
 const ClassHeader = () => {
   const { act, data } = useBackendStrict<ClassData>();
-  const { joblessrole, joblessrole_options } = data;
+  const { classes, joblessrole, joblessrole_options } = data;
+  const [, setPopupId] = usePopupId();
+  const setCount = classes.filter((cls) => cls.subprefs_set).length;
 
   return (
     <Box className="PreferencesMenu__Class__Header">
@@ -100,6 +103,12 @@ const ClassHeader = () => {
         selected={joblessrole}
         onSelected={(value) => act('select_joblessrole', { value })}
       />
+      <Button
+        icon="gear"
+        onClick={() => setPopupId('ClassPreferences', { job: null })}
+      >
+        Class Preferences ({setCount} set)
+      </Button>
       <LabeledListLikeTooltip tooltip={<PriorityExplanation />}>
         How priorities work
       </LabeledListLikeTooltip>
@@ -208,12 +217,45 @@ export const ClassEntry = (props: { cls: Class }) => {
   return (
     <Box className="PreferencesMenu__Class__Entry">
       <ClassTitle cls={cls} />
+      <ClassPreferencesButton cls={cls} />
       {cls.unavailable ? (
         <UnavailableExplanation cls={cls} />
       ) : (
         <PriorityPicker cls={cls} />
       )}
     </Box>
+  );
+};
+
+const ClassPreferencesButton = (props: { cls: Class }) => {
+  const { cls } = props;
+  const [constantData] = useConstantPrefs();
+  const [, setPopupId] = usePopupId();
+
+  if (!constantData?.classes[cls.title].has_subprefs) {
+    return null;
+  }
+
+  return (
+    <Tooltip
+      content={
+        cls.subprefs_set
+          ? 'Class preferences (set)'
+          : 'Class preferences (not set)'
+      }
+    >
+      <button
+        type="button"
+        aria-label={`${cls.title} preferences`}
+        className={classes([
+          'PreferencesMenu__Class__Gear',
+          cls.subprefs_set && 'PreferencesMenu__Class__Gear--set',
+        ])}
+        onClick={() => setPopupId('ClassPreferences', { job: cls.title })}
+      >
+        <Icon name="gear" />
+      </button>
+    </Tooltip>
   );
 };
 
@@ -310,6 +352,7 @@ export const ClassTitle = (props: { cls: Class }) => {
   const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<ClassData & IdentityData>();
   const { titles_pref } = data;
+  const [, setPopupId] = usePopupId();
 
   if (!constantData) {
     return (
@@ -375,7 +418,9 @@ export const ClassTitle = (props: { cls: Class }) => {
         onClick={() => act('explainjob', { job: cls.title })}
         onContextMenu={(e) => {
           e.preventDefault();
-          act('subprefs', { job: cls.title });
+          if (constClass.has_subprefs) {
+            setPopupId('ClassPreferences', { job: cls.title });
+          }
         }}
       >
         {getClassDisplayTitle(constantData, cls.title, titles_pref)}

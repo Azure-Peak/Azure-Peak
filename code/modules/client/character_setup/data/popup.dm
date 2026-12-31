@@ -19,6 +19,8 @@
 			data = ui_data_popup_character_select(user)
 		if(PREFERENCE_POPUP_CHARFLAW)
 			data = ui_data_popup_charflaw(user)
+		if(PREFERENCE_POPUP_CLASS_PREFERENCES)
+			data = ui_data_popup_class_preferences(user)
 		if(PREFERENCE_POPUP_COMBAT_MUSIC)
 			data = ui_data_popup_combat_music(user)
 		if(PREFERENCE_POPUP_CUSTOMIZER_SELECT)

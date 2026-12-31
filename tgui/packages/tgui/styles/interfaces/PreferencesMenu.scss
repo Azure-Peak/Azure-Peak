@@ -503,6 +503,18 @@
       .PreferencesMenu__Row__Choice {
         flex: 0 0 112px;
       }
+
+      > .PreferencesMenu__Row {
+        flex: 0 0 370px;
+      }
+
+      > .Button {
+        margin: 0;
+
+        .Icon {
+          color: var(--color-virtue-light);
+        }
+      }
     }
 
     &__Columns {
@@ -538,7 +550,7 @@
     }
 
     &__Name {
-      flex: 1;
+      flex: 0 1 auto;
       overflow: hidden;
       min-width: 0;
       margin: 0;
@@ -562,9 +574,34 @@
       }
     }
 
+    &__Gear {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin: 0 0 0 -2px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-label);
+      font-size: 12px;
+      line-height: 18px;
+      text-align: center;
+      cursor: var(--cursor-pointer);
+
+      &:hover {
+        color: var(--color-text);
+      }
+
+      &--set,
+      &--set:hover {
+        color: var(--color-virtue-light);
+      }
+    }
+
     &__Locked {
       display: flex;
       flex: none;
+      margin-left: auto;
       align-items: center;
       gap: 4px;
       line-height: 1.3;
@@ -584,6 +621,7 @@
     &__Priorities {
       display: grid;
       flex: none;
+      margin-left: auto;
       grid-template-columns: 60px repeat(4, 20px);
       align-items: center;
     }
@@ -649,6 +687,88 @@
       &--high {
         --seal: #4f8f45;
       }
+    }
+  }
+
+  &__ClassPreferences {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr);
+
+    &__List,
+    &__Form {
+      overflow: hidden auto;
+      min-height: 0;
+      padding: 8px 12px;
+    }
+
+    &__List {
+      border-right: 1px solid var(--color-border);
+
+      .PreferencesMenu__Nav {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+      }
+    }
+
+    &__Group {
+      margin: 6px 0 2px;
+      color: var(--color-label);
+      font-size: 12px;
+    }
+
+    &__Form {
+      --pm-row-label: 188px;
+
+      .PreferencesMenu__Row__Value .Button {
+        margin: 0;
+      }
+    }
+
+    &__Header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 18px;
+
+      .Button {
+        margin: 0;
+        font-size: 14px;
+      }
+    }
+
+    &__Note {
+      margin: 10px 0 4px;
+      color: var(--color-label);
+      font-style: italic;
+      line-height: 1.4;
+      white-space: pre-line;
+    }
+
+    &__Text {
+      margin: 6px 0;
+
+      .TextArea {
+        box-sizing: border-box;
+        height: 110px;
+        margin-top: 4px;
+      }
+
+      &__Label {
+        display: flex;
+        justify-content: space-between;
+        color: var(--color-label);
+      }
+    }
+
+    &__Preview {
+      margin-top: 6px;
+      padding: 6px;
+      border: 1px solid var(--color-border);
     }
   }
 
