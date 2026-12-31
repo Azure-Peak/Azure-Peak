@@ -3,12 +3,10 @@ import { Input } from 'tgui-core/components';
 
 import {
   badgeStyle,
-  cardStyle,
   FONT_BODY,
   INK,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
   SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
@@ -52,19 +50,22 @@ const OrderCard = (props: {
     (order.status === 'claimed' && (isSmith || isGuildmaster));
   return (
     <div
+      className="Parchment__Sheet Parchment__Card"
       style={{
-        ...cardStyle,
-        padding: '6px 8px',
         marginBottom: 0,
         opacity: unbacked ? 0.6 : 1,
       }}
     >
       <div
+        className="Parchment__Header"
         style={{
           display: 'flex',
           alignItems: 'baseline',
           flexWrap: 'wrap',
           gap: '4px',
+          marginBottom: 0,
+          paddingLeft: '6px',
+          fontWeight: 'normal',
         }}
       >
         <span style={badgeStyle(STATUS_BADGE_COLOR[order.status] || SEAL_BLUE)}>
@@ -115,7 +116,7 @@ const OrderCard = (props: {
       {!!order.note && (
         <div
           style={{
-            marginTop: '3px',
+            marginTop: '6px',
             padding: '2px 6px',
             borderLeft: `2px solid ${SEAL_AMBER}`,
             fontFamily: SERIF,
@@ -130,7 +131,10 @@ const OrderCard = (props: {
         </div>
       )}
 
-      <div style={{ marginTop: '3px' }}>
+      <div
+        className="Parchment__Rows"
+        style={{ margin: order.note ? '6px -12px 0' : '0 -12px' }}
+      >
         {order.lines.map((line, idx) => (
           <div
             key={idx}
@@ -138,8 +142,7 @@ const OrderCard = (props: {
               fontSize: FONT_BODY,
               color: INK,
               fontFamily: SERIF,
-              padding: '0px',
-              borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+              padding: '2px 12px',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
               whiteSpace: 'nowrap',
@@ -192,7 +195,7 @@ const OrderCard = (props: {
 
       <div
         style={{
-          marginTop: '4px',
+          marginTop: '8px',
           display: 'flex',
           gap: '4px',
           flexWrap: 'wrap',
@@ -296,7 +299,8 @@ const OrderCard = (props: {
               marginBottom: '4px',
             }}
           >
-            State your reason publicly. The commissioner will be notified and their deposit returned.
+            State your reason publicly. The commissioner will be notified and
+            their deposit returned.
           </div>
           <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
             <Input
@@ -359,8 +363,9 @@ export const OrdersTab = (props: {
   if (data.orders.length === 0) {
     return (
       <div
+        className="Parchment__Sheet"
         style={{
-          ...cardStyle,
+          padding: '8px 12px',
           textAlign: 'center',
           color: INK_SOFT,
         }}
@@ -374,7 +379,7 @@ export const OrdersTab = (props: {
       style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-        gap: '6px',
+        gap: '10px',
       }}
     >
       {data.orders.map((order) => (

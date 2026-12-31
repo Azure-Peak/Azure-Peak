@@ -6,6 +6,7 @@
 		"art_carpenter.png" = 'tgui/packages/tgui/assets/parchment/art_carpenter.png',
 		"art_cockatrice.png" = 'tgui/packages/tgui/assets/parchment/art_cockatrice.png',
 		"art_dragons.png" = 'tgui/packages/tgui/assets/parchment/art_dragons.png',
+		"art_druggist.png" = 'tgui/packages/tgui/assets/parchment/art_druggist.png',
 		"art_fox_pulpit.png" = 'tgui/packages/tgui/assets/parchment/art_fox_pulpit.png',
 		"art_griffin.png" = 'tgui/packages/tgui/assets/parchment/art_griffin.png',
 		"art_knotwork_frame.png" = 'tgui/packages/tgui/assets/parchment/art_knotwork_frame.png',
@@ -16,8 +17,10 @@
 		"art_phoenix.png" = 'tgui/packages/tgui/assets/parchment/art_phoenix.png',
 		"art_seal.png" = 'tgui/packages/tgui/assets/parchment/art_seal.png',
 		"art_ship.png" = 'tgui/packages/tgui/assets/parchment/art_ship.png',
+		"art_smith.png" = 'tgui/packages/tgui/assets/parchment/art_smith.png',
 		"art_spearman.png" = 'tgui/packages/tgui/assets/parchment/art_spearman.png',
 		"art_stone_grain.png" = 'tgui/packages/tgui/assets/parchment/art_stone_grain.png',
+		"art_tailor.png" = 'tgui/packages/tgui/assets/parchment/art_tailor.png',
 		"art_tigre.png" = 'tgui/packages/tgui/assets/parchment/art_tigre.png',
 		"art_unicorn.png" = 'tgui/packages/tgui/assets/parchment/art_unicorn.png',
 	)

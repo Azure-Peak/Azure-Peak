@@ -1,19 +1,24 @@
 import { type CSSProperties, useState } from 'react';
-import { ImageButton, Tooltip } from 'tgui-core/components';
+import { DmIcon, Tooltip } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
+
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   FONT_BODY,
   FONT_SMALL,
+  glyphButtonStyle,
   INK,
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
+  pageStyle,
   SEAL_AMBER,
   SEAL_GREEN,
   SERIF,
+  tocLinkStyle,
 } from './common/parchment';
+import { recipeEmptyStyle } from './common/RecipeRail';
 
 type Recipe = {
   name: string;
@@ -41,7 +46,7 @@ const isCraftable = (craftability: Craftability, name: string): boolean =>
   craftability.some((entry) => entry[0] === name && entry[1] === 1);
 
 const labelStyle: CSSProperties = {
-  flex: '0 0 130px',
+  flex: '0 0 105px',
   color: SEAL_AMBER,
   fontWeight: 500,
 };
@@ -75,28 +80,28 @@ const TransRecipe = (props: {
 }) => {
   const { recipe, craftable, act } = props;
   const [open, setOpen] = useState(false);
+  const opacity = craftable ? 1 : 0.55;
 
   const craft = (extra: Record<string, unknown>) =>
     act('craft', { item: recipe.path, ...extra });
 
   return (
-    <div
-      style={{
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
-        opacity: craftable ? 1 : 0.55,
-      }}
-    >
+    <div>
       <div
         style={{
+          opacity,
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
-          padding: '5px 4px',
+          padding: '5px 12px',
         }}
       >
         <button
           type="button"
-          style={inkButtonStyle({ color: craftable ? SEAL_GREEN : INK_FAINT })}
+          style={{
+            ...glyphButtonStyle(craftable ? SEAL_GREEN : INK_FAINT),
+            ...(craftable && { borderColor: SEAL_GREEN }),
+          }}
           title="Craft one"
           onClick={() => craft({})}
         >
@@ -132,7 +137,8 @@ const TransRecipe = (props: {
       {open && (
         <div
           style={{
-            padding: '2px 4px 8px 8px',
+            opacity,
+            padding: '2px 12px 8px',
           }}
         >
           <RecipeDetail label="Needs:">{recipe.input_text}</RecipeDetail>
@@ -179,84 +185,82 @@ export const TransCraft = () => {
     ? Object.entries(data.craftability)
     : null;
   const selectedCatalyst: string = data.selectedcatalyst;
+  const recipes = Object.entries(data.transmutation_recipes || {}).filter(
+    (entry) => entry[1].catalyst === selectedCatalyst,
+  );
 
   return (
     <Window width={600} height={760} theme="parchment" title="Transmutation">
-      <Window.Content scrollable>
+      <Window.Content>
         <div
+          className="Parchment"
           style={{
+            ...pageStyle,
+            height: '100%',
+            padding: '8px 12px',
             display: 'flex',
-            position: 'relative',
-            padding: '18px 28px 28px 8px',
-            fontFamily: SERIF,
-            color: INK,
-            fontSize: FONT_BODY,
-            lineHeight: 1.5,
+            gap: '10px',
           }}
         >
-          <div
-            style={{
-              minWidth: 40,
-              maxWidth: 40,
-              height: '100%',
-              display: 'inline-block',
-            }}
-          >
-            {data.catalysts &&
-              Object.entries(data.catalysts).map((c) => {
-                return (
-                  <ImageButton
+          <div className="Parchment__Rail">
+            <div className="Parchment__Sheet Parchment__Scroll">
+              {Object.entries(data.catalysts || {}).map(
+                ([name, iconState], index) => (
+                  <button
+                    type="button"
+                    key={name}
+                    className={classes([
+                      'toc-link',
+                      index % 2 === 0 && 'Parchment__Row--odd',
+                    ])}
                     style={{
-                      padding: 0,
-                      margin: 0,
-                      float: 'left',
+                      ...tocLinkStyle(name === selectedCatalyst),
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      fontSize: FONT_BODY,
+                      padding: '4px 10px',
                     }}
-                    width="32px"
-                    height="32px"
-                    key={c[0]}
-                    dmIcon="icons/roguetown/items/magic_resources.dmi"
-                    dmIconState={c[1]}
-                    imageSize={32}
-                    tooltip={c[0]}
-                    onClick={() => {
-                      act('setcatalyst', { catalyst: c[0] });
-                    }}
-                  />
-                );
-              })}
+                    onClick={() => act('setcatalyst', { catalyst: name })}
+                  >
+                    <DmIcon
+                      icon="icons/roguetown/items/magic_resources.dmi"
+                      icon_state={iconState}
+                      width="32px"
+                      height="32px"
+                      style={{ flexShrink: 0 }}
+                    />
+                    {name}
+                  </button>
+                ),
+              )}
+            </div>
+            <div className="Parchment__Figure Parchment__Figure--druggist" />
           </div>
           <div
-            style={{
-              display: 'inline-block',
-              borderWidth: '0px 0px 0px 3px',
-              borderColor: 'black',
-              borderStyle: 'double',
-            }}
+            key={selectedCatalyst}
+            className="Parchment__Sheet"
+            style={{ flex: 1, minWidth: 0, overflowY: 'auto' }}
           >
-            {data.transmutation_recipes
-              ? Object.entries(data.transmutation_recipes)
-                  .filter((k) => {
-                    return k[1].catalyst === selectedCatalyst;
-                  })
-                  .map((r) => (
-                    <TransRecipe
-                      key={r[0]}
-                      recipe={r[1]}
-                      craftable={
-                        craftability == null
-                          ? true
-                          : isCraftable(craftability, r[1].name)
-                      }
-                      act={act}
-                    />
-                  ))
-              : 'Select a catalyst to view recipes.'}
-            {selectedCatalyst ? (
-              ''
-            ) : (
-              <span style={{ marginLeft: '4px' }}>
+            {!data.transmutation_recipes || !selectedCatalyst ? (
+              <div style={recipeEmptyStyle}>
                 Select a catalyst to view recipes.
-              </span>
+              </div>
+            ) : (
+              <div className="Parchment__Rows">
+                {recipes.map(([path, recipe]) => (
+                  <TransRecipe
+                    key={path}
+                    recipe={recipe}
+                    craftable={
+                      craftability == null
+                        ? true
+                        : isCraftable(craftability, recipe.name)
+                    }
+                    act={act}
+                  />
+                ))}
+              </div>
             )}
           </div>
         </div>

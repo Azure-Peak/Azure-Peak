@@ -75,6 +75,21 @@ File: parchment/art_seal.png
 - License: Public Domain in the United States. From Project Gutenberg.
 - Changes: Cropped, cleaned and converted to a single color mask.
 
+File: parchment/art_tailor.png
+- Source: Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period". https://www.gutenberg.org/cache/epub/10940/images/fig215.png
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
+File: parchment/art_druggist.png
+- Source: Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period". https://www.gutenberg.org/cache/epub/10940/images/fig218.png
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
+File: parchment/art_smith.png
+- Source: Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period". https://www.gutenberg.org/cache/epub/10940/images/fig220.png
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
 ## Frame
 
 File: parchment/art_knotwork_frame.png

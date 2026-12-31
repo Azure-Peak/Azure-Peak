@@ -2,14 +2,10 @@ import { useState } from 'react';
 import { Input } from 'tgui-core/components';
 
 import {
-  cardStyle,
   FONT_BODY,
-  fieldRowStyle,
   INK,
-  INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
@@ -27,12 +23,13 @@ const CapStatus = (props: { data: CommissionerData }) => {
   const overCap = count > cap;
   return (
     <div
+      className="Parchment__Sheet"
       style={{
-        ...cardStyle,
-        marginBottom: '8px',
+        padding: '8px 12px',
+        marginBottom: '10px',
         fontFamily: SERIF,
         fontSize: FONT_BODY,
-        color: INK_FAINT,
+        color: INK_SOFT,
       }}
     >
       Your manifest holds{' '}
@@ -71,8 +68,9 @@ export const ManifestTab = (props: {
       <>
         <CapStatus data={data} />
         <div
+          className="Parchment__Sheet"
           style={{
-            ...cardStyle,
+            padding: '8px 12px',
             textAlign: 'center',
             color: INK_SOFT,
           }}
@@ -86,7 +84,10 @@ export const ManifestTab = (props: {
   return (
     <>
       <CapStatus data={data} />
-      <div>
+      <div
+        className="Parchment__Sheet Parchment__Rows"
+        style={{ marginBottom: '10px' }}
+      >
         {lines.map((line) => (
           <div
             key={line.ref}
@@ -94,8 +95,7 @@ export const ManifestTab = (props: {
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '6px 8px',
-              borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+              padding: '6px 12px',
               fontFamily: SERIF,
             }}
           >
@@ -170,175 +170,175 @@ export const ManifestTab = (props: {
       </div>
 
       <div
-        style={{
-          ...fieldRowStyle,
-          marginTop: '8px',
-          paddingTop: '8px',
-        }}
+        className="Parchment__Sheet Parchment__Card"
+        style={{ paddingTop: 0 }}
       >
+        <div className="Parchment__Field">
+          <div
+            style={{
+              flex: 1,
+              fontFamily: SERIF,
+              color: SEAL_AMBER,
+            }}
+          >
+            Manifest Total
+          </div>
+          <div
+            style={{
+              fontFamily: SERIF,
+              fontSize: FONT_BODY,
+              color: INK,
+              fontWeight: 'bold',
+            }}
+          >
+            {total}m
+          </div>
+        </div>
+        <div className="Parchment__Field">
+          <div
+            style={{
+              flex: 1,
+              fontFamily: SERIF,
+              color: SEAL_AMBER,
+            }}
+          >
+            Your Balance
+          </div>
+          <div
+            style={{
+              fontFamily: SERIF,
+              fontSize: FONT_BODY,
+              color: hasAccount && balance >= total ? SEAL_GREEN : SEAL_RED,
+              fontWeight: 'bold',
+            }}
+          >
+            {hasAccount ? `${balance}m` : '-'}
+          </div>
+        </div>
+
+        {!hasAccount && (
+          <div
+            style={{
+              marginTop: '8px',
+              textAlign: 'center',
+              fontSize: FONT_BODY,
+              color: SEAL_RED,
+            }}
+          >
+            You have no MEISTER account
+          </div>
+        )}
+
+        {hasAccount && shortfall > 0 && (
+          <div
+            style={{
+              marginTop: '8px',
+              textAlign: 'center',
+              fontSize: FONT_BODY,
+              color: SEAL_RED,
+            }}
+          >
+            You need {shortfall}m more to post this commission.
+          </div>
+        )}
+
+        {overCap && (
+          <div
+            style={{
+              marginTop: '8px',
+              textAlign: 'center',
+              fontSize: FONT_BODY,
+              color: SEAL_RED,
+            }}
+          >
+            This commission asks for {itemCount} items; the cap is {cap}. Trim
+            the manifest.
+          </div>
+        )}
+
+        {hasActive && (
+          <div
+            style={{
+              marginTop: '8px',
+              textAlign: 'center',
+              fontSize: FONT_BODY,
+              color: SEAL_RED,
+            }}
+          >
+            You already have an active commission here. Finish or cancel it
+            before posting another.
+          </div>
+        )}
+
         <div
           style={{
-            flex: 1,
+            marginTop: '12px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
             fontFamily: SERIF,
-            color: SEAL_AMBER,
           }}
         >
-          Manifest Total
+          <span
+            style={{
+              fontSize: FONT_BODY,
+              color: INK_SOFT,
+            }}
+          >
+            Note to the smith (optional):
+          </span>
+          <Input
+            value={note}
+            onChange={setNote}
+            placeholder="For the militia. Urgent."
+            width="100%"
+            maxLength={180}
+          />
         </div>
-        <div
-          style={{
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            color: INK,
-            fontWeight: 'bold',
-          }}
-        >
-          {total}m
-        </div>
-      </div>
-      <div style={fieldRowStyle}>
-        <div
-          style={{
-            flex: 1,
-            fontFamily: SERIF,
-            color: SEAL_AMBER,
-          }}
-        >
-          Your Balance
-        </div>
-        <div
-          style={{
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            color: hasAccount && balance >= total ? SEAL_GREEN : SEAL_RED,
-            fontWeight: 'bold',
-          }}
-        >
-          {hasAccount ? `${balance}m` : '-'}
-        </div>
-      </div>
 
-      {!hasAccount && (
         <div
           style={{
-            marginTop: '8px',
+            marginTop: '12px',
+            display: 'flex',
+            gap: '8px',
+            justifyContent: 'center',
+          }}
+        >
+          <button
+            type="button"
+            style={inkButtonStyle({ disabled: !canSubmit })}
+            disabled={!canSubmit}
+            onClick={() => {
+              act('submit_manifest', { note });
+              setNote('');
+            }}
+          >
+            Post Commission
+          </button>
+        </div>
+
+        <div
+          style={{
+            marginTop: '10px',
             textAlign: 'center',
-            fontSize: FONT_BODY,
-            color: SEAL_RED,
-          }}
-        >
-          You have no MEISTER account
-        </div>
-      )}
-
-      {hasAccount && shortfall > 0 && (
-        <div
-          style={{
-            marginTop: '8px',
-            textAlign: 'center',
-            fontSize: FONT_BODY,
-            color: SEAL_RED,
-          }}
-        >
-          You need {shortfall}m more to post this commission.
-        </div>
-      )}
-
-      {overCap && (
-        <div
-          style={{
-            marginTop: '8px',
-            textAlign: 'center',
-            fontSize: FONT_BODY,
-            color: SEAL_RED,
-          }}
-        >
-          This commission asks for {itemCount} items; the cap is {cap}. Trim the
-          manifest.
-        </div>
-      )}
-
-      {hasActive && (
-        <div
-          style={{
-            marginTop: '8px',
-            textAlign: 'center',
-            fontSize: FONT_BODY,
-            color: SEAL_RED,
-          }}
-        >
-          You already have an active commission here. Finish or cancel it before
-          posting another.
-        </div>
-      )}
-
-      <div
-        style={{
-          marginTop: '12px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          fontFamily: SERIF,
-        }}
-      >
-        <span
-          style={{
             fontSize: FONT_BODY,
             color: INK_SOFT,
           }}
         >
-          Note to the smith (optional):
-        </span>
-        <Input
-          value={note}
-          onChange={setNote}
-          placeholder="For the militia. Urgent."
-          width="100%"
-          maxLength={180}
-        />
-      </div>
+          Your deposit are transferred to the machine on the order being
+          claimed.
+        </div>
 
-      <div
-        style={{
-          marginTop: '12px',
-          display: 'flex',
-          gap: '8px',
-          justifyContent: 'center',
-        }}
-      >
-        <button
-          type="button"
-          style={inkButtonStyle({ disabled: !canSubmit })}
-          disabled={!canSubmit}
-          onClick={() => {
-            act('submit_manifest', { note });
-            setNote('');
+        <div
+          style={{
+            marginTop: '6px',
+            textAlign: 'center',
+            fontSize: FONT_BODY,
+            color: SEAL_RED,
           }}
         >
-          Post Commission
-        </button>
-      </div>
-
-      <div
-        style={{
-          marginTop: '10px',
-          textAlign: 'center',
-          fontSize: FONT_BODY,
-          color: INK_SOFT,
-        }}
-      >
-        Your deposit are transferred to the machine on the order being claimed.
-      </div>
-
-      <div
-        style={{
-          marginTop: '6px',
-          textAlign: 'center',
-          fontSize: FONT_BODY,
-          color: SEAL_RED,
-        }}
-      >
-        Warning: your REAL NAME will be shown on the posted commission.
+          Warning: your REAL NAME will be shown on the posted commission.
+        </div>
       </div>
     </>
   );
