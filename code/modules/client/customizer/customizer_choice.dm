@@ -103,7 +103,7 @@
 			if(index > accessory.color_keys)
 				return TRUE
 			var/list/color_list = color_string_to_list(entry.accessory_colors)
-			var/new_color = tgui_color_picker(user, "Choose your accessory color:", "Accessory Color", "[color_list[index]]")
+			var/new_color = prefs.pick_character_color(user, "Choose your accessory color:", "Accessory Color", "[color_list[index]]")
 			if(!new_color)
 				return TRUE
 			prefs.verbose_pref_log_change(user, "notice", "Feature \"[name]\"", color_list[index], new_color)

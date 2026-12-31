@@ -6,8 +6,9 @@
 			to_chat(user, span_notice("Please use a relatively SFW image of the head and shoulder area to maintain immersion level. Lastly, [span_bold("do not use a real life photo or use any image that is less than serious.")]"))
 			to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
 			to_chat(user, span_notice("Keep in mind that the photo will be downsized to 325x325 pixels, so the more square the photo, the better it will look."))
+			var/slot_before = default_slot
 			var/new_lich_headshot_link = tgui_input_text(user, "Input the Lich headshot link (https, hosts: gyazo, lensdump, imgbox, catbox, file garden):", "Lich Headshot", lich_headshot_link, max_length = MAX_MESSAGE_LEN, encode = FALSE)
-			if(new_lich_headshot_link == null)
+			if(new_lich_headshot_link == null || slot_before != default_slot)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_lich_headshot_link == "")
 				verbose_pref_log_change(user, "notice", "Lich Headshot", html_encode(lich_headshot_link), "")
@@ -62,8 +63,9 @@
 			to_chat(user, span_notice("Please use a relatively SFW image of the head and shoulder area to maintain immersion level. Lastly, [span_bold("do not use a real life photo or use any image that is less than serious.")]"))
 			to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
 			to_chat(user, span_notice("Keep in mind that the photo will be downsized to 325x325 pixels, so the more square the photo, the better it will look."))
+			var/slot_before = default_slot
 			var/new_vampire_headshot_link = tgui_input_text(user, "Input the vampire headshot link (https, hosts: gyazo, lensdump, imgbox, catbox, file garden):", "Vampire Headshot", vampire_headshot_link, max_length = MAX_MESSAGE_LEN, encode = FALSE)
-			if(new_vampire_headshot_link == null)
+			if(new_vampire_headshot_link == null || slot_before != default_slot)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_vampire_headshot_link == "")
 				verbose_pref_log_change(user, "notice", "Vampire Headshot", html_encode(vampire_headshot_link), "")
@@ -114,28 +116,28 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("vampire_hair")
-			var/new_vampirehair = tgui_color_picker(user, "Choose your character's vampire hair color:", "Vampire Hair Color", vampire_hair)
+			var/new_vampirehair = pick_character_color(user, "Choose your character's vampire hair color:", "Vampire Hair Color", vampire_hair)
 			if(new_vampirehair)
 				verbose_pref_log_change(user, "notice", "Vampire Hair", vampire_hair, new_vampirehair)
 				vampire_hair = new_vampirehair
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("vampire_eyes")
-			var/new_vampireeyes = tgui_color_picker(user, "Choose your character's vampire eye color:", "Vampire Eye Color", vampire_eyes)
+			var/new_vampireeyes = pick_character_color(user, "Choose your character's vampire eye color:", "Vampire Eye Color", vampire_eyes)
 			if(new_vampireeyes)
 				verbose_pref_log_change(user, "notice", "Vampire Eyes", vampire_eyes, new_vampireeyes)
 				vampire_eyes = new_vampireeyes
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("vampire_skin")
-			var/new_vampireskin = tgui_color_picker(user, "Choose your character's vampire skin color:", "Vampire Skin Color", vampire_skin)
+			var/new_vampireskin = pick_character_color(user, "Choose your character's vampire skin color:", "Vampire Skin Color", vampire_skin)
 			if(new_vampireskin)
 				verbose_pref_log_change(user, "notice", "Vampire Skin", vampire_skin, new_vampireskin)
 				vampire_skin = new_vampireskin
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("vampire_ears")
-			var/new_vampireears = tgui_color_picker(user, "Choose your character's vampire ear color:", "Vampire Ear Color", vampire_ears)
+			var/new_vampireears = pick_character_color(user, "Choose your character's vampire ear color:", "Vampire Ear Color", vampire_ears)
 			if(new_vampireears)
 				verbose_pref_log_change(user, "notice", "Vampire Ears", vampire_ears, new_vampireears)
 				vampire_ears = new_vampireears

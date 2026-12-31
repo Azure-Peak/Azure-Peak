@@ -38,6 +38,7 @@
 			close_subwindows(user)
 
 			if(!load_character(index))
+				loaded_slot = default_slot
 				random_character(null, RANDOMIZE_NEW_CHARACTER)
 				save_character()
 				verbose_pref_log_notification(user, "notice", "Created new character")
@@ -75,7 +76,9 @@
 
 			to_chat(user, span_danger("Copying slot #[from_index] ([from_name]) over #[to_index] ([to_name || "None"])"))
 
-			do_copy_slot(S, from_index, to_index)
+			if(!copy_slot(S, from_index, to_index))
+				to_chat(user, span_danger("You cannot copy a character at this time."))
+				return CHARACTER_ACT_DATA_UPDATE
 
 			to_chat(user, span_danger("Successfully wrote slot #[from_index] ([from_name]) over #[to_index] ([to_name || "None"])."))
 			verbose_pref_log_notification(user, "danger", "Copied slot #[from_index] ([from_name]) over #[to_index] ([to_name || "None"])")
@@ -103,6 +106,10 @@
 			S["real_name"] >> their_name
 
 			if(tgui_alert(user, "ARE YOU SURE YOU WANT TO DELETE SLOT [index], CONTAINING CHARACTER [their_name]?", "IRREVERSIBLE DELETION", list("Get Me Outta Here", "Confirm DELETION")) != "Confirm DELETION")
+				return CHARACTER_ACT_DATA_UPDATE
+
+			if(index == default_slot)
+				to_chat(user, span_danger("You cannot delete the currently selected character."))
 				return CHARACTER_ACT_DATA_UPDATE
 
 			// Bye Becky!

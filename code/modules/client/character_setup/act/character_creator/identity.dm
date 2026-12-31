@@ -87,14 +87,14 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("highlight_color")
-			var/new_color = tgui_color_picker(user, "Choose your character's nickname highlight color:", "Highlight Color", highlight_color)
+			var/new_color = pick_character_color(user, "Choose your character's nickname highlight color:", "Highlight Color", highlight_color)
 			if(new_color)
 				verbose_pref_log_change(user, "notice", "Highlight Color", highlight_color, new_color)
 				highlight_color = new_color
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("voice_color")
-			var/new_voice = tgui_color_picker(user, "Choose your character's voice color:", "Voice Color", voice_color)
+			var/new_voice = pick_character_color(user, "Choose your character's voice color:", "Voice Color", voice_color)
 			if(new_voice)
 				if(color_hex2num(new_voice) < 230)
 					to_chat(user, span_warning("This voice color is too dark for mortals."))

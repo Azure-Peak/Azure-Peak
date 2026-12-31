@@ -232,8 +232,9 @@
 			if(!length(img_gallery))
 				to_chat(user, span_danger("You don't have any images in your gallery to clear!"))
 				return CHARACTER_ACT_DATA_UPDATE
+			var/slot_before = default_slot
 			var/dachoice = tgui_alert(user, "Do you really want to clear your image gallery?", "Clear Gallery", list("Yae", "Nae"))
-			if(dachoice == "Nae")
+			if(dachoice != "Yae" || slot_before != default_slot)
 				return CHARACTER_ACT_DATA_UPDATE
 			img_gallery = list()
 			verbose_pref_log_notification(user, "warning", "Cleared image gallery")
@@ -279,8 +280,9 @@
 			if(!length(nsfw_img_gallery))
 				to_chat(user, span_danger("You don't have any images in your NSFW gallery to clear!"))
 				return CHARACTER_ACT_DATA_UPDATE
+			var/slot_before = default_slot
 			var/dachoice = tgui_alert(user, "Do you really want to clear your NSFW image gallery?", "Clear NSFW Gallery", list("Yae", "Nae"))
-			if(dachoice == "Nae")
+			if(dachoice != "Yae" || slot_before != default_slot)
 				return CHARACTER_ACT_DATA_UPDATE
 			nsfw_img_gallery = list()
 			verbose_pref_log_notification(user, "warning", "Cleared NSFW image gallery")

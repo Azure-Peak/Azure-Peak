@@ -26,10 +26,11 @@
 
 		if("keybindings_reset")
 			var/choice = tgalert(user, "Do you really want to reset your keybindings?", "Setup keybindings", "Do It", "Cancel")
-			if(choice == "Cancel")
+			if(choice != "Do It")
 				return TRUE
 			key_bindings = deepCopyList(GLOB.hotkey_keybinding_list_by_key)
 			user.client.update_movement_keys()
+			save_preferences()
 			return TRUE
 
 /datum/preferences/proc/CaptureKeybinding(mob/user, datum/keybinding/kb, old_key)

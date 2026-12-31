@@ -86,8 +86,9 @@ Add a new override in your modular folder that looks like this:
 			to_chat(user, span_notice("Please use a relatively SFW image of the head and shoulder area to maintain immersion level. Lastly, [span_bold("do not use a real life photo or use any image that is less than serious.")]"))
 			to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
 			to_chat(user, span_notice("Keep in mind that the photo will be downsized to 325x325 pixels, so the more square the photo, the better it will look."))
+			var/slot_before = default_slot
 			var/new_headshot_link = tgui_input_text(user, "Input the headshot link (https, hosts: gyazo, lensdump, imgbox, catbox, file garden):", "Headshot", headshot_link, max_length = MAX_MESSAGE_LEN, encode = FALSE)
-			if(new_headshot_link == null)
+			if(new_headshot_link == null || slot_before != default_slot)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_headshot_link == "")
 				verbose_pref_log_change(user, "notice", "Headshot", html_encode(headshot_link), "")

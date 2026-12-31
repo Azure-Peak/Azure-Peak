@@ -34,6 +34,13 @@
 		value = html_encode(value)
 	return trim(value, PREVENT_CHARACTER_TRIM_LOSS(max_length))
 
+/datum/preferences/proc/pick_character_color(mob/user, message, title, default, include_crunch = TRUE)
+	var/slot_before = default_slot
+	var/picked = tgui_color_picker(user, message, title, default, include_crunch = include_crunch)
+	if(slot_before != default_slot)
+		return null
+	return picked
+
 /// This closes all of the possible subwindows we might have opened
 /datum/preferences/proc/close_subwindows(mob/user)
 	if(!user?.client)
