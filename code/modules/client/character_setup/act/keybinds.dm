@@ -36,17 +36,21 @@
 	<div id='focus' style="outline: 0;" tabindex=0>Keybinding: [kb.full_name]<br>[kb.description]<br><br><b>Press any key to change<br>Press ESC to clear</b></div>
 	<script>
 	var deedDone = false;
+	var numpadNames = {106:'Multiply', 107:'Add', 109:'Subtract', 110:'Decimal', 111:'Divide'};
+	var unshifted = {222:"'", 186:';', 187:'=', 188:',', 189:'-', 190:'.', 191:'/', 192:'`', 219:'\[', 220:'\\\\', 221:'\]'};
 	document.onkeyup = function(e) {
 		if(deedDone){ return; }
 		var alt = e.altKey ? 1 : 0;
 		var ctrl = e.ctrlKey ? 1 : 0;
 		var shift = e.shiftKey ? 1 : 0;
-		var numpad = (95 < e.keyCode && e.keyCode < 112) ? 1 : 0;
+		var numpad = (95 < e.keyCode && e.keyCode < 106) ? 1 : 0;
 		var escPressed = e.keyCode == 27 ? 1 : 0;
 
-		var key = e.key
+		var key = numpadNames\[e.keyCode\] || e.key;
 		if(e.shiftKey && e.keyCode >= 48 && e.keyCode <= 90)
-			key = String.fromCharCode(e.keyCode)
+			key = String.fromCharCode(e.keyCode);
+		else if(e.shiftKey)
+			key = unshifted\[e.keyCode\] || key;
 
 		var url = 'byond://?_src_=prefs;preference=keybindings_set;keybinding=[kb.name];old_key=[encoded_old_key];clear_key='+escPressed+';key='+encodeURIComponent(key)+';alt='+alt+';ctrl='+ctrl+';shift='+shift+';numpad='+numpad+';key_code='+e.keyCode;
 		window.location=url;

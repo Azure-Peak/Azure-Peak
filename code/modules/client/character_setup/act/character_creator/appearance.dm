@@ -142,13 +142,10 @@
 	switch(action)
 		if("marking_use_preset")
 			var/slot_before = default_slot
-			var/confirm = alert(usr, "Are you sure you want to use a preset (This will clear your existing markings)?", "Markings Preset", "Yes", "No")
-			if(confirm != "Yes")
-				return CHARACTER_ACT_DATA_UPDATE
 			var/list/candidates = marking_sets_for_species(pref_species)
 			if(length(candidates) == 0)
 				return CHARACTER_ACT_DATA_UPDATE
-			var/desired_set = tgui_input_list(user, "Choose your new body markings:", "Marking Preset", candidates)
+			var/desired_set = tgui_input_list(user, "Choose your new body markings (This will clear your existing markings):", "Marking Preset", candidates)
 			if(!desired_set || slot_before != default_slot)
 				return CHARACTER_ACT_DATA_UPDATE
 			var/datum/body_marking_set/BMS = GLOB.body_marking_sets[desired_set]
