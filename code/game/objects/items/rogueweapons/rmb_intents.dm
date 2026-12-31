@@ -183,7 +183,7 @@
 		to_chat(user, span_warning("I can't! I'm a Skeleton!"))
 		return
 
-	if(user.has_status_effect(/datum/status_effect/debuff/markedstepcd))
+	if(user.has_status_effect(/datum/status_effect/debuff/jukecd))
 		to_chat(user, span_warning("I can't! It's on cooldown!"))
 		return
 
@@ -240,7 +240,7 @@
 		H.visible_message(span_warning("[H] steps into [solid_obstacle]!"), span_warning("I dash into [solid_obstacle]!"))
 		addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, Knockdown), 10), 10)
 		if(H.client && !H.client.is_localhost())
-			H.apply_status_effect(/datum/status_effect/debuff/markedstepcd, 15 SECONDS)
+			H.apply_status_effect(/datum/status_effect/debuff/jukecd, 15 SECONDS)
 		return
 
 	// Incredibly hacky, but lets us control how fast we move.
@@ -293,7 +293,7 @@
 			simple_ver = TRUE
 
 	if(H.client && !H.client.is_localhost())
-		H.apply_status_effect(/datum/status_effect/debuff/markedstepcd)
+		H.apply_status_effect(/datum/status_effect/debuff/jukecd)
 
 	if(simple_ver)
 		H.energy_add(-(H.max_energy / 30)) // 3% of blue.
