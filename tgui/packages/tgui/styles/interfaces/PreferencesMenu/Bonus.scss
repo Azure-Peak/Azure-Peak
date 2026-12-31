@@ -1,3 +1,5 @@
+@use './Mixins' as *;
+
 .PreferencesMenu {
   &__Bonus {
     &__Summary {
@@ -22,9 +24,9 @@
       align-items: center;
       gap: 0 8px;
       padding: 5px 8px;
-      border: 1px solid var(--color-border);
+      @include raised;
+      border: 1px solid;
       border-radius: 2px;
-      background: none;
       color: var(--color-text);
       font: inherit;
       line-height: 1.35;
@@ -36,7 +38,7 @@
       }
 
       &:hover:not(:disabled) {
-        border-color: var(--color-text);
+        color: var(--pm-link-hover);
       }
 
       &:disabled {
@@ -45,7 +47,7 @@
       }
 
       &--picked {
-        background: var(--pm-nav-selected);
+        @include pressed;
         color: var(--pm-nav-selected-text);
       }
     }

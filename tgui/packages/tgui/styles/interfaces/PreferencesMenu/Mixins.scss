@@ -1,6 +1,46 @@
 @use 'sass:color';
 @use 'sass:map';
 
+@mixin face {
+  background: linear-gradient(
+    var(--pm-face-top),
+    var(--pm-face-bottom)
+  ) !important;
+}
+
+@mixin raised {
+  @include face;
+  border-color: var(--pm-edge) !important;
+  box-shadow:
+    inset 1px 1px 0 var(--pm-groove-light),
+    inset -1px -1px 0 var(--pm-groove-dark) !important;
+}
+
+@mixin sunken {
+  box-shadow:
+    inset 1px 1px 3px var(--pm-groove-dark),
+    inset 0 0 0 1px var(--pm-groove-dark),
+    1px 1px 0 var(--pm-groove-light) !important;
+}
+
+@mixin pressed {
+  border-color: var(--pm-edge) !important;
+  background: var(--pm-pressed) !important;
+  box-shadow: inset 1px 1px 3px var(--pm-groove-dark) !important;
+}
+
+@mixin plate {
+  @include face;
+  box-shadow:
+    inset 0 1px 0 var(--pm-groove-light),
+    0 1px 0 var(--pm-edge) !important;
+}
+
+@mixin groove {
+  border-bottom: 1px solid var(--pm-groove-dark);
+  box-shadow: 0 1px 0 var(--pm-groove-light);
+}
+
 @mixin colored-section($color) {
   color: var(#{$color});
 

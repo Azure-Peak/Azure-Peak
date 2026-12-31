@@ -1,3 +1,5 @@
+@use './Mixins' as *;
+
 .PreferencesMenu {
   // we need this because the default tab text color is too faint
   --tab-color: var(--pm-tab);
@@ -17,9 +19,11 @@
   }
 
   &__Header {
+    @include plate;
+    position: relative;
+    z-index: 1;
     height: 40px;
-    gap: 8px;
-    border-bottom: 1px solid var(--color-border);
+    gap: 6px;
 
     .Button {
       min-width: 5.3em;
@@ -30,7 +34,9 @@
   &__Footer {
     height: 30px;
     gap: 18px;
-    border-top: 1px solid var(--color-border);
+    @include face;
+    border-top: 1px solid var(--pm-edge);
+    box-shadow: inset 0 1px 0 var(--pm-groove-light);
   }
 
   &__Spacer {
@@ -41,11 +47,12 @@
     flex: 1;
     min-height: 0;
     padding: 10px 12px;
+    background: var(--pm-page);
   }
 
   &__Body {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     height: 100%;
   }
 }

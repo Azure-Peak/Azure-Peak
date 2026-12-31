@@ -32,6 +32,7 @@ export const KeyBinds = () => {
       <Section
         fill
         scrollable
+        className="PreferencesMenu__Panel"
         title="Keybinds (Auto-Saves on Change)"
         buttons={
           <>

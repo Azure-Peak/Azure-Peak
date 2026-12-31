@@ -3,8 +3,13 @@
 :root {
   --pm-row-label: 112px;
   --pm-panel: rgba(0, 0, 0, 0.25);
-  --pm-groove-dark: rgba(0, 0, 0, 0.5);
-  --pm-groove-light: rgba(255, 255, 255, 0.1);
+  --pm-page: transparent;
+  --pm-face-top: #3a3a3a;
+  --pm-face-bottom: #2a2a2a;
+  --pm-pressed: #1e1e1e;
+  --pm-edge: #0c0c0c;
+  --pm-groove-dark: rgba(0, 0, 0, 0.6);
+  --pm-groove-light: rgba(255, 255, 255, 0.16);
   --pm-stripe: rgba(255, 255, 255, 0.04);
   --pm-engraved: 0 -1px 0 var(--pm-groove-dark), 0 1px 0 var(--pm-groove-light);
   --pm-tab: #ccc;
@@ -60,9 +65,14 @@
   --pm-link: #8e1712;
   --pm-link-hover: #120a02;
   --pm-warning: #6b4200;
-  --pm-panel: rgba(110, 75, 20, 0.1);
-  --pm-groove-dark: rgba(90, 60, 20, 0.45);
-  --pm-groove-light: rgba(255, 250, 230, 0.5);
+  --pm-panel: #d0ba89;
+  --pm-page: #c6af7c;
+  --pm-face-top: #dcc798;
+  --pm-face-bottom: #c2a870;
+  --pm-pressed: #b3965c;
+  --pm-edge: #7f622f;
+  --pm-groove-dark: rgba(85, 55, 15, 0.42);
+  --pm-groove-light: rgba(255, 248, 222, 0.65);
   --pm-stripe: rgba(90, 60, 15, 0.09);
   --pm-engraved: 0 1px 0 var(--pm-groove-light);
 }
@@ -72,9 +82,14 @@
   --pm-link: #a3201a;
   --pm-link-hover: #120a02;
   --pm-warning: #7d5200;
-  --pm-panel: #eee0ba;
-  --pm-groove-dark: rgba(110, 80, 30, 0.38);
-  --pm-groove-light: rgba(255, 255, 255, 0.75);
+  --pm-panel: #f5e9c9;
+  --pm-page: #efdfb6;
+  --pm-face-top: #fbf0d2;
+  --pm-face-bottom: #e6d5a8;
+  --pm-pressed: #dcc58c;
+  --pm-edge: #a8894e;
+  --pm-groove-dark: rgba(120, 85, 30, 0.38);
+  --pm-groove-light: rgba(255, 255, 255, 0.9);
   --pm-stripe: rgba(110, 75, 20, 0.07);
   --pm-engraved: 0 1px 0 var(--pm-groove-light);
 }
@@ -83,9 +98,14 @@
   --pm-row-text: #c9b88f;
   --pm-link: #cc8a4a;
   --pm-link-hover: #efdfb8;
-  --pm-panel: #251d14;
-  --pm-groove-dark: rgba(0, 0, 0, 0.55);
-  --pm-groove-light: rgba(220, 190, 130, 0.13);
+  --pm-panel: #211a12;
+  --pm-page: #2b2218;
+  --pm-face-top: #3d3122;
+  --pm-face-bottom: #2c2318;
+  --pm-pressed: #4a3a24;
+  --pm-edge: #120d08;
+  --pm-groove-dark: rgba(0, 0, 0, 0.6);
+  --pm-groove-light: rgba(235, 205, 145, 0.24);
   --pm-stripe: rgba(220, 190, 130, 0.055);
 }
 
@@ -94,8 +114,13 @@
   --pm-link: #bf5750;
   --pm-link-hover: #eac0b9;
   --pm-warning: #c2952f;
-  --pm-panel: #130c0c;
-  --pm-groove-dark: #000;
-  --pm-groove-light: rgba(200, 150, 150, 0.26);
+  --pm-panel: #090505;
+  --pm-page: #110b0b;
+  --pm-face-top: #2a1c1c;
+  --pm-face-bottom: #180f0f;
+  --pm-pressed: #3a1414;
+  --pm-edge: #000;
+  --pm-groove-dark: rgba(0, 0, 0, 0.85);
+  --pm-groove-light: rgba(215, 165, 165, 0.26);
   --pm-stripe: rgba(200, 140, 140, 0.085);
 }

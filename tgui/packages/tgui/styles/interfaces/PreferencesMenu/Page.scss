@@ -1,3 +1,5 @@
+@use './Mixins' as *;
+
 .PreferencesMenu {
   &__Page {
     flex: 1;
@@ -38,21 +40,26 @@
     }
 
     .Section .Section,
-    .PreferencesMenu__Politics > .Section {
+    .PreferencesMenu__Politics > .Section,
+    .PreferencesMenu__Panel {
+      @include sunken;
       margin-right: 0;
       margin-left: 0;
-      padding: 4px 0;
+      padding: 1px 1px 3px;
       border-radius: 3px;
       background: var(--pm-panel) !important;
-      box-shadow:
-        inset 0 2px 4px var(--pm-groove-dark),
-        inset 0 0 0 1px var(--pm-groove-dark),
-        0 1px 0 var(--pm-groove-light) !important;
 
       .Section__title {
-        margin: 0 8px;
-        border-bottom-color: var(--pm-groove-dark);
-        box-shadow: 0 1px 0 var(--pm-groove-light);
+        @include plate;
+        align-items: center;
+        padding: 2px 7px;
+        border-bottom: 0;
+        border-radius: 2px 2px 0 0;
+      }
+
+      .Section__buttons {
+        right: 4px;
+        bottom: 2px;
       }
 
       .Section__titleText {
@@ -60,18 +67,18 @@
       }
 
       .Section__content {
-        padding: 4px 8px 2px;
+        padding: 4px 7px 0;
       }
 
       .PreferencesMenu__Row,
       .PreferencesMenu__Class__Entry,
       .PreferencesMenu__Markings__Item {
-        margin: 0 -8px;
-        padding: 0 8px;
+        margin: 0 -7px;
+        padding: 0 7px;
       }
 
       .PreferencesMenu__Row--indented {
-        padding-left: 24px;
+        padding-left: 23px;
       }
 
       .PreferencesMenu__Markings__Item .PreferencesMenu__Row {

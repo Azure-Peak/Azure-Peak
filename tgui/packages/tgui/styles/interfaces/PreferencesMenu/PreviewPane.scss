@@ -1,3 +1,5 @@
+@use './Mixins' as *;
+
 .PreferencesMenu {
   &__PreviewPane {
     .Dropdown__control {
@@ -15,7 +17,21 @@
     }
 
     --pm-row-label: 88px;
-    flex: 0 0 216px;
+    box-sizing: border-box;
+    flex: 0 0 220px;
+    padding: 2px;
     overflow: hidden auto;
+
+    > .Stack > .Stack__item:first-child {
+      box-shadow:
+        0 0 0 1px var(--pm-edge),
+        1px 1px 0 1px var(--pm-groove-light);
+    }
+  }
+
+  &__Headshot.Button {
+    @include sunken;
+    border-color: var(--pm-edge);
+    background: var(--pm-panel);
   }
 }

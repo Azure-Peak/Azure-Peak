@@ -1,0 +1,22 @@
+@use './Mixins' as *;
+
+.Window:has(.PreferencesMenu) {
+  .TitleBar {
+    @include plate;
+    border-bottom: 0;
+  }
+
+  &::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 102;
+    border: 3px solid var(--pm-face-top);
+    outline: 1px solid var(--pm-edge);
+    outline-offset: -1px;
+    box-shadow:
+      inset 0 0 0 1px var(--pm-edge),
+      inset 2px 2px 0 var(--pm-groove-dark);
+    pointer-events: none;
+  }
+}

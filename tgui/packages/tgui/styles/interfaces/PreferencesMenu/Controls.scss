@@ -1,0 +1,54 @@
+@use './Mixins' as *;
+
+.PreferencesMenu {
+  .Button:not(
+    .PreferencesMenu__Headshot,
+    .PreferencesMenu__Keybinds .Button--color--transparent,
+    .PreferencesMenu__LinkButton,
+    .PreferencesMenu__Popup__Close,
+    .PreferencesMenu__Row__Extra *,
+    [style*='background-color']
+  ),
+  .ImageButton.ImageButton__color--default {
+    @include raised;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+
+    &:active,
+    &.Button--selected,
+    &.ImageButton--selected {
+      @include pressed;
+    }
+  }
+
+  .Button--disabled,
+  .ImageButton--disabled {
+    opacity: 0.6;
+  }
+
+  .Button[style*='background-color'],
+  .ProgressBar {
+    border-color: var(--pm-edge) !important;
+    box-shadow:
+      inset 1px 1px 2px var(--pm-groove-dark),
+      1px 1px 0 var(--pm-groove-light) !important;
+  }
+
+  .Input,
+  .TextArea {
+    outline: none !important;
+    box-shadow:
+      inset 1px 1px 3px var(--pm-groove-dark),
+      1px 1px 0 var(--pm-groove-light) !important;
+
+    &:not(.PreferencesMenu__TextEditor__Unsaved) {
+      border: 1px solid var(--pm-edge) !important;
+
+      &:focus-within {
+        border-color: var(--pm-link) !important;
+      }
+    }
+  }
+}

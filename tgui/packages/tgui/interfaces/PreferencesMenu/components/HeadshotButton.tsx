@@ -19,6 +19,7 @@ export const HeadshotButton = (props: HeadshotButtonProps) => {
 
   return (
     <Button
+      className="PreferencesMenu__Headshot"
       color="transparent"
       tooltip={tooltip}
       tooltipPosition={tooltipPosition}

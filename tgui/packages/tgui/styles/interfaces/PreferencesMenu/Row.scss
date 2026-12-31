@@ -136,7 +136,8 @@
       box-sizing: border-box;
       width: 28px;
       height: 14px;
-      border: 1px solid var(--pm-swatch-border);
+      border: 1px solid var(--pm-edge);
+      box-shadow: 1px 1px 0 var(--pm-groove-light);
       vertical-align: -2px;
     }
 

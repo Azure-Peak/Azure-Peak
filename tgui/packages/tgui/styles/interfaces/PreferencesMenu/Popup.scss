@@ -1,24 +1,45 @@
 @use '../../base';
+@use './Mixins' as *;
 
 .PreferencesMenu {
   .Modal {
     padding: 0;
     position: relative;
-    border-radius: 16px;
+    border-radius: 4px;
   }
 
   &__Popup {
     &.Section {
-      border-radius: 16px;
+      border-radius: 4px;
       padding: 0;
-
-      .Input {
-        border-width: 2px;
-      }
+      border-color: var(--pm-edge) !important;
+      background: var(--pm-page) !important;
+      box-shadow:
+        inset 1px 1px 0 var(--pm-groove-light),
+        inset -1px -1px 0 var(--pm-groove-dark) !important;
 
       // disable nested section margins
       .Section {
+        @include sunken;
         margin: 0;
+        border-color: transparent;
+        border-radius: 3px;
+        background: var(--pm-panel);
+
+        .Section {
+          background: none;
+          box-shadow: 0 0 0 1px var(--pm-groove-dark) !important;
+        }
+
+        .Section .Section__title {
+          @include groove;
+          background: none !important;
+        }
+      }
+
+      .Section__title {
+        @include plate;
+        border-bottom: 0;
       }
 
       > .Section__title {
@@ -41,6 +62,7 @@
   }
 
   &__Popup .Tab--selected {
+    @include raised;
     color: var(--pm-nav-selected-text) !important;
   }
 

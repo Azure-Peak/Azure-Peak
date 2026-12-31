@@ -1,3 +1,5 @@
+@use './Mixins' as *;
+
 .PreferencesMenu {
   &__FlavorText {
     &__Main {
@@ -8,7 +10,8 @@
       min-height: 480px;
 
       .PreferencesMenu__Nav--tab {
-        margin-right: 20px;
+        margin-right: 4px;
+        padding: 2px 8px;
       }
     }
 
@@ -71,8 +74,10 @@
 
     &__Preview {
       overflow-y: auto;
+      @include sunken;
       padding: 6px;
-      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      background: var(--pm-panel);
     }
 
     &__Unsaved {

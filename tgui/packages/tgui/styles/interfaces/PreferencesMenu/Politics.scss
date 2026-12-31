@@ -32,7 +32,7 @@
 
     &__List,
     &__Detail {
-      overflow-y: auto;
+      overflow: hidden auto;
       min-height: 0;
       line-height: 1.4;
     }
