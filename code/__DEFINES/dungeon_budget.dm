@@ -80,6 +80,8 @@
 // The explosion when it is broken open while locked
 #define DUNGEON_LOCKBOX_BLAST_RANGE 1
 #define DUNGEON_LOCKBOX_FLAME_RANGE 1
+// Shrapnel fragments flung out in a ring by the same explosion. Someone right next to it is usually hit by one or two
+#define DUNGEON_LOCKBOX_SHARDS 8
 
 // Besieged Castle
 // Boss room guards, in order: solo, 2 to 3 players, 4 to 5 players, 6 players

@@ -83,4 +83,8 @@
 				qdel(loot)
 	. = ..()
 	if(trap_sprung)
+		var/turf/blast_turf = get_turf(src)
 		explosion(src, light_impact_range = DUNGEON_LOCKBOX_BLAST_RANGE, flame_range = DUNGEON_LOCKBOX_FLAME_RANGE, adminlog = FALSE, smoke = TRUE, soundin = pick('sound/misc/explode/bottlebomb (1).ogg','sound/misc/explode/bottlebomb (2).ogg'))
+		for(var/i in 1 to DUNGEON_LOCKBOX_SHARDS)
+			var/obj/projectile/bullet/bombshard/shard = new(blast_turf)
+			shard.fire(i * 360 / DUNGEON_LOCKBOX_SHARDS + rand(-10, 10))
