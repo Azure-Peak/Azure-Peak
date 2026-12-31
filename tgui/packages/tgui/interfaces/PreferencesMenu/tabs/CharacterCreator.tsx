@@ -5,6 +5,7 @@ import { Box } from 'tgui-core/components';
 import { SubtabAppearance } from './CharacterCreator/subtabs/Appearance';
 import { SubtabClass } from './CharacterCreator/subtabs/Class';
 import { SubtabDescriptors } from './CharacterCreator/subtabs/Descriptors';
+import { SubtabFamiliar } from './CharacterCreator/subtabs/Familiar';
 import { SubtabFlavorText } from './CharacterCreator/subtabs/FlavorText';
 import { SubtabIdentity } from './CharacterCreator/subtabs/Identity';
 import { SubtabLoadout } from './CharacterCreator/subtabs/Loadout';
@@ -15,6 +16,7 @@ import { SubtabVirtues } from './CharacterCreator/subtabs/Virtues';
 
 const FULL_WIDTH = [
   Subtab.CLASS,
+  Subtab.FAMILIAR,
   Subtab.FLAVOR_TEXT,
   Subtab.LOADOUT,
   Subtab.POLITICS,
@@ -47,6 +49,8 @@ const CharacterCreatorSubtab = (props: { subtab: Subtab }) => {
       return <SubtabVirtues />;
     case Subtab.LOADOUT:
       return <SubtabLoadout />;
+    case Subtab.FAMILIAR:
+      return <SubtabFamiliar />;
     case Subtab.APPEARANCE:
       return <SubtabAppearance />;
     case Subtab.MARKINGS:

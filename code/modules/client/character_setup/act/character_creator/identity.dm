@@ -188,10 +188,6 @@
 			verbose_pref_log_notification(user, "notice", "Culinary axis [params["axis"]] changed")
 			return CHARACTER_ACT_DATA_UPDATE
 
-		if("familiar_prefs")
-			familiar_prefs.fam_show_ui()
-			return CHARACTER_ACT_DATA_UPDATE
-
 		if("voicetype")
 			var/voicetype_input = params["value"]
 			if(isnull(voicetype_input))

@@ -8,6 +8,7 @@ export enum Subtab {
   IDENTITY = 'identity',
   VIRTUES = 'virtues',
   LOADOUT = 'loadout',
+  FAMILIAR = 'familiar',
   APPEARANCE = 'appearance',
   MARKINGS = 'markings',
   DESCRIPTORS = 'descriptors',
@@ -24,7 +25,7 @@ type RailProps = {
 
 export const Rail = (props: RailProps) => {
   const { subtab, setSubtab } = props;
-  const { act, data } = useBackendStrict<AllPagesData>();
+  const { data } = useBackendStrict<AllPagesData>();
   const { real_name } = data;
   const [, setPopupId] = usePopupId();
 
@@ -48,9 +49,7 @@ export const Rail = (props: RailProps) => {
       {page('Sheet', Subtab.IDENTITY)}
       {page('Virtues & Vices', Subtab.VIRTUES)}
       {page('Loadout', Subtab.LOADOUT)}
-      <NavButton variant="rail" onClick={() => act('familiar_prefs')}>
-        Familiar <Icon name="angle-right" />
-      </NavButton>
+      {page('Familiar', Subtab.FAMILIAR)}
       <Box className="PreferencesMenu__Rail__Group">Physical</Box>
       {page('Appearance', Subtab.APPEARANCE)}
       {page('Markings', Subtab.MARKINGS)}

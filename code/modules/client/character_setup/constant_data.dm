@@ -28,6 +28,7 @@
 		"markings_by_zone" = get_markings_by_zone(),
 		"patrons" = get_patrons(),
 		"political_factions" = get_political_factions(),
+		"familiar_planes" = get_familiar_planes(),
 		"estate_routes" = get_estate_routes(),
 		"estate_realms" = get_estate_realms(),
 		"preview_backgrounds" = get_preview_bgs(),
@@ -71,6 +72,22 @@
 			"has_wiki" = !!faction.wiki_url,
 			"psydonite_only" = faction.psydonite_only,
 			"forced_by" = forced_by,
+		))
+
+/datum/asset/json/preferences/proc/get_familiar_planes()
+	. = list()
+	for(var/plane in GLOB.planar_lists)
+		var/list/plane_types = GLOB.planar_lists[plane]
+		var/list/types = list()
+		for(var/type_name in plane_types)
+			types += list(list(
+				"name" = type_name,
+				"lore" = GLOB.familiar_lore_blurbs[plane_types[type_name]],
+			))
+		. += list(list(
+			"id" = plane,
+			"name" = capitalize(plane),
+			"types" = types,
 		))
 
 /datum/asset/json/preferences/proc/get_estate_routes()

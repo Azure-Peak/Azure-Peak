@@ -209,6 +209,7 @@ GLOBAL_LIST_INIT(attack_blip_pref_list, list(
 
 #define PREFERENCE_SUBTAB_CLASS "\"class\""
 #define PREFERENCE_SUBTAB_LOADOUT "\"loadout\""
+#define PREFERENCE_SUBTAB_FAMILIAR "\"familiar\""
 
 // Different DM-side popups, these must match the keys of registerPopup's second argument
 // These have to be double quoted because of how setSharedState works

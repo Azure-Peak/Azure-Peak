@@ -15,6 +15,25 @@ export type AllPagesData = {
   headshot_artist_link: string | null;
 };
 
+export type FamiliarData = {
+  familiar?: FamiliarState;
+};
+
+export type FamiliarState = {
+  plane: string;
+  named: Record<string, BooleanLike>;
+  name: string | null;
+  pronouns: string;
+  voice_color: Color;
+  type: string | null;
+  headshot_link: string | null;
+  ooc_extra_link: string | null;
+  flavortext: string | null;
+  ooc_notes: string | null;
+  flavortext_cached: TrustedHTML | null;
+  ooc_notes_cached: TrustedHTML | null;
+};
+
 export type LoadoutData = {
   loadout?: LoadoutState;
 };

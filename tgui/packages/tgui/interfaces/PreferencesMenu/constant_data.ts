@@ -40,6 +40,7 @@ export type ConstantData = {
   markings_by_zone: Record<string, ConstantMarking[]>;
   patrons: Record<Path, ConstantPatron>;
   political_factions: ConstantPoliticalFaction[];
+  familiar_planes: ConstantFamiliarPlane[];
   estate_routes: ConstantEstateRoute[];
   estate_realms: ConstantEstateRegion[];
   preview_backgrounds: string[];
@@ -74,6 +75,13 @@ export type ConstantPoliticalFaction = {
   has_wiki: BooleanLike;
   psydonite_only: BooleanLike;
   forced_by: string[];
+};
+
+/** {@link ConstantData.familiar_planes} */
+export type ConstantFamiliarPlane = {
+  id: string;
+  name: string;
+  types: { name: string; lore: string | null }[];
 };
 
 /** {@link ConstantData.estate_routes} */

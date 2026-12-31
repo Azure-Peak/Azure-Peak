@@ -46,7 +46,6 @@
 	if(!user?.client)
 		return
 
-	user << browse(null, "window=familiar_prefs")
 	user << browse(null, "window=playerquality")
 	user << browse(null, "window=triumph_leaderboard")
 	user << browse(null, "window=classhelp")

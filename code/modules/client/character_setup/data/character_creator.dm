@@ -8,6 +8,8 @@
 	if(LAZYACCESS(tgui_shared_states, "charactercreatorsubtab") == PREFERENCE_SUBTAB_CLASS)
 		data += ui_data_character_creator_classes(user)
 	data += ui_data_character_creator_descriptors(user)
+	if(LAZYACCESS(tgui_shared_states, "charactercreatorsubtab") == PREFERENCE_SUBTAB_FAMILIAR)
+		data += ui_data_character_creator_familiar(user)
 	data += ui_data_character_creator_identity(user)
 	if(LAZYACCESS(tgui_shared_states, "charactercreatorsubtab") == PREFERENCE_SUBTAB_LOADOUT)
 		data += ui_data_character_creator_loadout(user)

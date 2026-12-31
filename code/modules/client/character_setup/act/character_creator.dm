@@ -20,6 +20,10 @@
 	if(.)
 		return
 
+	. = ui_act_character_creator_familiar(action, params, ui, state)
+	if(.)
+		return
+
 	. = ui_act_character_creator_identity(action, params, ui, state)
 	if(.)
 		return
