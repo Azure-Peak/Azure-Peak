@@ -13,7 +13,7 @@ SUBSYSTEM_DEF(triumphs)
 	var/triumph_average
 	var/pq_average
 	var/total_player_deaths
-	var/most_played_class
+	var/list/most_played_classes = list()
 	var/total_hours_lived
 
 	// A cache for triumphs
@@ -337,11 +337,13 @@ SUBSYSTEM_DEF(triumphs)
 	webpagu += "PQ average: <font color='red'>[isnull(pq_average) ? "N/A" : pq_average]</font><br>"
 	webpagu += "Total player deaths: <font color='red'>[isnull(total_player_deaths) ? "N/A" : total_player_deaths]</font><br>"
 	webpagu += "Total hours lived: <font color='red'>[isnull(total_hours_lived) ? "N/A" : num2text(total_hours_lived, 10)]</font><br>"
-	webpagu += "Most played class: <font color='red'>[most_played_class || "N/A"]</font><br>"
+	webpagu += "Most played classes:[length(most_played_classes) ? "" : " <font color='red'>N/A</font>"]<br>"
+	for(var/i in 1 to length(most_played_classes))
+		webpagu += "[i]. <font color='red'>[most_played_classes[i]]</font><br>"
 	webpagu += "<hr>"
 	webpagu += "<small>Only players with at least 3 hours of living playtime are eligible.</small></div></body>"
 
-	C << browse(webpagu, "window=triumph_leaderboard;size=260x570")
+	C << browse(webpagu, "window=triumph_leaderboard;size=260x625")
 
 /// Reads every eligible player's save files, so it runs once per round in the background.
 /datum/controller/subsystem/triumphs/proc/load_leaderboard_stats()
@@ -359,8 +361,8 @@ SUBSYSTEM_DEF(triumphs)
 			var/job_name = class_read.item[1]
 			if(job_name == EXP_TYPE_LIVING)
 				total_hours_lived = round(text2num(class_read.item[2]) / 60)
-			else if(!most_played_class && SSjob.name_occupations[job_name]) // Skips ghost, admin and antag time
-				most_played_class = job_name
+			else if(length(most_played_classes) < 3 && SSjob.name_occupations[job_name]) // Skips ghost, admin and antag time
+				most_played_classes += job_name
 	qdel(class_read)
 
 	var/datum/DBQuery/playtime_read = SSdbcore.NewQuery(
