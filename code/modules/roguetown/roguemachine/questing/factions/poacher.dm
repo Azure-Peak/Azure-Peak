@@ -4,6 +4,7 @@
 	name_plural = "Azurian poachers"
 	group_word = "gang"
 	faction_tag = FACTION_BANDITS
+	infamous_only = TRUE
 	category = FACTION_CAT_HUMANOID
 	mob_types = list(
 		/mob/living/carbon/human/species/human/northern/azurian_poacher = 20,

@@ -4,6 +4,7 @@
 	name_plural = "rogue Naledi"
 	group_word = "company"
 	faction_tag = FACTION_BANDITS
+	infamous_only = TRUE
 	category = FACTION_CAT_HUMANOID
 	mob_types = list(
 		/mob/living/carbon/human/species/human/northern/rogue_naledi = 35,

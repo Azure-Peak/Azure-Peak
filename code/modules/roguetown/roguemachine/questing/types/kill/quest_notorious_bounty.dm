@@ -739,7 +739,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	return boss
 
 /datum/quest/kill/notorious_bounty/proc/boss_pool_of(datum/quest_faction/F)
-	return F.get_playable_boss_types()
+	return F.infamous_only ? null : F.get_playable_boss_types()
 
 /datum/quest/kill/notorious_bounty/proc/pick_extra_boss_type()
 	var/list/pool = boss_pool_of(faction)
