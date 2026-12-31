@@ -1,4 +1,4 @@
-import { PrefPopupGuard, PrefRow } from 'pm/components';
+import { PrefPopupGuard, PrefRow, SearchPicker } from 'pm/components';
 import {
   getClassDisplayOrder,
   getClassDisplayTitle,
@@ -18,6 +18,7 @@ import type { BooleanLike } from 'tgui-core/react';
 
 const UNSET = 'Unset';
 const COUNTER_THRESHOLD = 1000;
+const SEARCH_THRESHOLD = 10;
 
 type FieldBase = {
   key: string;
@@ -29,6 +30,7 @@ type FieldBase = {
 type ChoiceField = FieldBase & {
   type: 'choice';
   options: string[];
+  groups?: Record<string, string | null>;
   value: string | null;
 };
 
@@ -190,12 +192,7 @@ const ClassPreferenceField = (props: FieldProps<Field>) => {
         <Box className="PreferencesMenu__ClassPreferences__Note">{note}</Box>
       ) : null}
       {field.type === 'choice' ? (
-        <PrefRow.Dropdown
-          label={field.label}
-          options={[UNSET, ...field.options]}
-          selected={field.value ?? UNSET}
-          onSelected={(value) => onSet(value === UNSET ? null : value)}
-        />
+        <ChoiceInput field={field} onSet={onSet} />
       ) : field.type === 'toggles' ? (
         <TogglesInput field={field} onSet={onSet} />
       ) : field.multiline ? (
@@ -215,6 +212,34 @@ const ClassPreferenceField = (props: FieldProps<Field>) => {
         </Box>
       ) : null}
     </>
+  );
+};
+
+const ChoiceInput = (props: FieldProps<ChoiceField>) => {
+  const { field, onSet } = props;
+  const { groups, label, options, value } = field;
+
+  if (groups || options.length > SEARCH_THRESHOLD) {
+    return (
+      <PrefRow label={label}>
+        <SearchPicker
+          groups={groups}
+          options={options}
+          placeholder={UNSET}
+          selected={value}
+          onSelected={onSet}
+        />
+      </PrefRow>
+    );
+  }
+
+  return (
+    <PrefRow.Dropdown
+      label={label}
+      options={[UNSET, ...options]}
+      selected={value ?? UNSET}
+      onSelected={(option) => onSet(option === UNSET ? null : option)}
+    />
   );
 };
 

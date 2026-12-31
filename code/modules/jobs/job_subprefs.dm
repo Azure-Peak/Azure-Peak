@@ -68,6 +68,14 @@
 		for(var/datum/advclass/subclass as anything in SSrole_class_handler.sorted_class_categories[ctag])
 			.[subclass.name] = subclass.type
 
+/datum/job_subpref/choice/subclass/get_ui_data(datum/job/job, list/roleprefs)
+	. = ..()
+	var/list/groups = list()
+	for(var/ctag in job.advclass_cat_rolls)
+		for(var/datum/advclass/subclass as anything in SSrole_class_handler.sorted_class_categories[ctag])
+			groups[subclass.name] = subclass.class_select_category
+	.["groups"] = groups
+
 /datum/job_subpref/choice/subclass/get_choice_name(datum/job/job, stored)
 	var/datum/advclass/favorite = stored
 	return favorite ? favorite::name : null

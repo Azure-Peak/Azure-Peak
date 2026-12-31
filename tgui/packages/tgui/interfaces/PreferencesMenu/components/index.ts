@@ -9,6 +9,7 @@ export { PrefPopup, PrefPopupGuard } from './PrefPopup';
 export { ColorSwatch, PrefRow } from './PrefRow';
 export { QuirkDetails } from './QuirkDetails';
 export { SaveUndo } from './SaveUndo';
+export { SearchPicker } from './SearchPicker';
 export { SpriteAccessoryImageButton } from './SpriteAccessoryImageButton';
 export { TabCollapsible } from './TabCollapsible';
 export { VirtueDetails } from './VirtueDetails';
