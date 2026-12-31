@@ -4,6 +4,7 @@
   &__Rail {
     display: flex;
     @include sunken;
+    --pm-row-bleed: 7px;
     box-sizing: border-box;
     flex: 0 0 128px;
     flex-direction: column;
@@ -56,10 +57,7 @@
   &__Strip {
     display: flex;
     flex: none;
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: 3px;
-    @include face;
+    gap: 6px;
   }
 
   &__Nav {
@@ -90,26 +88,30 @@
       position: relative;
       box-sizing: content-box;
       flex: 1 1 auto;
-      padding: 4px 14px;
-      color: var(--pm-row-text);
+      padding: 2px 8px;
+      border: 1px solid var(--pm-edge);
+      border-radius: 3px;
       text-align: center;
       white-space: nowrap;
 
-      & + & {
-        border-left: 1px solid var(--color-border);
+      &:hover {
+        text-decoration: none;
       }
 
-      &:hover {
-        background: var(--pm-stripe);
-        color: var(--pm-link-hover);
-        text-decoration: none;
+      &:not(.PreferencesMenu__Nav--selected) {
+        @include raised;
+        color: var(--pm-strong);
+
+        &:hover {
+          color: var(--pm-link-hover);
+          filter: brightness(1.08);
+        }
       }
     }
 
     &--rail {
-      padding: 2px 6px;
-      border: 1px solid transparent;
-      border-radius: 2px;
+      margin: 0 calc(-1 * var(--pm-row-bleed, 0px));
+      padding: 3px calc(7px + var(--pm-row-bleed, 0px));
     }
 
     &--link {
@@ -129,8 +131,11 @@
     }
 
     &--rail#{&}--selected {
-      @include raised;
-      color: var(--pm-nav-selected-text);
+      background: var(--pm-grain) var(--pm-pressed) !important;
+      box-shadow:
+        inset 4px 0 0 var(--pm-link),
+        inset 0 1px 3px var(--pm-groove-dark);
+      color: var(--pm-link-hover);
     }
   }
 }

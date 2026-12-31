@@ -1,5 +1,5 @@
 import { LoadingScreen } from 'interfaces/common/LoadingScreen';
-import { LabeledListLikeTooltip, PrefRow } from 'pm/components';
+import { LabeledListLikeTooltip } from 'pm/components';
 import {
   DepartmentEnum,
   getClassDepartment,
@@ -9,6 +9,7 @@ import {
 } from 'pm/constant_data';
 import { MAX_CLASS_TUTORIAL_LENGTH } from 'pm/constants';
 import { usePopupId } from 'pm/popups';
+import { NavButton, NavStrip } from 'pm/shell/NavButton';
 import { useBackendStrict } from 'tgui/backend';
 import {
   Box,
@@ -97,12 +98,25 @@ const ClassHeader = () => {
 
   return (
     <Box className="PreferencesMenu__Class__Header">
-      <PrefRow.Choice
-        label="If no class is free"
-        options={joblessrole_options}
-        selected={joblessrole}
-        onSelected={(value) => act('select_joblessrole', { value })}
-      />
+      <Box className="PreferencesMenu__Class__Setting">
+        <b>If no class is free</b>
+        <NavStrip>
+          {joblessrole_options.map((value) => (
+            <NavButton
+              key={value}
+              variant="tab"
+              selected={value === joblessrole}
+              onClick={() => {
+                if (value !== joblessrole) {
+                  act('select_joblessrole', { value });
+                }
+              }}
+            >
+              {value}
+            </NavButton>
+          ))}
+        </NavStrip>
+      </Box>
       <Button
         icon="gear"
         onClick={() => setPopupId('ClassPreferences', { job: null })}

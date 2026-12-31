@@ -59,28 +59,47 @@
     }
 
     &__Fact {
-      @include groove;
       display: grid;
       grid-template-columns: 160px minmax(0, 1fr);
       gap: 8px;
-      padding: 3px 0;
+      padding: 1px 0;
 
-      &:last-child {
-        border-bottom: 0;
-        box-shadow: none;
+      b {
+        color: var(--color-label);
+        font-weight: normal;
       }
     }
 
     &__Block {
-      padding: 6px 0;
+      margin: 6px 0;
+    }
 
-      & + & {
-        border-top: 1px solid var(--pm-groove-dark);
-        box-shadow: inset 0 1px 0 var(--pm-groove-light);
-      }
+    &__Notes {
+      display: grid;
+      gap: 4px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--pm-groove-dark);
+      box-shadow: inset 0 1px 0 var(--pm-groove-light);
+      color: var(--color-label);
+      font-size: 13px;
+    }
 
-      & + .PreferencesMenu__Politics__Fact {
-        border-top: 1px solid var(--pm-groove-light);
+    &__Subgroup {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 1px;
+      color: var(--color-label);
+      font-size: 12px;
+      cursor: default;
+
+      &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--pm-groove-dark);
+        box-shadow: 0 1px 0 var(--pm-groove-light);
       }
     }
 
@@ -98,6 +117,7 @@
 
     &__List {
       @include sunken;
+      --pm-row-bleed: 6px;
       padding: 5px 6px;
       border-radius: 3px;
       background: var(--pm-page);
@@ -105,7 +125,8 @@
       .PreferencesMenu__Nav {
         display: flex;
         align-items: center;
-        width: 100%;
+        box-sizing: border-box;
+        width: calc(100% + 2 * var(--pm-row-bleed));
       }
 
       .PreferencesMenu__Nav:nth-child(even of .PreferencesMenu__Nav) {

@@ -80,6 +80,10 @@
 			preview_examine_panel.ui_interact(user)
 			return CHARACTER_ACT_DATA_UPDATE
 
+		if("formatting_help")
+			open_formatting_help(user)
+			return FALSE
+
 		if("save_markdown_text")
 			var/type = params["type"]
 			var/secret_type

@@ -17,12 +17,14 @@
 
     &__List {
       @include sunken;
+      --pm-row-bleed: 12px;
       background: var(--pm-panel);
 
       .PreferencesMenu__Nav {
         display: flex;
         justify-content: space-between;
-        width: 100%;
+        box-sizing: border-box;
+        width: calc(100% + 2 * var(--pm-row-bleed));
       }
     }
 

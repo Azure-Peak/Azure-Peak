@@ -1916,6 +1916,7 @@
 #include "code\modules\client\character_setup\act.dm"
 #include "code\modules\client\character_setup\constant_data.dm"
 #include "code\modules\client\character_setup\data.dm"
+#include "code\modules\client\character_setup\formatting_help.dm"
 #include "code\modules\client\character_setup\helpers.dm"
 #include "code\modules\client\character_setup\preview_view.dm"
 #include "code\modules\client\character_setup\ui_interaction.dm"

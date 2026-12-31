@@ -3,7 +3,6 @@
 .PreferencesMenu {
   &__Class {
     &__Header {
-      --pm-row-label: 116px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -14,17 +13,20 @@
       background: var(--pm-panel);
       color: var(--pm-row-text);
 
-      .PreferencesMenu__Row__Choice {
-        flex: 0 0 112px;
-      }
-
-      > .PreferencesMenu__Row {
-        flex: 0 0 370px;
-      }
-
       > .Button {
         margin: 0;
       }
+    }
+
+    &__Setting {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 16px;
+      border-right: 1px solid var(--pm-groove-dark);
+      box-shadow: 1px 0 0 var(--pm-groove-light);
+      color: var(--pm-strong);
+      font-synthesis: weight;
     }
 
     &__Columns {

@@ -188,12 +188,14 @@ const FactionSection = (props: { constantData: ConstantData }) => {
           {faction.description}
         </Box>
       ) : null}
-      {faction.members ? (
-        <DetailFact label="Members">{faction.members}</DetailFact>
-      ) : null}
-      {faction.goals ? (
-        <DetailFact label="Goals">{faction.goals}</DetailFact>
-      ) : null}
+      <Box className="PreferencesMenu__Politics__Facts">
+        {faction.members ? (
+          <DetailFact label="Members">{faction.members}</DetailFact>
+        ) : null}
+        {faction.goals ? (
+          <DetailFact label="Goals">{faction.goals}</DetailFact>
+        ) : null}
+      </Box>
       {faction.forced_by.length ? (
         <Box mt={0.5} color="label">
           Always held by the {englishList(faction.forced_by)}.
@@ -272,7 +274,9 @@ const EstateSection = (props: { constantData: ConstantData }) => {
               </Box>
               {route.subroutes.map((sub) => (
                 <Box key={sub.name}>
-                  <Box color="label">{sub.name}</Box>
+                  <Box className="PreferencesMenu__Politics__Subgroup">
+                    {sub.name}
+                  </Box>
                   {options(sub.regions)}
                 </Box>
               ))}
@@ -298,40 +302,42 @@ const EstateSection = (props: { constantData: ConstantData }) => {
         </Box>
       ) : found ? (
         <>
-          {found.region.parcels.length ? (
-            <>
+          <Box className="PreferencesMenu__Politics__Facts">
+            {found.region.parcels.length ? (
               <DetailFact label="Parcels">
                 {found.region.parcels.join(', ')}
               </DetailFact>
-              {found.region.occasional.length ? (
-                <DetailFact label="Occasionally">
-                  {found.region.occasional.join(', ')}
-                </DetailFact>
-              ) : null}
-            </>
-          ) : null}
-          {found.region.gifts.length ? (
-            <DetailFact label="Gifts, every third dae">
-              {found.region.gifts.join(', ')}
-            </DetailFact>
-          ) : null}
-          {found.region.parcels.length ? (
-            <Box className="PreferencesMenu__Politics__Block" color="label">
-              {found.raid
-                ? 'You get a random selection of goods mailed to you every dae through the HERMES from your estate.'
-                : 'You get a random selection of goods mailed to you through the HERMES from your estate.'}
-            </Box>
-          ) : null}
-          <Box className="PreferencesMenu__Politics__Block" color="average">
-            {found.raid
-              ? `A raid on ${found.raid} will hold back estate income, and you will lose the parcel every dae it is not cleared.`
-              : `Rent from foreign estates are handled by ${found.region.carrier} who remit it every other dae. Foreign Estates are immune to blockade, but the ATC will collect a third of the rent due to you as their fee for paying you by proxy. Each delivery carries the income, goods and gifts owed since the last.`}
+            ) : null}
+            {found.region.parcels.length && found.region.occasional.length ? (
+              <DetailFact label="Occasionally">
+                {found.region.occasional.join(', ')}
+              </DetailFact>
+            ) : null}
+            {found.region.gifts.length ? (
+              <DetailFact label="Gifts, every third dae">
+                {found.region.gifts.join(', ')}
+              </DetailFact>
+            ) : null}
           </Box>
           {found.region.description ? (
             <Box className="PreferencesMenu__Politics__Block">
               {found.region.description}
             </Box>
           ) : null}
+          <Box className="PreferencesMenu__Politics__Notes">
+            {found.region.parcels.length ? (
+              <Box>
+                {found.raid
+                  ? 'You get a random selection of goods mailed to you every dae through the HERMES from your estate.'
+                  : 'You get a random selection of goods mailed to you through the HERMES from your estate.'}
+              </Box>
+            ) : null}
+            <Box color="average">
+              {found.raid
+                ? `A raid on ${found.raid} will hold back estate income, and you will lose the parcel every dae it is not cleared.`
+                : `Rent from foreign estates are handled by ${found.region.carrier} who remit it every other dae. Foreign Estates are immune to blockade, but the ATC will collect a third of the rent due to you as their fee for paying you by proxy. Each delivery carries the income, goods and gifts owed since the last.`}
+            </Box>
+          </Box>
         </>
       ) : null}
     </PoliticsCard>

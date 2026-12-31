@@ -143,7 +143,7 @@ export const SubtabFlavorText = () => {
           <SecretsEditor />
         )}
         <Box className="PreferencesMenu__FlavorText__Footer">
-          <Button icon="question" tooltip={<FormattingHelp />}>
+          <Button icon="question" onClick={() => act('formatting_help')}>
             Formatting Help
           </Button>
           <Button onClick={() => act('rumour_preview')}>
@@ -212,39 +212,5 @@ const SecretsEditor = () => {
         })
       }
     />
-  );
-};
-
-const FormattingHelp = () => {
-  return (
-    <Box>
-      You can use backslash (\\) to escape special characters.
-      <br /># text : Defines a header.
-      <br />
-      Ctrl-T: |text| : Centers the text.
-      <br />
-      Ctrl-B: **text** : Makes the text <b>bold</b>.<br />
-      Ctrl-I: *text* : Makes the text <i>italic</i>.<br />
-      Ctrl-6: ^text^ : Increases the{' '}
-      <Box inline fontSize={1.2}>
-        size
-      </Box>{' '}
-      of the text.
-      <br />
-      ((text)) : Decreases the{' '}
-      <Box inline fontSize={0.8}>
-        size
-      </Box>{' '}
-      of the text.
-      <br />* item : An unordered list item.
-      <br />
-      --- : Adds a horizontal rule.
-      <br />
-      -=FFFFFFtext=- : Adds a specific{' '}
-      <Box inline textColor="#FFF">
-        colour
-      </Box>{' '}
-      to text.
-    </Box>
   );
 };
