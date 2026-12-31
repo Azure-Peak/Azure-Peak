@@ -1,6 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Hornwulf now have ruma-like double layers skin armor, with TRAIT_HONORBOUND, which has been rewritten to accomodate a more generic description, so that they cannot wear metal armor or certain padded armor. They are still forced shirtless, as a point of balance vs Ruma and Barb. They now have blood resistance and ignore damage slowdown, but lose critical resistance, a highly problematic trait. Slight flavor rewrite to bring in some Hammerholdian lore."
-  - rscadd: "Hornwulf's Dance of the Axe is now reworked to be a variant of the Barbarian Rage which counts skin armor breaking toward the rage, instead of being an extreme ability that give you infinite stamina and leave you completely defenseless."
-  - balance: "Hornwulf's int is now -2, from -3, and per 0, from -1, to technically put it in line with 9 statweight as merc and also make its statline less minmaxed."

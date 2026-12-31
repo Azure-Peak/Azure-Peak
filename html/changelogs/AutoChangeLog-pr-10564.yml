@@ -1,5 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Implemented cultural name lists by pulling from wikidata. There's still a tiny chance for a poser (i.e. wrong culture name list pull), and now it will be the exception instead of the norm"
-  - rscadd: "Custom-fit weapons / gears crumble when taken after its owner is dead."
