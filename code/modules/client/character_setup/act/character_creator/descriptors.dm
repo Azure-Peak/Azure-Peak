@@ -44,8 +44,10 @@
 			if(!current_prefix_text)
 				current_prefix_text = is_article_only ? "a" : "Has a"
 
-			var/new_prefix_text = tgui_input_list(user, "Choose the article", "Describe myself", input_list, current_prefix_text)
-			if(!new_prefix_text)
+			var/new_prefix_text = params["value"]
+			if(isnull(new_prefix_text))
+				new_prefix_text = tgui_input_list(user, "Choose the article", "Describe myself", input_list, current_prefix_text)
+			if(!(new_prefix_text in input_list))
 				return CHARACTER_ACT_DATA_UPDATE
 
 			custom_entry.prefix_type = input_list[new_prefix_text]
@@ -54,7 +56,9 @@
 		if("custom_descriptor_content")
 			var/index = text2num(params["index"])
 			var/datum/custom_descriptor_entry/custom_entry = custom_descriptors[index]
-			var/new_content = tgui_input_text(user, "Describe the feature", "Describe myself", custom_entry.content_text, max_length = CUSTOM_DESCRIPTOR_TEXT_LENGTH, encode = FALSE)
+			var/new_content = get_submitted_text(params, CUSTOM_DESCRIPTOR_TEXT_LENGTH)
+			if(isnull(new_content))
+				new_content = tgui_input_text(user, "Describe the feature", "Describe myself", custom_entry.content_text, max_length = CUSTOM_DESCRIPTOR_TEXT_LENGTH, encode = FALSE)
 			if(!new_content)
 				return CHARACTER_ACT_DATA_UPDATE
 
@@ -211,7 +215,7 @@
 				to_chat(user, span_danger("You already have three images in your gallery!"))
 				return CHARACTER_ACT_DATA_UPDATE
 
-			var/new_galleryimg = input_image_gallery_entry(user, "Gallery")
+			var/new_galleryimg = input_image_gallery_entry(user, "Gallery", submitted = get_submitted_text(params, MAX_MESSAGE_LEN))
 			if(new_galleryimg == null || new_galleryimg == "")
 				return CHARACTER_ACT_DATA_UPDATE
 
@@ -237,7 +241,7 @@
 			if(index < 1 || index > length(img_gallery))
 				return CHARACTER_ACT_DATA_UPDATE
 
-			var/new_galleryimg = input_image_gallery_entry(user, "Gallery", img_gallery[index])
+			var/new_galleryimg = input_image_gallery_entry(user, "Gallery", img_gallery[index], submitted = get_submitted_text(params, MAX_MESSAGE_LEN))
 
 			if(new_galleryimg == null)
 				return CHARACTER_ACT_DATA_UPDATE
@@ -258,7 +262,7 @@
 				to_chat(user, span_danger("You already have three images in your NSFW gallery!"))
 				return CHARACTER_ACT_DATA_UPDATE
 
-			var/new_galleryimg = input_image_gallery_entry(user, "NSFW Gallery")
+			var/new_galleryimg = input_image_gallery_entry(user, "NSFW Gallery", submitted = get_submitted_text(params, MAX_MESSAGE_LEN))
 			if(new_galleryimg == null || new_galleryimg == "")
 				return CHARACTER_ACT_DATA_UPDATE
 
@@ -284,7 +288,7 @@
 			if(index < 1 || index > length(nsfw_img_gallery))
 				return CHARACTER_ACT_DATA_UPDATE
 
-			var/new_galleryimg = input_image_gallery_entry(user, "NSFW Gallery", nsfw_img_gallery[index])
+			var/new_galleryimg = input_image_gallery_entry(user, "NSFW Gallery", nsfw_img_gallery[index], submitted = get_submitted_text(params, MAX_MESSAGE_LEN))
 
 			if(new_galleryimg == null)
 				return CHARACTER_ACT_DATA_UPDATE
@@ -302,7 +306,7 @@
 		// OOC Extra Image
 		if("ooc_extra_img")
 			var/static/list/valid_ext = list("jpg", "jpeg", "png", "gif")
-			var/new_img = input_image_gallery_entry(user, "OOC Extra Image", ooc_extra_img, valid_ext)
+			var/new_img = input_image_gallery_entry(user, "OOC Extra Image", ooc_extra_img, valid_ext, submitted = get_submitted_text(params, MAX_MESSAGE_LEN))
 			if(new_img == null)
 				return CHARACTER_ACT_DATA_UPDATE
 
@@ -313,7 +317,7 @@
 		// NSFW OOC Extra Image
 		if("nsfw_ooc_extra_img")
 			var/static/list/valid_ext = list("jpg", "jpeg", "png", "gif")
-			var/new_img = input_image_gallery_entry(user, "NSFW OOC Extra Image", nsfw_ooc_extra_img, valid_ext)
+			var/new_img = input_image_gallery_entry(user, "NSFW OOC Extra Image", nsfw_ooc_extra_img, valid_ext, submitted = get_submitted_text(params, MAX_MESSAGE_LEN))
 			if(new_img == null)
 				return CHARACTER_ACT_DATA_UPDATE
 
@@ -367,33 +371,27 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("examine_theme")
-			var/list/choices = list("None (Use Viewer's)")
-			for(var/theme_key in GLOB.tgui_themes)
-				if(theme_key == "trey_liam")
-					continue
-				choices += GLOB.tgui_themes[theme_key]
+			var/list/choices = get_examine_theme_choices()
 			var/current_display = "None (Use Viewer's)"
 			if(examine_theme)
 				current_display = GLOB.tgui_themes[examine_theme] || examine_theme
-			var/picked = tgui_input_list(user, "Choose the theme others see on your examine panel:", "Examine Theme", choices, current_display)
-			if(!picked)
-				return
-			if(picked == "None (Use Viewer's)")
-				examine_theme = null
-			else
-				for(var/theme_key in GLOB.tgui_themes)
-					if(GLOB.tgui_themes[theme_key] == picked)
-						examine_theme = theme_key
-						break
+			var/picked = params["value"]
+			if(isnull(picked))
+				picked = tgui_input_list(user, "Choose the theme others see on your examine panel:", "Examine Theme", choices, current_display)
+			if(!(picked in choices))
+				return CHARACTER_ACT_DATA_UPDATE
+			examine_theme = choices[picked]
 			verbose_pref_log_change(user, "notice", "Examine Theme", current_display, picked)
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("ooc_extra")
-			to_chat(user, span_notice("Add a link from a suitable host (catbox, etc) to an mp3 to embed in your flavor text."))
-			to_chat(user, span_notice("If the song doesn't play properly, ensure that it's a direct link that opens properly in a browser."))
-			to_chat(user, "<font color='#d6d6d6'>Leave blank to clear your current song.</font>")
-			to_chat(user, span_danger("Abuse of this will get you banned."))
-			var/new_extra_link = tgui_input_text(user, "Input the accessory link (https, hosts: catbox, file garden):", "Song URL", ooc_extra, max_length = MAX_MESSAGE_LEN, encode = FALSE)
+			var/new_extra_link = get_submitted_text(params, MAX_MESSAGE_LEN)
+			if(isnull(new_extra_link))
+				to_chat(user, span_notice("Add a link from a suitable host (catbox, etc) to an mp3 to embed in your flavor text."))
+				to_chat(user, span_notice("If the song doesn't play properly, ensure that it's a direct link that opens properly in a browser."))
+				to_chat(user, "<font color='#d6d6d6'>Leave blank to clear your current song.</font>")
+				to_chat(user, span_danger("Abuse of this will get you banned."))
+				new_extra_link = tgui_input_text(user, "Input the accessory link (https, hosts: catbox, file garden):", "Song URL", ooc_extra, max_length = MAX_MESSAGE_LEN, encode = FALSE)
 			if(new_extra_link == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_extra_link == "")
@@ -415,7 +413,9 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("change_artist")
-			var/new_artist = tgui_input_text(user, "Input your song's artist:", "Song Artist", song_artist, max_length = MAX_MESSAGE_LEN, encode = FALSE)
+			var/new_artist = get_submitted_text(params, MAX_MESSAGE_LEN)
+			if(isnull(new_artist))
+				new_artist = tgui_input_text(user, "Input your song's artist:", "Song Artist", song_artist, max_length = MAX_MESSAGE_LEN, encode = FALSE)
 			if(new_artist == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			verbose_pref_log_change(user, "notice", "Song Artist", song_artist, new_artist)
@@ -427,7 +427,9 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("change_title")
-			var/new_title = tgui_input_text(user, "Input your song's title:", "Song title", song_title, max_length = MAX_SONG_TITLE_LENGTH, encode = FALSE)
+			var/new_title = get_submitted_text(params, MAX_SONG_TITLE_LENGTH)
+			if(isnull(new_title))
+				new_title = tgui_input_text(user, "Input your song's title:", "Song title", song_title, max_length = MAX_SONG_TITLE_LENGTH, encode = FALSE)
 			if(new_title == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			verbose_pref_log_change(user, "notice", "Song Title", song_title, new_title)
@@ -438,33 +440,41 @@
 			log_game("[user] has set their song title.")
 			return CHARACTER_ACT_DATA_UPDATE
 
-/datum/preferences/proc/input_image_gallery_entry(mob/user, gallery_name, default, list/valid_extensions = list("jpg", "jpeg", "png"))
-	// Print disclaimers
-	switch(gallery_name)
-		if("NSFW Gallery")
-			to_chat(user, span_notice("Please use an explicit image [span_bold("of your character")] only when it fits the character and server rules."))
-			to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
-			to_chat(user, span_notice("Keep in mind that all three images are displayed next to each other and justified to fill a horizontal rectangle. As such, vertical images work best."))
-			to_chat(user, span_notice("You can only have a maximum of [span_bold("THREE IMAGES")] in your NSFW gallery at a time."))
-		if("OOC Extra Image") // For OOC Extra
-			to_chat(user, span_notice("Add a link to an image/gif that will be displayed beneath your flavortext."))
-			to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
-			to_chat(user, span_notice("The image will be constrained by width but have limitless height."))
-			to_chat(user, span_danger("Abuse of this will get you banned."))
-		if("NSFW OOC Extra Image") // Ditto but for spicy images
-			to_chat(user, span_notice("Add a link to an explicit image/gif that will be displayed beneath your NSFW flavortext."))
-			to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
-			to_chat(user, span_notice("The image will be constrained by width but have limitless height."))
-			to_chat(user, span_danger("Abuse of this will get you banned."))
-		else
-			to_chat(user, span_notice("Please use a relatively SFW image [span_bold("of your character")] to maintain immersion level. Lastly, [span_bold("do not use a real life photo or use any image that is less than serious.")]"))
-			to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
-			to_chat(user, span_notice("Keep in mind that all three images are displayed next to each other and justified to fill a horizontal rectangle. As such, vertical images work best."))
-			to_chat(user, span_notice("You can only have a maximum of [span_bold("THREE IMAGES")] in your gallery at a time."))
+/proc/get_examine_theme_choices()
+	. = list("None (Use Viewer's)" = null)
+	for(var/theme_key in GLOB.tgui_themes)
+		if(theme_key == "trey_liam")
+			continue
+		.[GLOB.tgui_themes[theme_key]] = theme_key
 
-	// Get input
-	var/new_galleryimg = tgui_input_text(user, "Input the image link (https, hosts: gyazo, lensdump, imgbox, catbox, file garden) (empty clears):", "[gallery_name] Image", default, max_length = MAX_MESSAGE_LEN, encode = FALSE)
+/datum/preferences/proc/input_image_gallery_entry(mob/user, gallery_name, default, list/valid_extensions = list("jpg", "jpeg", "png"), submitted)
+	var/new_galleryimg = submitted
+	if(isnull(new_galleryimg))
+		// Print disclaimers
+		switch(gallery_name)
+			if("NSFW Gallery")
+				to_chat(user, span_notice("Please use an explicit image [span_bold("of your character")] only when it fits the character and server rules."))
+				to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
+				to_chat(user, span_notice("Keep in mind that all three images are displayed next to each other and justified to fill a horizontal rectangle. As such, vertical images work best."))
+				to_chat(user, span_notice("You can only have a maximum of [span_bold("THREE IMAGES")] in your NSFW gallery at a time."))
+			if("OOC Extra Image") // For OOC Extra
+				to_chat(user, span_notice("Add a link to an image/gif that will be displayed beneath your flavortext."))
+				to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
+				to_chat(user, span_notice("The image will be constrained by width but have limitless height."))
+				to_chat(user, span_danger("Abuse of this will get you banned."))
+			if("NSFW OOC Extra Image") // Ditto but for spicy images
+				to_chat(user, span_notice("Add a link to an explicit image/gif that will be displayed beneath your NSFW flavortext."))
+				to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
+				to_chat(user, span_notice("The image will be constrained by width but have limitless height."))
+				to_chat(user, span_danger("Abuse of this will get you banned."))
+			else
+				to_chat(user, span_notice("Please use a relatively SFW image [span_bold("of your character")] to maintain immersion level. Lastly, [span_bold("do not use a real life photo or use any image that is less than serious.")]"))
+				to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
+				to_chat(user, span_notice("Keep in mind that all three images are displayed next to each other and justified to fill a horizontal rectangle. As such, vertical images work best."))
+				to_chat(user, span_notice("You can only have a maximum of [span_bold("THREE IMAGES")] in your gallery at a time."))
 
+		// Get input
+		new_galleryimg = tgui_input_text(user, "Input the image link (https, hosts: gyazo, lensdump, imgbox, catbox, file garden) (empty clears):", "[gallery_name] Image", default, max_length = MAX_MESSAGE_LEN, encode = FALSE)
 	if(new_galleryimg == null || new_galleryimg == "")
 		return new_galleryimg
 

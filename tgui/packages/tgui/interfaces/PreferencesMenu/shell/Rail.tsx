@@ -9,6 +9,7 @@ export enum Subtab {
   APPEARANCE = 'appearance',
   MARKINGS = 'markings',
   DESCRIPTORS = 'descriptors',
+  FLAVOR_TEXT = 'flavortext',
   CLASS = 'class',
   VILLAIN = 'villain',
   POLITICS = 'politics',
@@ -51,6 +52,7 @@ export const Rail = (props: RailProps) => {
       {page('Markings', Subtab.MARKINGS)}
       <Box className="PreferencesMenu__Rail__Group">Words</Box>
       {page('Descriptors', Subtab.DESCRIPTORS)}
+      {page('Flavor Text', Subtab.FLAVOR_TEXT)}
       <Box className="PreferencesMenu__Rail__Group">Round</Box>
       {page('Classes', Subtab.CLASS)}
       {page('Politics', Subtab.POLITICS)}

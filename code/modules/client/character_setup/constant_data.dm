@@ -134,6 +134,9 @@ Add a new override in your modular folder that looks like this:
 		"sheath_type" = SHEATH_TYPES_BY_NAME,
 		"ball_size" = TESTICLE_SIZES_BY_NAME,
 		"breast_size" = BREAST_SIZES_BY_NAME,
+		"descriptor_prefix" = CUSTOM_PREFIX_INPUT_LIST,
+		"descriptor_article" = CUSTOM_ARTICLE_INPUT_LIST,
+		"examine_theme" = get_examine_theme_choices(),
 	)
 	. = list()
 	for(var/option in sources)

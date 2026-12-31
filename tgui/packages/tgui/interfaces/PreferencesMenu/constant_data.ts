@@ -7,7 +7,10 @@ export type FeatureOption =
   | 'penis_size'
   | 'sheath_type'
   | 'ball_size'
-  | 'breast_size';
+  | 'breast_size'
+  | 'descriptor_prefix'
+  | 'descriptor_article'
+  | 'examine_theme';
 
 export type ConstantData = {
   MAX_VICES: number;

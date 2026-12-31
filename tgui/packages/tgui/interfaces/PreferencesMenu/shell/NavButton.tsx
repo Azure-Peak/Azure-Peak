@@ -5,11 +5,13 @@ type NavButtonProps = PropsWithChildren<{
   selected?: boolean;
   variant: 'tab' | 'rail' | 'link';
   width?: string;
+  mark?: string;
+  title?: string;
   onClick: () => void;
 }>;
 
 export const NavButton = (props: NavButtonProps) => {
-  const { children, selected, variant, width, onClick } = props;
+  const { children, mark, selected, title, variant, width, onClick } = props;
   const className = 'PreferencesMenu__Nav';
 
   return (
@@ -21,9 +23,11 @@ export const NavButton = (props: NavButtonProps) => {
         selected && `${className}--selected`,
       ])}
       style={{ width }}
+      title={title}
       onClick={onClick}
     >
       {children}
+      {mark ? <span className={`${className}__Mark`}>{mark}</span> : null}
     </button>
   );
 };

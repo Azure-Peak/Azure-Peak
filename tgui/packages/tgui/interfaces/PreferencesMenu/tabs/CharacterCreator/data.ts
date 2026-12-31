@@ -187,6 +187,7 @@ export type CustomDescriptor = {
   name: string;
   content: string | null; // null means unset
   prefix_display: string | null; // null indicates it is not prefixed
+  article_only: BooleanLike;
 };
 
 export type ExamineData = {

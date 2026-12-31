@@ -5,10 +5,13 @@ import { Box } from 'tgui-core/components';
 import { SubtabAppearance } from './CharacterCreator/subtabs/Appearance';
 import { SubtabClass } from './CharacterCreator/subtabs/Class';
 import { SubtabDescriptors } from './CharacterCreator/subtabs/Descriptors';
+import { SubtabFlavorText } from './CharacterCreator/subtabs/FlavorText';
 import { SubtabIdentity } from './CharacterCreator/subtabs/Identity';
 import { SubtabMarkings } from './CharacterCreator/subtabs/Markings';
 import { SubtabPolitics } from './CharacterCreator/subtabs/Politics';
 import { SubtabVillain } from './CharacterCreator/subtabs/Villains';
+
+const FULL_WIDTH = [Subtab.CLASS, Subtab.FLAVOR_TEXT];
 
 export const CharacterCreator = () => {
   const [subtab, setSubtab] = useSharedState(
@@ -22,7 +25,7 @@ export const CharacterCreator = () => {
       <Box className="PreferencesMenu__Page">
         <CharacterCreatorSubtab subtab={subtab} />
       </Box>
-      {subtab !== Subtab.CLASS ? <PreviewPane /> : null}
+      {!FULL_WIDTH.includes(subtab) ? <PreviewPane /> : null}
     </Box>
   );
 };
@@ -39,6 +42,8 @@ const CharacterCreatorSubtab = (props: { subtab: Subtab }) => {
       return <SubtabMarkings />;
     case Subtab.DESCRIPTORS:
       return <SubtabDescriptors />;
+    case Subtab.FLAVOR_TEXT:
+      return <SubtabFlavorText />;
     case Subtab.CLASS:
       return <SubtabClass />;
     case Subtab.VILLAIN:

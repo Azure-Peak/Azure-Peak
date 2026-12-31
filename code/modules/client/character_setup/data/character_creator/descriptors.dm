@@ -106,6 +106,7 @@
 			"name" = descriptor.name,
 			"content" = custom_entry.content_text,
 			"prefix_display" = prefix_display,
+			"article_only" = (desc_type in article_only_types),
 		))
 
 	return descriptors_custom
