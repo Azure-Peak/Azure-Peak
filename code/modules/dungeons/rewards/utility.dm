@@ -555,6 +555,17 @@
 	eat_effect = /datum/status_effect/buff/snackbuff
 	extra_eat_effect = /datum/status_effect/buff/sweet
 
+/obj/item/reagent_containers/food/snacks/artifact/onigiri_kai
+	name = "Onigiri Kai"
+	desc = "Unlike the original Onigiri. This one is edible."
+	artifact_glow = ARTIFACT_GLOW_SILVER
+	icon = 'modular/Neu_Food/icons/cooked/cooked_rice.dmi'
+	icon_state = "rice"
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_FULL_MEAL)
+	tastes = list("rice" = 1)
+	bitesize = 4
+	eat_effect = /datum/status_effect/buff/mealbuff
+
 /obj/item/flashlight/flare/torch/lantern/artifact
 	name = "undying lamptern"
 	desc = "LET THERE BE LIGHT."
