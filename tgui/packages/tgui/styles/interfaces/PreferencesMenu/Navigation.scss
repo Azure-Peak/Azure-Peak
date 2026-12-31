@@ -1,0 +1,84 @@
+.PreferencesMenu {
+  &__Rail {
+    display: flex;
+    flex: 0 0 124px;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden auto;
+    padding-right: 10px;
+    border-right: 1px solid var(--color-border);
+
+    .PreferencesMenu__Nav--link {
+      font-size: 12px;
+    }
+
+    &__Name {
+      font-size: 18px;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+    }
+
+    &__Group {
+      margin-top: 8px;
+      color: var(--color-label);
+      font-size: 12px;
+      line-height: 1.3;
+    }
+  }
+
+  &__Nav {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    line-height: 1.3;
+    text-align: left;
+    cursor: var(--cursor-pointer);
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &__Mark {
+      position: absolute;
+      left: 100%;
+      padding-left: 2px;
+      color: var(--color-bad);
+    }
+
+    &--tab {
+      position: relative;
+      margin-right: 14px;
+      padding: 2px 0;
+      border-bottom: 2px solid transparent;
+      color: var(--color-label);
+      font-size: 16px;
+    }
+
+    &--rail {
+      padding: 3px 8px;
+    }
+
+    &--link {
+      color: var(--color-label);
+      white-space: nowrap;
+
+      b {
+        color: var(--color-text);
+        font-weight: normal;
+      }
+    }
+
+    &--tab#{&}--selected {
+      border-bottom-color: var(--section-title-color);
+      color: var(--color-text);
+    }
+
+    &--rail#{&}--selected {
+      background: var(--pm-nav-selected);
+      color: var(--pm-nav-selected-text);
+    }
+  }
+}

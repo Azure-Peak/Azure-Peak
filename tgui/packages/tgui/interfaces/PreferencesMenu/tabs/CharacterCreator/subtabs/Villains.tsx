@@ -29,7 +29,12 @@ export const SubtabVillain = () => {
           </Box>
         </Stack.Item>
         <Stack.Item>
-          <BountySettings />
+          <Section title="Other Settings">
+            <Box className="PreferencesMenu__Villain__Wide">
+              <GeneralSettings />
+              <BountySettings />
+            </Box>
+          </Section>
         </Stack.Item>
         <SubtabVillainDownstream />
       </Stack>
@@ -79,37 +84,42 @@ const VillainHeadshot = (props: VillainHeadshotProps) => {
 };
 
 const LichSettings = () => {
-  const { act, data } = useBackendStrict<VillainData>();
+  const { data } = useBackendStrict<VillainData>();
   const {
     lich_headshot_link,
     lich_headshot_artist_credit,
     lich_headshot_artist_link,
-    qsr_pref,
   } = data;
 
   return (
-    <Box className="PreferencesMenu__Villain__Column">
-      <Section title="Lich">
-        <VillainHeadshot
-          action="lich_headshot"
-          name="lich"
-          subtitle="Lich Headshot"
-          tooltip="Overrides your default headshot when you are a lich."
-          link={lich_headshot_link}
-          artistCredit={lich_headshot_artist_credit}
-          artistLink={lich_headshot_artist_link}
-        />
-      </Section>
-      <Section title="Villain Settings">
-        <PrefRow.Choice
-          className="PreferencesMenu__Villain__Wide"
-          label="Quicksilver Resistant"
-          options={['No', 'Yes']}
-          selected={qsr_pref ? 'Yes' : 'No'}
-          onSelected={() => act('qsr_pref')}
-        />
-      </Section>
-    </Box>
+    <Section title="Lich">
+      <VillainHeadshot
+        action="lich_headshot"
+        name="lich"
+        subtitle="Lich Headshot"
+        tooltip="Overrides your default headshot when you are a lich."
+        link={lich_headshot_link}
+        artistCredit={lich_headshot_artist_credit}
+        artistLink={lich_headshot_artist_link}
+      />
+    </Section>
+  );
+};
+
+const GeneralSettings = () => {
+  const { act, data } = useBackendStrict<VillainData>();
+
+  return (
+    <>
+      <Box className="PreferencesMenu__Villain__Subtitle">General</Box>
+      <PrefRow.Choice
+        label="Quicksilver Resistant"
+        tooltip="You're resistant to the effect of quicksilver, preventing poultice from working to cure lycanthropy or vampirism, or protecting you from being turned in the first place."
+        options={['No', 'Yes']}
+        selected={data.qsr_pref ? 'Yes' : 'No'}
+        onSelected={() => act('qsr_pref')}
+      />
+    </>
   );
 };
 
@@ -188,49 +198,49 @@ const BountySettings = () => {
   );
 
   return (
-    <Section title="Bounty Settings">
-      <Box className="PreferencesMenu__Villain__Wide">
-        <PrefRow.Choice
-          label="Use Preset Bounty"
-          options={['Disabled', 'Enabled']}
-          selected={preset_bounty_enabled ? 'Enabled' : 'Disabled'}
-          onSelected={() => act('preset_bounty_toggle')}
-        />
-        {preset_bounty_enabled ? (
-          <>
-            {dropdown(
-              'Bounty Poster',
-              'preset_bounty_poster_key',
-              'bounty_poster',
-              bounty_posters,
-            )}
-            {dropdown(
-              'Crime Severity',
-              'preset_bounty_severity_key',
-              'wretch_severity',
-              wretch_severities,
-            )}
-            {dropdown(
-              'Crime Severity (Bandit)',
-              'preset_bounty_severity_b_key',
-              'bandit_severity',
-              bandit_severities,
-            )}
-            {dropdown(
-              'Crime Severity (Vagabond)',
-              'preset_bounty_severity_v_key',
-              'vagabond_severity',
-              vagabond_severities,
-            )}
-            <PrefRow.Field
-              label="Crime"
-              value={decodeHtmlEntities(preset_bounty_crime || '')}
-              maxLength={constantData?.MAX_NOTE_SIZE}
-              onCommit={(value) => act('preset_bounty_crime', { value })}
-            />
-          </>
-        ) : null}
-      </Box>
-    </Section>
+    <>
+      <Box className="PreferencesMenu__Villain__Subtitle">Bounty</Box>
+
+      <PrefRow.Choice
+        label="Use Preset Bounty"
+        options={['Disabled', 'Enabled']}
+        selected={preset_bounty_enabled ? 'Enabled' : 'Disabled'}
+        onSelected={() => act('preset_bounty_toggle')}
+      />
+      {preset_bounty_enabled ? (
+        <>
+          {dropdown(
+            'Bounty Poster',
+            'preset_bounty_poster_key',
+            'bounty_poster',
+            bounty_posters,
+          )}
+          {dropdown(
+            'Crime Severity',
+            'preset_bounty_severity_key',
+            'wretch_severity',
+            wretch_severities,
+          )}
+          {dropdown(
+            'Crime Severity (Bandit)',
+            'preset_bounty_severity_b_key',
+            'bandit_severity',
+            bandit_severities,
+          )}
+          {dropdown(
+            'Crime Severity (Vagabond)',
+            'preset_bounty_severity_v_key',
+            'vagabond_severity',
+            vagabond_severities,
+          )}
+          <PrefRow.Field
+            label="Crime"
+            value={decodeHtmlEntities(preset_bounty_crime || '')}
+            maxLength={constantData?.MAX_NOTE_SIZE}
+            onCommit={(value) => act('preset_bounty_crime', { value })}
+          />
+        </>
+      ) : null}
+    </>
   );
 };

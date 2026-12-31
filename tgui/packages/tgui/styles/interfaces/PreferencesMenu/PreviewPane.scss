@@ -1,0 +1,21 @@
+.PreferencesMenu {
+  &__PreviewPane {
+    .Dropdown__control {
+      border: 0 !important;
+      background: none !important;
+      color: var(--pm-link) !important;
+
+      &:hover .Dropdown__selected-text {
+        text-decoration: underline;
+      }
+    }
+
+    .Dropdown__selected-text {
+      border: 0;
+    }
+
+    --pm-row-label: 88px;
+    flex: 0 0 216px;
+    overflow: hidden auto;
+  }
+}

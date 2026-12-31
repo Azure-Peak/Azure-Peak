@@ -1,0 +1,206 @@
+.PreferencesMenu {
+  &__Class {
+    &__Header {
+      --pm-row-label: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      color: var(--color-label);
+
+      .PreferencesMenu__Row__Choice {
+        flex: 0 0 112px;
+      }
+
+      > .PreferencesMenu__Row {
+        flex: 0 0 370px;
+      }
+
+      > .Button {
+        margin: 0;
+
+        .Icon {
+          color: var(--color-virtue-light);
+        }
+      }
+    }
+
+    &__Columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: 12px;
+    }
+
+    &__Column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+
+      .Section {
+        margin: 0;
+      }
+    }
+
+    &__Pip {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 7px;
+      border: 1px solid var(--color-border);
+
+      .PreferencesMenu__Politics__List & {
+        width: 11px;
+        height: 11px;
+        border-color: var(--color-text);
+      }
+    }
+
+    &__Entry {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 22px;
+    }
+
+    &__Name {
+      flex: 0 1 auto;
+      overflow: hidden;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-text);
+      font: inherit;
+      line-height: 1.3;
+      text-align: left;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      &--examine:hover {
+        cursor: pointer;
+        text-decoration: underline;
+      }
+
+      &--locked {
+        color: var(--color-label);
+      }
+    }
+
+    &__Gear {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin: 0 0 0 -2px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--color-label);
+      font-size: 12px;
+      line-height: 18px;
+      text-align: center;
+      cursor: var(--cursor-pointer);
+
+      &:hover {
+        color: var(--color-text);
+      }
+
+      &--set,
+      &--set:hover {
+        color: var(--color-virtue-light);
+      }
+    }
+
+    &__Locked {
+      display: flex;
+      flex: none;
+      margin-left: auto;
+      align-items: center;
+      gap: 4px;
+      line-height: 1.3;
+
+      &__Reason {
+        border-bottom: 1px solid currentColor;
+      }
+
+      .Button {
+        height: 18px;
+        margin: 0;
+        padding: 0 4px;
+        line-height: 16px;
+      }
+    }
+
+    &__Priorities {
+      display: grid;
+      flex: none;
+      margin-left: auto;
+      grid-template-columns: 60px repeat(4, 20px);
+      align-items: center;
+    }
+
+    &__Level {
+      padding-right: 6px;
+      color: var(--color-text);
+      line-height: 1.3;
+      text-align: right;
+
+      &--off {
+        color: var(--color-label);
+      }
+    }
+
+    &__Priority {
+      --seal: #8d8474;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: var(--cursor-pointer);
+
+      &::before {
+        content: '';
+        box-sizing: border-box;
+        width: 14px;
+        height: 14px;
+        border: 1px solid var(--color-label);
+        border-radius: 50%;
+      }
+
+      &:hover::before,
+      &:focus-visible::before {
+        border: 2px solid var(--seal);
+      }
+
+      &--selected::before,
+      &--selected:hover::before {
+        width: 16px;
+        height: 16px;
+        border: 1px solid color-mix(in srgb, var(--seal) 55%, black);
+        background: var(--seal);
+        box-shadow:
+          inset 0 0 0 2px var(--seal),
+          inset 0 0 0 3px color-mix(in srgb, var(--seal) 65%, black),
+          inset 1px 2px 2px 2px color-mix(in srgb, var(--seal) 70%, white);
+      }
+
+      &--low {
+        --seal: #b03a2e;
+      }
+
+      &--medium {
+        --seal: #d0a03a;
+      }
+
+      &--high {
+        --seal: #4f8f45;
+      }
+    }
+  }
+}

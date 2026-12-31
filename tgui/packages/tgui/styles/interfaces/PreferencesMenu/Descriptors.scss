@@ -1,0 +1,42 @@
+.PreferencesMenu {
+  &__Descriptors {
+    --pm-row-label: 134px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+
+    .Section {
+      margin: 0;
+    }
+
+    &__Column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    &__Rules {
+      margin: 10px 0 6px;
+      color: var(--color-label);
+      line-height: 1.35;
+    }
+
+    &__Extra {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      align-items: center;
+      gap: 10px;
+
+      + .PreferencesMenu__Descriptors__Extra {
+        margin-top: 6px;
+      }
+    }
+
+    &__Thumbnail {
+      box-sizing: border-box;
+      height: 64px;
+      border: 1px solid var(--color-border);
+    }
+  }
+}

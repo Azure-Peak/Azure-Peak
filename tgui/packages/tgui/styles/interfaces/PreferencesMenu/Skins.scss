@@ -1,0 +1,101 @@
+@use './Mixins' as *;
+
+:root {
+  --pm-row-label: 112px;
+  --pm-panel: rgba(0, 0, 0, 0.25);
+  --pm-groove-dark: rgba(0, 0, 0, 0.5);
+  --pm-groove-light: rgba(255, 255, 255, 0.1);
+  --pm-stripe: rgba(255, 255, 255, 0.04);
+  --pm-engraved: 0 -1px 0 var(--pm-groove-dark), 0 1px 0 var(--pm-groove-light);
+  --pm-tab: #ccc;
+  --pm-nav-selected: var(--button-background-selected);
+  --pm-nav-selected-text: var(--color-white);
+  --pm-strong: var(--color-white);
+  --pm-required: var(--color-yellow);
+  --pm-row-text: var(--color-text);
+  --pm-link: #eda04a;
+  --pm-link-hover: var(--color-white);
+  --pm-warning: var(--color-bad);
+  --pm-cost: var(--color-white);
+  --pm-hint-underline: rgba(255, 255, 255, 0.8);
+  --pm-swatch-border: #fff;
+  --pm-verified: #74cde0;
+  --pm-unverified: #897472;
+  --pm-class-locked: #a59461;
+  --pm-class-banned: #a70202;
+  --pm-class-full: #6d6d6c;
+}
+
+.theme-parchment:root,
+.theme-parchment-vellum:root,
+.theme-parchment-leatherbound:root,
+.theme-parchment-classic-black:root {
+  --pm-tab: var(--p-ink-soft);
+  --pm-nav-selected: var(--p-tab-active-bg);
+  --pm-nav-selected-text: var(--p-ink);
+  --pm-strong: var(--p-ink);
+  --pm-required: var(--p-seal-amber);
+  --pm-cost: var(--p-seal-amber);
+  --pm-hint-underline: var(--p-ink-faint);
+  --pm-swatch-border: var(--p-ink-faint);
+  --pm-verified: var(--p-seal-blue);
+  --pm-unverified: var(--p-ink-faint);
+  --pm-class-locked: var(--p-ink-soft);
+  --pm-class-banned: var(--p-seal-red);
+  --pm-class-full: var(--p-ink-faint);
+
+  @include cs-skin-colors(
+    (
+      'virtue': var(--p-seal-amber),
+      'vice': var(--p-seal-red),
+      'faith': var(--p-seal-amber),
+      'faith-ascendent': var(--p-seal-red),
+      'faith-geneism': var(--p-ink-soft),
+    )
+  );
+}
+
+.theme-parchment:root {
+  --pm-row-text: #2e2010;
+  --pm-link: #8e1712;
+  --pm-link-hover: #120a02;
+  --pm-warning: #6b4200;
+  --pm-panel: rgba(110, 75, 20, 0.1);
+  --pm-groove-dark: rgba(90, 60, 20, 0.45);
+  --pm-groove-light: rgba(255, 250, 230, 0.5);
+  --pm-stripe: rgba(90, 60, 15, 0.09);
+  --pm-engraved: 0 1px 0 var(--pm-groove-light);
+}
+
+.theme-parchment-vellum:root {
+  --pm-row-text: #3a2a14;
+  --pm-link: #a3201a;
+  --pm-link-hover: #120a02;
+  --pm-warning: #7d5200;
+  --pm-panel: #eee0ba;
+  --pm-groove-dark: rgba(110, 80, 30, 0.38);
+  --pm-groove-light: rgba(255, 255, 255, 0.75);
+  --pm-stripe: rgba(110, 75, 20, 0.07);
+  --pm-engraved: 0 1px 0 var(--pm-groove-light);
+}
+
+.theme-parchment-leatherbound:root {
+  --pm-row-text: #c9b88f;
+  --pm-link: #cc8a4a;
+  --pm-link-hover: #efdfb8;
+  --pm-panel: #251d14;
+  --pm-groove-dark: rgba(0, 0, 0, 0.55);
+  --pm-groove-light: rgba(220, 190, 130, 0.13);
+  --pm-stripe: rgba(220, 190, 130, 0.055);
+}
+
+.theme-parchment-classic-black:root {
+  --pm-row-text: #a89391;
+  --pm-link: #bf5750;
+  --pm-link-hover: #eac0b9;
+  --pm-warning: #c2952f;
+  --pm-panel: #130c0c;
+  --pm-groove-dark: #000;
+  --pm-groove-light: rgba(200, 150, 150, 0.26);
+  --pm-stripe: rgba(200, 140, 140, 0.085);
+}

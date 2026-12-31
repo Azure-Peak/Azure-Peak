@@ -51,7 +51,7 @@ export const SubtabIdentity = () => {
           </Stack.Item>
           <SubtabIdentityDownstreamPaneLeft />
         </Stack>
-        <Stack vertical className="PreferencesMenu__SheetRight">
+        <Stack vertical>
           <Stack.Item>
             <SubtabIdentityCardGameplay />
           </Stack.Item>

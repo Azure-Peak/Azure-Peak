@@ -1,0 +1,72 @@
+@use '../../base';
+
+.PreferencesMenu {
+  .Modal {
+    padding: 0;
+    position: relative;
+    border-radius: 16px;
+  }
+
+  &__Popup {
+    &.Section {
+      border-radius: 16px;
+      padding: 0;
+
+      .Input {
+        border-width: 2px;
+      }
+
+      // disable nested section margins
+      .Section {
+        margin: 0;
+      }
+
+      > .Section__title {
+        padding: var(--space-l);
+
+        > .Section__buttons {
+          position: absolute;
+          top: 0;
+          right: 0;
+          bottom: 0;
+
+          width: base.rem(45px);
+        }
+      }
+
+      > .Section__rest > .Section__content {
+        padding: 0;
+      }
+    }
+  }
+
+  &__Popup .Tab--selected {
+    color: var(--pm-nav-selected-text) !important;
+  }
+
+  .PreferencesMenu__Popup__Close {
+    border: none !important;
+    border-radius: 0;
+    background-color: transparent !important;
+    margin-right: 0 !important;
+    padding-top: var(--space-l);
+    height: 100%;
+    width: 100%;
+
+    opacity: 0.5;
+    text-align: center;
+    color: var(--color-text);
+    transition-property: background-color, opacity;
+    transition-duration: var(--transition-time-medium);
+
+    .Button__content {
+      font-size: base.rem(16px);
+    }
+
+    &:hover {
+      opacity: 1;
+      background-color: var(--button-background-danger) !important;
+      transition-duration: 0s;
+    }
+  }
+}

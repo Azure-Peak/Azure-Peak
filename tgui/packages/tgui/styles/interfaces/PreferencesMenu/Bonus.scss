@@ -1,0 +1,53 @@
+.PreferencesMenu {
+  &__Bonus {
+    &__Summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      color: var(--pm-cost);
+      line-height: 1.5;
+    }
+
+    &__List {
+      display: grid;
+      gap: 4px;
+
+      &--columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    &__Option {
+      display: grid;
+      grid-template-columns: 16px minmax(0, 1fr);
+      align-items: center;
+      gap: 0 8px;
+      padding: 5px 8px;
+      border: 1px solid var(--color-border);
+      border-radius: 2px;
+      background: none;
+      color: var(--color-text);
+      font: inherit;
+      line-height: 1.35;
+      text-align: left;
+      cursor: var(--cursor-pointer);
+
+      .PreferencesMenu__Bonus__List:not(.PreferencesMenu__Bonus__List--columns) & {
+        grid-template-columns: 16px minmax(0, 2fr) minmax(0, 5fr);
+      }
+
+      &:hover:not(:disabled) {
+        border-color: var(--color-text);
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: var(--cursor-disabled);
+      }
+
+      &--picked {
+        background: var(--pm-nav-selected);
+        color: var(--pm-nav-selected-text);
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+.PreferencesMenu {
+  // we need this because the default tab text color is too faint
+  --tab-color: var(--pm-tab);
+
+  &__Shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__Header,
+  &__Footer {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: 0 12px;
+  }
+
+  &__Header {
+    height: 40px;
+    gap: 8px;
+    border-bottom: 1px solid var(--color-border);
+
+    .Button {
+      min-width: 5.3em;
+      margin: 0;
+    }
+  }
+
+  &__Footer {
+    height: 30px;
+    gap: 18px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  &__Spacer {
+    flex: 1;
+  }
+
+  &__Main {
+    flex: 1;
+    min-height: 0;
+    padding: 10px 12px;
+  }
+
+  &__Body {
+    display: flex;
+    gap: 12px;
+    height: 100%;
+  }
+}

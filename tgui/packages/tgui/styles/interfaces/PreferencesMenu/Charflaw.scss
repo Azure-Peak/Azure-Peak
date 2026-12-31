@@ -1,0 +1,24 @@
+@use '../../colors';
+
+.PreferencesMenu {
+  // Charflaw coloring
+  &__Charflaw {
+    &__Flipped {
+      .Icon.fas {
+        scale: -1 1;
+      }
+    }
+
+    @each $color-name, $color-value in colors.$color-map {
+      .Icon.fas {
+        margin-left: 1rem;
+      }
+
+      &.ImageButton__color--#{$color-name} {
+        .Icon.fas {
+          color: $color-value;
+        }
+      }
+    }
+  }
+}

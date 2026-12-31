@@ -1,0 +1,50 @@
+.PreferencesMenu {
+  // for LabeledGridList, remove when tgui fixes LabeledList
+  &__LabeledGridList {
+    display: grid;
+    grid-template-columns: min-content 1fr min-content;
+
+    // this is weird like this to be pixel perfect with old LabeledList
+    row-gap: calc(var(--space-s) * 2);
+    column-gap: calc(var(--space-m) * 2);
+
+    align-items: baseline;
+
+    &__Divider {
+      // span all columns
+      grid-column: 1 /4;
+    }
+
+    &__Label {
+      // first column
+      grid-column: 1 / 2;
+    }
+
+    &__Content {
+      &__Center {
+        // second column
+        grid-column: 2 / 3;
+      }
+
+      &__Full {
+        // first & second & third column
+        grid-column: 1 / 4;
+      }
+
+      &__Left {
+        // first & second column
+        grid-column: 1 / 3;
+      }
+
+      &__Right {
+        // second & third column
+        grid-column: 2 / 4;
+      }
+    }
+
+    &__Buttons {
+      // third column
+      grid-column: 3 / 4;
+    }
+  }
+}

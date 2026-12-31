@@ -1,0 +1,33 @@
+.PreferencesMenu {
+  &__Villain {
+    .Section {
+      margin: 0;
+    }
+
+    &__Columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 8px 12px;
+    }
+
+    &__Wide {
+      --pm-row-label: 186px;
+
+      .PreferencesMenu__Row__Choice {
+        flex: 0 0 72px;
+      }
+    }
+
+    &__Subtitle {
+      color: var(--pm-link-hover);
+      font-weight: bold;
+      font-synthesis: weight;
+      line-height: 24px;
+
+      .PreferencesMenu__Row + & {
+        margin-top: 8px;
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+.PreferencesMenu {
+  &__Keybinds {
+    column-count: 2;
+    column-gap: 28px;
+
+    &__Row {
+      display: grid;
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+      padding: 0 6px;
+      break-inside: avoid;
+
+      &:nth-child(even) {
+        background: var(--pm-stripe);
+      }
+
+      .Button {
+        box-sizing: border-box;
+        height: 20px;
+        margin: 0;
+        padding: 0 5px;
+        line-height: 18px;
+        text-align: center;
+      }
+    }
+
+    &__Name {
+      overflow: hidden;
+      padding: 3px 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &__Search.Input {
+      height: 24px;
+      margin-right: 6px;
+      border-width: 1px;
+    }
+  }
+}

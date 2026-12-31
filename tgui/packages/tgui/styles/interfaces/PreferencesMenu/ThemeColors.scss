@@ -1,0 +1,48 @@
+@use 'sass:map';
+@use './Mixins' as *;
+
+$default-colors: (
+  'virtue': #a08357,
+  'vice': #8b0e0e,
+  'faith': #a89424,
+  'faith-ascendent': #a82424,
+  'faith-geneism': #818181,
+);
+
+// These define the cs-colors for each theme supported, add new entries with new
+// tgui themes
+$theme-colors: (
+  'azure_ascendant': (),
+  'azure_default': (
+    'virtue': #5e4d33,
+    'vice': #8d1111,
+    'faith': #8d7c1b,
+  ),
+  'azure_gilbranze': (),
+  'azure_green': (),
+  'azure_lane': (
+    'virtue': #72562c,
+    'vice': #7e1212,
+  ),
+  'azure_lingyue': (),
+  'azure_psydonic': (
+    'virtue': #86683b,
+    'vice': #720c0c,
+    'faith': #978311,
+  ),
+  'azure_purple': (
+    'virtue': #86683b,
+    'vice': #880f0f,
+    'faith': #978311,
+  ),
+);
+
+:root {
+  @include cs-colors($default-colors);
+}
+
+@each $theme, $colors in $theme-colors {
+  .theme-#{$theme}:root {
+    @include cs-colors(map.merge($default-colors, $colors));
+  }
+}

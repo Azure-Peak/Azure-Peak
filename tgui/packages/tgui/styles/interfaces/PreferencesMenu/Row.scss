@@ -1,0 +1,181 @@
+.PreferencesMenu {
+  &__Row {
+    display: grid;
+    grid-template-columns: var(--pm-row-label) minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    min-height: 24px;
+
+    &__Label {
+      color: var(--pm-row-text);
+      line-height: 1.3;
+    }
+
+    &__Value {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 10px;
+      min-width: 0;
+
+      &:last-child {
+        grid-column: 2 / -1;
+      }
+
+      .Dropdown {
+        margin: 0;
+        min-width: 0;
+      }
+
+      .Dropdown__control {
+        height: 20px;
+        border: 0 !important;
+        background: none !important;
+        color: var(--pm-link) !important;
+        line-height: 20px;
+        font-size: inherit;
+
+        &:hover {
+          color: var(--pm-link-hover) !important;
+        }
+
+        &:hover .Dropdown__selected-text {
+          text-decoration: underline;
+        }
+      }
+
+      .Dropdown__selected-text {
+        padding: 0;
+        border: 0;
+      }
+
+      .Slider {
+        min-height: 18px;
+        line-height: 16px;
+      }
+
+      .Input {
+        height: 20px;
+        font: inherit;
+      }
+    }
+
+    &__Extra {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+
+      .Button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 20px !important;
+        margin: 0;
+        padding: 0;
+      }
+
+      .Button:not([style*='background-color']) {
+        border-color: transparent !important;
+        background: none !important;
+        color: var(--pm-link);
+        outline: none;
+
+        &:hover {
+          color: var(--pm-link-hover);
+        }
+      }
+    }
+
+    &__Button {
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--pm-link);
+      font: inherit;
+      line-height: 1.3;
+      text-align: left;
+      cursor: var(--cursor-pointer);
+
+      &:hover {
+        color: var(--pm-link-hover);
+        text-decoration: underline;
+      }
+    }
+
+    &__Choice {
+      flex: 1 1 0;
+      text-underline-offset: 4px;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &--selected {
+        color: var(--pm-link-hover);
+        text-decoration: underline;
+      }
+    }
+
+    &__Pick {
+      overflow: hidden;
+      min-width: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      &--warning {
+        color: var(--pm-warning);
+      }
+    }
+
+    &__Swatch {
+      display: inline-block;
+      flex: none;
+      box-sizing: border-box;
+      width: 28px;
+      height: 14px;
+      border: 1px solid var(--pm-swatch-border);
+      vertical-align: -2px;
+    }
+
+    &__Color {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    &__Entry {
+      overflow: hidden;
+      min-width: 0;
+      color: var(--pm-row-text);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &--unlabeled {
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      .PreferencesMenu__Row__Value:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    &--indented {
+      padding-left: 16px;
+    }
+
+    &.PreferencesMenu__PatronSelection {
+      .PreferencesMenu__Row__Button {
+        color: var(--color-faith-used-light);
+      }
+    }
+
+    &__Field {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+}

@@ -1,0 +1,140 @@
+@use './Mixins' as *;
+
+.PreferencesMenu {
+  &__Button__FillContents {
+    height: 100%;
+
+    .Button__content,
+    .ImageButton__content,
+    .ImageButton__content--text {
+      height: 100%;
+    }
+  }
+
+  &__PatronSelection {
+    --color-faith-used: var(--color-faith);
+    --color-faith-used-light: var(--color-faith-light);
+    --color-faith-used-dark: var(--color-faith-dark);
+    --color-faith-used-fill: var(--color-faith-fill, var(--color-faith-dark));
+    --color-faith-used-fill-hover: var(--color-faith-fill-hover, var(--color-faith));
+
+    &.Ascendents {
+      --color-faith-used: var(--color-faith-ascendent);
+      --color-faith-used-light: var(--color-faith-ascendent-light);
+      --color-faith-used-dark: var(--color-faith-ascendent-dark);
+      --color-faith-used-fill: var(--color-faith-ascendent-fill, var(--color-faith-ascendent-dark));
+      --color-faith-used-fill-hover: var(--color-faith-ascendent-fill-hover, var(--color-faith-ascendent));
+    }
+
+    &.Genesism {
+      --color-faith-used: var(--color-faith-geneism);
+      --color-faith-used-light: var(--color-faith-geneism-light);
+      --color-faith-used-dark: var(--color-faith-geneism-dark);
+      --color-faith-used-fill: var(--color-faith-geneism-fill, var(--color-faith-geneism-dark));
+      --color-faith-used-fill-hover: var(--color-faith-geneism-fill-hover, var(--color-faith-geneism));
+    }
+
+    // Actual Styles
+    color: var(--color-faith-used-light) !important;
+
+    & > .Button {
+      background-color: var(--color-faith-used-fill) !important;
+      border-color: var(--color-faith-used-fill-hover) !important;
+
+      &:hover {
+        background-color: var(--color-faith-used-fill-hover) !important;
+        border-color: var(--color-faith-used-fill-hover) !important;
+      }
+    }
+
+    & .Section__titleText {
+      color: var(--color-faith-used-light) !important;
+    }
+
+    & .Section__content {
+      color: var(--color-text) !important;
+    }
+  }
+
+  &__Section {
+    // Random fix: apparently WV2 thinks Section__content should be focus ringed
+    // It is incorrect and therefore we hide it
+    & .Section__content:focus-visible {
+      outline: none;
+    }
+
+    // General styles/helpers
+    &__NoChildPadding {
+      .Section {
+        margin-top: 0 !important;
+      }
+    }
+
+    // Obey max height
+    &__MaxHeight {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+
+      & > .Section__rest {
+        flex-grow: 1;
+        min-height: 0;
+
+        & > .Section__content {
+          height: 100%;
+        }
+      }
+    }
+
+    // Virtue/Vice colorization
+    &__Virtues {
+      @include colored-section(--color-virtue);
+    }
+
+    &__Vices {
+      @include colored-section(--color-vice);
+    }
+  }
+
+  // general grid class
+  &__Grid {
+    display: grid;
+    gap: 4px 4px;
+
+    // fix a few problematic default styles
+    .Section {
+      margin: 0;
+    }
+
+    .Section__titleText {
+      font-size: 1em !important;
+    }
+
+    .Section:first-child {
+      margin: 0;
+    }
+
+    // used for two-column layouts
+    &.PreferencesMenu__TwoColumn {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 12px;
+    }
+
+    // separate from TwoColumn because other people may wanna fuck with the
+    // markings grid
+    &.PreferencesMenu__Markings {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+    }
+
+    // used for the features popup to make a nice consistent grid
+    // TODO: add option for smaller/more
+    &.PreferencesMenu__FiveColumn__ImageButton {
+      grid-template-columns: 20% 20% 20% 20% 20%;
+
+      .ImageButton {
+        width: min-content;
+      }
+    }
+  }
+}
