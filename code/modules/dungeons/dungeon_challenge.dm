@@ -148,6 +148,7 @@
 	gate_opened = TRUE
 	polling = FALSE
 	dungeon.set_boss_gates_open(TRUE)
+	dungeon.show_boss_intro()
 
 /datum/dungeon_challenge/proc/announce(message)
 	for(var/mob/living/player as anything in dungeon.get_players())

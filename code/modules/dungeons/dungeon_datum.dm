@@ -516,6 +516,8 @@
 	boss_fight_active = TRUE
 	release_boss()
 	INVOKE_ASYNC(src, PROC_REF(scale_boss_fight))
+	if(!challenge)
+		show_boss_intro()
 
 /datum/dungeon/proc/can_challenge()
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active || challenge)
@@ -604,6 +606,7 @@
 	if(challenge?.taken && source == boss_ref?.resolve())
 		challenge_beaten = TRUE
 	drop_boss(source)
+	announce_boss_death(source)
 	if(!length(living_bosses))
 		complete()
 
@@ -619,6 +622,7 @@
 	if(repopulates)
 		reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), reoccupy_delay, TIMER_STOPPABLE)
 	file_report()
+	announce_clear()
 	if(layout)
 		record_clearers()
 		start_looting()

@@ -144,6 +144,53 @@
 		if(!boss || boss == fallen || boss.stat == DEAD)
 			living_bosses -= living_ref
 
+/datum/dungeon/proc/get_boss_title(mob/living/boss)
+	var/title = get_npc_class_name(boss)
+	if(!title)
+		return null
+	var/datum/npc_archetype/archetype = get_npc_part(boss.npc_archetype)
+	if(archetype?.job && findtext(title, "Boss"))
+		title = archetype.job
+	title = splittext(title, " (")[1]
+	return findtext(boss.real_name || boss.name, title) ? null : title
+
+/datum/dungeon/proc/show_boss_intro()
+	var/mob/living/main_boss = boss_ref?.resolve()
+	if(state != DUNGEON_STATE_OCCUPIED || !boss_fight_active || !main_boss || main_boss.stat == DEAD)
+		return
+	var/title = get_boss_title(main_boss)
+	var/list/lines = list(capitalize(main_boss.real_name || main_boss.name))
+	if(title)
+		lines += "<span style='font-size: 50%'>[title]</span>"
+	for(var/datum/weakref/living_ref as anything in living_bosses)
+		var/mob/living/other = living_ref.resolve()
+		if(!other || other == main_boss || other.stat == DEAD)
+			continue
+		title = get_boss_title(other)
+		lines += "<span style='font-size: 40%'>[capitalize(other.real_name || other.name)][title ? ", [title]" : ""]</span>"
+	var/text = lines.Join("<br>")
+	for(var/mob/living/player as anything in get_players())
+		if(!is_boss(player))
+			player.show_area_text(text)
+
+/datum/dungeon/proc/announce_boss_death(mob/living/fallen)
+	var/boss_name = fallen.real_name || fallen.name
+	var/bosses_left = length(living_bosses)
+	tell_players(span_danger("<b>[capitalize(boss_name)] has fallen![bosses_left ? " [bosses_left] [bosses_left == 1 ? "boss remains" : "bosses remain"]." : ""]</b>"))
+	var/list/fighters = list()
+	for(var/mob/living/player as anything in get_players())
+		if(!is_boss(player))
+			fighters += key_name(player)
+	log_game("DUNGEON BOSS: [fallen.key ? key_name(fallen) : boss_name] died in [name] ([threat_region]), [bosses_left] left. Adventurers: [english_list(fighters, nothing_text = "none")].")
+	if(fallen.key)
+		message_admins("[key_name_admin(fallen)] died as a boss of [name] at [ADMIN_COORDJMP(fallen)] ([threat_region]).")
+
+/datum/dungeon/proc/announce_clear()
+	for(var/mob/living/player as anything in get_players())
+		player.show_area_text("DUNGEON CLEARED")
+		if(!layout)
+			to_chat(player, span_boldnotice("[name] has been cleared."))
+
 /datum/dungeon/proc/count_fighters()
 	var/list/fighters = get_players()
 	var/mob/living/boss = boss_ref?.resolve()
