@@ -37,6 +37,7 @@
 		"taur_types" = get_taur_types(),
 		"parchment_skins" = GLOB.parchment_skins,
 		"tgui_themes" = GLOB.tgui_themes,
+		"statbrowser_themes" = GLOB.statbrowser_themes,
 		"virtues" = get_virtues(),
 		"quirks" = get_quirks(),
 		"voicepacks" = get_voicepacks(),

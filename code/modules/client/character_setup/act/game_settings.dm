@@ -28,7 +28,11 @@
 			setTguiStyle(user)
 			return TRUE
 		if("statbrowser_theme")
-			cycle_statbrowser_theme()
+			var/new_theme = params["value"]
+			if(isnull(new_theme))
+				cycle_statbrowser_theme()
+			else if(new_theme in GLOB.statbrowser_themes)
+				statbrowser_theme = new_theme
 			user.client?.apply_statbrowser_theme()
 			return TRUE
 		if("tgui_lock")
@@ -50,8 +54,13 @@
 			windowflashing = !windowflashing
 			return TRUE
 		if("clientfps")
-			var/desiredfps = tgui_input_number(user, "Choose your desired fps. (0 = synced with server tick rate (currently: [world.fps]))", "Client FPS", clientfps, 1000, 0)
+			var/desiredfps
+			if(isnull(params["value"]))
+				desiredfps = tgui_input_number(user, "Choose your desired fps. (0 = synced with server tick rate (currently: [world.fps]))", "Client FPS", clientfps, 1000, 0)
+			else
+				desiredfps = text2num(params["value"])
 			if(!isnull(desiredfps))
+				desiredfps = clamp(round(desiredfps), 0, 1000)
 				clientfps = desiredfps
 				parent.fps = desiredfps
 			return TRUE
