@@ -3172,9 +3172,9 @@
 	icon_state = "limerobes"
 	item_state = "limerobes"
 	flags_inv = null
-	icon = 'icons/clothing/donor_clothes.dmi'
-	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
-	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	icon = 'icons/roguetown/clothing/special/donator.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	sleeved = 'icons/roguetown/clothing/special/donator_sleeves.dmi'
 	sleevetype = "limerobes"
 	color = null
 
