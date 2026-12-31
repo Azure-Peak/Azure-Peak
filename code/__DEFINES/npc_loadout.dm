@@ -24,6 +24,13 @@
 	/datum/patron/inhumen/matthios = 3, \
 )
 
+#define NPC_OTAVAN_PATRONS list( \
+	/datum/patron/old_god = 95, \
+	/datum/patron/divine/undivided = 3, \
+	/datum/patron/divine/ravox = 1, \
+	/datum/patron/divine/astrata = 1, \
+)
+
 #define NPC_MAGE_PATRONS list( \
 	/datum/patron/divine/noc = 40, \
 	/datum/patron/divine/undivided = 30, \

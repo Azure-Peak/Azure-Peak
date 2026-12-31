@@ -22,9 +22,10 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/bog_man_fort/bogmen = 40,
 		/datum/dungeon_faction/skeleton_fort/bog_deadites = 20,
-		/datum/dungeon_faction/highwaymen = 15,
+		/datum/dungeon_faction/highwaymen = 10,
+		/datum/dungeon_faction/rogue_routiers = 10,
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
-		/datum/dungeon_faction/poachers = 15,
+		/datum/dungeon_faction/poachers = 10,
 	)
 
 /datum/dungeon_faction/bog_man_fort/bogmen

@@ -907,6 +907,11 @@
 	detail_color = CLOTHING_RED
 	detail_tag = "_box"
 
+/obj/item/clothing/cloak/tabard/stabard/otavan
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
+	detail_tag = "_quad"
+
 /obj/item/clothing/cloak/tabard/stabard/dungeon
 	color = CLOTHING_BLACK
 
@@ -953,6 +958,11 @@
 
 /obj/item/clothing/cloak/tabard/stabard/surcoat/councillor
 	color = "#2d2d2d"
+
+/obj/item/clothing/cloak/tabard/stabard/surcoat/otavan
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
+	detail_tag = "_quad"
 
 /obj/item/clothing/cloak/tabard/stabard/surcoat/short
 	name = "short jupon"
@@ -1445,6 +1455,9 @@
 
 /obj/item/clothing/cloak/half/orange
 	color = CLOTHING_ORANGE
+
+/obj/item/clothing/cloak/half/otavan
+	color = CLOTHING_OTAVAN_BLUE
 
 /obj/item/clothing/cloak/half/rider
 	name = "rider cloak"
@@ -1991,6 +2004,10 @@
 /obj/item/clothing/cloak/cotehardie/mageblue
 	color = CLOTHING_MAGE_BLUE
 
+/obj/item/clothing/cloak/cotehardie/otavan
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
+
 /obj/item/clothing/cloak/banneret
 	name = "knight banneret's cape"
 	desc = "A cape with a gold embroidered heraldry of Azure."
@@ -2095,6 +2112,11 @@
 	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_CLOAK
 	allowed_race = NON_DWARVEN_RACE_TYPES
 	inhand_mod = FALSE
+
+/obj/item/clothing/cloak/half/duelcape/otavan
+	desc = "A duelist cape, dyed in the typical color of the Otavan routiers."
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
 
 /obj/item/clothing/cloak/half/duelcape/Initialize(mapload)
 	. = ..()

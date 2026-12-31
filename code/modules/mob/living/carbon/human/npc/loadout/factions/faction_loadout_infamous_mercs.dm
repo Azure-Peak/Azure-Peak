@@ -707,6 +707,7 @@
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/otava
 	body = /datum/npc_body/northern_commoner/outlaw/routier
+	patron = NPC_OTAVAN_PATRONS
 	stat_modifiers = list("constitution" = 4, "willpower" = 2, "strength" = 2, "perception" = 1, "speed" = -1)
 	armor_training = ARMOR_CLASS_HEAVY
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -765,7 +766,8 @@
 	)
 
 /datum/npc_body/northern_commoner/outlaw/routier
-	voice = /datum/npc_voice/bandit
+	voice = /datum/npc_voice/bandit/otavan
+	languages = list(/datum/language/otavan)
 	voicepacks = list(list(/datum/voicepack/male/knight, /datum/voicepack/female/warrior))
 	excluded_species = list(RACES_SMALL /datum/species/goblinp)
 
@@ -775,7 +777,9 @@
 
 /datum/npc_loadout/armor/heavy/routier
 	head = /obj/item/clothing/head/roguetown/helmet/otavan
+	head_aesthetic = /obj/item/clothing/head/roguetown/decoration/greatplume/otavan
 	neck = /obj/item/clothing/neck/roguetown/fencerguard
+	cloak = /obj/item/clothing/cloak/half/otavan
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/otavan
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/otavan
 	gloves = /obj/item/clothing/gloves/roguetown/plate

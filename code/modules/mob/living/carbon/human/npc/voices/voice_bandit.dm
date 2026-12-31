@@ -194,3 +194,6 @@
 
 /datum/npc_voice/bandit/grenzelhoftian
 	language = ",g"
+
+/datum/npc_voice/bandit/otavan
+	language = ",v"

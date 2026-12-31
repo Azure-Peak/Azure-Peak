@@ -10,6 +10,7 @@
 #define QUEST_FACTION_ROGUE_RUMA "rogue_ruma"
 #define QUEST_FACTION_ROGUE_AAVNIC "rogue_aavnic"
 #define QUEST_FACTION_ROGUE_GRENZELHOFTIAN "rogue_grenzelhoftian"
+#define QUEST_FACTION_ROGUE_ROUTIER "rogue_routier"
 #define QUEST_FACTION_POACHER "poacher"
 #define QUEST_FACTION_PEASANT_REBEL "peasant_rebel"
 #define QUEST_FACTION_FREEBOOTER "freebooter"

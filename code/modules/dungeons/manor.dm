@@ -13,7 +13,8 @@
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/manor/fallen_duke = 40,
-		/datum/dungeon_faction/deserters = 30,
+		/datum/dungeon_faction/deserters = 20,
+		/datum/dungeon_faction/rogue_routiers = 10,
 		/datum/dungeon_faction/peasant_rebels = 15,
 		/datum/dungeon_faction/rogue_grenzelhoftian = 15,
 	)

@@ -665,6 +665,51 @@
 		/obj/item/rogueweapon/mace/steel/holyseemace/artifact = 1,
 	)
 
+/datum/dungeon_faction/rogue_routiers
+	name = "rogue Routiers"
+	faction_id = QUEST_FACTION_ROGUE_ROUTIER
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/routier = 1,
+		/mob/living/carbon/human/species/human/northern/routier/mace = 1,
+		/mob/living/carbon/human/species/human/northern/routier/flail = 1,
+		/mob/living/carbon/human/species/human/northern/routier/lancer = 1,
+		/mob/living/carbon/human/species/human/northern/routier/longsword = 1,
+		/mob/living/carbon/human/species/human/northern/routier/stretcher = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/routier/longsword/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_routier = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/guisarmier = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/sergeant = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_routier/levy = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_routier/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_routier = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/guisarmier = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/sergeant = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/crossbowman = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_routier/elite = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/estoc/artifact = 1,
+		/obj/item/rogueweapon/sword/long/artifact = 1,
+		/obj/item/rogueweapon/flail/sflail/artifact = 1,
+		/obj/item/rogueweapon/halberd/artifact = 1,
+		/obj/item/rogueweapon/shield/tower/metal/artifact = 1,
+	)
+
 /datum/dungeon_faction/poachers
 	name = "Azurian poachers"
 	faction_id = QUEST_FACTION_POACHER
