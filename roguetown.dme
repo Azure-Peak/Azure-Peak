@@ -855,6 +855,7 @@
 #include "code\datums\components\igniter.dm"
 #include "code\datums\components\inventory_manager.dm"
 #include "code\datums\components\item_on_drop.dm"
+#include "code\datums\components\item_spell.dm"
 #include "code\datums\components\jousting.dm"
 #include "code\datums\components\kit_owner.dm"
 #include "code\datums\components\knockback.dm"
