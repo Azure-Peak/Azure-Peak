@@ -1,5 +1,11 @@
 @use './PreferencesMenu/Mixins' as *;
 
+@mixin main-choice {
+  outline: 1px solid var(--pm-link);
+  outline-offset: 1px;
+  color: var(--pm-link) !important;
+}
+
 .Prompt {
   display: flex;
   flex-direction: column;
@@ -65,9 +71,7 @@
 
     .Button--selected:not(.Button--color--transparent) {
       @include raised;
-      outline: 1px solid var(--pm-link);
-      outline-offset: 1px;
-      color: var(--pm-link) !important;
+      @include main-choice;
     }
   }
 
@@ -119,6 +123,14 @@
       filter: brightness(1.1);
     }
   }
+
+  .input-button__submit:not(.Button--disabled) {
+    @include main-choice;
+  }
+}
+
+.Window:has(.Parchment.Prompt) .Window__rest {
+  background: var(--pm-face-bottom) !important;
 }
 
 .Window:has(.Prompt) .AlertModal__LoaderProgress {
