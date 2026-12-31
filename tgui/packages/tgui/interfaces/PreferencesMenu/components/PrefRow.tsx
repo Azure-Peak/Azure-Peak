@@ -1,3 +1,4 @@
+import type { Color } from 'pm/data';
 import {
   type ComponentProps,
   type PropsWithChildren,
@@ -14,6 +15,7 @@ import {
   Input,
 } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
+import { ensureColorHash } from './ColorButton';
 import { LabeledListLikeTooltip } from './LabeledListLikeTooltip';
 
 const SEARCH_THRESHOLD = 10;
@@ -111,11 +113,16 @@ const Choice = (props: ChoiceProps) => {
 type DropdownProps = RowProps &
   Pick<
     ComponentProps<typeof CoreDropdown>,
-    'options' | 'onSelected' | 'placeholder'
+    'options' | 'onSelected' | 'placeholder' | 'displayText'
   > & { selected: string | null };
 
 const Dropdown = (props: DropdownProps) => {
-  const { options, selected, onSelected, placeholder, ...row } = props;
+  const { options, selected, onSelected, placeholder, displayText, ...row } =
+    props;
+  const searchable = options.every(
+    (option) =>
+      typeof option === 'string' || typeof option.displayText === 'string',
+  );
 
   return (
     <PrefRow {...row}>
@@ -125,8 +132,8 @@ const Dropdown = (props: DropdownProps) => {
         selected={selected}
         onSelected={onSelected}
         placeholder={placeholder}
-        displayText={selected}
-        searchInput={options.length > SEARCH_THRESHOLD}
+        displayText={displayText ?? selected}
+        searchInput={searchable && options.length > SEARCH_THRESHOLD}
       />
     </PrefRow>
   );
@@ -212,6 +219,32 @@ const Entry = (props: EntryProps) => {
   );
 };
 
+type ColorRowProps = RowProps & {
+  color: Color;
+  onClick: () => void;
+};
+
+const ColorRow = (props: ColorRowProps) => {
+  const { color, onClick, ...row } = props;
+  const hex = ensureColorHash(color);
+
+  return (
+    <PrefRow {...row}>
+      <ValueButton className="PreferencesMenu__Row__Color" onClick={onClick}>
+        <ColorSwatch color={color} />
+        {hex}
+      </ValueButton>
+    </PrefRow>
+  );
+};
+
+export const ColorSwatch = (props: { color: Color }) => (
+  <span
+    className="PreferencesMenu__Row__Swatch"
+    style={{ backgroundColor: ensureColorHash(props.color) }}
+  />
+);
+
 type FieldProps = RowProps & {
   value: string | null;
   maxLength?: number;
@@ -268,4 +301,5 @@ PrefRow.Dropdown = Dropdown;
 PrefRow.Slider = Slider;
 PrefRow.Pick = PickRow;
 PrefRow.Entry = Entry;
+PrefRow.Color = ColorRow;
 PrefRow.Field = Field;

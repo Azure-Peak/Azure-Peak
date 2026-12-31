@@ -1,11 +1,14 @@
-import { ColorButton, ensureColorHash, LabeledGridList } from 'pm/components';
+import { PrefRow } from 'pm/components';
 import type {
   Customizer,
   CustomizerChoice,
 } from 'pm/tabs/CharacterCreator/data';
-import { useBackendStrict } from 'tgui/backend';
-import { Button, Stack } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
+import {
+  FeatureDropdown,
+  FeatureExtraColor,
+  useCustomizerAct,
+} from '../FeatureRows';
 
 export interface HairCustomizer extends CustomizerChoice {
   allow_hair_color: BooleanLike;
@@ -18,8 +21,7 @@ export interface HairCustomizer extends CustomizerChoice {
 
 export const FeatureChoiceHair = (props: { customizer: Customizer }) => {
   const { customizer } = props;
-  const { act } = useBackendStrict();
-  const { choices } = customizer;
+  const customizerAct = useCustomizerAct(customizer);
   const {
     allow_hair_color,
     hair_color,
@@ -27,7 +29,7 @@ export const FeatureChoiceHair = (props: { customizer: Customizer }) => {
     dye_color,
     natgrad,
     dyegrad,
-  } = choices as HairCustomizer;
+  } = customizer.choices as HairCustomizer;
 
   if (!allow_hair_color) {
     return null;
@@ -35,90 +37,45 @@ export const FeatureChoiceHair = (props: { customizer: Customizer }) => {
 
   return (
     <>
-      <Stack.Item>
-        <LabeledGridList>
-          <LabeledGridList.Item label="Hair Color" verticalAlign="middle">
-            <ColorButton
-              backgroundColor={hair_color}
-              tooltip={ensureColorHash(hair_color)}
-              onClick={() =>
-                act('change_customizer', {
-                  customizer: customizer.type,
-                  customizer_task: 'hair_color',
-                })
-              }
+      <PrefRow.Color
+        label="Hair Color"
+        color={hair_color}
+        onClick={() => customizerAct('hair_color')}
+      />
+      {natgrad !== null ? (
+        <FeatureDropdown
+          customizer={customizer}
+          label="Natural Gradient"
+          task="natural_gradient"
+          options="gradient"
+          selected={natgrad}
+          extra={
+            <FeatureExtraColor
+              customizer={customizer}
+              task="natural_gradient_color"
+              color={natural_color}
+              hidden={natgrad === 'None'}
             />
-          </LabeledGridList.Item>
-        </LabeledGridList>
-      </Stack.Item>
-      <Stack.Item style={{ borderBottom: '2px solid var(--color-border)' }}>
-        Natural Gradient
-      </Stack.Item>
-      <Stack.Item>
-        <Stack align="center">
-          <Stack.Item grow>
-            <Button
-              fluid
-              onClick={() =>
-                act('change_customizer', {
-                  customizer: customizer.type,
-                  customizer_task: 'natural_gradient',
-                })
-              }
-            >
-              {natgrad}
-            </Button>
-          </Stack.Item>
-          {natgrad !== null && natgrad !== 'None' ? (
-            <Stack.Item>
-              <ColorButton
-                backgroundColor={natural_color}
-                tooltip={ensureColorHash(natural_color)}
-                onClick={() =>
-                  act('change_customizer', {
-                    customizer: customizer.type,
-                    customizer_task: 'natural_gradient_color',
-                  })
-                }
-              />
-            </Stack.Item>
-          ) : null}
-        </Stack>
-      </Stack.Item>
-      <Stack.Item style={{ borderBottom: '2px solid var(--color-border)' }}>
-        Dye Gradient
-      </Stack.Item>
-      <Stack.Item>
-        <Stack align="center">
-          <Stack.Item grow>
-            <Button
-              fluid
-              onClick={() =>
-                act('change_customizer', {
-                  customizer: customizer.type,
-                  customizer_task: 'dye_gradient',
-                })
-              }
-            >
-              {dyegrad}
-            </Button>
-          </Stack.Item>
-          {dyegrad !== null && dyegrad !== 'None' ? (
-            <Stack.Item>
-              <ColorButton
-                backgroundColor={dye_color}
-                tooltip={ensureColorHash(dye_color)}
-                onClick={() =>
-                  act('change_customizer', {
-                    customizer: customizer.type,
-                    customizer_task: 'dye_gradient_color',
-                  })
-                }
-              />
-            </Stack.Item>
-          ) : null}
-        </Stack>
-      </Stack.Item>
+          }
+        />
+      ) : null}
+      {dyegrad !== null ? (
+        <FeatureDropdown
+          customizer={customizer}
+          label="Dye Gradient"
+          task="dye_gradient"
+          options="gradient"
+          selected={dyegrad}
+          extra={
+            <FeatureExtraColor
+              customizer={customizer}
+              task="dye_gradient_color"
+              color={dye_color}
+              hidden={dyegrad === 'None'}
+            />
+          }
+        />
+      ) : null}
     </>
   );
 };

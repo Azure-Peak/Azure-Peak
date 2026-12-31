@@ -6,6 +6,7 @@ import { SubtabAppearance } from './CharacterCreator/subtabs/Appearance';
 import { SubtabClass } from './CharacterCreator/subtabs/Class';
 import { SubtabDescriptors } from './CharacterCreator/subtabs/Descriptors';
 import { SubtabIdentity } from './CharacterCreator/subtabs/Identity';
+import { SubtabMarkings } from './CharacterCreator/subtabs/Markings';
 import { SubtabPolitics } from './CharacterCreator/subtabs/Politics';
 import { SubtabVillain } from './CharacterCreator/subtabs/Villains';
 
@@ -34,6 +35,8 @@ const CharacterCreatorSubtab = (props: { subtab: Subtab }) => {
       return <SubtabIdentity />;
     case Subtab.APPEARANCE:
       return <SubtabAppearance />;
+    case Subtab.MARKINGS:
+      return <SubtabMarkings />;
     case Subtab.DESCRIPTORS:
       return <SubtabDescriptors />;
     case Subtab.CLASS:

@@ -1,11 +1,10 @@
-import { LabeledGridList } from 'pm/components';
+import { PrefRow } from 'pm/components';
 import type {
   Customizer,
   CustomizerChoice,
 } from 'pm/tabs/CharacterCreator/data';
-import { useBackendStrict } from 'tgui/backend';
-import { Button, Stack } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
+import { FeatureDropdown, useCustomizerAct } from '../FeatureRows';
 
 export interface TesticleCustomizer extends CustomizerChoice {
   can_customize_size: BooleanLike;
@@ -15,43 +14,27 @@ export interface TesticleCustomizer extends CustomizerChoice {
 
 export const FeatureChoiceTesticles = (props: { customizer: Customizer }) => {
   const { customizer } = props;
-  const { act } = useBackendStrict();
-  const { choices } = customizer;
+  const customizerAct = useCustomizerAct(customizer);
   const { can_customize_size, ball_size, virile } =
-    choices as TesticleCustomizer;
+    customizer.choices as TesticleCustomizer;
 
   return (
-    <Stack.Item>
-      <LabeledGridList>
-        {can_customize_size ? (
-          <LabeledGridList.Item label="Ball Size">
-            <Button
-              fluid
-              onClick={() =>
-                act('change_customizer', {
-                  customizer: customizer.type,
-                  customizer_task: 'ball_size',
-                })
-              }
-            >
-              {ball_size}
-            </Button>
-          </LabeledGridList.Item>
-        ) : null}
-        <LabeledGridList.Item label="Virile">
-          <Button
-            fluid
-            onClick={() =>
-              act('change_customizer', {
-                customizer: customizer.type,
-                customizer_task: 'virile',
-              })
-            }
-          >
-            {virile ? 'Virile' : 'Sterile'}
-          </Button>
-        </LabeledGridList.Item>
-      </LabeledGridList>
-    </Stack.Item>
+    <>
+      {can_customize_size ? (
+        <FeatureDropdown
+          customizer={customizer}
+          label="Ball Size"
+          task="ball_size"
+          options="ball_size"
+          selected={ball_size}
+        />
+      ) : null}
+      <PrefRow.Choice
+        label="Virile"
+        options={['Sterile', 'Virile']}
+        selected={virile ? 'Virile' : 'Sterile'}
+        onSelected={() => customizerAct('virile')}
+      />
+    </>
   );
 };

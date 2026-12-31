@@ -1,8 +1,8 @@
+import { PrefRow } from 'pm/components';
 import type { Customizer } from 'pm/tabs/CharacterCreator/data';
-import { useBackendStrict } from 'tgui/backend';
-import { Button, Stack } from 'tgui-core/components';
+import { Button } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
-
+import { useCustomizerAct } from '../FeatureRows';
 import { FeatureChoiceHair, type HairCustomizer } from './FeatureChoiceHair';
 
 export interface HairHeadCustomizer extends HairCustomizer {
@@ -11,9 +11,9 @@ export interface HairHeadCustomizer extends HairCustomizer {
 
 export const FeatureChoiceHairHead = (props: { customizer: Customizer }) => {
   const { customizer } = props;
-  const { act } = useBackendStrict();
-  const { choices } = customizer;
-  const { allow_hair_color, has_custom_hair } = choices as HairHeadCustomizer;
+  const customizerAct = useCustomizerAct(customizer);
+  const { allow_hair_color, has_custom_hair } =
+    customizer.choices as HairHeadCustomizer;
 
   if (!allow_hair_color) {
     // currently this just also renders null but we want to make sure that
@@ -25,36 +25,19 @@ export const FeatureChoiceHairHead = (props: { customizer: Customizer }) => {
     <>
       {/* a little unusual but this is valid */}
       <FeatureChoiceHair {...props} />
-      <Stack.Item>
-        <Stack>
-          <Stack.Item grow>
-            <Button
-              fluid
-              onClick={() =>
-                act('change_customizer', {
-                  customizer: customizer.type,
-                  customizer_task: 'custom_hair_editor',
-                })
-              }
-            >
-              Customize Hair
-            </Button>
-          </Stack.Item>
-          <Stack.Item>
-            <Button
-              disabled={!has_custom_hair}
-              onClick={() =>
-                act('change_customizer', {
-                  customizer: customizer.type,
-                  customizer_task: 'custom_hair_clear',
-                })
-              }
-            >
-              Clear
-            </Button>
-          </Stack.Item>
-        </Stack>
-      </Stack.Item>
+      <PrefRow.Pick
+        label="Custom Hair"
+        value="Customize Hair"
+        onClick={() => customizerAct('custom_hair_editor')}
+        extra={
+          <Button
+            icon="times"
+            tooltip="Clear"
+            disabled={!has_custom_hair}
+            onClick={() => customizerAct('custom_hair_clear')}
+          />
+        }
+      />
     </>
   );
 };

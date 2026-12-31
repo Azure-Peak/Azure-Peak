@@ -18,6 +18,8 @@
 		"available_skin_tones" = get_valid_skin_tones(),
 		"skin_tone" = skin_tone,
 		"body_size" = (features["body_size"] * 100),
+		"min_body_size" = BODY_SIZE_MIN * 100,
+		"max_body_size" = BODY_SIZE_MAX * 100,
 
 		"update_mutant_colors" = update_mutant_colors,
 		"use_mutcolor" = (MUTCOLORS in pref_species.species_traits) || (MUTCOLORS_PARTSONLY in pref_species.species_traits),

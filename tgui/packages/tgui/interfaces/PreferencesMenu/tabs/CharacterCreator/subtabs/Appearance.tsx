@@ -1,23 +1,14 @@
 import {
-  CollapsibleShared,
   ColorButton,
+  ColorSwatch,
   ensureColorHash,
-  LabeledGridList,
+  PrefRow,
 } from 'pm/components';
 import { SubtabAppearanceDownstream } from 'pm/downstream/tabs/CharacterCreator/subtabs/Appearance';
 import { usePopupId } from 'pm/popups';
-import { ReactSortable } from 'react-sortablejs';
 import { useBackendStrict } from 'tgui/backend';
-import {
-  Box,
-  Button,
-  Dropdown,
-  Icon,
-  Section,
-  Stack,
-  Tooltip,
-} from 'tgui-core/components';
-import type { AppearanceData, Marking } from '../data';
+import { Box, Button, Section, Stack } from 'tgui-core/components';
+import type { AppearanceData, Customizer } from '../data';
 import { FeatureChoice } from './Appearance/FeatureChoice';
 
 export const SubtabAppearance = () => {
@@ -27,24 +18,13 @@ export const SubtabAppearance = () => {
       scrollable
       className="PreferencesMenu__Section__NoChildPadding"
     >
-      <Stack vertical>
-        {Object.entries(TABS).map(([name, { Content, icon }]) => (
-          <Stack.Item key={name}>
-            <CollapsibleShared
-              stateKey={`charactercreator-appearance-collapsible-${name}`}
-              title={
-                <Stack inlineFlex>
-                  <Stack.Item width={1} textAlign="center">
-                    <Icon name={icon} />
-                  </Stack.Item>
-                  <Stack.Item>{name}</Stack.Item>
-                </Stack>
-              }
-            >
-              <Content />
-            </CollapsibleShared>
-          </Stack.Item>
-        ))}
+      <Stack vertical className="PreferencesMenu__Appearance">
+        <Stack.Item>
+          <SubtabAppearanceCardBody />
+        </Stack.Item>
+        <Stack.Item>
+          <SubtabAppearanceCardFeatures />
+        </Stack.Item>
         <SubtabAppearanceDownstream />
       </Stack>
     </Section>
@@ -56,12 +36,11 @@ const SubtabAppearanceCardBody = () => {
   const {
     allowed_taur_types,
     body_size,
-    body_type,
-    body_type_options,
+    max_body_size,
     mcolor,
     mcolor2,
     mcolor3,
-    skin_tone_wording,
+    min_body_size,
     taur_color,
     taur_name,
     update_mutant_colors,
@@ -71,373 +50,180 @@ const SubtabAppearanceCardBody = () => {
   const [, setPopupId] = usePopupId();
 
   return (
-    <Section>
-      <LabeledGridList>
-        <LabeledGridList.Item label="Body Type">
-          {Object.keys(body_type_options).length ? (
-            <BodyTypeSelection
-              options={body_type_options}
-              value={body_type}
-            />
-          ) : (
-            <Button fluid onClick={() => act('bodytype')}>
-              Other
-            </Button>
-          )}
-        </LabeledGridList.Item>
-        {use_skintones ? (
-          <LabeledGridList.Item label={skin_tone_wording}>
-            <SkinToneSelection />
-          </LabeledGridList.Item>
-        ) : null}
-        <LabeledGridList.Item label="Update Features on change">
-          <Button.Checkbox
-            fluid
-            checked={update_mutant_colors}
-            selected={update_mutant_colors}
-            onClick={() => act('update_mutant_colors')}
-          >
-            {update_mutant_colors
-              ? 'Features/Markings will be reset to mutant color on change.'
-              : 'Features/Markings will NOT be reset on change.'}
-          </Button.Checkbox>
-        </LabeledGridList.Item>
-        {use_mutcolor ? (
-          <>
-            <LabeledGridList.Item
-              label="Mutant Color #1"
-              verticalAlign="middle"
-            >
-              <ColorButton
-                backgroundColor={mcolor}
-                tooltip={ensureColorHash(mcolor)}
-                onClick={() => act('mutant_color')}
-              />
-            </LabeledGridList.Item>
-            <LabeledGridList.Item
-              label="Mutant Color #2"
-              verticalAlign="middle"
-            >
-              <ColorButton
-                backgroundColor={mcolor2}
-                tooltip={ensureColorHash(mcolor2)}
-                onClick={() => act('mutant_color2')}
-              />
-            </LabeledGridList.Item>
-            <LabeledGridList.Item
-              label="Mutant Color #3"
-              verticalAlign="middle"
-            >
-              <ColorButton
-                backgroundColor={mcolor3}
-                tooltip={ensureColorHash(mcolor3)}
-                onClick={() => act('mutant_color3')}
-              />
-            </LabeledGridList.Item>
-          </>
-        ) : null}
-        <LabeledGridList.Item label="Sprite Scale">
-          <Button onClick={() => act('body_size')}>{body_size}%</Button>
-        </LabeledGridList.Item>
-        {allowed_taur_types.length ? (
-          <LabeledGridList.Item label="Taur Body Type">
-            <Stack>
-              <Stack.Item grow>
-                <Button
-                  fluid
-                  icon="bars"
-                  onClick={() => setPopupId('TaurType')}
-                >
-                  {taur_name || 'None'}
-                </Button>
-              </Stack.Item>
-              <Stack.Item>
+    <Section title="Body">
+      <Box className="PreferencesMenu__Appearance__Body">
+        <div>
+          <BodyTypeSelection />
+          {use_skintones ? <SkinToneSelection /> : null}
+          <PrefRow.Slider
+            label="Sprite Scale"
+            tooltip="Warning: May make your character look distorted"
+            minValue={min_body_size}
+            maxValue={max_body_size}
+            value={body_size}
+            step={1}
+            format={(v) => `${Math.round(v)}%`}
+            onChange={(e, value) => act('body_size', { value })}
+          />
+          {allowed_taur_types.length ? (
+            <PrefRow.Pick
+              label="Taur Body Type"
+              value={taur_name || 'None'}
+              onClick={() => setPopupId('TaurType')}
+              extra={
                 <ColorButton
                   backgroundColor={taur_color}
                   tooltip={`Taur Color: ${ensureColorHash(taur_color)}`}
                   onClick={() => act('taur_color')}
                 />
-              </Stack.Item>
-            </Stack>
-          </LabeledGridList.Item>
-        ) : null}
-      </LabeledGridList>
-    </Section>
-  );
-};
-
-const BodyTypeSelection = ({
-  options,
-  value,
-}: {
-  options: Record<string, string>;
-  value: string;
-}) => {
-  const { act } = useBackendStrict<AppearanceData>();
-
-  const dropdownOptions = Object.entries(options).map(([k, v]) => ({
-    displayText: v,
-    value: k,
-  }));
-
-  return (
-    <Box fontSize={1.2}>
-      <Dropdown
-        displayText={options[value]}
-        selected={value}
-        options={dropdownOptions}
-        onSelected={(val) => {
-          act('bodytype', { body_type: val });
-        }}
-      />
-    </Box>
-  );
-};
-
-const SkinToneSelection = () => {
-  const { act, data } = useBackendStrict<AppearanceData>();
-  const { available_skin_tones, skin_tone } = data;
-
-  const options = Object.entries(available_skin_tones).map(([k, v]) => {
-    const color = ensureColorHash(v);
-    return {
-      displayText: (
-        <Stack>
-          <Stack.Item grow>{k}</Stack.Item>
-          <Tooltip content={color}>
-            <Stack.Item
-              style={{
-                border: '1px solid var(--pm-swatch-border)',
-                outline: '1px solid var(--color-border)',
-                backgroundColor: color,
-                color,
-              }}
-              width={4}
-            >
-              <Icon name="square" />
-            </Stack.Item>
-          </Tooltip>
-        </Stack>
-      ),
-      value: k,
-      // we just use this to find our selected option, otherwise we don't care
-      extra: v,
-    };
-  });
-
-  const selected = options.find((v) => v.extra === skin_tone);
-
-  return (
-    <Box fontSize={1.2}>
-      <Dropdown
-        displayText={selected?.value}
-        selected={selected?.value}
-        options={options}
-        onSelected={(val) => {
-          act('set_skin_tone', { skin_tone: val });
-        }}
-      />
-    </Box>
-  );
-};
-
-const SubtabAppearanceCardFeatures = () => {
-  const { act, data } = useBackendStrict<AppearanceData>();
-  const { customizers } = data;
-
-  return (
-    <Section>
-      <Box className="PreferencesMenu__Grid PreferencesMenu__Features">
-        {customizers.map((c) => (
-          <Section
-            key={c.name}
-            title={c.name}
-            buttons={
-              <Button.Checkbox
-                inline
-                checked={!c.disabled}
-                selected={!c.disabled}
-                style={
-                  c.allows_disabling
-                    ? undefined
-                    : {
-                        visibility: 'hidden',
-                      }
-                }
-                onClick={() =>
-                  act('change_customizer', {
-                    customizer: c.type,
-                    customizer_task: 'toggle_missing',
-                  })
-                }
+              }
+            />
+          ) : null}
+        </div>
+        <div>
+          {use_mutcolor ? (
+            <>
+              <PrefRow.Color
+                label="Mutant Color #1"
+                color={mcolor}
+                onClick={() => act('mutant_color')}
               />
+              <PrefRow.Color
+                label="Mutant Color #2"
+                color={mcolor2}
+                onClick={() => act('mutant_color2')}
+              />
+              <PrefRow.Color
+                label="Mutant Color #3"
+                color={mcolor3}
+                onClick={() => act('mutant_color3')}
+              />
+            </>
+          ) : null}
+          <PrefRow.Choice
+            label="Update Features"
+            tooltip={
+              <>
+                <Box>
+                  Yes: Features/Markings will be reset to mutant color on
+                  change.
+                </Box>
+                <Box>No: Features/Markings will NOT be reset on change.</Box>
+              </>
             }
-          >
-            {c.disabled ? (
-              <Box>Disabled</Box>
-            ) : (
-              <FeatureChoice customizer={c} />
-            )}
-          </Section>
-        ))}
+            options={['No', 'Yes']}
+            selected={update_mutant_colors ? 'Yes' : 'No'}
+            onSelected={() => act('update_mutant_colors')}
+          />
+        </div>
       </Box>
     </Section>
   );
 };
 
-// Markings
-const SubtabAppearanceCardMarkings = () => {
+const BodyTypeSelection = () => {
   const { act, data } = useBackendStrict<AppearanceData>();
-  const { marking_zones } = data;
-  const [, setPopupId] = usePopupId();
+  const { body_type, body_type_options } = data;
+  const options = Object.entries(body_type_options);
+
+  if (!options.length) {
+    return (
+      <PrefRow label="Body Type">
+        <Button onClick={() => act('bodytype')}>Other</Button>
+      </PrefRow>
+    );
+  }
 
   return (
-    <Section>
-      <Stack vertical>
-        <Stack.Item>
-          <Stack justify="right">
-            <Stack.Item>
-              <Button onClick={() => act('marking_use_preset')}>Presets</Button>
-            </Stack.Item>
-            <Stack.Item>
-              <Button onClick={() => act('marking_reset_all_colors')}>
-                Reset Colors
-              </Button>
-            </Stack.Item>
-          </Stack>
-        </Stack.Item>
-        <Stack.Item>
-          <Box className="PreferencesMenu__Grid PreferencesMenu__Markings">
-            {marking_zones.map((zone) => (
-              <Section
-                key={zone.zone}
-                title={zone.name}
-                style={{ overflow: 'hidden' }}
-                buttons={
-                  <Button
-                    disabled={!zone.may_add}
-                    icon="bars"
-                    onClick={() =>
-                      setPopupId('MarkingSelect', { zone: zone.zone })
-                    }
-                  >
-                    Add
-                  </Button>
-                }
-              >
-                {zone.markings ? (
-                  <ReactSortable
-                    list={zone.markings.map((m) => ({ id: m.key, ...m }))}
-                    setList={(list) => {
-                      // Only update on order change
-                      if (
-                        list.map((v) => v.id).join('') !==
-                        zone.markings?.map((m) => m.key).join('')
-                      ) {
-                        // Reshape it into the correct format
-                        // We have [{ key: "Nose", color: "#FF0000" }, { key: "Eyeliner", color: "#FF0000" }]
-                        // We need { "Nose": "FF0000", "Eyeliner": "FF0000" }
-                        const new_zone = list.reduce(
-                          (obj, item) =>
-                            Object.assign(obj, {
-                              [item.key]: item.color.substring(1),
-                            }),
-                          {},
-                        );
-                        act('reorder_zone', {
-                          zone: zone.zone,
-                          new_zone,
-                        });
-                      }
-                    }}
-                  >
-                    {zone.markings.map((marking) => (
-                      <MarkingItem
-                        key={marking.key}
-                        marking={marking}
-                        zone={zone.zone}
-                      />
-                    ))}
-                  </ReactSortable>
-                ) : (
-                  <Stack.Item italic>No markings selected.</Stack.Item>
-                )}
-              </Section>
-            ))}
-          </Box>
-        </Stack.Item>
-      </Stack>
-    </Section>
+    <PrefRow.Dropdown
+      label="Body Type"
+      displayText={body_type_options[body_type]}
+      selected={body_type}
+      options={options.map(([value, displayText]) => ({ value, displayText }))}
+      onSelected={(val) => act('bodytype', { body_type: val })}
+    />
   );
 };
 
-const MarkingItem = ({ marking, zone }: { marking: Marking; zone: string }) => {
+const ToneName = (props: { name: string; tone: string }) => (
+  <>
+    <ColorSwatch color={props.tone} /> {props.name}
+  </>
+);
+
+const SkinToneSelection = () => {
+  const { act, data } = useBackendStrict<AppearanceData>();
+  const { available_skin_tones, skin_tone, skin_tone_wording } = data;
+  const tones = Object.entries(available_skin_tones);
+  const selected = tones.find(([, tone]) => tone === skin_tone);
+
+  return (
+    <PrefRow.Dropdown
+      label={skin_tone_wording}
+      displayText={
+        selected ? <ToneName name={selected[0]} tone={selected[1]} /> : undefined
+      }
+      selected={selected?.[0] ?? null}
+      options={tones.map(([name, tone]) => ({
+        displayText: <ToneName name={name} tone={tone} />,
+        value: name,
+      }))}
+      onSelected={(val) => act('set_skin_tone', { skin_tone: val })}
+    />
+  );
+};
+
+const SubtabAppearanceCardFeatures = () => {
+  const { data } = useBackendStrict<AppearanceData>();
+  const { customizers } = data;
+
+  return (
+    <Box className="PreferencesMenu__Grid PreferencesMenu__TwoColumn">
+      {[0, 1].map((column) => (
+        <Stack vertical key={column}>
+          {customizers
+            .filter((_, i) => i % 2 === column)
+            .map((c) => (
+              <Stack.Item key={c.name}>
+                <FeatureCard customizer={c} />
+              </Stack.Item>
+            ))}
+        </Stack>
+      ))}
+    </Box>
+  );
+};
+
+const FeatureCard = (props: { customizer: Customizer }) => {
+  const { customizer } = props;
   const { act } = useBackendStrict();
 
   return (
-    <Stack align="center" mb={1}>
-      <Stack.Item>
-        <Icon name="grip-vertical" />
-      </Stack.Item>
-      <Stack.Item grow minWidth={0}>
-        <Button
-          ellipsis
-          fluid
-          tooltip={marking.key}
-          onClick={() =>
-            act('change_marking', {
-              key: zone,
-              name: marking.key,
-            })
-          }
-        >
-          {marking.key}
-        </Button>
-      </Stack.Item>
-      <Stack.Item>
-        <ColorButton
-          backgroundColor={marking.color}
-          tooltip={ensureColorHash(marking.color)}
-          onClick={() =>
-            act('marking_change_color', {
-              key: zone,
-              name: marking.key,
-            })
-          }
-        />
-      </Stack.Item>
-      <Stack.Item>
-        <Button
-          inline
-          onClick={() =>
-            act('marking_reset_color', {
-              key: zone,
-              name: marking.key,
-            })
-          }
-        >
-          R
-        </Button>
-      </Stack.Item>
-      <Stack.Item>
-        <Button
-          fluid
-          icon="x"
-          inline
-          onClick={() =>
-            act('remove_marking', {
-              key: zone,
-              name: marking.key,
-            })
-          }
-        />
-      </Stack.Item>
-    </Stack>
+    <Section
+      title={customizer.name}
+      buttons={
+        customizer.allows_disabling ? (
+          <Button.Checkbox
+            checked={!customizer.disabled}
+            selected={!customizer.disabled}
+            tooltip={customizer.disabled ? 'Enable' : 'Disable'}
+            onClick={() =>
+              act('change_customizer', {
+                customizer: customizer.type,
+                customizer_task: 'toggle_missing',
+              })
+            }
+          />
+        ) : null
+      }
+    >
+      {customizer.disabled ? (
+        <Box italic color="label">
+          Disabled
+        </Box>
+      ) : (
+        <FeatureChoice customizer={customizer} />
+      )}
+    </Section>
   );
-};
-
-const TABS = {
-  Body: { Content: SubtabAppearanceCardBody, icon: 'person' },
-  Features: { Content: SubtabAppearanceCardFeatures, icon: 'eye' },
-  Markings: { Content: SubtabAppearanceCardMarkings, icon: 'marker' },
 };

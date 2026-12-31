@@ -100,7 +100,9 @@
 				try_update_mutant_colors(user)
 			return CHARACTER_ACT_PREVIEW_UPDATE
 		if("body_size")
-			var/new_body_size = tgui_input_number(user, "Choose your desired sprite size:\n([BODY_SIZE_MIN*100]%-[BODY_SIZE_MAX*100]%), Warning: May make your character look distorted", "Character Preference", features["body_size"]*100, ceil(BODY_SIZE_MAX*100), floor(BODY_SIZE_MIN*100))
+			var/new_body_size = text2num(params["value"])
+			if(isnull(new_body_size))
+				new_body_size = tgui_input_number(user, "Choose your desired sprite size:\n([BODY_SIZE_MIN*100]%-[BODY_SIZE_MAX*100]%), Warning: May make your character look distorted", "Character Preference", features["body_size"]*100, ceil(BODY_SIZE_MAX*100), floor(BODY_SIZE_MIN*100))
 			if(new_body_size)
 				new_body_size = round(clamp(new_body_size * 0.01, BODY_SIZE_MIN, BODY_SIZE_MAX), 0.01)
 				verbose_pref_log_change(user, "notice", "Body Size", "[features["body_size"] * 100]%", "[new_body_size * 100]%")

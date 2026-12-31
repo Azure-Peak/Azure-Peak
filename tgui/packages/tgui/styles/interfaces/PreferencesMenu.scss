@@ -421,12 +421,7 @@
     // separate from TwoColumn because other people may wanna fuck with the
     // markings grid
     &.PreferencesMenu__Markings {
-      grid-template-columns: 50% 50%;
-    }
-
-    // used for the features display to make a nice consistent grid
-    &.PreferencesMenu__Features {
-      grid-template-columns: 33% 33% 33%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     // used for the features popup to make a nice consistent grid
@@ -436,6 +431,53 @@
 
       .ImageButton {
         width: min-content;
+      }
+    }
+  }
+
+  &__Appearance {
+    --pm-row-label: 116px;
+
+    .PreferencesMenu__Grid.PreferencesMenu__TwoColumn {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .Section {
+      margin: 0;
+    }
+
+    &__Body {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 16px;
+    }
+  }
+
+  &__Markings {
+    &__Header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
+
+    &__Zone {
+      min-height: 72px;
+      line-height: 24px;
+    }
+
+    &__Item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: grab;
+
+      > .Icon {
+        color: var(--color-label);
+      }
+
+      > .PreferencesMenu__Row {
+        flex: 1;
+        min-width: 0;
       }
     }
   }
@@ -807,6 +849,22 @@
       &--warning {
         color: var(--color-bad);
       }
+    }
+
+    &__Swatch {
+      display: inline-block;
+      flex: none;
+      box-sizing: border-box;
+      width: 28px;
+      height: 14px;
+      border: 1px solid var(--pm-swatch-border);
+      vertical-align: -2px;
+    }
+
+    &__Color {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     &__Entry {

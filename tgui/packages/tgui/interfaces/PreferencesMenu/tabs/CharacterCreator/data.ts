@@ -29,6 +29,8 @@ export type BodyData = {
   available_skin_tones: Record<string, string>;
   skin_tone: string; // VALUE of available_skin_tones
   body_size: number;
+  min_body_size: number;
+  max_body_size: number;
 
   update_mutant_colors: BooleanLike;
   use_mutcolor: BooleanLike;

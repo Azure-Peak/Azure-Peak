@@ -51,8 +51,10 @@
 	var/datum/customizer_entry/organ/penis/penis_entry = entry
 	switch(params["customizer_task"])
 		if("penis_size")
-			var/named_size = tgui_input_list(user, "Choose your penis size:", "Character Preference", PENIS_SIZES_BY_NAME, find_key_by_value(PENIS_SIZES_BY_NAME, penis_entry.penis_size))
+			var/named_size = params["value"]
 			if(isnull(named_size))
+				named_size = tgui_input_list(user, "Choose your penis size:", "Character Preference", PENIS_SIZES_BY_NAME, find_key_by_value(PENIS_SIZES_BY_NAME, penis_entry.penis_size))
+			if(!(named_size in PENIS_SIZES_BY_NAME))
 				return TRUE
 			var/new_size = PENIS_SIZES_BY_NAME[named_size]
 			var/old_size = penis_entry.penis_size
@@ -68,8 +70,10 @@
 			prefs.verbose_pref_log_change(user, "notice", "\"[name]\" functionality", !penis_entry.functional ? "Functional" : "Not Functional", penis_entry.functional ? "Functional" : "Not Functional")
 			return TRUE
 		if("sheath_type")
-			var/named_sheath = tgui_input_list(user, "Choose your sheath type:", "Character Preference", SHEATH_TYPES_BY_NAME, find_key_by_value(SHEATH_TYPES_BY_NAME, penis_entry.sheath_type))
+			var/named_sheath = params["value"]
 			if(isnull(named_sheath))
+				named_sheath = tgui_input_list(user, "Choose your sheath type:", "Character Preference", SHEATH_TYPES_BY_NAME, find_key_by_value(SHEATH_TYPES_BY_NAME, penis_entry.sheath_type))
+			if(!(named_sheath in SHEATH_TYPES_BY_NAME))
 				return TRUE
 			var/new_sheath = SHEATH_TYPES_BY_NAME[named_sheath]
 			var/old_sheath = find_key_by_value(SHEATH_TYPES_BY_NAME, penis_entry.sheath_type)
@@ -254,8 +258,10 @@
 	var/datum/customizer_entry/organ/testicles/testicles_entry = entry
 	switch(params["customizer_task"])
 		if("ball_size")
-			var/named_size = tgui_input_list(user, "Choose your ball size:", "Ball Size", TESTICLE_SIZES_BY_NAME, find_key_by_value(TESTICLE_SIZES_BY_NAME, testicles_entry.ball_size))
+			var/named_size = params["value"]
 			if(isnull(named_size))
+				named_size = tgui_input_list(user, "Choose your ball size:", "Ball Size", TESTICLE_SIZES_BY_NAME, find_key_by_value(TESTICLE_SIZES_BY_NAME, testicles_entry.ball_size))
+			if(!(named_size in TESTICLE_SIZES_BY_NAME))
 				return TRUE
 			var/new_size = TESTICLE_SIZES_BY_NAME[named_size]
 			var/old_size = testicles_entry.ball_size
@@ -352,8 +358,10 @@
 	var/datum/customizer_entry/organ/breasts/breasts_entry = entry
 	switch(params["customizer_task"])
 		if("breast_size")
-			var/named_size = tgui_input_list(user, "Choose your breast size:", "Breast Size", BREAST_SIZES_BY_NAME, find_key_by_value(BREAST_SIZES_BY_NAME, breasts_entry.breast_size))
+			var/named_size = params["value"]
 			if(isnull(named_size))
+				named_size = tgui_input_list(user, "Choose your breast size:", "Breast Size", BREAST_SIZES_BY_NAME, find_key_by_value(BREAST_SIZES_BY_NAME, breasts_entry.breast_size))
+			if(!(named_size in BREAST_SIZES_BY_NAME))
 				return TRUE
 			var/new_size = BREAST_SIZES_BY_NAME[named_size]
 			var/old_size = breasts_entry.breast_size

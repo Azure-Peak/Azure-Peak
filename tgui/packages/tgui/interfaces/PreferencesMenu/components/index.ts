@@ -6,7 +6,7 @@ export { LabeledGridList } from './LabeledGridList';
 export { LabeledListLikeTooltip } from './LabeledListLikeTooltip';
 export { MarkingImageButton } from './MarkingImageButton';
 export { PrefPopup, PrefPopupGuard } from './PrefPopup';
-export { PrefRow } from './PrefRow';
+export { ColorSwatch, PrefRow } from './PrefRow';
 export { QuirkDetails } from './QuirkDetails';
 export { SaveUndo } from './SaveUndo';
 export { SpriteAccessoryImageButton } from './SpriteAccessoryImageButton';

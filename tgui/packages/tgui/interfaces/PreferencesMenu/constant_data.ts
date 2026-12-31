@@ -2,6 +2,13 @@ import { atom, type ExtractAtomValue, useAtom } from 'jotai';
 import type { BooleanLike } from 'tgui-core/react';
 import type { Path } from './data';
 
+export type FeatureOption =
+  | 'gradient'
+  | 'penis_size'
+  | 'sheath_type'
+  | 'ball_size'
+  | 'breast_size';
+
 export type ConstantData = {
   MAX_VICES: number;
   MINIMUM_FLAVOR_TEXT: number;
@@ -40,6 +47,7 @@ export type ConstantData = {
   voice_types: string[];
   pronouns: string[];
   averse_factions: string[];
+  feature_options: Record<FeatureOption, string[]>;
   // other data
   lore_primer: TrustedHTML;
 };

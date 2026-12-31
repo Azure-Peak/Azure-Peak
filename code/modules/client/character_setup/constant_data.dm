@@ -43,6 +43,7 @@
 		"voice_types" = GLOB.voice_types_list,
 		"pronouns" = GLOB.pronouns_list,
 		"averse_factions" = get_averse_factions(),
+		"feature_options" = get_feature_options(),
 		// Other data
 		"lore_primer" = build_lore_primer_content(),
 	)
@@ -125,6 +126,21 @@ Add a new override in your modular folder that looks like this:
 	. = list()
 	for(var/faction in GLOB.averse_factions)
 		. += faction
+
+/datum/asset/json/preferences/proc/get_feature_options()
+	var/list/sources = list(
+		"gradient" = hair_gradient_types(),
+		"penis_size" = PENIS_SIZES_BY_NAME,
+		"sheath_type" = SHEATH_TYPES_BY_NAME,
+		"ball_size" = TESTICLE_SIZES_BY_NAME,
+		"breast_size" = BREAST_SIZES_BY_NAME,
+	)
+	. = list()
+	for(var/option in sources)
+		var/list/names = list()
+		for(var/name in sources[option])
+			names += name
+		.[option] = names
 
 /datum/asset/json/preferences/proc/get_barksounds()
 	. = list()

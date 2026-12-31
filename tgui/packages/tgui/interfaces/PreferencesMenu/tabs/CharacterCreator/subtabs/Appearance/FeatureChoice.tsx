@@ -1,37 +1,31 @@
-import { ColorButton, ensureColorHash, LabeledGridList } from 'pm/components';
+import { PrefRow } from 'pm/components';
 import { usePopupId } from 'pm/popups';
 import { CustomizerSelectTask } from 'pm/popups/CustomizerSelect';
 import type { Customizer } from 'pm/tabs/CharacterCreator/data';
-import { useBackendStrict } from 'tgui/backend';
-import { Button, Stack } from 'tgui-core/components';
+import { Button } from 'tgui-core/components';
+import { useCustomizerAct } from './FeatureRows';
 
 export const FeatureChoice = (props: { customizer: Customizer }) => {
   const { customizer } = props;
   const [, setPopup] = usePopupId();
 
   return (
-    <Stack vertical>
+    <>
       {customizer.customizer_choices_enabled ? (
-        <Stack.Item>
-          <Button
-            ellipsis
-            fluid
-            tooltip={customizer.choices.name}
-            icon="bars"
-            onClick={() =>
-              setPopup('CustomizerSelect', {
-                customizer: customizer.type,
-                task: CustomizerSelectTask.MainChoice,
-              })
-            }
-          >
-            {customizer.choices.name}
-          </Button>
-        </Stack.Item>
+        <PrefRow.Pick
+          label="Type"
+          value={customizer.choices.name}
+          onClick={() =>
+            setPopup('CustomizerSelect', {
+              customizer: customizer.type,
+              task: CustomizerSelectTask.MainChoice,
+            })
+          }
+        />
       ) : null}
       <FeatureChoiceAccessory customizer={customizer} />
       <FeatureChoiceSpecific customizer={customizer} />
-    </Stack>
+    </>
   );
 };
 
@@ -39,7 +33,7 @@ const FeatureChoiceAccessory = (props: { customizer: Customizer }) => {
   const { customizer } = props;
   const { choices } = customizer;
   const { accessory } = choices;
-  const { act } = useBackendStrict();
+  const customizerAct = useCustomizerAct(customizer);
   const [, setPopup] = usePopupId();
 
   if (!accessory) {
@@ -48,64 +42,33 @@ const FeatureChoiceAccessory = (props: { customizer: Customizer }) => {
 
   return (
     <>
-      <Stack.Item>
-        <Stack align="center">
-          <Stack.Item grow minWidth={0}>
+      <PrefRow.Pick
+        label="Style"
+        value={accessory.name}
+        onClick={() =>
+          setPopup('CustomizerSelect', {
+            customizer: customizer.type,
+            task: CustomizerSelectTask.AccessoryChoice,
+          })
+        }
+        extra={
+          accessory.colors ? (
             <Button
-              ellipsis
-              fluid
-              tooltip={accessory.name}
-              icon="bars"
-              onClick={() =>
-                setPopup('CustomizerSelect', {
-                  customizer: customizer.type,
-                  task: CustomizerSelectTask.AccessoryChoice,
-                })
-              }
-            >
-              {accessory.name}
-            </Button>
-          </Stack.Item>
-        </Stack>
-      </Stack.Item>
-      {accessory.colors ? (
-        <Stack.Item>
-          <LabeledGridList>
-            {accessory.colors.map((c) => (
-              <LabeledGridList.Item
-                key={c.index}
-                label={c.name}
-                verticalAlign="middle"
-              >
-                <ColorButton
-                  backgroundColor={c.color}
-                  tooltip={ensureColorHash(c.color)}
-                  onClick={() =>
-                    act('change_customizer', {
-                      customizer: customizer.type,
-                      customizer_task: 'acc_color',
-                      color_index: c.index,
-                    })
-                  }
-                />
-              </LabeledGridList.Item>
-            ))}
-            <LabeledGridList.Item>
-              <Button
-                fluid
-                onClick={() => {
-                  act('change_customizer', {
-                    customizer: customizer.type,
-                    customizer_task: 'reset_colors',
-                  });
-                }}
-              >
-                Reset Colors
-              </Button>
-            </LabeledGridList.Item>
-          </LabeledGridList>
-        </Stack.Item>
-      ) : null}
+              icon="rotate-left"
+              tooltip="Reset Colors"
+              onClick={() => customizerAct('reset_colors')}
+            />
+          ) : null
+        }
+      />
+      {accessory.colors?.map((c) => (
+        <PrefRow.Color
+          key={c.index}
+          label={c.name}
+          color={c.color}
+          onClick={() => customizerAct('acc_color', { color_index: c.index })}
+        />
+      ))}
     </>
   );
 };

@@ -7,6 +7,7 @@ import { NavButton } from './NavButton';
 export enum Subtab {
   IDENTITY = 'identity',
   APPEARANCE = 'appearance',
+  MARKINGS = 'markings',
   DESCRIPTORS = 'descriptors',
   CLASS = 'class',
   VILLAIN = 'villain',
@@ -47,6 +48,7 @@ export const Rail = (props: RailProps) => {
       </NavButton>
       <Box className="PreferencesMenu__Rail__Group">Body</Box>
       {page('Appearance', Subtab.APPEARANCE)}
+      {page('Markings', Subtab.MARKINGS)}
       <Box className="PreferencesMenu__Rail__Group">Words</Box>
       {page('Descriptors', Subtab.DESCRIPTORS)}
       <Box className="PreferencesMenu__Rail__Group">Round</Box>
