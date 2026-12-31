@@ -1245,7 +1245,7 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/etrusca
-	patron = NPC_MARTIAL_PATRONS
+	patron = NPC_ETRUSCAN_PATRONS
 
 /datum/npc_archetype/infamous/etrusca/condottiero
 	name = "Condottiero Ringleader"

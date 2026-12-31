@@ -32,6 +32,17 @@
 	npc_archetype = /datum/npc_archetype/rogue_etruscan/elite
 	threat_point = THREAT_DEADLY
 
+/mob/living/carbon/human/species/human/northern/rogue_etruscan/vaquero
+	MAP_LABEL("ETRUSC - E VAQ")
+	npc_archetype = /datum/npc_archetype/rogue_etruscan/vaquero
+	threat_point = THREAT_DEADLY
+
+/mob/living/carbon/human/species/human/northern/balestriero/rogue
+	MAP_LABEL("ETRUSC - B XBOW")
+	npc_archetype = /datum/npc_archetype/infamous/etrusca/balestriero/rogue
+	faction = list(FACTION_BANDITS)
+	threat_point = THREAT_ELITE
+
 /mob/living/carbon/human/species/human/northern/condottiero/rogue
 	MAP_LABEL("ETRUSC - R COND")
 	npc_archetype = /datum/npc_archetype/infamous/etrusca/condottiero/rogue

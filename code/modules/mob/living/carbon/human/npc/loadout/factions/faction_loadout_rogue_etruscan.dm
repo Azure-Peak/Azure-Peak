@@ -8,7 +8,7 @@
 	threat_point = THREAT_HIGH
 	name_culture = /datum/name_culture/etruscan_italian
 	body = /datum/npc_body/northern_commoner/soldier/rogue_etruscan
-	patron = NPC_MARTIAL_PATRONS
+	patron = NPC_ETRUSCAN_PATRONS
 	carries_pouch = TRUE
 	statpack = /datum/npc_statpack/line/t1
 	armor_training = ARMOR_CLASS_MEDIUM
@@ -77,6 +77,24 @@
 		/datum/npc_loadout/weapon/rogue_etruscan_elite,
 	)
 
+/datum/npc_archetype/rogue_etruscan/vaquero
+	name = "Rogue Etruscan Vaquero"
+	threat_point = THREAT_DEADLY
+	name_culture = /datum/name_culture/vaquero
+	statpack = /datum/npc_statpack/light/t3
+	armor_training = ARMOR_CLASS_LIGHT
+	custom_fit_kit = TRUE
+	melee = SKILL_LEVEL_EXPERT
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT)
+	loadouts = list(
+		/datum/npc_loadout/armor/light/rogue_etruscan_vaquero,
+		/datum/npc_loadout/weapon/vaquero,
+	)
+
+/datum/npc_archetype/infamous/etrusca/balestriero/rogue
+	threat_point = THREAT_ELITE
+	stat_modifiers = list("perception" = 2, "willpower" = 1, "speed" = 1)
+
 /datum/npc_archetype/infamous/etrusca/condottiero/rogue
 	threat_point = THREAT_ELITE
 	stat_modifiers = list("strength" = 1, "constitution" = 1, "intelligence" = 1, "willpower" = 1)
@@ -131,9 +149,9 @@
 
 /datum/npc_loadout/armor/light/rogue_etruscan_duelist
 	head = /obj/item/clothing/head/roguetown/helmet/skullcap
-	head_aesthetic = /obj/item/clothing/head/roguetown/bardhat
+	head_aesthetic = /obj/item/clothing/head/roguetown/chaperon/greyscale/etruscan
 	neck = /obj/item/clothing/neck/roguetown/leather
-	cloak = /obj/item/clothing/cloak/half/rider/red
+	cloak = /obj/item/clothing/cloak/half/red
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
 	gloves = /obj/item/clothing/gloves/roguetown/leather
@@ -167,6 +185,21 @@
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
 	belt = /obj/item/storage/belt/rogue/leather/battleskirt/red
+	id = NPC_PATRON_AMULET
+
+/datum/npc_loadout/armor/light/rogue_etruscan_vaquero
+	head = /obj/item/clothing/head/roguetown/helmet/skullcap
+	head_aesthetic = /obj/item/clothing/head/roguetown/bardhat
+	mouth = /obj/item/alch/rosa
+	neck = /obj/item/clothing/neck/roguetown/gorget
+	cloak = /obj/item/clothing/cloak/half/rider/red
+	armor = /obj/item/clothing/suit/roguetown/armor/leather/heavy/coat
+	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy
+	gloves = /obj/item/clothing/gloves/roguetown/angle
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/reinforced
+	belt = /obj/item/storage/belt/rogue/leather
 	id = NPC_PATRON_AMULET
 
 //** WEAPONS **//

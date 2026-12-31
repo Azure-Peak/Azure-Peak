@@ -31,6 +31,16 @@
 	/datum/patron/divine/astrata = 1, \
 )
 
+#define NPC_ETRUSCAN_PATRONS list( \
+	/datum/patron/divine/ravox = 45, \
+	/datum/patron/divine/undivided = 25, \
+	/datum/patron/divine/astrata = 10, \
+	/datum/patron/divine/noc = 5, \
+	/datum/patron/divine/malum = 5, \
+	/datum/patron/divine/abyssor = 5, \
+	/datum/patron/divine/xylix = 5, \
+)
+
 #define NPC_MAGE_PATRONS list( \
 	/datum/patron/divine/noc = 40, \
 	/datum/patron/divine/undivided = 30, \

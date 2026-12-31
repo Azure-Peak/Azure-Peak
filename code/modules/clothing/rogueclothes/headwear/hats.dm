@@ -137,6 +137,9 @@
 /obj/item/clothing/head/roguetown/chaperon/greyscale/otavan/orange
 	color = CLOTHING_OTAVAN_ORANGE
 
+/obj/item/clothing/head/roguetown/chaperon/greyscale/etruscan
+	color = CLOTHING_GREEN
+
 /obj/item/clothing/head/roguetown/chaperon/greyscale/shepherd
 	name = "mountaineer's chaperon"
 	desc = "A fashionable citygoer's chaperon worn around an insconspicuous iron skullcap. It has a cute little Mamük brooch on the tip of the hood. Szöréndnížine shepherds spend plenty of time in the city and have taken a liking to the chaperon's exaggerated swagger."

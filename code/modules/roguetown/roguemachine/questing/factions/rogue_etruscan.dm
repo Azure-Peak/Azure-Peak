@@ -15,6 +15,7 @@
 	boss_mob_types = list(
 		/mob/living/carbon/human/species/human/northern/condottiero/rogue = 25,
 		/mob/living/carbon/human/species/human/northern/vaquero/rogue = 25,
+		/mob/living/carbon/human/species/human/northern/balestriero/rogue = 25,
 	)
 	infamous_boss_types = list(
 		/mob/living/carbon/human/species/human/northern/condottiero = 1,

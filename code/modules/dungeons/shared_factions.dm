@@ -720,6 +720,7 @@
 	extra_boss_types = list(
 		/mob/living/carbon/human/species/human/northern/condottiero/rogue = 1,
 		/mob/living/carbon/human/species/human/northern/vaquero/rogue = 1,
+		/mob/living/carbon/human/species/human/northern/balestriero/rogue = 1,
 	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/human/northern/rogue_etruscan = 2,
@@ -741,6 +742,7 @@
 	)
 	elite_types = list(
 		/mob/living/carbon/human/species/human/northern/rogue_etruscan/elite = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/vaquero = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/sword/rapier/artifact = 1,

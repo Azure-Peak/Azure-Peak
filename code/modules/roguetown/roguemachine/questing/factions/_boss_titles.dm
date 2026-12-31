@@ -52,6 +52,7 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_JANISSARY = list("%N the Janissary"),
 	BOSS_CLASS_ZEYBEK = list("%N the Zeybek"),
 	BOSS_CLASS_CONDOTTIERO = list("%N the Condottiero"),
+	BOSS_CLASS_BALESTRIERO = list("%N the Balestriero"),
 	BOSS_CLASS_FREIFECHTER_FENCER = list("%N the Freifechter", "%N the Fencer"),
 	BOSS_CLASS_FREIFECHTER_LANCER = list("%N the Freifechter", "%N the Lancer"),
 	BOSS_CLASS_FREIFECHTER_SABRIST = list("%N the Freifechter", "%N the Sabrist"),

@@ -21,6 +21,7 @@
 	ambushable = FALSE
 	d_intent = INTENT_DODGE
 	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_BALESTRIERO
 	npc_archetype = /datum/npc_archetype/infamous/etrusca/balestriero
 
 /mob/living/carbon/human/species/human/northern/balestriero/after_creation()

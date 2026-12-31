@@ -424,6 +424,7 @@
 #define BOSS_CLASS_JANISSARY "janissary"
 #define BOSS_CLASS_ZEYBEK "zeybek"
 #define BOSS_CLASS_CONDOTTIERO "condottiero"
+#define BOSS_CLASS_BALESTRIERO "balestriero"
 #define BOSS_CLASS_FREIFECHTER_FENCER "freifechter_fencer"
 #define BOSS_CLASS_FREIFECHTER_LANCER "freifechter_lancer"
 #define BOSS_CLASS_FREIFECHTER_SABRIST "freifechter_sabrist"
