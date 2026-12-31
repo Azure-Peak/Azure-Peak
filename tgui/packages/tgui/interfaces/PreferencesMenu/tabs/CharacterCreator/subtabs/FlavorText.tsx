@@ -183,7 +183,7 @@ const SecretsEditor = () => {
     <TextEditor
       key={secretType}
       name={SECRETS}
-      warning={`A misdeed, bargain, shame, or surreptitious plan that only an antagonist may know about and use as a reason to judge or seek out your character. Unlike Rumours and Gossip, Secrets are a truth that an antagonist had learned about your character from their own sources such as "I bargained with the fey for the power to remake my family."`}
+      warning={`A misdeed, bargain, shame, or surreptitious plan that only an antagonist may know about and use as a reason to judge or seek out your character. Unlike Rumours and Gossip, Secrets are a truth that an antagonist had learned about your character from their own sources such as "I bargained with the fey for the power to remake my family."\n\n${config.helpText}`}
       controls={
         <>
           <Box color="label">Antagonist:</Box>
@@ -199,7 +199,6 @@ const SecretsEditor = () => {
           />
         </>
       }
-      afterWarning={<Box mt={0.5} minHeight="2.7em">{config.helpText}</Box>}
       sharedStatePreview={`preview_secrets_${secretType}`}
       maxLength={SHORT_TEXT_LENGTH}
       value={secrets?.[secretType] || ''}

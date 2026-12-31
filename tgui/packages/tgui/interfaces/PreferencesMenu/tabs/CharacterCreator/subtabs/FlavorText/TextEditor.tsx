@@ -1,6 +1,7 @@
 import { atomWithTguiStorage } from 'common/storage';
 import { atom, useAtom, useAtomValue } from 'jotai';
 import { unwrap } from 'jotai/utils';
+import { LabeledListLikeTooltip } from 'pm/components';
 import type { AllPagesData } from 'pm/tabs/CharacterCreator/data';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useBackendStrict, useSharedState } from 'tgui/backend';
@@ -41,7 +42,7 @@ export const isEdited = (draft: string, value: string) =>
 
 export type TextEditorProps = {
   name: string;
-  warning?: string;
+  warning: string;
   sharedStatePreview: string;
   onSave: (val: string) => void;
   maxLength?: number;
@@ -49,7 +50,6 @@ export type TextEditorProps = {
   value: string;
   preview: TrustedHTML | null;
   controls?: ReactNode;
-  afterWarning?: ReactNode;
 };
 
 export const TextEditor = (props: TextEditorProps) => {
@@ -62,7 +62,6 @@ export const TextEditor = (props: TextEditorProps) => {
     value,
     preview,
     controls,
-    afterWarning,
   } = props;
 
   const [showPreview, setShowPreview] = useSharedState(
@@ -93,7 +92,11 @@ export const TextEditor = (props: TextEditorProps) => {
     <Box className="PreferencesMenu__TextEditor">
       <Box className="PreferencesMenu__TextEditor__Header">
         <Box className="PreferencesMenu__TextEditor__Title">
-          {name}{' '}
+          <LabeledListLikeTooltip
+            tooltip={<Box style={{ whiteSpace: 'pre-line' }}>{warning}</Box>}
+          >
+            {name}
+          </LabeledListLikeTooltip>{' '}
           {unsaved ? (
             <Box inline color="bad">
               (Edited!)
@@ -133,14 +136,11 @@ export const TextEditor = (props: TextEditorProps) => {
           Submit
         </Button>
       </Box>
-      <Box className="PreferencesMenu__TextEditor__Warning">
-        {warning}
-        {afterWarning}
-      </Box>
       <TextArea
         key={`${sharedStatePreview}-${loaded_slot}`}
         fluid
         maxLength={maxLength}
+        placeholder={warning}
         value={draft}
         className={unsaved ? 'PreferencesMenu__TextEditor__Unsaved' : undefined}
         userMarkup={{ t: '|', b: '**', i: '*', '6': '^' }}

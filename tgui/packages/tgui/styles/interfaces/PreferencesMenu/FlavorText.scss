@@ -98,16 +98,6 @@
       white-space: nowrap;
     }
 
-    &__Warning {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 4.05em;
-      color: var(--color-label);
-      font-style: italic;
-      line-height: 1.35;
-    }
-
     .TextArea,
     &__Preview {
       flex: 1 1 0;
@@ -125,6 +115,12 @@
 
     .TextArea {
       width: auto;
+
+      &::placeholder {
+        color: var(--color-label);
+        font-style: italic;
+        line-height: 1.35;
+      }
     }
 
     &__Unsaved {

@@ -26,6 +26,7 @@
   }
 
   .Section__title .PreferencesMenu__Hint,
+  &__TextEditor__Title .PreferencesMenu__Hint,
   &__Row .PreferencesMenu__Hint {
     border-bottom: 0;
     cursor: help;
