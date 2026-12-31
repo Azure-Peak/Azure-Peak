@@ -1,0 +1,4 @@
+author: "ShadowLarkens"
+delete-after: True
+changes:
+  - rscadd: "New custom rich text editor that lets you see stuff like bold and color as you type! It also shows a helpful toolbar when you select text which allows you to do stuff like bold and color the selected text. Currently only available in character creation and the loadout menu, but you may see more things converted later on."
