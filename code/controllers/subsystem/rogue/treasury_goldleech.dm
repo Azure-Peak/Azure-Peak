@@ -1,5 +1,6 @@
 /datum/controller/subsystem/treasury/proc/can_goldleech_draw(mob/living/victim)
-	if(world.time < goldleech_draw_until[victim])
+	var/cooldown_checked_at = victim.stat == DEAD ? victim.timeofdeath : world.time
+	if(cooldown_checked_at < goldleech_draw_until[victim])
 		return FALSE
 	if(HAS_TRAIT(victim, TRAIT_OUTLAW) && !has_account(victim))
 		return FALSE
@@ -19,6 +20,10 @@
 		goldleech_debts[victim] = owed + borrowed
 	goldleech_draw_until[victim] = world.time + GOLDLEECH_DRAW_COOLDOWN
 	return list(taken, borrowed)
+
+/datum/controller/subsystem/treasury/proc/restart_goldleech_cooldown(mob/living/victim)
+	if(victim.timeofdeath < goldleech_draw_until[victim])
+		goldleech_draw_until[victim] = world.time + GOLDLEECH_DRAW_COOLDOWN
 
 /datum/controller/subsystem/treasury/proc/collect_goldleech_debt(mob/living/owner)
 	if(QDELETED(owner))
