@@ -2505,6 +2505,11 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/tavern)
+"awI" = (
+/obj/structure/fluff/walldeco/church/line,
+/obj/effect/landmark/deaths_door/exit,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/scarymaze)
 "awL" = (
 /obj/structure/table/wood/long_table/mid/alt,
 /obj/structure/fluff/psycross/copper{
@@ -18627,7 +18632,6 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/mountains/decap)
 "dkD" = (
-/obj/effect/landmark/dungeon_stash,
 /obj/effect/decal/cleanable/blood/drip{
 	pixel_x = -2;
 	pixel_y = 1
@@ -44684,7 +44688,6 @@
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/town)
 "hGD" = (
-/obj/effect/landmark/dungeon_stash,
 /obj/effect/decal/carpet/kover_black{
 	pixel_y = -12
 	},
@@ -101783,7 +101786,6 @@
 /area/rogue/outdoors/town)
 "rhA" = (
 /obj/structure/ritualcircle/necra,
-/obj/effect/landmark/deaths_door/exit,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/scarymaze)
 "rhC" = (
@@ -108580,6 +108582,7 @@
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/bossroom)
 "spc" = (
+/obj/effect/landmark/dungeon_stash,
 /obj/structure/fluff/walldeco/church/line{
 	dir = 8;
 	pixel_x = -4
@@ -507288,7 +507291,7 @@ hBk
 hFC
 ftE
 xag
-bNT
+awI
 kee
 jOW
 bpr
