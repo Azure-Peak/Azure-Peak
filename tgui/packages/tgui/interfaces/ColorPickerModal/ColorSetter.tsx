@@ -13,7 +13,6 @@ import {
   rgbaToHsva,
 } from 'tgui-core/color';
 import { Box, Button, Stack, Tooltip } from 'tgui-core/components';
-import { InputButtons } from '../common/InputButtons';
 import type { ColorPickerData } from '.';
 import { Hue, RGBSlider, Saturation, SaturationValue, Value } from './Color';
 import { ColorPresets } from './Presets';
@@ -74,9 +73,6 @@ export const ColorSelector = React.memo(
                   </Tooltip>
                 </Stack.Item>
               </Stack>
-            </Stack.Item>
-            <Stack.Item>
-              <InputButtons input={hsvaToHex(color)} />
             </Stack.Item>
           </Stack>
         </Stack.Item>

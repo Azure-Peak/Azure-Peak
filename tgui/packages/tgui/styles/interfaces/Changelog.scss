@@ -1,13 +1,31 @@
 .Changelog {
+  gap: 10px;
+
+  .Section {
+    margin: 0;
+  }
+
+  h1,
+  h3,
+  h4 {
+    margin: 8px 0 4px;
+    color: var(--p-title);
+  }
+
+  p {
+    margin: 6px 0;
+  }
+
   &__Button {
     height: 22px;
   }
 
-  &__Cell {
-    padding: var(--space-s) 0;
+  .Changelog__Cell {
+    padding: 3px 8px;
 
     &--Icon {
-      width: 25px;
+      width: 28px;
+      text-align: center;
     }
   }
 }

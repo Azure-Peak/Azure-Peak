@@ -15,33 +15,41 @@ import { classes } from 'tgui-core/react';
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import {
+  INK_SOFT,
+  pageStyle,
+  SEAL_AMBER,
+  SEAL_BLUE,
+  SEAL_GREEN,
+  SEAL_RED,
+} from './common/parchment';
 
 const icons = {
-  add: { icon: 'check-circle', color: 'green' },
-  admin: { icon: 'user-shield', color: 'purple' },
-  balance: { icon: 'balance-scale-right', color: 'yellow' },
-  bugfix: { icon: 'bug', color: 'green' },
-  code_imp: { icon: 'code', color: 'green' },
-  config: { icon: 'cogs', color: 'purple' },
-  expansion: { icon: 'check-circle', color: 'green' },
-  experiment: { icon: 'radiation', color: 'yellow' },
-  image: { icon: 'image', color: 'green' },
-  imageadd: { icon: 'tg-image-plus', color: 'green' },
-  imagedel: { icon: 'tg-image-minus', color: 'red' },
-  qol: { icon: 'hand-holding-heart', color: 'green' },
-  refactor: { icon: 'tools', color: 'green' },
-  rscadd: { icon: 'check-circle', color: 'green' },
-  rscdel: { icon: 'times-circle', color: 'red' },
-  server: { icon: 'server', color: 'purple' },
-  sound: { icon: 'volume-high', color: 'green' },
-  soundadd: { icon: 'tg-sound-plus', color: 'green' },
-  sounddel: { icon: 'tg-sound-minus', color: 'red' },
-  spellcheck: { icon: 'spell-check', color: 'green' },
-  map: { icon: 'map', color: 'green' },
-  tgs: { icon: 'toolbox', color: 'purple' },
-  tweak: { icon: 'wrench', color: 'green' },
-  unknown: { icon: 'info-circle', color: 'label' },
-  wip: { icon: 'hammer', color: 'orange' },
+  add: { icon: 'check-circle', color: SEAL_GREEN },
+  admin: { icon: 'user-shield', color: SEAL_BLUE },
+  balance: { icon: 'balance-scale-right', color: SEAL_AMBER },
+  bugfix: { icon: 'bug', color: SEAL_GREEN },
+  code_imp: { icon: 'code', color: SEAL_GREEN },
+  config: { icon: 'cogs', color: SEAL_BLUE },
+  expansion: { icon: 'check-circle', color: SEAL_GREEN },
+  experiment: { icon: 'radiation', color: SEAL_AMBER },
+  image: { icon: 'image', color: SEAL_GREEN },
+  imageadd: { icon: 'tg-image-plus', color: SEAL_GREEN },
+  imagedel: { icon: 'tg-image-minus', color: SEAL_RED },
+  qol: { icon: 'hand-holding-heart', color: SEAL_GREEN },
+  refactor: { icon: 'tools', color: SEAL_GREEN },
+  rscadd: { icon: 'check-circle', color: SEAL_GREEN },
+  rscdel: { icon: 'times-circle', color: SEAL_RED },
+  server: { icon: 'server', color: SEAL_BLUE },
+  sound: { icon: 'volume-high', color: SEAL_GREEN },
+  soundadd: { icon: 'tg-sound-plus', color: SEAL_GREEN },
+  sounddel: { icon: 'tg-sound-minus', color: SEAL_RED },
+  spellcheck: { icon: 'spell-check', color: SEAL_GREEN },
+  map: { icon: 'map', color: SEAL_GREEN },
+  tgs: { icon: 'toolbox', color: SEAL_BLUE },
+  tweak: { icon: 'wrench', color: SEAL_GREEN },
+  unknown: { icon: 'info-circle', color: INK_SOFT },
+  wip: { icon: 'hammer', color: SEAL_AMBER },
 };
 
 export class Changelog extends Component {
@@ -312,7 +320,7 @@ export class Changelog extends Component {
                 <Fragment key={name}>
                   <h4>{name} changed:</h4>
                   <Box ml={3}>
-                    <Table>
+                    <Table className="Parchment__Table Parchment__Table--tight">
                       {changes.map((change) => {
                         const changeType = Object.keys(change)[0];
                         return (
@@ -324,11 +332,10 @@ export class Changelog extends Component {
                               ])}
                             >
                               <Icon
-                                color={
-                                  icons[changeType]
-                                    ? icons[changeType].color
-                                    : icons.unknown.color
-                                }
+                                style={{
+                                  color: (icons[changeType] ?? icons.unknown)
+                                    .color,
+                                }}
                                 name={
                                   icons[changeType]
                                     ? icons[changeType].icon
@@ -351,12 +358,19 @@ export class Changelog extends Component {
         ));
 
     return (
-      <Window title="Changelog" width={675} height={650}>
+      <Window title="Changelog" width={675} height={650} theme="parchment">
         <Window.Content scrollable>
-          {header}
-          {changes}
-          {typeof data === 'string' && <p>{data}</p>}
-          {footer}
+          <div
+            className="Parchment Parchment--page Changelog"
+            style={{ ...pageStyle, padding: '10px' }}
+          >
+            {header}
+            {changes}
+            {typeof data === 'string' && (
+              <div className="Parchment__Note">{data}</div>
+            )}
+            {footer}
+          </div>
         </Window.Content>
       </Window>
     );

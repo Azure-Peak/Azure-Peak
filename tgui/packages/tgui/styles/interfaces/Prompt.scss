@@ -20,6 +20,7 @@
     overflow-y: auto;
     line-height: 20px;
     overflow-wrap: anywhere;
+    white-space: pre-line;
 
     > :first-child {
       flex: 1;
@@ -77,6 +78,19 @@
 
   &__Search {
     flex: none;
+  }
+
+  .ColorPicker {
+    padding: 6px 12px 10px;
+
+    .Section {
+      border: 0;
+      box-shadow: none !important;
+    }
+
+    .NumberInput {
+      background: var(--pm-sheet);
+    }
   }
 
   &__List .Section__content {

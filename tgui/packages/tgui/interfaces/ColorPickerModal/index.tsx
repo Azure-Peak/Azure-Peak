@@ -5,11 +5,13 @@
  */
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Window } from 'tgui/layouts';
-import { type HsvaColor, hexToHsva } from 'tgui-core/color';
-import { Autofocus, Box, Section, Stack } from 'tgui-core/components';
-import { Loader } from '../common/Loader';
+import { type HsvaColor, hexToHsva, hsvaToHex } from 'tgui-core/color';
+import { Autofocus } from 'tgui-core/components';
+import { InputButtons } from '../common/InputButtons';
+import { Prompt, PromptMessage, promptMessageHeight } from '../common/Prompt';
 import { ColorSelector } from './ColorSetter';
+
+const WINDOW_WIDTH = 700;
 
 export type ColorPickerData = {
   timeout: number | null;
@@ -39,36 +41,25 @@ export const ColorPickerModal = () => {
   );
 
   return (
-    <Window
-      height={message ? 465 : 430}
+    <Prompt
       title={title || 'Colour Editor'}
-      width={700}
-      theme={theme || undefined}
+      width={WINDOW_WIDTH}
+      height={414 + promptMessageHeight(message || '', WINDOW_WIDTH)}
+      timeout={timeout}
+      theme={theme}
     >
-      {!!timeout && <Loader value={timeout} />}
-      <Window.Content className="ColorPicker">
-        <Stack fill vertical>
-          {!!autofocus && <Autofocus />}
-          {message && (
-            <Stack.Item>
-              <Section fill>
-                <Box color="label" overflow="hidden">
-                  {message}
-                </Box>
-              </Section>
-            </Stack.Item>
-          )}
-          <Stack.Item grow>
-            <Section fill>
-              <ColorSelector
-                color={selectedColor}
-                setColor={setSelectedColor}
-                defaultColor={default_color}
-              />
-            </Section>
-          </Stack.Item>
-        </Stack>
-      </Window.Content>
-    </Window>
+      {!!autofocus && <Autofocus />}
+      <PromptMessage>{message}</PromptMessage>
+      <div className="Parchment__Sheet Prompt__Fill ColorPicker">
+        <ColorSelector
+          color={selectedColor}
+          setColor={setSelectedColor}
+          defaultColor={default_color}
+        />
+      </div>
+      <div className="Prompt__Foot">
+        <InputButtons input={hsvaToHex(selectedColor)} />
+      </div>
+    </Prompt>
   );
 };

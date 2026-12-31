@@ -15,7 +15,12 @@ export const promptMessageHeight = (message: string, width: number) => {
     return 0;
   }
   const perLine = Math.floor((width - 48) / 7);
-  const lines = Math.ceil(message.length / perLine);
+  const lines = message
+    .split('\n')
+    .reduce(
+      (sum, line) => sum + Math.max(1, Math.ceil(line.length / perLine)),
+      0,
+    );
   return Math.min(lines, MAX_LINES) * LINE_HEIGHT + 24;
 };
 
@@ -23,16 +28,22 @@ type PromptProps = {
   title: string;
   width: number;
   height: number;
-  timeout?: number;
+  timeout?: number | null;
+  theme?: string | null;
   onKeyDown?: (event: KeyboardEvent<HTMLDivElement>) => void;
   children: ReactNode;
 };
 
 export const Prompt = (props: PromptProps) => {
-  const { title, width, height, timeout, onKeyDown, children } = props;
+  const { title, width, height, timeout, theme, onKeyDown, children } = props;
 
   return (
-    <Window title={title} width={width} height={height} theme="parchment">
+    <Window
+      title={title}
+      width={width}
+      height={height}
+      theme={theme || 'parchment'}
+    >
       {!!timeout && <Loader value={timeout} />}
       <Window.Content onKeyDown={onKeyDown}>
         <div className="Parchment Prompt">{children}</div>
