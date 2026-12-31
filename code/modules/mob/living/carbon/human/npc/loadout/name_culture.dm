@@ -86,6 +86,16 @@
 	female_name_file = "strings/rt/names/human/otavaf.txt"
 
 /datum/name_culture/raneshen
+	mixed_cultures = list(
+		/datum/name_culture/raneshen_greek = 35,
+		/datum/name_culture/raneshen_ottoman = 65,
+	)
+
+/datum/name_culture/raneshen_greek
+	male_name_file = "strings/rt/names/human/raneshengreekm.txt"
+	female_name_file = "strings/rt/names/human/raneshengreekf.txt"
+
+/datum/name_culture/raneshen_ottoman
 	male_name_file = "strings/rt/names/human/raneshenm.txt"
 	female_name_file = "strings/rt/names/human/raneshenf.txt"
 
