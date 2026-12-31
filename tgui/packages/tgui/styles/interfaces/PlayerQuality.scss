@@ -1,0 +1,32 @@
+.PlayerQuality {
+  height: 100%;
+
+  .Parchment__Card {
+    flex: none;
+  }
+
+  .Parchment__Sheet--list {
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  &__Row {
+    justify-content: space-between;
+  }
+
+  &__Admin {
+    padding-top: 10px;
+  }
+
+  &__Empty {
+    padding: 6px 12px;
+  }
+
+  &__Line {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+    padding: 4px 12px;
+    overflow-wrap: anywhere;
+  }
+}

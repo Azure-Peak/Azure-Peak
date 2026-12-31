@@ -46,14 +46,11 @@
 	if(!user?.client)
 		return
 
-	user << browse(null, "window=playerquality")
 	user << browse(null, "window=triumph_leaderboard")
 	user << browse(null, "window=classhelp")
 	user << browse(null, "window=capturekeypress")
 
-	for(var/datum/tgui/ui in user.tgui_open_uis)
-		if(istype(ui.src_object, /datum/formatting_help))
-			ui.close()
+	user.close_reference_windows()
 
 	migrant.hide_ui()
 	SStriumphs.remove_triumph_buy_menu(user.client)

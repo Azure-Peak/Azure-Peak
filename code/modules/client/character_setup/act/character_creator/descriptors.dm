@@ -85,7 +85,7 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("formatting_help")
-			open_formatting_help(user)
+			user.open_reference_window(/datum/reference_window/formatting_help)
 			return FALSE
 
 		if("save_markdown_text")
