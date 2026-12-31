@@ -1,5 +1,5 @@
 /datum/dungeon/orc_arena
-	name = "Arena of the Sinistar"
+	name = "Arena of the Dark Star"
 	area_types = list(/area/rogue/under/cave/orc_arena)
 	clear_value = ORC_ARENA_CLEAR_VALUE_MIN
 	clear_value_max = ORC_ARENA_CLEAR_VALUE_MAX
@@ -24,6 +24,6 @@
 	)
 
 /datum/map_template/dungeon_layout/orc_arena
-	name = "Arena of the Sinistar"
+	name = "Arena of the Dark Star"
 	id = "dungeon_orc_arena"
 	mappath = "_maps/map_files/templates/dungeons/orc_arena.dmm"

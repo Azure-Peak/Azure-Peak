@@ -375,7 +375,7 @@
 #define BANDIT_CAMP_CAVE_LOOSE_LOOT 200
 #define BANDIT_CAMP_CLEAR_VALUE 600
 
-// Arena of the Sinistar
+// Arena of the Dark Star
 #define ORC_ARENA_BOSS_GUARDS list(4, 6, 8, 10)
 #define ORC_ARENA_STASH_ROOMS 3
 #define ORC_ARENA_STASH_ROOM_LOOT 100
