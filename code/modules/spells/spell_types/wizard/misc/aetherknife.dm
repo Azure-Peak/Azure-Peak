@@ -67,7 +67,6 @@
 	throwforce = 20
 	wdefense = 3
 	w_class = WEIGHT_CLASS_TINY
-	slot_flags = ITEM_SLOT_MOUTH
 	possible_item_intents = list(/datum/intent/dagger/thrust, /datum/intent/dagger/thrust/pick)
 	sellprice = 0
 	embedding = list("embed_chance" = 0)
