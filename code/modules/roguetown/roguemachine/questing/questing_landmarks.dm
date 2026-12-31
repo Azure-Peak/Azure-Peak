@@ -63,6 +63,27 @@
 		return FALSE
 	return TRUE
 
+/obj/effect/landmark/quest_spawner/proc/has_players_nearby()
+	for(var/mob/living/M in GLOB.player_list)
+		var/turf/T = get_turf(M)
+		if(M.stat != DEAD && T?.z == z && get_dist(T, src) <= QUEST_LANDMARK_PLAYER_RANGE)
+			return TRUE
+	return FALSE
+
+/proc/prefer_unoccupied_landmarks(list/landmarks)
+	var/list/unoccupied = list()
+	for(var/obj/effect/landmark/quest_spawner/landmark as anything in landmarks)
+		if(!landmark.has_players_nearby())
+			unoccupied += landmark
+	return length(unoccupied) ? unoccupied : landmarks
+
+/proc/find_unoccupied_landmark(region)
+	var/list/unoccupied = list()
+	for(var/obj/effect/landmark/quest_spawner/landmark as anything in GLOB.quest_landmarks_list)
+		if(!QDELETED(landmark) && landmark.region == region && landmark.is_available_for_quest() && !landmark.has_players_nearby())
+			unoccupied += landmark
+	return length(unoccupied) ? pick(unoccupied) : null
+
 /obj/effect/landmark/quest_spawner/proc/can_overbook()
 	var/datum/quest/holder = claimed_by?.resolve()
 	if(!holder)
@@ -95,7 +116,7 @@
 				continue
 			region_matches += landmark
 		if(length(region_matches))
-			picked = pick(region_matches)
+			picked = pick(prefer_unoccupied_landmarks(region_matches))
 
 	if(!picked && !region)
 		var/list/type_matches = list()
@@ -108,7 +129,7 @@
 				continue
 			type_matches += landmark
 		if(length(type_matches))
-			picked = pick(type_matches)
+			picked = pick(prefer_unoccupied_landmarks(type_matches))
 
 	if(!picked && !region)
 		var/list/any_type_match = list()
@@ -119,7 +140,7 @@
 				continue
 			any_type_match += landmark
 		if(length(any_type_match))
-			picked = pick(any_type_match)
+			picked = pick(prefer_unoccupied_landmarks(any_type_match))
 
 	if(picked && claiming_quest)
 		picked.claimed_by = WEAKREF(claiming_quest)

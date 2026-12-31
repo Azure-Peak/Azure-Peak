@@ -644,9 +644,18 @@ SUBSYSTEM_DEF(questpool)
 /datum/controller/subsystem/questpool/proc/resolve_or_repick_landmark(datum/quest/Q, allow_anywhere = FALSE)
 	var/obj/effect/landmark/quest_spawner/landmark = Q.pending_landmark_ref?.resolve()
 	if(landmark && !QDELETED(landmark))
-		if(Q.materialized || landmark.claimed_by?.resolve() == Q)
+		if(Q.materialized)
 			return landmark
-		if(landmark.is_available_for_quest())
+		var/held = landmark.claimed_by?.resolve() == Q
+		if(held || landmark.is_available_for_quest())
+			var/obj/effect/landmark/quest_spawner/unoccupied = landmark.has_players_nearby() ? find_unoccupied_landmark(Q.region) : null
+			if(unoccupied)
+				if(held)
+					landmark.claimed_by = null
+				log_event("shifted", "[Q.quest_type] in [Q.region] moved to [get_area_name(get_turf(unoccupied))], players were near its landmark")
+				landmark = unoccupied
+				Q.pending_landmark_ref = WEAKREF(landmark)
+				Q.target_spawn_area = get_area_name(get_turf(landmark))
 			landmark.claimed_by = WEAKREF(Q)
 			return landmark
 	landmark = find_quest_landmark(Q.quest_type, Q.region, Q)
