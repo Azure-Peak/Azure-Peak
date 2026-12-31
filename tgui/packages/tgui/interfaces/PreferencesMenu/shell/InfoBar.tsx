@@ -6,13 +6,13 @@ import { Box, Tooltip } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 import { NavButton } from './NavButton';
 
-export const Footer = () => {
+export const InfoBar = () => {
   const { act, data } = useBackendStrict<AllPagesData>();
   const { agevet, hide_pq, pq, triumphs } = data;
   const [, setPopupId] = usePopupId();
 
   return (
-    <Box className="PreferencesMenu__Footer">
+    <Box className="PreferencesMenu__InfoBar">
       {hide_pq ? null : (
         <NavButton
           variant="link"

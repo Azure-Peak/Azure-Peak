@@ -11,7 +11,9 @@
 @mixin raised {
   @include face;
   border-color: var(--pm-edge) !important;
-  box-shadow: inset 0 1px 0 var(--pm-groove-light) !important;
+  box-shadow:
+    inset 1px 1px 0 var(--pm-groove-light),
+    inset -1px -1px 0 var(--pm-groove-dark) !important;
 }
 
 @mixin sunken {
@@ -24,7 +26,7 @@
 @mixin pressed {
   border-color: var(--pm-edge) !important;
   background: var(--pm-pressed) !important;
-  box-shadow: none !important;
+  box-shadow: inset 1px 1px 3px var(--pm-groove-dark) !important;
 }
 
 @mixin plate {

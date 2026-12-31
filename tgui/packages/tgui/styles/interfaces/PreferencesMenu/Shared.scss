@@ -117,14 +117,14 @@
     // used for two-column layouts
     &.PreferencesMenu__TwoColumn {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 12px;
+      column-gap: 8px;
     }
 
     // separate from TwoColumn because other people may wanna fuck with the
     // markings grid
     &.PreferencesMenu__Markings {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 12px;
+      gap: 8px;
     }
 
     // used for the features popup to make a nice consistent grid

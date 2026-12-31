@@ -10,8 +10,8 @@ import { useConstantPrefs } from './constant_data';
 import { TAB_CHARACTER, TAB_GAMESETTINGS, TAB_KEYBIND } from './constants';
 import type { AllPagesData } from './data';
 import { getActivePopup } from './popups';
-import { Footer } from './shell/Footer';
 import { Header } from './shell/Header';
+import { InfoBar } from './shell/InfoBar';
 import { CharacterCreator } from './tabs/CharacterCreator';
 import { GameSettings } from './tabs/GameSettings';
 import { KeyBinds } from './tabs/KeyBinds';
@@ -63,11 +63,11 @@ export const PreferencesMenu = () => {
 export const PreferencesMenuContent = () => {
   return (
     <Box className="PreferencesMenu__Shell">
+      <InfoBar />
       <Header />
       <Box className="PreferencesMenu__Main">
         <PreferencesMenuTabs />
       </Box>
-      <Footer />
     </Box>
   );
 };

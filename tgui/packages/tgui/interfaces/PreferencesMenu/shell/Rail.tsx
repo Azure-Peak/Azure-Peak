@@ -52,10 +52,10 @@ export const Rail = (props: RailProps) => {
       <NavButton variant="rail" onClick={() => act('familiar_prefs')}>
         Familiar <Icon name="angle-right" />
       </NavButton>
-      <Box className="PreferencesMenu__Rail__Group">Body</Box>
+      <Box className="PreferencesMenu__Rail__Group">Physical</Box>
       {page('Appearance', Subtab.APPEARANCE)}
       {page('Markings', Subtab.MARKINGS)}
-      <Box className="PreferencesMenu__Rail__Group">Words</Box>
+      <Box className="PreferencesMenu__Rail__Group">Profile</Box>
       {page('Descriptors', Subtab.DESCRIPTORS)}
       {page('Flavor Text', Subtab.FLAVOR_TEXT)}
       <Box className="PreferencesMenu__Rail__Group">Round</Box>
