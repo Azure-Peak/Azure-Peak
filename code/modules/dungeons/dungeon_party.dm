@@ -18,6 +18,7 @@
 	run_timer = addtimer(CALLBACK(src, PROC_REF(warn_party)), DUNGEON_RUN_TIME, TIMER_STOPPABLE)
 
 /datum/dungeon/proc/enter_run(mob/living/user)
+	record_belongings(user)
 	if(!run_deadline)
 		start_run()
 	else if(run_deadline - world.time <= DUNGEON_RUN_WARNING)
@@ -39,6 +40,7 @@
 	run_timer = null
 	run_deadline = 0
 	exit_turf = null
+	belongings.Cut()
 
 /datum/dungeon/proc/tell_players(message)
 	for(var/mob/living/player as anything in get_players())
@@ -126,6 +128,35 @@
 			continue
 		if(player.client || player.mind || had_player(player) || is_tame(player))
 			send_out(player, get_exit_turf())
+	return_belongings()
+
+/datum/dungeon/proc/record_belongings(mob/living/user)
+	for(var/obj/item/carried in user.GetAllContents(/obj/item))
+		if((carried.item_flags & (ABSTRACT | DROPDEL)) || istype(carried, /obj/item/organ) || istype(carried, /obj/item/bodypart))
+			continue
+		belongings[WEAKREF(carried)] = TRUE
+
+/datum/dungeon/proc/return_belongings()
+	var/turf/destination = get_exit_turf()
+	for(var/datum/weakref/item_ref as anything in belongings)
+		var/obj/item/lost = item_ref.resolve()
+		if(!lost || !is_type_in_list(get_area(lost), area_types) || !can_retrieve(lost))
+			continue
+		if(ismob(lost.loc))
+			var/mob/holder = lost.loc
+			holder.temporarilyRemoveItemFromInventory(lost, TRUE)
+		for(var/obj/item/stored as anything in lost.GetAllContents(/obj/item) - lost)
+			if(!belongings[WEAKREF(stored)] && stored.loc.GetComponent(/datum/component/storage))
+				stored.forceMove(get_turf(lost))
+		lost.forceMove(destination)
+
+/datum/dungeon/proc/can_retrieve(obj/item/lost)
+	if(isturf(lost.loc) || isstructure(lost.loc))
+		return TRUE
+	if(isliving(lost.loc))
+		var/mob/living/holder = lost.loc
+		return holder.is_holding(lost) || (lost in holder.get_equipped_items(TRUE))
+	return isitem(lost.loc) && !istype(lost.loc, /obj/item/bodypart) && !istype(lost.loc, /obj/item/organ) && !belongings[WEAKREF(lost.loc)]
 
 /datum/dungeon/proc/had_player(mob/living/carbon/body)
 	return istype(body) && body.last_mind

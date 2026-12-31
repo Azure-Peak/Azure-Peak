@@ -16,6 +16,7 @@
 	var/run_timer
 	var/run_deadline = 0
 	var/turf/exit_turf
+	var/list/belongings = list()
 	var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit_portal
 	var/list/cleared_ckeys = list()
 	var/state = DUNGEON_STATE_EMPTY

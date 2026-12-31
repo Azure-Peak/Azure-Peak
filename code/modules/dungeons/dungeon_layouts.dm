@@ -94,6 +94,7 @@
 		. += span_info("Clearing a ruin will lower the threat in the region it is in.")
 		. += span_info("Once a ruin is cleared, or everyone inside is wiped out, nobody can enter for [DisplayTimeText(dungeon.reoccupy_delay)] while it stabilizes.")
 		. += span_info("After clearing a ruin, or being wiped out, everyone within will be tossed outside into a random Forlorne spot with the spoils on their body.")
+		. += span_info("Anything you brought in and left behind will be tossed out with you.")
 		. += span_info("Only people inside the ruin when it is cleared will count as having cleared the ruin, and may not re-enter the ruin for the rest of the round.")
 
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/can_go(atom/movable/AM)

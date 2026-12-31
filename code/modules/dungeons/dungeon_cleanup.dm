@@ -125,6 +125,7 @@
 	if(has_fallen_players(count_living = TRUE))
 		end_run()
 		return
+	return_belongings()
 	release_party()
 	if(has_losses())
 		restock()
