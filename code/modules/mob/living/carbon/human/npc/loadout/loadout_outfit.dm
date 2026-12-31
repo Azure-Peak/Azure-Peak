@@ -24,12 +24,35 @@
 		return
 	for(var/obj/item/gear in H.get_equipped_items(TRUE) + H.held_items)
 		var/bound = (gear.type in bound_types)
-		if(bound || (gear.type in custom_fit_types) || (custom_fit_kit && !(gear.type in GLOB.npc_custom_fit_exempt)))
+		var/source_type = steel_swaps?[gear.type]
+		if(bound || (gear.type in custom_fit_types) || (custom_fit_kit && kit_custom_fits(source_type || gear.type)))
 			gear.AddComponent(/datum/component/custom_fit, H, bound)
 			continue
-		var/source_type = steel_swaps?[gear.type]
 		if(source_type)
 			gear.AddComponent(/datum/component/scavenged, H, source_type)
+
+/datum/outfit/npc/proc/kit_custom_fits(obj/item/gear_type)
+	if(gear_type in GLOB.npc_custom_fit_exempt)
+		return FALSE
+	if((initial(gear_type.smeltresult) in GLOB.npc_custom_fit_common_metals) && is_npc_gear_craftable(gear_type))
+		return FALSE
+	for(var/category in GLOB.npc_custom_fit_categories)
+		if(ispath(gear_type, category))
+			return TRUE
+	return FALSE
+
+/proc/is_npc_gear_craftable(gear_type)
+	var/static/list/craftable_types
+	if(!craftable_types)
+		craftable_types = list()
+		for(var/datum/anvil_recipe/recipe as anything in GLOB.anvil_recipes)
+			if(recipe.created_item)
+				craftable_types[recipe.created_item] = TRUE
+		for(var/datum/crafting_recipe/recipe as anything in GLOB.crafting_recipes)
+			for(var/result_type in (islist(recipe.result) ? recipe.result : list(recipe.result)))
+				if(result_type)
+					craftable_types[result_type] = TRUE
+	return craftable_types[gear_type]
 
 /datum/outfit/npc/proc/add_aesthetics(mob/living/carbon/human/H)
 	add_aesthetic(H, H.head, head_aesthetic)
