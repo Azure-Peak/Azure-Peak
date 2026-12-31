@@ -7,6 +7,7 @@
 	var/list/severed_limbs = list()
 	var/list/lost_organs = list()
 	var/list/time_outside = list()
+	var/list/downed_fighters = list()
 	var/list/outside_warned = list()
 
 /datum/quest/kill/proc/build_border()
@@ -96,6 +97,20 @@
 		lost = list()
 		lost_organs[W] = lost
 	lost[lost_organ.slot] = WEAKREF(lost_organ)
+
+/datum/quest/kill/proc/counts_as_down(mob/living/fighter, awake)
+	var/datum/weakref/fighter_ref = WEAKREF(fighter)
+	if(!awake)
+		downed_fighters[fighter_ref] = 0
+		return TRUE
+	if(!(fighter_ref in downed_fighters))
+		return FALSE
+	if(!downed_fighters[fighter_ref])
+		downed_fighters[fighter_ref] = world.time
+	if(world.time - downed_fighters[fighter_ref] < NOTORIOUS_BOUNTY_RECOVERY_TIME)
+		return TRUE
+	downed_fighters -= fighter_ref
+	return FALSE
 
 /datum/quest/kill/proc/tick_outside(mob/living/M)
 	var/datum/weakref/W = WEAKREF(M)

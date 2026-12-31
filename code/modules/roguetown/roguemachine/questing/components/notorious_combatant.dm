@@ -74,6 +74,7 @@
 	outlaw.set_cmode(FALSE)
 	outlaw.key = chosen.key
 	taken_over = TRUE
+	quest.outlaw_players += key_name(outlaw)
 	addtimer(CALLBACK(src, PROC_REF(bind_taken_over_gear)), CONTRACT_GEAR_MARK_DELAY)
 	record_notorious_play(outlaw.ckey)
 	outlaw.stop_sound_channel(CHANNEL_LOBBYMUSIC)

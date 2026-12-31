@@ -6,6 +6,7 @@
 	var/list/challengers = list()
 	var/list/wave_boss_refs = list()
 	var/list/ghost_boss_refs = list()
+	var/list/boss_players = list()
 	var/list/engaged_defenders = list()
 	var/defenders_down_since = 0
 
@@ -106,6 +107,7 @@
 /datum/quest/kill/blockade_defense/proc/hand_over_boss(mob/living/boss, mob/dead/chosen)
 	boss.accept_ghost_player(chosen)
 	ghost_boss_refs += WEAKREF(boss)
+	boss_players += key_name(boss)
 	RegisterSignal(boss, COMSIG_LIVING_DEATH, PROC_REF(on_ghost_boss_death))
 	to_chat(boss, span_danger("You are [boss.real_name]. The adventurers who broke your blockade have provoked you!"))
 	to_chat(boss, span_danger("You can leave this ground for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE]"))
@@ -224,19 +226,39 @@
 	fellowship_roster -= defender_ref
 
 /datum/quest/kill/blockade_defense/proc/check_defenders_down()
+	var/any_recovered = FALSE
+	var/any_awake = FALSE
 	for(var/datum/weakref/defender_ref as anything in engaged_defenders)
 		var/mob/living/defender = defender_ref.resolve()
-		if(defender?.stat == CONSCIOUS)
-			defenders_down_since = 0
-			return
+		if(!defender)
+			continue
+		var/awake = defender.stat == CONSCIOUS
+		any_awake ||= awake
+		if(!counts_as_down(defender, awake))
+			any_recovered = TRUE
+	if(any_recovered)
+		defenders_down_since = 0
+		return
 	if(!defenders_down_since)
 		defenders_down_since = world.time
-	if(world.time - defenders_down_since >= NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE)
+	if(!any_awake && world.time - defenders_down_since >= NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE)
 		fail_hunt()
+
+/datum/quest/kill/blockade_defense/proc/log_challenge_result(defenders_won)
+	var/list/defenders = list()
+	for(var/datum/weakref/defender_ref as anything in fellowship_roster)
+		var/mob/living/defender = defender_ref.resolve()
+		if(defender)
+			defenders += key_name(defender)
+	var/entry = "Blockade challenge in [region]: the bosses [defenders_won ? "lost" : "won"]. Played by: [english_list(boss_players)]. Defenders: [english_list(defenders, nothing_text = "none")]."
+	log_game("BLOCKADE RESULT: [entry]")
+	message_admins(entry)
 
 /datum/quest/kill/blockade_defense/proc/end_final_wave(won)
 	if(complete)
 		return
+	if(greater_challenge)
+		log_challenge_result(won)
 	clear_wave_timers()
 	end_battleground()
 	if(won)

@@ -82,6 +82,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		/mob/living/carbon/human/species/human/northern/manatarms = 8,
 		/mob/living/carbon/human/species/human/northern/knight = 6,
 	)
+	var/list/outlaw_players = list()
 	var/party_wiped = FALSE
 	var/party_fled = FALSE
 	var/datum/weakref/gang_fellowship_ref
@@ -139,6 +140,8 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		GLOB.notorious_hunt_finished_at[WEAKREF(M)] = world.time
 
 /datum/quest/kill/notorious_bounty/mark_complete()
+	if(!complete)
+		log_hunt_result("lost to the hunters")
 	..()
 	mark_party_finished()
 	stop_hunt_tick()
@@ -146,8 +149,18 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	stand_down_combatants()
 	INVOKE_ASYNC(src, PROC_REF(settle_won_hunt))
 
+/datum/quest/kill/notorious_bounty/proc/log_hunt_result(result)
+	var/list/hunters = list()
+	for(var/mob/living/M as anything in get_hunting_party())
+		hunters += key_name(M)
+	var/entry = "[quest_type] '[boss_name]' ([region]): the outlaws [result]. Played by: [english_list(outlaw_players, nothing_text = "nobody")]. Hunters: [english_list(hunters, nothing_text = "none")]."
+	log_game("NOTORIOUS RESULT: [entry]")
+	if(length(outlaw_players))
+		message_admins(entry)
+
 /datum/quest/kill/notorious_bounty/proc/settle_won_hunt()
 	release_bosses()
+	despawn_live_hunt_mobs()
 	if(despawn_gang())
 		announce_to_party("<b>The gang scatters.</b>")
 	hunt_engaged = TRUE
@@ -167,12 +180,19 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 /datum/quest/kill/notorious_bounty/fail_hunt(message)
 	if(complete || failed)
 		return
+	if(party_wiped)
+		log_hunt_result("won, the hunters were wiped out")
+	else if(party_fled)
+		log_hunt_result("won, the hunters fled")
+	else
+		log_hunt_result("won, the hunters ran out of time")
 	mark_party_finished()
 	stop_hunt_tick()
 	end_ground()
 	release_bosses()
-	succour_fallen_hunters()
 	despawn_gang()
+	despawn_live_hunt_mobs()
+	succour_fallen_hunters()
 	return ..()
 
 /datum/quest/kill/notorious_bounty/proc/stop_hunt_tick()
@@ -203,13 +223,19 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		party = get_hunting_party()
 	if(!length(party))
 		return
+	var/any_recovered = FALSE
+	var/any_awake = FALSE
 	for(var/mob/living/M as anything in party)
-		if(M.stat == CONSCIOUS && !M.mind?.has_antag_datum(/datum/antagonist/zombie))
-			party_down_since = 0
-			return
+		var/awake = M.stat == CONSCIOUS && !M.mind?.has_antag_datum(/datum/antagonist/zombie)
+		any_awake ||= awake
+		if(!counts_as_down(M, awake))
+			any_recovered = TRUE
+	if(any_recovered)
+		party_down_since = 0
+		return
 	if(!party_down_since)
 		party_down_since = world.time
-	if(world.time - party_down_since < NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE)
+	if(any_awake || world.time - party_down_since < NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE)
 		return
 	if(outlaws_down_since && outlaws_down_since <= party_down_since)
 		return

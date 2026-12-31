@@ -1,6 +1,7 @@
 /datum/dungeon_challenge
 	var/datum/dungeon/dungeon
 	var/list/ghost_boss_refs = list()
+	var/list/boss_players = list()
 	var/list/waiting
 	var/contested = FALSE
 	var/ghost_extra_bosses = 0
@@ -122,6 +123,7 @@
 /datum/dungeon_challenge/proc/hand_over(mob/living/boss, mob/dead/chosen, is_extra = FALSE)
 	boss.accept_ghost_player(chosen)
 	ghost_boss_refs += WEAKREF(boss)
+	boss_players += key_name(boss)
 	RegisterSignal(boss, COMSIG_MOVABLE_MOVED, PROC_REF(on_boss_moved))
 	record_notorious_play(boss.ckey)
 	if(is_extra)
@@ -258,6 +260,8 @@
 /datum/dungeon_challenge/proc/end()
 	if(QDELETED(src))
 		return
+	if(taken)
+		log_result()
 	stop_parley()
 	open_gate()
 	for(var/datum/weakref/boss_ref as anything in ghost_boss_refs)
@@ -266,6 +270,21 @@
 	restore_fallen()
 	dungeon.challenge = null
 	qdel(src)
+
+/datum/dungeon_challenge/proc/log_result()
+	var/result = "ended without a winner"
+	if(dungeon.state == DUNGEON_STATE_CLEARED)
+		result = "lost"
+	else if(length(get_playing_bosses()))
+		result = "won"
+	var/list/adventurers = list()
+	for(var/datum/weakref/challenger_ref as anything in challengers)
+		var/mob/living/challenger = challenger_ref.resolve()
+		if(challenger)
+			adventurers += key_name(challenger)
+	var/entry = "Dungeon challenge in [dungeon.name]: the bosses [result]. Played by: [english_list(boss_players)]. Adventurers: [english_list(adventurers, nothing_text = "none left")]."
+	log_game("DUNGEON RESULT: [entry]")
+	message_admins(entry)
 
 /datum/dungeon_challenge/proc/release_boss(mob/living/boss)
 	if(!boss)
