@@ -58,10 +58,11 @@ const feedTitleStyle: React.CSSProperties = {
 const feedRowStyle: React.CSSProperties = {
   display: 'flex',
   justifyContent: 'space-between',
-  padding: '2px 0',
+  margin: '0 var(--p-row-bleed, 0)',
+  padding: '2px var(--p-row-pad, 0)',
   fontSize: FONT_BODY,
   color: INK,
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
 };
 
 const ledgerGridStyle: React.CSSProperties = {
@@ -88,10 +89,13 @@ const ledgerRowStyle: React.CSSProperties = {
   columnGap: 6,
   alignItems: 'center',
   padding: '3px 4px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
   fontSize: FONT_BODY,
   color: INK,
 };
+
+const stripe = (index: number) =>
+  index % 2 === 0 ? 'var(--p-row-stripe, none)' : undefined;
 
 const ledgerNameStyle: React.CSSProperties = {
   overflow: 'hidden',
@@ -150,7 +154,7 @@ const matrixRealmHeaderStyle: React.CSSProperties = {
 const matrixBucketLabelStyle: React.CSSProperties = {
   ...stickyLeftCellStyle,
   padding: '2px 8px 2px 4px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
   fontWeight: 'bold',
   color: INK,
   whiteSpace: 'nowrap',
@@ -159,7 +163,7 @@ const matrixBucketLabelStyle: React.CSSProperties = {
 const matrixCellStyle: React.CSSProperties = {
   textAlign: 'center',
   padding: '2px 4px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
 };
 
 const RealmDemandMatrix = (props: {
@@ -219,8 +223,8 @@ const RealmDemandMatrix = (props: {
           </tr>
         </thead>
         <tbody>
-          {allBuckets.map((bucket) => (
-            <tr key={bucket}>
+          {allBuckets.map((bucket, i) => (
+            <tr key={bucket} style={{ background: stripe(i) }}>
               <td style={matrixBucketLabelStyle}>{bucket}</td>
               {realmDemandSets.map(({ realm, set }) => (
                 <td key={realm.realm_id} style={matrixCellStyle}>
@@ -413,8 +417,11 @@ export const MarketView = ({
               No category is in special demand right now.
             </div>
           ) : (
-            hot.map((c) => (
-              <div key={c.category} style={feedRowStyle}>
+            hot.map((c, i) => (
+              <div
+                key={c.category}
+                style={{ ...feedRowStyle, background: stripe(i) }}
+              >
                 <span title={c.category}>{c.category}</span>
                 <span
                   style={{
@@ -446,8 +453,11 @@ export const MarketView = ({
               No warehouse is near capacity.
             </div>
           ) : (
-            crashed.map((c) => (
-              <div key={c.category} style={feedRowStyle}>
+            crashed.map((c, i) => (
+              <div
+                key={c.category}
+                style={{ ...feedRowStyle, background: stripe(i) }}
+              >
                 <span title={c.category}>{c.category}</span>
                 <span
                   style={{
@@ -473,7 +483,7 @@ export const MarketView = ({
                 <span style={{ textAlign: 'right' }}>Warehouse</span>
                 <span style={{ textAlign: 'center' }}>Demand</span>
               </div>
-              {col.map((c) => {
+              {col.map((c, i) => {
                 const refused = c.refused;
                 const fillCol = fillColor(c.fill_ratio, refused);
                 const demCol = demandColor(c.demand_mult);
@@ -481,7 +491,10 @@ export const MarketView = ({
                   ? 'FULL'
                   : `${c.consumed}/${c.capacity}m`;
                 return (
-                  <div key={c.category} style={ledgerRowStyle}>
+                  <div
+                    key={c.category}
+                    style={{ ...ledgerRowStyle, background: stripe(i) }}
+                  >
                     <span style={ledgerNameStyle} title={c.category}>
                       {c.category}
                     </span>

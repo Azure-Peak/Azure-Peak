@@ -54,6 +54,7 @@ const EventCard = ({ event }: { event: EconomicEvent }) => {
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: 8,
+          marginLeft: scarce.length > 0 || cheap.length > 0 ? -6 : 0,
         }}
       >
         {scarce.length > 0 && (
@@ -102,6 +103,7 @@ const EventCard = ({ event }: { event: EconomicEvent }) => {
 
 const EmptyMessage = ({ text }: { text: string }) => (
   <div
+    className="Parchment__Sheet"
     style={{
       color: INK_FAINT,
       textAlign: 'center',

@@ -6,44 +6,17 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
 } from '../../common/parchment';
 import type { ArtifactClass, Encampment, NoticeboardData } from '../types';
 
-const tableStyle: CSSProperties = {
-  width: '100%',
-  borderCollapse: 'collapse',
+const tableStyle = {
   fontFamily: SERIF,
   fontSize: FONT_BODY,
-};
-
-const headerCellStyle: CSSProperties = {
-  textAlign: 'left',
-  padding: '4px 8px 6px 8px',
-  color: SEAL_AMBER,
-  borderBottom: `1px solid ${INK_FAINT}`,
-};
-
-const headerCellWithDivider: CSSProperties = {
-  ...headerCellStyle,
-  borderLeft: `1px dashed ${PARCHMENT_SHADOW}`,
-};
-
-const cellStyle: CSSProperties = {
-  padding: '6px 8px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
-  verticalAlign: 'top',
   color: INK,
-};
-
-const cellWithDivider: CSSProperties = {
-  ...cellStyle,
-  borderLeft: `1px dashed ${PARCHMENT_SHADOW}`,
 };
 
 export const encampmentStatus = (encampment: Encampment) => {
@@ -88,6 +61,7 @@ export const EncampmentsSection = ({ data }: { data: NoticeboardData }) => {
 
       {encampments.length === 0 ? (
         <div
+          className="Parchment__Sheet"
           style={{
             color: INK_FAINT,
             textAlign: 'center',
@@ -112,80 +86,78 @@ const EncampmentTable = ({
   label: string;
   encampments: Encampment[];
 }) => (
-  <table style={tableStyle}>
-    <thead>
-      <tr>
-        <th style={headerCellStyle}>{label}</th>
-        <th style={headerCellWithDivider}>Region</th>
-        <th style={headerCellWithDivider}>Occupied By</th>
-        <th style={headerCellWithDivider}>Threat</th>
-        <th style={headerCellWithDivider}>Threat Cleared</th>
-        <th style={headerCellWithDivider}>Rumored Artifact</th>
-        <th style={headerCellWithDivider}>Last Report</th>
-      </tr>
-    </thead>
-    <tbody>
-      {encampments.map((encampment) => {
-        const status = encampmentStatus(encampment);
-        return (
-          <tr key={encampment.name}>
-            <td style={{ ...cellStyle, fontWeight: 'bold' }}>
-              {encampment.name}
-              {!!encampment.major && ' (Major)'}
-            </td>
-            <td style={cellWithDivider}>
-              {[encampment.region, encampment.location]
-                .filter(Boolean)
-                .join(', ') || '-'}
-            </td>
-            <td
-              style={{
-                ...cellWithDivider,
-                color: status.color,
-                fontWeight: 'bold',
-              }}
-            >
-              {status.text}
-            </td>
-            <td style={cellWithDivider}>
-              {encampmentThreat(encampment) || '-'}
-            </td>
-            <td style={cellWithDivider}>
-              {encampment.bands ? `${encampment.bands} bands` : '-'}
-            </td>
-            <td style={cellWithDivider}>{encampment.rumor || '-'}</td>
-            <td style={{ ...cellWithDivider, color: INK_SOFT }}>
-              {encampment.reported || '-'}
-            </td>
-          </tr>
-        );
-      })}
-    </tbody>
-  </table>
+  <div className="Parchment__Sheet">
+    <table className="Parchment__Table" style={tableStyle}>
+      <thead>
+        <tr>
+          <th>{label}</th>
+          <th>Region</th>
+          <th>Occupied By</th>
+          <th>Threat</th>
+          <th>Threat Cleared</th>
+          <th>Rumored Artifact</th>
+          <th>Last Report</th>
+        </tr>
+      </thead>
+      <tbody>
+        {encampments.map((encampment) => {
+          const status = encampmentStatus(encampment);
+          return (
+            <tr key={encampment.name}>
+              <td style={{ fontWeight: 'bold' }}>
+                {encampment.name}
+                {!!encampment.major && ' (Major)'}
+              </td>
+              <td>
+                {[encampment.region, encampment.location]
+                  .filter(Boolean)
+                  .join(', ') || '-'}
+              </td>
+              <td
+                style={{
+                  color: status.color,
+                  fontWeight: 'bold',
+                }}
+              >
+                {status.text}
+              </td>
+              <td>{encampmentThreat(encampment) || '-'}</td>
+              <td>{encampment.bands ? `${encampment.bands} bands` : '-'}</td>
+              <td>{encampment.rumor || '-'}</td>
+              <td style={{ color: INK_SOFT }}>{encampment.reported || '-'}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
 );
 
 const RupturesTable = ({ ruptures }: { ruptures: Encampment[] }) => (
-  <div style={{ marginTop: 20 }}>
-    <div style={sectionHeaderStyle}>Leyline Ruptures</div>
-    <div style={{ color: INK_SOFT, fontSize: FONT_BODY, marginBottom: 8 }}>
-      Occasionally, the leylines in Kingshold can rupture, leading to pockets of
-      ruin from the older days of Tarichea, or as some scholars say, pockets of
-      ruins from another dimension or time. They are quite profitable to dive
-      into.
-    </div>
-    <div
-      style={{
-        color: INK_SOFT,
-        fontStyle: 'italic',
-        fontSize: FONT_BODY,
-        marginBottom: 8,
-      }}
-    >
-      These are the rumors of leyline ruptures in Kingshold, the alleged ruins
-      they lead to, and how many bands of threats they will clear once cleared.
+  <>
+    <div className="Parchment__Sheet Parchment__Card" style={{ marginTop: 14 }}>
+      <div className="Parchment__Header">Leyline Ruptures</div>
+      <div style={{ color: INK_SOFT, fontSize: FONT_BODY, marginBottom: 8 }}>
+        Occasionally, the leylines in Kingshold can rupture, leading to pockets
+        of ruin from the older days of Tarichea, or as some scholars say,
+        pockets of ruins from another dimension or time. They are quite
+        profitable to dive into.
+      </div>
+      <div
+        style={{
+          color: INK_SOFT,
+          fontStyle: 'italic',
+          fontSize: FONT_BODY,
+          marginBottom: 8,
+        }}
+      >
+        These are the rumors of leyline ruptures in Kingshold, the alleged ruins
+        they lead to, and how many bands of threats they will clear once
+        cleared.
+      </div>
     </div>
     <EncampmentTable label="Alleged Ruin" encampments={ruptures} />
-  </div>
+  </>
 );
 
 const HelpPanel = ({ classes }: { classes: ArtifactClass[] }) => (
@@ -193,7 +165,7 @@ const HelpPanel = ({ classes }: { classes: ArtifactClass[] }) => (
     style={{
       marginTop: 8,
       padding: '8px 12px',
-      background: 'var(--p-card-bg)',
+      background: 'var(--p-card-face)',
       border: `1px solid ${INK_FAINT}`,
       color: INK_SOFT,
       fontSize: FONT_BODY,

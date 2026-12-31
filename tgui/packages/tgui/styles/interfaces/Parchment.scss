@@ -13,6 +13,10 @@
   --p-toc-line: none;
   --p-active-weight: normal;
   --p-card-face: var(--pm-sheet);
+  --p-row-line: 0 none transparent;
+  --p-row-bleed: -12px;
+  --p-row-pad: 12px;
+  --p-row-stripe: var(--pm-sheet-stripe);
   --p-field-sunken:
     inset 1px 1px 3px var(--pm-groove-dark), 1px 1px 0 var(--pm-groove-light);
 
@@ -56,6 +60,25 @@
 
     > .Parchment__Header:first-child {
       margin-top: 0;
+    }
+
+    &--writ {
+      padding: 0 18px 14px;
+
+      > .Parchment__Header:first-child {
+        margin: 0 -18px 14px;
+      }
+
+      > .Parchment__Strip {
+        margin: 0 -18px 14px;
+        padding: 6px 18px;
+        border-bottom: 1px solid var(--pm-edge);
+        background: var(--pm-sheet-stripe);
+      }
+
+      > .Parchment__Header + .Parchment__Strip {
+        margin-top: -14px;
+      }
     }
   }
 
@@ -118,6 +141,39 @@
     &:first-child {
       border-top-width: 0;
     }
+
+    &--bar,
+    &--bar:first-child {
+      margin: 14px 0 10px;
+      border-width: 1px;
+      border-radius: 3px;
+    }
+  }
+
+  &__Table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead tr {
+      @include face;
+      border-bottom: 1px solid var(--pm-edge);
+    }
+
+    th {
+      padding: 5px 12px;
+      color: var(--p-title);
+      line-height: 20px;
+      text-align: left;
+    }
+
+    td {
+      padding: 6px 12px;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(odd) {
+      background: var(--pm-sheet-stripe);
+    }
   }
 
   &__Row--odd {
@@ -169,6 +225,14 @@
 
     &--fox {
       --figure: url('~tgui/assets/character_setup/ornaments/fox_pulpit.png');
+    }
+
+    &--spearman {
+      --figure: url('~tgui/assets/character_setup/ornaments/spearman.png');
+    }
+
+    &--tigre {
+      --figure: url('~tgui/assets/character_setup/ornaments/tigre.png');
     }
 
     &--ale-drawer {

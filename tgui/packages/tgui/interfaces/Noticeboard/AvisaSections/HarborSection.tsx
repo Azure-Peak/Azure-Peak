@@ -34,7 +34,14 @@ const formatDuration = (totalSeconds: number) => {
 
 const HarborDemandCard = ({ demand }: { demand: HarborDemand }) => (
   <div style={{ ...cardStyle, marginBottom: 0 }}>
-    <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap' }}>
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'baseline',
+        flexWrap: 'wrap',
+        marginLeft: -6,
+      }}
+    >
       {demand.departing ? (
         <span style={badgeStyle(SEAL_AMBER)}>DEPARTING</span>
       ) : (
@@ -69,14 +76,8 @@ const HarborDemandCard = ({ demand }: { demand: HarborDemand }) => (
           {demand.lines.map((line) => (
             <div
               key={line.good_name}
-              style={{
-                display: 'flex',
-                alignItems: 'baseline',
-                gap: 8,
-                fontSize: FONT_BODY,
-                color: INK,
-                padding: '2px 0',
-              }}
+              className="Parchment__Field"
+              style={{ gap: 8, padding: '2px 12px', color: INK }}
             >
               <span style={{ flex: 1 }}>{line.good_name}</span>
               <span style={{ flex: '0 0 auto', color: INK_SOFT }}>
@@ -103,14 +104,8 @@ const HarborDemandCard = ({ demand }: { demand: HarborDemand }) => (
           {demand.cultural_stock.map((entry) => (
             <div
               key={entry.name}
-              style={{
-                display: 'flex',
-                alignItems: 'baseline',
-                gap: 8,
-                fontSize: FONT_BODY,
-                color: INK,
-                padding: '2px 0',
-              }}
+              className="Parchment__Field"
+              style={{ gap: 8, padding: '2px 12px', color: INK }}
             >
               <span style={{ flex: 1 }}>{entry.name}</span>
               <span style={{ flex: '0 0 auto', color: INK_SOFT }}>
@@ -148,6 +143,7 @@ export const HarborSection = ({ data }: { data: NoticeboardData }) => {
   if (demands.length === 0) {
     return (
       <div
+        className="Parchment__Sheet"
         style={{
           color: INK_FAINT,
           textAlign: 'center',

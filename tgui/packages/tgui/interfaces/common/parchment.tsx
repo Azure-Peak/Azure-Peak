@@ -167,7 +167,7 @@ export const dashedFrameStyle: CSSProperties = {
 export const stickyLeftCellStyle: CSSProperties = {
   position: 'sticky',
   left: 0,
-  background: 'var(--p-card-bg)',
+  background: 'var(--p-card-face, var(--p-card-bg))',
 };
 
 export const badgeStyle = (color: string): CSSProperties => ({

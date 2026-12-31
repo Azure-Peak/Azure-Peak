@@ -1,19 +1,18 @@
 import { useState } from 'react';
 
 import {
-  BUTTON_BG,
   cardStyle,
+  choiceButtonStyle,
   FONT_BODY,
   FONT_TITLE,
   INK,
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  rulerStyle,
+  inkInputStyle,
   SEAL_AMBER,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
 } from '../common/parchment';
 import {
   POSTING_TIER_LISTING,
@@ -67,44 +66,51 @@ export const PostingsTab = ({ data, act }: TabProps) => {
         <PostingForm data={data} act={act} onClose={() => setShowForm(false)} />
       )}
 
-      <div style={sectionHeaderStyle}>Standing Listings</div>
-      {listings.length === 0 ? (
-        <EmptyMessage text="No standing listings have been pinned." />
-      ) : (
-        <div style={postingGridStyle}>
-          {listings.map((p) => (
-            <PostingCard key={p.posting_id} posting={p} act={act} />
-          ))}
-        </div>
-      )}
+      <PostingGroup
+        title="Standing Listings"
+        empty="No standing listings have been pinned."
+        postings={listings}
+        act={act}
+      />
 
-      <hr style={rulerStyle} />
-
-      <div style={sectionHeaderStyle}>Notices</div>
-      {notices.length === 0 ? (
-        <EmptyMessage text="No notices on the board." />
-      ) : (
-        <div style={postingGridStyle}>
-          {notices.map((p) => (
-            <PostingCard key={p.posting_id} posting={p} act={act} />
-          ))}
-        </div>
-      )}
+      <PostingGroup
+        title="Notices"
+        empty="No notices on the board."
+        postings={notices}
+        act={act}
+      />
     </>
   );
 };
 
-const EmptyMessage = ({ text }: { text: string }) => (
-  <div
-    style={{
-      color: INK_FAINT,
-      textAlign: 'center',
-      padding: '12px 0',
-    }}
-  >
-    {text}
-  </div>
-);
+const PostingGroup = ({
+  title,
+  empty,
+  postings,
+  act,
+}: {
+  title: string;
+  empty: string;
+  postings: Posting[];
+  act: TabProps['act'];
+}) =>
+  postings.length === 0 ? (
+    <div className="Parchment__Sheet" style={{ margin: '14px 0 0' }}>
+      <div className="Parchment__Header">{title}</div>
+      <div style={{ color: INK_FAINT, textAlign: 'center', padding: '12px 0' }}>
+        {empty}
+      </div>
+    </div>
+  ) : (
+    <>
+      <div className="Parchment__Header Parchment__Header--bar">{title}</div>
+      <div style={postingGridStyle}>
+        {postings.map((p) => (
+          <PostingCard key={p.posting_id} posting={p} act={act} />
+        ))}
+      </div>
+    </>
+  );
 
 const PostingCard = ({
   posting,
@@ -119,7 +125,9 @@ const PostingCard = ({
       style={{
         ...cardStyle,
         marginBottom: 0,
-        background: isListing ? 'rgba(200,170,100,0.18)' : 'var(--p-card-bg)',
+        background: isListing
+          ? 'linear-gradient(rgba(200,170,100,0.18), rgba(200,170,100,0.18)), var(--p-card-face)'
+          : 'var(--p-card-face)',
         borderColor: isListing ? INK_SOFT : INK_FAINT,
       }}
     >
@@ -270,43 +278,23 @@ const PostingForm = ({
   };
 
   return (
-    <div
-      style={{
-        ...cardStyle,
-        background: BUTTON_BG,
-        borderColor: INK_SOFT,
-      }}
-    >
-      <div style={sectionHeaderStyle}>Pin a Posting</div>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div className="Parchment__Header">Pin a Posting</div>
 
       {!!data.can_post_listing && (
         <div style={{ marginBottom: 10 }}>
           <div style={fieldLabel}>Kind of posting</div>
-          <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+          <div style={{ display: 'flex', gap: 4, marginTop: 4 }}>
             <button
               type="button"
-              style={{
-                ...inkButtonStyle({}),
-                fontWeight: tier === POSTING_TIER_NOTICE ? 'bold' : 'normal',
-                background:
-                  tier === POSTING_TIER_NOTICE
-                    ? 'var(--p-tab-active-bg)'
-                    : BUTTON_BG,
-              }}
+              style={choiceButtonStyle(tier === POSTING_TIER_NOTICE)}
               onClick={() => setTier(POSTING_TIER_NOTICE)}
             >
               Notice (expires in 30m)
             </button>
             <button
               type="button"
-              style={{
-                ...inkButtonStyle({}),
-                fontWeight: tier === POSTING_TIER_LISTING ? 'bold' : 'normal',
-                background:
-                  tier === POSTING_TIER_LISTING
-                    ? 'var(--p-tab-active-bg)'
-                    : BUTTON_BG,
-              }}
+              style={choiceButtonStyle(tier === POSTING_TIER_LISTING)}
               onClick={() => setTier(POSTING_TIER_LISTING)}
             >
               Standing Listing (no expiry)
@@ -435,13 +423,9 @@ const FormField = ({
           onChange={(e) => onChange(e.target.value)}
           rows={5}
           style={{
+            ...inkInputStyle,
             width: '100%',
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            background: BUTTON_BG,
-            border: `1px solid ${INK_FAINT}`,
-            color: INK,
-            padding: '4px 6px',
+            boxSizing: 'border-box',
             resize: 'vertical',
           }}
         />
@@ -451,13 +435,9 @@ const FormField = ({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           style={{
+            ...inkInputStyle,
             width: '100%',
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            background: BUTTON_BG,
-            border: `1px solid ${INK_FAINT}`,
-            color: INK,
-            padding: '3px 6px',
+            boxSizing: 'border-box',
           }}
         />
       )}

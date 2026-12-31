@@ -23,7 +23,7 @@ export const Noticeboard = () => {
   return (
     <Window title="Noticeboard" width={1000} height={760} theme="parchment">
       <Window.Content scrollable>
-        <div style={{ ...pageStyle, position: 'relative' }}>
+        <div className="Parchment Parchment--page" style={pageStyle}>
           <button
             type="button"
             title={`Refresh market data (${data.market_refresh_cooldown}s cooldown)`}
@@ -68,6 +68,7 @@ export const Noticeboard = () => {
           {tab === 'postings' && <PostingsTab data={data} act={act} />}
           {tab === 'avisa' && <AvisaTab data={data} act={act} />}
           {tab === 'roster' && <RosterTab data={data} act={act} />}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--spearman" />
         </div>
       </Window.Content>
     </Window>

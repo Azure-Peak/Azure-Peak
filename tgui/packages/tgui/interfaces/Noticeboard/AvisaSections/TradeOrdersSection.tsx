@@ -13,6 +13,7 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
+  tintedInk,
 } from '../../common/parchment';
 import type { NoticeboardData, TradeOrder } from '../types';
 
@@ -80,7 +81,12 @@ const OrderCard = ({ order }: { order: TradeOrder }) => {
   return (
     <div style={{ ...cardStyle, marginBottom: 0, padding: '6px 10px' }}>
       <div
-        style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap' }}
+        style={{
+          display: 'flex',
+          alignItems: 'baseline',
+          flexWrap: 'wrap',
+          marginLeft: -6,
+        }}
       >
         {!!order.blockaded && (
           <span style={badgeStyle(SEAL_RED)}>BLOCKADED</span>
@@ -92,7 +98,7 @@ const OrderCard = ({ order }: { order: TradeOrder }) => {
           <span style={badgeStyle(SEAL_GREEN)}>STOCKPILE</span>
         )}
         {!!order.petitioned && (
-          <span style={badgeStyle(PETITION_PURPLE)}>
+          <span style={badgeStyle(tintedInk(PETITION_PURPLE))}>
             STEWARD&apos;S PETITION
           </span>
         )}
@@ -154,6 +160,7 @@ const OrderCard = ({ order }: { order: TradeOrder }) => {
 
 const EmptyMessage = ({ text }: { text: string }) => (
   <div
+    className="Parchment__Sheet"
     style={{
       color: INK_FAINT,
       textAlign: 'center',
@@ -169,7 +176,7 @@ const HelpPanel = () => (
     style={{
       marginTop: 8,
       padding: '8px 12px',
-      background: 'var(--p-card-bg)',
+      background: 'var(--p-card-face)',
       border: `1px solid ${INK_FAINT}`,
       color: INK_SOFT,
       fontSize: FONT_BODY,

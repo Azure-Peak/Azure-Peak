@@ -146,7 +146,10 @@ export const AvisaTab = ({ data, act }: TabProps) => {
 };
 
 const AssemblySection = ({ act }: { act: TabProps['act'] }) => (
-  <div style={{ padding: '12px 0', textAlign: 'center' }}>
+  <div
+    className="Parchment__Sheet"
+    style={{ padding: '18px 12px', textAlign: 'center' }}
+  >
     <div
       style={{
         color: INK_FAINT,

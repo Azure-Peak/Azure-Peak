@@ -45,6 +45,16 @@ File: character_setup/ornaments/ale_drawer.png
 - License: Public Domain in the United States. From Project Gutenberg.
 - Changes: Cropped, cleaned and converted to a single color mask.
 
+File: character_setup/ornaments/spearman.png
+- Source: Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt. https://www.gutenberg.org/cache/epub/44566/images/cut115.jpg
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
+File: character_setup/ornaments/tigre.png
+- Source: John Vinycomb, "Fictitious & Symbolic Creatures in Art" (Chapman and Hall, 1906). https://www.gutenberg.org/cache/epub/40825/images/img083.jpg
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
 ## Frame
 
 File: character_setup/ornaments/knotwork_frame.png

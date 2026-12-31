@@ -1,18 +1,20 @@
+import type { ReactNode } from 'react';
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
-import {
-  AnimatedNumber,
-  Box,
-  Button,
-  Icon,
-  Section,
-  Stack,
-  Tooltip,
-} from 'tgui-core/components';
+import { AnimatedNumber, Box, Tooltip } from 'tgui-core/components';
 import { round } from 'tgui-core/math';
-import type { BooleanLike } from 'tgui-core/react';
+import { type BooleanLike, classes } from 'tgui-core/react';
 import { toTitleCase } from 'tgui-core/string';
 
+import {
+  INK_SOFT,
+  inkButtonStyle,
+  pageStyle,
+  SEAL_GREEN,
+  SEAL_RED,
+  subTabStyle,
+  titleStyle,
+} from './common/parchment';
 import { TegakiAnimation } from './common/TegakiAnimation';
 
 type Data = {
@@ -49,10 +51,12 @@ export const NewPlayerPanel = () => {
   switch (ticker_state) {
     case TickerState.Startup:
     case TickerState.Pregame:
-      calculatedHeight = 600;
+      calculatedHeight = 660;
+      break;
+    case TickerState.Playing:
+      calculatedHeight = 440;
       break;
     case TickerState.SettingUp:
-    case TickerState.Playing:
     case TickerState.Finished:
       calculatedHeight = 400;
       break;
@@ -66,10 +70,11 @@ export const NewPlayerPanel = () => {
       theme="parchment"
     >
       <Window.Content>
-        <Stack vertical fill height="96%" m={1}>
-          <Stack.Item>
-            <WelcomeAnimation />
-          </Stack.Item>
+        <div
+          className="Parchment Parchment--page"
+          style={{ ...pageStyle, height: '100%', padding: '8px 14px 12px' }}
+        >
+          <WelcomeAnimation />
           <NewPlayerButtons />
           {[TickerState.Startup, TickerState.Pregame].includes(ticker_state) ? (
             <PreGame />
@@ -77,7 +82,7 @@ export const NewPlayerPanel = () => {
           {ticker_state === TickerState.SettingUp ? <SettingUpGame /> : null}
           {ticker_state === TickerState.Playing ? <ActiveGame /> : null}
           {ticker_state === TickerState.Finished ? <FinishedGame /> : null}
-        </Stack>
+        </div>
       </Window.Content>
     </Window>
   );
@@ -100,27 +105,71 @@ const WelcomeAnimation = () => {
   );
 };
 
+const LobbyButton = (props: {
+  children: ReactNode;
+  disabled?: boolean;
+  tooltip?: string | null;
+  onClick: () => void;
+}) => {
+  const { children, disabled, tooltip, onClick } = props;
+  const button = (
+    <button
+      type="button"
+      aria-disabled={disabled}
+      style={{
+        ...inkButtonStyle({ disabled }),
+        display: 'block',
+        flexShrink: 0,
+        width: '100%',
+        marginBottom: '6px',
+        padding: '5px 10px',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap',
+        fontWeight: 'normal',
+      }}
+      onClick={disabled ? undefined : onClick}
+    >
+      {children}
+    </button>
+  );
+  return tooltip ? <Tooltip content={tooltip}>{button}</Tooltip> : button;
+};
+
+const LobbyField = (props: { label: string; children: ReactNode }) => (
+  <div className="Parchment__Field">
+    <span style={{ flexShrink: 0, color: INK_SOFT }}>{props.label}</span>
+    <span
+      style={{
+        flex: 1,
+        minWidth: 0,
+        marginLeft: '12px',
+        overflow: 'hidden',
+        textAlign: 'right',
+        textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {props.children}
+    </span>
+  </div>
+);
+
 const NewPlayerButtons = () => {
-  const { act, data } = useBackend<Data>();
+  const { act } = useBackend<Data>();
 
   return (
-    <>
-      <Stack.Item>
-        <Button onClick={() => act('show_preferences')} fluid icon="user">
-          Character Setup
-        </Button>
-      </Stack.Item>
-      <Stack.Item>
-        <Button onClick={() => act('show_options')} fluid icon="cog">
-          Game Options
-        </Button>
-      </Stack.Item>
-      <Stack.Item>
-        <Button onClick={() => act('show_keybinds')} fluid icon="keyboard">
-          Keybindings
-        </Button>
-      </Stack.Item>
-    </>
+    <div style={{ flexShrink: 0, margin: '8px 0 4px' }}>
+      <LobbyButton onClick={() => act('show_preferences')}>
+        Character Setup
+      </LobbyButton>
+      <LobbyButton onClick={() => act('show_options')}>
+        Game Options
+      </LobbyButton>
+      <LobbyButton onClick={() => act('show_keybinds')}>
+        Keybindings
+      </LobbyButton>
+    </div>
   );
 };
 
@@ -130,69 +179,71 @@ const PreGame = () => {
 
   return (
     <>
-      <Stack.Item>
-        <Section title="Pre-Game Lobby">
-          <Stack align="center" justify="space-between">
-            <Stack.Item minWidth={0}>
-              <Stack vertical>
-                {data.active_character ? (
-                  <Stack.Item overflowX="hidden">
-                    Playing As: {data.active_character}
-                  </Stack.Item>
-                ) : null}
-                <Stack.Item>
-                  Time to start:{' '}
-                  {time_remaining > 0 ? (
-                    <AnimatedNumber
-                      value={round(time_remaining / 10, 0)}
-                      format={(val) => `${val.toFixed(0)}s`}
-                    />
-                  ) : time_remaining === -10 ? (
-                    'DELAYED'
-                  ) : (
-                    'SOON'
-                  )}
-                </Stack.Item>
-                <Stack.Item>Total players ready: {ready_count}</Stack.Item>
-              </Stack>
-            </Stack.Item>
-            <Stack.Item>
-              <Stack vertical align="center">
-                <Stack.Item>
-                  <Button.Checkbox
-                    checked={!!ready}
-                    selected={!!ready}
-                    onClick={() => act('ready')}
-                  >
-                    {ready ? 'Ready' : 'Not Ready'}
-                  </Button.Checkbox>
-                </Stack.Item>
-                <Stack.Item>
-                  <Tooltip content="Ready up for 20 mammons in a stashed pouch, full hydration, full nutrition, a great meal buff and +1 triumph!">
-                    {ready ? (
-                      <Box color="good">Ready Bonus! (?)</Box>
-                    ) : (
-                      <Box color="bad">No Bonus (?)</Box>
-                    )}
-                  </Tooltip>
-                </Stack.Item>
-              </Stack>
-            </Stack.Item>
-          </Stack>
-        </Section>
-      </Stack.Item>
-      <Stack.Item grow>
-        <Section title="Classes" fill scrollable>
-          <Stack vertical>
-            {ready_jobs.map((job) => (
-              <Stack.Item key={job.name}>
-                <b>{job.name}</b> ({job.length})
-                {job.players ? ` - ${job.players}` : null}
-              </Stack.Item>
-            ))}
-          </Stack>
-        </Section>
-      </Stack.Item>
+      <div
+        className="Parchment__Sheet Parchment__Card"
+        style={{ flexShrink: 0 }}
+      >
+        <div className="Parchment__Header">Pre-Game Lobby</div>
+        {data.active_character ? (
+          <LobbyField label="Playing As:">{data.active_character}</LobbyField>
+        ) : null}
+        <LobbyField label="Time to start:">
+          {time_remaining > 0 ? (
+            <AnimatedNumber
+              value={round(time_remaining / 10, 0)}
+              format={(val) => `${val.toFixed(0)}s`}
+            />
+          ) : time_remaining === -10 ? (
+            'DELAYED'
+          ) : (
+            'SOON'
+          )}
+        </LobbyField>
+        <LobbyField label="Total players ready:">{ready_count}</LobbyField>
+        <div style={{ display: 'flex', alignItems: 'center', marginTop: 8 }}>
+          <button
+            type="button"
+            style={{
+              ...subTabStyle(!!ready),
+              flex: 1,
+              padding: '5px 10px',
+            }}
+            onClick={() => act('ready')}
+          >
+            {ready ? 'Ready' : 'Not Ready'}
+          </button>
+          <Tooltip content="Ready up for 20 mammons in a stashed pouch, full hydration, full nutrition, a great meal buff and +1 triumph!">
+            <span
+              style={{
+                width: '130px',
+                flexShrink: 0,
+                textAlign: 'right',
+                color: ready ? SEAL_GREEN : SEAL_RED,
+              }}
+            >
+              {ready ? 'Ready Bonus! (?)' : 'No Bonus (?)'}
+            </span>
+          </Tooltip>
+        </div>
+      </div>
+      <div
+        className="Parchment__Sheet Parchment__Sheet--list"
+        style={{ flex: 1, minHeight: 0 }}
+      >
+        <div className="Parchment__Header">Classes</div>
+        <div className="Parchment__Scroll">
+          {ready_jobs.map((job, i) => (
+            <div
+              key={job.name}
+              className={classes([i % 2 === 0 && 'Parchment__Row--odd'])}
+              style={{ padding: '4px 12px' }}
+            >
+              <b>{job.name}</b> ({job.length})
+              {job.players ? ` - ${job.players}` : null}
+            </div>
+          ))}
+        </div>
+      </div>
     </>
   );
 };
@@ -202,76 +253,47 @@ const ActiveGame = () => {
   const { migrant } = data;
 
   return (
-    <Stack.Item>
-      <Section title="Late Join">
-        <Stack vertical>
-          <Stack.Item>
-            <Button
-              onClick={() => act('late_join')}
-              disabled={migrant}
-              tooltip={migrant ? 'You are in the migrant queue.' : null}
-              fluid
-              ellipsis
-              icon="door-open"
-            >
-              {data.active_character
-                ? `Join Late (Playing As: ${data.active_character})`
-                : 'Join Late'}
-            </Button>
-          </Stack.Item>
-          <Stack.Item>
-            <Button onClick={() => act('migrants')} fluid icon="caravan">
-              Migration
-            </Button>
-          </Stack.Item>
-          <Stack.Item>
-            <Button onClick={() => act('manifest')} fluid icon="users">
-              Actors
-            </Button>
-          </Stack.Item>
-          <Stack.Item>
-            <Button onClick={() => act('observe')} fluid icon="eye">
-              Voyeur
-            </Button>
-          </Stack.Item>
-        </Stack>
-      </Section>
-    </Stack.Item>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div className="Parchment__Header">Late Join</div>
+      <div style={{ paddingTop: '4px' }}>
+        <LobbyButton
+          onClick={() => act('late_join')}
+          disabled={!!migrant}
+          tooltip={migrant ? 'You are in the migrant queue.' : null}
+        >
+          {data.active_character
+            ? `Join Late (Playing As: ${data.active_character})`
+            : 'Join Late'}
+        </LobbyButton>
+        <LobbyButton onClick={() => act('migrants')}>Migration</LobbyButton>
+        <LobbyButton onClick={() => act('manifest')}>Actors</LobbyButton>
+        <LobbyButton onClick={() => act('observe')}>Voyeur</LobbyButton>
+      </div>
+    </div>
   );
 };
 
-const SettingUpGame = () => {
-  return (
-    <Stack.Item grow>
-      <Section fill>
-        <Stack vertical fill align="center" justify="center">
-          <Stack.Item fontSize={1.4} bold mb={2}>
-            Round Is Starting...
-          </Stack.Item>
-          <Stack.Item>
-            <Icon size={2} name="clock" spin />
-          </Stack.Item>
-        </Stack>
-      </Section>
-    </Stack.Item>
-  );
-};
+const LobbyNotice = (props: { title: string; children?: ReactNode }) => (
+  <div
+    className="Parchment__Sheet"
+    style={{
+      display: 'flex',
+      flex: 1,
+      flexDirection: 'column',
+      justifyContent: 'center',
+      textAlign: 'center',
+    }}
+  >
+    <div style={titleStyle}>{props.title}</div>
+    {props.children}
+  </div>
+);
 
-const FinishedGame = () => {
-  return (
-    <Stack.Item grow>
-      <Section fill>
-        <Stack vertical fill align="center" justify="center">
-          <Stack.Item fontSize={1.4} bold mb={2}>
-            WEEKS END
-          </Stack.Item>
-          <Stack.Item>
-            <Icon size={2} name="clock" spin />
-          </Stack.Item>
-          <Stack.Item mt={2}>Thanks For Playing!</Stack.Item>
-          <Stack.Item fontSize={0.8}>The server will restart soon.</Stack.Item>
-        </Stack>
-      </Section>
-    </Stack.Item>
-  );
-};
+const SettingUpGame = () => <LobbyNotice title="Round Is Starting..." />;
+
+const FinishedGame = () => (
+  <LobbyNotice title="WEEKS END">
+    <div style={{ marginTop: '8px' }}>Thanks For Playing!</div>
+    <div style={{ color: INK_SOFT }}>The server will restart soon.</div>
+  </LobbyNotice>
+);
