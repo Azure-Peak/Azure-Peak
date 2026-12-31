@@ -25,9 +25,6 @@
 			return TRUE
 
 		if("keybindings_reset")
-			var/choice = tgalert(user, "Do you really want to reset your keybindings?", "Setup keybindings", "Do It", "Cancel")
-			if(choice != "Do It")
-				return TRUE
 			key_bindings = deepCopyList(GLOB.hotkey_keybinding_list_by_key)
 			user.client.update_movement_keys()
 			save_preferences()
@@ -48,7 +45,7 @@
 		var escPressed = e.keyCode == 27 ? 1 : 0;
 
 		var key = e.key
-		if(e.shiftKey && e.keyCode != 16)
+		if(e.shiftKey && e.keyCode >= 48 && e.keyCode <= 90)
 			key = String.fromCharCode(e.keyCode)
 
 		var url = 'byond://?_src_=prefs;preference=keybindings_set;keybinding=[kb.name];old_key=[encoded_old_key];clear_key='+escPressed+';key='+encodeURIComponent(key)+';alt='+alt+';ctrl='+ctrl+';shift='+shift+';numpad='+numpad+';key_code='+e.keyCode;
@@ -68,7 +65,7 @@
 	// no matter what we gotta kill the window because it only fires once ever
 	user << browse(null, "window=capturekeypress")
 
-	if(!kb_name)
+	if(!GLOB.keybindings_by_name[kb_name])
 		return
 
 	if(clear_key)
@@ -102,10 +99,20 @@
 		else
 			full_key = "[AltMod][CtrlMod][ShiftMod][NPad][new_key]"
 
-	if(key_bindings[old_key])
+	if(kb_name in key_bindings[full_key])
+		return
+
+	if(kb_name in key_bindings[old_key])
 		key_bindings[old_key] -= kb_name
 		if(!length(key_bindings[old_key]))
 			key_bindings -= old_key
+	else
+		var/bound_keys = 0
+		for(var/key in key_bindings)
+			if(kb_name in key_bindings[key])
+				bound_keys++
+		if(bound_keys >= MAX_KEYS_PER_KEYBIND)
+			return
 	key_bindings[full_key] += list(kb_name)
 	key_bindings[full_key] = sortList(key_bindings[full_key])
 

@@ -9,7 +9,7 @@
 				return CHARACTER_ACT_DATA_UPDATE
 
 			var/datum/virtue/origin/V = GLOB.virtues[picked]
-			if(!V.name)
+			if(!V?.name)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(V.restricted == TRUE && (pref_species.type in V.races))
 				return

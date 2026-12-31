@@ -1,4 +1,4 @@
-import { HeadshotButton, PrefRow } from 'pm/components';
+import { Headshot, HeadshotLink, PrefRow } from 'pm/components';
 import { useConstantPrefs } from 'pm/constant_data';
 import { usePopupId } from 'pm/popups';
 import type { AllPagesData } from 'pm/tabs/CharacterCreator/data';
@@ -134,14 +134,14 @@ export const PreviewPane = () => {
           </Button>
         </Stack.Item>
         <Stack.Item>
-          <HeadshotButton
-            action="headshot"
-            link={headshot_link}
-            subtitle="Headshot"
-            tooltip="Optional headshot image that will be shown to other players in the examine panel and chat."
-          />
+          <Headshot link={headshot_link} subtitle="Headshot" />
         </Stack.Item>
         <Stack.Item>
+          <HeadshotLink
+            action="headshot"
+            link={headshot_link}
+            description="Optional headshot image that will be shown to other players in the examine panel and chat."
+          />
           <PrefRow.Field
             label="Artist"
             tooltip="Artist credit for your headshot; generally, a name or username."

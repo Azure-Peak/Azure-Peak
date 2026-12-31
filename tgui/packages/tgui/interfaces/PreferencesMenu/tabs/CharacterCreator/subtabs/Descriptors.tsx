@@ -270,9 +270,14 @@ const Gallery = (props: GalleryProps) => {
         </LabeledListLikeTooltip>
       }
       buttons={
-        <Button disabled={!list.length} onClick={onClear}>
+        <Button.Confirm
+          disabled={!list.length}
+          width="6em"
+          textAlign="center"
+          onClick={onClear}
+        >
           Clear
-        </Button>
+        </Button.Confirm>
       }
     >
       {Array.from({ length: GALLERY_SIZE }, (_, i) => (

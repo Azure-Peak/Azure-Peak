@@ -1,4 +1,4 @@
-import { HeadshotButton, PrefRow } from 'pm/components';
+import { Headshot, HeadshotLink, PrefRow } from 'pm/components';
 import { type FeatureOption, useConstantPrefs } from 'pm/constant_data';
 import type { Color } from 'pm/data';
 import { SubtabVillainDownstream } from 'pm/downstream/tabs/CharacterCreator/subtabs/Villains';
@@ -59,14 +59,10 @@ const VillainHeadshot = (props: VillainHeadshotProps) => {
 
   return (
     <>
-      <Box textAlign="center" mb={1}>
-        <HeadshotButton
-          action={action}
-          link={link}
-          subtitle={subtitle}
-          tooltip={tooltip}
-        />
+      <Box mb={1}>
+        <Headshot link={link} subtitle={subtitle} />
       </Box>
+      <HeadshotLink action={action} link={link} description={tooltip} />
       <PrefRow.Field
         label="Artist"
         tooltip={`Artist credit for your ${name} headshot; generally, a name or username.`}

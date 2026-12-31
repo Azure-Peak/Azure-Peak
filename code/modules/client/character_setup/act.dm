@@ -40,10 +40,11 @@
 			// no need to do CHARACTER_ACT_PREVIEW_UPDATE because we won't have changed the body, just display status
 			return CHARACTER_ACT_DATA_UPDATE
 		if("export_save")
-			user.client.export_savefile()
-			return CHARACTER_ACT_PREVIEW_UPDATE
+			user.client.send_savefile_export()
+			return CHARACTER_ACT_DATA_UPDATE
 		if("playerquality")
-			check_pq_menu(user.ckey)
+			if(!should_hide_pq_for(user))
+				check_pq_menu(user.ckey)
 			return CHARACTER_ACT_DATA_UPDATE
 		if("triumphs")
 			user.show_triumphs_list()
@@ -65,12 +66,16 @@
 				parchment_skin = new_skin
 			return CHARACTER_ACT_DATA_UPDATE
 		if("bancheck")
+			if(!COOLDOWN_FINISHED(src, bancheck_cooldown))
+				return CHARACTER_ACT_DATA_UPDATE
+			COOLDOWN_START(src, bancheck_cooldown, 1 SECONDS)
 			var/role_to_check = params["bancheck"]
-			var/list/ban_details = is_banned_from_with_details(parent.ckey, parent.address, parent.computer_id, role_to_check)
+			var/list/matching_bans = is_banned_from_with_details(parent.ckey, parent.address, parent.computer_id, role_to_check)
 			var/admin = FALSE
 			if(GLOB.admin_datums[parent.ckey] || GLOB.deadmins[parent.ckey])
 				admin = TRUE
-			for(var/i in ban_details)
+			var/list/ban_details
+			for(var/i in matching_bans)
 				if(admin && !text2num(i["applies_to_admins"]))
 					continue
 				ban_details = i

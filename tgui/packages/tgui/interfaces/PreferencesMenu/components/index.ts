@@ -1,7 +1,7 @@
 export { CollapsibleShared } from './CollapsibleShared';
 export { ColorButton, ensureColorHash } from './ColorButton';
 export { CustomImageButton } from './CustomImageButton';
-export { HeadshotButton } from './HeadshotButton';
+export { Headshot, HeadshotLink } from './Headshot';
 export { LabeledGridList } from './LabeledGridList';
 export { LabeledListLikeTooltip } from './LabeledListLikeTooltip';
 export { MarkingImageButton } from './MarkingImageButton';

@@ -1,6 +1,7 @@
 /datum/preferences
 	var/current_tab = PREFERENCE_TAB_CHARACTER_CREATOR
 	var/list/history_log = list()
+	COOLDOWN_DECLARE(bancheck_cooldown)
 
 // kept for legacy reasons
 /datum/preferences/proc/ShowChoices(mob/user, tabchoice = null)

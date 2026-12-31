@@ -6,7 +6,7 @@ import {
   usePopupId,
 } from 'pm/popups';
 import { useSearch } from 'pm/search';
-import { useState } from 'react';
+import { type PropsWithChildren, useState } from 'react';
 import { ReactSortable } from 'react-sortablejs';
 import { Button, Icon, Input, Section, Stack } from 'tgui-core/components';
 
@@ -71,6 +71,8 @@ const PopupCharacterSelectInner = () => {
       favorited_slots.indexOf(a.index) - favorited_slots.indexOf(b.index),
   );
 
+  const source = slots.find((slot) => slot.index === copying);
+
   const { query, setQuery, results } = useSearch({
     items: regular,
     getName: (s) => s.real_name,
@@ -111,7 +113,7 @@ const PopupCharacterSelectInner = () => {
                 favorite
                 showCopy={adv}
                 slot={slot}
-                copying={copying}
+                source={source}
                 setCopying={setCopying}
               />
             ))}
@@ -151,7 +153,7 @@ const PopupCharacterSelectInner = () => {
                 slot={slot}
                 showCopy={adv}
                 showHarm={adv}
-                copying={copying}
+                source={source}
                 setCopying={setCopying}
               />
             </Stack.Item>
@@ -167,7 +169,7 @@ const CharacterSlot = (props: {
   slot: Slot;
   showCopy?: boolean;
   showHarm?: boolean;
-  copying: number | null;
+  source?: Slot;
   setCopying: React.Dispatch<React.SetStateAction<number | null>>;
 }) => {
   const {
@@ -175,12 +177,53 @@ const CharacterSlot = (props: {
     slot,
     showCopy = false,
     showHarm = false,
-    copying,
+    source,
     setCopying,
   } = props;
   const [, setPopup] = usePopupId();
   const { act, data } = usePopupBackend<PopupCharacterSelectData>();
   const { slot: currentSlot } = data;
+  const [confirming, setConfirming] = useState<'overwrite' | 'delete'>();
+  const copying = source?.index === slot.index;
+
+  const paste = () => {
+    if (source) {
+      act('copy_slot', { from: source.index, to: slot.index });
+    }
+  };
+
+  if (showHarm && confirming === 'overwrite' && source) {
+    return (
+      <SlotConfirm
+        confirmText="Confirm Overwrite"
+        onCancel={() => setConfirming(undefined)}
+        onConfirm={() => {
+          setConfirming(undefined);
+          paste();
+        }}
+      >
+        Overwrite slot {slot.index} (<b>{slot.real_name}</b>) with slot{' '}
+        {source.index} (<b>{source.real_name || 'No Data'}</b>)? This is
+        irreversible.
+      </SlotConfirm>
+    );
+  }
+
+  if (showHarm && confirming === 'delete') {
+    return (
+      <SlotConfirm
+        confirmText="Confirm DELETION"
+        onCancel={() => setConfirming(undefined)}
+        onConfirm={() => {
+          setConfirming(undefined);
+          act('delete_slot', { index: slot.index });
+        }}
+      >
+        Delete slot {slot.index} (<b>{slot.real_name}</b>)? This is
+        irreversible.
+      </SlotConfirm>
+    );
+  }
 
   return (
     <Section>
@@ -225,17 +268,10 @@ const CharacterSlot = (props: {
         {showCopy ? (
           <Stack.Item>
             <Button
-              icon={copying === slot.index ? 'copy' : 'copy-o'}
-              selected={copying === slot.index}
+              icon={copying ? 'copy' : 'copy-o'}
+              selected={copying}
               tooltip="Copy"
-              onClick={() =>
-                setCopying((x) => {
-                  if (x === slot.index) {
-                    return null;
-                  }
-                  return slot.index;
-                })
-              }
+              onClick={() => setCopying(copying ? null : slot.index)}
             />
           </Stack.Item>
         ) : null}
@@ -244,14 +280,10 @@ const CharacterSlot = (props: {
             <Button
               icon="paste-o"
               tooltip="Paste"
-              onClick={() => {
-                if (copying) {
-                  act('copy_slot', {
-                    from: copying,
-                    to: slot.index,
-                  });
-                }
-              }}
+              disabled={!source || copying}
+              onClick={() =>
+                slot.real_name ? setConfirming('overwrite') : paste()
+              }
             />
           </Stack.Item>
         ) : null}
@@ -268,15 +300,40 @@ const CharacterSlot = (props: {
         </Stack.Item>
         {showHarm ? (
           <Stack.Item>
-            <Button.Confirm
+            <Button
               icon="trash"
-              confirmContent="Confirm IRREVERSIBLE deletion?"
-              onClick={() => {
-                act('delete_slot', { index: slot.index });
-              }}
+              tooltip="Delete"
+              disabled={currentSlot === slot.index || !slot.real_name}
+              onClick={() => setConfirming('delete')}
             />
           </Stack.Item>
         ) : null}
+      </Stack>
+    </Section>
+  );
+};
+
+const SlotConfirm = (
+  props: PropsWithChildren<{
+    confirmText: string;
+    onCancel: () => void;
+    onConfirm: () => void;
+  }>,
+) => {
+  const { children, confirmText, onCancel, onConfirm } = props;
+
+  return (
+    <Section>
+      <Stack align="center">
+        <Stack.Item grow>{children}</Stack.Item>
+        <Stack.Item>
+          <Button color="bad" onClick={onConfirm}>
+            {confirmText}
+          </Button>
+        </Stack.Item>
+        <Stack.Item>
+          <Button onClick={onCancel}>Get Me Outta Here</Button>
+        </Stack.Item>
       </Stack>
     </Section>
   );

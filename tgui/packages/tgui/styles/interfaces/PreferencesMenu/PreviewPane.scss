@@ -53,8 +53,12 @@
     }
   }
 
-  &__Headshot.Button {
+  &__Headshot {
     @include sunken;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 4px 6px 2px;
+    border: 1px solid;
     border-color: var(--pm-edge);
     background: var(--pm-panel);
   }

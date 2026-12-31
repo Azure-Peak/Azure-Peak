@@ -24,12 +24,15 @@ const PINNED_OPTION = /^(None|Default)\b/;
 type RowProps = {
   label?: string;
   tooltip?: ReactNode;
+  tooltipPosition?: ComponentProps<
+    typeof LabeledListLikeTooltip
+  >['tooltipPosition'];
   extra?: ReactNode;
   className?: string;
 };
 
 export const PrefRow = (props: PropsWithChildren<RowProps>) => {
-  const { className, label, tooltip, extra, children } = props;
+  const { className, label, tooltip, tooltipPosition, extra, children } = props;
 
   return (
     <Box
@@ -42,7 +45,10 @@ export const PrefRow = (props: PropsWithChildren<RowProps>) => {
       {label === undefined ? null : (
         <Box className="PreferencesMenu__Row__Label">
           {tooltip ? (
-            <LabeledListLikeTooltip tooltip={tooltip}>
+            <LabeledListLikeTooltip
+              tooltip={tooltip}
+              tooltipPosition={tooltipPosition}
+            >
               {label}
             </LabeledListLikeTooltip>
           ) : (

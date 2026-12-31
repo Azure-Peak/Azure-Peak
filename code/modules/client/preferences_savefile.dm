@@ -273,6 +273,12 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	if(alert(src, "Are you sure you want to export your preferences? This will create a file on your computer that contains your preferences.", "Export Preferences", "Yes", "No") == "No")
 		return
 
+	send_savefile_export()
+
+/client/proc/send_savefile_export()
+	if(!prefs?.path)
+		return
+
 	if(!fexists(prefs.path))
 		to_chat(src, span_warning("No savefile, what?!"))
 		return

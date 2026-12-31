@@ -36,7 +36,9 @@
 			var/static/list/custom_descriptor_types = CUSTOM_DESCRIPTOR_TYPE_LIST
 
 			var/index = text2num(params["index"])
-			var/datum/custom_descriptor_entry/custom_entry = custom_descriptors[index]
+			var/datum/custom_descriptor_entry/custom_entry = LAZYACCESS(custom_descriptors, index)
+			if(!custom_entry)
+				return CHARACTER_ACT_DATA_UPDATE
 			var/is_article_only = (custom_descriptor_types[index] in article_only_types)
 			var/translation = is_article_only ? article_translation : full_translation
 			var/input_list = is_article_only ? article_input : full_input
@@ -55,7 +57,9 @@
 
 		if("custom_descriptor_content")
 			var/index = text2num(params["index"])
-			var/datum/custom_descriptor_entry/custom_entry = custom_descriptors[index]
+			var/datum/custom_descriptor_entry/custom_entry = LAZYACCESS(custom_descriptors, index)
+			if(!custom_entry)
+				return CHARACTER_ACT_DATA_UPDATE
 			var/new_content = get_submitted_text(params, CUSTOM_DESCRIPTOR_TEXT_LENGTH)
 			if(isnull(new_content))
 				new_content = tgui_input_text(user, "Describe the feature", "Describe myself", custom_entry.content_text, max_length = CUSTOM_DESCRIPTOR_TEXT_LENGTH, encode = FALSE)
@@ -232,10 +236,6 @@
 			if(!length(img_gallery))
 				to_chat(user, span_danger("You don't have any images in your gallery to clear!"))
 				return CHARACTER_ACT_DATA_UPDATE
-			var/slot_before = default_slot
-			var/dachoice = tgui_alert(user, "Do you really want to clear your image gallery?", "Clear Gallery", list("Yae", "Nae"))
-			if(dachoice != "Yae" || slot_before != default_slot)
-				return CHARACTER_ACT_DATA_UPDATE
 			img_gallery = list()
 			verbose_pref_log_notification(user, "warning", "Cleared image gallery")
 			log_game("[user] has cleared their image gallery.")
@@ -279,10 +279,6 @@
 		if("clear_nsfw_img_gallery")
 			if(!length(nsfw_img_gallery))
 				to_chat(user, span_danger("You don't have any images in your NSFW gallery to clear!"))
-				return CHARACTER_ACT_DATA_UPDATE
-			var/slot_before = default_slot
-			var/dachoice = tgui_alert(user, "Do you really want to clear your NSFW image gallery?", "Clear NSFW Gallery", list("Yae", "Nae"))
-			if(dachoice != "Yae" || slot_before != default_slot)
 				return CHARACTER_ACT_DATA_UPDATE
 			nsfw_img_gallery = list()
 			verbose_pref_log_notification(user, "warning", "Cleared NSFW image gallery")

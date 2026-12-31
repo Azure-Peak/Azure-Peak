@@ -25,10 +25,8 @@
 			if(!islist(new_list) || length(new_list) > max_save_slots)
 				return CHARACTER_ACT_DATA_UPDATE
 			// try to filter out href exploits
-			if(length(new_list))
-				if(!isnum(new_list[1]))
-					return CHARACTER_ACT_DATA_UPDATE
-			favorited_slots = new_list
+			favorited_slots = (new_list & favorited_slots) | favorited_slots
+			save_preferences()
 			return CHARACTER_ACT_DATA_UPDATE
 		if("changeslot_index")
 			var/index = sanitize_integer(text2num(params["index"]), 0, max_save_slots, -1)
@@ -54,7 +52,7 @@
 			if(from_index == -1)
 				return CHARACTER_ACT_DATA_UPDATE
 			var/to_index = sanitize_integer(text2num(params["to"]), 0, max_save_slots, -1)
-			if(to_index == -1)
+			if(to_index == -1 || to_index == from_index)
 				return CHARACTER_ACT_DATA_UPDATE
 
 			var/savefile/S = new /savefile(path)
@@ -70,9 +68,6 @@
 			var/to_name
 			if(S.dir.Find("character[to_index]"))
 				S["character[to_index]/real_name"] >> to_name
-
-				if(tgui_alert(user, "You are about to overwrite slot #[to_index], containing character [to_name || "ERROR"], with slot #[from_index] containing character [from_name]. This is irreversible, continue?", "IRREVERSIBLE OVERWRITE", list("Get Me Outta Here", "Confirm Overwrite")) != "Confirm Overwrite")
-					return CHARACTER_ACT_DATA_UPDATE
 
 			to_chat(user, span_danger("Copying slot #[from_index] ([from_name]) over #[to_index] ([to_name || "None"])"))
 
@@ -105,17 +100,12 @@
 			var/their_name
 			S["real_name"] >> their_name
 
-			if(tgui_alert(user, "ARE YOU SURE YOU WANT TO DELETE SLOT [index], CONTAINING CHARACTER [their_name]?", "IRREVERSIBLE DELETION", list("Get Me Outta Here", "Confirm DELETION")) != "Confirm DELETION")
-				return CHARACTER_ACT_DATA_UPDATE
-
-			if(index == default_slot)
-				to_chat(user, span_danger("You cannot delete the currently selected character."))
-				return CHARACTER_ACT_DATA_UPDATE
-
 			// Bye Becky!
 			to_chat(user, span_danger("Beginning deletion of slot [index]..."))
 
-			delete_slot(S, index)
+			if(!delete_slot(S, index))
+				to_chat(user, span_danger("You cannot delete a character at this time."))
+				return CHARACTER_ACT_DATA_UPDATE
 
 			to_chat(user, span_danger("Slot [index] (Previously Containing [their_name]) has been permanently erased."))
 			verbose_pref_log_notification(user, "danger", "Deleted slot [index] (Previously Containing [their_name])")

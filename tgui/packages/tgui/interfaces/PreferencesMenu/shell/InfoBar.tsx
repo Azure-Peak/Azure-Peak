@@ -4,7 +4,7 @@ import { usePopupId } from 'pm/popups';
 import { useBackendStrict } from 'tgui/backend';
 import { Box, Tooltip } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
-import { NavButton } from './NavButton';
+import { NavButton, NavConfirm } from './NavButton';
 
 export const InfoBar = () => {
   const { act, data } = useBackendStrict<AllPagesData>();
@@ -61,13 +61,14 @@ export const InfoBar = () => {
       >
         Creator Logs
       </NavButton>
-      <NavButton
+      <NavConfirm
         variant="link"
         width="6em"
+        title="This will create a file on your computer that contains your preferences."
         onClick={() => act('export_save')}
       >
         Export Save
-      </NavButton>
+      </NavConfirm>
       <SkinPicker />
     </Box>
   );

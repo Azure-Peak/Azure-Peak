@@ -43,9 +43,14 @@ export const KeyBinds = () => {
               value={search}
               onChange={setSearch}
             />
-            <Button color="bad" onClick={() => act('keybindings_reset')}>
+            <Button.Confirm
+              color="bad"
+              width="9em"
+              textAlign="center"
+              onClick={() => act('keybindings_reset')}
+            >
               Reset to default
-            </Button>
+            </Button.Confirm>
           </>
         }
       >
