@@ -78,16 +78,27 @@ export const tabBarStyle: CSSProperties = {
   margin: '10px 0 6px 0',
 };
 
+const tabFace = (active: boolean): CSSProperties =>
+  active
+    ? {
+        background: 'var(--p-tab-pressed, var(--p-tab-active-bg))',
+        boxShadow: 'var(--p-tab-pressed-shadow, none)',
+      }
+    : {
+        background: 'var(--p-button-face, transparent)',
+        boxShadow: 'var(--p-button-raised, none)',
+      };
+
 export const tabStyle = (active: boolean): CSSProperties => ({
   fontFamily: SERIF,
   fontSize: FONT_BODY,
   padding: '4px 18px',
-  color: active ? INK : INK_FAINT,
-  background: active ? 'var(--p-tab-active-bg)' : 'transparent',
-  border: `1px solid ${active ? INK_SOFT : 'transparent'}`,
+  color: active ? INK : `var(--p-tab-ink, ${INK_FAINT})`,
+  ...tabFace(active),
+  border: `1px solid var(--p-button-edge, ${active ? INK_SOFT : 'transparent'})`,
   borderRadius: '2px',
   cursor: 'pointer',
-  fontWeight: active ? 'bold' : 'normal',
+  fontWeight: active ? 'var(--p-active-weight, bold)' : 'normal',
 });
 
 export const subTabBarStyle: CSSProperties = {
@@ -102,12 +113,12 @@ export const subTabStyle = (active: boolean): CSSProperties => ({
   fontFamily: SERIF,
   fontSize: FONT_BODY,
   padding: '3px 10px',
-  color: active ? INK : INK_FAINT,
-  background: active ? 'var(--p-tab-active-bg)' : 'transparent',
-  border: `1px solid ${active ? INK_SOFT : INK_FAINT}`,
+  color: active ? INK : `var(--p-tab-ink, ${INK_FAINT})`,
+  ...tabFace(active),
+  border: `1px solid var(--p-button-edge, ${active ? INK_SOFT : INK_FAINT})`,
   borderRadius: '2px',
   cursor: 'pointer',
-  fontWeight: active ? 'bold' : 'normal',
+  fontWeight: active ? 'var(--p-active-weight, bold)' : 'normal',
   whiteSpace: 'nowrap',
 });
 
@@ -119,14 +130,17 @@ export const tocLinkStyle = (active: boolean): CSSProperties => ({
   display: 'block',
   width: '100%',
   textAlign: 'left',
-  background: active ? 'var(--p-tab-active-bg)' : 'transparent',
+  background: active
+    ? 'var(--p-tab-pressed, var(--p-tab-active-bg))'
+    : 'var(--p-toc-face, transparent)',
+  boxShadow: active ? 'var(--p-toc-pressed-shadow, none)' : undefined,
   border: 'none',
-  borderBottom: `1px dashed ${INK_FAINT}`,
+  borderBottom: `var(--p-toc-line, 1px dashed ${INK_FAINT})`,
   padding: '4px 8px',
   fontFamily: SERIF,
   fontSize: FONT_TITLE,
   color: active ? INK : INK_SOFT,
-  fontWeight: active ? 'bold' : 'normal',
+  fontWeight: active ? 'var(--p-active-weight, bold)' : 'normal',
   cursor: 'pointer',
   whiteSpace: 'normal',
   lineHeight: 1.3,
@@ -179,14 +193,31 @@ export const inkButtonStyle = (
     fontWeight: 'bold',
     padding: '2px 10px',
     color: col,
-    background: opts.disabled ? 'transparent' : BUTTON_BG,
-    border: opts.disabled ? `1px dashed ${INK_FAINT}` : `1px solid ${col}`,
+    background: opts.disabled
+      ? 'transparent'
+      : `var(--p-button-face, ${BUTTON_BG})`,
+    border: opts.disabled
+      ? `1px dashed ${INK_FAINT}`
+      : `1px solid var(--p-button-edge, ${col})`,
+    boxShadow: opts.disabled ? undefined : 'var(--p-button-raised, none)',
     borderRadius: '2px',
     cursor: opts.disabled ? 'default' : 'pointer',
     opacity: opts.disabled ? 0.7 : 1,
     transition: 'background-color 80ms linear',
   };
 };
+
+export const glyphButtonStyle = (color: string): CSSProperties => ({
+  ...inkButtonStyle({ color }),
+  flex: '0 0 40px',
+  width: '40px',
+  height: '24px',
+  boxSizing: 'border-box',
+  padding: 0,
+  lineHeight: 1,
+  textAlign: 'center',
+  overflow: 'hidden',
+});
 
 export const inkInputStyle: CSSProperties = {
   fontFamily: SERIF,
@@ -197,6 +228,7 @@ export const inkInputStyle: CSSProperties = {
   borderRadius: '2px',
   padding: '2px 6px',
   outline: 'none',
+  boxShadow: 'var(--p-field-sunken, none)',
 };
 
 export const fieldRowStyle: CSSProperties = {

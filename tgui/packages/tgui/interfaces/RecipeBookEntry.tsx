@@ -311,11 +311,12 @@ export const RecipeBookEntry = memo((props: Props) => {
 
   if (!html) {
     return (
-      <Section fill scrollable>
-        <Box color="label" textAlign="center" mt={4}>
+      <div className="Parchment__Empty">
+        <Box className="Parchment__Note" color="label">
           Select an entry from the list to view details.
         </Box>
-      </Section>
+        <div className="Parchment__Figure Parchment__Figure--griffin" />
+      </div>
     );
   }
 

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import { INK, INK_FAINT } from '../common/parchment';
+import { INK } from '../common/parchment';
 import type { ChronicleTab } from './types';
 
 type NavButton = {
@@ -183,12 +183,5 @@ export const ChronicleNav = (props: {
   <>
     <ButtonRow buttons={TAB_BUTTONS} large={false} {...props} />
     <ButtonRow buttons={LARGE_BUTTONS} large {...props} />
-    <div
-      style={{
-        borderTop: `1px solid ${INK_FAINT}`,
-        width: '80%',
-        margin: '14px auto 18px auto',
-      }}
-    />
   </>
 );

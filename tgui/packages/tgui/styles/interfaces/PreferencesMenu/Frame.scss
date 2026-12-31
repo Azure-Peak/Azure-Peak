@@ -1,6 +1,6 @@
 @use './Mixins' as *;
 
-.Window:has(.PreferencesMenu) {
+.Window:has(.PreferencesMenu, .Parchment) {
   .TitleBar {
     @include plate;
     border-bottom: 0;

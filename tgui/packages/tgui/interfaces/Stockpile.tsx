@@ -1,10 +1,11 @@
-import type { BooleanLike } from 'tgui-core/react';
+import type { CSSProperties } from 'react';
+import { type BooleanLike, classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
-  cardStyle,
   FONT_BODY,
+  FONT_TITLE,
   INK,
   INK_FAINT,
   INK_SOFT,
@@ -16,10 +17,10 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
   subTabBarStyle,
   subTabStyle,
   subtitleStyle,
+  TITLE,
   titleStyle,
 } from './common/parchment';
 import { DawnForecast, forecastVisible } from './common/DawnForecast';
@@ -102,6 +103,11 @@ type Data = {
 
 type ActFn = (action: string, params?: Record<string, unknown>) => void;
 
+const headerStyle: CSSProperties = {
+  color: TITLE,
+  fontSize: FONT_TITLE,
+};
+
 const RowSeparator = () => (
   <span style={{ color: INK_FAINT, margin: '0 6px' }}>|</span>
 );
@@ -111,8 +117,9 @@ const StockRowView = (props: {
   data: Data;
   act: ActFn;
   compact: boolean;
+  odd: boolean;
 }) => {
-  const { row, data, act, compact } = props;
+  const { row, data, act, compact, odd } = props;
   const noDeposit = !!data.no_deposit;
   const embargoed = !!row.never_supplied;
   const subsidyCovers =
@@ -133,13 +140,13 @@ const StockRowView = (props: {
   const sideWidth = (noDeposit ? 96 : 190) + (canTake ? 94 : 0);
   return (
     <div
+      className={classes([odd && 'Parchment__Row--odd'])}
       style={{
         display: 'flex',
         alignItems: 'center',
         flexWrap: 'wrap',
         gap: '6px',
-        padding: '2px 6px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        padding: '2px 8px',
         fontFamily: SERIF,
         fontSize: FONT_BODY,
       }}
@@ -365,7 +372,10 @@ export const Stockpile = () => {
   return (
     <Window width={780} height={720} theme="parchment">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <div
+          className="Parchment"
+          style={{ ...pageStyle, padding: '18px 18px 28px 18px' }}
+        >
           <div style={titleStyle}>{data.title || 'Town Stockpile'}</div>
           <div style={subtitleStyle}>
             {data.subtitle ||
@@ -374,12 +384,12 @@ export const Stockpile = () => {
           <div style={rulerStyle} />
 
           <div
+            className="Parchment__Sheet"
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
-              padding: '4px 8px',
-              borderBottom: `1px solid ${PARCHMENT_SHADOW}`,
+              padding: '6px 12px',
               fontFamily: SERIF,
               fontSize: FONT_BODY,
               marginBottom: '6px',
@@ -460,83 +470,86 @@ export const Stockpile = () => {
             ))}
           </div>
 
-          <div style={sectionHeaderStyle}>
-            {isConditionsTab
-              ? `Market Conditions (${rows.length})`
-              : `${data.category} (${rows.length})`}
-          </div>
-          <div
-            style={{
-              fontStyle: 'italic',
-              color: INK_SOFT,
-              fontSize: FONT_BODY,
-              padding: '2px 8px 6px',
-            }}
-          >
-            {data.export_licence ? (
-              <>
-                The ATC holds a monopoly on re-export of town goods. Export
-                License: {formatMammon(data.export_licence.left)}m out of{' '}
-                {formatMammon(data.export_licence.total)}m left todae. (Shared
-                with all ATC members)
-              </>
+          <div className="Parchment__Sheet">
+            <div className="Parchment__Header" style={headerStyle}>
+              {isConditionsTab
+                ? `Market Conditions (${rows.length})`
+                : `${data.category} (${rows.length})`}
+            </div>
+            <div
+              style={{
+                fontStyle: 'italic',
+                color: INK_SOFT,
+                fontSize: FONT_BODY,
+                padding: '6px 8px',
+              }}
+            >
+              {data.export_licence ? (
+                <>
+                  The ATC holds a monopoly on re-export of town goods. Export
+                  License: {formatMammon(data.export_licence.left)}m out of{' '}
+                  {formatMammon(data.export_licence.total)}m left todae. (Shared
+                  with all ATC members)
+                </>
+              ) : (
+                <>
+                  Goods sold from the market CANNOT be re-exported at the
+                  Navigator, the Black Market or the ship crates due to the law
+                  against cabotage. Seek Agency from the ATC to use their export license to re-export goods.
+                </>
+              )}
+            </div>
+            {rows.length === 0 ? (
+              <div
+                style={{
+                  padding: '8px 12px',
+                  textAlign: 'center',
+                  fontStyle: 'italic',
+                  color: INK_SOFT,
+                }}
+              >
+                No stock in this category.
+              </div>
             ) : (
+              rows.map((row, index) => (
+                <StockRowView
+                  key={row.ref}
+                  row={row}
+                  data={data}
+                  act={act}
+                  compact={compact}
+                  odd={index % 2 === 0}
+                />
+              ))
+            )}
+
+            {!noDeposit && data.bounties.length > 0 && (
               <>
-                Goods sold from the market CANNOT be re-exported at the
-                Navigator, the Black Market or the ship crates due to the law
-                against cabotage. Seek Agency from the ATC to use their export license to re-export goods.
+                <div className="Parchment__Header" style={headerStyle}>
+                  Prices Paid
+                </div>
+                {data.bounties.map((b, index) => (
+                  <div
+                    key={b.name}
+                    className={classes([index % 2 === 0 && 'Parchment__Row--odd'])}
+                    style={{
+                      display: 'flex',
+                      gap: '8px',
+                      padding: '4px 12px',
+                      fontFamily: SERIF,
+                      fontSize: FONT_BODY,
+                    }}
+                  >
+                    <span style={{ flex: 1, color: INK }}>{b.name}</span>
+                    <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
+                      {b.payout_price}
+                      {b.percent ? '%' : 'm'}
+                    </span>
+                  </div>
+                ))}
               </>
             )}
           </div>
-          {rows.length === 0 ? (
-            <div
-              style={{
-                ...cardStyle,
-                textAlign: 'center',
-                fontStyle: 'italic',
-                color: INK_SOFT,
-              }}
-            >
-              No stock in this category.
-            </div>
-          ) : (
-            rows.map((row) => (
-              <StockRowView
-                key={row.ref}
-                row={row}
-                data={data}
-                act={act}
-                compact={compact}
-              />
-            ))
-          )}
-
-          {!noDeposit && data.bounties.length > 0 && (
-            <>
-              <div style={{ ...sectionHeaderStyle, marginTop: '16px' }}>
-                Prices Paid
-              </div>
-              {data.bounties.map((b) => (
-                <div
-                  key={b.name}
-                  style={{
-                    display: 'flex',
-                    gap: '8px',
-                    padding: '4px 8px',
-                    borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
-                    fontFamily: SERIF,
-                    fontSize: FONT_BODY,
-                  }}
-                >
-                  <span style={{ flex: 1, color: INK }}>{b.name}</span>
-                  <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
-                    {b.payout_price}
-                    {b.percent ? '%' : 'm'}
-                  </span>
-                </div>
-              ))}
-            </>
-          )}
         </div>
       </Window.Content>
     </Window>

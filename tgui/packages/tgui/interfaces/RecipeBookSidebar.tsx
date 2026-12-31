@@ -1,11 +1,21 @@
-import { memo, useMemo, useState } from 'react';
-import { Box, Section, Stack } from 'tgui-core/components';
+import {
+  type CSSProperties,
+  memo,
+  type ReactNode,
+  useMemo,
+  useState,
+} from 'react';
+import { Box, Stack } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 
 import { IncrementalList } from './common/IncrementalList';
 import {
+  FONT_TITLE,
   INK_SOFT,
   inkButtonStyle,
   inkInputStyle,
+  SERIF,
+  TITLE,
   tocLinkStyle,
 } from './common/parchment';
 
@@ -25,16 +35,45 @@ type Props = {
   onBack: () => void;
 };
 
+const rowStyle = (active: boolean): CSSProperties => ({
+  ...tocLinkStyle(active),
+  lineHeight: '18px',
+  padding: '4px 12px',
+});
+
+const SidebarList = (props: {
+  title: string;
+  fill?: boolean;
+  children: ReactNode;
+}) => (
+  <div
+    className={classes([
+      'Parchment__Sheet',
+      'Parchment__Sheet--list',
+      props.fill && 'Parchment__Sheet--fill',
+    ])}
+  >
+    <div
+      className="Parchment__Header"
+      style={{ color: TITLE, fontFamily: SERIF, fontSize: FONT_TITLE }}
+    >
+      {props.title}
+    </div>
+    <div className="Parchment__Scroll">{props.children}</div>
+  </div>
+);
+
 const SidebarEntry = memo(
   (props: {
     recipe: RecipeEntry;
     active: boolean;
+    odd: boolean;
     onSelect: (path: string) => void;
   }) => (
     <button
       type="button"
-      className="toc-link"
-      style={tocLinkStyle(props.active)}
+      className={classes(['toc-link', props.odd && 'Parchment__Row--odd'])}
+      style={rowStyle(props.active)}
       onClick={() => props.onSelect(props.recipe.path)}
     >
       {props.recipe.name}
@@ -75,25 +114,28 @@ export const RecipeBookSidebar = memo((props: Props) => {
   return (
     <Stack fill>
       {hasCategories && (
-        <Stack.Item style={{ overflow: 'auto', minWidth: '140px' }}>
+        <Stack.Item style={{ flexShrink: 0, minWidth: '140px', width: '140px' }}>
           <Stack vertical fill>
-            <Stack.Item grow basis={0} style={{ overflow: 'auto' }}>
-              <Section fill scrollable title="Filter">
-                {categories.map((cat) => {
+            <Stack.Item grow basis={0} style={{ overflow: 'hidden' }}>
+              <SidebarList title="Filter">
+                {categories.map((cat, index) => {
                   const active = category === cat;
                   return (
                     <button
                       key={cat}
                       type="button"
-                      className="toc-link"
-                      style={tocLinkStyle(active)}
+                      className={classes([
+                        'toc-link',
+                        index % 2 === 0 && 'Parchment__Row--odd',
+                      ])}
+                      style={rowStyle(active)}
                       onClick={() => onCategoryChange(cat)}
                     >
                       {cat}
                     </button>
                   );
                 })}
-              </Section>
+              </SidebarList>
             </Stack.Item>
             <Stack.Item
               style={{ flexShrink: 0, marginTop: '6px', marginBottom: '6px' }}
@@ -115,25 +157,26 @@ export const RecipeBookSidebar = memo((props: Props) => {
       )}
       <Stack.Item grow basis={0}>
         <Stack vertical fill>
-          <Stack.Item grow basis={0} style={{ overflow: 'auto' }}>
-            <Section fill scrollable title="Entries">
+          <Stack.Item grow basis={0} style={{ overflow: 'hidden' }}>
+            <SidebarList title="Entries" fill>
               {filtered.length === 0 ? (
                 <Box textAlign="center" style={{ color: INK_SOFT }}>
                   No matching entries found.
                 </Box>
               ) : (
                 <IncrementalList key={category}>
-                  {filtered.map((recipe) => (
+                  {filtered.map((recipe, index) => (
                     <SidebarEntry
                       key={recipe.path}
                       recipe={recipe}
                       active={selectedRecipe === recipe.path}
+                      odd={index % 2 === 0}
                       onSelect={onSelectRecipe}
                     />
                   ))}
                 </IncrementalList>
               )}
-            </Section>
+            </SidebarList>
           </Stack.Item>
           <Stack.Item
             style={{ flexShrink: 0, marginTop: '6px', marginBottom: '6px' }}

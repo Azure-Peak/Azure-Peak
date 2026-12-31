@@ -1,0 +1,158 @@
+@use './PreferencesMenu/Mixins' as *;
+
+.Window:has(.Parchment) {
+  --p-button-face:
+    var(--pm-grain), linear-gradient(var(--pm-face-top), var(--pm-face-bottom));
+  --p-button-edge: var(--pm-edge);
+  --p-button-raised: var(--pm-raised);
+  --p-tab-ink: var(--p-ink);
+  --p-tab-pressed: var(--pm-grain) var(--pm-pressed);
+  --p-tab-pressed-shadow:
+    inset 0 -2px 0 var(--pm-link), inset 1px 1px 3px var(--pm-groove-dark);
+  --p-toc-pressed-shadow: inset 3px 0 0 var(--pm-link);
+  --p-toc-line: none;
+  --p-active-weight: normal;
+  --p-field-sunken:
+    inset 1px 1px 3px var(--pm-groove-dark), 1px 1px 0 var(--pm-groove-light);
+
+  .Window__rest {
+    margin: 0 4px 4px;
+    background: var(--pm-grain) var(--pm-face-bottom) !important;
+  }
+
+  .Window__content,
+  .Window__contentPadding {
+    background: transparent !important;
+  }
+
+  .Section {
+    @include sunken;
+    border: 1px solid var(--pm-edge);
+    border-radius: 3px;
+    background: var(--pm-sheet);
+  }
+}
+
+.Parchment {
+  &__Sheet {
+    @include sunken;
+    box-sizing: border-box;
+    border: 1px solid var(--pm-edge);
+    border-radius: 3px;
+    background: var(--pm-sheet);
+
+    &--list {
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+      overflow: hidden;
+    }
+
+    &--fill {
+      height: 100%;
+    }
+  }
+
+  &__Scroll {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  &__Header {
+    @include face;
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border: solid var(--pm-edge);
+    border-width: 1px 0;
+    box-shadow:
+      inset 0 1px 0 var(--pm-groove-light),
+      inset 0 -1px 0 var(--pm-groove-dark);
+    font-weight: bold;
+    line-height: 20px;
+
+    &:first-child {
+      border-top-width: 0;
+    }
+  }
+
+  &__Row--odd {
+    --p-toc-face: var(--pm-sheet-stripe);
+    background: var(--pm-sheet-stripe);
+  }
+
+  &__Rail {
+    display: flex;
+    flex: 0 0 180px;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  &__Figure {
+    flex: 0 1000 170px;
+    min-height: 0;
+    margin-top: auto;
+    container-type: size;
+    pointer-events: none;
+
+    &::before {
+      content: '';
+      display: block;
+      height: 100%;
+      background: var(--color-label);
+      -webkit-mask: var(--figure) center bottom / contain no-repeat;
+      mask: var(--figure) center bottom / contain no-repeat;
+      opacity: 0.75;
+    }
+
+    &--carpenter {
+      --figure: url('~tgui/assets/character_setup/ornaments/carpenter.png');
+    }
+
+    &--griffin {
+      --figure: url('~tgui/assets/character_setup/ornaments/griffin.png');
+      flex: 0 1 330px;
+      margin-top: 90px;
+    }
+
+    &--phoenix {
+      --figure: url('~tgui/assets/character_setup/ornaments/phoenix.png');
+      flex: 1 1 0;
+      max-height: 210px;
+      padding-top: 14px;
+    }
+  }
+
+  &__Note {
+    @include sunken;
+    padding: 4px 14px;
+    border: 1px solid var(--pm-edge);
+    border-radius: 3px;
+    background: var(--pm-sheet);
+  }
+
+  &__Library {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 8px 10px 10px;
+  }
+
+  &__Empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    height: 100%;
+    padding-top: 36px;
+
+    .Parchment__Figure {
+      width: 330px;
+    }
+  }
+}
+
+@container (max-height: 100px) {
+  .Parchment__Figure::before {
+    display: none;
+  }
+}

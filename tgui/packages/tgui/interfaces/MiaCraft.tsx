@@ -5,11 +5,11 @@ import { Window } from '../layouts';
 import {
   FONT_BODY,
   FONT_SMALL,
+  glyphButtonStyle,
   INK,
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
   SEAL_AMBER,
   SEAL_GREEN,
   SERIF,
@@ -77,28 +77,28 @@ const CraftingRecipe = memo((props: {
 }) => {
   const { recipe, craftable, pin, act, cyclePin } = props;
   const [open, setOpen] = useState(false);
+  const opacity = craftable ? 1 : 0.55;
 
   const craft = (extra: Record<string, unknown>) =>
     act('craft', { item: recipe.path, ...extra });
 
   return (
-    <div
-      style={{
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
-        opacity: craftable ? 1 : 0.55,
-      }}
-    >
+    <>
       <div
         style={{
+          opacity,
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
-          padding: '5px 4px',
+          padding: '5px 12px',
         }}
       >
         <button
           type="button"
-          style={inkButtonStyle({ color: craftable ? SEAL_GREEN : INK_FAINT })}
+          style={{
+            ...glyphButtonStyle(craftable ? SEAL_GREEN : INK_FAINT),
+            ...(craftable && { borderColor: SEAL_GREEN }),
+          }}
           title="Craft one"
           onClick={() => craft({})}
         >
@@ -106,7 +106,7 @@ const CraftingRecipe = memo((props: {
         </button>
         <button
           type="button"
-          style={inkButtonStyle({ color: pin ? SEAL_AMBER : INK_FAINT })}
+          style={glyphButtonStyle(pin ? SEAL_AMBER : INK_FAINT)}
           title={pinTitle(pin)}
           onClick={() => cyclePin(recipe.path)}
         >
@@ -142,7 +142,8 @@ const CraftingRecipe = memo((props: {
       {open && (
         <div
           style={{
-            padding: '2px 4px 8px 8px',
+            opacity,
+            padding: '2px 12px 8px 12px',
           }}
         >
           {recipe.aliases && (
@@ -188,7 +189,7 @@ const CraftingRecipe = memo((props: {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 });
 
@@ -214,6 +215,7 @@ export const MiaCraft = () => {
       <Window.Content>
         <RecipeBrowser
           menu="crafting"
+          figure="carpenter"
           recipes={entries}
           pins={pins}
           pinsReady={!!data.pins_imported}

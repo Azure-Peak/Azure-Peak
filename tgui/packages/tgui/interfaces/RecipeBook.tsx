@@ -145,64 +145,66 @@ const LibraryPage = () => {
   );
 
   return (
-    <Section fill scrollable>
-      <Box style={{ padding: '20px 36px 28px 36px' }}>
-        <Box style={titleStyle}>Encyclop&aelig;dia Azurea</Box>
-        <hr style={rulerStyle} />
-        {guides.length > 0 && (
-          <>
-            <Box style={libraryHeadingStyle}>Guides</Box>
-            <Box
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                columnGap: '36px',
-              }}
-            >
-              {guides.map((book, idx) => (
-                <button
-                  key={book.path}
-                  type="button"
-                  className="toc-link"
-                  style={chapterRowStyle}
-                  onClick={() => act('open_book', { path: book.path })}
-                >
-                  <span style={chapterNumeralStyle}>{ROMAN[idx + 1]}.</span>
-                  <span>{book.wiki_name}</span>
-                </button>
-              ))}
-            </Box>
-          </>
-        )}
-        {recipes.length > 0 && (
-          <>
-            <Box style={{ ...libraryHeadingStyle, marginTop: '32px' }}>
-              Crafting Recipes
-            </Box>
-            <Box
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                columnGap: '36px',
-              }}
-            >
-              {recipes.map((book, idx) => (
-                <button
-                  key={book.path}
-                  type="button"
-                  className="toc-link"
-                  style={chapterRowStyle}
-                  onClick={() => act('open_book', { path: book.path })}
-                >
-                  <span style={chapterNumeralStyle}>{ROMAN[idx + 1]}.</span>
-                  <span>{book.wiki_name}</span>
-                </button>
-              ))}
-            </Box>
-          </>
-        )}
-      </Box>
-    </Section>
+    <div className="Parchment Parchment__Library">
+      <Section fill scrollable>
+        <Box style={{ padding: '20px 36px 28px 36px' }}>
+          <Box style={titleStyle}>Encyclop&aelig;dia Azurea</Box>
+          <hr style={rulerStyle} />
+          {guides.length > 0 && (
+            <>
+              <Box style={libraryHeadingStyle}>Guides</Box>
+              <Box
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  columnGap: '36px',
+                }}
+              >
+                {guides.map((book, idx) => (
+                  <button
+                    key={book.path}
+                    type="button"
+                    className="toc-link"
+                    style={chapterRowStyle}
+                    onClick={() => act('open_book', { path: book.path })}
+                  >
+                    <span style={chapterNumeralStyle}>{ROMAN[idx + 1]}.</span>
+                    <span>{book.wiki_name}</span>
+                  </button>
+                ))}
+              </Box>
+            </>
+          )}
+          {recipes.length > 0 && (
+            <>
+              <Box style={{ ...libraryHeadingStyle, marginTop: '32px' }}>
+                Crafting Recipes
+              </Box>
+              <Box
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  columnGap: '36px',
+                }}
+              >
+                {recipes.map((book, idx) => (
+                  <button
+                    key={book.path}
+                    type="button"
+                    className="toc-link"
+                    style={chapterRowStyle}
+                    onClick={() => act('open_book', { path: book.path })}
+                  >
+                    <span style={chapterNumeralStyle}>{ROMAN[idx + 1]}.</span>
+                    <span>{book.wiki_name}</span>
+                  </button>
+                ))}
+              </Box>
+            </>
+          )}
+        </Box>
+      </Section>
+    </div>
   );
 };
 
@@ -244,8 +246,8 @@ const BookPage = () => {
   const onBack = useCallback(() => act('back_to_library'), [act]);
 
   return (
-    <Stack fill>
-      <Stack.Item basis="30%">
+    <Stack fill className="Parchment">
+      <Stack.Item basis="32%">
         <RecipeBookSidebar
           recipes={recipes}
           categories={categories}

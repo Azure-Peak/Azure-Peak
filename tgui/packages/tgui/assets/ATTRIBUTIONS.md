@@ -20,6 +20,21 @@ File: character_setup/ornaments/unicorn.png
 - License: Public Domain in the United States. From Project Gutenberg.
 - Changes: Cropped, cleaned, mirrored and converted to a single color mask.
 
+File: character_setup/ornaments/carpenter.png
+- Source: Thomas Wright, "A History of Caricature and Grotesque in Literature and Art" (Chatto and Windus, 1875), engraved by F. W. Fairholt. https://www.gutenberg.org/cache/epub/44566/images/cut093.jpg
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
+File: character_setup/ornaments/griffin.png
+- Source: John Vinycomb, "Fictitious & Symbolic Creatures in Art" (Chapman and Hall, 1906). https://www.gutenberg.org/cache/epub/40825/images/img058.jpg
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
+File: character_setup/ornaments/phoenix.png
+- Source: John Vinycomb, "Fictitious & Symbolic Creatures in Art" (Chapman and Hall, 1906). https://www.gutenberg.org/cache/epub/40825/images/img071.jpg
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
 ## Frame
 
 File: character_setup/ornaments/knotwork_frame.png

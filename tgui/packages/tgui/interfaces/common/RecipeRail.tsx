@@ -4,12 +4,12 @@ import {
   useEffect,
   useRef,
 } from 'react';
+import { classes } from 'tgui-core/react';
 
 import {
   FONT_BODY,
   INK_FAINT,
   INK_SOFT,
-  PARCHMENT_SHADOW,
   pageStyle,
   SEAL_AMBER,
   SERIF,
@@ -91,9 +91,6 @@ export const recipeGroupHeaderStyle: CSSProperties = {
   fontSize: FONT_BODY,
   fontWeight: 'bold',
   color: SEAL_AMBER,
-  borderBottom: `1px solid ${INK_FAINT}`,
-  padding: '2px 4px',
-  margin: '8px 0 2px 0',
 };
 
 export const recipeEmptyStyle: CSSProperties = {
@@ -105,19 +102,21 @@ export const recipeEmptyStyle: CSSProperties = {
 const RailRow = (props: {
   node: RailNode;
   active: boolean;
+  odd: boolean;
   indent?: boolean;
   onSelect: (key: string) => void;
 }) => {
-  const { node, active, indent, onSelect } = props;
+  const { node, active, odd, indent, onSelect } = props;
   return (
     <button
       type="button"
-      className="toc-link"
+      className={classes(['toc-link', odd && 'Parchment__Row--odd'])}
       style={{
         ...tocLinkStyle(active),
         display: 'flex',
         fontSize: FONT_BODY,
-        padding: indent ? '3px 8px 3px 20px' : '4px 8px',
+        lineHeight: '17px',
+        padding: indent ? '3px 12px 3px 24px' : '4px 12px',
       }}
       onClick={() => onSelect(node.key)}
     >
@@ -133,6 +132,7 @@ export const RecipeRail = (props: {
   onSelect: (key: string) => void;
 }) => {
   const { nodes, selected, onSelect } = props;
+  let index = 0;
   return (
     <>
       {nodes.map((node) => {
@@ -145,6 +145,7 @@ export const RecipeRail = (props: {
             <RailRow
               node={node}
               active={node.key === selected}
+              odd={index++ % 2 === 0}
               onSelect={onSelect}
             />
             {open &&
@@ -153,6 +154,7 @@ export const RecipeRail = (props: {
                   key={child.key}
                   node={child}
                   active={child.key === selected}
+                  odd={index++ % 2 === 0}
                   indent
                   onSelect={onSelect}
                 />
@@ -167,6 +169,7 @@ export const RecipeRail = (props: {
 export const RecipeRailLayout = (props: {
   header: ReactNode;
   rail: ReactNode;
+  figure?: string;
   scrollKey?: string;
   children: ReactNode;
 }) => {
@@ -180,6 +183,7 @@ export const RecipeRailLayout = (props: {
 
   return (
     <div
+      className="Parchment"
       style={{
         ...pageStyle,
         height: '100%',
@@ -201,17 +205,19 @@ export const RecipeRailLayout = (props: {
         {props.header}
       </div>
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: '10px' }}>
-        <div
-          style={{
-            flex: '0 0 180px',
-            overflowY: 'auto',
-            borderRight: `1px solid ${PARCHMENT_SHADOW}`,
-            paddingRight: '6px',
-          }}
-        >
-          {props.rail}
+        <div className="Parchment__Rail">
+          <div className="Parchment__Sheet Parchment__Scroll">{props.rail}</div>
+          {!!props.figure && (
+            <div
+              className={`Parchment__Figure Parchment__Figure--${props.figure}`}
+            />
+          )}
         </div>
-        <div ref={listRef} style={{ flex: 1, minWidth: 0, overflowY: 'auto' }}>
+        <div
+          ref={listRef}
+          className="Parchment__Sheet"
+          style={{ flex: 1, minWidth: 0, overflowY: 'auto' }}
+        >
           {props.children}
         </div>
       </div>

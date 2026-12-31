@@ -49,6 +49,8 @@
 .theme-parchment-vellum:root,
 .theme-parchment-leatherbound:root,
 .theme-parchment-classic-black:root {
+  --pm-sheet: var(--p-bg);
+  --pm-sheet-stripe: rgba(110, 70, 20, 0.13);
   --pm-tab: var(--p-ink-soft);
   --pm-nav-selected: var(--p-tab-active-bg);
   --pm-nav-selected-text: var(--p-ink);
@@ -144,6 +146,7 @@
   --pm-groove-dark: rgba(0, 0, 0, 0.6);
   --pm-groove-light: rgba(235, 205, 145, 0.24);
   --pm-stripe: rgba(220, 190, 130, 0.055);
+  --pm-sheet-stripe: rgba(255, 214, 140, 0.075);
 }
 
 .theme-parchment-classic-black:root {
@@ -161,6 +164,8 @@
   --pm-groove-dark: rgba(0, 0, 0, 0.85);
   --pm-groove-light: rgba(215, 165, 165, 0.26);
   --pm-stripe: rgba(200, 140, 140, 0.085);
+  --pm-sheet: #0f0909;
+  --pm-sheet-stripe: rgba(255, 190, 190, 0.075);
   --pm-engraved: 0 1px 2px #000, 0 0 3px #000;
 }
 

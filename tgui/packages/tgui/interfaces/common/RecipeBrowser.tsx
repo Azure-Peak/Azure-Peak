@@ -1,11 +1,11 @@
 import {
-  Fragment,
   type ReactNode,
   useEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
+import { classes } from 'tgui-core/react';
 
 import { IncrementalList } from './IncrementalList';
 import { INK_SOFT, inkButtonStyle, inkInputStyle } from './parchment';
@@ -57,6 +57,7 @@ export const RecipeBrowser = <T extends BrowsableRecipe>(props: {
   matches?: (recipe: T, needle: string) => boolean;
   groupOrder?: string[];
   headerExtra?: ReactNode;
+  figure?: string;
   autoFocusSearch?: boolean;
 }) => {
   const {
@@ -69,6 +70,7 @@ export const RecipeBrowser = <T extends BrowsableRecipe>(props: {
     matches = matchesName,
     groupOrder,
     headerExtra,
+    figure,
     autoFocusSearch,
   } = props;
   const [openView, toggleOpenView] = useOpenView(menu);
@@ -148,8 +150,13 @@ export const RecipeBrowser = <T extends BrowsableRecipe>(props: {
   shown = [...shown].sort(pinnedFirst(pins));
 
   const items: ReactNode[] = [];
-  const row = (recipe: T) => (
-    <Fragment key={recipe.path}>{renderRow(recipe)}</Fragment>
+  const row = (recipe: T, index: number) => (
+    <div
+      key={recipe.path}
+      className={classes([index % 2 === 0 && 'Parchment__Row--odd'])}
+    >
+      {renderRow(recipe)}
+    </div>
   );
   if (!needle && categories.includes(view)) {
     items.push(...shown.map(row));
@@ -159,7 +166,11 @@ export const RecipeBrowser = <T extends BrowsableRecipe>(props: {
       const lead = shown.filter((recipe) => pins[recipe.path]);
       if (lead.length) {
         items.push(
-          <div key="header:pinned" style={recipeGroupHeaderStyle}>
+          <div
+            key="header:pinned"
+            className="Parchment__Header"
+            style={recipeGroupHeaderStyle}
+          >
             ★ Pinned
           </div>,
           ...lead.map(row),
@@ -181,7 +192,11 @@ export const RecipeBrowser = <T extends BrowsableRecipe>(props: {
         continue;
       }
       items.push(
-        <div key={`header:${category}`} style={recipeGroupHeaderStyle}>
+        <div
+          key={`header:${category}`}
+          className="Parchment__Header"
+          style={recipeGroupHeaderStyle}
+        >
           {category}
         </div>,
         ...buckets[category].map(row),
@@ -194,6 +209,7 @@ export const RecipeBrowser = <T extends BrowsableRecipe>(props: {
   return (
     <RecipeRailLayout
       scrollKey={listKey}
+      figure={figure}
       header={
         <>
           <input

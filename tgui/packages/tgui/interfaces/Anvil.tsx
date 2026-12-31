@@ -5,10 +5,9 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   FONT_BODY,
+  glyphButtonStyle,
   INK,
   INK_FAINT,
-  inkButtonStyle,
-  PARCHMENT_SHADOW,
   SEAL_AMBER,
   SERIF,
 } from './common/parchment';
@@ -88,13 +87,12 @@ const AnvilRecipe = memo((props: {
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
-        padding: '3px 4px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        padding: '3px 12px',
       }}
     >
       <button
         type="button"
-        style={inkButtonStyle({ color: pin ? SEAL_AMBER : INK_FAINT })}
+        style={glyphButtonStyle(pin ? SEAL_AMBER : INK_FAINT)}
         title={pinTitle(pin)}
         onClick={() => cyclePin(recipe.path)}
       >
