@@ -46,22 +46,6 @@ export function ActionStrip() {
         <Stack.Item>
           <Stack align="center">
             <Stack.Item>
-              <Tooltip
-                content={warband ? 'Warbands per click' : 'Creatures per click'}
-              >
-                <NumberInput
-                  width="3.5rem"
-                  minValue={1}
-                  maxValue={10}
-                  step={1}
-                  value={spawn_count}
-                  onChange={(value) => {
-                    act('set_spawn_count', { value });
-                  }}
-                />
-              </Tooltip>
-            </Stack.Item>
-            <Stack.Item>
               <Button.Checkbox
                 compact
                 checked={spawn_ai}
@@ -148,6 +132,26 @@ export function ActionStrip() {
                 </Stack.Item>
               </>
             )}
+          </Stack>
+        </Stack.Item>
+        <Stack.Item>
+          <Stack align="center">
+            <Stack.Item>
+              <Tooltip
+                content={warband ? 'Warbands per click' : 'Creatures per click'}
+              >
+                <NumberInput
+                  width="3.5rem"
+                  minValue={1}
+                  maxValue={10}
+                  step={1}
+                  value={spawn_count}
+                  onChange={(value) => {
+                    act('set_spawn_count', { value });
+                  }}
+                />
+              </Tooltip>
+            </Stack.Item>
             <Stack.Item grow>
               <Dropdown
                 width="100%"

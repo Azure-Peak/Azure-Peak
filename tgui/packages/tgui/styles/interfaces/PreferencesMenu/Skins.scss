@@ -156,7 +156,7 @@
 .theme-parchment-classic-black:root {
   --pm-marginalia: var(--pm-dragons);
   --pm-row-text: #a89391;
-  --pm-link: #bf5750;
+  --pm-link: #cf655d;
   --pm-link-hover: #eac0b9;
   --pm-warning: #c2952f;
   --pm-panel: #090505;
@@ -170,11 +170,13 @@
   --pm-stripe: rgba(200, 140, 140, 0.085);
   --pm-sheet: #0f0909;
   --pm-sheet-stripe: rgba(255, 190, 190, 0.075);
-  --pm-engraved: 0 1px 2px #000, 0 0 3px #000;
+  --pm-engraved: 0 0 2px #000, 0 0 3px #000, 0 1px 3px #000;
 }
 
-.theme-parchment-classic-black
-  .PreferencesMenu__Page
-  .Section__titleText:not([class*='__Virtues'] *, [class*='__Vices'] *) {
-  color: #cf5049;
+.theme-parchment-classic-black .Window {
+  text-shadow: var(--pm-engraved);
+
+  :where(button, input, textarea) {
+    text-shadow: inherit;
+  }
 }

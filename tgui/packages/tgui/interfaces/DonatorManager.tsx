@@ -86,7 +86,7 @@ type RowProps = {
 const DonatorRow = (props: RowProps) => {
   const { entry, onSetTier, onRemove } = props;
   return (
-    <Stack align="center" mb={0.5}>
+    <Stack align="center" px={1} py={0.5}>
       <Stack.Item grow>
         {entry.ckey}
         {entry.both && (
@@ -153,72 +153,80 @@ export const DonatorManager = () => {
   return (
     <Window width={560} height={620} theme="parchment">
       <Window.Content>
-        <Stack vertical fill>
-          <Stack.Item>
-            <Section title="Find or add">
-              <Stack align="center">
-                <Stack.Item grow>
-                  <Input
-                    fluid
-                    autoFocus
-                    placeholder="Search or type a ckey..."
-                    value={query}
-                    onChange={setQuery}
-                  />
-                </Stack.Item>
-                {TIERS.map((tier) => (
-                  <Stack.Item key={tier}>
-                    <AddButton
-                      tier={tier}
-                      needle={needle}
-                      exact={exact}
-                      onSetTier={setTier}
+        <Box className="Parchment" p={1} height="100%">
+          <Stack vertical fill>
+            <Stack.Item>
+              <Section title="Find or add">
+                <Stack align="center">
+                  <Stack.Item grow>
+                    <Input
+                      fluid
+                      autoFocus
+                      placeholder="Search or type a ckey..."
+                      value={query}
+                      onChange={setQuery}
                     />
                   </Stack.Item>
-                ))}
-              </Stack>
-              {conflicts > 0 && (
-                <NoticeBox danger mt={1} mb={0}>
-                  {`${conflicts} ckey${conflicts === 1 ? ' is' : 's are'} on both lists. Pick a tier to fix.`}
-                </NoticeBox>
-              )}
-              {matches.length > MAX_ROWS && (
-                <Box color="label" mt={1}>
-                  {`Showing ${MAX_ROWS} of ${matches.length}. Refine the search to see the rest.`}
-                </Box>
-              )}
-            </Section>
-          </Stack.Item>
-          <Stack.Item grow>
-            <Section
-              fill
-              scrollable
-              title={`Donators (${entries.length})`}
-              buttons={
-                <Box color="label">
-                  {`Tier 1: ${tierOneCount} | Tier 2: ${tierTwoCount}`}
-                </Box>
-              }
-            >
-              {shown.length === 0 ? (
-                <NoticeBox>
-                  {needle ? 'No donators match.' : 'No donators yet.'}
-                </NoticeBox>
-              ) : (
-                <VirtualList>
-                  {shown.map((entry) => (
-                    <DonatorRow
-                      key={entry.ckey}
-                      entry={entry}
-                      onSetTier={setTier}
-                      onRemove={remove}
-                    />
+                  {TIERS.map((tier) => (
+                    <Stack.Item key={tier}>
+                      <AddButton
+                        tier={tier}
+                        needle={needle}
+                        exact={exact}
+                        onSetTier={setTier}
+                      />
+                    </Stack.Item>
                   ))}
-                </VirtualList>
-              )}
-            </Section>
-          </Stack.Item>
-        </Stack>
+                </Stack>
+                {conflicts > 0 && (
+                  <NoticeBox danger mt={1} mb={0}>
+                    {`${conflicts} ckey${conflicts === 1 ? ' is' : 's are'} on both lists. Pick a tier to fix.`}
+                  </NoticeBox>
+                )}
+                {matches.length > MAX_ROWS && (
+                  <Box color="label" mt={1}>
+                    {`Showing ${MAX_ROWS} of ${matches.length}. Refine the search to see the rest.`}
+                  </Box>
+                )}
+              </Section>
+            </Stack.Item>
+            <Stack.Item grow>
+              <Section
+                fill
+                scrollable
+                title={`Donators (${entries.length})`}
+                buttons={
+                  <Box color="label">
+                    {`Tier 1: ${tierOneCount} | Tier 2: ${tierTwoCount}`}
+                  </Box>
+                }
+              >
+                {shown.length === 0 ? (
+                  <NoticeBox>
+                    {needle ? 'No donators match.' : 'No donators yet.'}
+                  </NoticeBox>
+                ) : (
+                  <VirtualList>
+                    {shown.map((entry, index) => (
+                      <Box
+                        key={entry.ckey}
+                        className={
+                          index % 2 === 0 ? 'Parchment__Row--odd' : undefined
+                        }
+                      >
+                        <DonatorRow
+                          entry={entry}
+                          onSetTier={setTier}
+                          onRemove={remove}
+                        />
+                      </Box>
+                    ))}
+                  </VirtualList>
+                )}
+              </Section>
+            </Stack.Item>
+          </Stack>
+        </Box>
       </Window.Content>
     </Window>
   );

@@ -48,7 +48,7 @@
 .Parchment {
   box-sizing: border-box;
 
-  .Button--color--default {
+  .Button:not(.Button--color--transparent) {
     @include raised;
     color: var(--p-ink) !important;
 
@@ -61,8 +61,32 @@
     }
   }
 
+  .Button--color--bad:not(.Button--disabled) {
+    color: var(--p-seal-red) !important;
+  }
+
+  .Button--color--good:not(.Button--disabled) {
+    color: var(--p-seal-green) !important;
+  }
+
+  .Button--color--average:not(.Button--disabled) {
+    color: var(--p-seal-amber) !important;
+  }
+
   .Button--disabled {
     opacity: 0.6;
+  }
+
+  .Section__title {
+    @include face;
+    border-bottom: 1px solid var(--pm-edge);
+    box-shadow:
+      inset 0 1px 0 var(--pm-groove-light),
+      inset 0 -1px 0 var(--pm-groove-dark);
+  }
+
+  .Section .Section {
+    margin-top: 10px;
   }
 
   &--page {
@@ -214,6 +238,45 @@
 
     tbody tr:nth-child(odd) {
       background: var(--pm-sheet-stripe);
+    }
+
+    &--tight td {
+      padding: 4px 6px;
+    }
+  }
+
+  & &__Pick {
+    > :nth-child(odd) {
+      background: var(--pm-sheet-stripe);
+    }
+
+    .Button:not(.Button--color--transparent) {
+      margin: 0;
+      border-color: transparent !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      text-shadow: inherit;
+    }
+
+    > .Button {
+      padding-left: 10px;
+    }
+
+    > .Button:nth-child(odd):not(
+        .Button--color--transparent,
+        .Button--selected
+      ) {
+      background: var(--pm-sheet-stripe) !important;
+    }
+
+    > .Button--selected:not(.Button--color--transparent),
+    > :has(.Button--selected) {
+      @include pressed;
+      box-shadow: var(--p-toc-pressed-shadow) !important;
+    }
+
+    .Button--selected:not(.Button--color--transparent) {
+      color: var(--pm-link-hover) !important;
     }
   }
 

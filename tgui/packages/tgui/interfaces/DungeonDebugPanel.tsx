@@ -84,7 +84,7 @@ const DungeonTable = (props: DungeonTableProps) => {
 
   return (
     <Section title={title}>
-      <Table>
+      <Table className="Parchment__Table Parchment__Table--tight">
         <Table.Row header>
           <Table.Cell>Dungeon</Table.Cell>
           <Table.Cell>State</Table.Cell>
@@ -97,7 +97,7 @@ const DungeonTable = (props: DungeonTableProps) => {
           <Table.Cell collapsing>Actions</Table.Cell>
         </Table.Row>
         {dungeons.map((d) => (
-          <Table.Row key={d.ref} className="candystripe">
+          <Table.Row key={d.ref}>
             <Table.Cell>
               <Box bold>{d.name}</Box>
             </Table.Cell>
@@ -168,9 +168,7 @@ const DungeonTable = (props: DungeonTableProps) => {
                   />
                 </Stack.Item>
                 <Stack.Item>
-                  <Tooltip
-                    content="Evict and occupy with one of this dungeon's factions."
-                  >
+                  <Tooltip content="Evict and occupy with one of this dungeon's factions.">
                     <Dropdown
                       icon="arrows-rotate"
                       iconOnly
@@ -186,9 +184,7 @@ const DungeonTable = (props: DungeonTableProps) => {
                   </Tooltip>
                 </Stack.Item>
                 <Stack.Item>
-                  <Tooltip
-                    content="Set the threat level of the next occupation."
-                  >
+                  <Tooltip content="Set the threat level of the next occupation.">
                     <Dropdown
                       icon="shield-halved"
                       iconOnly
@@ -204,9 +200,7 @@ const DungeonTable = (props: DungeonTableProps) => {
                   </Tooltip>
                 </Stack.Item>
                 <Stack.Item>
-                  <Tooltip
-                    content="Give one room this type on the next occupation, if a room can take it."
-                  >
+                  <Tooltip content="Give one room this type on the next occupation, if a room can take it.">
                     <Dropdown
                       icon="door-open"
                       iconOnly
@@ -269,16 +263,18 @@ export const DungeonDebugPanel = () => {
   return (
     <Window width={1120} height={520} theme="parchment">
       <Window.Content scrollable>
-        <DungeonTable
-          title="On Map"
-          dungeons={dungeons.filter((d) => !d.instanced)}
-          missingText="not on this map"
-        />
-        <DungeonTable
-          title="Instanced"
-          dungeons={dungeons.filter((d) => d.instanced)}
-          missingText="not loaded"
-        />
+        <Box className="Parchment" p={1}>
+          <DungeonTable
+            title="On Map"
+            dungeons={dungeons.filter((d) => !d.instanced)}
+            missingText="not on this map"
+          />
+          <DungeonTable
+            title="Instanced"
+            dungeons={dungeons.filter((d) => d.instanced)}
+            missingText="not loaded"
+          />
+        </Box>
       </Window.Content>
     </Window>
   );

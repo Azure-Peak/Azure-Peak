@@ -42,7 +42,7 @@ export function FactionRail(props: Props) {
     const atCap = !isPinned && pinned_factions.length >= max_pinned;
 
     return (
-      <Stack key={value} align="center" mb={0.2}>
+      <Stack key={value} align="center" pl={0.5}>
         <Stack.Item shrink={0}>
           {pinnable ? (
             <Icon
@@ -99,11 +99,11 @@ export function FactionRail(props: Props) {
         >
           {pinned.length > 0 && (
             <>
-              {pinned.map(renderRow)}
-              <Box mt={0.5} mb={0.5} style={{ borderTop: '1px solid rgba(122, 86, 22, 0.35)' }} />
+              <Box className="Parchment__Pick">{pinned.map(renderRow)}</Box>
+              <Box my={0.5} style={{ borderTop: '1px solid var(--pm-edge)' }} />
             </>
           )}
-          {rest.map(renderRow)}
+          <Box className="Parchment__Pick">{rest.map(renderRow)}</Box>
         </Stack.Item>
       </Stack>
     </Section>

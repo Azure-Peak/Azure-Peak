@@ -177,6 +177,7 @@ export const badgeStyle = (color: string): CSSProperties => ({
   padding: '1px 7px',
   marginLeft: '6px',
   color: 'var(--p-badge-text)',
+  textShadow: 'none',
   background: color,
   border: `1px solid ${color}`,
   borderRadius: '2px',

@@ -42,8 +42,8 @@
   align-items: baseline;
   gap: 0.3em;
   padding: 0 0.4em;
-  border: 1px solid rgba(122, 86, 22, 0.35);
+  border: 1px solid var(--pm-edge);
   border-radius: 2px;
-  background: rgba(122, 86, 22, 0.08);
+  background: var(--pm-sheet-stripe);
   white-space: nowrap;
 }
