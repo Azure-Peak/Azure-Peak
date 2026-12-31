@@ -12,6 +12,7 @@ import {
   usePopupBackend,
   usePopupContext,
 } from 'pm/popups';
+import { useSearch } from 'pm/search';
 import { useEffect, useState } from 'react';
 import {
   Box,
@@ -22,7 +23,6 @@ import {
   Stack,
   Tabs,
 } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 
 /**
  * @see {@link ConstantData.virtues}
@@ -92,14 +92,23 @@ const PopupVirtueSelectorInner = (props: {
       virtue: v,
     }))
     .sort((a, b) => a.constantVirtue.name.localeCompare(b.constantVirtue.name));
-  const { query, setQuery, results } = useFuzzySearch({
-    getSearchString: (s) => s.constantVirtue.name,
-    searchArray: virtues_to_show,
+  const { query, setQuery, results } = useSearch({
+    items: virtues_to_show,
+    getName: (s) => s.constantVirtue.name,
+    getDetails: ({ constantVirtue: virtue }) => [
+      virtue.desc,
+      virtue.origin_desc,
+      virtue.custom_text,
+      ...virtue.added_skills.map((skill) => skill.name),
+      ...virtue.added_traits.flatMap((trait) => [trait.name, trait.desc]),
+      ...virtue.added_stashed_items,
+      ...virtue.added_languages,
+    ],
   });
 
   useKeyscrollEffect({
-    list: virtues_to_show,
-    currentIndex: virtues_to_show.findIndex((v) => v.virtue.path === viewing),
+    list: results,
+    currentIndex: results.findIndex((v) => v.virtue.path === viewing),
     setter: (v) => {
       setViewing(v.virtue.path);
     },
@@ -129,22 +138,20 @@ const PopupVirtueSelectorInner = (props: {
           <Stack.Item grow>
             <Section fill scrollable>
               <Tabs vertical>
-                {(query.length ? results : virtues_to_show).map(
-                  ({ constantVirtue, virtue }) => {
-                    return (
-                      <VirtueTab
-                        key={virtue.path}
-                        context={context}
-                        slot_names={slot_names}
-                        constantVirtue={constantVirtue}
-                        virtue={virtue}
-                        viewing={viewing}
-                        setViewing={setViewing}
-                        virtues={virtues}
-                      />
-                    );
-                  },
-                )}
+                {results.map(({ constantVirtue, virtue }) => {
+                  return (
+                    <VirtueTab
+                      key={virtue.path}
+                      context={context}
+                      slot_names={slot_names}
+                      constantVirtue={constantVirtue}
+                      virtue={virtue}
+                      viewing={viewing}
+                      setViewing={setViewing}
+                      virtues={virtues}
+                    />
+                  );
+                })}
               </Tabs>
             </Section>
           </Stack.Item>

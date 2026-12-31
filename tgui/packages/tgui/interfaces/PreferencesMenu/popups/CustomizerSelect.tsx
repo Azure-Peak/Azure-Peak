@@ -7,9 +7,9 @@ import {
   usePopupBackend,
   usePopupContext,
 } from 'pm/popups';
+import { useSearch } from 'pm/search';
 import { IncrementalList } from 'tgui/interfaces/common/IncrementalList';
 import { Box, Button, Input, Section, Stack } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 
 type CustomizerSelectData = {
   customizer_entries: Record<Path, CustomizerEntry>;
@@ -148,9 +148,9 @@ const AccessoryChoice = (props: {
     ...sprite_accessories[path],
   }));
 
-  const { query, setQuery, results } = useFuzzySearch({
-    getSearchString: (s) => s.name,
-    searchArray: spriteAccessories,
+  const { query, setQuery, results } = useSearch({
+    items: spriteAccessories,
+    getName: (s) => s.name,
   });
 
   return (
@@ -168,7 +168,7 @@ const AccessoryChoice = (props: {
           <Section fill scrollable>
             <Box className="PreferencesMenu__Grid PreferencesMenu__FiveColumn__ImageButton">
               <IncrementalList>
-                {(query.length ? results : spriteAccessories).map((sa) => (
+                {results.map((sa) => (
                   <SpriteAccessoryImageButton
                     key={sa.path}
                     iconRef={sa.icon}

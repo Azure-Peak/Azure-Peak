@@ -5,10 +5,10 @@ import {
   usePopupBackend,
   usePopupId,
 } from 'pm/popups';
+import { useSearch } from 'pm/search';
 import { useState } from 'react';
 import { ReactSortable } from 'react-sortablejs';
 import { Button, Icon, Input, Section, Stack } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 
 export type PopupCharacterSelectData = {
   slot: number;
@@ -71,9 +71,9 @@ const PopupCharacterSelectInner = () => {
       favorited_slots.indexOf(a.index) - favorited_slots.indexOf(b.index),
   );
 
-  const { query, setQuery, results } = useFuzzySearch({
-    getSearchString: (s) => s.real_name || '',
-    searchArray: regular,
+  const { query, setQuery, results } = useSearch({
+    items: regular,
+    getName: (s) => s.real_name,
   });
 
   return (
@@ -145,7 +145,7 @@ const PopupCharacterSelectInner = () => {
         }
       >
         <Stack fill vertical>
-          {(query.length ? results : regular).map((slot) => (
+          {results.map((slot) => (
             <Stack.Item key={slot.index}>
               <CharacterSlot
                 slot={slot}

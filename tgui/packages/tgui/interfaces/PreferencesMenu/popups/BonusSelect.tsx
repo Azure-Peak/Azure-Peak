@@ -6,8 +6,8 @@ import {
   usePopupBackend,
   usePopupContext,
 } from 'pm/popups';
+import { useSearch } from 'pm/search';
 import { Box, Icon, Input, Section, Stack } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 import { type BooleanLike, classes } from 'tgui-core/react';
 
 type BonusOption = {
@@ -73,9 +73,10 @@ const PopupBonusSelectInner = (props: {
   const { context, source } = props;
   const { max_choices, costs, options } = source;
   const { act } = usePopupBackend();
-  const { query, setQuery, results } = useFuzzySearch({
-    getSearchString: (option: BonusOption) => option.name,
-    searchArray: options,
+  const { query, setQuery, results } = useSearch({
+    items: options,
+    getName: (option) => option.name,
+    getDetails: (option) => [option.tooltip],
   });
 
   const pickedCount = options.filter((option) => option.picked).length;
@@ -132,7 +133,7 @@ const PopupBonusSelectInner = (props: {
               !hasTooltips && 'PreferencesMenu__Bonus__List--columns',
             ])}
           >
-            {(query.length ? results : options).map((option) => (
+            {results.map((option) => (
               <button
                 key={option.name}
                 type="button"

@@ -2,8 +2,8 @@ import { PrefPopupGuard } from 'pm/components';
 import { type ConstantData, useConstantPrefs } from 'pm/constant_data';
 import type { Path } from 'pm/data';
 import { type PopupData, registerPopup, usePopupBackend } from 'pm/popups';
+import { useSearch } from 'pm/search';
 import { Box, ImageButton, Input, Section, Stack } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 /**
  * Character Selection
  */
@@ -47,9 +47,10 @@ export const PopupStatpackInner = (props: { constantData: ConstantData }) => {
   const statpacks = Object.entries(constantStatpacks)
     .map(([path, val]) => ({ path, ...val }))
     .sort((a, b) => a.name.localeCompare(b.name));
-  const { query, setQuery, results } = useFuzzySearch({
-    getSearchString: (s) => `${s.desc}`,
-    searchArray: statpacks,
+  const { query, setQuery, results } = useSearch({
+    items: statpacks,
+    getName: (s) => s.name,
+    getDetails: (s) => [s.desc],
   });
 
   return (
@@ -65,7 +66,7 @@ export const PopupStatpackInner = (props: { constantData: ConstantData }) => {
       <Stack.Item grow>
         <Section fill scrollable>
           <Stack vertical>
-            {(query.length ? results : statpacks).map((pack) => (
+            {results.map((pack) => (
               <Stack.Item key={pack.path}>
                 <ImageButton
                   fluid

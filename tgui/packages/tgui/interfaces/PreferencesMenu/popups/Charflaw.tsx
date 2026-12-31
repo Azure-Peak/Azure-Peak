@@ -6,8 +6,8 @@ import {
 } from 'pm/constant_data';
 import type { Path } from 'pm/data';
 import { type PopupData, registerPopup, usePopupBackend } from 'pm/popups';
+import { useSearch } from 'pm/search';
 import { ImageButton, Input, Section, Stack } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 import { classes } from 'tgui-core/react';
 
 enum Approval {
@@ -106,9 +106,10 @@ const PopupCharflawSelectorInner = (props: { constantData: ConstantData }) => {
   charflaws.sort((a, b) => a.cf.name.localeCompare(b.cf.name));
 
   const combinedList = [...charflaws, ...triflaws];
-  const { query, setQuery, results } = useFuzzySearch({
-    getSearchString: (s) => s.cf.name || '',
-    searchArray: combinedList,
+  const { query, setQuery, results } = useSearch({
+    items: combinedList,
+    getName: (s) => s.cf.name,
+    getDetails: (s) => [s.cf.desc],
   });
 
   return (
@@ -124,7 +125,7 @@ const PopupCharflawSelectorInner = (props: { constantData: ConstantData }) => {
       <Stack.Item grow>
         <Section fill scrollable>
           <Stack vertical>
-            {(query.length ? results : combinedList).map((args) => (
+            {results.map((args) => (
               <CharflawButton
                 key={args.path}
                 taken={equipped_keys.indexOf(args.path) + 1 || undefined}

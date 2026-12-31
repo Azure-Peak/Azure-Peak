@@ -12,6 +12,7 @@ import {
   usePopupBackend,
   usePopupContext,
 } from 'pm/popups';
+import { useSearch } from 'pm/search';
 import { useEffect, useState } from 'react';
 import {
   Box,
@@ -22,7 +23,6 @@ import {
   Stack,
   Tabs,
 } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 
 /**
  * @see {@link ConstantData.quirks}
@@ -92,14 +92,19 @@ const PopupQuirkSelectorInner = (props: {
       quirk: quirk,
     }))
     .sort((a, b) => a.constantQuirk.name.localeCompare(b.constantQuirk.name));
-  const { query, setQuery, results } = useFuzzySearch({
-    getSearchString: (s) => s.constantQuirk.name,
-    searchArray: quirks_to_show,
+  const { query, setQuery, results } = useSearch({
+    items: quirks_to_show,
+    getName: (s) => s.constantQuirk.name,
+    getDetails: ({ constantQuirk: quirk }) => [
+      quirk.desc,
+      quirk.mechdesc,
+      ...quirk.added_traits.flatMap((trait) => [trait.name, trait.desc]),
+    ],
   });
 
   useKeyscrollEffect({
-    list: quirks_to_show,
-    currentIndex: quirks_to_show.findIndex((q) => q.quirk.path === viewing),
+    list: results,
+    currentIndex: results.findIndex((q) => q.quirk.path === viewing),
     setter: (q) => {
       setViewing(q.quirk.path);
     },
@@ -129,22 +134,20 @@ const PopupQuirkSelectorInner = (props: {
           <Stack.Item grow>
             <Section fill scrollable>
               <Tabs vertical>
-                {(query.length ? results : quirks_to_show).map(
-                  ({ constantQuirk, quirk }) => {
-                    return (
-                      <QuirkTab
-                        key={quirk.path}
-                        context={context}
-                        slot_names={slot_names}
-                        constantQuirk={constantQuirk}
-                        quirk={quirk}
-                        viewing={viewing}
-                        setViewing={setViewing}
-                        quirks={quirks}
-                      />
-                    );
-                  },
-                )}
+                {results.map(({ constantQuirk, quirk }) => {
+                  return (
+                    <QuirkTab
+                      key={quirk.path}
+                      context={context}
+                      slot_names={slot_names}
+                      constantQuirk={constantQuirk}
+                      quirk={quirk}
+                      viewing={viewing}
+                      setViewing={setViewing}
+                      quirks={quirks}
+                    />
+                  );
+                })}
               </Tabs>
             </Section>
           </Stack.Item>

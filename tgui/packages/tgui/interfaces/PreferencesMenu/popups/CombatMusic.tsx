@@ -1,6 +1,7 @@
 import { LabeledListLikeTooltip, PrefPopupGuard } from 'pm/components';
 import { type ConstantData, useConstantPrefs } from 'pm/constant_data';
 import { type PopupData, registerPopup, usePopupBackend } from 'pm/popups';
+import { useSearch } from 'pm/search';
 import {
   Button,
   Icon,
@@ -9,7 +10,6 @@ import {
   Section,
   Stack,
 } from 'tgui-core/components';
-import { useFuzzySearch } from 'tgui-core/fuzzysearch';
 /**
  * Character Selection
  */
@@ -50,9 +50,10 @@ const PopupCombatMusicInner = (props: { constantData: ConstantData }) => {
   const { combat_music } = data;
 
   const tracks = Object.values(constant_combat_music);
-  const { query, setQuery, results } = useFuzzySearch({
-    getSearchString: (s) => s.name + s.credits,
-    searchArray: tracks,
+  const { query, setQuery, results } = useSearch({
+    items: tracks,
+    getName: (s) => s.name,
+    getDetails: (s) => [s.credits, s.desc],
   });
 
   return (
@@ -68,7 +69,7 @@ const PopupCombatMusicInner = (props: { constantData: ConstantData }) => {
       <Stack.Item grow>
         <Section fill scrollable>
           <Stack vertical>
-            {(query.length ? results : tracks).map((music) => (
+            {results.map((music) => (
               <Stack.Item key={music.name} height={6}>
                 {/* Card / Preview Button split */}
                 <Stack fill align="center">
