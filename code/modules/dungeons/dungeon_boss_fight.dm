@@ -104,7 +104,7 @@
 	if(tile.density || !is_type_in_list(get_area(tile), area_types))
 		return TRUE
 	for(var/obj/blocker in tile)
-		if(is_type_in_list(blocker, edge_types))
+		if(is_type_in_list(blocker, edge_types) && !istype(blocker, /obj/structure/bars/pipe))
 			return TRUE
 	return FALSE
 
