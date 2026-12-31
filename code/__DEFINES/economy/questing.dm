@@ -437,6 +437,8 @@
 #define BOSS_CLASS_SHAMAN "shaman"
 #define BOSS_CLASS_HIEROPHANT "hierophant"
 #define BOSS_CLASS_PONTIFEX "pontifex"
+#define BOSS_CLASS_INQUISITOR "inquisitor"
+#define BOSS_CLASS_ORDINATOR "ordinator"
 #define BOSS_CLASS_BLACKOAK_GUARDIAN "blackoak_guardian"
 #define BOSS_CLASS_BLACKOAK_ADEPT "blackoak_adept"
 #define BOSS_CLASS_GUNIN "gunin"

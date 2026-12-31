@@ -198,6 +198,9 @@
 /datum/npc_voice/bandit/otavan
 	language = ",v"
 
+/datum/npc_voice/bandit/duelist/otavan
+	language = ",v"
+
 /datum/npc_voice/bandit/etruscan
 	language = ",u"
 

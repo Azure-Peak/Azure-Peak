@@ -18,9 +18,10 @@
 	stash_room_guards = TARICHEA_MANOR_STASH_ROOM_GUARDS
 	occupying_factions = list(
 		/datum/dungeon_faction/tarichea_manor/deadites = 40,
-		/datum/dungeon_faction/drow = 20,
+		/datum/dungeon_faction/drow = 15,
 		/datum/dungeon_faction/baothans = 20,
-		/datum/dungeon_faction/rogue_aavnic = 20,
+		/datum/dungeon_faction/rogue_aavnic = 15,
+		/datum/dungeon_faction/rogue_psydonites = 10,
 	)
 
 /datum/dungeon_faction/tarichea_manor/deadites

@@ -793,6 +793,48 @@
 		/obj/item/clothing/gloves/roguetown/knuckles/artifact = 1,
 	)
 
+/datum/dungeon_faction/rogue_psydonites
+	name = "rogue Psydonites"
+	faction_id = QUEST_FACTION_ROGUE_PSYDONITE
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_inquisitor = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_ordinator = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_inquisitor/rogue = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_ordinator/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/confessor = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/levy = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/confessor = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/crossbowman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/psyaltrist = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/elite = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/sojourner = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/rapier/artifact = 1,
+		/obj/item/rogueweapon/sword/long/artifact = 1,
+		/obj/item/rogueweapon/mace/cudgel/flanged/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
+		/obj/item/clothing/gloves/roguetown/knuckles/artifact = 1,
+	)
+
 /datum/dungeon_faction/poachers
 	name = "Azurian poachers"
 	faction_id = QUEST_FACTION_POACHER

@@ -13,6 +13,7 @@
 #define QUEST_FACTION_ROGUE_ROUTIER "rogue_routier"
 #define QUEST_FACTION_ROGUE_ETRUSCAN "rogue_etruscan"
 #define QUEST_FACTION_ROGUE_NALEDI "rogue_naledi"
+#define QUEST_FACTION_ROGUE_PSYDONITE "rogue_psydonite"
 #define QUEST_FACTION_POACHER "poacher"
 #define QUEST_FACTION_PEASANT_REBEL "peasant_rebel"
 #define QUEST_FACTION_FREEBOOTER "freebooter"

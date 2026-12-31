@@ -20,8 +20,9 @@
 		/datum/dungeon_faction/deep_ones/brawler_led = 10,
 		/datum/dungeon_faction/poachers = 10,
 		/datum/dungeon_faction/tarichea_manor/deadites = 10,
-		/datum/dungeon_faction/rogue_blackoaks = 15,
-		/datum/dungeon_faction/rogue_ruma = 10,
+		/datum/dungeon_faction/rogue_blackoaks = 10,
+		/datum/dungeon_faction/rogue_ruma = 5,
+		/datum/dungeon_faction/rogue_psydonites = 10,
 		/datum/dungeon_faction/baothans = 5,
 	)
 

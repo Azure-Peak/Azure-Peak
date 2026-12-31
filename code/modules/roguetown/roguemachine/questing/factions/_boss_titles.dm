@@ -65,6 +65,8 @@ GLOBAL_LIST_INIT(boss_class_titles, list(
 	BOSS_CLASS_SHAMAN = list("%N the Shaman"),
 	BOSS_CLASS_HIEROPHANT = list("%N the Hierophant"),
 	BOSS_CLASS_PONTIFEX = list("%N the Pontifex"),
+	BOSS_CLASS_INQUISITOR = list("%N the Inquisitor"),
+	BOSS_CLASS_ORDINATOR = list("%N the Ordinator"),
 	BOSS_CLASS_BLACKOAK_GUARDIAN = list("%N of the Black Oaks", "%N the Guardian"),
 	BOSS_CLASS_BLACKOAK_ADEPT = list("%N of the Black Oaks", "%N the Adept"),
 	BOSS_CLASS_GUNIN = list("%N of the Ruma Clan", "%N the Gun-in"),

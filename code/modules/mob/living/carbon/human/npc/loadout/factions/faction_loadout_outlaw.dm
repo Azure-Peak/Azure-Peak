@@ -345,6 +345,11 @@
 	voice = /datum/npc_voice/bandit/duelist/etruscan
 	languages = list(/datum/language/etruscan)
 
+/datum/npc_body/northern_commoner/outlaw/duelist/otavan
+	voice = /datum/npc_voice/bandit/duelist/otavan
+	languages = list(/datum/language/otavan)
+	excluded_species = list(RACES_SMALL /datum/species/goblinp)
+
 /datum/npc_body/northern_commoner/outlaw/duelist/aavnic
 	voice = /datum/npc_voice/bandit/duelist/aavnic
 	languages = list(/datum/language/aavnic)
