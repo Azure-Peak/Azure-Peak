@@ -1019,6 +1019,9 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		return
 	if(has_met && !parley_timer_id)
 		parley_timer_id = addtimer(CALLBACK(src, PROC_REF(end_parley)), NOTORIOUS_BOUNTY_PARLEY_TIME, TIMER_STOPPABLE)
+		for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+			var/mob/living/outlaw = combatant.parent
+			outlaw.start_escalate_timer(NOTORIOUS_BOUNTY_PARLEY_TIME)
 
 /datum/quest/kill/notorious_bounty/proc/stop_parley()
 	parley_active = FALSE

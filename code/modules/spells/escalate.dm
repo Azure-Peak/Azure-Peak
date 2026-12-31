@@ -1,3 +1,8 @@
+/atom/movable/screen/arc_maptext_holder/escalate_timer
+	maptext_x = 0
+	maptext_y = 11
+	maptext_width = 32
+
 /datum/action/cooldown/spell/escalate
 	name = "ESCALATE"
 	desc = "No more stallin! ATTACK THEM!!!"
@@ -14,9 +19,12 @@
 	has_visual_effects = FALSE
 	hide_charge_effect = TRUE
 	var/datum/callback/on_escalate
+	var/escalates_at
+	var/atom/movable/screen/arc_maptext_holder/escalate_timer/timer_label
 
 /datum/action/cooldown/spell/escalate/Destroy()
 	on_escalate = null
+	QDEL_NULL(timer_label)
 	return ..()
 
 /datum/action/cooldown/spell/escalate/create_button()
@@ -26,7 +34,22 @@
 	label.maptext_x = 0
 	label.color = GLOW_COLOR_FIRE
 	button.vis_contents += label
+	if(!timer_label)
+		timer_label = new()
+	button.vis_contents += timer_label
 	return button
+
+/datum/action/cooldown/spell/escalate/proc/start_timer(time_left)
+	escalates_at = world.time + time_left
+	START_PROCESSING(SSfastprocess, src)
+
+/datum/action/cooldown/spell/escalate/process()
+	if(!owner || !escalates_at)
+		return PROCESS_KILL
+	var/time_left = max(escalates_at - world.time, 0)
+	timer_label?.maptext = MAPTEXT("<center>[time2text(time_left, "mm:ss", 0)]</center>")
+	if(!time_left)
+		return PROCESS_KILL
 
 /datum/action/cooldown/spell/escalate/cast(atom/cast_on)
 	. = ..()
@@ -35,11 +58,17 @@
 	on_escalate.Invoke(owner)
 	return TRUE
 
-/mob/living/proc/grant_escalate(datum/callback/on_escalate)
+/mob/living/proc/grant_escalate(datum/callback/on_escalate, time_left)
 	revoke_escalate()
 	var/datum/action/cooldown/spell/escalate/escalate = new(src)
 	escalate.on_escalate = on_escalate
 	escalate.Grant(src)
+	if(time_left)
+		escalate.start_timer(time_left)
+
+/mob/living/proc/start_escalate_timer(time_left)
+	var/datum/action/cooldown/spell/escalate/escalate = locate() in actions
+	escalate?.start_timer(time_left)
 
 /mob/living/proc/revoke_escalate()
 	qdel(locate(/datum/action/cooldown/spell/escalate) in actions)

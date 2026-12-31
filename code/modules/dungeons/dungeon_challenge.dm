@@ -133,7 +133,7 @@
 	to_chat(boss, span_danger("You cannot leave. The battle ends when you die or the challenger does."))
 	if(parley_active)
 		boss.set_cmode(FALSE)
-		boss.grant_escalate(CALLBACK(src, PROC_REF(end_parley)))
+		boss.grant_escalate(CALLBACK(src, PROC_REF(end_parley)), timeleft(parley_timer))
 		to_chat(boss, span_boldnotice(GHOST_BOSS_KILL_LINE))
 		to_chat(boss, span_boldnotice("Your allies will not attack the adventurers until either side attacks, you use ESCALATE, or [DisplayTimeText(DUNGEON_PARLEY_TIME)] pass after you meet. Talking will not end the battle. Fight to the death!"))
 	else
@@ -357,6 +357,8 @@
 			if(boss_turf?.z != challenger_turf?.z || get_dist(boss_turf, challenger_turf) > DUNGEON_PARLEY_MEET_RANGE)
 				continue
 			parley_timer = addtimer(CALLBACK(src, PROC_REF(end_parley)), DUNGEON_PARLEY_TIME, TIMER_STOPPABLE)
+			for(var/mob/living/ghost_boss as anything in playing)
+				ghost_boss.start_escalate_timer(DUNGEON_PARLEY_TIME)
 			return
 
 /datum/dungeon_challenge/proc/stop_parley()
