@@ -5807,3 +5807,13 @@
 	icon_state = "wazkatana"
 	icon = 'icons/obj/items/donor_weapons_64.dmi'
 	sheathe_icon = "wazkatana"
+
+/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/limekatana
+	name = "Sureiyā"
+	desc = "An ornate Chokutō forged to be used by the Late Lord Shishido, a Sword Saint. \
+	A blade with a legacy of thievery, bloody, and brutality. \
+	Yet, the story of this blade is still being written. For good, for bad. Psydonia shall see. \
+	The sword shares a twin-blade with the Shogyō Mujō, forged for the same Sword Saint."
+	icon_state = "limekatana"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	sheathe_icon = "limekatana"
