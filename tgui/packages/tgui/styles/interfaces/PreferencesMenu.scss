@@ -176,6 +176,10 @@
     line-height: 1.25;
   }
 
+  &__Page b {
+    font-synthesis: weight;
+  }
+
   .PreferencesMenu__LinkButton.Button {
     display: block;
     width: fit-content;
@@ -612,6 +616,12 @@
       height: 9px;
       margin-right: 7px;
       border: 1px solid var(--color-border);
+
+      .PreferencesMenu__Politics__List & {
+        width: 11px;
+        height: 11px;
+        border-color: var(--color-text);
+      }
     }
 
     &__Entry {
@@ -937,7 +947,7 @@
   }
 
   &__Descriptors {
-    --pm-row-label: 116px;
+    --pm-row-label: 134px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
@@ -1060,6 +1070,44 @@
       overflow-y: auto;
       min-height: 0;
       line-height: 1.4;
+    }
+
+    &__Title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--pm-link-hover);
+      font-size: 16px;
+      font-weight: bold;
+      font-synthesis: weight;
+
+      small {
+        color: var(--color-label);
+        font-size: 13px;
+        font-weight: normal;
+      }
+    }
+
+    &__Fact {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    &__Card--horizontal &__Fact {
+      grid-template-columns: 70px minmax(0, 1fr);
+    }
+
+    &__Group {
+      margin-bottom: 3px;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--pm-link-hover);
+      font-weight: bold;
+      font-synthesis: weight;
     }
 
     &__List {
@@ -1366,7 +1414,6 @@
       margin: 0;
       padding: 0;
       border: 0;
-      border-bottom: 1px solid transparent;
       background: none;
       color: var(--pm-link);
       font: inherit;
@@ -1375,14 +1422,13 @@
       cursor: var(--cursor-pointer);
 
       &:hover {
-        border-bottom-color: currentColor;
         color: var(--pm-link-hover);
+        text-decoration: underline;
       }
     }
 
     &__Choice {
       flex: 1 1 0;
-      border-bottom: 0;
       text-underline-offset: 4px;
 
       &:hover {
@@ -1570,9 +1616,9 @@
 }
 
 .theme-parchment-leatherbound:root {
-  --pm-row-text: #cfc4ab;
-  --pm-link: #eda04a;
-  --pm-link-hover: #fff3d8;
+  --pm-row-text: #c9b88f;
+  --pm-link: #cc8a4a;
+  --pm-link-hover: #efdfb8;
 }
 
 .theme-parchment-classic-black:root {

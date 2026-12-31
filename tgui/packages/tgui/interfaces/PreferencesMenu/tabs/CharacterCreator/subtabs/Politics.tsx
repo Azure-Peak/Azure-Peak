@@ -99,6 +99,20 @@ const PoliticsOption = (props: PoliticsOptionProps) => {
   );
 };
 
+const DetailTitle = (props: { name: ReactNode; subtitle?: string }) => (
+  <Box className="PreferencesMenu__Politics__Title">
+    <span>{props.name}</span>
+    {props.subtitle ? <small>{props.subtitle}</small> : null}
+  </Box>
+);
+
+const DetailFact = (props: PropsWithChildren<{ label: string }>) => (
+  <Box className="PreferencesMenu__Politics__Fact">
+    <b>{props.label}:</b>
+    <span>{props.children}</span>
+  </Box>
+);
+
 const FactionSection = (props: { constantData: ConstantData }) => {
   const { act, data } = useBackendStrict<PoliticsData>();
   const factions = props.constantData.political_factions;
@@ -152,32 +166,24 @@ const FactionSection = (props: { constantData: ConstantData }) => {
           {held?.name} only takes Psydonites. You will be Neutral.
         </NoticeBox>
       ) : null}
-      <Box bold fontSize={1.1}>
-        {factionLabel(faction)}
-      </Box>
-        {faction.motto ? (
-          <Box italic mt={0.5}>
-            &quot;{faction.motto}&quot;
-          </Box>
-        ) : null}
-        {faction.description ? (
-          <Box mt={0.5}>{faction.description}</Box>
-        ) : null}
-        {faction.members ? (
-          <Box mt={0.5}>
-            <b>Members:</b> {faction.members}
-          </Box>
-        ) : null}
-        {faction.goals ? (
-          <Box mt={0.5}>
-            <b>Goals:</b> {faction.goals}
-          </Box>
-        ) : null}
-        {faction.forced_by.length ? (
-          <Box mt={0.5} color="label">
-            Always held by the {englishList(faction.forced_by)}.
-          </Box>
-        ) : null}
+      <DetailTitle name={factionLabel(faction)} />
+      {faction.motto ? (
+        <Box italic mt={0.5}>
+          &quot;{faction.motto}&quot;
+        </Box>
+      ) : null}
+      {faction.description ? <Box mt={0.5}>{faction.description}</Box> : null}
+      {faction.members ? (
+        <DetailFact label="Members">{faction.members}</DetailFact>
+      ) : null}
+      {faction.goals ? (
+        <DetailFact label="Goals">{faction.goals}</DetailFact>
+      ) : null}
+      {faction.forced_by.length ? (
+        <Box mt={0.5} color="label">
+          Always held by the {englishList(faction.forced_by)}.
+        </Box>
+      ) : null}
     </PoliticsCard>
   );
 };
@@ -246,7 +252,9 @@ const EstateSection = (props: { constantData: ConstantData }) => {
           />
           {routes.map((route) => (
             <Box key={route.name} mt={1}>
-              <Box bold>{route.name}</Box>
+              <Box className="PreferencesMenu__Politics__Group">
+                {route.name}
+              </Box>
               {route.subroutes.map((sub) => (
                 <Box key={sub.name}>
                   <Box color="label">{sub.name}</Box>
@@ -257,58 +265,58 @@ const EstateSection = (props: { constantData: ConstantData }) => {
           ))}
           {realms.length ? (
             <Box mt={1}>
-              <Box bold>Foreign</Box>
+              <Box className="PreferencesMenu__Politics__Group">Foreign</Box>
               {options(realms)}
             </Box>
           ) : null}
         </>
       }
     >
-      <Box bold fontSize={1.1}>
-        {landless ? 'Landless' : found?.region.name}
-      </Box>
-          {landless ? (
-            <Box>
-              Landless nobles only receive noble income and gain noble
-              privilege, but will not be affected by blockades.
-            </Box>
-          ) : found ? (
+      <DetailTitle
+        name={landless ? 'Landless' : found?.region.name}
+        subtitle={found?.label}
+      />
+      {landless ? (
+        <Box>
+          Landless nobles only receive noble income and gain noble privilege,
+          but will not be affected by blockades.
+        </Box>
+      ) : found ? (
+        <>
+          {found.region.parcels.length ? (
             <>
-              <Box color="label">{found.label}</Box>
-              {found.region.parcels.length ? (
-                <>
-                  <Box mt={1}>
-                    <b>Parcels:</b> {found.region.parcels.join(', ')}
-                  </Box>
-                  {found.region.occasional.length ? (
-                    <Box mt={0.5}>
-                      <b>Occasionally:</b>{' '}
-                      {found.region.occasional.join(', ')}
-                    </Box>
-                  ) : null}
-                  <Box mt={0.5} color="label">
-                    {found.raid
-                      ? 'You get a random selection of goods mailed to you every dae through the HERMES from your estate.'
-                      : 'You get a random selection of goods mailed to you through the HERMES from your estate.'}
-                  </Box>
-                </>
-              ) : null}
-              {found.region.gifts.length ? (
-                <Box mt={0.5}>
-                  <b>Gifts, every third dae:</b>{' '}
-                  {found.region.gifts.join(', ')}
-                </Box>
-              ) : null}
-              <Box mt={0.5} color="average">
-                {found.raid
-                  ? `A raid on ${found.raid} will hold back estate income, and you will lose the parcel every dae it is not cleared.`
-                  : `Rent from foreign estates are handled by ${found.region.carrier} who remit it every other dae. Foreign Estates are immune to blockade, but the ATC will collect a third of the rent due to you as their fee for paying you by proxy. Each delivery carries the income, goods and gifts owed since the last.`}
-              </Box>
-              {found.region.description ? (
-                <Box mt={1}>{found.region.description}</Box>
+              <DetailFact label="Parcels">
+                {found.region.parcels.join(', ')}
+              </DetailFact>
+              {found.region.occasional.length ? (
+                <DetailFact label="Occasionally">
+                  {found.region.occasional.join(', ')}
+                </DetailFact>
               ) : null}
             </>
           ) : null}
+          {found.region.gifts.length ? (
+            <DetailFact label="Gifts, every third dae">
+              {found.region.gifts.join(', ')}
+            </DetailFact>
+          ) : null}
+          {found.region.parcels.length ? (
+            <Box mt={1} color="label">
+              {found.raid
+                ? 'You get a random selection of goods mailed to you every dae through the HERMES from your estate.'
+                : 'You get a random selection of goods mailed to you through the HERMES from your estate.'}
+            </Box>
+          ) : null}
+          <Box mt={0.5} color="average">
+            {found.raid
+              ? `A raid on ${found.raid} will hold back estate income, and you will lose the parcel every dae it is not cleared.`
+              : `Rent from foreign estates are handled by ${found.region.carrier} who remit it every other dae. Foreign Estates are immune to blockade, but the ATC will collect a third of the rent due to you as their fee for paying you by proxy. Each delivery carries the income, goods and gifts owed since the last.`}
+          </Box>
+          {found.region.description ? (
+            <Box mt={1}>{found.region.description}</Box>
+          ) : null}
+        </>
+      ) : null}
     </PoliticsCard>
   );
 };
