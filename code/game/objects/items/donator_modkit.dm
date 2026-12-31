@@ -2081,3 +2081,17 @@
 	target_items = list(/obj/item/rogueweapon/sword/long)
 	result_item = /obj/item/rogueweapon/sword/long/litepurple
 	custom_name = TRUE
+
+// LimeTease
+/obj/item/enchantingkit/wazkatana
+	name = "'Shogyō Mujō' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Ssangsudo."
+	target_items = list(/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo)
+	result_item = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/wazkatana
+
+// LimeTease
+/obj/item/enchantingkit/limekatana
+	name = "'Sureiyā' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Ssangsudo."
+	target_items = list(/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo)
+	result_item = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/limekatana
