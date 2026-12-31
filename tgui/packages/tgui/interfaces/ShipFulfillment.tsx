@@ -443,7 +443,7 @@ export const ShipFulfillment = () => {
             ))
           )}
           {!!can_manage && <Underledger />}
-          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--griffin" />
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--ship" />
         </div>
       </Window.Content>
     </Window>

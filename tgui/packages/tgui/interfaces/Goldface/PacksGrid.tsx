@@ -1,4 +1,4 @@
-import { cardStyle, FONT_BODY, INK_SOFT, SERIF } from '../common/parchment';
+import { cardStyle, INK_SOFT } from '../common/parchment';
 import { PackRow } from './PackRow';
 import type { ActFn, VendingPack } from './types';
 
@@ -62,13 +62,11 @@ export const PacksGrid = (props: Props) => {
   return (
     <>
       <div
-        style={{
-          columnCount: 3,
-          columnGap: '12px',
-        }}
+        className="Parchment__Sheet Parchment__Rows Parchment__Columns"
+        style={{ columnCount: 3 }}
       >
         {packs.map((p) => (
-          <div key={p.ref} style={{ breakInside: 'avoid' }}>
+          <div key={p.ref}>
             <PackRow
               pack={p}
               budget={budget}
@@ -83,10 +81,9 @@ export const PacksGrid = (props: Props) => {
       {overflowed && (
         <div
           style={{
-            marginTop: '8px',
+            ...cardStyle,
+            marginTop: '10px',
             textAlign: 'center',
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
             color: INK_SOFT,
           }}
         >

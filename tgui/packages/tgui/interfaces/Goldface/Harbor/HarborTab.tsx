@@ -3,16 +3,15 @@ import { useState } from 'react';
 import {
   cardStyle,
   FONT_BODY,
-  fieldRowStyle,
   INK,
   INK_SOFT,
   pageStyle,
   SEAL_AMBER,
-  SEAL_GREEN,
   SERIF,
   subTabBarStyle,
   subTabStyle,
 } from '../../common/parchment';
+import { KinshipBanner } from '../KinshipBanner';
 import type { ActFn, HarborData } from '../types';
 import { RealmsView } from './RealmsView';
 import { ShipsView } from './ShipsView';
@@ -47,10 +46,10 @@ const BudgetStrip = (props: { harbor: HarborData }) => {
   return (
     <div
       style={{
-        ...fieldRowStyle,
+        ...cardStyle,
         display: 'flex',
-        gap: '32px',
-        justifyContent: 'flex-start',
+        flexWrap: 'wrap',
+        gap: '0 32px',
       }}
     >
       <BudgetPair
@@ -69,6 +68,9 @@ const BudgetStrip = (props: { harbor: HarborData }) => {
           </>
         }
       />
+      <div style={{ marginLeft: 'auto', color: INK_SOFT }}>
+        Tip: Ctrl+F in this window to find a good or realm quickly.
+      </div>
     </div>
   );
 };
@@ -83,31 +85,10 @@ export const HarborTab = (props: {
   const [tab, setTab] = useState<HarborSubTab>('ships');
 
   const agentBanner = isAgent ? (
-    <div
-      style={{
-        margin: '6px 0 8px',
-        padding: '6px 10px',
-        border: `1px dashed ${SEAL_GREEN}`,
-        color: INK,
-        fontFamily: SERIF,
-        fontSize: FONT_BODY,
-        lineHeight: 1.4,
-      }}
-    >
-      <span
-        style={{
-          color: SEAL_GREEN,
-          fontWeight: 'bold',
-          marginRight: '6px',
-        }}
-      >
-        Chartered Agent
-      </span>
-      <span style={{ color: INK_SOFT }}>
-        As an agent of the Azurian Trading Company, you are allowed to access,
-        buy the Cultural Stock of any docked ship and hail ships for the Factor.
-      </span>
-    </div>
+    <KinshipBanner title="Chartered Agent">
+      As an agent of the Azurian Trading Company, you are allowed to access, buy
+      the Cultural Stock of any docked ship and hail ships for the Factor.
+    </KinshipBanner>
   ) : null;
 
   if (!harbor) {
@@ -131,70 +112,20 @@ export const HarborTab = (props: {
     <div style={pageStyle}>
       {agentBanner}
       <BudgetStrip harbor={harbor} />
-      <div
-        style={{
-          margin: '4px 0 6px',
-          fontFamily: SERIF,
-          fontSize: FONT_BODY,
-          color: INK_SOFT,
-        }}
-      >
-        Tip: Ctrl+F in this window to find a good or realm quickly.
-      </div>
       {harbor.kinship?.realm_name && (
-        <div
-          style={{
-            margin: '6px 0 8px',
-            padding: '6px 10px',
-            border: `1px dashed ${SEAL_GREEN}`,
-            color: INK,
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            lineHeight: 1.4,
-          }}
-        >
-          <span
-            style={{
-              color: SEAL_GREEN,
-              fontWeight: 'bold',
-              marginRight: '6px',
-            }}
-          >
-            Kinship: {harbor.kinship.realm_name}
-          </span>
-          <span style={{ color: INK_SOFT }}>
-            At least one ship from {harbor.kinship.realm_name} will sail per
-            dae, sell {harbor.kinship.buy_pct}% cheaper, and pay{' '}
-            {harbor.kinship.sell_pct}% more on bulk demand.
-          </span>
-        </div>
+        <KinshipBanner title={<>Kinship: {harbor.kinship.realm_name}</>}>
+          At least one ship from {harbor.kinship.realm_name} will sail per dae,
+          sell {harbor.kinship.buy_pct}% cheaper, and pay{' '}
+          {harbor.kinship.sell_pct}% more on bulk demand.
+        </KinshipBanner>
       )}
       {harbor.kinship?.agent_realm_name && (
-        <div
-          style={{
-            margin: '6px 0 8px',
-            padding: '6px 10px',
-            border: `1px dashed ${SEAL_GREEN}`,
-            color: INK,
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            lineHeight: 1.4,
-          }}
+        <KinshipBanner
+          title={<>Agent Kinship: {harbor.kinship.agent_realm_name}</>}
         >
-          <span
-            style={{
-              color: SEAL_GREEN,
-              fontWeight: 'bold',
-              marginRight: '6px',
-            }}
-          >
-            Agent Kinship: {harbor.kinship.agent_realm_name}
-          </span>
-          <span style={{ color: INK_SOFT }}>
-            As an Agent, your buys from {harbor.kinship.agent_realm_name} ships
-            cost {harbor.kinship.buy_pct}% less.
-          </span>
-        </div>
+          As an Agent, your buys from {harbor.kinship.agent_realm_name} ships
+          cost {harbor.kinship.buy_pct}% less.
+        </KinshipBanner>
       )}
       <div style={subTabBarStyle}>
         <button

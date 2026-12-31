@@ -98,6 +98,15 @@
     background: var(--pm-sheet-stripe);
   }
 
+  &__Columns {
+    column-gap: 0;
+    column-rule: 1px solid var(--pm-edge);
+
+    > * {
+      break-inside: avoid;
+    }
+  }
+
   &__Books {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -144,6 +153,10 @@
 
     &:first-child {
       border-top-width: 0;
+    }
+
+    &:only-child {
+      border-bottom-width: 0;
     }
 
     &--bar,
@@ -237,6 +250,14 @@
 
     &--unicorn {
       --figure: var(--pm-unicorn);
+    }
+
+    &--ship {
+      --figure: url('~tgui/assets/character_setup/ornaments/ship.png');
+    }
+
+    &--merchants {
+      --figure: url('~tgui/assets/character_setup/ornaments/merchants.png');
     }
 
     &--fox {

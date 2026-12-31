@@ -1,5 +1,5 @@
 import {
-  fieldRowStyle,
+  cardStyle,
   fieldValueStyle,
   inkButtonStyle,
   SEAL_AMBER,
@@ -16,7 +16,14 @@ type Props = {
 export const MammonRow = (props: Props) => {
   const { budget, act } = props;
   return (
-    <div style={fieldRowStyle}>
+    <div
+      style={{
+        ...cardStyle,
+        display: 'flex',
+        alignItems: 'center',
+        marginBottom: 0,
+      }}
+    >
       <div
         style={{
           flex: '0 0 auto',
@@ -27,7 +34,9 @@ export const MammonRow = (props: Props) => {
       >
         Mammon Loaded
       </div>
-      <div style={{ ...fieldValueStyle, fontWeight: 'bold' }}>{formatMammon(budget)}m</div>
+      <div style={{ ...fieldValueStyle, fontWeight: 'bold' }}>
+        {formatMammon(budget)}m
+      </div>
       <button
         type="button"
         style={inkButtonStyle({ disabled: budget <= 0 })}

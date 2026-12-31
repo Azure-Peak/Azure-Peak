@@ -31,7 +31,7 @@ export const PackRow = (props: Props) => {
     ? `${pack.price_base}m + ${pack.price_tariff}m tariff = ${pack.price}m`
     : `${pack.price}m`;
   return (
-    <div style={denseRowStyle}>
+    <div style={{ ...denseRowStyle, padding: '4px 10px' }}>
       <div
         style={{
           ...ellipsisCellStyle,

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import {
+  cardStyle,
   compactButtonStyle,
   denseRowStyle,
   ellipsisCellStyle,
@@ -13,7 +14,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
+  inkInputStyle,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
@@ -99,7 +100,7 @@ const DemandGroupDivider = (props: { label: string }) => (
       margin: '6px 0 2px',
     }}
   >
-    <div style={{ flex: 1, borderTop: `1px dashed ${PARCHMENT_SHADOW}` }} />
+    <div style={{ flex: 1, borderTop: '1px solid var(--pm-edge)' }} />
     <span
       style={{
         color: SEAL_AMBER,
@@ -111,7 +112,7 @@ const DemandGroupDivider = (props: { label: string }) => (
     >
       {props.label}
     </span>
-    <div style={{ flex: 1, borderTop: `1px dashed ${PARCHMENT_SHADOW}` }} />
+    <div style={{ flex: 1, borderTop: '1px solid var(--pm-edge)' }} />
   </div>
 );
 
@@ -129,7 +130,7 @@ const DemandLineRow = (props: { line: BulkLine }) => {
       style={{
         ...denseRowStyle,
         alignItems: 'baseline',
-        padding: '2px 0',
+        padding: '2px 6px',
         borderBottom: 'none',
         fontSize: FONT_BODY,
         color: SEAL_GREEN,
@@ -194,7 +195,7 @@ const SupplyLineRow = (props: {
       style={{
         ...denseRowStyle,
         alignItems: 'baseline',
-        padding: '2px 0',
+        padding: '2px 6px',
         borderBottom: 'none',
         fontSize: FONT_BODY,
         color: SEAL_RED,
@@ -245,13 +246,8 @@ const SupplyLineRow = (props: {
               if (!Number.isNaN(next)) setQty(next);
             }}
             style={{
+              ...inkInputStyle,
               width: '42px',
-              fontFamily: SERIF,
-              fontSize: FONT_BODY,
-              color: INK,
-              background: 'var(--p-button-bg)',
-              border: `1px solid ${INK_FAINT}`,
-              borderRadius: '2px',
               padding: '1px 3px',
               textAlign: 'right',
             }}
@@ -298,8 +294,8 @@ export const ShipRow = (props: Props) => {
   return (
     <div
       style={{
-        padding: '6px 8px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        ...cardStyle,
+        marginBottom: 0,
         fontFamily: SERIF,
         fontSize: FONT_BODY,
       }}
@@ -548,12 +544,7 @@ export const ShipRow = (props: Props) => {
             gap: '0 16px',
           }}
         >
-          <div
-            style={{
-              paddingLeft: '6px',
-              borderLeft: `2px solid ${SEAL_GREEN}`,
-            }}
-          >
+          <div>
             <div
               style={{
                 color: SEAL_GREEN,
@@ -579,12 +570,14 @@ export const ShipRow = (props: Props) => {
                 ).map((g) => (
                   <div key={g}>
                     <DemandGroupDivider label={DEMAND_GROUP_LABEL[g]} />
-                    {grouped[g].map((line, i) => (
-                      <DemandLineRow
-                        key={`d-${g}-${line.good || line.good_name}-${i}`}
-                        line={line}
-                      />
-                    ))}
+                    <div className="Parchment__Rows">
+                      {grouped[g].map((line, i) => (
+                        <DemandLineRow
+                          key={`d-${g}-${line.good || line.good_name}-${i}`}
+                          line={line}
+                        />
+                      ))}
+                    </div>
                   </div>
                 ));
               })()
@@ -600,12 +593,7 @@ export const ShipRow = (props: Props) => {
               </div>
             )}
           </div>
-          <div
-            style={{
-              paddingLeft: '6px',
-              borderLeft: `2px solid ${SEAL_RED}`,
-            }}
-          >
+          <div>
             <div
               style={{
                 color: SEAL_RED,
@@ -617,15 +605,17 @@ export const ShipRow = (props: Props) => {
               Selling
             </div>
             {ship.bulk_supplies?.length ? (
-              ship.bulk_supplies.map((line) => (
-                <SupplyLineRow
-                  key={`s-${line.good}`}
-                  line={line}
-                  shipId={ship.ship_id}
-                  budget={budget}
-                  act={act}
-                />
-              ))
+              <div className="Parchment__Rows">
+                {ship.bulk_supplies.map((line) => (
+                  <SupplyLineRow
+                    key={`s-${line.good}`}
+                    line={line}
+                    shipId={ship.ship_id}
+                    budget={budget}
+                    act={act}
+                  />
+                ))}
+              </div>
             ) : (
               <div
                 style={{
@@ -634,7 +624,9 @@ export const ShipRow = (props: Props) => {
                   fontStyle: 'italic',
                 }}
               >
-                {ship.departing ? 'Departing. No longer selling.' : 'Nothing on offer.'}
+                {ship.departing
+                  ? 'Departing. No longer selling.'
+                  : 'Nothing on offer.'}
               </div>
             )}
           </div>

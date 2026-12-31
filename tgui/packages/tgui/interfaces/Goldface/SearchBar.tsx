@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Input } from 'tgui-core/components';
 
 import {
+  cardStyle,
   FONT_BODY,
   INK_SOFT,
   inkButtonStyle,
@@ -33,10 +34,11 @@ export const SearchBar = (props: Props) => {
   return (
     <div
       style={{
+        ...cardStyle,
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
-        margin: '8px 0',
+        margin: '8px 0 10px',
       }}
     >
       <span

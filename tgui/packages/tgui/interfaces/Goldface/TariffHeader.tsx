@@ -1,11 +1,10 @@
 import {
-  FONT_BODY,
+  cardStyle,
   INK_FAINT,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
-  SERIF,
   subtitleStyle,
   titleStyle,
 } from '../common/parchment';
@@ -54,10 +53,10 @@ export const TariffHeader = (props: Props) => {
       {isProprietor && (
         <div
           style={{
+            ...cardStyle,
             textAlign: 'center',
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            marginBottom: '4px',
+            padding: '4px 12px',
+            marginBottom: 0,
           }}
         >
           <span style={{ color: SEAL_GREEN }}>Paid: {tariffPaid}m</span>

@@ -2,13 +2,7 @@ import { type CSSProperties, useState } from 'react';
 import { NumberInput } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
-import {
-  compactButtonStyle,
-  INK_SOFT,
-  PARCHMENT_SHADOW,
-  SEAL_AMBER,
-  sectionHeaderStyle,
-} from './parchment';
+import { compactButtonStyle, INK_SOFT, SEAL_AMBER } from './parchment';
 
 export type SmugglingOrder = {
   id: string;
@@ -21,15 +15,10 @@ export type SmugglingOrder = {
 };
 
 const cellStyle: CSSProperties = {
-  padding: '4px 8px 4px 0',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
-  textAlign: 'left',
   verticalAlign: 'middle',
 };
 
 const headStyle: CSSProperties = {
-  ...cellStyle,
-  color: INK_SOFT,
   whiteSpace: 'nowrap',
 };
 
@@ -77,7 +66,7 @@ const OrderRow = (props: {
       <td style={{ ...cellStyle, ...numberStyle }}>
         {order.taken ? `${order.minutes_left} min` : 'Until dawn'}
       </td>
-      <td style={{ ...cellStyle, ...numberStyle, paddingRight: 0 }}>
+      <td style={{ ...cellStyle, ...numberStyle }}>
         {order.taken ? (
           <span style={{ color: SEAL_AMBER }}>Taken</span>
         ) : (
@@ -106,17 +95,20 @@ export const SmugglingOrders = (props: {
 }) => {
   const orders = props.orders || [];
   return (
-    <div>
-      <div style={sectionHeaderStyle}>Smuggling Orders</div>
-      <div style={{ color: INK_SOFT }}>
+    <div className="Parchment__Sheet">
+      <div className="Parchment__Header">Smuggling Orders</div>
+      <div style={{ padding: '8px 12px', color: INK_SOFT }}>
         Delivered this dae: {props.deliveries ?? 0}. Orders past{' '}
-        {props.quietOrders ?? 0} raise threat and alert the Duke and Steward. Deliveries past the first{' '}
-        {props.bonusAfter ?? 0} pay {props.bonusPercent ?? 0}% more.
+        {props.quietOrders ?? 0} raise threat and alert the Duke and Steward.
+        Deliveries past the first {props.bonusAfter ?? 0} pay{' '}
+        {props.bonusPercent ?? 0}% more.
       </div>
       {orders.length === 0 ? (
-        <div style={{ color: INK_SOFT }}>No orders right now.</div>
+        <div style={{ padding: '0 12px 10px', color: INK_SOFT }}>
+          No orders right now.
+        </div>
       ) : (
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="Parchment__Table">
           <thead>
             <tr>
               <th style={headStyle}>Demands</th>

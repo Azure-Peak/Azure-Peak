@@ -55,6 +55,16 @@ File: character_setup/ornaments/tigre.png
 - License: Public Domain in the United States. From Project Gutenberg.
 - Changes: Cropped, cleaned and converted to a single color mask.
 
+File: character_setup/ornaments/ship.png
+- Source: George C. V. Holmes, "Ancient and Modern Ships, Part I: Wooden Sailing-Ships" (Wyman and Sons, 1906). https://www.gutenberg.org/cache/epub/33098/images/fig36.png
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
+File: character_setup/ornaments/merchants.png
+- Source: Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During the Renaissance Period". https://www.gutenberg.org/cache/epub/10940/images/fig203.png
+- License: Public Domain in the United States. From Project Gutenberg.
+- Changes: Cropped, cleaned and converted to a single color mask.
+
 ## Frame
 
 File: character_setup/ornaments/knotwork_frame.png

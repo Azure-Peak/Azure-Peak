@@ -1,5 +1,4 @@
 import {
-  cardStyle,
   FONT_BODY,
   INK,
   INK_SOFT,
@@ -7,7 +6,6 @@ import {
   SEAL_AMBER,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
 } from '../common/parchment';
 import type { ActFn } from './types';
 
@@ -19,8 +17,11 @@ type Props = {
 export const SecretsPanel = (props: Props) => {
   const { dodging, act } = props;
   return (
-    <div style={cardStyle}>
-      <div style={sectionHeaderStyle}>Secrets of the House</div>
+    <div
+      className="Parchment__Sheet Parchment__Card"
+      style={{ margin: '10px 0' }}
+    >
+      <div className="Parchment__Header">Secrets of the House</div>
       <div
         style={{
           fontFamily: SERIF,

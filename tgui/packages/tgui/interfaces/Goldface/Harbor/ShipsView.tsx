@@ -1,11 +1,6 @@
 import { useMemo } from 'react';
 
-import {
-  cardStyle,
-  FONT_BODY,
-  INK_FAINT,
-  sectionHeaderStyle,
-} from '../../common/parchment';
+import { cardStyle, FONT_BODY, INK_FAINT } from '../../common/parchment';
 import type { ActFn, HarborRealm, HarborShip } from '../types';
 import { ShipRow } from './ShipRow';
 
@@ -55,13 +50,15 @@ export const ShipsView = (props: Props) => {
   }, [realms]);
   return (
     <>
-      <div style={sectionHeaderStyle}>Docked at the Pier ({docked.length})</div>
+      <div className="Parchment__Header Parchment__Header--bar">
+        Docked at the Pier ({docked.length})
+      </div>
       {docked.length === 0 ? (
         <EmptyCard>
           No vessels at the pier. Hail one from the horizon to bring her in.
         </EmptyCard>
       ) : (
-        <div>
+        <div style={{ display: 'grid', gap: '10px' }}>
           {docked.map((s) => (
             <ShipRow
               key={s.ship_id}
@@ -77,10 +74,10 @@ export const ShipsView = (props: Props) => {
 
       {departing.length > 0 && (
         <>
-          <div style={{ ...sectionHeaderStyle, marginTop: '16px' }}>
+          <div className="Parchment__Header Parchment__Header--bar">
             Departing Soon ({departing.length})
           </div>
-          <div>
+          <div style={{ display: 'grid', gap: '10px' }}>
             {departing.map((s) => (
               <ShipRow
                 key={s.ship_id}
@@ -94,7 +91,7 @@ export const ShipsView = (props: Props) => {
         </>
       )}
 
-      <div style={{ ...sectionHeaderStyle, marginTop: '16px' }}>
+      <div className="Parchment__Header Parchment__Header--bar">
         Seen on the Horizon ({pool.length})
       </div>
       {pool.length === 0 ? (
@@ -106,7 +103,7 @@ export const ShipsView = (props: Props) => {
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
-            gap: '0 12px',
+            gap: '10px',
           }}
         >
           {pool.map((s) => (
