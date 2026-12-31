@@ -1589,3 +1589,8 @@
 	name = "Donator Item - Stately Coat"
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	ckeywhitelist = list("teoti")
+
+/datum/loadout_item/donator/limerobes
+	name = "Donator Clothing - Yukata"
+	path = /obj/item/clothing/cloak/eastcloak2/limerobes
+	ckeywhitelist = list("limetease", "koruu")
