@@ -7,8 +7,6 @@ import { useBackendStrict } from 'tgui/backend';
 import { Box, Button, ByondUi, Dropdown, Stack } from 'tgui-core/components';
 import { decodeHtmlEntities } from 'tgui-core/string';
 
-const PREVIEW_SIZE = '216px';
-
 export const PreviewPane = () => {
   const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<AllPagesData>();
@@ -37,7 +35,7 @@ export const PreviewPane = () => {
   return (
     <Box className="PreferencesMenu__PreviewPane">
       <Stack vertical>
-        <Stack.Item width={PREVIEW_SIZE} height={PREVIEW_SIZE}>
+        <Stack.Item className="PreferencesMenu__PreviewPane__View">
           {/* This needs to be turned off when there's a popup because otherwise it'll intersect */}
           {previewVisible ? (
             <ByondUi
@@ -45,17 +43,17 @@ export const PreviewPane = () => {
                 id: character_preview_view,
                 type: 'map',
               }}
-              width={PREVIEW_SIZE}
-              height={PREVIEW_SIZE}
+              width="100%"
+              height="100%"
             />
           ) : (
-            <Box width={PREVIEW_SIZE} height={PREVIEW_SIZE} position="relative">
+            <Box width="100%" height="100%" position="relative">
               {/* Stand in for preview */}
               <Box
                 backgroundColor="black"
                 position="absolute"
-                width={PREVIEW_SIZE}
-                height={PREVIEW_SIZE}
+                width="100%"
+                height="100%"
               />
               <Box position="absolute" top={6} left={6}>
                 YCH

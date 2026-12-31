@@ -1,6 +1,11 @@
 @use './Mixins' as *;
 
 :root {
+  --pm-grain: url('~tgui/assets/stone_grain.png');
+  --pm-sprite-light: 1.5;
+  --pm-gilt-light: #f6e3a6;
+  --pm-gilt: #c0913e;
+  --pm-gilt-dark: #8a6124;
   --pm-row-label: 112px;
   --pm-panel: rgba(0, 0, 0, 0.25);
   --pm-page: transparent;
@@ -61,6 +66,10 @@
 }
 
 .theme-parchment:root {
+  --pm-sprite-light: 1;
+  --pm-gilt-light: #c99a45;
+  --pm-gilt: #8a5f1f;
+  --pm-gilt-dark: #553609;
   --pm-row-text: #2e2010;
   --pm-link: #8e1712;
   --pm-link-hover: #120a02;
@@ -78,6 +87,10 @@
 }
 
 .theme-parchment-vellum:root {
+  --pm-sprite-light: 1;
+  --pm-gilt-light: #c99a45;
+  --pm-gilt: #8a5f1f;
+  --pm-gilt-dark: #553609;
   --pm-row-text: #3a2a14;
   --pm-link: #a3201a;
   --pm-link-hover: #120a02;
@@ -123,4 +136,11 @@
   --pm-groove-dark: rgba(0, 0, 0, 0.85);
   --pm-groove-light: rgba(215, 165, 165, 0.26);
   --pm-stripe: rgba(200, 140, 140, 0.085);
+  --pm-engraved: 0 1px 2px #000, 0 0 3px #000;
+}
+
+.theme-parchment-classic-black
+  .PreferencesMenu__Page
+  .Section__titleText:not([class*='__Virtues'] *, [class*='__Vices'] *) {
+  color: #cf5049;
 }

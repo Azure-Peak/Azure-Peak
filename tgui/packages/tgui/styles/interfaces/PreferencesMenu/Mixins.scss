@@ -2,10 +2,8 @@
 @use 'sass:map';
 
 @mixin face {
-  background: linear-gradient(
-    var(--pm-face-top),
-    var(--pm-face-bottom)
-  ) !important;
+  background:
+    var(--pm-grain), linear-gradient(var(--pm-face-top), var(--pm-face-bottom)) !important;
 }
 
 @mixin raised {
@@ -13,7 +11,11 @@
   border-color: var(--pm-edge) !important;
   box-shadow:
     inset 1px 1px 0 var(--pm-groove-light),
-    inset -1px -1px 0 var(--pm-groove-dark) !important;
+    inset 2px 2px 0 var(--pm-groove-light),
+    inset -1px -1px 0 var(--pm-groove-dark),
+    inset -2px -2px 0 var(--pm-groove-dark),
+    1px 2px 3px var(--pm-groove-dark) !important;
+  text-shadow: var(--pm-engraved);
 }
 
 @mixin sunken {
@@ -25,7 +27,7 @@
 
 @mixin pressed {
   border-color: var(--pm-edge) !important;
-  background: var(--pm-pressed) !important;
+  background: var(--pm-grain) var(--pm-pressed) !important;
   box-shadow: inset 1px 1px 3px var(--pm-groove-dark) !important;
 }
 
@@ -66,7 +68,11 @@
     --color-#{$name}-dark: color-mix(in srgb, #{$value} 35%, transparent);
     --color-#{$name}-fill: color-mix(in srgb, #{$value} 16%, transparent);
     --color-#{$name}-fill-hover: color-mix(in srgb, #{$value} 32%, transparent);
-    --color-#{$name}-fill-border: color-mix(in srgb, #{$value} 55%, transparent);
+    --color-#{$name}-fill-border: color-mix(
+      in srgb,
+      #{$value} 55%,
+      transparent
+    );
   }
 }
 

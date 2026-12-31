@@ -47,7 +47,7 @@
     overflow: hidden;
     border: 1px solid var(--color-border);
     border-radius: 3px;
-    background: var(--pm-panel);
+    @include face;
   }
 
   &__Nav {
@@ -111,7 +111,7 @@
     }
 
     &--tab#{&}--selected {
-      background: var(--pm-pressed);
+      background: var(--pm-grain) var(--pm-pressed);
       box-shadow: inset 0 -3px 0 var(--pm-tab-accent, var(--pm-link));
       color: var(--pm-link-hover);
     }

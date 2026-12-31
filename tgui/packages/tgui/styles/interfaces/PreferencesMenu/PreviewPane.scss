@@ -17,12 +17,17 @@
     }
 
     --pm-row-label: 88px;
+    @include raised;
     box-sizing: border-box;
-    flex: 0 0 220px;
-    padding: 1px;
+    flex: 0 0 232px;
+    padding: 7px;
     overflow: hidden auto;
+    border: 1px solid var(--pm-edge);
+    border-radius: 3px;
 
-    > .Stack > .Stack__item:first-child {
+    &__View {
+      width: 216px;
+      height: 216px;
       box-shadow:
         0 0 0 1px var(--pm-edge),
         1px 1px 0 1px var(--pm-groove-light);

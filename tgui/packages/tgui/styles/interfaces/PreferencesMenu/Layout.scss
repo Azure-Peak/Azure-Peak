@@ -39,7 +39,13 @@
 
   &__InfoBar {
     height: 30px;
-    @include face;
+    background:
+      linear-gradient(
+        color-mix(in srgb, var(--pm-face-top) 55%, transparent),
+        color-mix(in srgb, var(--pm-face-bottom) 55%, transparent)
+      ),
+      var(--pm-grain),
+      linear-gradient(var(--pm-face-top), var(--pm-face-bottom));
     border-bottom: 1px solid var(--pm-edge);
     box-shadow: inset 0 1px 0 var(--pm-groove-light);
 
@@ -120,7 +126,7 @@
     flex: 1;
     min-height: 0;
     padding: 8px;
-    background: var(--pm-page) url('~tgui/assets/stone_grain.png');
+    background: var(--pm-page) var(--pm-grain);
   }
 
   &__Body {
