@@ -36,6 +36,7 @@ export type ConstantData = {
   virtues: Record<Path, ConstantVirtue>;
   quirks: Record<Path, ConstantQuirk>;
   voicepacks: string[];
+  voice_lines: ConstantVoiceLine[];
   // other data
   lore_primer: TrustedHTML;
 };
@@ -166,6 +167,13 @@ export type ConstantCombatMusic = {
   desc: string;
   shortname: string;
   credits: string;
+};
+
+export type ConstantVoiceLine = {
+  key: string;
+  name: string;
+  category: string;
+  variants: string[][];
 };
 
 /** {@link ConstantData.culinary} */

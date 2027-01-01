@@ -14,7 +14,7 @@
 		titles_pref = gender == MALE ? TITLES_M : TITLES_F
 		clothes_pref = gender == MALE ? CLOTHES_M : CLOTHES_F
 		voice_type = gender == MALE ? VOICE_TYPE_MASC : VOICE_TYPE_FEM
-		voice_pack = pick(GLOB.voice_packs_list)
+		voice_pack = pick(GLOB.voice_packs_list - VOICE_PACK_CUSTOM)
 
 	// each randomize setting adds more passes
 	// the previous pass is always active
@@ -108,6 +108,7 @@
 	noble_gossip = null
 	noble_gossip_cached = null
 	secrets = list()
+	custom_voice_lines = list()
 
 	headshot_link = null
 	headshot_artist_credit = null
