@@ -208,6 +208,21 @@ export const badgeStyle = (color: string): CSSProperties => ({
   verticalAlign: 'middle',
 });
 
+export const swatchStyle = (
+  color: string | undefined,
+  size: number,
+  selected = false,
+): CSSProperties => ({
+  boxSizing: 'border-box',
+  flexShrink: 0,
+  width: `${size}px`,
+  height: `${size}px`,
+  border: color && '1px solid var(--p-edge)',
+  borderRadius: '2px',
+  outline: selected ? '2px solid var(--p-link)' : undefined,
+  background: color,
+});
+
 export const inkButtonStyle = (
   opts: { color?: string; disabled?: boolean } = {},
 ): CSSProperties => {

@@ -9,6 +9,7 @@ import {
   FONT_SMALL,
   INK_SOFT,
   inkButtonStyle,
+  swatchStyle,
   tocLinkStyle,
 } from './common/parchment';
 
@@ -33,17 +34,6 @@ const columnStyle: CSSProperties = {
   gap: '8px',
   minWidth: 0,
 };
-
-const swatchStyle = (key: string): CSSProperties => ({
-  display: 'inline-block',
-  boxSizing: 'border-box',
-  flexShrink: 0,
-  width: '16px',
-  height: '16px',
-  border: SKINS[key]?.swatch && '1px solid var(--p-edge)',
-  borderRadius: '2px',
-  background: SKINS[key]?.swatch,
-});
 
 type ThemeListProps = {
   title: string;
@@ -84,7 +74,7 @@ const ThemeList = (props: ThemeListProps) => {
           }}
           onClick={() => onPick(theme.key)}
         >
-          <span style={swatchStyle(theme.key)} />
+          <span style={swatchStyle(SKINS[theme.key]?.swatch, 16)} />
           {theme.name}
         </button>
       ))}

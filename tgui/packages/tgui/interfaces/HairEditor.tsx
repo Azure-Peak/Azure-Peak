@@ -1,9 +1,9 @@
-import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
 import { Box, Button, Section, Stack } from 'tgui-core/components';
 
-import { FONT_SMALL, INK_SOFT } from './common/parchment';
+import { FONT_SMALL, INK_SOFT, swatchStyle } from './common/parchment';
 
 type DirButton = {
   dir: number;
@@ -54,16 +54,7 @@ type HairEditorData = {
 const CELL_COUNT = 32;
 const CANVAS_SIZE = 32;
 const BACKGROUND = '#241b18';
-
-const swatchStyle = (colour: string, selected = false): CSSProperties => ({
-  boxSizing: 'border-box',
-  width: '18px',
-  height: '18px',
-  border: '1px solid var(--p-edge)',
-  borderRadius: '2px',
-  outline: selected ? '2px solid var(--p-link)' : undefined,
-  background: colour,
-});
+const SWATCH_SIZE = 18;
 
 type BaseMode = 'none' | 'erase' | 'restore';
 
@@ -964,7 +955,7 @@ export const HairEditor = () => {
               <Stack align="center">
                 <Stack.Item>Selected colour:</Stack.Item>
                 <Stack.Item>
-                  <Box style={swatchStyle(localPaintColour)} />
+                  <Box style={swatchStyle(localPaintColour, SWATCH_SIZE)} />
                 </Stack.Item>
                 <Stack.Item>{localPaintColour}</Stack.Item>
               </Stack>
@@ -992,6 +983,7 @@ export const HairEditor = () => {
                             <Box
                               style={swatchStyle(
                                 entry.color,
+                                SWATCH_SIZE,
                                 entry.color.toLowerCase() ===
                                   localPaintColour.toLowerCase(),
                               )}
