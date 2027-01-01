@@ -103,7 +103,9 @@ const JobRow = (props: { job: JobOption; odd: boolean }) => {
         onClick={() => act('join', { rank })}
       >
         <span style={{ flex: 1, minWidth: 0 }}>{job.name}</span>
-        <span>{job.total < 0 ? job.filled : `${job.filled}/${job.total}`}</span>
+        <span>
+          {job.filled}/{job.total < 0 ? 'Unlimited' : job.total}
+        </span>
       </button>
       <span
         style={{

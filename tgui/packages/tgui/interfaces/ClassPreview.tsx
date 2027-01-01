@@ -364,7 +364,7 @@ const mergeTraits = (...lists: Trait[][]) => {
 
 const slotText = (entry: ClassEntry) => {
   if (entry.slots < 0) {
-    return null;
+    return `${entry.slots_taken}/Unlimited taken`;
   }
   if (entry.slots_taken >= entry.slots) {
     return 'Full';
