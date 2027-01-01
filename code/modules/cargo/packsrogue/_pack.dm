@@ -43,6 +43,12 @@
 	display_icon["icon_state"] = initial(display_path.icon_state)
 	return display_icon
 
+/datum/supply_pack/proc/has_stat_card()
+	for(var/path in contains)
+		if(item_has_stat_card(path))
+			return TRUE
+	return FALSE
+
 /datum/supply_pack/proc/generate(atom/A, datum/fund/paying_account)
 	var/obj/structure/closet/crate/C
 	if(paying_account)

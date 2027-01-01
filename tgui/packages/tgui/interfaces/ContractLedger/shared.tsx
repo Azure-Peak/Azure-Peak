@@ -177,7 +177,7 @@ export const LedgerDialog = (props: {
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'var(--pm-groove-dark)',
+      background: 'var(--p-groove-dark)',
     }}
   >
     <div

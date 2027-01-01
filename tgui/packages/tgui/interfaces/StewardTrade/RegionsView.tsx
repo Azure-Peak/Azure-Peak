@@ -1,8 +1,8 @@
 import { type CSSProperties, Fragment, type ReactNode, useState } from 'react';
 
 import { DawnForecast, reachLabel } from '../common/DawnForecast';
-import { MarketBand } from '../common/MarketBand';
 import { formatMammon } from '../common/format';
+import { MarketBand } from '../common/MarketBand';
 import {
   badgeStyle,
   FONT_BODY,

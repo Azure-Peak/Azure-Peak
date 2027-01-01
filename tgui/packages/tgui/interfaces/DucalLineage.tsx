@@ -66,7 +66,6 @@ export const DucalLineage = () => {
       title="Your Story & Lineage"
       width={580}
       height={590}
-      theme="parchment"
       canClose={false}
     >
       <Window.Content scrollable>

@@ -1,7 +1,7 @@
 import { Fragment, memo, useMemo } from 'react';
+import { compareNames, subCategoryOf, tabOfCategory } from '../categories';
 import { runVerb } from '../focus';
 import { setStat, useStat } from '../store';
-import { compareNames, subCategoryOf, tabOfCategory } from '../tabs';
 import type { VerbEntry } from '../types';
 
 type VerbGroups = {
@@ -9,18 +9,14 @@ type VerbGroups = {
   subs: [name: string, commands: string[]][];
 };
 
-export function groupVerbs(
-  verbs: VerbEntry[],
-  tab: string,
-  split: boolean,
-): VerbGroups {
+export function groupVerbs(verbs: VerbEntry[], tab: string): VerbGroups {
   const base: string[] = [];
   const subs = new Map<string, string[]>();
   for (const [category, command] of verbs) {
-    if (tabOfCategory(category, split) !== tab) {
+    if (tabOfCategory(category) !== tab) {
       continue;
     }
-    const sub = subCategoryOf(category, split);
+    const sub = subCategoryOf(category);
     if (sub === null) {
       base.push(command);
       continue;
@@ -82,12 +78,8 @@ function VerbGrid(props: VerbGridProps) {
 export function VerbsTab(props: { tab: string }) {
   const { tab } = props;
   const verbs = useStat('verbs');
-  const split = useStat('splitAdminTabs');
   const search = useStat('verbSearch');
-  const groups = useMemo(
-    () => groupVerbs(verbs, tab, split),
-    [verbs, tab, split],
-  );
+  const groups = useMemo(() => groupVerbs(verbs, tab), [verbs, tab]);
   const query = search.toLowerCase();
   return (
     <>

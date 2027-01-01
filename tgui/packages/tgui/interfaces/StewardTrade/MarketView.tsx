@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useBackend } from '../../backend';
 import { DawnForecast } from '../common/DawnForecast';
+import { formatMammon } from '../common/format';
 import { MarketBand } from '../common/MarketBand';
 import { MinutesLeft } from '../common/MinutesLeft';
 import {
@@ -21,7 +22,6 @@ import {
 } from '../common/parchment';
 import { groupByCategory } from './helpers';
 import type { Data, MarketRow, MarketSegment } from './types';
-import { formatMammon } from '../common/format';
 
 export const MarketView = (props: { data: Data }) => {
   const { market_rows, good_catalog } = props.data;
@@ -238,7 +238,7 @@ const tradePanelStyle: React.CSSProperties = {
   marginTop: '6px',
   padding: '6px 8px',
   border: '1px solid var(--p-button-edge)',
-  background: 'var(--pm-sheet)',
+  background: 'var(--p-sheet)',
   fontSize: FONT_BODY,
   color: INK_SOFT,
 };

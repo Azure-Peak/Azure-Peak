@@ -5,7 +5,7 @@ import { FONT_BODY, INK_SOFT } from '../common/parchment';
 const rowStyle: CSSProperties = {
   display: 'grid',
   gridTemplateColumns: 'repeat(7, 1fr)',
-  borderBottom: '1px solid var(--pm-edge)',
+  borderBottom: '1px solid var(--p-edge)',
 };
 
 const cellStyle: CSSProperties = {

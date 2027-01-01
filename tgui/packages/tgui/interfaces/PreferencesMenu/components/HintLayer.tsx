@@ -13,8 +13,7 @@ const overflows = (element: Element) =>
 
 const isClipped = (element: Element) =>
   [element, ...element.querySelectorAll('*')].some(
-    (part) =>
-      getComputedStyle(part).overflowX === 'hidden' && overflows(part),
+    (part) => getComputedStyle(part).overflowX === 'hidden' && overflows(part),
   );
 
 const hintFor = (target: Element) => {

@@ -740,12 +740,7 @@ export const Zadcote = () => {
   const [tab, setTab] = useState<'slots' | 'log'>('slots');
 
   return (
-    <Window
-      title={data.motto || 'Zadcote'}
-      width={800}
-      height={760}
-      theme="parchment"
-    >
+    <Window title={data.motto || 'Zadcote'} width={800} height={760}>
       <Window.Content scrollable>
         <ParchmentPage>
           <ReserveHeader data={data} onHelp={() => act('help')} />

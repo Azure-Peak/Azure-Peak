@@ -84,12 +84,7 @@ export const Bounty = () => {
     !!reason.trim();
 
   return (
-    <Window
-      title="Wanted by the Excidium"
-      width={560}
-      height={480}
-      theme="parchment"
-    >
+    <Window title="Wanted by the Excidium" width={560} height={480}>
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={tabBarStyle}>

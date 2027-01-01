@@ -174,15 +174,13 @@ SUBSYSTEM_DEF(role_class_handler)
 		picked_class.boost_by_plus_power(plus_factor, H)
 
 	if(related_handler.register_id)
-		add_class_register_msg(related_handler.register_id, "[H.real_name] is the [picked_class.name]", related_handler.linked_client.mob)
+		add_class_register_msg(related_handler.register_id, "[H.real_name] is the [picked_class.name]", related_handler.linked_mob)
 
 
 	// In retrospect, If I don't just delete these Ill have to actually attempt to keep track of when a byond browser window is actually open lol
 	// soooo..... this will be the place where we take it out, as it means they finished class selection, and we can safely delete the handler.
 	related_handler.ForceCloseMenus() // force menus closed
 
-	// Remove the key from the list and with it the value too
-	class_select_handlers.Remove(related_handler.linked_client.ckey)
 	// Call qdel on it
 	qdel(related_handler)
 
@@ -199,6 +197,12 @@ SUBSYSTEM_DEF(role_class_handler)
 
 				if(target_datum in found_menu.rolled_classes) // We found the target datum in one of the classes they rolled aka in the list of options they got visible,
 					found_menu.rolled_class_is_full(target_datum) //	inform the datum of its error.
+			return
+
+		for(var/handler_ckey in class_select_handlers)
+			var/datum/class_select_handler/open_menu = class_select_handlers[handler_ckey]
+			if(open_menu.cur_picked_class == target_datum)
+				SStgui.update_uis(open_menu)
 
 /datum/controller/subsystem/role_class_handler/proc/get_advclass_by_name(advclass_name)
 	return classes_by_name[advclass_name]

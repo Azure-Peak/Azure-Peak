@@ -2,8 +2,6 @@ import { useState } from 'react';
 import { Dropdown } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { formatRatioPct } from './common/format';
-import { SEAL_AMBER } from './common/parchment';
 import {
   buttonRowStyle,
   CheckLine,
@@ -16,6 +14,8 @@ import {
   softStyle,
 } from './ContractLedger/shared';
 import { issueStatusSuffix, LedgerSubTabBar } from './ContractLedgerIssued';
+import { formatRatioPct } from './common/format';
+import { SEAL_AMBER } from './common/parchment';
 
 type DefenseLogEntry = {
   title: string;

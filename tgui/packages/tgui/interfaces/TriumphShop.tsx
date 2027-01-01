@@ -41,7 +41,7 @@ export const TriumphShop = () => {
   };
 
   return (
-    <Window title="Triumphs" theme="parchment" width={500} height={560}>
+    <Window title="Triumphs" width={500} height={560}>
       <Window.Content>
         <ParchmentPage style={{ height: '100%', padding: '10px' }}>
           <div

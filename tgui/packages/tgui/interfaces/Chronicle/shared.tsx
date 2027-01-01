@@ -1,10 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 
-import {
-  INK,
-  INK_FAINT,
-  tintedInk,
-} from '../common/parchment';
+import { INK, INK_FAINT, tintedInk } from '../common/parchment';
 import type { StatRow } from './types';
 
 export const pairStyle: CSSProperties = {
@@ -92,7 +88,9 @@ export const StatList = (props: { rows: StatRow[] }) => (
   <div>
     {props.rows.map((row) => (
       <div key={row.label} style={rowStyle}>
-        <span style={{ flex: 1, color: tintedInk(row.color) }}>{row.label}:</span>
+        <span style={{ flex: 1, color: tintedInk(row.color) }}>
+          {row.label}:
+        </span>
         <span style={{ color: INK }}>{row.value}</span>
       </div>
     ))}

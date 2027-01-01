@@ -1,9 +1,9 @@
 import { memo } from 'react';
+import { sameList } from '../categories';
 import { useStat } from '../store';
-import { sameList } from '../tabs';
 import type { Cell, StatusPart } from '../types';
 
-export type StatusLine = {
+type StatusLine = {
   plain: boolean;
   cells: Cell[];
   links: string[];

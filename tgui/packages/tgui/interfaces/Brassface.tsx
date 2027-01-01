@@ -129,12 +129,7 @@ export const Brassface = () => {
 
   if (locked && !isPublic) {
     return (
-      <Window
-        title={machineTitle(config.title)}
-        width={720}
-        height={760}
-        theme="parchment"
-      >
+      <Window title={machineTitle(config.title)} width={720} height={760}>
         <Window.Content scrollable>
           <LockedView motto={data.motto} canRead={canRead} />
         </Window.Content>
@@ -143,12 +138,7 @@ export const Brassface = () => {
   }
 
   return (
-    <Window
-      title={machineTitle(config.title)}
-      width={720}
-      height={760}
-      theme="parchment"
-    >
+    <Window title={machineTitle(config.title)} width={720} height={760}>
       <Window.Content scrollable>
         <ParchmentPage>
           <Header

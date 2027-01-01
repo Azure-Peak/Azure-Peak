@@ -66,19 +66,20 @@ export const FlavorTextPage = () => {
             src={resolveAsset(headshot)}
             width="350px"
             height="350px"
-            style={{ background: 'var(--pm-sheet)' }}
+            style={{ background: 'var(--p-sheet)' }}
           />
         </Stack.Item>
         <Stack.Item align="center">
-          {artist_credit && (artist_link ?
-            <a href={artist_link}><Button tooltip={artist_link} width="350px">
-              Headshot by {artist_credit}
-            </Button></a>
-            :
-            <Button width="350px">
-              Headshot by {artist_credit}
-            </Button>
-          )}
+          {artist_credit &&
+            (artist_link ? (
+              <a href={artist_link}>
+                <Button tooltip={artist_link} width="350px">
+                  Headshot by {artist_credit}
+                </Button>
+              </a>
+            ) : (
+              <Button width="350px">Headshot by {artist_credit}</Button>
+            ))}
         </Stack.Item>
         <Stack.Item grow>
           <Stack fill>
@@ -114,16 +115,16 @@ export const FlavorTextPage = () => {
                 }
               >
                 {oocNotesIndex === 'SFW' && (
-                  // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                   <Box
                     className="ExaminePanel__Prose"
+                    // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                     dangerouslySetInnerHTML={oocHTML}
                   />
                 )}
                 {oocNotesIndex === 'NSFW' && (
-                  // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                   <Box
                     className="ExaminePanel__Prose"
+                    // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                     dangerouslySetInnerHTML={oocnsfwHTML}
                   />
                 )}
@@ -165,9 +166,9 @@ export const FlavorTextPage = () => {
         >
           {flavorTextIndex === 'SFW' && (
             <>
-              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
               <Box
                 className="ExaminePanel__Prose"
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                 dangerouslySetInnerHTML={flavorHTML}
               />
               {ooc_extra_image && (
@@ -179,9 +180,9 @@ export const FlavorTextPage = () => {
           )}
           {flavorTextIndex === 'NSFW' && (
             <>
-              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
               <Box
                 className="ExaminePanel__Prose"
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                 dangerouslySetInnerHTML={nsfwHTML}
               />
               {canViewNsfwFlavorText && nsfw_ooc_extra_image && (

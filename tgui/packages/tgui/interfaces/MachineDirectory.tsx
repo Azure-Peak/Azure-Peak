@@ -15,7 +15,7 @@ export const MachineDirectory = () => {
   const { data } = useBackend<Data>();
 
   return (
-    <Window width={387} height={420} theme="parchment">
+    <Window width={387} height={420}>
       <Window.Content>
         <ParchmentPage style={{ height: '100%', padding: '6px' }}>
           <div className="Parchment__Sheet Parchment__Sheet--list">

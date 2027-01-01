@@ -15,7 +15,8 @@ export interface PenisCustomizer extends CustomizerChoice {
 export const FeatureChoicePenis = (props: { customizer: Customizer }) => {
   const { customizer } = props;
   const customizerAct = useCustomizerAct(customizer);
-  const { penis_size, penis_functional, sheath_type } = customizer.choices as PenisCustomizer;
+  const { penis_size, penis_functional, sheath_type } =
+    customizer.choices as PenisCustomizer;
 
   return (
     <>

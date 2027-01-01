@@ -1,4 +1,4 @@
-@use './PreferencesMenu/Mixins' as *;
+@use '../themes/parchment_mixins' as *;
 
 .Parchment {
   &__Page {
@@ -32,8 +32,8 @@
       > .Parchment__Strip {
         margin: 0 -18px 14px;
         padding: 6px 18px;
-        border-bottom: 1px solid var(--pm-edge);
-        background: var(--pm-sheet-stripe);
+        border-bottom: 1px solid var(--p-edge);
+        background: var(--p-sheet-stripe);
       }
 
       > .Parchment__Header + .Parchment__Strip {
@@ -50,17 +50,17 @@
     font-size: var(--p-font-body);
 
     &:nth-child(odd of .Parchment__Field) {
-      background: var(--pm-sheet-stripe);
+      background: var(--p-sheet-stripe);
     }
   }
 
   &__Rows > :nth-child(odd) {
-    background: var(--pm-sheet-stripe);
+    background: var(--p-sheet-stripe);
   }
 
   &__Columns {
     column-gap: 0;
-    column-rule: 1px solid var(--pm-edge);
+    column-rule: 1px solid var(--p-edge);
 
     > * {
       break-inside: avoid;
@@ -75,9 +75,9 @@
   &__Sheet {
     @include sunken;
     box-sizing: border-box;
-    border: 1px solid var(--pm-edge);
+    border: 1px solid var(--p-edge);
     border-radius: 3px;
-    background: var(--pm-sheet);
+    background: var(--p-sheet);
 
     &--list {
       display: flex;
@@ -101,11 +101,11 @@
     @include face;
     flex-shrink: 0;
     padding: 5px 12px;
-    border: solid var(--pm-edge);
+    border: solid var(--p-edge);
     border-width: 1px 0;
     box-shadow:
-      inset 0 1px 0 var(--pm-groove-light),
-      inset 0 -1px 0 var(--pm-groove-dark);
+      inset 0 1px 0 var(--p-groove-light),
+      inset 0 -1px 0 var(--p-groove-dark);
     color: var(--p-title);
     font-size: var(--p-font-title);
     font-weight: bold;
@@ -133,7 +133,7 @@
 
     thead tr {
       @include face;
-      border-bottom: 1px solid var(--pm-edge);
+      border-bottom: 1px solid var(--p-edge);
     }
 
     th {
@@ -149,7 +149,7 @@
     }
 
     tbody tr:nth-child(odd) {
-      background: var(--pm-sheet-stripe);
+      background: var(--p-sheet-stripe);
     }
 
     &--tight td {
@@ -159,7 +159,7 @@
 
   .Window__content &__Pick {
     > :nth-child(odd) {
-      background: var(--pm-sheet-stripe);
+      background: var(--p-sheet-stripe);
     }
 
     .Button:not(.Button--color--transparent) {
@@ -178,7 +178,7 @@
         .Button--color--transparent,
         .Button--selected
       ) {
-      background: var(--pm-sheet-stripe) !important;
+      background: var(--p-sheet-stripe) !important;
     }
 
     > .Button--selected:not(.Button--color--transparent),
@@ -188,15 +188,15 @@
     }
 
     .Button--selected:not(.Button--color--transparent) {
-      color: var(--pm-link-hover) !important;
+      color: var(--p-link-hover) !important;
     }
   }
 
   &__Link:not([aria-disabled='true']) {
-    color: var(--pm-link) !important;
+    color: var(--p-link) !important;
 
     &:hover {
-      color: var(--pm-link-hover) !important;
+      color: var(--p-link-hover) !important;
     }
   }
 
@@ -205,7 +205,7 @@
     cursor: pointer;
 
     &:hover {
-      color: var(--pm-link-hover);
+      color: var(--p-link-hover);
     }
 
     &--selected {
@@ -215,8 +215,8 @@
   }
 
   &__Row--odd {
-    --p-toc-face: var(--pm-sheet-stripe);
-    background: var(--pm-sheet-stripe);
+    --p-toc-face: var(--p-sheet-stripe);
+    background: var(--p-sheet-stripe);
   }
 
   &__Rail {
@@ -237,7 +237,7 @@
       content: '';
       display: block;
       height: 100%;
-      background: var(--p-loose-ink, var(--pm-figure));
+      background: var(--p-loose-ink, var(--p-figure));
       -webkit-mask: var(--figure) center bottom / contain no-repeat;
       mask: var(--figure) center bottom / contain no-repeat;
       opacity: 0.75;
@@ -258,19 +258,19 @@
     }
 
     &--dragons {
-      --figure: var(--pm-dragons);
+      --figure: var(--p-art-dragons);
     }
 
     &--archer {
-      --figure: var(--pm-archer);
+      --figure: var(--p-art-archer);
     }
 
     &--cockatrice {
-      --figure: var(--pm-cockatrice);
+      --figure: var(--p-art-cockatrice);
     }
 
     &--unicorn {
-      --figure: var(--pm-unicorn);
+      --figure: var(--p-art-unicorn);
     }
 
     &--ship {
@@ -391,9 +391,9 @@
   &__Note {
     @include sunken;
     padding: 4px 14px;
-    border: 1px solid var(--pm-edge);
+    border: 1px solid var(--p-edge);
     border-radius: 3px;
-    background: var(--pm-sheet);
+    background: var(--p-sheet);
   }
 
   &__Library {
@@ -430,7 +430,7 @@
 [class*='theme-parchment']
   .Parchment__Inert
   .Button.Button--selected.Button--disabled {
-  border-color: var(--pm-edge);
+  border-color: var(--p-edge);
   background: transparent;
   box-shadow: none;
   opacity: 0.6;

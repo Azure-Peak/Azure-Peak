@@ -10,7 +10,7 @@ const HeaderStrip = () => (
       alignItems: 'baseline',
       columnGap: '8px',
       padding: '4px 12px',
-      borderBottom: '1px solid var(--pm-edge)',
+      borderBottom: '1px solid var(--p-edge)',
       fontFamily: SERIF,
       fontSize: FONT_BODY,
       color: INK_SOFT,

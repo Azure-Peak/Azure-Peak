@@ -272,13 +272,7 @@ const GhostHermes = () => {
       : 'some time';
 
   return (
-    <Window
-      title="Hermes"
-      width={400}
-      height={440}
-      theme="parchment"
-      buttons={HELP_BUTTON}
-    >
+    <Window title="Hermes" width={400} height={440} buttons={HELP_BUTTON}>
       <Window.Content>
         <div style={PAGE_STYLE}>
           <div
@@ -307,6 +301,7 @@ const GhostHermes = () => {
                 <Button
                   fluid
                   icon="paper-plane"
+                  color="good"
                   lineHeight="24px"
                   disabled={!draft.recipient || !draft.content}
                   onClick={() => act('send_letter', draft)}
@@ -336,13 +331,7 @@ const MachineHermes = () => {
   const isFree = !!free_send_ready;
 
   return (
-    <Window
-      title="Hermes"
-      width={400}
-      height={480}
-      theme="parchment"
-      buttons={HELP_BUTTON}
-    >
+    <Window title="Hermes" width={400} height={480} buttons={HELP_BUTTON}>
       <Window.Content>
         <div style={PAGE_STYLE}>
           <div
@@ -404,6 +393,7 @@ const MachineHermes = () => {
                   <Button
                     fluid
                     icon="paper-plane"
+                    color={isFree ? 'good' : undefined}
                     lineHeight="24px"
                     disabled={
                       !draft.recipient || (!isFree && balance < letter_cost)

@@ -39,31 +39,31 @@ export const SubtabMarkings = () => {
           >
             <Box className="PreferencesMenu__Markings__Zone">
               {zone.markings ? (
-              <ReactSortable
-                list={zone.markings.map((m) => ({ id: m.key, ...m }))}
-                setList={(list) => {
-                  // Only update on order change
-                  if (
-                    list.map((v) => v.id).join('') !==
-                    zone.markings?.map((m) => m.key).join('')
-                  ) {
-                    // Reshape it into the correct format
-                    // We have [{ key: "Nose", color: "#FF0000" }, { key: "Eyeliner", color: "#FF0000" }]
-                    // We need { "Nose": "FF0000", "Eyeliner": "FF0000" }
-                    const new_zone = list.reduce(
-                      (obj, item) =>
-                        Object.assign(obj, {
-                          [item.key]: item.color.substring(1),
-                        }),
-                      {},
-                    );
-                    act('reorder_zone', {
-                      zone: zone.zone,
-                      new_zone,
-                    });
-                  }
-                }}
-              >
+                <ReactSortable
+                  list={zone.markings.map((m) => ({ id: m.key, ...m }))}
+                  setList={(list) => {
+                    // Only update on order change
+                    if (
+                      list.map((v) => v.id).join('') !==
+                      zone.markings?.map((m) => m.key).join('')
+                    ) {
+                      // Reshape it into the correct format
+                      // We have [{ key: "Nose", color: "#FF0000" }, { key: "Eyeliner", color: "#FF0000" }]
+                      // We need { "Nose": "FF0000", "Eyeliner": "FF0000" }
+                      const new_zone = list.reduce(
+                        (obj, item) =>
+                          Object.assign(obj, {
+                            [item.key]: item.color.substring(1),
+                          }),
+                        {},
+                      );
+                      act('reorder_zone', {
+                        zone: zone.zone,
+                        new_zone,
+                      });
+                    }
+                  }}
+                >
                   {zone.markings.map((marking) => (
                     <MarkingItem
                       key={marking.key}

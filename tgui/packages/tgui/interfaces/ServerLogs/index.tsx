@@ -13,7 +13,6 @@ export const ServerLogs = () => {
 
   return (
     <Window
-      theme="parchment"
       width={1300}
       height={820}
       title={`Server Logs${round ? ` - ${roundLabel(round)}` : ''}${live ? ' (live)' : ''}`}

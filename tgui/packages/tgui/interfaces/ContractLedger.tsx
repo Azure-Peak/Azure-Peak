@@ -4,6 +4,24 @@ import { type BooleanLike, classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import {
+  buttonRowStyle,
+  emptyStyle,
+  FormRow,
+  HelpIcon,
+  LedgerDialog,
+  listRowStyle,
+  SealButton,
+  Stacked,
+  softStyle,
+} from './ContractLedger/shared';
+import { InnkeeperRumorPanel } from './ContractLedgerInnkeeper';
+import {
+  type IssuedContract,
+  IssuedContractsView,
+} from './ContractLedgerIssued';
+import { StewardDefensePanel } from './ContractLedgerSteward';
+import { TownerPostingPanel } from './ContractLedgerTowner';
 import { formatMammon, formatRatioPct } from './common/format';
 import {
   badgeStyle,
@@ -21,24 +39,6 @@ import {
   tabStyle,
   tintedInk,
 } from './common/parchment';
-import {
-  buttonRowStyle,
-  emptyStyle,
-  FormRow,
-  HelpIcon,
-  LedgerDialog,
-  listRowStyle,
-  SealButton,
-  softStyle,
-  Stacked,
-} from './ContractLedger/shared';
-import { InnkeeperRumorPanel } from './ContractLedgerInnkeeper';
-import {
-  type IssuedContract,
-  IssuedContractsView,
-} from './ContractLedgerIssued';
-import { StewardDefensePanel } from './ContractLedgerSteward';
-import { TownerPostingPanel } from './ContractLedgerTowner';
 
 type SizeRow = {
   size: number;
@@ -434,13 +434,7 @@ export const ContractLedger = () => {
   );
 
   return (
-    <Window
-      title="Contract Ledger"
-      width={1000}
-      height={760}
-      theme="parchment"
-      material="wood"
-    >
+    <Window title="Contract Ledger" width={1000} height={760} material="wood">
       <Window.Content fitted>
         <ParchmentPage
           style={{

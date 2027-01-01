@@ -178,7 +178,7 @@ export const Autosmither = () => {
   const { data } = useBackend<Data>();
 
   return (
-    <Window width={960} height={600} title="Auto Anvil" theme="parchment">
+    <Window width={960} height={600} title="Auto Anvil">
       <Window.Content>
         <AutosmitherContent data={data} />
       </Window.Content>

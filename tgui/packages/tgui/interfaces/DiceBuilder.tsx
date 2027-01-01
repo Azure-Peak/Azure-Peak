@@ -215,7 +215,6 @@ export function DiceBuilder() {
       width={440}
       height={allowDifficulty ? 640 : 610}
       title={title}
-      theme="parchment"
       buttons={
         <Button
           icon="question-circle"
@@ -240,10 +239,7 @@ export function DiceBuilder() {
                 {COMMON_SIDES.map((faces) => (
                   <Button
                     key={faces}
-                    className={classes([
-                      'DiceBuilder__Die',
-                      sides === faces && 'DiceBuilder__Die--selected',
-                    ])}
+                    className="DiceBuilder__Die"
                     selected={sides === faces}
                     tooltip={`D${faces}`}
                     onClick={() => setSides(faces)}
@@ -262,7 +258,12 @@ export function DiceBuilder() {
                 />
               </Row>
               <Row label="Faces">
-                <Stepper value={sides} min={2} max={maxSides} onChange={setSides} />
+                <Stepper
+                  value={sides}
+                  min={2}
+                  max={maxSides}
+                  onChange={setSides}
+                />
               </Row>
               <Row label="Bonus">
                 <Stepper
@@ -310,7 +311,10 @@ export function DiceBuilder() {
                 {stats.map((option) => (
                   <Button
                     key={option.key}
-                    className={classes(['DiceBuilder__Stat', godClass(option.key)])}
+                    className={classes([
+                      'DiceBuilder__Stat',
+                      godClass(option.key),
+                    ])}
                     selected={statKeys.includes(option.key)}
                     disabled={atCap && !statKeys.includes(option.key)}
                     tooltip={option.name}
@@ -327,7 +331,9 @@ export function DiceBuilder() {
                 options={skillOptions}
                 selected={null}
                 disabled={atCap}
-                displayText={atCap ? `At most ${maxAdded} added` : 'Add a skill'}
+                displayText={
+                  atCap ? `At most ${maxAdded} added` : 'Add a skill'
+                }
                 onSelected={(value) => setSkillPaths([...skillPaths, value])}
               />
               {!!chosenSkills.length && (

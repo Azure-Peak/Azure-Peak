@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
+import { SKINS } from 'tgui/layouts/skins';
 import { Button, Tooltip } from 'tgui-core/components';
 import { type BooleanLike, classes } from 'tgui-core/react';
 
@@ -25,19 +26,6 @@ type ThemePickerData = {
   textured_ooc_notes: BooleanLike;
 };
 
-const SWATCHES: Record<string, string> = {
-  vellum: '#dcca9f',
-  parchment: '#b69e69',
-  leatherbound: '#5a432a',
-  classic_black: '#1a0b0b',
-  azurite: '#304367',
-  azure_green: '#305339',
-  azure_purple: '#6b3c86',
-  azure_gilbranze: '#94712e',
-  azure_psydonic: '#7d8894',
-  azure_lingyue: '#6d2b27',
-};
-
 const columnStyle: CSSProperties = {
   display: 'flex',
   flex: '1 1 0',
@@ -52,9 +40,9 @@ const swatchStyle = (key: string): CSSProperties => ({
   flexShrink: 0,
   width: '16px',
   height: '16px',
-  border: SWATCHES[key] && '1px solid var(--pm-edge)',
+  border: SKINS[key]?.swatch && '1px solid var(--p-edge)',
   borderRadius: '2px',
-  background: SWATCHES[key],
+  background: SKINS[key]?.swatch,
 });
 
 type ThemeListProps = {
@@ -116,7 +104,7 @@ export const ThemePicker = () => {
   } = data;
 
   return (
-    <Window title="Themes" width={500} height={560} theme="parchment">
+    <Window title="Themes" width={500} height={560}>
       <Window.Content>
         <div
           style={{
@@ -152,7 +140,7 @@ export const ThemePicker = () => {
               className="Parchment__Figure"
               style={
                 {
-                  '--figure': 'var(--pm-marginalia)',
+                  '--figure': 'var(--p-marginalia)',
                   flex: '0 1 230px',
                 } as CSSProperties
               }

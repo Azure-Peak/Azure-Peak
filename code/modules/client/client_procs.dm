@@ -1253,8 +1253,6 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 	to_chat(src, span_userdanger("Statpanel failed to load, click <a href='byond://?src=[REF(src)];reload_statbrowser=1'>here</a> to reload the panel "))
 
 /client/proc/initialize_stat_panel()
-	statbrowser_stats_shown = FALSE
-	statbrowser_admin_tabs_shown = FALSE
 	stat_panel.initialize(
 		assets = list(
 			get_asset_datum(/datum/asset/simple/tgui_stat),
@@ -1287,9 +1285,8 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 			continue
 		if(!istext(verb_to_init.category))
 			continue
-		panel_tabs |= verb_to_init.category
 		verblist[++verblist.len] = list(verb_to_init.category, verb_to_init.name)
-	stat_panel.send_message("init_verbs", list(panel_tabs = panel_tabs, verblist = verblist))
+	stat_panel.send_message("init_verbs", list(verblist = verblist))
 
 /client/verb/fix_stat_panel()
 	set name = "Fix Stat Panel"
@@ -1313,8 +1310,6 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 			panel_tabs -= payload["tab"]
 		if("Send-Tabs")
 			panel_tabs |= payload["tab"]
-		if("Reset-Tabs")
-			panel_tabs = list()
 		if("Set-Tab")
 			stat_tab = payload["tab"]
 			SSstatpanels.immediate_send_stat_data(src)

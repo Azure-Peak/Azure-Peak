@@ -50,7 +50,6 @@ export const PotionSeller = () => {
       title={text('Potion Seller, First Iteration')}
       width={520}
       height={500}
-      theme="parchment"
     >
       <Window.Content scrollable>
         <ParchmentPage style={{ padding: '12px' }}>

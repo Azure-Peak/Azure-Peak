@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
 import {
+  FONT_BODY,
   fieldLabelStyle,
   fieldValueStyle,
-  FONT_BODY,
   INK_FAINT,
   inkButtonStyle,
   inkInputStyle,

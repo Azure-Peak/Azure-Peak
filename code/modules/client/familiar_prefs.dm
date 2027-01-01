@@ -1,6 +1,4 @@
 /datum/familiar_prefs
-	/// Reference to our prefs
-	var/datum/preferences/prefs
 	var/alist/familiar_names
 	var/alist/familiar_species
 	var/alist/familiar_flavortexts
@@ -15,9 +13,8 @@
 	var/list/familiar_ooc_extra_link
 	var/cur_plane
 
-/datum/familiar_prefs/New(datum/preferences/passed_prefs)
+/datum/familiar_prefs/New()
 	. = ..()
-	prefs = passed_prefs
 	familiar_names = alist()
 	familiar_species = alist(
 		"fae" = /mob/living/carbon/human/species/familiar/fae,
@@ -137,13 +134,3 @@
 		if(HAS_TRAIT(advertisee, TRAIT_ARCYNE))
 			to_chat(advertisee, span_info(message))
 	to_chat(user, span_notice("All alive arcyne users have been notified; you may send out another pulse in 10 minutes."))
-
-// used for updating old objects without wiping the rest of the prefs
-/datum/familiar_prefs/proc/instantiate_examine_prefs()
-	familiar_flavortext = list()
-	familiar_flavortext_display = list()
-	familiar_headshot_link = list()
-	familiar_ooc_notes = list()
-	familiar_ooc_notes_display = list()
-	familiar_ooc_extra = list()
-	familiar_ooc_extra_link = list()

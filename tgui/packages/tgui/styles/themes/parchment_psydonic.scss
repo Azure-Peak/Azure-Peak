@@ -19,5 +19,16 @@
     'trim': #b4bccb,
     'field': #090a0d,
     'disabled': #6b707b,
+    'row-text': #cbcfd8,
+    'panel': #0c0d11,
+    'page': #171a20,
+    'face-top': #3b414c,
+    'face-bottom': #2a2e37,
+    'pressed': #505a6e,
+    'edge': #050608,
   )
-);
+) {
+  --p-marginalia: url('~tgui/assets/parchment/art_angel.png');
+  --p-art-dragons: url('~tgui/assets/parchment/art_pelican.png');
+  --p-art-unicorn: url('~tgui/assets/parchment/art_angel.png');
+}

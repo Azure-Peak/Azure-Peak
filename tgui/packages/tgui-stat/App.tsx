@@ -1,7 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { setTab } from './actions';
+import { tabOrder } from './categories';
 import { DEBUG_TAB, DEFAULT_TAB, useStat } from './store';
-import { tabOrder } from './tabs';
 import { DebugTab } from './tabs/DebugTab';
 import { LinkTable } from './tabs/LinkTable';
 import { McTab } from './tabs/McTab';

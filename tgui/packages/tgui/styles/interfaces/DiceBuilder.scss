@@ -10,7 +10,7 @@
 }
 
 .DiceIcon__outline {
-  fill: var(--pm-sheet);
+  fill: var(--p-sheet);
   stroke: currentColor;
   stroke-width: 4;
   stroke-linejoin: round;
@@ -143,7 +143,7 @@ $stat-gods: (
     position: absolute;
     inset: 0 auto 0 0;
     width: 5px;
-    border-right: 1px solid var(--pm-edge);
+    border-right: 1px solid var(--p-edge);
     background: var(--god);
   }
 }

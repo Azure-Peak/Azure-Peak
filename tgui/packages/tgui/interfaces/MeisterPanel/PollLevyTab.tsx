@@ -1,6 +1,6 @@
+import { formatMammon } from '../common/format';
 import { fieldLabelStyle, fieldValueStyle } from '../common/parchment';
 import type { TabProps } from './types';
-import { formatMammon } from '../common/format';
 
 export const PollLevyTab = ({ data }: TabProps) => {
   const tax = data.poll_levy;

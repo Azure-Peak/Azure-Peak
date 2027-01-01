@@ -11,7 +11,7 @@ export const ArrearsBanner = (props: { sequestration: SequestrationState }) => {
       style={{
         ...bannerStyle(SEAL_AMBER),
         background:
-          'linear-gradient(var(--p-banner-bg), var(--p-banner-bg)), var(--pm-sheet)',
+          'linear-gradient(var(--p-banner-bg), var(--p-banner-bg)), var(--p-sheet)',
         display: 'flex',
         alignItems: 'baseline',
         gap: '10px',

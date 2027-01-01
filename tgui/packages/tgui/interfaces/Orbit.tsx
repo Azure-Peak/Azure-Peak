@@ -401,7 +401,7 @@ const OrbitTargetButton = memo((props: OrbitTargetButtonProps) => {
         backgroundColor: appliedColor,
         color: textColor,
         border: `1px solid ${appliedColor}`,
-        outline: selected ? '2px solid var(--pm-link)' : undefined,
+        outline: selected ? '2px solid var(--p-link)' : undefined,
       }
     : undefined;
 
@@ -509,7 +509,6 @@ export const Orbit = () => {
 
   return (
     <Window
-      theme="parchment"
       title={isObserveMode ? 'Observe' : 'Orbit'}
       width={460}
       height={560}

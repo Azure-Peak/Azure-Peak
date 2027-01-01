@@ -87,7 +87,10 @@ const KeybindRow = (props: { kb: KeyBind; slots: number }) => {
         gridTemplateColumns: `minmax(0, 1fr) repeat(${slots}, 82px)`,
       }}
     >
-      <div className="PreferencesMenu__Keybinds__Name" data-hint-clipped={changed ? undefined : kb.full_name}>
+      <div
+        className="PreferencesMenu__Keybinds__Name"
+        data-hint-clipped={changed ? undefined : kb.full_name}
+      >
         {changed ? (
           <LabeledListLikeTooltip
             tooltip={`Default: ${defaults.join(', ') || 'Unbound'}`}

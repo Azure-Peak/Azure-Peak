@@ -203,13 +203,7 @@ export const ClassSelection = () => {
   };
 
   return (
-    <Window
-      title="Class Selection"
-      width={820}
-      height={660}
-      theme="parchment"
-      canClose={false}
-    >
+    <Window title="Class Selection" width={820} height={660} canClose={false}>
       <KeyListener onKeyDown={onKeyDown} />
       <Window.Content>
         <div
@@ -224,137 +218,137 @@ export const ClassSelection = () => {
           }}
         >
           <div style={{ display: 'flex', flex: 1, minHeight: 0, gap: '10px' }}>
-          <div className="Parchment__Rail">
-            {searchable && (
-              <input
-                type="text"
-                placeholder="Search to find a class"
-                value={search}
-                style={{
-                  ...inkInputStyle,
-                  boxSizing: 'border-box',
-                  flexShrink: 0,
-                  width: '100%',
-                  marginBottom: '8px',
-                }}
-                onChange={(event) => setSearch(event.target.value)}
-              />
-            )}
-            <div className="Parchment__Sheet Parchment__Scroll">
-              {groups.length === 0 && (
-                <div style={{ padding: '8px 12px', color: INK_SOFT }}>
-                  No classes available.
-                </div>
+            <div className="Parchment__Rail">
+              {searchable && (
+                <input
+                  type="text"
+                  placeholder="Search to find a class"
+                  value={search}
+                  style={{
+                    ...inkInputStyle,
+                    boxSizing: 'border-box',
+                    flexShrink: 0,
+                    width: '100%',
+                    marginBottom: '8px',
+                  }}
+                  onChange={(event) => setSearch(event.target.value)}
+                />
               )}
-              {groups.length > 0 && shownGroups.length === 0 && (
-                <div style={{ padding: '8px 12px', color: INK_SOFT }}>
-                  No classes found.
-                </div>
+              <div className="Parchment__Sheet Parchment__Scroll">
+                {groups.length === 0 && (
+                  <div style={{ padding: '8px 12px', color: INK_SOFT }}>
+                    No classes available.
+                  </div>
+                )}
+                {groups.length > 0 && shownGroups.length === 0 && (
+                  <div style={{ padding: '8px 12px', color: INK_SOFT }}>
+                    No classes found.
+                  </div>
+                )}
+                {shownGroups.map((group) => (
+                  <div key={group.name}>
+                    <div className="Parchment__Header">{group.name}</div>
+                    {group.classes.map((option, index) => {
+                      const key = optionKey(option.id, group.special);
+                      return (
+                        <button
+                          key={option.id}
+                          ref={(element) => {
+                            buttons.current[key] = element;
+                          }}
+                          type="button"
+                          className={classNames([
+                            'toc-link',
+                            index % 2 === 0 && 'Parchment__Row--odd',
+                          ])}
+                          style={optionStyle(selectedKey === key)}
+                          onClick={() => pick(option.id, group.special)}
+                        >
+                          {option.name}
+                          {option.plus > 0 && (
+                            <span style={{ color: SEAL_GREEN }}>
+                              {' '}
+                              {'+'.repeat(option.plus)}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ))}
+              </div>
+              <div className="Parchment__Figure Parchment__Figure--archer" />
+              {!!can_toggle && (
+                <button
+                  type="button"
+                  style={{
+                    ...inkButtonStyle(),
+                    flexShrink: 0,
+                    marginTop: '8px',
+                  }}
+                  onClick={() => act('toggle_combat_classes')}
+                >
+                  {showing_pilgrims
+                    ? 'Show Combat Classes'
+                    : 'Show Pilgrim Classes'}
+                </button>
               )}
-              {shownGroups.map((group) => (
-                <div key={group.name}>
-                  <div className="Parchment__Header">{group.name}</div>
-                  {group.classes.map((option, index) => {
-                    const key = optionKey(option.id, group.special);
-                    return (
-                      <button
-                        key={option.id}
-                        ref={(element) => {
-                          buttons.current[key] = element;
-                        }}
-                        type="button"
-                        className={classNames([
-                          'toc-link',
-                          index % 2 === 0 && 'Parchment__Row--odd',
-                        ])}
-                        style={optionStyle(selectedKey === key)}
-                        onClick={() => pick(option.id, group.special)}
-                      >
-                        {option.name}
-                        {option.plus > 0 && (
-                          <span style={{ color: SEAL_GREEN }}>
-                            {' '}
-                            {'+'.repeat(option.plus)}
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-              ))}
             </div>
-            <div className="Parchment__Figure Parchment__Figure--archer" />
-            {!!can_toggle && (
-              <button
-                type="button"
-                style={{
-                  ...inkButtonStyle(),
-                  flexShrink: 0,
-                  marginTop: '8px',
-                }}
-                onClick={() => act('toggle_combat_classes')}
-              >
-                {showing_pilgrims
-                  ? 'Show Combat Classes'
-                  : 'Show Pilgrim Classes'}
-              </button>
-            )}
-          </div>
-          <div
-            style={{
-              flex: 1,
-              minWidth: 0,
-              display: 'flex',
-              flexDirection: 'column',
-              gap: '8px',
-            }}
-          >
             <div
-              key={selected?.id}
               style={{
                 flex: 1,
-                minHeight: 0,
-                overflowY: 'auto',
-                scrollbarGutter: 'stable',
-              }}
-            >
-              {selected ? (
-                <SelectedClass selected={selected} job={job} />
-              ) : (
-                <div className="Parchment__Sheet Parchment__Card">
-                  <div style={{ ...subtitleStyle, margin: 0 }}>
-                    The fates giveth...
-                  </div>
-                </div>
-              )}
-            </div>
-            <SlotBar entry={selected?.entry} />
-            <div
-              style={{
+                minWidth: 0,
                 display: 'flex',
-                gap: '10px',
-                flexShrink: 0,
-                marginRight: '15px',
+                flexDirection: 'column',
+                gap: '8px',
               }}
             >
-              <button
-                type="button"
-                disabled={!selected}
-                style={answerStyle(SEAL_RED, !selected)}
-                onClick={() => act('reject_class')}
+              <div
+                key={selected?.id}
+                style={{
+                  flex: 1,
+                  minHeight: 0,
+                  overflowY: 'auto',
+                  scrollbarGutter: 'stable',
+                }}
               >
-                I reject this background
-              </button>
-              <button
-                type="button"
-                disabled={!selected}
-                style={answerStyle(SEAL_GREEN, !selected)}
-                onClick={() => act('confirm_class', { id: selected?.id })}
+                {selected ? (
+                  <SelectedClass selected={selected} job={job} />
+                ) : (
+                  <div className="Parchment__Sheet Parchment__Card">
+                    <div style={{ ...subtitleStyle, margin: 0 }}>
+                      The fates giveth...
+                    </div>
+                  </div>
+                )}
+              </div>
+              <SlotBar entry={selected?.entry} />
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '10px',
+                  flexShrink: 0,
+                  marginRight: '15px',
+                }}
               >
-                This is my background
-              </button>
+                <button
+                  type="button"
+                  disabled={!selected}
+                  style={answerStyle(SEAL_RED, !selected)}
+                  onClick={() => act('reject_class')}
+                >
+                  I reject this background
+                </button>
+                <button
+                  type="button"
+                  disabled={!selected}
+                  style={answerStyle(SEAL_GREEN, !selected)}
+                  onClick={() => act('confirm_class', { id: selected?.id })}
+                >
+                  This is my background
+                </button>
+              </div>
             </div>
-          </div>
           </div>
           <div
             className="Parchment__Note"

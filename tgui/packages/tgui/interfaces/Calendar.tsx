@@ -73,12 +73,7 @@ export const Calendar = () => {
   };
 
   return (
-    <Window
-      width={640}
-      height={720}
-      title="The Azurian Calendar"
-      theme="parchment"
-    >
+    <Window width={640} height={720} title="The Azurian Calendar">
       <Window.Content>
         <div
           style={{

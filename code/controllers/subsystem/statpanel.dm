@@ -248,11 +248,7 @@ SUBSYSTEM_DEF(statpanels)
 		set_SDQL2_tab(target)
 
 /// Stat panel window declaration
-/client/var/datum/tgui_window/stat/stat_panel
-
-/datum/tgui_window/stat/initialize(strict_mode, assets, inline_html, inline_js, inline_css)
-	. = ..()
-	send_message("build_topbar") // This is the best way of doing it... don't @ me
+/client/var/datum/tgui_window/stat_panel
 
 /client/proc/open_listed_turf(turf/T)
 	if(!mob || !T || !mob.TurfAdjacent(T))

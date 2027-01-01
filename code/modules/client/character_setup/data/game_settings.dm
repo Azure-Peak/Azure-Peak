@@ -30,7 +30,7 @@
 	return data
 
 /datum/preferences/proc/get_parchment_skin_display_name()
-	return GLOB.parchment_skins[parchment_skin] || GLOB.parchment_skins["leatherbound"]
+	return GLOB.parchment_skins[parchment_skin] || GLOB.parchment_skins[initial(parchment_skin)]
 
 /datum/preferences/proc/get_statbrowser_theme_display_name()
 	return GLOB.statbrowser_themes[statbrowser_theme] || GLOB.statbrowser_themes["dark"]

@@ -19,7 +19,7 @@ export const Carving = () => {
 
   if (!data.carvings) {
     return (
-      <Window theme="parchment" width={320} height={400}>
+      <Window width={320} height={400}>
         <Window.Content>
           <Carveless />
         </Window.Content>
@@ -28,7 +28,7 @@ export const Carving = () => {
   }
 
   return (
-    <Window theme="parchment" width={320} height={400}>
+    <Window width={320} height={400}>
       <Window.Content>
         <CarvingDisplay />
       </Window.Content>

@@ -1,4 +1,41 @@
-@use '../interfaces/PreferencesMenu/Mixins' as *;
+:root {
+  --p-grain: url('~tgui/assets/parchment/art_stone_grain.png');
+  --p-marginalia: linear-gradient(transparent, transparent);
+  --p-art-dragons: url('~tgui/assets/parchment/art_dragons.png');
+  --p-art-archer: url('~tgui/assets/parchment/art_archer.png');
+  --p-art-cockatrice: url('~tgui/assets/parchment/art_cockatrice.png');
+  --p-art-unicorn: url('~tgui/assets/parchment/art_unicorn.png');
+  --p-figure: var(--color-label);
+  --p-frame: var(--p-gilt);
+  --p-sprite-light: 1.5;
+  --p-gilt-light: #f6e3a6;
+  --p-gilt: #c0913e;
+  --p-gilt-dark: #8a6124;
+  --p-raised:
+    inset 1px 1px 0 var(--p-groove-light),
+    inset 2px 2px 0 var(--p-groove-light),
+    inset -1px -1px 0 var(--p-groove-dark),
+    inset -2px -2px 0 var(--p-groove-dark), 1px 2px 3px var(--p-groove-dark);
+  --p-raised-text: var(--p-engraved);
+  --p-page-shade: none;
+  --p-panel: rgba(0, 0, 0, 0.25);
+  --p-page: transparent;
+  --p-face-top: #3a3a3a;
+  --p-face-bottom: #2a2a2a;
+  --p-pressed: #1e1e1e;
+  --p-edge: #0c0c0c;
+  --p-groove-dark: rgba(0, 0, 0, 0.6);
+  --p-groove-light: rgba(255, 255, 255, 0.16);
+  --p-stripe: rgba(255, 255, 255, 0.04);
+  --p-engraved: 0 -1px 0 var(--p-groove-dark), 0 1px 0 var(--p-groove-light);
+  --p-row-text: var(--color-text);
+  --p-link: #eda04a;
+  --p-link-hover: var(--color-white);
+  --p-warning: var(--color-bad);
+  --p-sheet: var(--p-bg);
+  --p-sheet-stripe: rgba(110, 70, 20, 0.13);
+  --p-markup-filter: none;
+}
 
 @mixin wood-tone($top, $bottom, $edge, $light, $ink) {
   --wood-top: #{$top};
@@ -21,12 +58,12 @@
 
   .TitleBar,
   &::after {
-    --pm-grain: var(--wood-grain);
-    --pm-face-top: var(--wood-top);
-    --pm-face-bottom: var(--wood-bottom);
-    --pm-edge: var(--wood-edge);
-    --pm-groove-dark: var(--wood-edge);
-    --pm-groove-light: var(--wood-light);
+    --p-grain: var(--wood-grain);
+    --p-face-top: var(--wood-top);
+    --p-face-bottom: var(--wood-bottom);
+    --p-edge: var(--wood-edge);
+    --p-groove-dark: var(--wood-edge);
+    --p-groove-light: var(--wood-light);
   }
 
   .Window__rest {
@@ -69,7 +106,7 @@
 
 .textures-off:root,
 .textures-off .Window {
-  --pm-grain: linear-gradient(transparent, transparent) !important;
+  --p-grain: linear-gradient(transparent, transparent) !important;
   --wood-grain: linear-gradient(transparent, transparent) !important;
-  --pm-page-shade: none !important;
+  --p-page-shade: none !important;
 }

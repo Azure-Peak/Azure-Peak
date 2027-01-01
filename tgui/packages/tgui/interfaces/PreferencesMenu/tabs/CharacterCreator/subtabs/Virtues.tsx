@@ -119,7 +119,7 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
         onClick={() => setPopupId('Virtue', { id })}
         extra={
           virtue.tricost > 0 ? (
-            <Box inline textColor="var(--pm-row-text)">
+            <Box inline textColor="var(--p-row-text)">
               {virtue.tricost} TRI
             </Box>
           ) : null
@@ -181,7 +181,8 @@ export const QuirkEntry = (props: { entry: QuirkWithMetadata }) => {
         label="Selected"
         value={quirk.name}
         warning={
-          spawn_error && `This quirk will not be applied on spawn: ${spawn_error}`
+          spawn_error &&
+          `This quirk will not be applied on spawn: ${spawn_error}`
         }
         onClick={() => setPopupId('Quirk', { id })}
       />

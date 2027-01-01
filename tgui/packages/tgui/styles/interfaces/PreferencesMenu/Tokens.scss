@@ -1,0 +1,28 @@
+@use './Mixins' as *;
+
+:root {
+  --pm-row-label: 112px;
+  --pm-tab: var(--p-ink-soft);
+  --pm-nav-selected: var(--p-tab-active-bg);
+  --pm-nav-selected-text: var(--p-ink);
+  --pm-strong: var(--p-ink);
+  --pm-required: var(--p-seal-amber);
+  --pm-cost: var(--p-seal-amber);
+  --pm-hint-underline: var(--p-ink-faint);
+  --pm-swatch-border: var(--p-ink-faint);
+  --pm-verified: var(--p-seal-blue);
+  --pm-unverified: var(--p-ink-faint);
+  --pm-class-locked: var(--p-ink-soft);
+  --pm-class-banned: var(--p-seal-red);
+  --pm-class-full: var(--p-ink-faint);
+
+  @include cs-skin-colors(
+    (
+      'virtue': var(--p-seal-amber),
+      'vice': var(--p-seal-red),
+      'faith': var(--p-seal-amber),
+      'faith-ascendent': var(--p-seal-red),
+      'faith-geneism': var(--p-ink-soft),
+    )
+  );
+}

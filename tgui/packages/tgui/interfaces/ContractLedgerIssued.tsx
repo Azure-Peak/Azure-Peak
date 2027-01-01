@@ -3,8 +3,8 @@ import { Button } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
-import { subTabBarStyle, subTabStyle } from './common/parchment';
 import { listRowStyle, softStyle } from './ContractLedger/shared';
+import { subTabBarStyle, subTabStyle } from './common/parchment';
 
 export type IssuedContract = {
   ref: string;

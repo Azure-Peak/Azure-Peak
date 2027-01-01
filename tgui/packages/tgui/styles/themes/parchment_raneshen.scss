@@ -19,5 +19,18 @@
     'trim': #d2a85a,
     'field': #130918,
     'disabled': #7a6785,
+    'row-text': #d6c8d8,
+    'panel': #170c1e,
+    'page': #26162f,
+    'face-top': #4a2c5e,
+    'face-bottom': #331e42,
+    'pressed': #6b3c86,
+    'edge': #0b0510,
   )
-);
+) {
+  --p-grain: url('~tgui/assets/parchment/art_leather_grain.png');
+  --p-marginalia: url('~tgui/assets/parchment/art_manticora.png');
+  --p-art-dragons: url('~tgui/assets/parchment/art_manticora.png');
+  --p-art-unicorn: url('~tgui/assets/parchment/art_satyral.png');
+  --p-art-cockatrice: url('~tgui/assets/parchment/art_satyral.png');
+}

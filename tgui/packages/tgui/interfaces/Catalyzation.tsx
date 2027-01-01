@@ -99,12 +99,10 @@ export const Catalyzation = () => {
 
   if (!data.answer || !data.current_steps || !data.history || !data.recipe)
     // we're still initializing so chill out
-    return (
-      <Window width={760} height={780} theme="parchment" title="Catalyzation" />
-    );
+    return <Window width={760} height={780} title="Catalyzation" />;
 
   return (
-    <Window width={760} height={780} theme="parchment" title="Catalyzation">
+    <Window width={760} height={780} title="Catalyzation">
       <Window.Content scrollable>
         <ParchmentPage>
           <div className="Parchment__Sheet Parchment__Card">

@@ -33,13 +33,7 @@ export const Dreams = () => {
   const canBuySpecial = !!data.can_buy_special;
 
   return (
-    <Window
-      title="Dreams"
-      width={400}
-      height={500}
-      theme="parchment"
-      canClose={false}
-    >
+    <Window title="Dreams" width={400} height={500} canClose={false}>
       <Window.Content>
         <ParchmentPage
           style={{ boxSizing: 'border-box', height: '100%', padding: '12px' }}

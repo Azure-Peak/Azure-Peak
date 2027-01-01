@@ -3,6 +3,21 @@
 .theme-parchment-leatherbound:root {
   --p-tint-min: 0.75;
   --p-tint-max: 0.75;
+  --p-grain: url('~tgui/assets/parchment/art_leather_grain.png');
+  --p-marginalia: var(--p-art-unicorn);
+  --p-row-text: #c9b88f;
+  --p-link: #cc8a4a;
+  --p-link-hover: #efdfb8;
+  --p-panel: #211a12;
+  --p-page: #2b2218;
+  --p-face-top: #3d3122;
+  --p-face-bottom: #2c2318;
+  --p-pressed: #4a3a24;
+  --p-edge: #120d08;
+  --p-groove-dark: rgba(0, 0, 0, 0.6);
+  --p-groove-light: rgba(235, 205, 145, 0.24);
+  --p-stripe: rgba(220, 190, 130, 0.055);
+  --p-sheet-stripe: rgba(255, 214, 140, 0.075);
 
   @include parchment-skin(
     (
@@ -30,7 +45,6 @@
       'badge-text': #1b1510,
       'section': rgba(60, 48, 32, 0.4),
       'section-shadow': inset 0 0 24px rgba(0, 0, 0, 0.25),
-      'titlebar-shadow': 0 2px 8px rgba(0, 0, 0, 0.5),
       'accent': rgba(160, 130, 80, 0.35),
       'accent-bright': rgba(200, 170, 100, 0.55),
       'border': rgba(160, 130, 80, 0.35),
@@ -50,9 +64,7 @@
       'disabled': #6a5a40,
       'scrollbar-thumb': rgba(160, 130, 80, 0.45),
       'glow': rgba(200, 170, 100, 0.15),
-      'close': rgba(200, 170, 100, 0.55),
       'close-hover': rgba(220, 120, 120, 0.95),
-      'close-hover-bg': rgba(160, 72, 72, 0.25),
       'link': #c8a050,
       'link-visited': #b58d45,
       'link-hover': #e6c270,

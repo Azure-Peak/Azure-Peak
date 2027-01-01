@@ -1,3 +1,4 @@
+import { formatMammon } from '../common/format';
 import {
   cardStyle,
   fieldValueStyle,
@@ -7,7 +8,6 @@ import {
 } from '../common/parchment';
 import type { ActFn } from './types';
 import { starsIfIlliterate } from './util';
-import { formatMammon } from '../common/format';
 
 type Props = {
   budget: number;

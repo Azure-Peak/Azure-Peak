@@ -12,11 +12,11 @@
     &.Section {
       border-radius: 4px;
       padding: 0;
-      border-color: var(--pm-edge) !important;
-      background: var(--pm-page) !important;
+      border-color: var(--p-edge) !important;
+      background: var(--p-page) !important;
       box-shadow:
-        inset 1px 1px 0 var(--pm-groove-light),
-        inset -1px -1px 0 var(--pm-groove-dark) !important;
+        inset 1px 1px 0 var(--p-groove-light),
+        inset -1px -1px 0 var(--p-groove-dark) !important;
 
       // disable nested section margins
       .Section {
@@ -24,11 +24,11 @@
         margin: 0;
         border-color: transparent;
         border-radius: 3px;
-        background: var(--pm-panel);
+        background: var(--p-panel);
 
         .Section {
           background: none;
-          box-shadow: 0 0 0 1px var(--pm-groove-dark) !important;
+          box-shadow: 0 0 0 1px var(--p-groove-dark) !important;
         }
 
         .Section .Section__title {
@@ -73,11 +73,11 @@
     }
 
     .Tab--selected {
-      background: var(--pm-grain) var(--pm-pressed) !important;
+      background: var(--p-grain) var(--p-pressed) !important;
       box-shadow:
-        inset 4px 0 0 var(--pm-link),
-        inset 0 1px 3px var(--pm-groove-dark);
-      color: var(--pm-link-hover) !important;
+        inset 4px 0 0 var(--p-link),
+        inset 0 1px 3px var(--p-groove-dark);
+      color: var(--p-link-hover) !important;
     }
   }
 

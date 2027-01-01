@@ -1,10 +1,4 @@
-import {
-  type ReactNode,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { classes } from 'tgui-core/react';
 
 import { IncrementalList } from './IncrementalList';

@@ -1766,7 +1766,6 @@
 #include "code\modules\asset_cache\asset_cache_item.dm"
 #include "code\modules\asset_cache\asset_list.dm"
 #include "code\modules\asset_cache\assets\anvil_recipes.dm"
-#include "code\modules\asset_cache\assets\blackedstone.dm"
 #include "code\modules\asset_cache\assets\common.dm"
 #include "code\modules\asset_cache\assets\fishing.dm"
 #include "code\modules\asset_cache\assets\fontawesome.dm"

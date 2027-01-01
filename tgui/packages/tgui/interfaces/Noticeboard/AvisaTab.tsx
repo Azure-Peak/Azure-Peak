@@ -3,8 +3,8 @@ import { useState } from 'react';
 import {
   FONT_BODY,
   INK_FAINT,
-  LOOSE_INK,
   inkButtonStyle,
+  LOOSE_INK,
   rulerStyle,
   subTabBarStyle,
   subTabStyle,

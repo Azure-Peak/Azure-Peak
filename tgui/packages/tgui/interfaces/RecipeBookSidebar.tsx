@@ -113,7 +113,9 @@ export const RecipeBookSidebar = memo((props: Props) => {
   return (
     <Stack fill>
       {hasCategories && (
-        <Stack.Item style={{ flexShrink: 0, minWidth: '140px', width: '140px' }}>
+        <Stack.Item
+          style={{ flexShrink: 0, minWidth: '140px', width: '140px' }}
+        >
           <Stack vertical fill>
             <Stack.Item grow basis={0} style={{ overflow: 'hidden' }}>
               <SidebarList title="Filter">

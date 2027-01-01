@@ -22,7 +22,6 @@ export function GameMaster() {
       title="Game Master Menu"
       width={questOpen ? 1030 : 620}
       height={700}
-      theme="parchment"
     >
       <Window.Content>
         <Box p={1} height="100%">

@@ -3,6 +3,9 @@ import { type BooleanLike, classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { DawnForecast, forecastVisible } from './common/DawnForecast';
+import { formatMammon } from './common/format';
+import { MarketBand } from './common/MarketBand';
 import {
   FONT_BODY,
   FONT_TITLE,
@@ -22,9 +25,6 @@ import {
   subtitleStyle,
   TITLE,
 } from './common/parchment';
-import { DawnForecast, forecastVisible } from './common/DawnForecast';
-import { MarketBand } from './common/MarketBand';
-import { formatMammon } from './common/format';
 import { WareIcon } from './common/WareIcon';
 
 type StockRow = {
@@ -367,16 +367,9 @@ export const Stockpile = () => {
   const rows = data.stocks;
   const noDeposit = !!data.no_deposit;
   return (
-    <Window
-      title={data.title || 'Town Stockpile'}
-      width={780}
-      height={720}
-      theme="parchment"
-    >
+    <Window title={data.title || 'Town Stockpile'} width={780} height={720}>
       <Window.Content scrollable>
-        <div
-          style={{ ...pageStyle, padding: '18px 18px 28px 18px' }}
-        >
+        <div style={{ ...pageStyle, padding: '18px 18px 28px 18px' }}>
           <div style={subtitleStyle}>
             {data.subtitle ||
               'Drop goods at the machine to sell them. Put coins in to buy.'}
@@ -495,7 +488,8 @@ export const Stockpile = () => {
                 <>
                   Goods sold from the market CANNOT be re-exported at the
                   Navigator, the Black Market or the ship crates due to the law
-                  against cabotage. Seek Agency from the ATC to use their export license to re-export goods.
+                  against cabotage. Seek Agency from the ATC to use their export
+                  license to re-export goods.
                 </>
               )}
             </div>
@@ -531,7 +525,9 @@ export const Stockpile = () => {
                 {data.bounties.map((b, index) => (
                   <div
                     key={b.name}
-                    className={classes([index % 2 === 0 && 'Parchment__Row--odd'])}
+                    className={classes([
+                      index % 2 === 0 && 'Parchment__Row--odd',
+                    ])}
                     style={{
                       display: 'flex',
                       gap: '8px',

@@ -146,9 +146,7 @@ const PopupBonusSelectInner = (props: {
                 onClick={() => toggle(option)}
               >
                 <Icon name={option.picked ? 'check-square' : 'square-o'} />
-                <span className="PreferencesMenu__Bonus__Name">
-                  {option.name}
-                </span>
+                <span>{option.name}</span>
                 {option.tooltip ? (
                   <span
                     // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code

@@ -18,7 +18,7 @@ type Data = {
 
 export const LawsMenu = () => {
   return (
-    <Window theme="parchment" width={640} height={720}>
+    <Window width={640} height={720}>
       <Window.Content>
         <LawsDisplay />
       </Window.Content>

@@ -26,7 +26,7 @@ export const StewardTreasury = () => {
   const [tab, setTab] = useState<TabKey>('accounts');
 
   return (
-    <Window title="Treasury" width={760} height={720} theme="parchment">
+    <Window title="Treasury" width={760} height={720}>
       <Window.Content scrollable>
         <ParchmentPage style={{ padding: '12px 20px 16px 20px' }}>
           <StewardHeader current="treasury">

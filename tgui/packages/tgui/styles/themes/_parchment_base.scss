@@ -40,6 +40,7 @@
 
   --tooltip-background: var(--color-base);
   --font-family: 'Lora', Georgia, serif;
+  --p-font-family: 'Lora', Georgia, serif;
 
   --p-font-tiny: 12px;
   --p-font-small: 12px;
@@ -69,6 +70,7 @@
   --p-banner-bg: #{map.get($t, 'banner-bg')};
   --p-banner-bg-soft: #{map.get($t, 'banner-bg-soft')};
   --p-badge-text: #{map.get($t, 'badge-text')};
+  --p-rule: #{$rule};
 
   --color-good: var(--p-seal-green);
   --color-bad: var(--p-seal-red);
@@ -99,26 +101,14 @@
     height: 100%;
   }
 
-  .TitleBar {
-    background-color: map.get($t, 'titlebar');
-    border-bottom: 1px solid $rule;
-    box-shadow: map.get($t, 'titlebar-shadow');
-  }
-
   .TitleBar__title {
     color: var(--p-title);
     font-size: 14px;
-    letter-spacing: 1px;
     font-weight: bold;
   }
 
-  .TitleBar__close {
-    color: map.get($t, 'close');
-
-    &:hover {
-      color: map.get($t, 'close-hover');
-      background-color: map.get($t, 'close-hover-bg');
-    }
+  .TitleBar__close:hover {
+    color: map.get($t, 'close-hover');
   }
 
   .Section {
@@ -129,7 +119,6 @@
 
   .Section__title {
     color: var(--p-title);
-    letter-spacing: 1px;
     font-weight: bold;
     border-bottom: 1px solid $rule;
   }
@@ -302,4 +291,19 @@
     background: $field-bg;
     color: $ink;
   }
+}
+
+@mixin paper-materials {
+  --p-grain: url('~tgui/assets/parchment/art_parchment_grain.png');
+  --p-raised:
+    inset 0 0 6px var(--p-groove-dark), 0 1px 1px var(--p-groove-dark);
+  --p-raised-text: none;
+  --p-page-shade: inset 0 0 46px rgba(90, 55, 15, 0.38);
+  --p-frame: var(--p-gilt-dark);
+  --p-sprite-light: 1;
+  --p-gilt-light: #c99a45;
+  --p-gilt: #8a5f1f;
+  --p-gilt-dark: #553609;
+  --p-link-hover: #120a02;
+  --p-engraved: 0 1px 0 var(--p-groove-light);
 }

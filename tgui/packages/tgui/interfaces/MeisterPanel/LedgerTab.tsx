@@ -21,8 +21,8 @@ export const LedgerTab = ({ data }: TabProps) => {
         <div className="Parchment__Field">
           <div style={fieldLabelStyle}>{personal.creditor}</div>
           <div style={fieldValueStyle}>
-            {formatMammon(personal.remaining)}m of {personal.principal}m
-            at {personal.interest_pct}%/day
+            {formatMammon(personal.remaining)}m of {personal.principal}m at{' '}
+            {personal.interest_pct}%/day
             {personal.defaulted ? (
               <span
                 style={{

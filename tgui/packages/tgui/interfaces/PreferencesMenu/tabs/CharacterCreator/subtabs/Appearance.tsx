@@ -4,8 +4,8 @@ import {
   ensureColorHash,
   PrefRow,
 } from 'pm/components';
-import { SubtabAppearanceDownstream } from 'pm/downstream/tabs/CharacterCreator/subtabs/Appearance';
 import type { Path } from 'pm/data';
+import { SubtabAppearanceDownstream } from 'pm/downstream/tabs/CharacterCreator/subtabs/Appearance';
 import { usePopupId } from 'pm/popups';
 import { useState } from 'react';
 import { useBackendStrict } from 'tgui/backend';
@@ -46,10 +46,7 @@ export const SubtabAppearance = () => {
         </Stack>
       </Section>
       {customizer ? (
-        <StylePicker
-          customizer={customizer}
-          onClose={() => setPicking(null)}
-        />
+        <StylePicker customizer={customizer} onClose={() => setPicking(null)} />
       ) : null}
     </Box>
   );
@@ -185,7 +182,9 @@ const SkinToneSelection = () => {
     <PrefRow.Dropdown
       label={skin_tone_wording}
       displayText={
-        selected ? <ToneName name={selected[0]} tone={selected[1]} /> : undefined
+        selected ? (
+          <ToneName name={selected[0]} tone={selected[1]} />
+        ) : undefined
       }
       selected={selected?.[0] ?? null}
       options={tones.map(([name, tone]) => ({

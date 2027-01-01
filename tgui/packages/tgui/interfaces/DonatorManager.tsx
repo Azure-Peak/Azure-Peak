@@ -151,7 +151,7 @@ export const DonatorManager = () => {
   const remove = (ckey: string) => act('remove', { ckey });
 
   return (
-    <Window width={560} height={620} theme="parchment">
+    <Window width={560} height={620}>
       <Window.Content>
         <Box p={1} height="100%">
           <Stack vertical fill>

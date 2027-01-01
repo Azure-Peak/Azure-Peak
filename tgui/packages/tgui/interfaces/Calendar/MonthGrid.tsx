@@ -12,7 +12,7 @@ import {
 const weekRowStyle = (isCurrentWeek: boolean): CSSProperties => ({
   display: 'grid',
   gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
-  background: isCurrentWeek ? 'var(--pm-sheet-stripe)' : undefined,
+  background: isCurrentWeek ? 'var(--p-sheet-stripe)' : undefined,
 });
 
 type MonthGridProps = {

@@ -122,12 +122,7 @@ export const Hoardmaster = () => {
   );
 
   return (
-    <Window
-      title="Wishes for the Free"
-      width={760}
-      height={700}
-      theme="parchment"
-    >
+    <Window title="Wishes for the Free" width={760} height={700}>
       <Window.Content>
         <ParchmentPage
           style={{

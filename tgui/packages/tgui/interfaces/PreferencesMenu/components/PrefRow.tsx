@@ -209,7 +209,10 @@ const PickRow = (props: PickProps) => {
     <PrefRow
       {...row}
       tooltip={warning || tooltip}
-      className={onStep ? 'PreferencesMenu__Row--steps' : undefined}
+      className={classes([
+        row.className,
+        onStep && 'PreferencesMenu__Row--steps',
+      ])}
     >
       {onStep ? (
         <>

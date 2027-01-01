@@ -146,7 +146,7 @@
 			"count" = length(PA.contains),
 			"cost" = PA.cost,
 			"section" = get_pack_section(PA),
-			"has_stats" = item_has_stat_card(PA.contains[1]) ? TRUE : FALSE,
+			"has_stats" = PA.has_stat_card(),
 		) + PA.get_display_icon())
 	data["packs"] = packs
 	return data

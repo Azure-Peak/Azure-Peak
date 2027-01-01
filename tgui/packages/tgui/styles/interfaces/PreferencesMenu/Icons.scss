@@ -50,14 +50,14 @@ $sprites: (
 
   .Icon:not([style*='background-color'] *)::before {
     background:
-      var(--pm-grain),
+      var(--p-grain),
       linear-gradient(
         color-mix(in srgb, currentColor 70%, white),
         currentColor 55%,
         color-mix(in srgb, currentColor 80%, black)
       );
     background-clip: text;
-    filter: drop-shadow(0 1px 0 var(--pm-groove-dark));
+    filter: drop-shadow(0 1px 0 var(--p-groove-dark));
     -webkit-text-fill-color: transparent;
   }
 
@@ -68,12 +68,12 @@ $sprites: (
     )
     .Icon::before {
     background:
-      var(--pm-grain),
+      var(--p-grain),
       linear-gradient(
         135deg,
-        var(--pm-gilt-light),
-        var(--pm-gilt) 40%,
-        var(--pm-gilt-dark) 85%
+        var(--p-gilt-light),
+        var(--p-gilt) 40%,
+        var(--p-gilt-dark) 85%
       );
     background-clip: text;
   }
@@ -99,6 +99,6 @@ $sprites: (
   }
 
   .Icon.fa-gear {
-    filter: brightness(var(--pm-sprite-light));
+    filter: brightness(var(--p-sprite-light));
   }
 }

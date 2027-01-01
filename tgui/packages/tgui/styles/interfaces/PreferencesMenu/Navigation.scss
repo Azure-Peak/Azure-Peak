@@ -12,16 +12,16 @@
     overflow: hidden auto;
     padding: 8px 7px;
     border-radius: 3px;
-    background: var(--pm-panel);
+    background: var(--p-panel);
 
     &::after {
       content: '';
       flex: 0 1 150px;
       min-height: 0;
       margin: auto 0 4px;
-      background: var(--pm-figure);
-      -webkit-mask: var(--pm-marginalia) center bottom / contain no-repeat;
-      mask: var(--pm-marginalia) center bottom / contain no-repeat;
+      background: var(--p-figure);
+      -webkit-mask: var(--p-marginalia) center bottom / contain no-repeat;
+      mask: var(--p-marginalia) center bottom / contain no-repeat;
       opacity: 0.6;
       pointer-events: none;
     }
@@ -32,10 +32,10 @@
       margin: -8px -7px 2px;
       padding: 8px 10px;
       border: 0;
-      border-bottom: 1px solid var(--pm-edge);
+      border-bottom: 1px solid var(--p-edge);
       box-shadow:
-        inset 0 1px 0 var(--pm-groove-light),
-        0 2px 3px var(--pm-groove-dark);
+        inset 0 1px 0 var(--p-groove-light),
+        0 2px 3px var(--p-groove-dark);
       color: var(--pm-strong);
       font: inherit;
       font-size: 18px;
@@ -88,7 +88,7 @@
       box-sizing: content-box;
       flex: 1 1 auto;
       padding: 2px 8px;
-      border: 1px solid var(--pm-edge);
+      border: 1px solid var(--p-edge);
       border-radius: 3px;
       text-align: center;
       white-space: nowrap;
@@ -102,7 +102,7 @@
         color: var(--pm-strong);
 
         &:hover {
-          color: var(--pm-link-hover);
+          color: var(--p-link-hover);
           filter: brightness(1.08);
         }
       }
@@ -124,17 +124,17 @@
     }
 
     &--tab#{&}--selected {
-      background: var(--pm-grain) var(--pm-pressed);
-      box-shadow: inset 0 -3px 0 var(--pm-tab-accent, var(--pm-link));
-      color: var(--pm-link-hover);
+      background: var(--p-grain) var(--p-pressed);
+      box-shadow: inset 0 -3px 0 var(--pm-tab-accent, var(--p-link));
+      color: var(--p-link-hover);
     }
 
     &--rail#{&}--selected {
-      background: var(--pm-grain) var(--pm-pressed) !important;
+      background: var(--p-grain) var(--p-pressed) !important;
       box-shadow:
-        inset 4px 0 0 var(--pm-link),
-        inset 0 1px 3px var(--pm-groove-dark);
-      color: var(--pm-link-hover);
+        inset 4px 0 0 var(--p-link),
+        inset 0 1px 3px var(--p-groove-dark);
+      color: var(--p-link-hover);
     }
   }
 
@@ -144,9 +144,9 @@
     height: 29px;
     margin: 0 0 0 10px;
     padding: 0 14px;
-    border: 1px solid var(--pm-link);
+    border: 1px solid var(--p-link);
     border-radius: 3px;
-    color: var(--pm-link);
+    color: var(--p-link);
     font: inherit;
     font-size: 16px;
     white-space: nowrap;
@@ -157,7 +157,7 @@
     }
 
     &:hover {
-      color: var(--pm-link-hover);
+      color: var(--p-link-hover);
       filter: brightness(1.12);
     }
   }

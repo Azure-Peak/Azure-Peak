@@ -3,10 +3,10 @@ import { DmIcon } from 'tgui-core/components';
 
 import {
   cardStyle,
-  fieldLabelStyle,
-  fieldValueStyle,
   FONT_BODY,
   FONT_SMALL,
+  fieldLabelStyle,
+  fieldValueStyle,
   INK,
   INK_FAINT,
   INK_SOFT,

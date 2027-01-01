@@ -290,7 +290,7 @@ const EventRow = (props: { event: EconomicEvent }) => {
               flex: '0 0 100px',
               marginTop: '6px',
               height: '4px',
-              background: 'var(--pm-pressed)',
+              background: 'var(--p-pressed)',
               border: '1px solid var(--p-button-edge)',
               borderRadius: '1px',
             }}

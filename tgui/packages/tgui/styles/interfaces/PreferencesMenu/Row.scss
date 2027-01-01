@@ -7,7 +7,7 @@
     min-height: 24px;
 
     &__Label {
-      color: var(--pm-row-text);
+      color: var(--p-row-text);
       line-height: 1.3;
     }
 
@@ -31,12 +31,12 @@
         height: 20px;
         border: 0 !important;
         background: none !important;
-        color: var(--pm-link) !important;
+        color: var(--p-link) !important;
         line-height: 20px;
         font-size: inherit;
 
         &:hover {
-          color: var(--pm-link-hover) !important;
+          color: var(--p-link-hover) !important;
         }
 
         &:hover .Dropdown__selected-text {
@@ -78,11 +78,11 @@
       .Button:not([style*='background-color']) {
         border-color: transparent !important;
         background: none !important;
-        color: var(--pm-link);
+        color: var(--p-link);
         outline: none;
 
         &:hover {
-          color: var(--pm-link-hover);
+          color: var(--p-link-hover);
         }
       }
     }
@@ -93,14 +93,14 @@
       padding: 0;
       border: 0;
       background: none;
-      color: var(--pm-link);
+      color: var(--p-link);
       font: inherit;
       line-height: 1.3;
       text-align: left;
       cursor: var(--cursor-pointer);
 
       &:hover {
-        color: var(--pm-link-hover);
+        color: var(--p-link-hover);
         text-decoration: underline;
       }
     }
@@ -114,7 +114,7 @@
       }
 
       &--selected {
-        color: var(--pm-link-hover);
+        color: var(--p-link-hover);
         text-decoration: underline;
       }
     }
@@ -125,7 +125,7 @@
       text-wrap: balance;
 
       &--warning {
-        color: var(--pm-warning);
+        color: var(--p-warning);
       }
     }
 
@@ -166,8 +166,8 @@
       box-sizing: border-box;
       width: 28px;
       height: 14px;
-      border: 1px solid var(--pm-edge);
-      box-shadow: 1px 1px 0 var(--pm-groove-light);
+      border: 1px solid var(--p-edge);
+      box-shadow: 1px 1px 0 var(--p-groove-light);
       vertical-align: -2px;
     }
 
@@ -179,7 +179,7 @@
 
     &__Entry {
       min-width: 0;
-      color: var(--pm-row-text);
+      color: var(--p-row-text);
       overflow-wrap: anywhere;
     }
 

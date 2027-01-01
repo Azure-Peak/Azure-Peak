@@ -161,6 +161,3 @@ export const Tally = (props: { items: TallyItem[] }) => {
     </table>
   );
 };
-
-
-

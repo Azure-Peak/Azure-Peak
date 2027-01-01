@@ -1,5 +1,3 @@
-@use './Mixins' as *;
-
 .PreferencesMenu__Virtues {
   display: flex;
   flex-direction: column;
@@ -12,7 +10,7 @@
 
   &__Details {
     padding: 6px 0 4px;
-    color: var(--pm-row-text);
+    color: var(--p-row-text);
   }
 
   &__Bonus {
@@ -20,8 +18,8 @@
     text-align: center;
 
     &--open.Button {
-      border-color: var(--pm-link);
-      color: var(--pm-link) !important;
+      border-color: var(--p-link);
+      color: var(--p-link) !important;
     }
   }
 }

@@ -12,7 +12,7 @@ export const PlayerRecord = () => {
   const { ckey, rows } = data;
 
   return (
-    <Window theme="parchment" width={370} height={260}>
+    <Window width={370} height={260}>
       <Window.Content>
         <ParchmentPage style={{ height: '100%', padding: '10px' }}>
           <div className="Parchment__Sheet Parchment__Sheet--list">

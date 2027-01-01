@@ -123,7 +123,11 @@ export function Window(props: Props) {
 
   return suspended ? null : (
     <Layout
-      className={classes(['Window', material && `Window--${material}`, className])}
+      className={classes([
+        'Window',
+        material && `Window--${material}`,
+        className,
+      ])}
       theme={theme || config.window?.theme}
     >
       {!chromeless && (

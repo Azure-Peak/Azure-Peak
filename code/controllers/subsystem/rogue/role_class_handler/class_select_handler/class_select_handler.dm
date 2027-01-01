@@ -133,7 +133,7 @@
 // I hope to god you have a client before you call this, cause the checks on the SS
 /// Returns TRUE if there is more than one advclass, FALSE - if just one (no need for select menu)
 /datum/class_select_handler/proc/assemble_the_CLASSES()
-	var/mob/living/carbon/human/H = linked_client.mob
+	var/mob/living/carbon/human/H = linked_mob
 
 	// Time to sort and find our viable classes depending on what conditions we gotta deal w
 	if(class_cat_alloc_attempts && class_cat_alloc_attempts.len)
@@ -201,7 +201,7 @@
 
 
 	if(!rolled_classes.len)
-		linked_client.mob.returntolobby()
+		linked_mob.returntolobby()
 		message_admins("CLASS_SELECT_HANDLER HAD PERSON WITH 0 CLASS SELECT OPTIONS. THIS IS REALLY BAD! RETURNED THEM TO LOBBY")
 		qdel(src)
 		return FALSE
@@ -211,11 +211,11 @@
 		var/datum/advclass/get_your_fav = subprefs[H.job]["favorite_advclass"] // actually a path w/e
 		for(var/datum/advclass/candidate in rolled_classes)
 			if(candidate.type == get_your_fav) // the favorite class is in fact valid n has an open slot
-				SSrole_class_handler.finish_class_handler(linked_client.mob, candidate, src, plus_power, special_selected)
+				SSrole_class_handler.finish_class_handler(linked_mob, candidate, src, plus_power, special_selected)
 				return FALSE
 
 	if(rolled_classes.len == 1)
-		SSrole_class_handler.finish_class_handler(linked_client.mob, pick(rolled_classes), src, plus_power, special_selected)
+		SSrole_class_handler.finish_class_handler(linked_mob, pick(rolled_classes), src, plus_power, special_selected)
 		return FALSE
 
 	return TRUE

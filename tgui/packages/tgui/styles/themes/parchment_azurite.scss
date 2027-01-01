@@ -3,6 +3,27 @@
 .theme-parchment-azurite:root {
   --p-tint-min: 0.78;
   --p-tint-max: 0.78;
+  --p-marginalia: url('~tgui/assets/parchment/art_kraken.png');
+  --p-art-dragons: url('~tgui/assets/parchment/art_serpent.png');
+  --p-art-archer: url('~tgui/assets/parchment/art_roundel.png');
+  --p-art-cockatrice: url('~tgui/assets/parchment/art_octopus.png');
+  --p-art-unicorn: url('~tgui/assets/parchment/art_seahorse.png');
+  --p-figure: #d6b060;
+  --p-row-text: #d6cdb5;
+  --p-link: #e6b062;
+  --p-link-hover: #f7e6bd;
+  --p-warning: #ebb658;
+  --p-panel: #0d1626;
+  --p-page: #182337;
+  --p-face-top: #25344f;
+  --p-face-bottom: #1b273c;
+  --p-pressed: #304367;
+  --p-edge: #060b15;
+  --p-groove-dark: rgba(0, 0, 0, 0.6);
+  --p-groove-light: rgba(170, 200, 245, 0.24);
+  --p-stripe: rgba(150, 185, 240, 0.055);
+  --p-sheet-stripe: rgba(150, 190, 255, 0.075);
+  --p-markup-filter: contrast(0.7) brightness(1.7);
 
   @include parchment-skin(
     (
@@ -30,7 +51,6 @@
       'badge-text': #0e182b,
       'section': rgba(40, 62, 100, 0.4),
       'section-shadow': inset 0 0 24px rgba(0, 0, 0, 0.25),
-      'titlebar-shadow': 0 2px 8px rgba(0, 0, 0, 0.5),
       'accent': rgba(120, 150, 200, 0.35),
       'accent-bright': rgba(214, 176, 96, 0.6),
       'border': rgba(120, 150, 200, 0.35),
@@ -50,9 +70,7 @@
       'disabled': #66758f,
       'scrollbar-thumb': rgba(120, 150, 200, 0.45),
       'glow': rgba(120, 160, 230, 0.15),
-      'close': rgba(214, 176, 96, 0.55),
       'close-hover': rgba(245, 163, 156, 0.95),
-      'close-hover-bg': rgba(170, 70, 70, 0.25),
       'link': #e6b866,
       'link-visited': #cfa65c,
       'link-hover': #f7e0a0,
@@ -94,9 +112,5 @@
 
   .Parchment__Figure--druggist {
     --figure: url('~tgui/assets/parchment/art_octopus.png');
-  }
-
-  .PreferencesMenu__InfoBar span[style*='color'] {
-    filter: contrast(0.7) brightness(1.7);
   }
 }

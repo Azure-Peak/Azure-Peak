@@ -86,7 +86,7 @@ export const MasterOfMails = () => {
     : recipients;
 
   return (
-    <Window width={480} height={600} title="Master of Mails" theme="parchment">
+    <Window width={480} height={600} title="Master of Mails">
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>

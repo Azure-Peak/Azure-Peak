@@ -1,8 +1,8 @@
-@use '../interfaces/PreferencesMenu/Mixins' as *;
+@use 'parchment_mixins' as *;
 
 [class*='theme-parchment'] .Window {
   .TitleBar {
-    --title-button-face: var(--pm-face-top);
+    --title-button-face: var(--p-face-top);
     @include plate;
     border-bottom: 0;
   }
@@ -10,7 +10,7 @@
   .TitleBar__close,
   .TitleBar__buttons .Button {
     @include raised;
-    --pm-face-top: color-mix(
+    --p-face-top: color-mix(
       in srgb,
       var(--title-button-face) 84%,
       var(--p-ink)
@@ -77,35 +77,35 @@
     position: fixed;
     inset: 0;
     z-index: 102;
-    border: 3px solid var(--pm-face-top);
-    outline: 1px solid var(--pm-edge);
+    border: 3px solid var(--p-face-top);
+    outline: 1px solid var(--p-edge);
     outline-offset: -1px;
     box-shadow:
-      inset 0 0 0 1px var(--pm-edge),
-      inset 2px 2px 0 var(--pm-groove-dark);
+      inset 0 0 0 1px var(--p-edge),
+      inset 2px 2px 0 var(--p-groove-dark);
     pointer-events: none;
   }
 }
 
 [class*='theme-parchment'] .Window:where(:not(.PreferencesMenu__Window)) {
   --p-button-face:
-    var(--pm-grain), linear-gradient(var(--pm-face-top), var(--pm-face-bottom));
-  --p-button-edge: var(--pm-edge);
-  --p-button-raised: var(--pm-raised);
+    var(--p-grain), linear-gradient(var(--p-face-top), var(--p-face-bottom));
+  --p-button-edge: var(--p-edge);
+  --p-button-raised: var(--p-raised);
   --p-tab-ink: var(--p-ink);
-  --p-tab-pressed: var(--pm-grain) var(--pm-pressed);
+  --p-tab-pressed: var(--p-grain) var(--p-pressed);
   --p-tab-pressed-shadow:
-    inset 0 -2px 0 var(--pm-link), inset 1px 1px 3px var(--pm-groove-dark);
-  --p-toc-pressed-shadow: inset 3px 0 0 var(--pm-link);
+    inset 0 -2px 0 var(--p-link), inset 1px 1px 3px var(--p-groove-dark);
+  --p-toc-pressed-shadow: inset 3px 0 0 var(--p-link);
   --p-toc-line: none;
   --p-active-weight: normal;
-  --p-card-face: var(--pm-sheet);
+  --p-card-face: var(--p-sheet);
   --p-row-line: 0 none transparent;
   --p-row-bleed: -12px;
   --p-row-pad: 12px;
-  --p-row-stripe: var(--pm-sheet-stripe);
+  --p-row-stripe: var(--p-sheet-stripe);
   --p-field-sunken:
-    inset 1px 1px 3px var(--pm-groove-dark), 1px 1px 0 var(--pm-groove-light);
+    inset 1px 1px 3px var(--p-groove-dark), 1px 1px 0 var(--p-groove-light);
 
   .TitleBar__title {
     font-family: var(--p-title-font);
@@ -116,7 +116,7 @@
 
   .Window__rest {
     margin: 0 4px 4px;
-    background: var(--pm-grain) var(--pm-face-bottom) !important;
+    background: var(--p-grain) var(--p-face-bottom) !important;
   }
 
   .Window__content,
@@ -126,9 +126,9 @@
 
   .Section {
     @include sunken;
-    border: 1px solid var(--pm-edge);
+    border: 1px solid var(--p-edge);
     border-radius: 3px;
-    background: var(--pm-sheet);
+    background: var(--p-sheet);
   }
 }
 
@@ -166,10 +166,10 @@
 
   .Section__title {
     @include face;
-    border-bottom: 1px solid var(--pm-edge);
+    border-bottom: 1px solid var(--p-edge);
     box-shadow:
-      inset 0 1px 0 var(--pm-groove-light),
-      inset 0 -1px 0 var(--pm-groove-dark);
+      inset 0 1px 0 var(--p-groove-light),
+      inset 0 -1px 0 var(--p-groove-dark);
   }
 
   .Section .Section {
@@ -218,25 +218,25 @@
       border-radius: 0;
 
       &:nth-child(odd) {
-        background: var(--pm-sheet-stripe);
+        background: var(--p-sheet-stripe);
       }
 
       &:hover {
-        color: var(--pm-link-hover);
+        color: var(--p-link-hover);
       }
     }
 
     .Tab--selected {
-      background: var(--pm-grain) var(--pm-pressed) !important;
+      background: var(--p-grain) var(--p-pressed) !important;
       box-shadow:
-        inset 4px 0 0 var(--pm-link),
-        inset 0 1px 3px var(--pm-groove-dark);
-      color: var(--pm-link-hover);
+        inset 4px 0 0 var(--p-link),
+        inset 0 1px 3px var(--p-groove-dark);
+      color: var(--p-link-hover);
     }
   }
 
   .Table__row:nth-child(odd):not(.Table__row--header) {
-    background: var(--pm-sheet-stripe);
+    background: var(--p-sheet-stripe);
   }
 
   .Table__cell {
@@ -245,7 +245,7 @@
 
   .Table__row--header {
     @include face;
-    border-bottom: 1px solid var(--pm-edge);
+    border-bottom: 1px solid var(--p-edge);
 
     .Table__cell {
       padding: 4px 8px;
@@ -256,10 +256,10 @@
   .NoticeBox {
     --p-notice: var(--p-seal-amber);
     padding: 6px 12px;
-    border: 1px solid var(--pm-edge);
+    border: 1px solid var(--p-edge);
     border-left: 4px solid var(--p-notice);
     border-radius: 3px;
-    background: var(--pm-sheet);
+    background: var(--p-sheet);
     color: var(--p-ink);
     font-weight: normal;
   }
@@ -278,9 +278,9 @@
 
   .ProgressBar {
     @include sunken;
-    border-color: var(--pm-edge);
+    border-color: var(--p-edge);
     border-radius: 2px;
-    background: var(--pm-sheet);
+    background: var(--p-sheet);
     color: var(--p-ink);
 
     &__fill {
@@ -300,23 +300,23 @@
   .Input,
   .TextArea {
     @include sunken;
-    border: 1px solid var(--pm-edge);
+    border: 1px solid var(--p-edge);
     border-radius: 2px;
-    background: var(--pm-sheet);
+    background: var(--p-sheet);
     color: var(--p-ink);
 
     &:focus-within {
-      border-color: var(--pm-link);
+      border-color: var(--p-link);
     }
   }
 }
 
 [class*='theme-'] .Window .Section.Section--textured {
-  background: var(--pm-grain), var(--color-section);
+  background: var(--p-grain), var(--color-section);
 }
 
 [class*='theme-parchment'] .Window .Section.Section--textured {
   background:
-    linear-gradient(color-mix(in srgb, var(--pm-sheet) 50%, transparent) 0 0),
-    var(--pm-grain), linear-gradient(var(--pm-face-top), var(--pm-face-bottom));
+    linear-gradient(color-mix(in srgb, var(--p-sheet) 50%, transparent) 0 0),
+    var(--p-grain), linear-gradient(var(--p-face-top), var(--p-face-bottom));
 }

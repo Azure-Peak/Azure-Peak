@@ -33,7 +33,6 @@ export const Peddler = () => {
       title={text('The Peddler, Third Iteration')}
       width={480}
       height={460}
-      theme="parchment"
     >
       <Window.Content scrollable>
         <ParchmentPage style={{ padding: '12px' }}>

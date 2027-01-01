@@ -33,10 +33,10 @@
 
   .Button[style*='background-color'],
   .ProgressBar {
-    border-color: var(--pm-edge) !important;
+    border-color: var(--p-edge) !important;
     box-shadow:
-      inset 1px 1px 2px var(--pm-groove-dark),
-      1px 1px 0 var(--pm-groove-light) !important;
+      inset 1px 1px 2px var(--p-groove-dark),
+      1px 1px 0 var(--p-groove-light) !important;
   }
 
   .Input,
@@ -44,13 +44,13 @@
   .ProseMirror {
     outline: none !important;
     box-shadow:
-      inset 1px 1px 3px var(--pm-groove-dark),
-      1px 1px 0 var(--pm-groove-light) !important;
+      inset 1px 1px 3px var(--p-groove-dark),
+      1px 1px 0 var(--p-groove-light) !important;
 
-    border: 1px solid var(--pm-edge) !important;
+    border: 1px solid var(--p-edge) !important;
 
     &:focus-within {
-      border-color: var(--pm-link) !important;
+      border-color: var(--p-link) !important;
     }
   }
 }

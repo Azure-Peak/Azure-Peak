@@ -1,9 +1,9 @@
-@use './PreferencesMenu/Mixins' as *;
+@use '../themes/parchment_mixins' as *;
 
 @mixin main-choice {
-  outline: 1px solid var(--pm-link);
+  outline: 1px solid var(--p-link);
   outline-offset: 1px;
-  color: var(--pm-link) !important;
+  color: var(--p-link) !important;
 }
 
 .Prompt {
@@ -77,7 +77,7 @@
 
   .Input,
   .TextArea {
-    background: var(--pm-sheet) !important;
+    background: var(--p-sheet) !important;
   }
 
   &__Search {
@@ -93,7 +93,7 @@
     }
 
     .NumberInput {
-      background: var(--pm-sheet);
+      background: var(--p-sheet);
     }
   }
 
@@ -130,9 +130,9 @@
 }
 
 .Window.Prompt__Window .Window__rest {
-  background: var(--pm-face-bottom) !important;
+  background: var(--p-face-bottom) !important;
 }
 
 .Prompt__Window .AlertModal__LoaderProgress {
-  background-color: var(--pm-link);
+  background-color: var(--p-link);
 }

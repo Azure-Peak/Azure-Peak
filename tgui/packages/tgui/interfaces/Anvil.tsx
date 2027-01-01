@@ -37,7 +37,7 @@ export const Anvil = () => {
 
   if (!data.hingot_type) {
     return (
-      <Window width={400} height={400} theme="parchment">
+      <Window width={400} height={400}>
         <Window.Content>
           <LonelyAnvil />
         </Window.Content>
@@ -46,7 +46,7 @@ export const Anvil = () => {
   }
 
   return (
-    <Window width={640} height={540} theme="parchment">
+    <Window width={640} height={540}>
       <Window.Content>
         <RecipeDisplay />
       </Window.Content>
@@ -74,55 +74,57 @@ export const LonelyAnvil = () => {
   );
 };
 
-const AnvilRecipe = memo((props: {
-  recipe: Recipe;
-  pin?: string;
-  act: ActFn;
-  cyclePin: (path: string) => void;
-}) => {
-  const { recipe, pin, act, cyclePin } = props;
-  return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '8px',
-        padding: '3px 12px',
-      }}
-    >
-      <button
-        type="button"
-        style={glyphButtonStyle(pin ? SEAL_AMBER : INK_FAINT)}
-        title={pinTitle(pin)}
-        onClick={() => cyclePin(recipe.path)}
-      >
-        {pinGlyph(pin)}
-      </button>
-      <button
-        type="button"
-        className="toc-link"
+const AnvilRecipe = memo(
+  (props: {
+    recipe: Recipe;
+    pin?: string;
+    act: ActFn;
+    cyclePin: (path: string) => void;
+  }) => {
+    const { recipe, pin, act, cyclePin } = props;
+    return (
+      <div
         style={{
-          flex: 1,
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
-          textAlign: 'left',
-          background: 'transparent',
-          border: 'none',
-          fontFamily: SERIF,
-          fontSize: FONT_BODY,
-          color: INK,
-          cursor: 'pointer',
-          padding: '2px 0',
+          padding: '3px 12px',
         }}
-        onClick={() => act('choose_recipe', { ref: recipe.ref })}
       >
-        <Box className={recipe.icon} inline />
-        {recipe.name}
-      </button>
-    </div>
-  );
-});
+        <button
+          type="button"
+          style={glyphButtonStyle(pin ? SEAL_AMBER : INK_FAINT)}
+          title={pinTitle(pin)}
+          onClick={() => cyclePin(recipe.path)}
+        >
+          {pinGlyph(pin)}
+        </button>
+        <button
+          type="button"
+          className="toc-link"
+          style={{
+            flex: 1,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            textAlign: 'left',
+            background: 'transparent',
+            border: 'none',
+            fontFamily: SERIF,
+            fontSize: FONT_BODY,
+            color: INK,
+            cursor: 'pointer',
+            padding: '2px 0',
+          }}
+          onClick={() => act('choose_recipe', { ref: recipe.ref })}
+        >
+          <Box className={recipe.icon} inline />
+          {recipe.name}
+        </button>
+      </div>
+    );
+  },
+);
 
 export const RecipeDisplay = () => {
   const { act, data } = useBackend<Data>();

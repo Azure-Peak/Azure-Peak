@@ -2,6 +2,7 @@ import { type CSSProperties, useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { formatMammon } from './common/format';
 import {
   ParchmentPage,
   rulerStyle,
@@ -17,7 +18,6 @@ import { PatronageTab } from './MeisterPanel/PatronageTab';
 import { PersonalTab } from './MeisterPanel/PersonalTab';
 import { PollLevyTab } from './MeisterPanel/PollLevyTab';
 import type { Data, TabKey } from './MeisterPanel/types';
-import { formatMammon } from './common/format';
 
 const pageTabStyle = (active: boolean): CSSProperties => ({
   ...tabStyle(active),
@@ -37,7 +37,7 @@ export const MeisterPanel = () => {
   );
 
   return (
-    <Window title="The Meister" width={620} height={680} theme="parchment">
+    <Window title="The Meister" width={620} height={680}>
       <Window.Content scrollable>
         <ParchmentPage style={{ padding: '18px 20px 14px' }}>
           <div style={subtitleStyle}>

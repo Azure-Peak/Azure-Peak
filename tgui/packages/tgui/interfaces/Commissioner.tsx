@@ -34,7 +34,7 @@ export const Commissioner = () => {
   if (activeTab === 'config' && !isGuildmaster) activeTab = 'browse';
 
   return (
-    <Window width={880} height={720} theme="parchment" title="The Commissioner">
+    <Window width={880} height={720} title="The Commissioner">
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>

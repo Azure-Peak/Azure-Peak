@@ -47,7 +47,7 @@
       margin-left: 0;
       padding: 1px 1px 3px;
       border-radius: 3px;
-      background: var(--pm-panel) !important;
+      background: var(--p-panel) !important;
 
       .Section__title {
         @include plate;
@@ -63,7 +63,7 @@
       }
 
       .Section__titleText {
-        text-shadow: var(--pm-engraved);
+        text-shadow: var(--p-engraved);
       }
 
       .Section__content {
@@ -89,7 +89,7 @@
       .PreferencesMenu__Row:nth-child(even of .PreferencesMenu__Row),
       .PreferencesMenu__Class__Entry:nth-child(even),
       .PreferencesMenu__Markings__Item:nth-child(even) {
-        background: var(--pm-stripe);
+        background: var(--p-stripe);
       }
     }
   }

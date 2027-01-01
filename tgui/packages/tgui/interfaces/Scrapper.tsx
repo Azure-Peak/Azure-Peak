@@ -176,12 +176,7 @@ export const Scrapper = () => {
   const { act, data } = useBackend<Data>();
   const isKeyholder = !!data.is_keyholder;
   return (
-    <Window
-      title="The Scrapper"
-      width={isKeyholder ? 780 : 480}
-      height={620}
-      theme="parchment"
-    >
+    <Window title="The Scrapper" width={isKeyholder ? 780 : 480} height={620}>
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>

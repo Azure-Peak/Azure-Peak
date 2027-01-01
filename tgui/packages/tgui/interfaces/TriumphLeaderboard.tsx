@@ -39,12 +39,7 @@ export const TriumphLeaderboard = () => {
   ];
 
   return (
-    <Window
-      title="Champions of Azure"
-      theme="parchment"
-      width={320}
-      height={760}
-    >
+    <Window title="Champions of Azure" width={320} height={760}>
       <Window.Content>
         <ParchmentPage style={{ height: '100%', padding: '10px' }}>
           <div

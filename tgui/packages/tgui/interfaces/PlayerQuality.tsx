@@ -49,7 +49,7 @@ export const PlayerQuality = () => {
   );
 
   return (
-    <Window title="Player Quality" theme="parchment" width={480} height={520}>
+    <Window title="Player Quality" width={480} height={520}>
       <Window.Content>
         <ParchmentPage className="PlayerQuality" style={{ padding: '10px' }}>
           <div className="Parchment__Sheet Parchment__Card">

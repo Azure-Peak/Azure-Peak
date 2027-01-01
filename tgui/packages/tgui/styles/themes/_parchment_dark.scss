@@ -16,6 +16,23 @@
   .theme-#{$name}:root {
     --p-tint-min: 0.78;
     --p-tint-max: 0.78;
+    --p-figure: #{$trim};
+    --p-row-text: #{map.get($colors, 'row-text')};
+    --p-link: #{$link};
+    --p-link-hover: #{$link-hover};
+    --p-warning: #ebb658;
+    --p-panel: #{map.get($colors, 'panel')};
+    --p-page: #{map.get($colors, 'page')};
+    --p-face-top: #{map.get($colors, 'face-top')};
+    --p-face-bottom: #{map.get($colors, 'face-bottom')};
+    --p-pressed: #{map.get($colors, 'pressed')};
+    --p-edge: #{map.get($colors, 'edge')};
+    --p-groove-light: #{rgba($light, 0.24)};
+    --p-stripe: #{rgba($light, 0.055)};
+    --p-sheet-stripe: #{rgba($light, 0.075)};
+    --p-markup-filter: contrast(0.7) brightness(1.7);
+
+    @content;
 
     @include parchment-skin(
       (
@@ -43,7 +60,6 @@
         'badge-text': map.get($colors, 'titlebar'),
         'section': rgba($raised, 0.6),
         'section-shadow': inset 0 0 24px rgba(0, 0, 0, 0.25),
-        'titlebar-shadow': 0 2px 8px rgba(0, 0, 0, 0.5),
         'accent': rgba($light, 0.28),
         'accent-bright': rgba($trim, 0.6),
         'border': rgba($light, 0.28),
@@ -63,9 +79,7 @@
         'disabled': map.get($colors, 'disabled'),
         'scrollbar-thumb': rgba($light, 0.4),
         'glow': rgba($light, 0.12),
-        'close': rgba($trim, 0.55),
         'close-hover': rgba(245, 163, 156, 0.95),
-        'close-hover-bg': rgba(170, 70, 70, 0.25),
         'link': $link,
         'link-visited': $link,
         'link-hover': $link-hover,
@@ -86,9 +100,5 @@
           0 0 5px rgba($trim, 0.45);
       }
     }
-  }
-
-  .theme-#{$name} .PreferencesMenu__InfoBar span[style*='color'] {
-    filter: contrast(0.7) brightness(1.7);
   }
 }

@@ -33,7 +33,7 @@ export const SequesteredOverlay = (props: {
           padding: '8px 24px',
           fontSize: '32px',
           fontWeight: 'bold',
-          background: 'var(--pm-sheet)',
+          background: 'var(--p-sheet)',
           textAlign: 'center',
           pointerEvents: 'none',
           boxShadow: '0 0 0 2px rgba(139,32,32,0.3)',

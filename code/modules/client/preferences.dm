@@ -238,7 +238,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 /datum/preferences/New(client/C)
 	parent = C
 	migrant = new /datum/migrant_pref(src)
-	familiar_prefs = new /datum/familiar_prefs(src)
+	familiar_prefs = new /datum/familiar_prefs()
 
 	if(istype(C))
 		if(!IsGuestKey(C.key) || C.testing_bypass(TESTING_BYPASS_GUEST_SAVES))

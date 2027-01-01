@@ -10,7 +10,7 @@ import type {
 export const DEFAULT_TAB = 'Round Info';
 export const DEBUG_TAB = 'Debug Stat Panel';
 
-export type StatState = {
+type StatState = {
   permanentTabs: string[];
   verbTabs: string[];
   currentTab: string;
@@ -25,7 +25,6 @@ export type StatState = {
   turfName: string;
   turf: TurfEntry[];
   hrefToken: string | null;
-  splitAdminTabs: boolean;
   tabsStyle: TabsStyle;
 };
 
@@ -47,7 +46,6 @@ function createInitialState(): StatState {
     turfName: '',
     turf: [],
     hrefToken: null,
-    splitAdminTabs: false,
     tabsStyle: null,
   };
 }

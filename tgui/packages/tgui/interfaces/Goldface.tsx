@@ -61,12 +61,7 @@ export const Goldface = () => {
 
   if (!isCommand) {
     return (
-      <Window
-        title={machineTitle(config.title)}
-        width={880}
-        height={800}
-        theme="parchment"
-      >
+      <Window title={machineTitle(config.title)} width={880} height={800}>
         <Window.Content scrollable>
           <div className="Parchment__Page" style={shellStyle}>
             <div
@@ -110,12 +105,7 @@ export const Goldface = () => {
   }
 
   return (
-    <Window
-      title={machineTitle(config.title)}
-      width={880}
-      height={800}
-      theme="parchment"
-    >
+    <Window title={machineTitle(config.title)} width={880} height={800}>
       <Window.Content scrollable>
         <div className="Parchment__Page" style={shellStyle}>
           <div style={{ position: 'relative' }}>

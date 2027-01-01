@@ -595,12 +595,7 @@ export const CharacterPanel = () => {
   const [tab, setTab] = useState<TabKey>('build');
 
   return (
-    <Window
-      title={`Character: ${data.name}`}
-      theme="parchment"
-      width={620}
-      height={640}
-    >
+    <Window title={`Character: ${data.name}`} width={620} height={640}>
       <Window.Content scrollable>
         <HeaderLine data={data} onRefresh={() => act('refresh')} />
         <Tabs mb={1}>

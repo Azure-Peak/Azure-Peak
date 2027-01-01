@@ -264,7 +264,7 @@ export const ChessBoard = () => {
   useEffect(() => setPicker(false), [data.mode, data.variant]);
 
   return (
-    <Window width={800} height={650} title="Chessboard" theme="parchment">
+    <Window width={800} height={650} title="Chessboard">
       <Window.Content>
         <div
           style={{
@@ -350,7 +350,7 @@ const SeatBar = (props: { side: Side }) => {
         height: '40px',
         padding: '0 6px 0 8px',
         background: active ? 'var(--p-tab-pressed)' : undefined,
-        borderLeft: `4px solid ${active ? 'var(--pm-link)' : 'var(--pm-edge)'}`,
+        borderLeft: `4px solid ${active ? 'var(--p-link)' : 'var(--p-edge)'}`,
       }}
     >
       <span

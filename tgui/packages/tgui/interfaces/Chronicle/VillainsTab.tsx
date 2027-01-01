@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { INK_SOFT, tintedInk } from '../common/parchment';
-import { NAME_COLOR, panelStyle, PersonEntry } from './PersonEntry';
+import { NAME_COLOR, PersonEntry, panelStyle } from './PersonEntry';
 import { CenteredEmpty, TabHeading } from './shared';
 import type { VillainsSnapshot } from './types';
 
@@ -70,10 +70,7 @@ export const VillainsTab = (props: { villains: VillainsSnapshot }) => {
           border="var(--p-seal-amber)"
         >
           {false_rumours.map((rumour, index) => (
-            <div
-              key={index}
-              style={{ color: INK_SOFT, fontStyle: 'italic' }}
-            >
+            <div key={index} style={{ color: INK_SOFT, fontStyle: 'italic' }}>
               The rumours about {rumour} were false.
             </div>
           ))}

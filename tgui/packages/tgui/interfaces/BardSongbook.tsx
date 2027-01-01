@@ -39,7 +39,7 @@ export const BardSongbook = () => {
   } = data;
 
   return (
-    <Window theme="parchment" width={400} height={560} title="Songbook">
+    <Window width={400} height={560} title="Songbook">
       <Window.Content scrollable>
         <div className="Parchment__Page" style={{ minHeight: '100%' }}>
           {rhythms.length > 0 && (

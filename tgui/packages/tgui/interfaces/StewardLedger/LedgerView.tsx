@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Input } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
+import { formatMammon } from '../common/format';
 import {
   denseRowStyle,
   ellipsisCellStyle,
@@ -25,7 +26,6 @@ import {
   TrialBalancePanel,
 } from './LedgerReports';
 import type { Data, LedgerEntry, LedgerView as LedgerViewName } from './types';
-import { formatMammon } from '../common/format';
 
 const VIEWS: { id: LedgerViewName; label: string }[] = [
   { id: 'journal', label: 'Journal' },

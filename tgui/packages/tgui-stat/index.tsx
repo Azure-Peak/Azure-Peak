@@ -4,7 +4,7 @@ import './styles/main.css';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
-import { announceTab, requestVerbs } from './actions';
+import { requestVerbs } from './actions';
 import { dispatch } from './dispatch';
 import { setupFocus } from './focus';
 import { setFontSize, setTabsStyle, setTheme } from './handlers';
@@ -32,7 +32,6 @@ function setupApp(): void {
     root.render(<App />);
   });
 
-  announceTab(DEFAULT_TAB);
   Byond.sendMessage('Set-Tab', { tab: DEFAULT_TAB });
   Byond.winset(Byond.windowId, { 'is-visible': true });
   Byond.subscribe(dispatch);

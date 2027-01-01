@@ -19,5 +19,16 @@
     'trim': #d9ac4c,
     'field': #0f0a04,
     'disabled': #7d6d4c,
+    'row-text': #dccb9e,
+    'panel': #130d06,
+    'page': #21180c,
+    'face-top': #5a4322,
+    'face-bottom': #3b2b15,
+    'pressed': #75581f,
+    'edge': #0a0602,
   )
-);
+) {
+  --p-marginalia: url('~tgui/assets/parchment/art_salamander.png');
+  --p-art-dragons: url('~tgui/assets/parchment/art_salamander.png');
+  --p-art-cockatrice: url('~tgui/assets/parchment/art_phoenix.png');
+}

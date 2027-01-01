@@ -545,7 +545,7 @@ export const ClassPreview = () => {
   }
 
   return (
-    <Window title={title} width={820} height={660} theme="parchment">
+    <Window title={title} width={820} height={660}>
       <Window.Content>
         <div
           style={{

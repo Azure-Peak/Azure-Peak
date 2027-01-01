@@ -1,42 +1,4 @@
-@use 'sass:color';
-@use 'sass:map';
-
-@mixin face {
-  background:
-    var(--pm-grain), linear-gradient(var(--pm-face-top), var(--pm-face-bottom)) !important;
-}
-
-@mixin raised {
-  @include face;
-  border-color: var(--pm-edge) !important;
-  box-shadow: var(--pm-raised) !important;
-  text-shadow: var(--pm-raised-text);
-}
-
-@mixin sunken {
-  box-shadow:
-    inset 1px 1px 3px var(--pm-groove-dark),
-    inset 0 0 0 1px var(--pm-groove-dark),
-    1px 1px 0 var(--pm-groove-light) !important;
-}
-
-@mixin pressed {
-  border-color: var(--pm-edge) !important;
-  background: var(--pm-grain) var(--pm-pressed) !important;
-  box-shadow: inset 1px 1px 3px var(--pm-groove-dark) !important;
-}
-
-@mixin plate {
-  @include face;
-  box-shadow:
-    inset 0 1px 0 var(--pm-groove-light),
-    0 1px 0 var(--pm-edge) !important;
-}
-
-@mixin groove {
-  border-bottom: 1px solid var(--pm-groove-dark);
-  box-shadow: 0 1px 0 var(--pm-groove-light);
-}
+@forward '../../themes/parchment_mixins';
 
 @mixin colored-section($color) {
   color: var(#{$color});
@@ -69,45 +31,4 @@
       transparent
     );
   }
-}
-
-// Theme colors for the UI
-@mixin cs-colors($colors) {
-  --color-virtue: #{map.get($colors, 'virtue')};
-  --color-virtue-light: #{color.adjust(
-      map.get($colors, 'virtue'),
-      $lightness: 10%
-    )};
-  --color-virtue-dark: #{color.adjust(
-      map.get($colors, 'virtue'),
-      $lightness: -10%
-    )};
-
-  --color-vice: #{map.get($colors, 'vice')};
-  --color-vice-light: #{color.adjust(map.get($colors, 'vice'), $lightness: 10%)};
-  --color-vice-dark: #{color.adjust(map.get($colors, 'vice'), $lightness: -10%)};
-
-  --color-faith: #{map.get($colors, faith)};
-  --color-faith-light: #{color.adjust(map.get($colors, faith), $lightness: 10%)};
-  --color-faith-dark: #{color.adjust(map.get($colors, faith), $lightness: -10%)};
-
-  --color-faith-ascendent: #{map.get($colors, faith-ascendent)};
-  --color-faith-ascendent-light: #{color.adjust(
-      map.get($colors, faith-ascendent),
-      $lightness: 10%
-    )};
-  --color-faith-ascendent-dark: #{color.adjust(
-      map.get($colors, faith-ascendent),
-      $lightness: -10%
-    )};
-
-  --color-faith-geneism: #{map.get($colors, faith-geneism)};
-  --color-faith-geneism-light: #{color.adjust(
-      map.get($colors, faith-geneism),
-      $lightness: 20%
-    )};
-  --color-faith-geneism-dark: #{color.adjust(
-      map.get($colors, faith-geneism),
-      $lightness: -10%
-    )};
 }

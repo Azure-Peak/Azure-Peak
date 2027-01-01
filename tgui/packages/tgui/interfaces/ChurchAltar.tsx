@@ -17,10 +17,10 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  tabBarStyle,
-  tabStyle,
   TITLE,
   TITLE_FONT,
+  tabBarStyle,
+  tabStyle,
 } from './common/parchment';
 
 type Data = {
@@ -113,7 +113,7 @@ const twoColumnStyle: CSSProperties = {
 };
 
 const raisedTileStyle: CSSProperties = {
-  background: 'linear-gradient(var(--pm-face-top), var(--pm-face-bottom))',
+  background: 'linear-gradient(var(--p-face-top), var(--p-face-bottom))',
   boxShadow: 'var(--p-button-raised)',
   border: '1px solid var(--p-button-edge)',
   borderRadius: '2px',
@@ -126,7 +126,7 @@ export const ChurchAltar = () => {
   const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
 
   return (
-    <Window width={700} height={560} theme="parchment" title="The Church Altar">
+    <Window width={700} height={560} title="The Church Altar">
       <Window.Content scrollable>
         <ParchmentPage>
           <div

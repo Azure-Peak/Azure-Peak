@@ -358,7 +358,7 @@ export class Changelog extends Component {
         ));
 
     return (
-      <Window title="Changelog" width={675} height={650} theme="parchment">
+      <Window title="Changelog" width={675} height={650}>
         <Window.Content scrollable>
           <ParchmentPage className="Changelog" style={{ padding: '10px' }}>
             {header}

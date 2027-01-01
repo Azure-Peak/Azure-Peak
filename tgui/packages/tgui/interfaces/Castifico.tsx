@@ -34,7 +34,7 @@ export const Castifico = () => {
   const canActivate = !!data.can_activate;
 
   return (
-    <Window title="Castifico" width={530} height={500} theme="parchment">
+    <Window title="Castifico" width={530} height={500}>
       <Window.Content scrollable>
         <ParchmentPage style={{ padding: '12px' }}>
           <div style={subtitleStyle}>

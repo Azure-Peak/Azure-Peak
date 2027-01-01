@@ -34,7 +34,9 @@ const MIN_CROP = 16;
 
 const cropToContent = (source: OffscreenCanvas, imageSize: number) => {
   const { width, height } = source;
-  const pixels = source.getContext('2d')!.getImageData(0, 0, width, height).data;
+  const pixels = source
+    .getContext('2d')!
+    .getImageData(0, 0, width, height).data;
   let left = width;
   let top = height;
   let right = -1;
@@ -79,8 +81,14 @@ const cropToContent = (source: OffscreenCanvas, imageSize: number) => {
 
 self.onmessage = async (e: MessageEvent<RenderRequest>) => {
   const { id, imageSize, iconRef, iconStates, offsetX, crop } = e.data;
-  if(id === undefined || imageSize === undefined || iconRef === undefined || iconStates === undefined || offsetX === undefined) {
-   console.log("got weird data packet:", e.data);
+  if (
+    id === undefined ||
+    imageSize === undefined ||
+    iconRef === undefined ||
+    iconStates === undefined ||
+    offsetX === undefined
+  ) {
+    console.log('got weird data packet:', e.data);
     return;
   }
   let canvas = new OffscreenCanvas(imageSize, imageSize);

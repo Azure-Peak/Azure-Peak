@@ -188,7 +188,7 @@ const FactionSection = (props: { constantData: ConstantData }) => {
           {faction.description}
         </Box>
       ) : null}
-      <Box className="PreferencesMenu__Politics__Facts">
+      <Box>
         {faction.members ? (
           <DetailFact label="Members">{faction.members}</DetailFact>
         ) : null}
@@ -302,7 +302,7 @@ const EstateSection = (props: { constantData: ConstantData }) => {
         </Box>
       ) : found ? (
         <>
-          <Box className="PreferencesMenu__Politics__Facts">
+          <Box>
             {found.region.parcels.length ? (
               <DetailFact label="Parcels">
                 {found.region.parcels.join(', ')}

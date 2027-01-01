@@ -261,7 +261,7 @@ export const DungeonDebugPanel = () => {
   const { dungeons } = data;
 
   return (
-    <Window width={1120} height={520} theme="parchment">
+    <Window width={1120} height={520}>
       <Window.Content scrollable>
         <Box p={1}>
           <DungeonTable

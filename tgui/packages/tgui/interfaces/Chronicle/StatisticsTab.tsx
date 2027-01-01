@@ -111,9 +111,7 @@ const Leaderboard = (props: { entries: FeaturedEntry[] }) => (
   <div>
     {props.entries.map((entry, index) => (
       <div key={entry.name} style={{ ...rowStyle, alignItems: 'baseline' }}>
-        <span style={{ color: INK_FAINT, width: '20px' }}>
-          {index + 1}.
-        </span>
+        <span style={{ color: INK_FAINT, width: '20px' }}>{index + 1}.</span>
         <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
           {entry.name}
         </span>
@@ -228,7 +226,9 @@ export const StatisticsTab = (props: { statistics: StatisticsSnapshot }) => {
         <div>
           <TabHeading color="#bd1717">Census</TabHeading>
           <div style={{ marginBottom: '4px' }}>
-            <span style={{ color: tintedInk('#8f1dc0') }}>Ruler&apos;s Patron:</span>{' '}
+            <span style={{ color: tintedInk('#8f1dc0') }}>
+              Ruler&apos;s Patron:
+            </span>{' '}
             {census.ruler_patron}
           </div>
           <div style={pairStyle}>

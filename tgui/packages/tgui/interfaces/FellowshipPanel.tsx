@@ -54,7 +54,7 @@ const secondsLeft = (expires_at: number, server_time: number) =>
 export const FellowshipPanel = () => {
   const { data } = useBackend<FellowshipData>();
   return (
-    <Window theme="parchment" title="Fellowship" width={520} height={560}>
+    <Window title="Fellowship" width={520} height={560}>
       <Window.Content>
         {data.in_fellowship ? <FellowshipView /> : <NoFellowshipView />}
       </Window.Content>

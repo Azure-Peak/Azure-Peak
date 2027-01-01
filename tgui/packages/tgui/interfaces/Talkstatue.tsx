@@ -432,12 +432,7 @@ export const Talkstatue = () => {
   const [tab, setTab] = useState<Tab>('mercs');
   const activeTab: Tab = tab === 'wretches' && !wretchVisible ? 'mercs' : tab;
   return (
-    <Window
-      title="The Talking Statue"
-      width={620}
-      height={680}
-      theme="parchment"
-    >
+    <Window title="The Talking Statue" width={620} height={680}>
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>

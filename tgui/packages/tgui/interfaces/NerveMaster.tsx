@@ -18,7 +18,7 @@ export const NerveMaster = () => {
   const net = data.expected_rural_revenue - data.expected_wage_outlay;
 
   return (
-    <Window title="Nerve Master" width={860} height={640} theme="parchment">
+    <Window title="Nerve Master" width={860} height={640}>
       <Window.Content scrollable>
         <ParchmentPage style={{ padding: '12px 20px 16px 20px' }}>
           <StewardHeader current="front">

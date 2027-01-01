@@ -236,12 +236,7 @@ export const CityAssembly = () => {
   const hasAlderman = !!data.current_alderman;
 
   return (
-    <Window
-      title="The City Assembly"
-      width={780}
-      height={740}
-      theme="parchment"
-    >
+    <Window title="The City Assembly" width={780} height={740}>
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { resolveAsset } from 'tgui/assets';
 import { useBackend } from 'tgui/backend';
+import { SKINS } from 'tgui/layouts/skins';
 import { logger } from 'tgui/logging';
 import { fetchRetry } from 'tgui-core/http';
 
@@ -23,19 +24,6 @@ const PRESS_FILES: Record<string, string[]> = {
   leather: ['menu_leather_1.ogg', 'menu_leather_2.ogg'],
   book: ['menu_book.ogg'],
   paper: ['menu_paper.ogg'],
-};
-
-const SKIN_TO_SET: Record<string, string> = {
-  classic_black: 'book',
-  leatherbound: 'leather',
-  parchment: 'book',
-  vellum: 'paper',
-  azurite: 'stone',
-  azure_green: 'book',
-  azure_purple: 'leather',
-  azure_gilbranze: 'stone',
-  azure_psydonic: 'stone',
-  azure_lingyue: 'paper',
 };
 
 const CUE_GAIN: Record<Cue, number> = {
@@ -111,9 +99,7 @@ class MenuSoundPlayer {
 
     const rapidClickGain = this.rapidClickGain();
     const files =
-      cue === 'press'
-        ? (PRESS_FILES[set] ?? PRESS_FILES.book)
-        : CUE_FILES[cue];
+      cue === 'press' ? (PRESS_FILES[set] ?? PRESS_FILES.book) : CUE_FILES[cue];
     const fresh = files.filter((file) => file !== this.lastFile[cue]);
     const pool = fresh.length ? fresh : files;
     const file = pool[Math.floor(Math.random() * pool.length)];
@@ -154,7 +140,7 @@ export const useClickSounds = () => {
   const volume = sounds?.volume ?? 0;
   const set =
     sounds?.set === 'match'
-      ? (SKIN_TO_SET[skin ?? ''] ?? 'book')
+      ? (SKINS[skin ?? '']?.sounds ?? 'book')
       : (sounds?.set ?? 'book');
 
   const player = useRef<MenuSoundPlayer | null>(null);

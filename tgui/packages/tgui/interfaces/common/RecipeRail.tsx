@@ -1,9 +1,4 @@
-import {
-  type CSSProperties,
-  type ReactNode,
-  useEffect,
-  useRef,
-} from 'react';
+import { type CSSProperties, type ReactNode, useEffect, useRef } from 'react';
 import { classes } from 'tgui-core/react';
 
 import {

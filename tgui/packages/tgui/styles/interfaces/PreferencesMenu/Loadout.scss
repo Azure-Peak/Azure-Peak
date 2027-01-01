@@ -7,7 +7,7 @@
     grid-template-columns: 136px minmax(0, 1fr) 232px;
     gap: 8px;
     height: 100%;
-    color: var(--pm-row-text);
+    color: var(--p-row-text);
 
     &__Header {
       @include sunken;
@@ -17,7 +17,7 @@
       gap: 20px;
       padding: 4px 7px;
       border-radius: 3px;
-      background: var(--pm-panel);
+      background: var(--p-panel);
       font-synthesis-weight: auto;
 
       .Button {
@@ -37,7 +37,7 @@
       overflow: hidden auto;
       padding: 1px 6px;
       border-radius: 3px;
-      background: var(--pm-page);
+      background: var(--p-page);
 
       .PreferencesMenu__Nav {
         display: flex;
@@ -47,7 +47,7 @@
         white-space: nowrap;
 
         &:nth-child(even) {
-          background: var(--pm-stripe);
+          background: var(--p-stripe);
         }
 
         b {
@@ -64,7 +64,7 @@
       min-height: 0;
       padding: 1px;
       border-radius: 3px;
-      background: var(--pm-page);
+      background: var(--p-page);
     }
 
     &__Search,
@@ -128,11 +128,11 @@
       cursor: var(--cursor-pointer);
 
       &:nth-of-type(even) {
-        background: var(--pm-stripe);
+        background: var(--p-stripe);
       }
 
       &:hover .PreferencesMenu__Loadout__Name {
-        color: var(--pm-link-hover);
+        color: var(--p-link-hover);
         text-decoration: underline;
       }
 
@@ -148,13 +148,13 @@
       }
 
       &--picked {
-        background: var(--pm-grain) var(--pm-pressed) !important;
+        background: var(--p-grain) var(--p-pressed) !important;
         box-shadow:
-          inset 4px 0 0 var(--pm-link),
-          inset 0 1px 3px var(--pm-groove-dark);
+          inset 4px 0 0 var(--p-link),
+          inset 0 1px 3px var(--p-groove-dark);
 
         .PreferencesMenu__Loadout__Name {
-          color: var(--pm-link-hover);
+          color: var(--p-link-hover);
         }
       }
     }
@@ -207,7 +207,7 @@
       padding: 0 8px 0 10px;
 
       &:nth-child(even) {
-        background: var(--pm-stripe);
+        background: var(--p-stripe);
       }
 
       i {
@@ -302,7 +302,7 @@
       padding: 0 3px 0 10px;
 
       &:nth-child(even) {
-        background: var(--pm-stripe);
+        background: var(--p-stripe);
       }
 
       > button {
@@ -322,19 +322,19 @@
         cursor: var(--cursor-pointer);
 
         &:hover {
-          color: var(--pm-link-hover);
+          color: var(--p-link-hover);
           text-decoration: underline;
         }
       }
 
       &--selected {
-        background: var(--pm-grain) var(--pm-pressed) !important;
+        background: var(--p-grain) var(--p-pressed) !important;
         box-shadow:
-          inset 4px 0 0 var(--pm-link),
-          inset 0 1px 3px var(--pm-groove-dark);
+          inset 4px 0 0 var(--p-link),
+          inset 0 1px 3px var(--p-groove-dark);
 
         > button {
-          color: var(--pm-link-hover);
+          color: var(--p-link-hover);
         }
       }
 
@@ -361,12 +361,12 @@
       height: 16px;
       margin: 0;
       padding: 0;
-      border: 1px solid var(--pm-edge);
+      border: 1px solid var(--p-edge);
       cursor: var(--cursor-pointer);
 
       &:hover,
       &--selected {
-        outline: 2px solid var(--pm-link);
+        outline: 2px solid var(--p-link);
         outline-offset: 0;
       }
     }

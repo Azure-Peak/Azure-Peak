@@ -1,0 +1,36 @@
+@mixin face {
+  background:
+    var(--p-grain), linear-gradient(var(--p-face-top), var(--p-face-bottom)) !important;
+}
+
+@mixin raised {
+  @include face;
+  border-color: var(--p-edge) !important;
+  box-shadow: var(--p-raised) !important;
+  text-shadow: var(--p-raised-text);
+}
+
+@mixin sunken {
+  box-shadow:
+    inset 1px 1px 3px var(--p-groove-dark),
+    inset 0 0 0 1px var(--p-groove-dark),
+    1px 1px 0 var(--p-groove-light) !important;
+}
+
+@mixin pressed {
+  border-color: var(--p-edge) !important;
+  background: var(--p-grain) var(--p-pressed) !important;
+  box-shadow: inset 1px 1px 3px var(--p-groove-dark) !important;
+}
+
+@mixin plate {
+  @include face;
+  box-shadow:
+    inset 0 1px 0 var(--p-groove-light),
+    0 1px 0 var(--p-edge) !important;
+}
+
+@mixin groove {
+  border-bottom: 1px solid var(--p-groove-dark);
+  box-shadow: 0 1px 0 var(--p-groove-light);
+}

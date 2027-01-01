@@ -100,7 +100,7 @@ const DemandGroupDivider = (props: { label: string }) => (
       margin: '6px 0 2px',
     }}
   >
-    <div style={{ flex: 1, borderTop: '1px solid var(--pm-edge)' }} />
+    <div style={{ flex: 1, borderTop: '1px solid var(--p-edge)' }} />
     <span
       style={{
         color: SEAL_AMBER,
@@ -112,7 +112,7 @@ const DemandGroupDivider = (props: { label: string }) => (
     >
       {props.label}
     </span>
-    <div style={{ flex: 1, borderTop: '1px solid var(--pm-edge)' }} />
+    <div style={{ flex: 1, borderTop: '1px solid var(--p-edge)' }} />
   </div>
 );
 

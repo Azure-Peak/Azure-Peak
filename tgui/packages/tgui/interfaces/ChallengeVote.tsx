@@ -34,12 +34,7 @@ export const ChallengeVote = () => {
   ];
 
   return (
-    <Window
-      title="Greater Challenge (PVP)"
-      width={480}
-      height={400}
-      theme="parchment"
-    >
+    <Window title="Greater Challenge (PVP)" width={480} height={400}>
       <Window.Content scrollable>
         <div style={pageStyle}>
           <div style={titleStyle}>

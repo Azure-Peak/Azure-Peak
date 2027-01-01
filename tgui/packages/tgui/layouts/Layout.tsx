@@ -11,6 +11,8 @@ import { addScrollableNode, removeScrollableNode } from 'tgui-core/events';
 import { classes } from 'tgui-core/react';
 import { computeBoxClassName, computeBoxProps } from 'tgui-core/ui';
 
+import { SKINS } from './skins';
+
 type BoxProps = React.ComponentProps<typeof Box>;
 
 type Props = Partial<{
@@ -18,26 +20,14 @@ type Props = Partial<{
 }> &
   BoxProps;
 
-const SKIN_THEMES: Record<string, string> = {
-  vellum: 'parchment-vellum',
-  parchment: 'parchment',
-  leatherbound: 'parchment-leatherbound',
-  classic_black: 'parchment-classic-black',
-  azurite: 'parchment-azurite',
-  azure_green: 'parchment-oaken',
-  azure_purple: 'parchment-raneshen',
-  azure_gilbranze: 'parchment-gilbranze',
-  azure_psydonic: 'parchment-psydonic',
-  azure_lingyue: 'parchment-lingyue',
-};
 const SKIN_PREFIX = 'skin_';
 
 const resolveTheme = (theme: string, config: any) => {
   if (theme === 'parchment') {
-    return SKIN_THEMES[config?.window?.parchment_skin] ?? 'parchment';
+    return SKINS[config?.window?.parchment_skin]?.theme ?? 'parchment';
   }
   if (theme.startsWith(SKIN_PREFIX)) {
-    return SKIN_THEMES[theme.slice(SKIN_PREFIX.length)] ?? 'parchment';
+    return SKINS[theme.slice(SKIN_PREFIX.length)]?.theme ?? 'parchment';
   }
   return theme;
 };

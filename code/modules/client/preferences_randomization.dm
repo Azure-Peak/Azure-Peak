@@ -145,7 +145,7 @@
 
 	// reset familiar prefs
 	QDEL_NULL(familiar_prefs)
-	familiar_prefs = new /datum/familiar_prefs(src)
+	familiar_prefs = new /datum/familiar_prefs()
 
 	// reset gameplay stuff
 	job_subprefs = list()

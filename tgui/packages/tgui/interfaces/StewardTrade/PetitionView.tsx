@@ -152,7 +152,7 @@ const PetitionStatusStrip = (props: { data: Data }) => {
         gap: '14px',
         margin: '0 -12px 10px',
         padding: '6px 12px',
-        background: 'var(--pm-sheet-stripe)',
+        background: 'var(--p-sheet-stripe)',
         fontSize: FONT_BODY,
         color: INK,
       }}

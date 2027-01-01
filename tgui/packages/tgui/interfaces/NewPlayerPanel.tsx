@@ -5,7 +5,7 @@ import { AnimatedNumber, Box, Tooltip } from 'tgui-core/components';
 import { round } from 'tgui-core/math';
 import { type BooleanLike, classes } from 'tgui-core/react';
 import { toTitleCase } from 'tgui-core/string';
-
+import { useClickSounds } from './common/menuSounds';
 import {
   INK_SOFT,
   inkButtonStyle,
@@ -15,7 +15,6 @@ import {
   subTabStyle,
   titleStyle,
 } from './common/parchment';
-import { useClickSounds } from './common/menuSounds';
 import { TegakiAnimation } from './common/TegakiAnimation';
 
 type Data = {
@@ -65,12 +64,7 @@ export const NewPlayerPanel = () => {
   }
 
   return (
-    <Window
-      canClose={false}
-      width={400}
-      height={calculatedHeight}
-      theme="parchment"
-    >
+    <Window canClose={false} width={400} height={calculatedHeight}>
       <Window.Content>
         <ParchmentPage style={{ height: '100%', padding: '8px 14px 12px' }}>
           <WelcomeAnimation />

@@ -50,12 +50,7 @@ export const VortexRitualSelection = () => {
   };
 
   return (
-    <Window
-      theme="parchment"
-      width={850}
-      height={600}
-      title="Vortex Ritual Chamber"
-    >
+    <Window width={850} height={600} title="Vortex Ritual Chamber">
       <Window.Content>
         <Stack fill>
           <Stack.Item grow={1} basis={0}>

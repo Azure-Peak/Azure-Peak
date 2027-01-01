@@ -104,7 +104,7 @@ const GroupDivider = (props: { label: string }) => (
       margin: '10px 0 4px',
     }}
   >
-    <div style={{ flex: 1, borderTop: '1px solid var(--pm-edge)' }} />
+    <div style={{ flex: 1, borderTop: '1px solid var(--p-edge)' }} />
     <span
       style={{
         color: SEAL_AMBER,
@@ -116,7 +116,7 @@ const GroupDivider = (props: { label: string }) => (
     >
       {props.label}
     </span>
-    <div style={{ flex: 1, borderTop: '1px solid var(--pm-edge)' }} />
+    <div style={{ flex: 1, borderTop: '1px solid var(--p-edge)' }} />
   </div>
 );
 
@@ -378,12 +378,7 @@ export const ShipFulfillment = () => {
   );
 
   return (
-    <Window
-      title="Manifest of Bulk Demands"
-      width={620}
-      height={680}
-      theme="parchment"
-    >
+    <Window title="Manifest of Bulk Demands" width={620} height={680}>
       <Window.Content scrollable>
         <ParchmentPage>
           <button

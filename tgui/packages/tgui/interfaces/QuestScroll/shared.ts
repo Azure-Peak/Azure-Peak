@@ -152,8 +152,8 @@ export const divider: CSSProperties = {
 };
 
 export const marginalia: CSSProperties = {
-  background: 'var(--pm-sheet-stripe)',
-  border: '1px solid var(--pm-edge)',
+  background: 'var(--p-sheet-stripe)',
+  border: '1px solid var(--p-edge)',
   borderRadius: '3px',
   padding: '8px 12px',
   marginTop: '12px',

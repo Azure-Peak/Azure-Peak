@@ -10,8 +10,8 @@
       margin-bottom: 8px;
       padding: 4px 7px;
       border-radius: 3px;
-      background: var(--pm-panel);
-      color: var(--pm-row-text);
+      background: var(--p-panel);
+      color: var(--p-row-text);
 
       > .Button {
         margin: 0;
@@ -23,8 +23,8 @@
       align-items: center;
       gap: 10px;
       padding-right: 16px;
-      border-right: 1px solid var(--pm-groove-dark);
-      box-shadow: 1px 0 0 var(--pm-groove-light);
+      border-right: 1px solid var(--p-groove-dark);
+      box-shadow: 1px 0 0 var(--p-groove-light);
       color: var(--pm-strong);
       font-synthesis: weight;
     }
@@ -165,12 +165,12 @@
         box-sizing: border-box;
         width: 14px;
         height: 14px;
-        border: 1px solid var(--pm-row-text);
+        border: 1px solid var(--p-row-text);
         border-radius: 50%;
-        background: var(--pm-page);
+        background: var(--p-page);
         box-shadow:
-          inset 1px 2px 2px var(--pm-groove-dark),
-          0 1px 0 var(--pm-groove-light);
+          inset 1px 2px 2px var(--p-groove-dark),
+          0 1px 0 var(--p-groove-light);
       }
 
       &:hover::before,
@@ -184,14 +184,14 @@
         height: 16px;
         border: 1px solid color-mix(in srgb, var(--seal) 55%, black);
         background:
-          var(--pm-grain),
+          var(--p-grain),
           radial-gradient(
             circle at 35% 30%,
             color-mix(in srgb, var(--seal) 60%, white),
             var(--seal) 45%,
             color-mix(in srgb, var(--seal) 60%, black)
           );
-        box-shadow: 0 1px 1px var(--pm-groove-dark);
+        box-shadow: 0 1px 1px var(--p-groove-dark);
       }
 
       &--low {

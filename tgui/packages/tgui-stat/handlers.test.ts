@@ -32,7 +32,6 @@ beforeEach(() => {
 });
 
 const VERBS = {
-  panel_tabs: ['IC', 'Emotes', 'Emotes.Noises', 'Admin.Fun'],
   verblist: [
     ['IC', 'Say'],
     ['Emotes', 'Wave'],
@@ -92,17 +91,9 @@ describe('verbs', () => {
 
   it('groups by sub-category in name order', () => {
     dispatch('init_verbs', VERBS);
-    const groups = groupVerbs(getStat('verbs'), 'Emotes', false);
+    const groups = groupVerbs(getStat('verbs'), 'Emotes');
     expect(groups.base).toEqual(['Bow', 'Wave']);
     expect(groups.subs).toEqual([['Noises', ['Cough']]]);
-  });
-
-  it('splits admin categories into their own tabs when asked', () => {
-    dispatch('init_verbs', VERBS);
-    dispatch('update_split_admin_tabs', true);
-    expect(getStat('verbTabs')).toEqual(['Emotes', 'Fun', 'IC']);
-    const groups = groupVerbs(getStat('verbs'), 'Fun', true);
-    expect(groups.base).toEqual(['Smite']);
   });
 });
 

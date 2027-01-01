@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useBackend } from '../../backend';
 import { formatMammon } from '../common/format';
+import { MinutesLeft } from '../common/MinutesLeft';
 import {
   FONT_BODY,
   FONT_SMALL,
@@ -12,7 +13,6 @@ import {
   SEAL_AMBER,
   SERIF,
 } from '../common/parchment';
-import { MinutesLeft } from '../common/MinutesLeft';
 import type {
   CommissionCatalogEntry,
   CommissionOrder,

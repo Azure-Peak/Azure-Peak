@@ -17,7 +17,6 @@ import {
 } from '../../common/parchment';
 import type { NoticeboardData, TradeOrder } from '../types';
 
-
 const orderGridStyle: React.CSSProperties = {
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))',
@@ -156,7 +155,6 @@ const OrderCard = ({ order }: { order: TradeOrder }) => {
   );
 };
 
-
 const EmptyMessage = ({ text }: { text: string }) => (
   <div
     className="Parchment__Sheet"
@@ -192,8 +190,8 @@ const HelpPanel = () => (
       still be delivered to the stockpile.
     </p>
     <p style={{ margin: '0 0 6px 0' }}>
-      Orders can be delivered in parts. Each unit is paid in full, and the
-      rest stays open until the order expires.
+      Orders can be delivered in parts. Each unit is paid in full, and the rest
+      stays open until the order expires.
     </p>
     <p style={{ margin: 0 }}>
       <b>BLOCKADED</b> regions cannot be reached by trade caravans until the

@@ -29,7 +29,7 @@ export const LanguageMenu = () => {
   const { admin_mode } = data;
 
   return (
-    <Window theme="parchment" width={600}>
+    <Window width={600}>
       <Window.Content>
         <Stack fill vertical>
           <Stack.Item grow>

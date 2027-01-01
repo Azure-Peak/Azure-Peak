@@ -1,4 +1,4 @@
-export function runAfterFocus(callback: () => void): void {
+function runAfterFocus(callback: () => void): void {
   setTimeout(callback, 0);
 }
 

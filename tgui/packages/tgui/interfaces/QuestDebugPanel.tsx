@@ -88,12 +88,7 @@ export const QuestDebugPanel = () => {
   );
 
   return (
-    <Window
-      title="Quest Debug Panel"
-      theme="parchment"
-      width={980}
-      height={680}
-    >
+    <Window title="Quest Debug Panel" width={980} height={680}>
       <Window.Content scrollable>
         <Section
           title="Debug mode"

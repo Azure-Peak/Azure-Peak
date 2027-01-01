@@ -156,12 +156,7 @@ const HirerView = () => {
 export const MercContract = () => {
   const { data } = useBackend<Data>();
   return (
-    <Window
-      title="Mercenary Contract"
-      width={460}
-      height={600}
-      theme="parchment"
-    >
+    <Window title="Mercenary Contract" width={460} height={600}>
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>{data.merc_name}</div>

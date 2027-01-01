@@ -431,7 +431,7 @@ export const MigrantPanel = () => {
     : undefined;
 
   return (
-    <Window title="Find a Purpose" width={760} height={680} theme="parchment">
+    <Window title="Find a Purpose" width={760} height={680}>
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>

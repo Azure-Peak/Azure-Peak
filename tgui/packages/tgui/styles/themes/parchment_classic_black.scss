@@ -4,6 +4,23 @@
   --p-tint-min: 0.62;
   --p-tint-max: 1;
   --p-tint-chroma: 0.4;
+  --p-marginalia: var(--p-art-dragons);
+  --p-row-text: #a89391;
+  --p-link: #cf655d;
+  --p-link-hover: #eac0b9;
+  --p-warning: #c2952f;
+  --p-panel: #090505;
+  --p-page: #110b0b;
+  --p-face-top: #2a1c1c;
+  --p-face-bottom: #180f0f;
+  --p-pressed: #3a1414;
+  --p-edge: #000;
+  --p-groove-dark: rgba(0, 0, 0, 0.85);
+  --p-groove-light: rgba(215, 165, 165, 0.26);
+  --p-stripe: rgba(200, 140, 140, 0.085);
+  --p-sheet: #000;
+  --p-sheet-stripe: rgba(255, 190, 190, 0.075);
+  --p-engraved: 0 0 2px #000, 0 0 3px #000, 0 1px 3px #000;
 
   @include parchment-skin(
     (
@@ -31,7 +48,6 @@
       'badge-text': #0d0808,
       'section': rgba(123, 83, 83, 0.08),
       'section-shadow': none,
-      'titlebar-shadow': none,
       'accent': rgba(123, 83, 83, 0.45),
       'accent-bright': #7b5353,
       'border': rgba(123, 83, 83, 0.45),
@@ -51,9 +67,7 @@
       'disabled': #5e5959,
       'scrollbar-thumb': #4a2e2e,
       'glow': rgba(174, 54, 54, 0.08),
-      'close': #7b5353,
       'close-hover': #eac0b9,
-      'close-hover-bg': rgba(174, 54, 54, 0.3),
       'link': #a57474,
       'link-visited': #a57474,
       'link-hover': #eac0b9,
@@ -76,27 +90,18 @@
     --p-title-font: 'Pterra', Georgia, serif;
   }
 
-  .TitleBar {
-    border-bottom: 2px solid #161616;
-  }
-
   .TitleBar__title {
     font-family: var(--p-title-font);
     font-size: 18px;
-    letter-spacing: normal;
     font-weight: normal;
-    text-transform: none;
   }
 
   .Section__title {
-    letter-spacing: normal;
     font-weight: normal;
   }
 
   .Section__titleText {
     font-family: var(--p-title-font);
-    letter-spacing: normal;
-    text-transform: none;
   }
 
   .Button:hover {
@@ -117,5 +122,13 @@
 
   .toc-link:hover {
     color: #eac0b9;
+  }
+}
+
+.theme-parchment-classic-black .Window {
+  text-shadow: var(--p-engraved);
+
+  :where(button, input, textarea) {
+    text-shadow: inherit;
   }
 }

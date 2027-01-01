@@ -58,9 +58,6 @@
 	var/datum/preferences/prefs = holder.client?.prefs
 	var/datum/familiar_prefs/fam_pref = prefs?.familiar_prefs
 
-	if(!fam_pref.familiar_headshot_link) // prefs object from the dev period before we had examines; update that shit
-		fam_pref.instantiate_examine_prefs()
-
 	flavor_text += fam_pref.familiar_flavortext_display[fam.planar_origin]
 	ooc_notes += fam_pref.familiar_ooc_notes_display[fam.planar_origin]
 	headshot = fam_pref.familiar_headshot_link[fam.planar_origin]

@@ -78,12 +78,7 @@ export const StylePicker = (props: StylePickerProps) => {
         onStep={(by) => step(by, results)}
         extra={`${selectedIndex + 1 || '-'} / ${results.length}`}
       />
-      <Input
-        fluid
-        placeholder="Search..."
-        value={query}
-        onChange={setQuery}
-      />
+      <Input fluid placeholder="Search..." value={query} onChange={setQuery} />
       <Box className="PreferencesMenu__StylePicker__List">
         <Box className="PreferencesMenu__StylePicker__Grid">
           <IncrementalList atLeast={selectedIndex + 1}>

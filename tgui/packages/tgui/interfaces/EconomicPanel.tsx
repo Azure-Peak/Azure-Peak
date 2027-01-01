@@ -379,7 +379,7 @@ export const EconomicPanel = () => {
   const [atcLoanAmount, setAtcLoanAmount] = useState(bankruptcy.atc_loan_min);
 
   return (
-    <Window title="Economic Panel" theme="parchment" width={1080} height={780}>
+    <Window title="Economic Panel" width={1080} height={780}>
       <Window.Content scrollable>
         <Stack vertical>
           <Stack.Item>

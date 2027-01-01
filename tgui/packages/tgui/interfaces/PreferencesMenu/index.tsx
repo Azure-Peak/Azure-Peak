@@ -61,7 +61,6 @@ export const PreferencesMenu = () => {
     // TODO: use 900 when display allows
     <Window
       className="PreferencesMenu__Window"
-      theme="parchment"
       width={1100}
       height={initialHeight}
     >

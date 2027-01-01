@@ -190,7 +190,7 @@ export const TransCraft = () => {
   );
 
   return (
-    <Window width={600} height={760} theme="parchment" title="Transmutation">
+    <Window width={600} height={760} title="Transmutation">
       <Window.Content>
         <div
           style={{

@@ -100,7 +100,7 @@ export function FactionRail(props: Props) {
           {pinned.length > 0 && (
             <>
               <Box className="Parchment__Pick">{pinned.map(renderRow)}</Box>
-              <Box my={0.5} style={{ borderTop: '1px solid var(--pm-edge)' }} />
+              <Box my={0.5} style={{ borderTop: '1px solid var(--p-edge)' }} />
             </>
           )}
           <Box className="Parchment__Pick">{rest.map(renderRow)}</Box>

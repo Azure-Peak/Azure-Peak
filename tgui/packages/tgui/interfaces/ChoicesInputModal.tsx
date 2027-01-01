@@ -122,7 +122,6 @@ export const ChoicesInputModal = () => {
           message ? 186 : 136,
         ),
       )}
-      theme="parchment"
     >
       <Window.Content scrollable>
         <div style={{ ...pageStyle, minHeight: 0 }}>

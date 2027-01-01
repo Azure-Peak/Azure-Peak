@@ -24,7 +24,7 @@ export const ItemPreview = () => {
   const { data, act } = useBackend<ItemPreviewData>();
   const choices = data.choices || [];
   return (
-    <Window width={460} height={680} theme="parchment" title="Item Properties">
+    <Window width={460} height={680} title="Item Properties">
       <Window.Content scrollable>
         <ParchmentPage>
           {choices.length > 1 && (

@@ -119,24 +119,24 @@ const JobRow = (props: { job: JobOption; odd: boolean }) => {
       >
         {!!job.has_incompatibilities && (
           <Tooltip content="Subclass incompatibilities">
-          <button
-            type="button"
-            style={markStyle(SEAL_RED)}
-            onClick={() => act('subclass_incompatibilities', { rank })}
-          >
-            (!!)
-          </button>
+            <button
+              type="button"
+              style={markStyle(SEAL_RED)}
+              onClick={() => act('subclass_incompatibilities', { rank })}
+            >
+              (!!)
+            </button>
           </Tooltip>
         )}
         {!!job.has_slots_info && (
           <Tooltip content="Subclass information">
-          <button
-            type="button"
-            style={markStyle(SEAL_AMBER)}
-            onClick={() => act('subclass_slots', { rank })}
-          >
-            (!)
-          </button>
+            <button
+              type="button"
+              style={markStyle(SEAL_AMBER)}
+              onClick={() => act('subclass_slots', { rank })}
+            >
+              (!)
+            </button>
           </Tooltip>
         )}
       </span>
@@ -150,7 +150,7 @@ export const LateChoices = () => {
   const { round_duration, sieges = [], departments = [] } = data;
 
   return (
-    <Window title="Choose Class" width={980} height={700} theme="parchment">
+    <Window title="Choose Class" width={980} height={700}>
       <Window.Content scrollable>
         <div
           style={{

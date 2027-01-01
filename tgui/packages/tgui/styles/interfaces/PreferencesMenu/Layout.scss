@@ -42,13 +42,13 @@
     height: 30px;
     background:
       linear-gradient(
-        color-mix(in srgb, var(--pm-face-top) 55%, transparent),
-        color-mix(in srgb, var(--pm-face-bottom) 55%, transparent)
+        color-mix(in srgb, var(--p-face-top) 55%, transparent),
+        color-mix(in srgb, var(--p-face-bottom) 55%, transparent)
       ),
-      var(--pm-grain),
-      linear-gradient(var(--pm-face-top), var(--pm-face-bottom));
-    border-bottom: 1px solid var(--pm-edge);
-    box-shadow: inset 0 1px 0 var(--pm-groove-light);
+      var(--p-grain),
+      linear-gradient(var(--p-face-top), var(--p-face-bottom));
+    border-bottom: 1px solid var(--p-edge);
+    box-shadow: inset 0 1px 0 var(--p-groove-light);
 
     > .PreferencesMenu__Nav,
     > .PreferencesMenu__SoundToggle {
@@ -58,14 +58,14 @@
 
       & + .PreferencesMenu__Nav,
       & + .PreferencesMenu__SoundToggle {
-        border-left: 1px solid var(--pm-groove-dark);
-        box-shadow: inset 1px 0 0 var(--pm-groove-light);
+        border-left: 1px solid var(--p-groove-dark);
+        box-shadow: inset 1px 0 0 var(--p-groove-light);
       }
     }
 
     > .PreferencesMenu__Spacer + .PreferencesMenu__Nav {
-      border-left: 1px solid var(--pm-groove-dark);
-      box-shadow: inset 1px 0 0 var(--pm-groove-light);
+      border-left: 1px solid var(--p-groove-dark);
+      box-shadow: inset 1px 0 0 var(--p-groove-light);
     }
 
     > :first-child {
@@ -74,6 +74,10 @@
 
     > :last-child {
       padding-right: 0;
+    }
+
+    span[style*='color'] {
+      filter: var(--p-markup-filter);
     }
   }
 
@@ -84,7 +88,7 @@
     margin: 0;
     border: 0;
     background: none;
-    color: var(--pm-link);
+    color: var(--p-link);
     font-size: inherit;
     cursor: var(--cursor-pointer);
 
@@ -103,7 +107,7 @@
       left: 10px;
       width: 19px;
       height: 2px;
-      background: var(--pm-link);
+      background: var(--p-link);
       transform: rotate(-35deg);
     }
   }
@@ -116,8 +120,8 @@
     flex: 1;
     min-height: 0;
     padding: 8px;
-    background: var(--pm-page) var(--pm-grain);
-    box-shadow: var(--pm-page-shade);
+    background: var(--p-page) var(--p-grain);
+    box-shadow: var(--p-page-shade);
   }
 
   &__Body {

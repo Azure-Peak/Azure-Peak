@@ -200,12 +200,6 @@ img {
 	border-collapse: collapse;
 }
 
-.statcontent table > div {
-	padding: 1px 0;
-	border-bottom: 1px solid var(--line-border);
-	line-height: 1.2;
-}
-
 .mcstatcontent {
 	flex: 1;
 	padding: 0.6em 0.6em;
@@ -387,10 +381,6 @@ img {
 	.grid-item {
 		width: 20%;
 	}
-}
-
-.status-info {
-	margin: 0 0.33em 0.25em;
 }
 
 .verb-search {

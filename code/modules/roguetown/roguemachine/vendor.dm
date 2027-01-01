@@ -339,6 +339,9 @@
 /obj/structure/roguemachine/vendor/centcom/attack_hand(mob/living/user)
 	return
 
+/obj/structure/roguemachine/vendor/centcom/ui_interact(mob/user, datum/tgui/ui)
+	return
+
 /obj/structure/roguemachine/vendor/centcom/attackby(obj/item/P, mob/user, params)
 	if(istype(P, /obj/item/roguecoin))
 		if(!cachey[user])

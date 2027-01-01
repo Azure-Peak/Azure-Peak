@@ -22,11 +22,7 @@ export const SubclassNotes = () => {
   const { entries, message } = data;
 
   return (
-    <Window
-      theme="parchment"
-      width={message ? 425 : 310}
-      height={message ? 200 : 320}
-    >
+    <Window width={message ? 425 : 310} height={message ? 200 : 320}>
       <Window.Content>
         <ParchmentPage style={{ height: '100%', padding: '10px' }}>
           {message ? (

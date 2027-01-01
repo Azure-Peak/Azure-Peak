@@ -21,7 +21,7 @@ export const Chronicle = () => {
   const { data } = useBackend<ChronicleData>();
   const [tab, setTab] = useState<ChronicleTab>('statistics');
   return (
-    <Window title="The Chronicle" width={1200} height={800} theme="parchment">
+    <Window title="The Chronicle" width={1200} height={800}>
       <Window.Content scrollable>
         <div
           style={{

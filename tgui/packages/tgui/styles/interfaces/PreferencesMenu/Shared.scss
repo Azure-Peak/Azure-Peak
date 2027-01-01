@@ -12,24 +12,18 @@
   }
 
   &__PatronSelection {
-    --color-faith-used: var(--color-faith);
     --color-faith-used-light: var(--color-faith-light);
-    --color-faith-used-dark: var(--color-faith-dark);
     --color-faith-used-fill: var(--color-faith-fill, var(--color-faith-dark));
     --color-faith-used-fill-hover: var(--color-faith-fill-hover, var(--color-faith));
 
     &.Ascendents {
-      --color-faith-used: var(--color-faith-ascendent);
       --color-faith-used-light: var(--color-faith-ascendent-light);
-      --color-faith-used-dark: var(--color-faith-ascendent-dark);
       --color-faith-used-fill: var(--color-faith-ascendent-fill, var(--color-faith-ascendent-dark));
       --color-faith-used-fill-hover: var(--color-faith-ascendent-fill-hover, var(--color-faith-ascendent));
     }
 
     &.Genesism {
-      --color-faith-used: var(--color-faith-geneism);
       --color-faith-used-light: var(--color-faith-geneism-light);
-      --color-faith-used-dark: var(--color-faith-geneism-dark);
       --color-faith-used-fill: var(--color-faith-geneism-fill, var(--color-faith-geneism-dark));
       --color-faith-used-fill-hover: var(--color-faith-geneism-fill-hover, var(--color-faith-geneism));
     }

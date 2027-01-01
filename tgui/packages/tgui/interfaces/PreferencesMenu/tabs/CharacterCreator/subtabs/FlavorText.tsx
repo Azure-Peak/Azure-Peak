@@ -70,8 +70,7 @@ const useTexts = (): TextEditorProps[] => {
     },
     {
       name: 'Rumours',
-      warning:
-        `Rumours are things others might know, or think they know about you, they don't necessarily have to be precise, or even true. But remember that they can provide a hint to another player on how to interact with, or even think about your character. Avoid explicit bodily descriptions, though rumors like "sleeps around a lot" are fine.`,
+      warning: `Rumours are things others might know, or think they know about you, they don't necessarily have to be precise, or even true. But remember that they can provide a hint to another player on how to interact with, or even think about your character. Avoid explicit bodily descriptions, though rumors like "sleeps around a lot" are fine.`,
       sharedStatePreview: 'preview_rumour',
       maxLength: SHORT_TEXT_LENGTH,
       value: data.rumour || '',
@@ -80,8 +79,7 @@ const useTexts = (): TextEditorProps[] => {
     },
     {
       name: 'Noble Gossip',
-      warning:
-        `Gossip is rumours spread around, and known only in Noble circles, only other well-born individuals are aware of it. Gossip, similarly to standard rumours does not need to be precise or true, but remember that it can provide hints and avenues for other Nobles to interact with, and judge your Character. Avoid explicit bodily descriptions, though rumors like "sleeps around a lot" are fine.`,
+      warning: `Gossip is rumours spread around, and known only in Noble circles, only other well-born individuals are aware of it. Gossip, similarly to standard rumours does not need to be precise or true, but remember that it can provide hints and avenues for other Nobles to interact with, and judge your Character. Avoid explicit bodily descriptions, though rumors like "sleeps around a lot" are fine.`,
       sharedStatePreview: 'preview_gossip',
       maxLength: SHORT_TEXT_LENGTH,
       value: data.noble_gossip || '',

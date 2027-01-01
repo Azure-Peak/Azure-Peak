@@ -59,12 +59,7 @@ export const ChurchVendor = () => {
     categories.find((category) => category.id === tab) ?? categories[0];
 
   return (
-    <Window
-      title="Holy See Requisitions"
-      width={600}
-      height={540}
-      theme="parchment"
-    >
+    <Window title="Holy See Requisitions" width={600} height={540}>
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>

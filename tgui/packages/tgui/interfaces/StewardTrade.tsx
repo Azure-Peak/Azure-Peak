@@ -21,12 +21,7 @@ export const StewardTrade = () => {
   const [tab, setTab] = useState<TabKey>('caravans');
 
   return (
-    <Window
-      title="Market & Stockpile"
-      width={860}
-      height={820}
-      theme="parchment"
-    >
+    <Window title="Market & Stockpile" width={860} height={820}>
       <Window.Content scrollable>
         <ParchmentPage style={{ padding: '12px 20px 16px 20px' }}>
           <StewardHeader current="trade">

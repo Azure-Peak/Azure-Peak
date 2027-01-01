@@ -53,7 +53,6 @@ export const FormattingHelp = () => (
   <Window
     className="PreferencesMenu__Window"
     title="Formatting Help"
-    theme="parchment"
     width={480}
     height={345}
   >

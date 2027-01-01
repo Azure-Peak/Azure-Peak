@@ -1,3 +1,4 @@
+import { FlankedTitle } from '../common/FlankedTitle';
 import {
   cardStyle,
   INK,
@@ -9,7 +10,6 @@ import {
   SEAL_RED,
   titleStyle,
 } from '../common/parchment';
-import { FlankedTitle } from '../common/FlankedTitle';
 import { starsIfIlliterate } from './util';
 
 type Props = {

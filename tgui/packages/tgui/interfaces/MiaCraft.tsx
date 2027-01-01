@@ -68,130 +68,136 @@ const CRAFT_AMOUNTS: { label: string; params: Record<string, unknown> }[] = [
   { label: '∞', params: { auto: true } },
 ];
 
-const CraftingRecipe = memo((props: {
-  recipe: Recipe;
-  craftable: boolean;
-  pin?: string;
-  act: ActFn;
-  cyclePin: (path: string) => void;
-}) => {
-  const { recipe, craftable, pin, act, cyclePin } = props;
-  const [open, setOpen] = useState(false);
-  const opacity = craftable ? 1 : 0.55;
+const CraftingRecipe = memo(
+  (props: {
+    recipe: Recipe;
+    craftable: boolean;
+    pin?: string;
+    act: ActFn;
+    cyclePin: (path: string) => void;
+  }) => {
+    const { recipe, craftable, pin, act, cyclePin } = props;
+    const [open, setOpen] = useState(false);
+    const opacity = craftable ? 1 : 0.55;
 
-  const craft = (extra: Record<string, unknown>) =>
-    act('craft', { item: recipe.path, ...extra });
+    const craft = (extra: Record<string, unknown>) =>
+      act('craft', { item: recipe.path, ...extra });
 
-  return (
-    <>
-      <div
-        style={{
-          opacity,
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          padding: '5px 12px',
-        }}
-      >
-        <button
-          type="button"
-          style={{
-            ...glyphButtonStyle(craftable ? SEAL_GREEN : INK_FAINT),
-            ...(craftable && { borderColor: SEAL_GREEN }),
-          }}
-          title="Craft one"
-          onClick={() => craft({})}
-        >
-          &#128296;
-        </button>
-        <button
-          type="button"
-          style={glyphButtonStyle(pin ? SEAL_AMBER : INK_FAINT)}
-          title={pinTitle(pin)}
-          onClick={() => cyclePin(recipe.path)}
-        >
-          {pinGlyph(pin)}
-        </button>
-        <button
-          type="button"
-          style={{
-            flex: 1,
-            textAlign: 'left',
-            background: 'transparent',
-            border: 'none',
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            color: INK,
-            cursor: 'pointer',
-            padding: '2px 0',
-          }}
-          onClick={() => setOpen(!open)}
-        >
-          <span style={{ color: INK_SOFT, marginRight: '6px' }}>
-            {open ? '▼' : '▶'}
-          </span>
-          {recipe.name}
-          {!craftable && (
-            <span style={{ color: INK_FAINT, fontSize: FONT_SMALL }}>
-              {' '}
-              - missing materials
-            </span>
-          )}
-        </button>
-      </div>
-      {open && (
+    return (
+      <>
         <div
           style={{
             opacity,
-            padding: '2px 12px 8px 12px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '5px 12px',
           }}
         >
-          {recipe.aliases && (
-            <RecipeDetail label="Also known as">{recipe.aliases}</RecipeDetail>
-          )}
-          <RecipeDetail label="Ingredients">{recipe.req_text}</RecipeDetail>
-          <RecipeDetail label="Difficulty">
-            {recipe.craftingdifficulty}
-          </RecipeDetail>
-          {recipe.tool_text && (
-            <RecipeDetail label="Tool">{recipe.tool_text}</RecipeDetail>
-          )}
-          {recipe.catalyst_text && (
-            <RecipeDetail label="Catalyst">{recipe.catalyst_text}</RecipeDetail>
-          )}
-          <RecipeDetail label="Sell price">
-            {recipe.sellprice || '-'}
-            {!!recipe.has_item_quality && !!recipe.sellprice && (
-              <span style={{ color: INK_SOFT, marginLeft: '6px' }}>
-                (varies {Math.max(1, Math.round(recipe.sellprice * 0.2))}-
-                {Math.round(recipe.sellprice * 1.35)} by quality)
+          <button
+            type="button"
+            style={{
+              ...glyphButtonStyle(craftable ? SEAL_GREEN : INK_FAINT),
+              ...(craftable && { borderColor: SEAL_GREEN }),
+            }}
+            title="Craft one"
+            onClick={() => craft({})}
+          >
+            &#128296;
+          </button>
+          <button
+            type="button"
+            style={glyphButtonStyle(pin ? SEAL_AMBER : INK_FAINT)}
+            title={pinTitle(pin)}
+            onClick={() => cyclePin(recipe.path)}
+          >
+            {pinGlyph(pin)}
+          </button>
+          <button
+            type="button"
+            style={{
+              flex: 1,
+              textAlign: 'left',
+              background: 'transparent',
+              border: 'none',
+              fontFamily: SERIF,
+              fontSize: FONT_BODY,
+              color: INK,
+              cursor: 'pointer',
+              padding: '2px 0',
+            }}
+            onClick={() => setOpen(!open)}
+          >
+            <span style={{ color: INK_SOFT, marginRight: '6px' }}>
+              {open ? '▼' : '▶'}
+            </span>
+            {recipe.name}
+            {!craftable && (
+              <span style={{ color: INK_FAINT, fontSize: FONT_SMALL }}>
+                {' '}
+                - missing materials
               </span>
             )}
-          </RecipeDetail>
+          </button>
+        </div>
+        {open && (
           <div
             style={{
-              display: 'flex',
-              gap: '5px',
-              marginTop: '6px',
-              flexWrap: 'wrap',
+              opacity,
+              padding: '2px 12px 8px 12px',
             }}
           >
-            {CRAFT_AMOUNTS.map((amt) => (
-              <button
-                key={amt.label}
-                type="button"
-                style={inkButtonStyle()}
-                onClick={() => craft(amt.params)}
-              >
-                {amt.label}
-              </button>
-            ))}
+            {recipe.aliases && (
+              <RecipeDetail label="Also known as">
+                {recipe.aliases}
+              </RecipeDetail>
+            )}
+            <RecipeDetail label="Ingredients">{recipe.req_text}</RecipeDetail>
+            <RecipeDetail label="Difficulty">
+              {recipe.craftingdifficulty}
+            </RecipeDetail>
+            {recipe.tool_text && (
+              <RecipeDetail label="Tool">{recipe.tool_text}</RecipeDetail>
+            )}
+            {recipe.catalyst_text && (
+              <RecipeDetail label="Catalyst">
+                {recipe.catalyst_text}
+              </RecipeDetail>
+            )}
+            <RecipeDetail label="Sell price">
+              {recipe.sellprice || '-'}
+              {!!recipe.has_item_quality && !!recipe.sellprice && (
+                <span style={{ color: INK_SOFT, marginLeft: '6px' }}>
+                  (varies {Math.max(1, Math.round(recipe.sellprice * 0.2))}-
+                  {Math.round(recipe.sellprice * 1.35)} by quality)
+                </span>
+              )}
+            </RecipeDetail>
+            <div
+              style={{
+                display: 'flex',
+                gap: '5px',
+                marginTop: '6px',
+                flexWrap: 'wrap',
+              }}
+            >
+              {CRAFT_AMOUNTS.map((amt) => (
+                <button
+                  key={amt.label}
+                  type="button"
+                  style={inkButtonStyle()}
+                  onClick={() => craft(amt.params)}
+                >
+                  {amt.label}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      )}
-    </>
-  );
-});
+        )}
+      </>
+    );
+  },
+);
 
 export const MiaCraft = () => {
   const { act, data } = useBackend<Data>();
@@ -211,7 +217,7 @@ export const MiaCraft = () => {
   }, [data.crafting_recipes]);
 
   return (
-    <Window width={720} height={760} theme="parchment" title="Crafting">
+    <Window width={720} height={760} title="Crafting">
       <Window.Content>
         <RecipeBrowser
           menu="crafting"

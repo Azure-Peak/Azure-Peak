@@ -91,7 +91,7 @@ const Banner = (props: {
     </div>
     <div
       style={{
-        background: 'var(--pm-sheet)',
+        background: 'var(--p-sheet)',
         display: 'flex',
         flex: 1,
         flexDirection: 'column',

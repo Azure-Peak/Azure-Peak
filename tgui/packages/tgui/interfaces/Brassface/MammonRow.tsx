@@ -1,3 +1,4 @@
+import { formatMammon } from '../common/format';
 import {
   cardStyle,
   fieldValueStyle,
@@ -6,7 +7,6 @@ import {
   SERIF,
 } from '../common/parchment';
 import type { ActFn } from './types';
-import { formatMammon } from '../common/format';
 
 type Props = {
   budget: number;

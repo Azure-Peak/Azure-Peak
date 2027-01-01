@@ -18,7 +18,7 @@
     &__List {
       @include sunken;
       --pm-row-bleed: 12px;
-      background: var(--pm-panel);
+      background: var(--p-panel);
 
       .PreferencesMenu__Nav {
         display: flex;
@@ -84,7 +84,7 @@
       @include sunken;
       padding: 6px;
       border-radius: 2px;
-      background: var(--pm-panel);
+      background: var(--p-panel);
     }
   }
 }

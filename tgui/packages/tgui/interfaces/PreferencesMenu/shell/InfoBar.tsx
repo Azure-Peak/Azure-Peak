@@ -22,11 +22,7 @@ export const InfoBar = () => {
           PQ <span dangerouslySetInnerHTML={{ __html: pq }} />
         </NavButton>
       )}
-      <NavButton
-        variant="link"
-        width="7.8em"
-        onClick={() => act('triumphs')}
-      >
+      <NavButton variant="link" width="7.8em" onClick={() => act('triumphs')}>
         Triumphs <b>{triumphs}</b>
       </NavButton>
       <NavButton variant="link" onClick={() => act('agevet')}>
@@ -46,11 +42,7 @@ export const InfoBar = () => {
       >
         Lore Primer
       </NavButton>
-      <NavButton
-        variant="link"
-        width="5.3em"
-        onClick={() => act('changelog')}
-      >
+      <NavButton variant="link" width="5.3em" onClick={() => act('changelog')}>
         Changelog
       </NavButton>
       <NavButton

@@ -19,7 +19,7 @@ type DayCellProps = {
   onClick: () => void;
 };
 
-const CELL_LINE = '1px solid var(--pm-groove-dark)';
+const CELL_LINE = '1px solid var(--p-groove-dark)';
 
 const cellStyle = (props: DayCellProps): CSSProperties => ({
   boxSizing: 'border-box',
@@ -30,7 +30,7 @@ const cellStyle = (props: DayCellProps): CSSProperties => ({
   borderTop: props.ruled ? CELL_LINE : undefined,
   background: props.isSelected ? 'var(--p-tab-pressed)' : undefined,
   boxShadow: props.isToday
-    ? 'inset 0 0 0 2px var(--pm-link)'
+    ? 'inset 0 0 0 2px var(--p-link)'
     : props.isSelected
       ? 'var(--p-tab-pressed-shadow)'
       : undefined,

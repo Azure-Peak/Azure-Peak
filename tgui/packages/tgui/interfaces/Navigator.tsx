@@ -2,9 +2,9 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { formatRatioPct } from './common/format';
 import {
+  FONT_BODY,
   fieldLabelStyle,
   fieldValueStyle,
-  FONT_BODY,
   INK,
   INK_SOFT,
   inkButtonStyle,
@@ -67,7 +67,7 @@ export const Navigator = () => {
   );
 
   return (
-    <Window title="Navigator" width={720} height={760} theme="parchment">
+    <Window title="Navigator" width={720} height={760}>
       <Window.Content scrollable>
         <div style={pageStyle}>
           <button

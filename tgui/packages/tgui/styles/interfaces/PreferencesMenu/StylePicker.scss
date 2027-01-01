@@ -33,7 +33,7 @@
     }
 
     &__Warning {
-      color: var(--pm-warning);
+      color: var(--p-warning);
     }
 
     &__Title {
@@ -49,7 +49,7 @@
       min-height: 0;
       padding: 6px;
       border-radius: 3px;
-      background: var(--pm-panel);
+      background: var(--p-panel);
     }
 
     &__Grid {
@@ -71,7 +71,7 @@
       padding: 5px;
       border: 1px solid;
       border-radius: 3px;
-      color: var(--pm-row-text);
+      color: var(--p-row-text);
       font: inherit;
       cursor: var(--cursor-pointer);
 
@@ -96,12 +96,12 @@
       }
 
       &:hover {
-        color: var(--pm-link-hover);
+        color: var(--p-link-hover);
       }
 
       &--selected {
         @include pressed;
-        outline: 2px solid var(--pm-link);
+        outline: 2px solid var(--p-link);
         color: var(--pm-strong);
       }
     }

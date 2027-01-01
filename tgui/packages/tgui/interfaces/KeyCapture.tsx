@@ -82,7 +82,7 @@ export const KeyCapture = () => {
   }, []);
 
   return (
-    <Window title="Keybindings" theme="parchment" width={350} height={270}>
+    <Window title="Keybindings" width={350} height={270}>
       <Window.Content>
         <ParchmentPage style={{ height: '100%', padding: '10px' }}>
           <div

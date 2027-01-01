@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { useBackend } from '../../backend';
 import { formatMammon } from '../common/format';
+import { MinutesLeft } from '../common/MinutesLeft';
 import {
   ellipsisCellStyle,
   FONT_BODY,
@@ -18,7 +19,6 @@ import {
   SEAL_RED,
   SERIF,
 } from '../common/parchment';
-import { MinutesLeft } from '../common/MinutesLeft';
 import type {
   ActiveOffer,
   CaravanRoute,
@@ -92,8 +92,8 @@ const cellStyle = (selected: boolean, disabled: boolean): CSSProperties => ({
   color: INK,
   fontWeight: 'normal',
   background: selected
-    ? 'var(--pm-pressed)'
-    : 'linear-gradient(var(--pm-face-top), var(--pm-face-bottom))',
+    ? 'var(--p-pressed)'
+    : 'linear-gradient(var(--p-face-top), var(--p-face-bottom))',
   boxShadow: selected
     ? 'var(--p-tab-pressed-shadow)'
     : 'var(--p-button-raised)',
@@ -816,7 +816,7 @@ const panelStyle = (active: boolean): CSSProperties => ({
   boxSizing: 'border-box',
   padding: '6px 10px',
   border: `1px solid ${active ? SEAL_AMBER : 'var(--p-button-edge)'}`,
-  background: active ? 'var(--pm-sheet-stripe)' : 'transparent',
+  background: active ? 'var(--p-sheet-stripe)' : 'transparent',
   display: 'flex',
   flexDirection: 'column',
   gap: '3px',

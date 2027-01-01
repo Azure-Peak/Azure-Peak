@@ -97,8 +97,7 @@ const PollLevyPanel = (props: {
   const payload = levy.classes
     .filter((c) => !c.exempt_charter && (amounts[c.category] || 0) > 0)
     .map((c) => ({ category: c.category, amount: amounts[c.category] }));
-  const canSubmit =
-    !blocked && payload.length > 0 && reasonLength >= reasonMin;
+  const canSubmit = !blocked && payload.length > 0 && reasonLength >= reasonMin;
 
   return (
     <>
@@ -113,8 +112,7 @@ const PollLevyPanel = (props: {
       {levy.classes.map((c) => (
         <div key={c.category} className="Parchment__Field" style={rowStyle}>
           <span style={labelStyle}>
-            {c.label}{' '}
-            <span style={{ color: INK_FAINT }}>({c.heads})</span>
+            {c.label} <span style={{ color: INK_FAINT }}>({c.heads})</span>
             {c.cap < levyMax && (
               <span
                 title={c.cap_charters.join('\n')}
@@ -223,7 +221,7 @@ export const TaxSetter = (props: any, context: any) => {
   }));
 
   return (
-    <Window width={760} height={640} title="Tax Roll" theme="parchment">
+    <Window width={760} height={640} title="Tax Roll">
       <Window.Content scrollable>
         <ParchmentPage>
           <div
@@ -250,7 +248,11 @@ export const TaxSetter = (props: any, context: any) => {
                 </div>
               )}
               {data.categoryRates?.map((c) => (
-                <div key={c.category} className="Parchment__Field" style={rowStyle}>
+                <div
+                  key={c.category}
+                  className="Parchment__Field"
+                  style={rowStyle}
+                >
                   <span style={labelStyle}>{c.category}</span>
                   <NumberInput
                     step={1}

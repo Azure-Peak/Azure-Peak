@@ -58,12 +58,7 @@ export const VisionQuestSelection = () => {
   };
 
   return (
-    <Window
-      theme="parchment"
-      width={850}
-      height={600}
-      title="Vision Quest Selection"
-    >
+    <Window width={850} height={600} title="Vision Quest Selection">
       <Window.Content>
         <Stack fill>
           <Stack.Item grow={1} basis={0}>

@@ -1,12 +1,12 @@
+import { sameList, tabOfCategory } from './categories';
 import { DEFAULT_TAB, getStat, setStat } from './store';
-import { sameList, tabOfCategory } from './tabs';
 import type { VerbEntry } from './types';
 
 export function announceTab(tab: string): void {
   Byond.sendMessage('Send-Tabs', { tab });
 }
 
-export function retractTab(tab: string): void {
+function retractTab(tab: string): void {
   Byond.sendMessage('Remove-Tabs', { tab });
 }
 
@@ -50,10 +50,9 @@ export function removePermanentTab(name: string): void {
 }
 
 export function syncVerbTabs(verbs: VerbEntry[], announceAll: boolean): void {
-  const split = getStat('splitAdminTabs');
   const found = new Set<string>();
   for (const verb of verbs) {
-    const tab = tabOfCategory(verb[0], split);
+    const tab = tabOfCategory(verb[0]);
     if (tab.trim() !== '') {
       found.add(tab);
     }

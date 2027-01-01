@@ -186,7 +186,7 @@ export const Rosewall = () => {
       a.name.localeCompare(b.name),
   );
   return (
-    <Window title="The Rosewall" width={620} height={600} theme="parchment">
+    <Window title="The Rosewall" width={620} height={600}>
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>

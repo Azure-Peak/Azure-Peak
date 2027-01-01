@@ -242,7 +242,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	// lists
 	favorited_slots		= SANITIZE_LIST(favorited_slots)
-	parchment_skin		= sanitize_inlist(parchment_skin, GLOB.parchment_skins, "leatherbound")
+	parchment_skin		= sanitize_inlist(parchment_skin, GLOB.parchment_skins, initial(parchment_skin))
 	menu_sounds			= sanitize_bool(menu_sounds, TRUE)
 	menu_sound_set		= sanitize_inlist(menu_sound_set, GLOB.menu_sound_sets, "match")
 	ui_textures			= sanitize_bool(ui_textures, TRUE)

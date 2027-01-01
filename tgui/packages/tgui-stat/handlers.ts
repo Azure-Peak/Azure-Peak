@@ -34,10 +34,8 @@ function mergeVerbs(base: VerbEntry[], incoming: VerbEntry[]): VerbEntry[] {
 
 export function setTheme(which: string): void {
   if (which === 'light') {
-    document.body.className = '';
     document.documentElement.className = 'light';
   } else if (which === 'dark') {
-    document.body.className = 'dark';
     document.documentElement.className = 'dark';
   }
 }
@@ -52,7 +50,7 @@ export function setTabsStyle(style: string): void {
   }
 }
 
-type InitVerbs = { panel_tabs?: string[]; verblist?: VerbEntry[] };
+type InitVerbs = { verblist?: VerbEntry[] };
 type UpdateStat = {
   global_data?: (StatusPart | null)[] | null;
   ping_str?: string | null;
@@ -144,10 +142,6 @@ export const handlers: Record<string, (payload: any) => void> = {
     removePermanentTab('SDQL2');
   },
 
-  remove_mc() {
-    removePermanentTab('MC');
-  },
-
   update_tickets(payload: Cell[][]) {
     setStat('tickets', payload ?? []);
     addPermanentTab('Tickets');
@@ -207,15 +201,6 @@ export const handlers: Record<string, (payload: any) => void> = {
     if (name) {
       removePermanentTab(name);
     }
-  },
-
-  update_split_admin_tabs(status: unknown) {
-    const split = status === true || status === 1;
-    if (split === getStat('splitAdminTabs')) {
-      return;
-    }
-    setStat('splitAdminTabs', split);
-    syncVerbTabs(getStat('verbs'), false);
   },
 
   create_debug() {

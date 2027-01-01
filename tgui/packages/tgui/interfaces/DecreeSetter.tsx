@@ -239,12 +239,7 @@ export const DecreeSetter = () => {
   const visible = tab === 'ancient' ? ancient : newer;
 
   return (
-    <Window
-      width={620}
-      height={720}
-      title="Charters of the Realm"
-      theme="parchment"
-    >
+    <Window width={620} height={720} title="Charters of the Realm">
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>

@@ -8,11 +8,11 @@
     border: 0;
     background: none !important;
     box-shadow: none;
-    color: var(--pm-link);
+    color: var(--p-link);
     line-height: 24px;
 
     &:hover {
-      color: var(--pm-link-hover);
+      color: var(--p-link-hover);
       text-decoration: underline;
     }
 
@@ -40,7 +40,7 @@
     }
 
     &:hover::after {
-      color: var(--pm-link-hover);
+      color: var(--p-link-hover);
     }
   }
 }

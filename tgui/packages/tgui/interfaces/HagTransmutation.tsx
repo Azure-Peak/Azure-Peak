@@ -43,12 +43,7 @@ export const HagTransmutation = () => {
   const canCommit = !!selectedCurse && total_points >= selectedCurse.cost;
 
   return (
-    <Window
-      theme="parchment"
-      width={500}
-      height={600}
-      title="Rite of Transmutation"
-    >
+    <Window width={500} height={600} title="Rite of Transmutation">
       <Window.Content scrollable>
         <Tabs>
           <Tabs.Tab selected={tab === 0} onClick={() => setTab(0)}>

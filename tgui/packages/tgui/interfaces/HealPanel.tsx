@@ -199,7 +199,7 @@ export const HealPanel = () => {
   const { name, is_human, dead } = data;
 
   return (
-    <Window title={`Heal: ${name}`} width={680} height={560} theme="parchment">
+    <Window title={`Heal: ${name}`} width={680} height={560}>
       <Window.Content scrollable>
         <div style={compactPageStyle}>
           <div className="Parchment__Sheet" style={sheetStyle}>

@@ -24,12 +24,7 @@ export const RiteSelection = () => {
   const selected = rites[selectedIndex] || null;
 
   return (
-    <Window
-      theme="parchment"
-      width={620}
-      height={380}
-      title="Rites of Succession"
-    >
+    <Window width={620} height={380} title="Rites of Succession">
       <Window.Content>
         <Stack fill>
           <Stack.Item basis="40%" mr={1}>

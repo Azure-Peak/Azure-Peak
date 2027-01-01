@@ -64,7 +64,7 @@ export const RenegadeBoons = () => {
   const browsing = !!data.category || !!data.search;
 
   return (
-    <Window title="Renegade Boons" width={760} height={720} theme="parchment">
+    <Window title="Renegade Boons" width={760} height={720}>
       <Window.Content scrollable>
         <ParchmentPage>
           <div style={subtitleStyle}>

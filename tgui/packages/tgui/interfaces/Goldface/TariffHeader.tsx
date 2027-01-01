@@ -1,3 +1,4 @@
+import { FlankedTitle } from '../common/FlankedTitle';
 import {
   cardStyle,
   INK_FAINT,
@@ -8,7 +9,6 @@ import {
   subtitleStyle,
   titleStyle,
 } from '../common/parchment';
-import { FlankedTitle } from '../common/FlankedTitle';
 import { starsIfIlliterate } from './util';
 
 type Props = {
@@ -40,20 +40,21 @@ export const TariffHeader = (props: Props) => {
   return (
     <>
       <FlankedTitle figures={figures}>
-      <div style={titleStyle}>{starsIfIlliterate(motto, canRead)}</div>
-      <div style={subtitleStyle}>
-        Crown Import Tariff: <b>{tariffRatePct}%</b>
-        {isProprietor && dodging && (
-          <span style={{ color: SEAL_RED, marginLeft: '8px' }}>
-            <b>(TAX DODGING)</b>
-          </span>
-        )}
-        {publicMarginPct !== undefined && (
-          <span style={{ color: SEAL_AMBER, marginLeft: '8px' }}>
-            · {publicMarginLabel || 'Public Margin'}: <b>+{publicMarginPct}%</b>
-          </span>
-        )}
-      </div>
+        <div style={titleStyle}>{starsIfIlliterate(motto, canRead)}</div>
+        <div style={subtitleStyle}>
+          Crown Import Tariff: <b>{tariffRatePct}%</b>
+          {isProprietor && dodging && (
+            <span style={{ color: SEAL_RED, marginLeft: '8px' }}>
+              <b>(TAX DODGING)</b>
+            </span>
+          )}
+          {publicMarginPct !== undefined && (
+            <span style={{ color: SEAL_AMBER, marginLeft: '8px' }}>
+              · {publicMarginLabel || 'Public Margin'}:{' '}
+              <b>+{publicMarginPct}%</b>
+            </span>
+          )}
+        </div>
       </FlankedTitle>
       {isProprietor && (
         <div

@@ -4,19 +4,12 @@ const TAB_ORDER = new Map<string, number>([
   ['MC', 3],
 ]);
 
-export function effectiveCategory(category: string, split: boolean): string {
-  if (split && category.startsWith('Admin.')) {
-    return category.split('.')[1];
-  }
-  return category;
+export function tabOfCategory(category: string): string {
+  return category.split('.')[0];
 }
 
-export function tabOfCategory(category: string, split: boolean): string {
-  return effectiveCategory(category, split).split('.')[0];
-}
-
-export function subCategoryOf(category: string, split: boolean): string | null {
-  const parts = effectiveCategory(category, split).split('.');
+export function subCategoryOf(category: string): string | null {
+  const parts = category.split('.');
   return parts.length > 1 ? parts[1] : null;
 }
 

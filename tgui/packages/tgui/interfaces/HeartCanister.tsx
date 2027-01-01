@@ -48,12 +48,7 @@ export const HeartCanister = () => {
   } = aspect_data || {};
 
   return (
-    <Window
-      theme="parchment"
-      width={450}
-      height={400}
-      title="Aspect Canister Examination"
-    >
+    <Window width={450} height={400} title="Aspect Canister Examination">
       <Window.Content>
         {!filled && type === 'Unknown' ? (
           <NoticeBox>This canister is empty.</NoticeBox>
@@ -95,7 +90,7 @@ export const HeartCanister = () => {
                                 width: '16px',
                                 height: '16px',
                                 backgroundColor: dischargeColor,
-                                border: '1px solid var(--pm-edge)',
+                                border: '1px solid var(--p-edge)',
                                 margin: '2px',
                                 display: 'inline-block',
                                 verticalAlign: 'middle',

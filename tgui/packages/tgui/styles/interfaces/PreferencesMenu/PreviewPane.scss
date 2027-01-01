@@ -5,7 +5,7 @@
     .Dropdown__control {
       border: 0 !important;
       background: none !important;
-      color: var(--pm-link) !important;
+      color: var(--p-link) !important;
 
       &:hover .Dropdown__selected-text {
         text-decoration: underline;
@@ -22,7 +22,7 @@
     flex: 0 0 232px;
     padding: 7px;
     overflow: hidden auto;
-    border: 1px solid var(--pm-edge);
+    border: 1px solid var(--p-edge);
     border-radius: 3px;
 
     &__View {
@@ -32,14 +32,14 @@
       height: 216px;
       padding: 16px;
       box-shadow:
-        0 0 0 1px var(--pm-edge),
-        1px 1px 0 1px var(--pm-groove-light);
+        0 0 0 1px var(--p-edge),
+        1px 1px 0 1px var(--p-groove-light);
 
       &::before {
         content: '';
         position: absolute;
         inset: 0;
-        background: var(--pm-frame);
+        background: var(--p-frame);
         -webkit-mask-box-image: url('~tgui/assets/parchment/art_knotwork_frame.png')
           48 / 16px round;
         pointer-events: none;
@@ -59,7 +59,7 @@
     margin: 0 auto;
     padding: 4px 6px 2px;
     border: 1px solid;
-    border-color: var(--pm-edge);
-    background: var(--pm-panel);
+    border-color: var(--p-edge);
+    background: var(--p-panel);
   }
 }

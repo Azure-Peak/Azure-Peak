@@ -8,7 +8,6 @@ export type AllPagesData = {
   parchment_skin: string;
   menu_sounds: BooleanLike;
   menu_sound_set: string;
-  menu_sound_volume: number;
 
   pq: TrustedHTML;
   hide_pq: BooleanLike;

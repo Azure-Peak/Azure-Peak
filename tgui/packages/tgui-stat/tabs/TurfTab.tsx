@@ -41,10 +41,10 @@ function suppress(event: MouseEvent): void {
   event.preventDefault();
 }
 
-type TurfIconProps = { atomRef: string | null; src: string };
+type TurfIconProps = { src: string };
 
 function TurfIcon(props: TurfIconProps) {
-  const { atomRef, src } = props;
+  const { src } = props;
   const [attempt, setAttempt] = useState(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -54,7 +54,6 @@ function TurfIcon(props: TurfIconProps) {
 
   return (
     <img
-      id={atomRef ?? undefined}
       className="turf-icon"
       src={attempt ? `${src}#${attempt - 1}` : src}
       onError={() => {
@@ -85,8 +84,8 @@ const TurfRow = memo(function TurfRow(props: TurfRowProps) {
       onMouseDown={atomRef ? (event) => clickAtom(event, atomRef) : undefined}
       onContextMenu={suppress}
     >
-      {icon ? <TurfIcon key={icon} atomRef={atomRef} src={icon} /> : null}
-      <span className="link turf-name">{name}</span>
+      {icon ? <TurfIcon key={icon} src={icon} /> : null}
+      <span className="turf-name">{name}</span>
     </div>
   );
 });

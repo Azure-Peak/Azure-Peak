@@ -2,7 +2,7 @@ import { Window } from '../layouts';
 import { ParchmentPage } from './common/parchment';
 
 export const FeedingHole = () => (
-  <Window title="Feeding Hole" width={320} height={300} theme="parchment">
+  <Window title="Feeding Hole" width={320} height={300}>
     <Window.Content>
       <ParchmentPage
         style={{ boxSizing: 'border-box', height: '100%', padding: '12px' }}

@@ -112,8 +112,9 @@
 	var/value = params["value"]
 	if(!istext(value))
 		return FALSE
-	value = trim(value, PREVENT_CHARACTER_TRIM_LOSS(max_length))
-	roleprefs[key] = (encode ? html_encode(value) : value) || null
+	if(encode)
+		value = html_encode(value)
+	roleprefs[key] = trim(value, PREVENT_CHARACTER_TRIM_LOSS(max_length)) || null
 	return TRUE
 
 /datum/job_subpref/text/bounty_crime

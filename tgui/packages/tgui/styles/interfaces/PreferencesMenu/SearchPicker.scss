@@ -1,5 +1,3 @@
-@use './Mixins' as *;
-
 .PreferencesMenu {
   &__SearchPicker {
     display: flex;
@@ -12,14 +10,14 @@
     padding: 0;
     border: 0;
     background: none;
-    color: var(--pm-link);
+    color: var(--p-link);
     font: inherit;
     line-height: 20px;
     text-align: left;
     cursor: var(--cursor-pointer);
 
     &:hover {
-      color: var(--pm-link-hover);
+      color: var(--p-link-hover);
       text-decoration: underline;
     }
 
@@ -33,12 +31,12 @@
     &__Panel {
       box-sizing: border-box;
       padding: 6px;
-      border: 1px solid var(--pm-edge);
+      border: 1px solid var(--p-edge);
       box-shadow:
-        inset 1px 1px 0 var(--pm-groove-light),
-        inset -1px -1px 0 var(--pm-groove-dark),
-        0 3px 8px var(--pm-groove-dark);
-      background: var(--p-bg-light, var(--color-base));
+        inset 1px 1px 0 var(--p-groove-light),
+        inset -1px -1px 0 var(--p-groove-dark),
+        0 3px 8px var(--p-groove-dark);
+      background: var(--color-base);
       color: var(--color-text);
     }
 
@@ -87,7 +85,7 @@
       cursor: var(--cursor-pointer);
 
       &:hover {
-        background: var(--p-hover-bg, var(--button-background-hover));
+        background: var(--button-background-hover);
       }
 
       &--selected {

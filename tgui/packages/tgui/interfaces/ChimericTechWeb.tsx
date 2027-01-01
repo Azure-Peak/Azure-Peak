@@ -74,12 +74,7 @@ export const ChimericTechWeb = () => {
   });
 
   return (
-    <Window
-      theme="parchment"
-      width={600}
-      height={500}
-      title="Chimeric Tech Web"
-    >
+    <Window width={600} height={500} title="Chimeric Tech Web">
       <Window.Content scrollable>
         {/* Status Header */}
         <Section>

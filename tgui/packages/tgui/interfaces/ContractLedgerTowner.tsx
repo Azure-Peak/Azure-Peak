@@ -3,14 +3,14 @@ import { Button } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
-import { formatMammon } from './common/format';
-import { SEAL_AMBER } from './common/parchment';
 import {
   buttonRowStyle,
   SealButton,
-  softStyle,
   Stacked,
+  softStyle,
 } from './ContractLedger/shared';
+import { formatMammon } from './common/format';
+import { SEAL_AMBER } from './common/parchment';
 
 type Tier = 'medium' | 'hard' | 'perilous';
 type Funder = 'personal' | 'crown' | 'company';
@@ -436,7 +436,7 @@ const TownerRegionBar = (props: {
         ...buttonRowStyle,
         margin: '8px -12px -10px',
         padding: '6px 12px',
-        background: 'var(--pm-sheet-stripe)',
+        background: 'var(--p-sheet-stripe)',
       }}
     >
       <span style={{ color: SEAL_AMBER, marginRight: '8px' }}>Region:</span>

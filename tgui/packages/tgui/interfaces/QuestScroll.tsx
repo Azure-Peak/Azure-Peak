@@ -170,8 +170,8 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
             <b>Would you like to provoke the next attack as a challenge?</b>
           </div>
           <div style={marginaliaLine}>
-            Provoking the next attack will give you a single artifact on
-            defeat of the boss, and some additional mammon that is tax free. The
+            Provoking the next attack will give you a single artifact on defeat
+            of the boss, and some additional mammon that is tax free. The
             blockade will be cleared regardless.
           </div>
           <div style={marginaliaLine}>
@@ -183,9 +183,8 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
             {data.blockade_large_party
               ? 'A greater challenge will pull 1 to 2 ghosts to take over boss mobs, and will give you two artifacts on success.'
               : `A greater challenge will summon 1 ghost to take over the boss mob, and will yield you one artifact on success, with a ${data.blockade_second_artifact_chance ?? 0}% chance of a second.`}{' '}
-            If you die, any
-            lost limbs, organs and head are reattached but you will NOT receive an
-            artifact.
+            If you die, any lost limbs, organs and head are reattached but you
+            will NOT receive an artifact.
           </div>
           <div style={marginaliaLine}>
             <ScrollButton
@@ -206,13 +205,16 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {!!data.blockade_armed && !data.blockade_timer_label && (
         <div style={marginaliaLine}>
-          <i>Travel to the blockade. The first attack begins when you arrive.</i>
+          <i>
+            Travel to the blockade. The first attack begins when you arrive.
+          </i>
         </div>
       )}
       {(!!data.armed || !!data.blockade_armed) && !data.complete && (
         <div style={marginaliaLine}>
           <i>
-            Fellows who are not within two screens of you when the contract starts does not count toward its final scaling.
+            Fellows who are not within two screens of you when the contract
+            starts does not count toward its final scaling.
           </i>
         </div>
       )}
@@ -227,7 +229,8 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
         <div style={marginaliaLine}>
           <i>
             Only {data.issued_by || 'the poster'} can open what you recover -
-            Carry it back to them or put it into the nearest HERMES to complete the contract.
+            Carry it back to them or put it into the nearest HERMES to complete
+            the contract.
           </i>
         </div>
       )}
@@ -409,12 +412,7 @@ export const QuestScroll = () => {
 
   if (data.empty) {
     return (
-      <Window
-        title="Contract Scroll"
-        width={520}
-        height={620}
-        theme="parchment"
-      >
+      <Window title="Contract Scroll" width={520} height={620}>
         <Window.Content scrollable>
           <div className="Parchment__Page" style={parchment}>
             <div
@@ -469,7 +467,7 @@ export const QuestScroll = () => {
   const hasRecoveryAddendum = isOutlawry && !!data.recovery_shipment;
 
   return (
-    <Window title="Contract Scroll" width={520} height={680} theme="parchment">
+    <Window title="Contract Scroll" width={520} height={680}>
       <Window.Content scrollable>
         <div className="Parchment__Page" style={parchment}>
           <div className="Parchment__Sheet Parchment__Card Parchment__Card--writ">
@@ -531,7 +529,8 @@ export const QuestScroll = () => {
                 <hr style={divider} />
                 <div style={completionStamp}>THIS WORK IS DONE</div>
                 <div style={{ textAlign: 'center', marginTop: '6px' }}>
-                  Return this scroll to the Contract Ledger to claim your reward.
+                  Return this scroll to the Contract Ledger to claim your
+                  reward.
                 </div>
               </>
             ) : data.blockade_failed ? (

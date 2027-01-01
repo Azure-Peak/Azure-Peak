@@ -3,7 +3,6 @@ import { Dropdown } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
-import { formatRatioPct } from './common/format';
 import {
   buttonRowStyle,
   CheckLine,
@@ -16,6 +15,7 @@ import {
   softStyle,
 } from './ContractLedger/shared';
 import { issueStatusSuffix, LedgerSubTabBar } from './ContractLedgerIssued';
+import { formatRatioPct } from './common/format';
 
 type RumorLogEntry = {
   title: string;

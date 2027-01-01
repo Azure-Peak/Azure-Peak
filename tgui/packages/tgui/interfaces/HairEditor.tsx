@@ -59,9 +59,9 @@ const swatchStyle = (colour: string, selected = false): CSSProperties => ({
   boxSizing: 'border-box',
   width: '18px',
   height: '18px',
-  border: '1px solid var(--pm-edge)',
+  border: '1px solid var(--p-edge)',
   borderRadius: '2px',
-  outline: selected ? '2px solid var(--pm-link)' : undefined,
+  outline: selected ? '2px solid var(--p-link)' : undefined,
   background: colour,
 });
 
@@ -916,7 +916,7 @@ export const HairEditor = () => {
 
   if (!ready) {
     return (
-      <Window title="Custom Hair" theme="parchment" width={440} height={180}>
+      <Window title="Custom Hair" width={440} height={180}>
         <Window.Content style={{ padding: '6px' }}>
           <Section fill>
             Hair customisation is unavailable for the current selection.
@@ -927,7 +927,7 @@ export const HairEditor = () => {
   }
 
   return (
-    <Window title="Custom Hair" theme="parchment" width={440} height={650}>
+    <Window title="Custom Hair" width={440} height={650}>
       <Window.Content style={{ padding: '6px' }}>
         <Stack vertical fill>
           <Stack.Item>
@@ -1033,7 +1033,7 @@ export const HairEditor = () => {
                   width: `${displayWidth}px`,
                   height: `${displayHeight}px`,
                   position: 'relative',
-                  outline: '1px solid var(--pm-edge)',
+                  outline: '1px solid var(--p-edge)',
                   background: BACKGROUND,
                   margin: '0 auto',
                 }}
