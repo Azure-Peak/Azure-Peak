@@ -822,11 +822,16 @@
 	result_item = /obj/item/clothing/cloak/tabard/stabard/surcoat/sofiavest
 
 /obj/item/enchantingkit/strudel2
+	replaces_item = TRUE
 	name = "'Xylixian Fasching Leotard' morphing elixir"
-	target_items = list(/obj/item/clothing/cloak/templar/xylixian/)
+	target_items = list(/obj/item/clothing/cloak/templar/xylixian/,
+						/obj/item/clothing/cloak/tabard/devotee/xylix,
+						/obj/item/clothing/suit/roguetown/shirt/robe,
+						/obj/item/clothing/cloak/raincloak/mortus)
 	result_item = /obj/item/clothing/cloak/templar/xylixian/faux
 
 /obj/item/enchantingkit/strudel3
+	replaces_item = TRUE
 	name = "'Experimental Azurian Fellowshippe Staff' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a mage staff."
 	target_items = list(
