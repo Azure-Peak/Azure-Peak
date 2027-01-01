@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { Tooltip } from 'tgui-core/components';
-
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { inkButtonStyle } from './common/parchment';
+import { InkButton } from './common/parchment';
 import { BeastWrit } from './QuestScroll/BeastWrit';
 import { CarriageWrit } from './QuestScroll/CarriageWrit';
 import { DrowWrit } from './QuestScroll/DrowWrit';
@@ -48,26 +46,6 @@ import {
 } from './QuestScroll/shared';
 import { TownerWrit } from './QuestScroll/TownerWrit';
 import { UndeadWrit } from './QuestScroll/UndeadWrit';
-
-const ScrollButton = (props: {
-  children: ReactNode;
-  disabled?: boolean;
-  tooltip?: string | null;
-  onClick: () => void;
-}) => {
-  const { children, disabled, tooltip, onClick } = props;
-  const button = (
-    <button
-      type="button"
-      aria-disabled={disabled}
-      style={inkButtonStyle({ disabled })}
-      onClick={disabled ? undefined : onClick}
-    >
-      {children}
-    </button>
-  );
-  return tooltip ? <Tooltip content={tooltip}>{button}</Tooltip> : button;
-};
 
 const BountyHeader = (props: {
   reward: number;
@@ -159,9 +137,9 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {hasBlockadeTimer && !!data.blockade_can_call_wave && (
         <div style={marginaliaLine}>
-          <ScrollButton onClick={() => act('call_wave')}>
+          <InkButton onClick={() => act('call_wave')}>
             Provoke the next group of enemies
-          </ScrollButton>
+          </InkButton>
         </div>
       )}
       {hasBlockadeTimer && !!data.blockade_final_offer && (
@@ -175,9 +153,9 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
             blockade will be cleared regardless.
           </div>
           <div style={marginaliaLine}>
-            <ScrollButton onClick={() => act('call_wave')}>
+            <InkButton onClick={() => act('call_wave')}>
               Provoke the next group of enemies
-            </ScrollButton>
+            </InkButton>
           </div>
           <div style={marginaliaLine}>
             {data.blockade_large_party
@@ -187,13 +165,13 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
             will NOT receive an artifact.
           </div>
           <div style={marginaliaLine}>
-            <ScrollButton
+            <InkButton
               disabled={!!data.blockade_greater_blocker}
               tooltip={data.blockade_greater_blocker}
               onClick={() => act('call_greater_challenge')}
             >
               Call a vote for a GREATER challenge (PVP)
-            </ScrollButton>
+            </InkButton>
           </div>
         </>
       )}
@@ -220,9 +198,9 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {!!data.can_refresh_roster && (
         <div style={marginaliaLine}>
-          <ScrollButton onClick={() => act('refresh_roster')}>
+          <InkButton onClick={() => act('refresh_roster')}>
             Count my current fellowship
-          </ScrollButton>
+          </InkButton>
         </div>
       )}
       {!!data.is_towner && !data.complete && (

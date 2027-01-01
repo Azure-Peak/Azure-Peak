@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 
-import { INK, inkButtonStyle, SEAL_AMBER } from './parchment';
+import { INK, InkButton, SEAL_AMBER } from './parchment';
 
 const keepsLetter = (letter: string, index: number) =>
   letter === ' ' || (letter.charCodeAt(0) * 7 + index * 13) % 4 === 0;
@@ -12,25 +12,6 @@ export const starredText = (text: string) =>
 
 export const readText = (canRead: boolean, text: string) =>
   canRead ? text : starredText(text);
-
-export const MachineButton = (props: {
-  children: ReactNode;
-  disabled?: boolean;
-  onClick: () => void;
-  style?: CSSProperties;
-}) => {
-  const { children, disabled, onClick, style } = props;
-  return (
-    <button
-      type="button"
-      disabled={disabled}
-      style={{ ...inkButtonStyle({ disabled }), ...style }}
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  );
-};
 
 const LABEL_STYLE: CSSProperties = { width: '170px', textAlign: 'left' };
 
@@ -47,13 +28,9 @@ export const MachineField = (props: {
       style={{ alignItems: 'center', gap: '12px' }}
     >
       {onClick ? (
-        <MachineButton
-          disabled={disabled}
-          style={LABEL_STYLE}
-          onClick={onClick}
-        >
+        <InkButton disabled={disabled} style={LABEL_STYLE} onClick={onClick}>
           {label}
-        </MachineButton>
+        </InkButton>
       ) : (
         <span
           style={{
@@ -109,9 +86,9 @@ export const MachineRows = (props: {
         {row.icon}
         <div style={{ flex: 1, minWidth: 0 }}>
           {row.onName ? (
-            <MachineButton style={NAME_STYLE} onClick={row.onName}>
+            <InkButton style={NAME_STYLE} onClick={row.onName}>
               {row.name}
-            </MachineButton>
+            </InkButton>
           ) : (
             <span style={{ ...NAME_STYLE, fontWeight: 'bold' }}>
               {row.name}
@@ -125,19 +102,19 @@ export const MachineRows = (props: {
         )}
         <div style={{ flex: `0 0 ${props.priceWidth}`, textAlign: 'right' }}>
           {row.onPrice ? (
-            <MachineButton onClick={row.onPrice}>{row.price}</MachineButton>
+            <InkButton onClick={row.onPrice}>{row.price}</InkButton>
           ) : (
             <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
               {row.price}
             </span>
           )}
         </div>
-        <MachineButton
+        <InkButton
           style={{ flex: 'none', width: '64px' }}
           onClick={row.onButton}
         >
           {row.button}
-        </MachineButton>
+        </InkButton>
       </div>
     ))}
   </div>

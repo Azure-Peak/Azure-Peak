@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
+import { Tooltip } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 
 export const FONT_TINY = 'var(--p-font-tiny)';
@@ -341,6 +342,31 @@ export const compactButtonStyle = (
   padding: '1px 7px',
   fontSize: FONT_LEAD,
 });
+
+export type InkButtonProps = {
+  children: ReactNode;
+  className?: string;
+  disabled?: boolean;
+  style?: CSSProperties;
+  tooltip?: string | null;
+  onClick: () => void;
+};
+
+export const InkButton = (props: InkButtonProps) => {
+  const { children, className, disabled, style, tooltip, onClick } = props;
+  const button = (
+    <button
+      type="button"
+      className={className}
+      aria-disabled={disabled}
+      style={{ ...inkButtonStyle({ disabled }), ...style }}
+      onClick={disabled ? undefined : onClick}
+    >
+      {children}
+    </button>
+  );
+  return tooltip ? <Tooltip content={tooltip}>{button}</Tooltip> : button;
+};
 
 export const ParchmentProgressBar = (props: {
   value: number;

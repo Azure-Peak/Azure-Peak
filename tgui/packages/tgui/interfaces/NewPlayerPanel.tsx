@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
 import { AnimatedNumber, Box, Tooltip } from 'tgui-core/components';
@@ -8,7 +8,8 @@ import { toTitleCase } from 'tgui-core/string';
 import { useClickSounds } from './common/menuSounds';
 import {
   INK_SOFT,
-  inkButtonStyle,
+  InkButton,
+  type InkButtonProps,
   ParchmentPage,
   SEAL_GREEN,
   SEAL_RED,
@@ -98,37 +99,25 @@ const WelcomeAnimation = () => {
   );
 };
 
-const LobbyButton = (props: {
-  children: ReactNode;
-  disabled?: boolean;
-  tooltip?: string | null;
-  onClick: () => void;
-}) => {
-  const { children, disabled, tooltip, onClick } = props;
-  const button = (
-    <button
-      type="button"
-      className="Parchment__Link"
-      aria-disabled={disabled}
-      style={{
-        ...inkButtonStyle({ disabled }),
-        display: 'block',
-        flexShrink: 0,
-        width: '100%',
-        marginBottom: '6px',
-        padding: '5px 10px',
-        overflow: 'hidden',
-        textOverflow: 'ellipsis',
-        whiteSpace: 'nowrap',
-        fontWeight: 'normal',
-      }}
-      onClick={disabled ? undefined : onClick}
-    >
-      {children}
-    </button>
-  );
-  return tooltip ? <Tooltip content={tooltip}>{button}</Tooltip> : button;
+const LOBBY_BUTTON_STYLE: CSSProperties = {
+  display: 'block',
+  flexShrink: 0,
+  width: '100%',
+  marginBottom: '6px',
+  padding: '5px 10px',
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+  fontWeight: 'normal',
 };
+
+const LobbyButton = (props: InkButtonProps) => (
+  <InkButton
+    {...props}
+    className="Parchment__Link"
+    style={LOBBY_BUTTON_STYLE}
+  />
+);
 
 const LobbyField = (props: { label: string; children: ReactNode }) => (
   <div className="Parchment__Field">
