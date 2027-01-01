@@ -967,6 +967,9 @@
 	worn_offsets = list("x" = 0, "y" = 2)
 	color = null
 
+/obj/item/clothing/head/roguetown/decoration/greatplume/otavan
+	color = CLOTHING_OTAVAN_ORANGE
+
 /obj/item/clothing/head/roguetown/decoration/featherplume
 	name = "helmet's featherplume"
 	desc = "A resplendent plume, intended to be worn atop a helmet; a touch of flamboyance, indiscriminate of the alloy."
@@ -992,6 +995,10 @@
 		if(get_detail_color())
 			pic.color = get_detail_color()
 		add_overlay(pic)
+
+/obj/item/clothing/head/roguetown/decoration/featherplume/otavan
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
 
 /obj/item/clothing/head/roguetown/decoration/crestplume
 	name = "helmet's crestplume"
