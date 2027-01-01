@@ -918,6 +918,9 @@
 /obj/machinery/light/rogue/firebowl/off,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave)
+"ahD" = (
+/turf/open/floor/rogue/tile,
+/area/rogue/indoors/town/dwarfin/tailor)
 "ahG" = (
 /obj/effect/decal/cobbleedge{
 	dir = 10;
@@ -20268,9 +20271,8 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/tavern)
 "dxS" = (
-/obj/structure/table/wood/cloth/purple,
-/turf/closed/wall/mineral/rogue/stone,
-/area/rogue/indoors/town/garrison)
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/indoors/town/dwarfin/tailor)
 "dxW" = (
 /obj/structure/fluff/railing/wood/north{
 	pixel_x = 2;
@@ -23253,6 +23255,9 @@
 /obj/structure/fluff/railing/corner,
 /turf/open/floor/carpet/red,
 /area/rogue/indoors/town/tavern)
+"dXO" = (
+/turf/open/floor/carpet/red,
+/area/rogue/indoors/town/dwarfin/tailor)
 "dXP" = (
 /obj/structure/table/wood,
 /obj/effect/decal/cleanable/dirt/dust,
@@ -24833,9 +24838,6 @@
 "elH" = (
 /turf/closed/wall/mineral/rogue/pipe,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
-"elJ" = (
-/turf/open/floor/rogue/ruinedwood/herringbone,
-/area/rogue/indoors/town/dwarfin/tailor)
 "elL" = (
 /obj/machinery/light/rogue/candle/r,
 /turf/open/floor/rogue/wood,
@@ -25167,13 +25169,6 @@
 /obj/structure/roguemachine/headeater/treasureseeker/keep,
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/steward)
-"epd" = (
-/obj/structure/mineral_door/wood{
-	locked = 1;
-	lockid = "tailor"
-	},
-/turf/open/floor/rogue/wood,
-/area/rogue/indoors/town/dwarfin/tailor)
 "epg" = (
 /obj/structure/roguewindow/openclose,
 /turf/open/floor/rogue/ruinedwood,
@@ -26566,15 +26561,8 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town)
 "eBF" = (
-/obj/structure/curtain/magenta{
-	alpha = 200
-	},
-/obj/structure/roguewindow/harem2{
-	max_integrity = 1000;
-	pixel_x = -1
-	},
-/turf/open/floor/rogue/churchbrick,
-/area/rogue/indoors/town/bath)
+/turf/closed/wall/mineral/rogue/wooddark,
+/area/rogue/indoors/town/dwarfin/tailor)
 "eBM" = (
 /obj/structure/spider/stickyweb{
 	icon_state = "stickyweb2"
@@ -37380,9 +37368,6 @@
 /obj/structure/flora/mushroomcluster,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/indoors/town/zhurch)
-"gra" = (
-/turf/closed/wall/mineral/rogue/stone,
-/area/rogue/indoors/town/dwarfin/tailor)
 "grb" = (
 /obj/effect/decal/cobbleedge{
 	dir = 1
@@ -39749,6 +39734,9 @@
 /obj/structure/chair/stool/rogue,
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/bath)
+"gML" = (
+/turf/closed/wall/mineral/rogue/craftstone,
+/area/rogue/indoors/town/dwarfin/tailor)
 "gMM" = (
 /obj/structure/chair/wood/rogue,
 /turf/open/floor/rogue/woodturned,
@@ -53134,6 +53122,12 @@
 /obj/effect/spawner/lootdrop/roguetown/sewers,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/town/sewer)
+"jce" = (
+/obj/structure/roguewindow/openclose{
+	dir = 4
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/dwarfin/tailor)
 "jcg" = (
 /obj/item/restraints/legcuffs/beartrap/armed/camouflage,
 /turf/open/water/swamp,
@@ -68725,6 +68719,9 @@
 /obj/structure/flora/roguegrass,
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/under/cave/his_vault/puzzle)
+"lEc" = (
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/indoors/town/dwarfin/tailor)
 "lEd" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -87275,6 +87272,9 @@
 /obj/effect/spawner/lootdrop/general_loot_mid/x3,
 /turf/open/floor/rogue/church,
 /area/rogue/under/cave/licharena/bossroom)
+"oKq" = (
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/indoors/town/dwarfin/tailor)
 "oKy" = (
 /obj/structure/closet/crate/chest,
 /obj/item/rope/chain,
@@ -89519,9 +89519,6 @@
 	},
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/beach)
-"pdc" = (
-/turf/open/floor/rogue/tile,
-/area/rogue/indoors/town/dwarfin/tailor)
 "pde" = (
 /obj/structure/rack/rogue,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
@@ -92941,9 +92938,6 @@
 /obj/item/book/rogue/robber,
 /turf/open/floor/carpet/red,
 /area/rogue/under/cave/mazedungeon)
-"pGZ" = (
-/turf/closed/wall/mineral/rogue/craftstone,
-/area/rogue/indoors/town/dwarfin/tailor)
 "pHd" = (
 /turf/closed/wall/mineral/rogue/tent{
 	dir = 1
@@ -103930,7 +103924,7 @@
 	locked = 1;
 	lockid = "tailor"
 	},
-/turf/open/floor/rogue/concrete,
+/turf/open/floor/rogue/wood,
 /area/rogue/indoors/town/dwarfin/tailor)
 "rzm" = (
 /obj/structure/fluff/railing/corner/north_east,
@@ -105709,12 +105703,6 @@
 /obj/structure/stairs,
 /turf/open/floor/rogue/blocks/green,
 /area/rogue/under/town/sewer)
-"rOe" = (
-/obj/structure/roguewindow/openclose{
-	dir = 4
-	},
-/turf/open/floor/rogue/concrete,
-/area/rogue/indoors/town/dwarfin/tailor)
 "rOi" = (
 /obj/structure/table/wood,
 /obj/item/natural/bundle/fibers/full{
@@ -127935,9 +127923,6 @@
 /obj/structure/fluff/railing/wood,
 /turf/open/floor/rogue/twig,
 /area/rogue/outdoors/bog/north)
-"vDi" = (
-/turf/open/floor/carpet/red,
-/area/rogue/indoors/town/dwarfin/tailor)
 "vDk" = (
 /obj/structure/closet/crate/roguecloset/inn/chest,
 /obj/effect/decal/cleanable/dirt/cobweb{
@@ -127973,9 +127958,6 @@
 	},
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/his_vault/puzzle)
-"vDv" = (
-/turf/closed/wall/mineral/rogue/wooddark,
-/area/rogue/indoors/town/dwarfin/tailor)
 "vDw" = (
 /obj/structure/flora/roguegrass/herb/paris,
 /obj/effect/decal/edge_corner{
@@ -130085,9 +130067,6 @@
 /obj/machinery/light/rogue/oven/west,
 /turf/open/floor/rogue/cobble,
 /area/rogue/indoors/town)
-"vVW" = (
-/turf/open/floor/rogue/ruinedwood/spiral,
-/area/rogue/indoors/town/dwarfin/tailor)
 "vVX" = (
 /turf/open/floor/rogue/woodturned,
 /area/rogue/outdoors/town/roofs/keep)
@@ -140398,6 +140377,13 @@
 "xHV" = (
 /turf/open/transparent/openspace,
 /area/rogue/indoors/town/dwarfin)
+"xHW" = (
+/obj/structure/mineral_door/wood{
+	locked = 1;
+	lockid = "tailor"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/indoors/town/dwarfin/tailor)
 "xHX" = (
 /turf/closed/wall/mineral/rogue/stone,
 /area/rogue/outdoors/beach/central)
@@ -179662,7 +179648,7 @@ hSR
 hSR
 lBr
 gKB
-eBF
+rFi
 nZz
 dOV
 tkF
@@ -302572,11 +302558,11 @@ exD
 exD
 etw
 oxN
-pdc
-pdc
+ahD
+ahD
 oxF
-pdc
-pdc
+ahD
+ahD
 udc
 ryO
 ryO
@@ -303024,11 +303010,11 @@ exD
 exD
 etw
 oxN
-pdc
-vVW
+ahD
+dxS
 iBz
-vVW
-pdc
+dxS
+ahD
 udc
 kun
 ryO
@@ -303476,10 +303462,10 @@ exD
 exD
 etw
 oCf
-pdc
-vVW
+ahD
+dxS
 hRa
-vVW
+dxS
 xqg
 smL
 nUn
@@ -303928,10 +303914,10 @@ exD
 exD
 etw
 oCf
-pdc
-vVW
-vVW
-vVW
+ahD
+dxS
+dxS
+dxS
 qFv
 smL
 cgA
@@ -304382,7 +304368,7 @@ etw
 kSg
 sqS
 iQQ
-vVW
+dxS
 vrX
 auR
 smL
@@ -304830,12 +304816,12 @@ pWp
 fZp
 exD
 exD
-gra
-gra
-gra
-gra
+oKq
+oKq
+oKq
+oKq
 onM
-gra
+oKq
 cvZ
 smL
 ebS
@@ -305282,12 +305268,12 @@ iJg
 nHl
 exD
 exD
-gra
+oKq
 wXv
 fRa
 aHu
-elJ
-rzj
+lEc
+xHW
 gKR
 gKR
 vsX
@@ -305734,12 +305720,12 @@ exD
 exD
 exD
 exD
-gra
+oKq
 sWh
-elJ
-elJ
-elJ
-gra
+lEc
+lEc
+lEc
+oKq
 igG
 gKR
 pdQ
@@ -306186,12 +306172,12 @@ exD
 exD
 exD
 exD
-gra
+oKq
 koP
 jnz
-vDi
-vDi
-gra
+dXO
+dXO
+oKq
 taw
 gKR
 gKR
@@ -306638,12 +306624,12 @@ exD
 exD
 exD
 exD
-gra
-gra
-gra
+oKq
+oKq
+oKq
 fOs
 hcq
-gra
+oKq
 uzR
 azv
 tPX
@@ -307092,10 +307078,10 @@ exD
 wfT
 exD
 hAg
-gra
-gra
-gra
-gra
+oKq
+oKq
+oKq
+oKq
 kWN
 wmX
 tPX
@@ -414667,11 +414653,11 @@ bGf
 bGf
 bGf
 kSK
-vDv
+eBF
 ykk
-rOe
+jce
 ykk
-vDv
+eBF
 lvw
 mKh
 lvw
@@ -415121,7 +415107,7 @@ bGf
 kSK
 ykk
 kpD
-vDi
+dXO
 sNH
 ykk
 fVR
@@ -415573,7 +415559,7 @@ bGf
 kSK
 ykk
 vhD
-vDi
+dXO
 dSj
 ykk
 lel
@@ -416025,7 +416011,7 @@ bGf
 kSK
 ykk
 exq
-vDi
+dXO
 azY
 ykk
 oqT
@@ -416479,7 +416465,7 @@ ykk
 xvu
 lty
 lty
-vDv
+eBF
 lvw
 lvw
 lvw
@@ -416927,9 +416913,9 @@ bGf
 bGf
 aKx
 qUd
-vDv
+eBF
 ykk
-vDv
+eBF
 pJS
 ykk
 oqT
@@ -418287,7 +418273,7 @@ bww
 tVY
 eQI
 cud
-vDv
+eBF
 lvw
 lvw
 lvw
@@ -419639,10 +419625,10 @@ bGf
 bGf
 bGf
 kSK
-pGZ
+gML
 lfI
 uJP
-pdc
+ahD
 ykk
 oqT
 iTC
@@ -420091,11 +420077,11 @@ bGf
 bGf
 bGf
 kSK
-pGZ
+gML
 fjN
 uJP
-pdc
-vDv
+ahD
+eBF
 lvw
 lvw
 lvw
@@ -420543,7 +420529,7 @@ bGf
 bGf
 bGf
 kSK
-pGZ
+gML
 gqh
 hlS
 peU
@@ -420998,8 +420984,8 @@ kSK
 bww
 bCR
 iIa
-vDi
-vDv
+dXO
+eBF
 bAd
 bNV
 qQe
@@ -421447,11 +421433,11 @@ bGf
 bGf
 bGf
 kSK
-vDv
+eBF
 dlQ
-vDv
-epd
-vDv
+eBF
+rzj
+eBF
 ryO
 ryO
 ryO
@@ -428245,7 +428231,7 @@ iWa
 iWa
 aDk
 jWw
-dxS
+jWw
 aaB
 vmi
 vmi
