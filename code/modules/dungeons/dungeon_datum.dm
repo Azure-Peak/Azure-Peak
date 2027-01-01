@@ -393,7 +393,14 @@
 
 /datum/dungeon/proc/claim_mob(mob/living/claimed, side)
 	set_side(claimed, side)
-	addtimer(CALLBACK(src, PROC_REF(tag_gear), WEAKREF(claimed)), CONTRACT_GEAR_MARK_DELAY)
+	addtimer(CALLBACK(src, PROC_REF(finish_claim), WEAKREF(claimed)), CONTRACT_GEAR_MARK_DELAY)
+
+/datum/dungeon/proc/finish_claim(datum/weakref/mob_ref)
+	var/mob/living/claimed = mob_ref.resolve()
+	if(!claimed)
+		return
+	claimed.faction -= FACTION_CABAL
+	tag_gear(mob_ref)
 
 /datum/dungeon/proc/set_side(mob/living/claimed, side)
 	claimed.faction -= list(FACTION_DUNGEON, FACTION_DUNGEON_2)
