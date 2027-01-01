@@ -184,7 +184,7 @@
 /obj/item/clothing/cloak/raincloak/white
 	color = CLOTHING_WHITE
 
-obj/item/clothing/cloak/raincloak/magenta
+/obj/item/clothing/cloak/raincloak/magenta
 	color = CLOTHING_MAGENTA
 
 /obj/item/clothing/head/hooded/rainhood
