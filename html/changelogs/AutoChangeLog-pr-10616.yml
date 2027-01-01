@@ -1,4 +1,0 @@
-author: "WeNeedMorePhoron"
-delete-after: True
-changes:
-  - rscadd: "Donator kits should be now compatible with most if not all artifacts without overriding their states. Also did the same to deal with certain edgecase."
