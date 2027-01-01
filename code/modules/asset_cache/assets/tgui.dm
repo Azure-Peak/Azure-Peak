@@ -17,6 +17,13 @@
 		"tgui-panel.bundle.css" = "tgui/public/tgui-panel.bundle.css",
 	)
 
+/datum/asset/simple/tgui_stat
+	keep_local_name = FALSE
+	assets = list(
+		"tgui-stat.bundle.js" = "tgui/public/tgui-stat.bundle.js",
+		"tgui-stat.bundle.css" = "tgui/public/tgui-stat.bundle.css",
+	)
+
 #else
 /datum/asset/simple/tgui
 	keep_local_name = TRUE
@@ -30,6 +37,13 @@
 	assets = list(
 		"tgui-panel.bundle.js" = file("tgui/public/tgui-panel.bundle.js"),
 		"tgui-panel.bundle.css" = file("tgui/public/tgui-panel.bundle.css"),
+	)
+
+/datum/asset/simple/tgui_stat
+	keep_local_name = TRUE
+	assets = list(
+		"tgui-stat.bundle.js" = file("tgui/public/tgui-stat.bundle.js"),
+		"tgui-stat.bundle.css" = file("tgui/public/tgui-stat.bundle.css"),
 	)
 
 #endif

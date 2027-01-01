@@ -108,6 +108,14 @@
         "terser": "^5.49.0",
       },
     },
+    "packages/tgui-stat": {
+      "name": "tgui-stat",
+      "version": "6.0.0",
+      "dependencies": {
+        "react": "^19.2.8",
+        "react-dom": "^19.2.8",
+      },
+    },
     "packages/tgui-webworkers": {
       "name": "tgui-webworkers",
       "version": "0.0.1",
@@ -843,6 +851,8 @@
     "tgui-panel": ["tgui-panel@workspace:packages/tgui-panel"],
 
     "tgui-setup": ["tgui-setup@workspace:packages/tgui-setup"],
+
+    "tgui-stat": ["tgui-stat@workspace:packages/tgui-stat"],
 
     "tgui-webworkers": ["tgui-webworkers@workspace:packages/tgui-webworkers"],
 

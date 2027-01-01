@@ -95,7 +95,7 @@ GLOBAL_LIST_EMPTY(respawncounts)
 	if(href_list["reload_tguipanel"])
 		nuke_chat()
 	if(href_list["reload_statbrowser"])
-		stat_panel.reinitialize()
+		initialize_stat_panel()
 	//Logs all hrefs, except chat pings
 	if(!(href_list["_src_"] == "chat" && href_list["proc"] == "ping" && LAZYLEN(href_list) == 2))
 		log_href("[src] (usr:[usr]\[[COORD(usr)]\]) : [hsrc ? "[hsrc] " : ""][href]")
@@ -426,12 +426,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 				alert(mob, "You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
 
 	tgui_panel.initialize()
-	stat_panel.initialize(
-		inline_html = file("html/statbrowser.html"),
-		inline_js = file("html/statbrowser.js"),
-		inline_css = file("html/statbrowser.css"),
-	)
-	apply_statbrowser_theme()
+	initialize_stat_panel()
 	addtimer(CALLBACK(src, PROC_REF(check_panel_loaded)), 30 SECONDS)
 
 	connection_time = world.time
@@ -1257,6 +1252,15 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		return
 	to_chat(src, span_userdanger("Statpanel failed to load, click <a href='byond://?src=[REF(src)];reload_statbrowser=1'>here</a> to reload the panel "))
 
+/client/proc/initialize_stat_panel()
+	statbrowser_stats_shown = FALSE
+	statbrowser_admin_tabs_shown = FALSE
+	stat_panel.initialize(
+		assets = list(
+			get_asset_datum(/datum/asset/simple/tgui_stat),
+		))
+	apply_statbrowser_theme()
+
 /client/proc/apply_statbrowser_theme()
 	if(!prefs)
 		return
@@ -1292,12 +1296,18 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 	set hidden = TRUE
 	init_verbs()
 
+/client/verb/debug_stat_panel()
+	set name = "Debug Stat Panel"
+	set hidden = TRUE
+	stat_panel.send_message("create_debug")
+
 /**
  * Handles incoming messages from the stat-panel TGUI.
  */
 /client/proc/on_stat_panel_message(type, payload)
 	switch(type)
 		if("Update-Verbs")
+			statbrowser_stats_shown = FALSE
 			init_verbs()
 		if("Remove-Tabs")
 			panel_tabs -= payload["tab"]

@@ -227,7 +227,7 @@ export const TguiTarget = new Juke.Target({
   inputs: [
     'tgui/rspack.config.ts',
     'tgui/**/package.json',
-    'tgui/packages/**/*.+(js|cjs|ts|tsx|jsx|scss)',
+    'tgui/packages/**/*.+(js|cjs|ts|tsx|jsx|scss|css)',
   ],
   outputs: [
     'tgui/public/tgui.bundle.css',
@@ -236,6 +236,8 @@ export const TguiTarget = new Juke.Target({
     'tgui/public/tgui-panel.bundle.js',
     'tgui/public/tgui-say.bundle.css',
     'tgui/public/tgui-say.bundle.js',
+    'tgui/public/tgui-stat.bundle.css',
+    'tgui/public/tgui-stat.bundle.js',
   ],
   executes: () => bun('tgui:build'),
 });

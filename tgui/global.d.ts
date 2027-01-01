@@ -30,6 +30,11 @@ declare module '*.scss' {
   export default content;
 }
 
+declare module '*.css' {
+  const content: string;
+  export default content;
+}
+
 namespace JSX {
   interface IntrinsicElements {
     marquee: any;

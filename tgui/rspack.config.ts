@@ -28,6 +28,7 @@ export default defineConfig({
   entry: {
     tgui: './packages/tgui',
     'tgui-panel': './packages/tgui-panel',
+    'tgui-stat': './packages/tgui-stat',
   },
   mode: 'production',
   module: {
