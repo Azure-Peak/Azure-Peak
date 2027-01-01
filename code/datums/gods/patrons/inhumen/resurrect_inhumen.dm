@@ -443,12 +443,12 @@ GLOBAL_LIST_INIT(baotha_drugs, list(
 	density = FALSE
 	max_integrity = 600
 
-	// Who is our cowardice target
+	/// Who is our cowardice target
 	var/mob/living/target
 	var/orc_count = 0
-	// Orcs to spawn, let's keep this at one because carbon orcs are wicked.
+	/// Orcs to spawn, let's keep this at one because carbon orcs are wicked.
 	var/max_orcs = 1
-	// When has our cowardice target been out of range for too long?
+	/// When has our cowardice target been out of range for too long?
 	var/out_of_range_since = 0
 	var/lifetime = 15 MINUTES
 
