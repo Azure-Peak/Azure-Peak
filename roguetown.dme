@@ -556,7 +556,6 @@
 #include "code\controllers\subsystem\rogue\role_class_handler\role_class_handler.dm"
 #include "code\controllers\subsystem\rogue\role_class_handler\class_select_handler\class_select_handler.dm"
 #include "code\controllers\subsystem\rogue\triumphs\triumph_adjust_procs.dm"
-#include "code\controllers\subsystem\rogue\triumphs\triumph_buy_menu.dm"
 #include "code\controllers\subsystem\rogue\triumphs\triumph_modkit.dm"
 #include "code\controllers\subsystem\rogue\triumphs\triumph_rewards.dm"
 #include "code\controllers\subsystem\rogue\triumphs\triumphs.dm"

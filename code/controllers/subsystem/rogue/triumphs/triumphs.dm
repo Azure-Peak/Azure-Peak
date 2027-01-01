@@ -21,27 +21,6 @@ SUBSYSTEM_DEF(triumphs)
 	// When the server session is about to end we will write it all in.
 	var/list/triumph_amount_cache = list()
 
-/*
-	TRIUMPH BUY MENU THINGS
-*/
-	// Whether triumph buys are enabled
-	var/triumph_buys_enabled = FALSE
-	//init list to hold triumph buy menus for the session (aka menu data)
-	// Assc list "ckey" = datum
-	var/list/active_triumph_menus = list()
-
-	// display limit per page in a category on the user menu
-	var/page_display_limit = 12
-
-	// This represents the triumph buy organization on the main SS for triumphs
-	// Each key is a category name
-	// And then the list will have a number in a string that leads to a list of datums
-	var/list/list/list/central_state_data = list(
-		TRIUMPH_CAT_ROUND_EFX = 0,
-		TRIUMPH_CAT_CHARACTER = 0,
-		TRIUMPH_CAT_MISC = 0,
-		TRIUMPH_CAT_ACTIVE_DATUMS = 0
-	)
 	var/list/legacy_triumphs = null
 
 
@@ -68,26 +47,6 @@ SUBSYSTEM_DEF(triumphs)
 	for(var/cur_path in subtypesof(/datum/triumph_buy))
 		var/datum/triumph_buy/cur_datum = new cur_path // We will do this
 		triumph_buy_datums += cur_datum
-		central_state_data[cur_datum.category] += 1 // Tally up the totals here to save on a total of one loop
-
-	// Make a local copy I guess?
-	var/list/copy_list = triumph_buy_datums.Copy()
-
-	//Figure out how many lists we are about to make to represent the pages
-	for(var/catty_key in central_state_data)
-		var/page_count = ceil(central_state_data[catty_key]/page_display_limit) // Get the page count total
-		central_state_data[catty_key] = list() // Now we swap the numbers out for lists on each cat as it will contain lists representing one page
-
-		// Now fill in the lists starting at index "1"
-		for(var/page_numba in 1 to page_count)
-			central_state_data[catty_key]["[page_numba]"] = list()
-			for(var/ii = copy_list.len, ii > 0, ii--)
-				var/datum/triumph_buy/current_triumph_buy_datum = copy_list[ii]
-				if(current_triumph_buy_datum.category == catty_key)
-					central_state_data[catty_key]["[page_numba]"] += current_triumph_buy_datum
-					copy_list -= current_triumph_buy_datum
-				if(central_state_data[catty_key]["[page_numba]"].len == page_display_limit)
-					break
 
 /*
 	This occurs when you try to buy a triumph condition and sets it up
@@ -122,7 +81,7 @@ SUBSYSTEM_DEF(triumphs)
 
 
 		stick_it_in.on_buy()
-		call_menu_refresh()
+
 /*
 	This occurs when you try to unbuy a triumph condition and removes it
 */
@@ -141,48 +100,6 @@ SUBSYSTEM_DEF(triumphs)
 		pull_it_out.on_removal()
 
 		active_triumph_buy_queue -= pull_it_out
-
-// Same deal as the role class stuff, we are only really just caching this to update displays as people buy stuff.
-// So we have to be careful to not leave it in when unneeded otherwise we will have to keep track of which menus are actually open.
-/datum/controller/subsystem/triumphs/proc/startup_triumphs_menu(client/C)
-	if(!triumph_buys_enabled)
-		return
-	if(C)
-		var/datum/triumph_buy_menu/check_this = active_triumph_menus[C.ckey]
-		if(!check_this)
-			check_this = new()
-			active_triumph_menus[C.ckey] = check_this
-		check_this.linked_client = C
-		check_this.ui_interact(C.mob)
-
-/*
-	This tells all alive triumph datums to re_update their visuals, shitty but ya
-*/
-/datum/controller/subsystem/triumphs/proc/call_menu_refresh()
-	for(var/MENS in active_triumph_menus)
-		var/datum/triumph_buy_menu/current_view = active_triumph_menus[MENS]
-		if(!current_view) // Insure we actually have something yes?
-			active_triumph_menus.Remove(MENS)
-			continue
-
-		if(!current_view.linked_client) // We have something and it has no client
-			active_triumph_menus.Remove(MENS)
-			qdel(current_view)
-			continue
-
-		SStgui.update_uis(current_view)
-
-
-// We cleanup the datum thats just holding the stuff for displaying the menu.
-/datum/controller/subsystem/triumphs/proc/remove_triumph_buy_menu(client/C)
-	if(C && active_triumph_menus[C.ckey])
-		var/datum/triumph_buy_menu/me_local = active_triumph_menus[C.ckey]
-		active_triumph_menus.Remove(C.ckey)
-		qdel(me_local)
-
-// Called from the place its slopped in in SSticker, this will occur right after the gamemode starts ideally, aka roundstart.
-/datum/controller/subsystem/triumphs/proc/fire_on_PostSetup()
-	call_menu_refresh()
 
 /datum/controller/subsystem/triumphs/proc/end_triumph_saving_time()
 	to_world(span_boldannounce(" Recording VICTORIES to the WORLD END MACHINE. "))

@@ -92,7 +92,6 @@
 	user.close_reference_windows()
 
 	migrant.hide_ui()
-	SStriumphs.remove_triumph_buy_menu(user.client)
 
 
 /// This proc is used in every single act() to notify the user what they have changed.
