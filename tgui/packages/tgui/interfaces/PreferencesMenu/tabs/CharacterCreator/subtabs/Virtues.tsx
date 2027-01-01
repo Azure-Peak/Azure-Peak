@@ -1,15 +1,51 @@
-import { PrefRow } from 'pm/components';
+import { PrefRow, QuirkDetails, VirtueDetails } from 'pm/components';
 import { useConstantPrefs } from 'pm/constant_data';
 import { usePopupId } from 'pm/popups';
 import { useBackendStrict } from 'tgui/backend';
-import { Box, Section } from 'tgui-core/components';
+import { Box, Button, Section } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 import type {
+  CharFlaw,
   IdentityData,
   QuirkWithMetadata,
   VirtueWithMetadata,
 } from '../data';
 
+const hasFreeBonus = ({ virtue }: VirtueWithMetadata) =>
+  virtue.picked_choices.length < virtue.max_choices && virtue.next_cost <= 0;
+
+const hasFreeOption = (flaw: CharFlaw) =>
+  flaw.picked_choices.length < flaw.max_choices;
+
+type ChoiceButtonProps = {
+  open: boolean;
+  text: string;
+  picked: number;
+  max: number;
+  onClick: () => void;
+};
+
+const ChoiceButton = (props: ChoiceButtonProps) => {
+  const { open, text, picked, max, onClick } = props;
+
+  return (
+    <Button
+      className={classes([
+        'PreferencesMenu__Virtues__Bonus',
+        open && 'PreferencesMenu__Virtues__Bonus--open',
+      ])}
+      fluid
+      onClick={onClick}
+    >
+      {text} - {picked}/{max}
+    </Button>
+  );
+};
+
 export const SubtabVirtues = () => {
+  const { data } = useBackendStrict<IdentityData>();
+  const { quirks, virtues } = data;
+
   return (
     <Section
       fill
@@ -17,34 +53,46 @@ export const SubtabVirtues = () => {
       className="PreferencesMenu__Section__NoChildPadding"
     >
       <Box className="PreferencesMenu__Grid PreferencesMenu__TwoColumn">
-        <SubtabVirtuesCardTraits />
-        <SubtabVirtuesCardVices />
+        <Box className="PreferencesMenu__Virtues">
+          <StatpackCard />
+          {virtues.map((virtue) => (
+            <VirtueEntry key={virtue.id} entry={virtue} />
+          ))}
+        </Box>
+        <Box className="PreferencesMenu__Virtues">
+          {quirks.map((quirk) => (
+            <QuirkEntry key={quirk.id} entry={quirk} />
+          ))}
+          <SubtabVirtuesCardVices />
+        </Box>
       </Box>
     </Section>
   );
 };
 
-export const SubtabVirtuesCardTraits = () => {
+const StatpackCard = () => {
+  const [constantData] = useConstantPrefs();
   const { data } = useBackendStrict<IdentityData>();
-  const { quirks, statpack_name, virtues } = data;
+  const { statpack_name } = data;
   const [, setPopupId] = usePopupId();
+  const statpack = Object.values(constantData?.statpacks ?? {}).find(
+    (pack) => pack.name === statpack_name,
+  );
 
   return (
-    <Section
-      title="Virtues and Quirks"
-      className="PreferencesMenu__Section__Virtues"
-    >
+    <Section title="Statpack" className="PreferencesMenu__Section__Virtues">
       <PrefRow.Pick
-        label="Statpack"
+        label="Selected"
         value={statpack_name}
         onClick={() => setPopupId('Statpack')}
       />
-      {virtues.map((virtue) => (
-        <VirtueEntry key={virtue.id} entry={virtue} />
-      ))}
-      {quirks.map((quirk) => (
-        <QuirkEntry key={quirk.id} entry={quirk} />
-      ))}
+      {statpack ? (
+        <Box
+          className="PreferencesMenu__Virtues__Details"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
+          dangerouslySetInnerHTML={{ __html: statpack.desc }}
+        />
+      ) : null}
     </Section>
   );
 };
@@ -54,11 +102,15 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
   const { act } = useBackendStrict();
   const { id, slot_name, virtue, spawn_error } = entry;
   const [, setPopupId] = usePopupId();
+  const [constantData] = useConstantPrefs();
+  const constantVirtue = Object.values(constantData?.virtues ?? {}).find(
+    ({ name }) => name === virtue.name,
+  );
 
   return (
-    <>
+    <Section title={slot_name} className="PreferencesMenu__Section__Virtues">
       <PrefRow.Pick
-        label={slot_name}
+        label="Selected"
         value={virtue.name}
         warning={
           spawn_error &&
@@ -90,19 +142,26 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
         />
       ))}
       {virtue.max_choices > 0 ? (
-        <PrefRow.Pick
-          className="PreferencesMenu__Row--indented"
-          value={
+        <ChoiceButton
+          open={hasFreeBonus(entry)}
+          text={
             virtue.picked_choices.length >= virtue.max_choices
               ? 'Change Bonuses'
               : virtue.next_cost > 0
                 ? `Pick Bonus (${virtue.next_cost} TRI)`
                 : 'Pick Bonus'
           }
+          picked={virtue.picked_choices.length}
+          max={virtue.max_choices}
           onClick={() => setPopupId('BonusSelect', { virtue: id })}
         />
       ) : null}
-    </>
+      {constantVirtue ? (
+        <Box className="PreferencesMenu__Virtues__Details">
+          <VirtueDetails virtue={constantVirtue} />
+        </Box>
+      ) : null}
+    </Section>
   );
 };
 
@@ -111,15 +170,27 @@ export const QuirkEntry = (props: { entry: QuirkWithMetadata }) => {
   const { id, slot_name, quirk, spawn_error } = entry;
   const [, setPopupId] = usePopupId();
 
+  const [constantData] = useConstantPrefs();
+  const constantQuirk = Object.values(constantData?.quirks ?? {}).find(
+    ({ name }) => name === quirk.name,
+  );
+
   return (
-    <PrefRow.Pick
-      label={slot_name}
-      value={quirk.name}
-      warning={
-        spawn_error && `This quirk will not be applied on spawn: ${spawn_error}`
-      }
-      onClick={() => setPopupId('Quirk', { id })}
-    />
+    <Section title={slot_name} className="PreferencesMenu__Section__Virtues">
+      <PrefRow.Pick
+        label="Selected"
+        value={quirk.name}
+        warning={
+          spawn_error && `This quirk will not be applied on spawn: ${spawn_error}`
+        }
+        onClick={() => setPopupId('Quirk', { id })}
+      />
+      {constantQuirk ? (
+        <Box className="PreferencesMenu__Virtues__Details">
+          <QuirkDetails quirk={constantQuirk} />
+        </Box>
+      ) : null}
+    </Section>
   );
 };
 
@@ -156,13 +227,15 @@ export const SubtabVirtuesCardVices = () => {
             />
           ))}
           {flaw.max_choices > 0 ? (
-            <PrefRow.Pick
-              className="PreferencesMenu__Row--indented"
-              value={
+            <ChoiceButton
+              open={hasFreeOption(flaw)}
+              text={
                 flaw.picked_choices.length >= flaw.max_choices
                   ? 'Change Options'
                   : 'Pick Option'
               }
+              picked={flaw.picked_choices.length}
+              max={flaw.max_choices}
               onClick={() => setPopupId('BonusSelect', { flaw: flaw.type })}
             />
           ) : null}

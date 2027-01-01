@@ -1,0 +1,27 @@
+@use './Mixins' as *;
+
+.PreferencesMenu__Virtues {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  .Section {
+    flex: none;
+    margin: 0;
+  }
+
+  &__Details {
+    padding: 6px 0 4px;
+    color: var(--pm-row-text);
+  }
+
+  &__Bonus {
+    margin: 6px 0 2px;
+    text-align: center;
+
+    &--open.Button {
+      border-color: var(--pm-link);
+      color: var(--pm-link) !important;
+    }
+  }
+}

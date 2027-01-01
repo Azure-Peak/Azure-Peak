@@ -1,7 +1,6 @@
-import { usePopupId } from 'pm/popups';
 import type { AllPagesData } from 'pm/tabs/CharacterCreator/data';
 import { useBackendStrict } from 'tgui/backend';
-import { Box, Icon } from 'tgui-core/components';
+import { Box } from 'tgui-core/components';
 import { NavButton } from './NavButton';
 
 export enum Subtab {
@@ -27,7 +26,6 @@ export const Rail = (props: RailProps) => {
   const { subtab, setSubtab } = props;
   const { data } = useBackendStrict<AllPagesData>();
   const { real_name } = data;
-  const [, setPopupId] = usePopupId();
 
   const page = (name: string, target: Subtab) => (
     <NavButton
@@ -41,17 +39,7 @@ export const Rail = (props: RailProps) => {
 
   return (
     <Box className="PreferencesMenu__Rail">
-      <button
-        type="button"
-        data-sfx="none"
-        className="PreferencesMenu__Rail__Plate"
-        onClick={() => setPopupId('CharacterSelect')}
-      >
-        {real_name}
-        <span>
-          Change character <Icon name="angle-right" />
-        </span>
-      </button>
+      <Box className="PreferencesMenu__Rail__Plate">{real_name}</Box>
       <Box className="PreferencesMenu__Rail__Group">Character</Box>
       {page('Sheet', Subtab.IDENTITY)}
       {page('Virtues & Vices', Subtab.VIRTUES)}

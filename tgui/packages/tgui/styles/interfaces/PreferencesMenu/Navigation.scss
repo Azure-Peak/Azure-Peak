@@ -41,25 +41,6 @@
       font-size: 18px;
       line-height: 1.15;
       overflow-wrap: anywhere;
-      text-align: left;
-      cursor: var(--cursor-pointer);
-
-      span {
-        display: block;
-        margin-top: 4px;
-        color: var(--pm-link);
-        font-size: 12.5px;
-        white-space: nowrap;
-      }
-
-      &:hover {
-        filter: brightness(1.12);
-
-        span {
-          color: var(--pm-link-hover);
-          text-decoration: underline;
-        }
-      }
     }
 
     &__Group {
@@ -154,6 +135,30 @@
         inset 4px 0 0 var(--pm-link),
         inset 0 1px 3px var(--pm-groove-dark);
       color: var(--pm-link-hover);
+    }
+  }
+
+  &__ChangeCharacter {
+    @include raised;
+    flex: none;
+    height: 29px;
+    margin: 0 0 0 10px;
+    padding: 0 14px;
+    border: 1px solid var(--pm-link);
+    border-radius: 3px;
+    color: var(--pm-link);
+    font: inherit;
+    font-size: 16px;
+    white-space: nowrap;
+    cursor: var(--cursor-pointer);
+
+    .Icon {
+      margin-right: 8px;
+    }
+
+    &:hover {
+      color: var(--pm-link-hover);
+      filter: brightness(1.12);
     }
   }
 }

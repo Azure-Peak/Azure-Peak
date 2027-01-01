@@ -1,8 +1,9 @@
 import { SaveUndo } from 'pm/components';
 import { TAB_CHARACTER, TAB_GAMESETTINGS, TAB_KEYBIND } from 'pm/constants';
 import type { AllPagesData } from 'pm/data';
+import { usePopupId } from 'pm/popups';
 import { useBackendStrict } from 'tgui/backend';
-import { Box } from 'tgui-core/components';
+import { Box, Icon } from 'tgui-core/components';
 import { NavButton, NavStrip } from './NavButton';
 
 const TABS = [
@@ -14,6 +15,7 @@ const TABS = [
 export const Header = () => {
   const { act, data } = useBackendStrict<AllPagesData>();
   const { current_tab } = data;
+  const [, setPopupId] = usePopupId();
 
   return (
     <Box className="PreferencesMenu__Header">
@@ -30,6 +32,15 @@ export const Header = () => {
           </NavButton>
         ))}
       </NavStrip>
+      <button
+        type="button"
+        data-sfx="none"
+        className="PreferencesMenu__ChangeCharacter"
+        onClick={() => setPopupId('CharacterSelect')}
+      >
+        <Icon name="users" />
+        Change Character
+      </button>
       <Box className="PreferencesMenu__Spacer" />
       {current_tab === TAB_KEYBIND ? null : <SaveUndo />}
     </Box>
