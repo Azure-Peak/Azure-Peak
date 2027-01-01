@@ -453,7 +453,7 @@ SUBSYSTEM_DEF(BMtreasury)
 		hoard_log.Cut(BM_HOARD_LOG_MAX + 1)
 
 /datum/controller/subsystem/BMtreasury/proc/get_vault_income()
-	return get_vault_artifact_income("bathhouse")
+	return BATHHOUSE_VAULT_BASE_PAY + get_vault_artifact_income("bathhouse")
 
 /datum/controller/subsystem/BMtreasury/fire()
 	tick_smuggling_orders()

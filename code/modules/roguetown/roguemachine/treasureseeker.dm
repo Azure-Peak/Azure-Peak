@@ -17,14 +17,18 @@
 /obj/structure/roguemachine/headeater/treasureseeker/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Left-click to deposit an artifact into the machine. Right-click to deposit all artifacts in front of the machine.")
-	. += get_vault_info()
+	. += get_vault_info(user)
 
-/obj/structure/roguemachine/headeater/treasureseeker/proc/get_vault_info()
+/obj/structure/roguemachine/headeater/treasureseeker/proc/get_vault_info(mob/user)
 	. = list()
 	. += span_info("Items deposited into its maw are sent directly to the Bath House's vault and logged in the BRASSFACE's hoard ledger.")
-	. += span_info("It only accepts artifacts. The vault will pay [BATHHOUSE_VAULT_ARTIFACT_PAY] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)] for every artifact. Duplicates will not pay anything.")
-	. += span_info("Depositing a treasure this way also pays you a lump sum for the artifact immediately ([BATHHOUSE_VAULT_ARTIFACT_BONUS] mammons).")
-	. += span_info("Both sums are for an artifact worth [ARTIFACT_SELLPRICE] mammons, and scale with its worth.")
+	var/knows_bathhouse = ("bathhouse" in get_known_artifact_buyers(user))
+	if(knows_bathhouse)
+		. += span_info("The vault pays [BATHHOUSE_VAULT_BASE_PAY] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)] as a baseline.")
+	. += span_info("It only accepts artifacts. The vault will pay [knows_bathhouse ? "about [BATHHOUSE_VAULT_ARTIFACT_PAY] " : ""]mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)] for every artifact. Duplicates will not pay anything.")
+	. += span_info("Depositing a treasure this way also pays you a lump sum for the artifact immediately[knows_bathhouse ? " (about [BATHHOUSE_VAULT_ARTIFACT_BONUS] mammons)" : ""].")
+	if(knows_bathhouse)
+		. += span_info("Both sums are for an artifact worth [ARTIFACT_SELLPRICE] mammons, and scale with its worth.")
 
 /obj/structure/roguemachine/headeater/treasureseeker/proc/can_consign(mob/user)
 	if(!bathhouse_only)
@@ -158,11 +162,12 @@
 	vault_fund_id = "crown"
 	bathhouse_only = FALSE
 
-/obj/structure/roguemachine/headeater/treasureseeker/keep/get_vault_info()
+/obj/structure/roguemachine/headeater/treasureseeker/keep/get_vault_info(mob/user)
 	. = list()
 	. += span_info("It only accepts artifacts.")
-	. += get_keep_vault_info()
-	. += span_info("Depositing a treasure this way also pays the Crown a lump sum for the artifact immediately ([KEEP_VAULT_ARTIFACT_BONUS] mammons).")
+	. += get_keep_vault_info(user)
+	var/knows_keep = ("crown" in get_known_artifact_buyers(user))
+	. += span_info("Depositing a treasure this way also pays the Crown a lump sum for the artifact immediately[knows_keep ? " (about [KEEP_VAULT_ARTIFACT_BONUS] mammons)" : ""].")
 
 /obj/structure/roguemachine/headeater/treasureseeker/keep/log_consignment(obj/item/I, mob/user)
 	log_game("[key_name(user)] sent [I] ([I.type]) to the Keep's Vault.")

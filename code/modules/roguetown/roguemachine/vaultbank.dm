@@ -408,7 +408,7 @@
 	. += span_info("You can't use the Jawbank directly. It holds an institution's fund. To withdraw or lend from it, use the Institutional tab at a Meister.")
 	. += span_info("Strike it with any weapon to throttle coins loose. Heavier strikes are louder and more reliable. When coin spills, people nearby and on the floors above and below will hear it.")
 	if(get_fund_id() == "crown")
-		. += get_keep_vault_info()
+		. += get_keep_vault_info(user)
 
 
 /obj/structure/roguemachine/vaultbank/proc/get_authority_label()
