@@ -290,7 +290,7 @@
 
 /obj/item/endless_bandages
 	name = "endless bandages"
-	desc = "A roll of bandages that just seems to never, ever end."
+	desc = "A roll of bandages that seems to never end...or well, it regrow one once in a while."
 	icon = 'icons/roguetown/items/surgery.dmi'
 	icon_state = "bandageroll2"
 	w_class = WEIGHT_CLASS_SMALL
@@ -319,14 +319,19 @@
 
 /obj/item/endless_bandages/attack_right(mob/user)
 	if(item_flags & IN_STORAGE)
+		to_chat(user, span_warning("I need to take [src] out first."))
 		return
 	take_bandage(user)
 
 /obj/item/endless_bandages/attackby(obj/item/I, mob/user, params)
-	var/datum/component/conjured_supply/supply = GetComponent(/datum/component/conjured_supply)
-	if(!(I in supply.unused))
+	if(!istype(I, /obj/item/natural/cloth/bandage) || !I.GetComponent(/datum/component/conjured_item))
 		return ..()
-	user.transferItemToLoc(I, src)
+	if(length(contents) >= ENDLESS_BANDAGES_MAX)
+		to_chat(user, span_warning("[src] is full."))
+		return TRUE
+	if(user.transferItemToLoc(I, src))
+		var/datum/component/conjured_supply/supply = GetComponent(/datum/component/conjured_supply)
+		supply.track(I)
 	return TRUE
 
 /obj/item/endless_bandages/Entered(atom/movable/arrived, atom/old_loc)
@@ -336,6 +341,8 @@
 /obj/item/endless_bandages/Exited(atom/movable/gone, direction)
 	. = ..()
 	update_icon_state()
+	var/datum/component/conjured_supply/supply = GetComponent(/datum/component/conjured_supply)
+	supply?.on_used(gone)
 
 /obj/item/endless_bandages/update_icon_state()
 	icon_state = length(contents) >= ENDLESS_BANDAGES_MAX ? "bandageroll2" : "bandageroll1"
@@ -354,10 +361,7 @@
 
 /obj/item/endless_bandages/proc/on_bandage_moved(obj/item/bandage, atom/old_loc)
 	SIGNAL_HANDLER
-	if(istype(bandage.loc, /obj/item/bodypart))
-		var/datum/component/conjured_supply/supply = GetComponent(/datum/component/conjured_supply)
-		supply.on_used(bandage)
-	else if(istype(old_loc, /obj/item/bodypart) && !QDELETED(bandage))
+	if(istype(old_loc, /obj/item/bodypart) && !QDELETED(bandage))
 		var/datum/component/conjured_item/conjured = bandage.GetComponent(/datum/component/conjured_item)
 		addtimer(CALLBACK(conjured, TYPE_PROC_REF(/datum/component/conjured_item, dispel)), 1)
 
