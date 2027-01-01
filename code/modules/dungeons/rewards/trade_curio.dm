@@ -159,19 +159,73 @@
 		"looking terrified",
 		"looking offended",
 		"looking confused",
+		"looking fogged",
+		"sewing padded armor",
+		"ordering from the blacksmith",
+		"attacked by mirespiders",
+		"attacked by deep ones",
+		"attacked by cultists",
+		"attacked by goblins",
+		"asleep at their post",
+		"counting mammons",
+		"picking a lock",
+		"reading a wanted poster",
+		"selling a curio",
+		"admiring a curio",
 	)
-	var/pose = pick(poses)
-	if(prob(CURIO_LIVING_SUBJECT_CHANCE))
-		var/list/townsfolk = get_curio_townsfolk()
-		if(length(townsfolk))
-			return "[pick(townsfolk)], [pose]"
+	/// Work both alone and with a second figure.
+	var/static/list/activities = list(
+		"delving into a ruin",
+		"delving into a dungeon",
+		"doing a contract",
+		"swimming in the river",
+		"falling down the moat",
+		"stepping into kneestingers",
+		"fighting in the arena",
+		"eating",
+		"drinking",
+		"fishing off the pier",
+		"digging a grave",
+		"being chased by volves",
+		"fleeing from a troll",
+		"riding a saiga",
+		"hiding in a closet",
+		"waiting for the Steward",
+		"getting lost in the bog",
+		"arguing over steel gears",
+	)
+	var/static/list/shared_actions = list(
+		"playing chess with",
+		"playing checkers with",
+		"sparring with",
+		"magic dueling with",
+		"having a theological debate with",
+		"having a wretched barfight with",
+		"haggling with",
+		"signing a contract with",
+		"losing at dice with",
+		"blaming a failed dungeon delve on",
+	)
+	var/list/townsfolk = get_curio_townsfolk()
+	. = roll_curio_figure(townsfolk)
+	if(prob(CURIO_SECOND_SUBJECT_CHANCE))
+		var/action = pick(shared_actions + activities)
+		if(action in activities)
+			action += " with"
+		. += ", [action] [roll_curio_figure(townsfolk)]"
+	else
+		. += ", [pick(poses + activities)]"
+
+/// Picks a living name out of townsfolk, or makes up a figure. A picked name is removed so it cannot repeat.
+/proc/roll_curio_figure(list/townsfolk)
+	if(length(townsfolk) && prob(CURIO_LIVING_SUBJECT_CHANCE))
+		return pick_n_take(townsfolk)
 	var/list/descriptors = get_curio_descriptors()
 	var/body = pick(descriptors["body"])
 	var/role = prob(CURIO_ROLE_SUBJECT_CHANCE) ? pick(get_curio_roles()) : pick(descriptors["stature"])
 	. = "[curio_article(body)] [body] [role]"
 	if(prob(CURIO_FEATURE_CHANCE))
 		. += " with [pick(descriptors["feature"])]"
-	. += ", [pose]"
 
 /proc/get_curio_townsfolk()
 	. = list()
