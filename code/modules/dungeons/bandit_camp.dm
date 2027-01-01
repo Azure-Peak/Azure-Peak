@@ -7,6 +7,7 @@
 		/area/rogue/under/cave/minotaurcave,
 	)
 	threat_bands_cleared = BANDIT_CAMP_THREAT_BANDS
+	recommended_size = BANDIT_CAMP_FELLOWSHIP_SIZE
 	clear_value = BANDIT_CAMP_CLEAR_VALUE
 	boss_guards = BANDIT_CAMP_BOSS_GUARDS
 	stash_rooms = BANDIT_CAMP_STASH_ROOMS
@@ -16,11 +17,12 @@
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/bandit_camp/mount_reavers = 40,
-		/datum/dungeon_faction/deserters = 15,
+		/datum/dungeon_faction/deserters = 10,
+		/datum/dungeon_faction/rogue_etruscans = 10,
 		/datum/dungeon_faction/orc_stronghold/gronn = 10,
-		/datum/dungeon_faction/rogue_mages = 15,
+		/datum/dungeon_faction/poachers = 10,
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
-		/datum/dungeon_faction/drow = 10,
+		/datum/dungeon_faction/rogue_aavnic = 10,
 	)
 
 /datum/dungeon_faction/bandit_camp/mount_reavers
@@ -43,4 +45,9 @@
 		/obj/item/rogueweapon/stoneaxe/hurlbat/artifact = 1,
 		/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/twstrap/bombstrap/artifact/smoke = 1,
 	)

@@ -506,6 +506,12 @@
 		target.safe_throw_at(throwtarget, 2, 1, wearer, spin = FALSE, force = MOVE_FORCE_EXTREMELY_STRONG)
 		target.adjustBruteLoss(SPELL_DMG_VS(target, SPELL_DMG(20)))
 
+/obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/baroness
+	armor = ARMOR_PLATE_BSTEEL
+	max_integrity = BARONESS_WARD_INTEGRITY
+	arcyne_armor_tier = ARCYNE_WARD_TIER_GREATER
+	yields_to_armor = FALSE
+
 #undef ARCYNE_WARD_FILTER
 #undef BASE_ARCYNE_INTEGRITY
 #undef UPGRADE_ARCYNE_INTEGRITY

@@ -173,3 +173,51 @@
 		"I'm fucking invincible!",
 		"Your blows mean nothing.",
 	)
+
+/datum/npc_voice/bandit/kazengunese
+	language = ",k"
+
+/datum/npc_voice/bandit/lingyuese
+	language = ",l"
+
+/datum/npc_voice/bandit/tank/kazengunese
+	language = ",k"
+
+/datum/npc_voice/bandit/aavnic
+	language = ",a"
+
+/datum/npc_voice/bandit/duelist/aavnic
+	language = ",a"
+
+/datum/npc_voice/bandit/ranger/aavnic
+	language = ",a"
+
+/datum/npc_voice/bandit/grenzelhoftian
+	language = ",g"
+
+/datum/npc_voice/bandit/otavan
+	language = ",v"
+
+/datum/npc_voice/bandit/duelist/otavan
+	language = ",v"
+
+/datum/npc_voice/bandit/etruscan
+	language = ",u"
+
+/datum/npc_voice/bandit/duelist/etruscan
+	language = ",u"
+
+/datum/npc_voice/bandit/ranger/etruscan
+	language = ",u"
+
+/datum/npc_voice/bandit/naledi
+	language = ",c"
+
+/datum/npc_voice/bandit/duelist/naledi
+	language = ",c"
+
+/datum/npc_voice/bandit/ranesheni
+	language = ",j"
+
+/datum/npc_voice/bandit/duelist/ranesheni
+	language = ",j"

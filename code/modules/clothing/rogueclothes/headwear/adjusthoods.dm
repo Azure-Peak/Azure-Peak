@@ -117,8 +117,14 @@
 /obj/item/clothing/head/roguetown/roguehood/shalal/black
 	color = CLOTHING_BLACK
 
+/obj/item/clothing/head/roguetown/roguehood/shalal/naledi
+	color = CLOTHING_WOAD_BLUE
+
 /obj/item/clothing/head/roguetown/roguehood/shalal/purple
 	color = CLOTHING_PURPLE
+
+/obj/item/clothing/head/roguetown/roguehood/shalal/magenta
+	color = CLOTHING_MAGENTA
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab
 	name = "hijab"
@@ -131,6 +137,9 @@
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/white
 	color = CLOTHING_WHITE
+
+/obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen/naledi
+	color = CLOTHING_WOAD_BLUE
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen
 	name = "padded headscarf"
@@ -534,6 +543,12 @@
 	salvage_amount = 1
 
 	color = CLOTHING_BROWN
+
+/obj/item/clothing/head/roguetown/roguehood/studded/purple
+	color = CLOTHING_PURPLE
+
+/obj/item/clothing/head/roguetown/roguehood/studded/magenta
+	color = CLOTHING_MAGENTA
 
 /obj/item/clothing/head/roguetown/roguehood/studded/retinue //For skirmisher
 	desc = "A padded hood splinted across creating a cocoon for whoever wears it - won't protect your face however. This one bears the heraldry of the local lord."

@@ -663,6 +663,9 @@
 				if(!(bonus_path in butcher_results))
 					butcher_results[bonus_path] = 0
 
+	var/obj/item/butcher_tool = user.get_active_held_item()
+	var/extra_meat = butcher_tool?.butcher_extra_meat
+
 	var/rotstuff = FALSE
 	var/datum/component/rot/simple/CR = GetComponent(/datum/component/rot/simple)
 	if(CR && CR.amount >= CR.rot_start)
@@ -711,6 +714,9 @@
 			if(prob((raw_bonus - bonus) * 100))
 				bonus++
 			amount += bonus
+
+		if(extra_meat && amount > 0 && ispath(path, /obj/item/reagent_containers/food/snacks/rogue/meat))
+			amount += extra_meat
 
 		butcher_results -= path
 

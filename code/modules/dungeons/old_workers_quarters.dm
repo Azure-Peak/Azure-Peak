@@ -4,6 +4,7 @@
 	area_types = list(/area/rogue/under/underdark/north/workers_quarters)
 	guard_spot_budget = OLD_WORKERS_QUARTERS_GUARD_SPOT_BUDGET
 	threat_bands_cleared = OLD_WORKERS_QUARTERS_THREAT_BANDS
+	recommended_size = OLD_WORKERS_QUARTERS_FELLOWSHIP_SIZE
 	clear_value = OLD_WORKERS_QUARTERS_CLEAR_VALUE
 	boss_guards = OLD_WORKERS_QUARTERS_BOSS_GUARDS
 	ghost_boss_guards = OLD_WORKERS_QUARTERS_GHOST_BOSS_GUARDS
@@ -15,5 +16,6 @@
 	stash_room_guards = OLD_WORKERS_QUARTERS_STASH_ROOM_GUARDS
 	occupying_factions = list(
 		/datum/dungeon_faction/melted_foundry/deadites = 60,
-		/datum/dungeon_faction/drow = 40,
+		/datum/dungeon_faction/drow = 25,
+		/datum/dungeon_faction/rogue_dwarves = 15,
 	)

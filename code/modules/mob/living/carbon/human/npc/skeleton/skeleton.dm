@@ -30,6 +30,7 @@
 	src.grant_language(/datum/language/undead)
 	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
+	apply_culture_name()
 
 /mob/living/carbon/human/species/skeleton/npc/ambush
 	threat_point = THREAT_TRASH
@@ -411,6 +412,7 @@
 	src.grant_language(/datum/language/undead)
 	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
+	apply_culture_name()
 
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_DUSTABLE, TRAIT_GENERIC) //nessessary

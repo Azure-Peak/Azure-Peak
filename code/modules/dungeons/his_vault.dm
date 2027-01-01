@@ -6,6 +6,7 @@
 	drops_artifacts = FALSE
 	area_types = list(/area/rogue/under/cave/his_vault)
 	threat_bands_cleared = HIS_VAULT_THREAT_BANDS
+	recommended_size = HIS_VAULT_FELLOWSHIP_SIZE
 	garrison_weights = list(DUNGEON_GARRISON_HEAVY = 1)
 	extra_bosses = list()
 	ghost_extra_bosses = list()

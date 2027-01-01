@@ -4,6 +4,7 @@
 	var/deposited = FALSE
 	var/artifact_tag
 	var/price = ARTIFACT_SELLPRICE
+	var/list/demand = list()
 
 /datum/component/artifact/Initialize(extra_desc)
 	if(!isobj(parent))
@@ -12,6 +13,8 @@
 	artifact_tag = relic.artifact_tag
 	if(relic.sellprice)
 		price = relic.sellprice
+	for(var/buyer in ARTIFACT_BUYERS)
+		demand[buyer] = roll_demand()
 	var/glow_color = relic.artifact_glow || ARTIFACT_GLOW_GOLD
 	name_color = glow_color
 	if(extra_desc)
@@ -38,17 +41,33 @@
 	. = ..()
 	if(!href_list["explain_artifact"])
 		return
+	var/list/known_buyers = get_known_artifact_buyers(usr)
+	var/knows_church = ("church" in known_buyers)
+	var/knows_bathhouse = ("bathhouse" in known_buyers)
+	var/knows_keep = ("crown" in known_buyers)
+	var/knows_merchant = ("merchant" in known_buyers)
 	var/list/output = list(
-		"An artifact, you can keep it for your own use, or sell or give it to one of the following factions. It cannot be sold at the Navigator.",
-		"The Church may put it on their altar to generate divine favor. This one counts as an offering worth [get_altar_value()] mammons.",
-		"The Bathhouse may stash it somewhere to generate a large amount of income. This one pays [get_vault_payout("bathhouse", BATHHOUSE_VAULT_ARTIFACT_PAY)] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)].",
-		"The Keep may put it in their vault to generate a modest amount of income and reduce threat generation. This one pays [get_vault_payout("crown", KEEP_VAULT_ARTIFACT_PAY)] mammons every [DisplayTimeText(TREASURY_TICK_AMOUNT)].",
-		"The Merchant may sell it for a large amount of favor and gold for good. This one sells for [get_shipment_payout()] mammons and [ARTIFACT_SHIPMENT_FAVOR] favor.",
+		"An artifact, you can keep it for your own use, or sell or give it to one of the following factions. It cannot be sold at the Navigator. The value of each artifact differs slightly for each faction and only they will know its exact value.",
+		"The Church may put it on their altar to generate divine favor.[knows_church ? " This one counts as an offering worth [get_altar_value()] mammons." : ""]",
+		"The Bathhouse may stash it somewhere to generate a large amount of income.[knows_bathhouse ? " This one pays [get_vault_payout("bathhouse", BATHHOUSE_VAULT_ARTIFACT_PAY)] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)]." : ""]",
+		"The Keep may put it in their vault to generate a modest amount of income and reduce threat generation.[knows_keep ? " This one pays [get_vault_payout("crown", KEEP_VAULT_ARTIFACT_PAY)] mammons every [DisplayTimeText(TREASURY_TICK_AMOUNT)]." : ""]",
+		"The Merchant may sell it for a large amount of favor and gold for good.[knows_merchant ? " This one sells for [get_shipment_payout()] mammons and [ARTIFACT_SHIPMENT_FAVOR] favor." : ""]",
 	)
+	if(artifact_tag == ARTIFACT_TAG_CURIO)
+		output = list("A work of art - or a curio. It is not of any functional use. But it can be sold to the Bathhouse or Merchant. Other factions will have no practical use for it. The value of each curio varies from buyer to buyer. It can be stashed by the Bathhouse to generate income, or directly sold for favor and mammons by the Merchant.")
+		if(knows_bathhouse)
+			output += "This one pays the Bathhouse [get_vault_payout("bathhouse", BATHHOUSE_VAULT_ARTIFACT_PAY)] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)]."
+		if(knows_merchant)
+			output += "This one sells for [get_shipment_payout()] mammons and [ARTIFACT_SHIPMENT_FAVOR] favor."
+		knows_keep = FALSE
 	if(deposited)
 		output += "This artifact has already been deposited. It is worth less when resold and will not give a deposit bonus."
 	else
-		output += "In addition, the bathhouse and keep will both benefit from a significant lump sum. This one pays [get_vault_payout("bathhouse", BATHHOUSE_VAULT_ARTIFACT_BONUS)] mammons to the Bathhouse or [get_vault_payout("crown", KEEP_VAULT_ARTIFACT_BONUS)] to the Keep."
+		output += artifact_tag == ARTIFACT_TAG_CURIO ? "In addition, the bathhouse will benefit from a significant lump sum." : "In addition, the bathhouse and keep will both benefit from a significant lump sum."
+		if(knows_bathhouse)
+			output += "This one pays a lump sum of [get_vault_payout("bathhouse", BATHHOUSE_VAULT_ARTIFACT_BONUS)] mammons to the Bathhouse."
+		if(knows_keep)
+			output += "This one pays a lump sum of [get_vault_payout("crown", KEEP_VAULT_ARTIFACT_BONUS)] mammons to the Keep."
 	if(artifact_tag in ARTIFACT_KEEP_TAGS)
 		output += REGALIA_EXPLANATION
 		output += highlight(REGALIA_PAYOUT_EXPLANATION)
@@ -56,6 +75,11 @@
 		output += SACRED_EXPLANATION
 		output += highlight(SACRED_PAYOUT_EXPLANATION)
 	to_chat(usr, span_info(output.Join("<br>")))
+
+/datum/component/artifact/proc/roll_demand()
+	if(prob(ARTIFACT_DEMAND_SWING_CHANCE))
+		return pick(ARTIFACT_DEMAND_LOW_PCT, ARTIFACT_DEMAND_HIGH_PCT) / 100
+	return rand(ARTIFACT_DEMAND_MIN_PCT, ARTIFACT_DEMAND_MAX_PCT) / 100
 
 /datum/component/artifact/proc/highlight(text)
 	return "<b><font color='[name_color]'>[text]</font></b>"
@@ -67,19 +91,34 @@
 	return price / ARTIFACT_SELLPRICE
 
 /datum/component/artifact/proc/get_vault_payout(fund_id, base)
-	return round(base * (fund_id == "crown" ? get_tag_multiplier(ARTIFACT_KEEP_TAGS) : get_price_multiplier()), 1)
+	return round(base * (fund_id == "crown" ? get_tag_multiplier(ARTIFACT_KEEP_TAGS) : get_price_multiplier()) * demand[fund_id], 1)
 
 /datum/component/artifact/proc/get_altar_value()
-	return round(ARTIFACT_ALTAR_VALUE * get_tag_multiplier(ARTIFACT_CHURCH_TAGS), 1)
+	return round(ARTIFACT_ALTAR_VALUE * get_tag_multiplier(ARTIFACT_CHURCH_TAGS) * demand["church"], 1)
 
 /datum/component/artifact/proc/get_shipment_payout()
-	return round((deposited ? ARTIFACT_SHIPMENT_MAMMON_DEPOSITED : ARTIFACT_SHIPMENT_MAMMON) * get_price_multiplier(), 1)
+	return round((deposited ? ARTIFACT_SHIPMENT_MAMMON_DEPOSITED : ARTIFACT_SHIPMENT_MAMMON) * get_price_multiplier() * demand["merchant"], 1)
 
 /datum/component/artifact/proc/on_examine_name(datum/source, mob/user, list/override)
 	SIGNAL_HANDLER
 	var/obj/relic = parent
 	override[EXAMINE_POSITION_NAME] = "<font color='[name_color]'>[relic.name]</font>"
 	return COMPONENT_EXNAME_CHANGED
+
+/proc/get_known_artifact_buyers(mob/user)
+	if(isobserver(user))
+		return ARTIFACT_BUYERS
+	. = list()
+	if(!user)
+		return
+	if(user.job in GLOB.church_positions)
+		. += "church"
+	if((user.job in GLOB.bathhouse_positions) || HAS_TRAIT(user, TRAIT_AGENT_BATHHOUSE))
+		. += "bathhouse"
+	if(user.job in GLOB.keep_vault_viewer_roles)
+		. += "crown"
+	if(user.job in list("Merchant", "Shophand"))
+		. += "merchant"
 
 /proc/get_vault_turfs(fund_id)
 	. = list()
@@ -101,7 +140,11 @@
 			for(var/obj/candidate in candidates)
 				if(!HAS_TRAIT(candidate, TRAIT_RELIC) || (candidate.type in counted_types))
 					continue
-				counted_types += candidate.type
+				if(candidate.artifact_tag == ARTIFACT_TAG_CURIO)
+					if(fund_id == "crown")
+						continue
+				else
+					counted_types += candidate.type
 				. += candidate
 
 /proc/get_vault_artifact_income(fund_id)
@@ -139,10 +182,11 @@
 	SStreasury.mint(SStreasury.discretionary_fund, ., "Keep Vault artifact bonus", null, LEDGER_CROWN_REV_OTHER)
 	record_round_statistic(STATS_KEEP_VAULT_TOTAL_REVENUE, .)
 
-/proc/get_keep_vault_info()
+/proc/get_keep_vault_info(mob/user)
 	. = list()
+	var/knows_keep = ("crown" in get_known_artifact_buyers(user))
 	. += span_info("Each new artifact lowers threat in the most dangerous region at once.")
-	. += span_info("Each artifact inside the Keep's Vault will reduce the amount of threat generated by [THREAT_GROWTH_ARTIFACT_CUT_PCT]%, and pay [KEEP_VAULT_ARTIFACT_PAY] mammons every [DisplayTimeText(TREASURY_TICK_AMOUNT)]. Duplicates will not count.")
+	. += span_info("Each artifact inside the Keep's Vault will reduce the amount of threat generated by [THREAT_GROWTH_ARTIFACT_CUT_PCT]%, and pay [knows_keep ? "about [KEEP_VAULT_ARTIFACT_PAY] " : ""]mammons every [DisplayTimeText(TREASURY_TICK_AMOUNT)]. Duplicates will not count.")
 	. += span_info("Regalia and sacred regalia pay [ARTIFACT_TAG_PAYOUT_MULT] times as much.")
 	. += span_info("Current threat generation: [SSregionthreat.get_threat_growth_pct()]%, down to a minimum of [THREAT_GROWTH_MIN_PCT]%.")
 

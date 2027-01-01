@@ -2,6 +2,7 @@
 	name = "Gaoler's Keep"
 	area_types = list(/area/rogue/under/cave/gaolers_keep)
 	threat_bands_cleared = GAOLERS_KEEP_THREAT_BANDS
+	recommended_size = GAOLERS_KEEP_FELLOWSHIP_SIZE
 	clear_value = GAOLERS_KEEP_CLEAR_VALUE_MIN
 	clear_value_max = GAOLERS_KEEP_CLEAR_VALUE_MAX
 	boss_guards = GAOLERS_KEEP_BOSS_GUARDS
@@ -18,10 +19,9 @@
 	)
 	occupying_factions = list(
 		/datum/dungeon_faction/fallen_ravoxites = 60,
+		/datum/dungeon_faction/rogue_psydonites = 10,
 		/datum/dungeon_faction/besieged_castle/undead/knight_led = 20,
-		/datum/dungeon_faction/zizites = 10,
-		/datum/dungeon_faction/orc_stronghold/orcs = 5,
-		/datum/dungeon_faction/madmen = 5,
+		/datum/dungeon_faction/peasant_rebels = 10,
 	)
 
 /datum/dungeon_faction/besieged_castle/undead/knight_led

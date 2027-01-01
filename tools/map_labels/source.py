@@ -10,17 +10,21 @@ CACHE = ROOT / "data/npc_map_icons.json"
 ROOTS = ("/obj/item", "/datum/npc_", "/mob/")
 SLOTS = (
     "head", "mask", "neck", "wrists", "gloves", "cloak", "armor", "shirt", "pants", "shoes", "belt",
-    "l_hand", "r_hand",
+    "l_hand", "r_hand", "head_aesthetic", "armor_aesthetic",
 )
 VARS = {
     *SLOTS, "icon", "icon_state", "mob_overlay_icon", "color",
     "npc_archetype", "variants", "loadouts", "weapons", "clear_slots",
+    "alternate_worn_layer", "sleeved", "inhand_mod", "body_parts_covered",
+    "worn_x_dimension", "worn_y_dimension",
 }
 
 TYPE = re.compile(r"^(/[\w/]+?)/?[ \t]*(?://.*)?$")
 LABEL = re.compile(r'^[ \t]+MAP_LABEL\("([^"]+)"\)')
 VAR = re.compile(r"^\t(?:var/(?:[\w/]+/)?)?(\w+)\s*=\s*(.*)$")
 COLOR_DEFINE = re.compile(r'^#define\s+(\w+)\s+"(#[0-9a-fA-F]{6})"', re.M)
+LAYER_DEFINE = re.compile(r"^#define\s+(\w+_LAYER)\s+\(?(\w+|[\d.]+)(?:([+-][\d.]+)\))?[ \t]*(?://.*)?$", re.M)
+COVERAGE_DEFINE = re.compile(r"^#define\s+(COVERAGE_\w+)\s+\((.*?)\)", re.M)
 BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.S)
 WEIGHTED = re.compile(r"^([^()=]+?)\s*=\s*(\d+)$")
 
@@ -58,6 +62,10 @@ def read_file(path):
     result = {}
     if colors := dict(COLOR_DEFINE.findall(text)):
         result["colors"] = colors
+    if layers := {name: [base, offset] for name, base, offset in LAYER_DEFINE.findall(text)}:
+        result["layers"] = layers
+    if coverage := dict(COVERAGE_DEFINE.findall(text)):
+        result["coverage"] = coverage
     if not any(root in text for root in ROOTS):
         return result
 
@@ -139,8 +147,12 @@ class Source:
 
         self.vars = defaultdict(dict)
         self.colors = {}
+        self.layers = {}
+        self.coverage = {}
         for _, found in self.files.values():
             self.colors.update(found.get("colors", {}))
+            self.layers.update(found.get("layers", {}))
+            self.coverage.update(found.get("coverage", {}))
             for typepath, values in found.get("types", {}).items():
                 self.vars[typepath].update(values)
 
@@ -151,6 +163,17 @@ class Source:
                 return None if value == "null" else parse(value)
             typepath = typepath.rpartition("/")[0]
         return None
+
+    def layer(self, value):
+        value = value.strip("()")
+        if value in self.layers:
+            base, offset = self.layers[value]
+            return self.layer(base) + float(offset or 0)
+        return float(value)
+
+    def covers(self, typepath, part):
+        flags = re.findall(r"\w+", self.get(typepath, "body_parts_covered") or "")
+        return any(part in re.findall(r"\w+", self.coverage.get(flag, flag)) for flag in flags)
 
     def outfit(self, typepath):
         archetype = self.get(typepath, "npc_archetype")

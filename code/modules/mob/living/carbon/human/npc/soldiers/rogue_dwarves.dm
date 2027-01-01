@@ -26,16 +26,16 @@
 	MAP_LABEL("DWARF - BOMB")
 	npc_archetype = /datum/npc_archetype/rogue_dwarf/miner/bomber
 	ai_controller = /datum/ai_controller/human_npc/bomber
-	threat_point = THREAT_HIGH
+	threat_point = THREAT_TOUGH
 
-/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier/rogue
-	MAP_LABEL("DWARF - R SOLDR")
-	npc_archetype = /datum/npc_archetype/infamous/dwarf/grudgebearer_soldier/rogue
+/mob/living/carbon/human/species/dwarf/mountain/isenban_dreng/rogue
+	MAP_LABEL("DWARF - R DRENG")
+	npc_archetype = /datum/npc_archetype/infamous/dwarf/isenban_dreng/rogue
 	faction = list(FACTION_BANDITS, FACTION_STATION)
 	threat_point = THREAT_ELITE
 
-/mob/living/carbon/human/species/dwarf/mountain/trollslayer/rogue
-	MAP_LABEL("DWARF - R SLAYR")
-	npc_archetype = /datum/npc_archetype/infamous/dwarf/trollslayer/rogue
+/mob/living/carbon/human/species/dwarf/mountain/hornwulf/rogue
+	MAP_LABEL("DWARF - R HRNVLF")
+	npc_archetype = /datum/npc_archetype/infamous/dwarf/hornwulf/rogue
 	faction = list(FACTION_BANDITS, FACTION_STATION)
 	threat_point = THREAT_ELITE

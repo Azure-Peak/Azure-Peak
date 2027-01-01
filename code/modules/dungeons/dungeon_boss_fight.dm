@@ -8,6 +8,12 @@
 	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
 	RegisterSignal(boss, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_boss_attacked))
 	RegisterSignal(boss, COMSIG_LIVING_HEALTH_UPDATE, PROC_REF(on_boss_health_update))
+	RegisterSignal(boss, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_boss_pre_move))
+
+/datum/dungeon/proc/on_boss_pre_move(mob/living/source, atom/newloc)
+	SIGNAL_HANDLER
+	if(is_type_in_list(get_area(source), area_types) && !is_type_in_list(get_area(newloc), area_types))
+		return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
 
 /datum/dungeon/proc/hold_boss()
 	var/mob/living/boss = boss_ref?.resolve()
@@ -104,7 +110,7 @@
 	if(tile.density || !is_type_in_list(get_area(tile), area_types))
 		return TRUE
 	for(var/obj/blocker in tile)
-		if(is_type_in_list(blocker, edge_types))
+		if(is_type_in_list(blocker, edge_types) && !istype(blocker, /obj/structure/bars/pipe))
 			return TRUE
 	return FALSE
 
@@ -143,6 +149,53 @@
 		var/mob/living/boss = living_ref.resolve()
 		if(!boss || boss == fallen || boss.stat == DEAD)
 			living_bosses -= living_ref
+
+/datum/dungeon/proc/get_boss_title(mob/living/boss)
+	var/title = get_npc_class_name(boss)
+	if(!title)
+		return null
+	var/datum/npc_archetype/archetype = get_npc_part(boss.npc_archetype)
+	if(archetype?.job && findtext(title, "Boss"))
+		title = archetype.job
+	title = splittext(title, " (")[1]
+	return findtext(boss.real_name || boss.name, title) ? null : title
+
+/datum/dungeon/proc/show_boss_intro()
+	var/mob/living/main_boss = boss_ref?.resolve()
+	if(state != DUNGEON_STATE_OCCUPIED || !boss_fight_active || !main_boss || main_boss.stat == DEAD)
+		return
+	var/title = get_boss_title(main_boss)
+	var/list/lines = list("<span style='[DUNGEON_BOSS_INTRO_NAME_STYLE]'>[capitalize(main_boss.real_name || main_boss.name)]</span>")
+	if(title)
+		lines += "<span style='[DUNGEON_BOSS_INTRO_CLASS_STYLE]'>[title]</span>"
+	for(var/datum/weakref/living_ref as anything in living_bosses)
+		var/mob/living/other = living_ref.resolve()
+		if(!other || other == main_boss || other.stat == DEAD)
+			continue
+		title = get_boss_title(other)
+		lines += "<span style='[DUNGEON_BOSS_INTRO_EXTRA_STYLE]'>[capitalize(other.real_name || other.name)][title ? ", [title]" : ""]</span>"
+	var/text = lines.Join("<br>")
+	for(var/mob/living/player as anything in get_players())
+		if(!is_boss(player))
+			player.show_area_text(text)
+
+/datum/dungeon/proc/announce_boss_death(mob/living/fallen)
+	var/boss_name = fallen.real_name || fallen.name
+	var/bosses_left = length(living_bosses)
+	tell_players(span_danger("<b>[capitalize(boss_name)] has fallen![bosses_left ? " [bosses_left] [bosses_left == 1 ? "boss remains" : "bosses remain"]." : ""]</b>"))
+	var/list/fighters = list()
+	for(var/mob/living/player as anything in get_players())
+		if(!is_boss(player))
+			fighters += key_name(player)
+	log_game("DUNGEON BOSS: [fallen.key ? key_name(fallen) : boss_name] died in [name] ([threat_region]), [bosses_left] left. Adventurers: [english_list(fighters, nothing_text = "none")].")
+	if(fallen.key)
+		message_admins("[key_name_admin(fallen)] died as a boss of [name] at [ADMIN_COORDJMP(fallen)] ([threat_region]).")
+
+/datum/dungeon/proc/announce_clear()
+	for(var/mob/living/player as anything in get_players())
+		player.show_area_text("DUNGEON CLEARED")
+		if(!layout)
+			to_chat(player, span_boldnotice("[name] has been cleared."))
 
 /datum/dungeon/proc/count_fighters()
 	var/list/fighters = get_players()

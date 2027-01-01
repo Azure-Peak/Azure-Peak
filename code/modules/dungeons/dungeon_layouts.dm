@@ -84,6 +84,8 @@
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/get_mechanics_examine(mob/user)
 	. = ..()
 	if(dungeon)
+		if(dungeon.recommended_size)
+			. += span_info("Recommended Fellowship Size: [dungeon.recommended_size]")
 		. += span_info("The first person to enter must spend [DisplayTimeText(DUNGEON_OPEN_TIME)] opening the portal. Nobody can enter while in combat.")
 		. += span_info("You have [DisplayTimeText(DUNGEON_RUN_TIME + DUNGEON_RUN_WARNING)] total to clear a ruin before you are booted out, regardless of success.")
 		. += span_info("A ruin is considered cleared once its owner is killed.")
@@ -91,7 +93,8 @@
 		. += span_info("The return portal takes [DisplayTimeText(DUNGEON_RETURN_TIME)] to activate.")
 		. += span_info("Clearing a ruin will lower the threat in the region it is in.")
 		. += span_info("Once a ruin is cleared, or everyone inside is wiped out, nobody can enter for [DisplayTimeText(dungeon.reoccupy_delay)] while it stabilizes.")
-		. += span_info("After clearing a ruin, or being wiped out, everyone within will be tossed outside into a random Forlorne spot with the spoils on their body.")
+		. += span_info("After clearing a ruin, everyone within will be tossed outside into a random Forlorne spot with the spoils on their body. If you are wiped out or run out of time, you will be tossed to the entrance instead.")
+		. += span_info("Anything you brought in and left behind will be tossed out with you.")
 		. += span_info("Only people inside the ruin when it is cleared will count as having cleared the ruin, and may not re-enter the ruin for the rest of the round.")
 
 /obj/structure/fluff/traveltile/dungeon/unknown_portal/can_go(atom/movable/AM)
@@ -167,7 +170,7 @@
 /obj/structure/fluff/traveltile/dungeon/pocket_exit/return_connected_turfs()
 	if(!dungeon?.portal)
 		return ..()
-	return list(dungeon.get_return_turf())
+	return list(dungeon.get_exit_turf())
 
 /obj/structure/fluff/traveltile/dungeon/pocket_exit/get_mechanics_examine(mob/user)
 	. = ..()

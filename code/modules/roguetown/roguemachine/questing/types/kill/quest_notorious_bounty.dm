@@ -72,6 +72,13 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	var/list/interference_forces = list()
 	var/list/interference_assailants = list()
 	var/list/interference_waves = list()
+	var/list/interference_drawn = list()
+	var/list/watched_bystanders = list()
+	var/list/self_defense_until = list(NOTORIOUS_BOUNTY_SIDE_OUTLAWS = list(), NOTORIOUS_BOUNTY_SIDE_HUNTERS = list())
+	var/list/side_struck_at = list(NOTORIOUS_BOUNTY_SIDE_OUTLAWS = list(), NOTORIOUS_BOUNTY_SIDE_HUNTERS = list())
+	var/list/side_force_refs = list()
+	var/list/side_forces_drawn = list()
+	var/list/force_joined = list()
 	var/interference_tp = NOTORIOUS_BOUNTY_INTERFERENCE_TP
 	var/interference_draws_supports = FALSE
 	var/gang_steel_kit = FALSE
@@ -82,6 +89,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		/mob/living/carbon/human/species/human/northern/manatarms = 8,
 		/mob/living/carbon/human/species/human/northern/knight = 6,
 	)
+	var/list/outlaw_players = list()
 	var/party_wiped = FALSE
 	var/party_fled = FALSE
 	var/datum/weakref/gang_fellowship_ref
@@ -139,6 +147,8 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		GLOB.notorious_hunt_finished_at[WEAKREF(M)] = world.time
 
 /datum/quest/kill/notorious_bounty/mark_complete()
+	if(!complete)
+		log_hunt_result("lost to the hunters")
 	..()
 	mark_party_finished()
 	stop_hunt_tick()
@@ -146,8 +156,18 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	stand_down_combatants()
 	INVOKE_ASYNC(src, PROC_REF(settle_won_hunt))
 
+/datum/quest/kill/notorious_bounty/proc/log_hunt_result(result)
+	var/list/hunters = list()
+	for(var/mob/living/M as anything in get_hunting_party())
+		hunters += key_name(M)
+	var/entry = "[quest_type] '[boss_name]' ([region]): the outlaws [result]. Played by: [english_list(outlaw_players, nothing_text = "nobody")]. Hunters: [english_list(hunters, nothing_text = "none")]."
+	log_game("NOTORIOUS RESULT: [entry]")
+	if(length(outlaw_players))
+		message_admins(entry)
+
 /datum/quest/kill/notorious_bounty/proc/settle_won_hunt()
 	release_bosses()
+	despawn_live_hunt_mobs()
 	if(despawn_gang())
 		announce_to_party("<b>The gang scatters.</b>")
 	hunt_engaged = TRUE
@@ -167,12 +187,19 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 /datum/quest/kill/notorious_bounty/fail_hunt(message)
 	if(complete || failed)
 		return
+	if(party_wiped)
+		log_hunt_result("won, the hunters were wiped out")
+	else if(party_fled)
+		log_hunt_result("won, the hunters fled")
+	else
+		log_hunt_result("won, the hunters ran out of time")
 	mark_party_finished()
 	stop_hunt_tick()
 	end_ground()
 	release_bosses()
-	succour_fallen_hunters()
 	despawn_gang()
+	despawn_live_hunt_mobs()
+	succour_fallen_hunters()
 	return ..()
 
 /datum/quest/kill/notorious_bounty/proc/stop_hunt_tick()
@@ -203,13 +230,19 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		party = get_hunting_party()
 	if(!length(party))
 		return
+	var/any_recovered = FALSE
+	var/any_awake = FALSE
 	for(var/mob/living/M as anything in party)
-		if(M.stat == CONSCIOUS && !M.mind?.has_antag_datum(/datum/antagonist/zombie))
-			party_down_since = 0
-			return
+		var/awake = M.stat == CONSCIOUS && !M.mind?.has_antag_datum(/datum/antagonist/zombie)
+		any_awake ||= awake
+		if(!counts_as_down(M, awake))
+			any_recovered = TRUE
+	if(any_recovered)
+		party_down_since = 0
+		return
 	if(!party_down_since)
 		party_down_since = world.time
-	if(world.time - party_down_since < NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE)
+	if(any_awake || world.time - party_down_since < NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE)
 		return
 	if(outlaws_down_since && outlaws_down_since <= party_down_since)
 		return
@@ -393,6 +426,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	. = list()
 	. += list(list("title" = "Interference", "text" = "If any outsider attacks the hunted or the hunters, reinforcements will arrive to target them after [NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES] strikes. This will not apply if the target has the Hunted vice, for the sake of fairness."))
 	. += list(list("text" = "Reinforcements will show up based on which sides they attacked, prioritizing them and then disappearing if they are downed."))
+	. += list(list("text" = "Each contract will send at most [NOTORIOUS_BOUNTY_INTERFERENCE_MAX_FORCES] groups of reinforcement for each side. Outsiders who were attacked first can fight back without drawing reinforcement."))
 	. += list(list("title" = "Ambushes", "text" = "While in a Notorious or Infamous Contract, the hunters will be immune to ambushes."))
 
 /datum/quest/kill/notorious_bounty/proc/parley_explanation()
@@ -713,7 +747,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	return boss
 
 /datum/quest/kill/notorious_bounty/proc/boss_pool_of(datum/quest_faction/F)
-	return F.get_playable_boss_types()
+	return F.infamous_only ? null : F.get_playable_boss_types()
 
 /datum/quest/kill/notorious_bounty/proc/pick_extra_boss_type()
 	var/list/pool = boss_pool_of(faction)
@@ -1019,6 +1053,9 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		return
 	if(has_met && !parley_timer_id)
 		parley_timer_id = addtimer(CALLBACK(src, PROC_REF(end_parley)), NOTORIOUS_BOUNTY_PARLEY_TIME, TIMER_STOPPABLE)
+		for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
+			var/mob/living/outlaw = combatant.parent
+			outlaw.start_escalate_timer(NOTORIOUS_BOUNTY_PARLEY_TIME)
 
 /datum/quest/kill/notorious_bounty/proc/stop_parley()
 	parley_active = FALSE
@@ -1080,6 +1117,12 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	interference_struck_at.Cut()
 	interference_hunted_warned.Cut()
 	interference_waves.Cut()
+	interference_drawn.Cut()
+	for(var/side in self_defense_until)
+		self_defense_until[side] = list()
+		side_struck_at[side] = list()
+	for(var/datum/weakref/W as anything in watched_bystanders.Copy())
+		unwatch_bystander(W)
 	for(var/datum/weakref/W as anything in interference_forces.Copy())
 		despawn_interference_force(W)
 	interference_assailants.Cut()
@@ -1115,6 +1158,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	assign_guards()
 	update_interference_forces()
 	engage_hunters()
+	watch_bystanders()
 	parley_tick()
 	for(var/datum/component/notorious_combatant/combatant as anything in get_combatants())
 		var/mob/living/outlaw = combatant.parent
@@ -1216,10 +1260,50 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	var/datum/weakref/W = WEAKREF(M)
 	if(W in watched_fighters)
 		return
+	unwatch_bystander(W)
 	watched_fighters += W
 	ADD_TRAIT(M, TRAIT_FORCED_ORBITABLE, REF(src))
 	M.request_attack_relay()
 	RegisterSignal(M, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_fighter_attacked))
+
+/datum/quest/kill/notorious_bounty/proc/watch_bystanders()
+	for(var/datum/weakref/W as anything in watched_bystanders.Copy())
+		var/mob/living/M = W.resolve()
+		if(QDELETED(M) || !M.client || !in_ground(M) || is_contract_party(M))
+			unwatch_bystander(W)
+	for(var/mob/living/M in GLOB.player_list)
+		var/datum/weakref/W = WEAKREF(M)
+		if((W in watched_bystanders) || !in_ground(M) || is_contract_party(M))
+			continue
+		watched_bystanders += W
+		M.request_attack_relay()
+		RegisterSignal(M, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_bystander_attacked))
+
+/datum/quest/kill/notorious_bounty/proc/unwatch_bystander(datum/weakref/W)
+	if(!(W in watched_bystanders))
+		return
+	watched_bystanders -= W
+	var/mob/living/M = W.resolve()
+	if(QDELETED(M))
+		return
+	UnregisterSignal(M, COMSIG_ATOM_WAS_ATTACKED)
+	M.release_attack_relay()
+
+/datum/quest/kill/notorious_bounty/proc/on_bystander_attacked(mob/living/victim, atom/attacker, damage)
+	SIGNAL_HANDLER
+	var/datum/weakref/attacker_ref = WEAKREF(attacker)
+	var/side
+	if((attacker_ref in boss_refs) || (attacker_ref in lieutenant_refs))
+		side = NOTORIOUS_BOUNTY_SIDE_OUTLAWS
+	else if(attacker_ref in engaged_hunters)
+		side = NOTORIOUS_BOUNTY_SIDE_HUNTERS
+	else
+		return
+	var/datum/weakref/W = WEAKREF(victim)
+	var/list/struck_at = side_struck_at[side]
+	if((W in struck_at) && world.time - struck_at[W] < NOTORIOUS_BOUNTY_SELF_DEFENSE_TIME)
+		return
+	self_defense_until[side][W] = world.time + NOTORIOUS_BOUNTY_SELF_DEFENSE_TIME
 
 /datum/quest/kill/notorious_bounty/proc/on_fighter_attacked(mob/living/victim, atom/attacker, damage)
 	SIGNAL_HANDLER
@@ -1230,8 +1314,18 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 		return
 	if(is_contract_party(intruder))
 		return
+	if((WEAKREF(victim) in fled_hunters) || !in_ground(victim))
+		return
 	var/datum/weakref/W = WEAKREF(intruder)
 	if(W in interference_forces)
+		return
+	var/struck_outlaws = !!victim.GetComponent(/datum/component/notorious_combatant)
+	var/side = struck_outlaws ? NOTORIOUS_BOUNTY_SIDE_OUTLAWS : NOTORIOUS_BOUNTY_SIDE_HUNTERS
+	if(world.time < self_defense_until[side][W])
+		return
+	side_struck_at[side][W] = world.time
+	var/datum/weakref/active_force = side_force_refs[side]
+	if(!active_force && side_forces_drawn[side] >= NOTORIOUS_BOUNTY_INTERFERENCE_MAX_FORCES)
 		return
 	if(victim.has_flaw(/datum/charflaw/hunted))
 		if(!(W in interference_hunted_warned))
@@ -1245,8 +1339,13 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	if(interference_strikes[W] < NOTORIOUS_BOUNTY_INTERFERENCE_STRIKES)
 		to_chat(intruder, span_userdanger("You are interfering with a [quest_type] contract. Attack again and reinforcements will be sent after you."))
 		return
-	var/struck_outlaws = !!victim.GetComponent(/datum/component/notorious_combatant)
-	INVOKE_ASYNC(src, PROC_REF(spawn_interference_force), intruder, struck_outlaws)
+	if(active_force)
+		LAZYINITLIST(force_joined[active_force])
+		force_joined[active_force] |= W
+		interference_assailants |= W
+		interference_targetting.marks |= W
+		return
+	INVOKE_ASYNC(src, PROC_REF(spawn_interference_force), intruder, struck_outlaws, victim)
 
 /datum/quest/kill/notorious_bounty/proc/is_contract_party(mob/living/M)
 	if(M.GetComponent(/datum/component/notorious_combatant) || HAS_TRAIT(M, TRAIT_CONTRACT_SPAWNED))
@@ -1283,11 +1382,14 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 			weight *= NOTORIOUS_BOUNTY_INTERFERENCE_FAST_BIAS
 		.[path] = weight
 
-/datum/quest/kill/notorious_bounty/proc/spawn_interference_force(mob/living/intruder, struck_outlaws)
+/datum/quest/kill/notorious_bounty/proc/spawn_interference_force(mob/living/intruder, struck_outlaws, mob/living/victim)
 	if(!ground_active || QDELETED(intruder))
 		return
 	var/datum/weakref/intruder_ref = WEAKREF(intruder)
 	if(intruder_ref in interference_forces)
+		return
+	var/side = struck_outlaws ? NOTORIOUS_BOUNTY_SIDE_OUTLAWS : NOTORIOUS_BOUNTY_SIDE_HUNTERS
+	if(side_force_refs[side] || side_forces_drawn[side] >= NOTORIOUS_BOUNTY_INTERFERENCE_MAX_FORCES)
 		return
 	var/list/spots = list()
 	for(var/turf/open/T in view(NOTORIOUS_BOUNTY_INTERFERENCE_SPAWN_RANGE, intruder))
@@ -1295,12 +1397,16 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 			spots += T
 	if(!length(spots))
 		return
-	message_admins("[key_name_admin(intruder)] drew an interference force in [quest_type] '[boss_name]' for attacking its [struck_outlaws ? "[quarry_noun]s" : "hunters"].")
+	var/datum/weakref/victim_ref = WEAKREF(victim)
+	interference_drawn[victim_ref]++
+	message_admins("[key_name_admin(intruder)] drew an interference force in [quest_type] '[boss_name]' for attacking the [struck_outlaws ? quarry_noun : "hunter"] [key_name_admin(victim)], who has now drawn [interference_drawn[victim_ref]] this contract.")
 	if(!interference_targetting)
 		interference_targetting = new
 	interference_targetting.marks |= intruder_ref
 	var/list/force = list()
 	interference_forces[intruder_ref] = force
+	side_force_refs[side] = intruder_ref
+	side_forces_drawn[side]++
 	var/wave = interference_waves[intruder_ref] || 0
 	interference_waves[intruder_ref] = wave + 1
 	for(var/path in pick_interference_force(struck_outlaws, wave))
@@ -1334,6 +1440,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 			despawn_interference_force(intruder_ref)
 			continue
 		var/list/force = interference_forces[intruder_ref]
+		var/list/quarries = get_force_quarries(intruder_ref)
 		var/standing = 0
 		for(var/datum/weakref/W as anything in force)
 			var/mob/living/M = W.resolve()
@@ -1342,16 +1449,17 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 			standing++
 			if(!istype(M.ai_controller))
 				continue
+			var/mob/living/quarry = quarries[(standing - 1) % length(quarries) + 1]
 			if(M.ai_controller.blackboard[BB_TARGETTING_DATUM] != interference_targetting)
 				M.ai_controller.set_blackboard_key(BB_TARGETTING_DATUM, interference_targetting)
-			if(M.ai_controller.blackboard[BB_PURSUIT_TARGET] != intruder)
-				M.ai_controller.set_blackboard_key(BB_PURSUIT_TARGET, intruder)
+			if(M.ai_controller.blackboard[BB_PURSUIT_TARGET] != quarry)
+				M.ai_controller.set_blackboard_key(BB_PURSUIT_TARGET, quarry)
 			var/atom/current_target = M.ai_controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
 			if(!current_target)
-				M.ai_controller.remember_target_at(intruder)
-				M.ai_controller.search_for_target(intruder)
-			else if(current_target == intruder)
-				M.ai_controller.remember_target_at(intruder)
+				M.ai_controller.remember_target_at(quarry)
+				M.ai_controller.search_for_target(quarry)
+			else if(current_target == quarry)
+				M.ai_controller.remember_target_at(quarry)
 			var/datum/component/ai_aggro_system/aggro = M.GetComponent(/datum/component/ai_aggro_system)
 			if(!aggro)
 				continue
@@ -1359,7 +1467,7 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 			for(var/mob/threat_mob as anything in aggro_table?.Copy())
 				if(!(WEAKREF(threat_mob) in interference_targetting.marks))
 					aggro.forget_threat(threat_mob)
-			aggro.add_threat_to_mob_capped(intruder, AGGRO_THREAT_CAP, AGGRO_THREAT_CAP)
+			aggro.add_threat_to_mob_capped(quarry, AGGRO_THREAT_CAP, AGGRO_THREAT_CAP)
 		if(length(force) && !standing)
 			despawn_interference_force(intruder_ref)
 	for(var/datum/weakref/W as anything in interference_assailants.Copy())
@@ -1391,7 +1499,23 @@ GLOBAL_LIST_EMPTY(notorious_hunt_finished_at)
 	if(!(WEAKREF(target) in interference_targetting?.marks) || (isliving(target) && is_contract_party(target)))
 		source.ai_controller.clear_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET)
 
+/datum/quest/kill/notorious_bounty/proc/get_force_quarries(datum/weakref/intruder_ref)
+	var/mob/living/intruder = intruder_ref.resolve()
+	. = list()
+	if(intruder.stat == CONSCIOUS)
+		. += intruder
+	for(var/datum/weakref/W as anything in force_joined[intruder_ref])
+		var/mob/living/M = W.resolve()
+		if(!QDELETED(M) && M.stat == CONSCIOUS && !is_contract_party(M))
+			. += M
+	if(!length(.))
+		. += intruder
+
 /datum/quest/kill/notorious_bounty/proc/despawn_interference_force(datum/weakref/intruder_ref)
+	for(var/side in side_force_refs.Copy())
+		if(side_force_refs[side] == intruder_ref)
+			side_force_refs -= side
+	force_joined -= intruder_ref
 	for(var/datum/weakref/W as anything in interference_forces[intruder_ref])
 		var/mob/living/M = W.resolve()
 		if(QDELETED(M) || M.stat == DEAD)

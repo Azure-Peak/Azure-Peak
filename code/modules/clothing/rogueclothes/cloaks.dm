@@ -907,6 +907,11 @@
 	detail_color = CLOTHING_RED
 	detail_tag = "_box"
 
+/obj/item/clothing/cloak/tabard/stabard/otavan
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
+	detail_tag = "_quad"
+
 /obj/item/clothing/cloak/tabard/stabard/dungeon
 	color = CLOTHING_BLACK
 
@@ -954,10 +959,20 @@
 /obj/item/clothing/cloak/tabard/stabard/surcoat/councillor
 	color = "#2d2d2d"
 
+/obj/item/clothing/cloak/tabard/stabard/surcoat/otavan
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
+	detail_tag = "_quad"
+
 /obj/item/clothing/cloak/tabard/stabard/surcoat/short
 	name = "short jupon"
 	icon_state = "surcoat_short"
 	body_parts_covered = CHEST
+
+/obj/item/clothing/cloak/tabard/stabard/surcoat/short/etruscan
+	color = CLOTHING_GREEN
+	detail_color = CLOTHING_RED
+	detail_tag = "_spl"
 
 /obj/item/clothing/cloak/tabard/stabard/surcoat/guard
 	desc = "A jupon with the lord's heraldic colors."
@@ -1171,6 +1186,9 @@
 /obj/item/clothing/cloak/raincloak/purple
 	color = CLOTHING_PURPLE
 
+/obj/item/clothing/cloak/raincloak/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/cloak/raincloak/white
 	color = CLOTHING_WHITE
 
@@ -1234,6 +1252,9 @@
 
 /obj/item/clothing/cloak/cape/purple
 	color = CLOTHING_PURPLE
+
+/obj/item/clothing/cloak/cape/magenta
+	color = CLOTHING_MAGENTA
 
 /obj/item/clothing/cloak/cape/knight
 	color = CLOTHING_WHITE
@@ -1440,6 +1461,12 @@
 /obj/item/clothing/cloak/half/orange
 	color = CLOTHING_ORANGE
 
+/obj/item/clothing/cloak/half/naledi
+	color = CLOTHING_WOAD_BLUE
+
+/obj/item/clothing/cloak/half/otavan
+	color = CLOTHING_OTAVAN_BLUE
+
 /obj/item/clothing/cloak/half/rider
 	name = "rider cloak"
 	icon_state = "guardcloak"
@@ -1492,6 +1519,9 @@
 
 /obj/item/clothing/cloak/thief_cloak/yoruku
 	color = CLOTHING_BLACK
+
+/obj/item/clothing/cloak/thief_cloak/green
+	color = CLOTHING_GREEN
 
 /obj/item/clothing/cloak/thief_cloak/mageblue
 	color = CLOTHING_MAGE_BLUE
@@ -1851,6 +1881,10 @@
 	detail_tag = "_detail"
 	detail_color = CLOTHING_WHITE
 
+/obj/item/clothing/cloak/poncho/etruscan
+	color = CLOTHING_RED
+	detail_color = CLOTHING_YELLOW_OCHRE
+
 /obj/item/clothing/cloak/poncho/fancycoat
 	name = "fancy coat"
 	desc = "A loose garment that is usually draped across ones upper body. No one's quite sure of its cultural origin but it does look fancy."
@@ -1985,6 +2019,10 @@
 /obj/item/clothing/cloak/cotehardie/mageblue
 	color = CLOTHING_MAGE_BLUE
 
+/obj/item/clothing/cloak/cotehardie/otavan
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
+
 /obj/item/clothing/cloak/banneret
 	name = "knight banneret's cape"
 	desc = "A cape with a gold embroidered heraldry of Azure."
@@ -2089,6 +2127,11 @@
 	slot_flags = ITEM_SLOT_BACK_R|ITEM_SLOT_CLOAK
 	allowed_race = NON_DWARVEN_RACE_TYPES
 	inhand_mod = FALSE
+
+/obj/item/clothing/cloak/half/duelcape/otavan
+	desc = "A duelist cape, dyed in the typical color of the Otavan routiers."
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
 
 /obj/item/clothing/cloak/half/duelcape/Initialize(mapload)
 	. = ..()
