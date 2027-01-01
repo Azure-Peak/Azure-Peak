@@ -9,8 +9,8 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
+  ParchmentPage,
   ParchmentProgressBar,
-  pageStyle,
   rulerStyle,
   SEAL_AMBER,
   SEAL_BLUE,
@@ -431,7 +431,7 @@ export const MigrantPanel = () => {
   return (
     <Window title="Find a Purpose" width={760} height={680} theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             The mist parts, and travellers find their way to Azure Peak.
           </div>
@@ -552,7 +552,7 @@ export const MigrantPanel = () => {
             </div>
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--spearman" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

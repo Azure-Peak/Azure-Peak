@@ -545,7 +545,6 @@ export const ClassPreview = () => {
     <Window title={title} width={820} height={660} theme="parchment">
       <Window.Content>
         <div
-          className="Parchment"
           style={{
             ...pageStyle,
             height: '100%',
@@ -583,7 +582,7 @@ export const ClassPreview = () => {
           )}
           <div
             key={page}
-            className="Parchment--page"
+            className="Parchment__Page"
             style={{
               flex: 1,
               minWidth: 0,

@@ -4,7 +4,7 @@ import { ItemStatCard, type ItemStatCardData } from './common/ItemStatCard';
 import {
   cardStyle,
   INK_SOFT,
-  pageStyle,
+  ParchmentPage,
   subTabBarStyle,
   subTabStyle,
 } from './common/parchment';
@@ -26,7 +26,7 @@ export const ItemPreview = () => {
   return (
     <Window width={460} height={680} theme="parchment" title="Item Properties">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           {choices.length > 1 && (
             <div style={subTabBarStyle}>
               {choices.map((choice) => (
@@ -49,7 +49,7 @@ export const ItemPreview = () => {
             </div>
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--archer" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

@@ -11,7 +11,7 @@ import {
   INK_SOFT,
   inkButtonStyle,
   inkInputStyle,
-  pageStyle,
+  ParchmentPage,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
@@ -91,7 +91,7 @@ export const Bounty = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={tabBarStyle}>
             {FACTION_TABS.map((tab) => (
               <button
@@ -301,7 +301,7 @@ export const Bounty = () => {
             </div>
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--tigre" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

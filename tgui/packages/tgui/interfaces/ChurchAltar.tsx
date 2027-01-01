@@ -12,15 +12,15 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  TITLE,
-  TITLE_FONT,
   tabBarStyle,
   tabStyle,
+  TITLE,
+  TITLE_FONT,
 } from './common/parchment';
 
 type Data = {
@@ -128,7 +128,7 @@ export const ChurchAltar = () => {
   return (
     <Window width={700} height={560} theme="parchment" title="The Church Altar">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div
             className="Parchment__Sheet"
             style={{ padding: '5px 12px', textAlign: 'center' }}
@@ -164,7 +164,7 @@ export const ChurchAltar = () => {
           {tab === 'vicar' && <VicarTab />}
           {tab === 'history' && <MeritTab />}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--phoenix" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

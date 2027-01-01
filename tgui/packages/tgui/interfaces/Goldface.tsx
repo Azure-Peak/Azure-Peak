@@ -58,7 +58,7 @@ export const Goldface = () => {
     return (
       <Window width={880} height={800} theme="parchment">
         <Window.Content scrollable>
-          <div className="Parchment Parchment--page" style={shellStyle}>
+          <div className="Parchment__Page" style={shellStyle}>
             <div
               style={{
                 display: 'flex',
@@ -98,7 +98,7 @@ export const Goldface = () => {
   return (
     <Window width={880} height={800} theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={shellStyle}>
+        <div className="Parchment__Page" style={shellStyle}>
           <div style={{ position: 'relative' }}>
             <div style={tabBarStyle}>
               <div

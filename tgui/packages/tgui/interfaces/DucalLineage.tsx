@@ -5,7 +5,7 @@ import { Window } from '../layouts';
 import {
   cardStyle,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   subTabBarStyle,
   subTabStyle,
 } from './common/parchment';
@@ -70,7 +70,7 @@ export const DucalLineage = () => {
       canClose={false}
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={cardStyle}>
             You are encouraged to write your own story as to how your character
             ascended to the throne. Perhaps your house has ruled for
@@ -161,7 +161,7 @@ export const DucalLineage = () => {
             </button>
           </div>
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--griffin" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

@@ -2,7 +2,6 @@
 
 @use 'sass:meta';
 
-@include meta.load-css('./PreferencesMenu/Frame.scss');
 @include meta.load-css('./PreferencesMenu/Layout.scss');
 @include meta.load-css('./PreferencesMenu/Controls.scss');
 @include meta.load-css('./PreferencesMenu/Icons.scss');

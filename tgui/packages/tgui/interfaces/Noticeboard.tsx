@@ -4,7 +4,7 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   subtitleStyle,
   tabBarStyle,
@@ -27,7 +27,7 @@ export const Noticeboard = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <button
             type="button"
             title={`Refresh market data (${data.market_refresh_cooldown}s cooldown)`}
@@ -69,7 +69,7 @@ export const Noticeboard = () => {
           {tab === 'avisa' && <AvisaTab data={data} act={act} />}
           {tab === 'roster' && <RosterTab data={data} act={act} />}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--spearman" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

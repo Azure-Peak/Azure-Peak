@@ -11,7 +11,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
@@ -246,7 +246,7 @@ export const DecreeSetter = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             Speak by ancient writ, or proclaim a new charter.
           </div>
@@ -295,7 +295,7 @@ export const DecreeSetter = () => {
             ))
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--griffin" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

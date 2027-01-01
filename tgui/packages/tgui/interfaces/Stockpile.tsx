@@ -373,7 +373,6 @@ export const Stockpile = () => {
     <Window width={780} height={720} theme="parchment">
       <Window.Content scrollable>
         <div
-          className="Parchment"
           style={{ ...pageStyle, padding: '18px 18px 28px 18px' }}
         >
           <div style={titleStyle}>{data.title || 'Town Stockpile'}</div>

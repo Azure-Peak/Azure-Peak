@@ -153,7 +153,7 @@ export const DonatorManager = () => {
   return (
     <Window width={560} height={620} theme="parchment">
       <Window.Content>
-        <Box className="Parchment" p={1} height="100%">
+        <Box p={1} height="100%">
           <Stack vertical fill>
             <Stack.Item>
               <Section title="Find or add">

@@ -8,7 +8,7 @@ import {
   fieldValueStyle,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_RED,
   subTabStyle,
@@ -163,7 +163,7 @@ export const MercContract = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={subtitleStyle}>{data.merc_name}</div>
           <hr style={rulerStyle} />
           {data.signed ? (
@@ -185,7 +185,7 @@ export const MercContract = () => {
             </>
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--spearman" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

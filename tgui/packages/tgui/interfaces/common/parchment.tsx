@@ -1,4 +1,5 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { classes } from 'tgui-core/react';
 
 export const FONT_TINY = 'var(--p-font-tiny)';
 export const FONT_SMALL = 'var(--p-font-small)';
@@ -35,6 +36,25 @@ export const pageStyle: CSSProperties = {
   color: INK,
   fontSize: FONT_BODY,
   lineHeight: 1.5,
+};
+
+type ParchmentPageProps = {
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+};
+
+export const ParchmentPage = (props: ParchmentPageProps) => {
+  const { children, className, style } = props;
+
+  return (
+    <div
+      className={classes(['Parchment__Page', className])}
+      style={{ ...pageStyle, ...style }}
+    >
+      {children}
+    </div>
+  );
 };
 
 export const titleStyle: CSSProperties = {

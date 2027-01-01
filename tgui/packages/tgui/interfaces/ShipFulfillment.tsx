@@ -9,7 +9,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   RateSeals,
   rulerStyle,
   SEAL_AMBER,
@@ -385,7 +385,7 @@ export const ShipFulfillment = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <button
             type="button"
             title="Open the economy guidebook"
@@ -447,7 +447,7 @@ export const ShipFulfillment = () => {
           )}
           {!!can_manage && <Underledger />}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--ship" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

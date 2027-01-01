@@ -1,7 +1,11 @@
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { formatMammon } from './common/format';
-import { compactButtonStyle, pageStyle, SEAL_AMBER } from './common/parchment';
+import {
+  compactButtonStyle,
+  ParchmentPage,
+  SEAL_AMBER,
+} from './common/parchment';
 import { StewardHeader } from './common/StewardHeader';
 import { DispatchesView } from './NerveMaster/DispatchesView';
 import type { Data } from './NerveMaster/types';
@@ -16,10 +20,7 @@ export const NerveMaster = () => {
   return (
     <Window title="Nerve Master" width={860} height={640} theme="parchment">
       <Window.Content scrollable>
-        <div
-          className="Parchment Parchment--page"
-          style={{ ...pageStyle, padding: '12px 20px 16px 20px' }}
-        >
+        <ParchmentPage style={{ padding: '12px 20px 16px 20px' }}>
           <StewardHeader current="front">
             <span>Day {data.day}</span>
             <span>
@@ -79,7 +80,7 @@ export const NerveMaster = () => {
               </button>
             </div>
           </div>
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

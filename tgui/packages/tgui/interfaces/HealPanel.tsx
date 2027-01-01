@@ -201,7 +201,7 @@ export const HealPanel = () => {
   return (
     <Window title={`Heal: ${name}`} width={680} height={560} theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment" style={compactPageStyle}>
+        <div style={compactPageStyle}>
           <div className="Parchment__Sheet" style={sheetStyle}>
             <div className="Parchment__Header" style={headerStyle}>
               <div>Vitals{!!dead && <span style={deadStyle}>Dead</span>}</div>

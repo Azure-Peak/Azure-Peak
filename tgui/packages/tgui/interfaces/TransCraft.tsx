@@ -193,7 +193,6 @@ export const TransCraft = () => {
     <Window width={600} height={760} theme="parchment" title="Transmutation">
       <Window.Content>
         <div
-          className="Parchment"
           style={{
             ...pageStyle,
             height: '100%',

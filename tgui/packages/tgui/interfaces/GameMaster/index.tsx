@@ -25,7 +25,7 @@ export function GameMaster() {
       theme="parchment"
     >
       <Window.Content>
-        <Box className="Parchment" p={1} height="100%">
+        <Box p={1} height="100%">
           <Stack fill>
             <Stack.Item
               grow={!questOpen}

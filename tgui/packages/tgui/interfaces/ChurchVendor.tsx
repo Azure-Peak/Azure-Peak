@@ -7,7 +7,7 @@ import {
   INK,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   subtitleStyle,
@@ -66,7 +66,7 @@ export const ChurchVendor = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             Divine Favor:{' '}
             <b style={{ color: SEAL_AMBER }}>{data.divine_favor}</b>
@@ -188,7 +188,7 @@ export const ChurchVendor = () => {
             </>
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--phoenix" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

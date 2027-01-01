@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { ImageButton } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { pageStyle } from './common/parchment';
+import { ParchmentPage } from './common/parchment';
 
 type Data = {
   recipe: string;
@@ -101,7 +101,7 @@ export const Catalyzation = () => {
   return (
     <Window width={760} height={780} theme="parchment" title="Catalyzation">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div className="Parchment__Sheet Parchment__Card">
             <div className="Parchment__Header" style={{ textAlign: 'center' }}>
               Experiment: create a {data.recipe}.
@@ -215,7 +215,7 @@ export const Catalyzation = () => {
               ))}
             </div>
           </div>
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

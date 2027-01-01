@@ -11,7 +11,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkInputStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   subtitleStyle,
 } from './common/parchment';
@@ -88,7 +88,7 @@ export const MasterOfMails = () => {
   return (
     <Window width={480} height={600} title="Master of Mails" theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             {mail.length} piece{mail.length === 1 ? '' : 's'} of mail for{' '}
             {recipients.length} recipient{recipients.length === 1 ? '' : 's'}
@@ -145,7 +145,7 @@ export const MasterOfMails = () => {
             </div>
           ))}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--phoenix" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

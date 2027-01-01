@@ -15,7 +15,7 @@ import {
   INK,
   INK_FAINT,
   INK_SOFT,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
@@ -95,7 +95,7 @@ const HoardTab = (props: { entries: HoardEntry[]; canRead: boolean }) => {
 };
 
 const LockedView = (props: { motto: string; canRead: boolean }) => (
-  <div className="Parchment Parchment--page" style={pageStyle}>
+  <ParchmentPage>
     <div style={titleStyle}>
       {starsIfIlliterate(props.motto, props.canRead)}
     </div>
@@ -111,7 +111,7 @@ const LockedView = (props: { motto: string; canRead: boolean }) => (
       It is locked.
     </div>
     <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--merchants" />
-  </div>
+  </ParchmentPage>
 );
 
 export const Brassface = () => {
@@ -139,7 +139,7 @@ export const Brassface = () => {
   return (
     <Window width={720} height={760} theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <Header
             motto={data.motto}
             canRead={canRead}
@@ -263,7 +263,7 @@ export const Brassface = () => {
             <HoardTab entries={data.hoard_log} canRead={canRead} />
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--merchants" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

@@ -171,7 +171,7 @@ const LibraryPage = () => {
 
   return (
     <div
-      className="Parchment Parchment--page Parchment__Library"
+      className="Parchment__Page Parchment__Library"
       style={{ fontFamily: SERIF }}
     >
       <div style={titleStyle}>Encyclop&aelig;dia Azurea</div>
@@ -221,7 +221,7 @@ const BookPage = () => {
   const onBack = useCallback(() => act('back_to_library'), [act]);
 
   return (
-    <Stack fill className="Parchment">
+    <Stack fill>
       <Stack.Item basis="32%">
         <RecipeBookSidebar
           recipes={recipes}

@@ -129,10 +129,10 @@
   }
 }
 
-.Window:has(.Parchment.Prompt) .Window__rest {
+.Window.Prompt__Window .Window__rest {
   background: var(--pm-face-bottom) !important;
 }
 
-.Window:has(.Prompt) .AlertModal__LoaderProgress {
+.Prompt__Window .AlertModal__LoaderProgress {
   background-color: var(--pm-link);
 }

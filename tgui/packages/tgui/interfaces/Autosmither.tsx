@@ -272,7 +272,6 @@ const AutosmitherContent = ({ data }: AutosmitherContentProps) => {
 
   return (
     <div
-      className="Parchment"
       style={{
         ...pageStyle,
         height: '100%',

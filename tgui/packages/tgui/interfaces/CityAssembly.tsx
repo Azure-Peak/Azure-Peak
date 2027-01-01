@@ -12,7 +12,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
@@ -243,7 +243,7 @@ export const CityAssembly = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             Voice of the respectable citizenry of Azuria
           </div>
@@ -340,7 +340,7 @@ export const CityAssembly = () => {
           </button>
           {historyOpen && <HistoryBlock history={data.history} />}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--seal" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

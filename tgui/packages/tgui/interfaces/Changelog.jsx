@@ -17,7 +17,7 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   INK_SOFT,
-  pageStyle,
+  ParchmentPage,
   SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
@@ -360,17 +360,14 @@ export class Changelog extends Component {
     return (
       <Window title="Changelog" width={675} height={650} theme="parchment">
         <Window.Content scrollable>
-          <div
-            className="Parchment Parchment--page Changelog"
-            style={{ ...pageStyle, padding: '10px' }}
-          >
+          <ParchmentPage className="Changelog" style={{ padding: '10px' }}>
             {header}
             {changes}
             {typeof data === 'string' && (
               <div className="Parchment__Note">{data}</div>
             )}
             {footer}
-          </div>
+          </ParchmentPage>
         </Window.Content>
       </Window>
     );

@@ -263,7 +263,7 @@ export const DungeonDebugPanel = () => {
   return (
     <Window width={1120} height={520} theme="parchment">
       <Window.Content scrollable>
-        <Box className="Parchment" p={1}>
+        <Box p={1}>
           <DungeonTable
             title="On Map"
             dungeons={dungeons.filter((d) => !d.instanced)}

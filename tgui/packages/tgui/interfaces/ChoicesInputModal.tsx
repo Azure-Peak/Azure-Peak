@@ -97,7 +97,7 @@ export const ChoicesInputModal = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment" style={pageStyle}>
+        <div style={pageStyle}>
           {!!message && (
             <>
               <div style={subtitleStyle}>{decodeHtmlEntities(message)}</div>

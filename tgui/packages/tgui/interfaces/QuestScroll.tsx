@@ -416,7 +416,7 @@ export const QuestScroll = () => {
         theme="parchment"
       >
         <Window.Content scrollable>
-          <div className="Parchment Parchment--page" style={parchment}>
+          <div className="Parchment__Page" style={parchment}>
             <div
               className="Parchment__Sheet"
               style={{
@@ -471,7 +471,7 @@ export const QuestScroll = () => {
   return (
     <Window title="Contract Scroll" width={520} height={680} theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={parchment}>
+        <div className="Parchment__Page" style={parchment}>
           <div className="Parchment__Sheet Parchment__Card Parchment__Card--writ">
             {data.title && (
               <div className="Parchment__Header" style={titleHint}>

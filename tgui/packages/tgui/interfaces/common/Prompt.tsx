@@ -39,6 +39,7 @@ export const Prompt = (props: PromptProps) => {
 
   return (
     <Window
+      className="Prompt__Window"
       title={title}
       width={width}
       height={height}
@@ -46,7 +47,7 @@ export const Prompt = (props: PromptProps) => {
     >
       {!!timeout && <Loader value={timeout} />}
       <Window.Content onKeyDown={onKeyDown}>
-        <div className="Parchment Prompt">{children}</div>
+        <div className="Prompt">{children}</div>
       </Window.Content>
     </Window>
   );

@@ -11,7 +11,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
@@ -183,7 +183,7 @@ export const Scrapper = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             Bring rag and broken stock. The scrapper weighs, pays, and melts
             down. The proprietor sets the rate.
@@ -279,7 +279,7 @@ export const Scrapper = () => {
             )}
           </div>
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--carpenter" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

@@ -13,7 +13,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_RED,
   SERIF,
@@ -79,7 +79,7 @@ export const Zadcage = () => {
   return (
     <Window title="Zadcage" width={480} height={560} theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <button style={helpButtonStyle} onClick={() => act('help')}>
             ?
           </button>
@@ -113,7 +113,7 @@ export const Zadcage = () => {
           {data.stored_payload.length > 0 && <StoredPanel />}
           {!!data.occupied && <OccupancyPanel />}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--cockatrice" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

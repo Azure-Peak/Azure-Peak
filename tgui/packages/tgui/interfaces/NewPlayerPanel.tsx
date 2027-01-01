@@ -9,7 +9,7 @@ import { toTitleCase } from 'tgui-core/string';
 import {
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   SEAL_GREEN,
   SEAL_RED,
   subTabStyle,
@@ -70,10 +70,7 @@ export const NewPlayerPanel = () => {
       theme="parchment"
     >
       <Window.Content>
-        <div
-          className="Parchment Parchment--page"
-          style={{ ...pageStyle, height: '100%', padding: '8px 14px 12px' }}
-        >
+        <ParchmentPage style={{ height: '100%', padding: '8px 14px 12px' }}>
           <WelcomeAnimation />
           <NewPlayerButtons />
           {[TickerState.Startup, TickerState.Pregame].includes(ticker_state) ? (
@@ -82,7 +79,7 @@ export const NewPlayerPanel = () => {
           {ticker_state === TickerState.SettingUp ? <SettingUpGame /> : null}
           {ticker_state === TickerState.Playing ? <ActiveGame /> : null}
           {ticker_state === TickerState.Finished ? <FinishedGame /> : null}
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

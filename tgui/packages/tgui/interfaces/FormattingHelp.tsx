@@ -50,7 +50,13 @@ const RULES: Rule[] = [
 ];
 
 export const FormattingHelp = () => (
-  <Window title="Formatting Help" theme="parchment" width={480} height={345}>
+  <Window
+    className="PreferencesMenu__Window"
+    title="Formatting Help"
+    theme="parchment"
+    width={480}
+    height={345}
+  >
     <Window.Content className="PreferencesMenu" scrollable>
       <Box className="PreferencesMenu__FormattingHelp">
         {RULES.map(({ syntax, keys, effect }) => (

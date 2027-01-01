@@ -11,7 +11,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
@@ -188,7 +188,7 @@ export const Rosewall = () => {
   return (
     <Window title="The Rosewall" width={620} height={600} theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             Perfumed slips pinned by the bathhouse&apos;s workers. Peruse, and
             send an offer.
@@ -231,7 +231,7 @@ export const Rosewall = () => {
             )}
           </div>
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--unicorn" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

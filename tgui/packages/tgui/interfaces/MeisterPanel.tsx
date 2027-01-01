@@ -3,7 +3,7 @@ import { type CSSProperties, useState } from 'react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   subtitleStyle,
@@ -39,10 +39,7 @@ export const MeisterPanel = () => {
   return (
     <Window title="The Meister" width={620} height={680} theme="parchment">
       <Window.Content scrollable>
-        <div
-          className="Parchment Parchment--page"
-          style={{ ...pageStyle, padding: '18px 20px 14px' }}
-        >
+        <ParchmentPage style={{ padding: '18px 20px 14px' }}>
           <div style={subtitleStyle}>
             Day {data.day} &middot; Personal balance:{' '}
             <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
@@ -109,7 +106,7 @@ export const MeisterPanel = () => {
             <MercenaryTab data={data} act={act} />
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--dragons" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

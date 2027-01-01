@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { formatMammon } from './common/format';
-import { pageStyle, SEAL_AMBER } from './common/parchment';
+import { ParchmentPage, SEAL_AMBER } from './common/parchment';
 import { StewardHeader } from './common/StewardHeader';
 import { ArrearsBanner } from './StewardTrade/ArrearsBanner';
 import { CaravansView } from './StewardTrade/CaravansView';
@@ -28,10 +28,7 @@ export const StewardTrade = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div
-          className="Parchment Parchment--page"
-          style={{ ...pageStyle, padding: '12px 20px 16px 20px' }}
-        >
+        <ParchmentPage style={{ padding: '12px 20px 16px 20px' }}>
           <StewardHeader current="trade">
             <span>Day {data.day}</span>
             <span>
@@ -60,7 +57,7 @@ export const StewardTrade = () => {
           {tab === 'regions' && <RegionsView data={data} />}
           {tab === 'petition' && <PetitionView data={data} />}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--merchants" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

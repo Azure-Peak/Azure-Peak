@@ -16,7 +16,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_RED,
@@ -66,7 +66,7 @@ export const RenegadeBoons = () => {
   return (
     <Window title="Renegade Boons" width={760} height={720} theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             The Vile Vheslie hears you. Psila on the tongue:{' '}
             <b style={{ color: SEAL_AMBER }}>{data.psila}</b>
@@ -185,7 +185,7 @@ export const RenegadeBoons = () => {
             </div>
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--cockatrice" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

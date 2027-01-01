@@ -69,7 +69,7 @@ export const Navigator = () => {
   return (
     <Window title="Navigator" width={720} height={760} theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment" style={pageStyle}>
+        <div style={pageStyle}>
           <button
             type="button"
             title="Open the economy guidebook"

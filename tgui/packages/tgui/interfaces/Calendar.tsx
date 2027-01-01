@@ -81,7 +81,6 @@ export const Calendar = () => {
     >
       <Window.Content>
         <div
-          className="Parchment"
           style={{
             ...pageStyle,
             height: '100%',

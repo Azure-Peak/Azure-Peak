@@ -183,7 +183,6 @@ export const RecipeRailLayout = (props: {
 
   return (
     <div
-      className="Parchment"
       style={{
         ...pageStyle,
         height: '100%',

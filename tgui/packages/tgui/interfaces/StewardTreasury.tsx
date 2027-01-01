@@ -4,7 +4,7 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { formatMammon } from './common/format';
 import {
-  pageStyle,
+  ParchmentPage,
   SEAL_AMBER,
   tabBarStyle,
   tabStyle,
@@ -28,10 +28,7 @@ export const StewardTreasury = () => {
   return (
     <Window title="Treasury" width={760} height={720} theme="parchment">
       <Window.Content scrollable>
-        <div
-          className="Parchment Parchment--page"
-          style={{ ...pageStyle, padding: '12px 20px 16px 20px' }}
-        >
+        <ParchmentPage style={{ padding: '12px 20px 16px 20px' }}>
           <StewardHeader current="treasury">
             <span>
               Treasury:{' '}
@@ -67,7 +64,7 @@ export const StewardTreasury = () => {
           {tab === 'payroll' && <PayrollView data={data} />}
           {tab === 'debts' && <DebtsView data={data} />}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--mint" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

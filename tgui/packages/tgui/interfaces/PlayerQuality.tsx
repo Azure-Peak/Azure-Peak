@@ -5,7 +5,12 @@ import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { pageStyle, SEAL_GREEN, SEAL_RED, tintedInk } from './common/parchment';
+import {
+  ParchmentPage,
+  SEAL_GREEN,
+  SEAL_RED,
+  tintedInk,
+} from './common/parchment';
 
 type Data = {
   ckey: string;
@@ -46,10 +51,7 @@ export const PlayerQuality = () => {
   return (
     <Window title="Player Quality" theme="parchment" width={480} height={520}>
       <Window.Content>
-        <div
-          className="Parchment Parchment--page PlayerQuality"
-          style={{ ...pageStyle, padding: '10px' }}
-        >
+        <ParchmentPage className="PlayerQuality" style={{ padding: '10px' }}>
           <div className="Parchment__Sheet Parchment__Card">
             <div className="Parchment__Header">{ckey}</div>
             {row(
@@ -87,7 +89,7 @@ export const PlayerQuality = () => {
               )}
             </div>
           </div>
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

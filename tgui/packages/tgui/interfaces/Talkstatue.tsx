@@ -11,7 +11,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_BLUE,
@@ -439,7 +439,7 @@ export const Talkstatue = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             The stone speaks in your name to those who pass.
           </div>
@@ -479,7 +479,7 @@ export const Talkstatue = () => {
             <WretchTab data={data} act={act} />
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--archer" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

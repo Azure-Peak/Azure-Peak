@@ -267,7 +267,6 @@ export const ChessBoard = () => {
     <Window width={800} height={650} title="Chessboard" theme="parchment">
       <Window.Content>
         <div
-          className="Parchment"
           style={{
             display: 'flex',
             gap: '14px',
@@ -1132,7 +1131,7 @@ const ModePicker = (props: { onClose?: () => void }) => {
         color: INK,
       }}
     >
-      <div className="Parchment Parchment__Sheet" style={{ width: '430px' }}>
+      <div className="Parchment__Sheet" style={{ width: '430px' }}>
         <div
           className="Parchment__Header"
           style={{ ...barHeaderStyle, minHeight: '24px' }}

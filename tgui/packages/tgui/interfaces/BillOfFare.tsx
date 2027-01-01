@@ -20,8 +20,8 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkInputStyle,
+  ParchmentPage,
   PriceTag,
-  pageStyle,
   rulerStyle,
   SEAL_RED,
   sectionHeaderStyle,
@@ -867,7 +867,7 @@ export const BillOfFare = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={{ ...pageStyle, padding: '14px' }}>
+        <ParchmentPage style={{ padding: '14px' }}>
           {editing ? (
             <WriterView />
           ) : (
@@ -876,7 +876,7 @@ export const BillOfFare = () => {
             </div>
           )}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--ale-drawer" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

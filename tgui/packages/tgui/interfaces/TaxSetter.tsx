@@ -10,7 +10,7 @@ import {
   INK_SOFT,
   inkButtonStyle,
   inkInputStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_RED_SOFT,
@@ -225,7 +225,7 @@ export const TaxSetter = (props: any, context: any) => {
   return (
     <Window width={760} height={640} title="Tax Roll" theme="parchment">
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <div
             style={{
               display: 'flex',
@@ -299,7 +299,7 @@ export const TaxSetter = (props: any, context: any) => {
             )}
           </div>
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--dragons" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

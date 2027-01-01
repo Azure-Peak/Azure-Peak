@@ -24,7 +24,6 @@ export const Chronicle = () => {
     <Window title="The Chronicle" width={1200} height={800} theme="parchment">
       <Window.Content scrollable>
         <div
-          className="Parchment"
           style={{
             ...pageStyle,
             display: 'flex',

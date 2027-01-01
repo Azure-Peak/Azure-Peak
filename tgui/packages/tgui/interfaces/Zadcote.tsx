@@ -15,7 +15,7 @@ import {
   INK_SOFT,
   inkButtonStyle,
   inkInputStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
@@ -747,7 +747,7 @@ export const Zadcote = () => {
       theme="parchment"
     >
       <Window.Content scrollable>
-        <div className="Parchment Parchment--page" style={pageStyle}>
+        <ParchmentPage>
           <ReserveHeader data={data} onHelp={() => act('help')} />
           <div style={tabBarStyle}>
             <button
@@ -799,7 +799,7 @@ export const Zadcote = () => {
           )}
           {tab === 'log' && <MailLog entries={data.mail_log} />}
           <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--cockatrice" />
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );
