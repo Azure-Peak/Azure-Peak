@@ -2,8 +2,67 @@
 
 [class*='theme-parchment'] .Window {
   .TitleBar {
+    --title-button-face: var(--pm-face-top);
     @include plate;
     border-bottom: 0;
+  }
+
+  .TitleBar__close,
+  .TitleBar__buttons .Button {
+    @include raised;
+    --pm-face-top: color-mix(
+      in srgb,
+      var(--title-button-face) 84%,
+      var(--p-ink)
+    );
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 24px;
+    border: 1px solid;
+    border-radius: 3px;
+    font-size: 14px;
+    opacity: 1;
+
+    &:hover {
+      filter: brightness(1.2);
+    }
+  }
+
+  .TitleBar__close {
+    width: 30px;
+    min-width: 30px;
+    max-width: 30px;
+    margin: 0 10px 0 5px;
+    color: var(--p-seal-red);
+    font-size: 17px;
+  }
+
+  .TitleBar__buttons {
+    overflow: visible;
+
+    .Button {
+      min-width: 30px;
+      margin: 0 0 0 4px;
+      color: var(--p-ink) !important;
+    }
+
+    .Button--color--gold {
+      color: var(--p-seal-amber) !important;
+    }
+
+    .Button--color--green {
+      color: var(--p-seal-green) !important;
+    }
+
+    .Button--selected {
+      @include pressed;
+    }
+
+    .Button--disabled {
+      color: var(--p-ink-soft) !important;
+    }
   }
 
   .TitleBar__title,
