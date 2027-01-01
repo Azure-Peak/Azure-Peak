@@ -75,6 +75,24 @@
 	modes += list(list("name" = "Channeled Spark", "tag" = "CHSPARK", "lanes" = 3, "windup" = 2 SECONDS, "cost" = SPELLCOST_SUPER_PROJECTILE, "cooldown" = 30 SECONDS, "invocation" = "Signum Amoris: Scintilla Magistra!", "channel" = TRUE, "swingdelay" = SWINGDELAY_CANCEL, "drain" = 30))
 	return ..()
 
+/datum/action/cooldown/spell/void_beam/item
+	desc = "Fire a lance of raw arcyne force that exposes your foe. It is well telegraphed and does a decent amount of damage."
+	modes = null
+	invocations = null
+	invocation_type = INVOCATION_NONE
+	attunement_school = null
+	associated_skill = null
+	associated_stat = null
+	weapon_cast_penalized = FALSE
+	ignore_armor_penalty = TRUE
+	cooldown_time = ITEM_VOID_BEAM_COOLDOWN
+	push_dist = 0
+
+/datum/action/cooldown/spell/void_beam/item/fire_beams(mob/living/carbon/human/H, turf/origin, beam_dir, lanes)
+	if(owner != H)
+		return
+	return ..()
+
 /datum/action/cooldown/spell/void_beam/apply_mode()
 	. = ..()
 	if(!LAZYLEN(modes))

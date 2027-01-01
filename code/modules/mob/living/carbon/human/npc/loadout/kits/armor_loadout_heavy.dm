@@ -57,6 +57,7 @@
 	)
 	neck = /obj/item/clothing/neck/roguetown/coif/padded
 	head = /obj/item/clothing/head/roguetown/helmet/sallet/raneshen
+	mask = /obj/item/clothing/head/roguetown/roguehood/shalal
 	gloves = /obj/item/clothing/gloves/roguetown/plate/iron
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/iron
 	pants = /obj/item/clothing/under/roguetown/chainlegs/iron

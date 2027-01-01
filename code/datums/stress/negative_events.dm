@@ -394,7 +394,7 @@
 	stressadd = 2
 	desc = span_red("Oww, my head...")
 
-/datum/stressevent/psycurse
+/datum/stressevent/psycursepermanent
 	stressadd = 3
 	desc = span_boldred("Oh no! I've received divine punishment!")
 	timer = 999 MINUTES

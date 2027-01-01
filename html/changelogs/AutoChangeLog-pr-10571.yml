@@ -1,0 +1,5 @@
+author: "changelingonberry"
+delete-after: True
+changes:
+  - rscadd: "More server/player stats are visible in the triumph ranking"
+  - bugfix: "Triumph rankings show the top twenty again"

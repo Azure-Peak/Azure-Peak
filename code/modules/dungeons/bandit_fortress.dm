@@ -2,6 +2,7 @@
 	name = "Bandit Fortress"
 	area_types = list(/area/rogue/under/cave/bandit_fortress)
 	threat_bands_cleared = BANDIT_FORTRESS_THREAT_BANDS
+	recommended_size = BANDIT_FORTRESS_FELLOWSHIP_SIZE
 	clear_value = BANDIT_FORTRESS_CLEAR_VALUE_MIN
 	clear_value_max = BANDIT_FORTRESS_CLEAR_VALUE_MAX
 	boss_guards = BANDIT_FORTRESS_BOSS_GUARDS
@@ -18,11 +19,12 @@
 	)
 	occupying_factions = list(
 		/datum/dungeon_faction/bandit_camp/mount_reavers = 40,
-		/datum/dungeon_faction/orc_stronghold/orcs = 15,
+		/datum/dungeon_faction/rogue_grenzelhoftian = 10,
+		/datum/dungeon_faction/rogue_etruscans = 10,
 		/datum/dungeon_faction/orc_stronghold/gronn = 10,
-		/datum/dungeon_faction/rogue_mages = 15,
+		/datum/dungeon_faction/rogue_kazengunese = 10,
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
-		/datum/dungeon_faction/drow = 10,
+		/datum/dungeon_faction/freebooters = 10,
 	)
 
 /datum/map_template/dungeon_layout/bandit_fortress

@@ -1,6 +1,7 @@
 /datum/dungeon_challenge
 	var/datum/dungeon/dungeon
 	var/list/ghost_boss_refs = list()
+	var/list/boss_players = list()
 	var/list/waiting
 	var/contested = FALSE
 	var/ghost_extra_bosses = 0
@@ -122,6 +123,7 @@
 /datum/dungeon_challenge/proc/hand_over(mob/living/boss, mob/dead/chosen, is_extra = FALSE)
 	boss.accept_ghost_player(chosen)
 	ghost_boss_refs += WEAKREF(boss)
+	boss_players += key_name(boss)
 	RegisterSignal(boss, COMSIG_MOVABLE_MOVED, PROC_REF(on_boss_moved))
 	record_notorious_play(boss.ckey)
 	if(is_extra)
@@ -133,7 +135,7 @@
 	to_chat(boss, span_danger("You cannot leave. The battle ends when you die or the challenger does."))
 	if(parley_active)
 		boss.set_cmode(FALSE)
-		boss.grant_escalate(CALLBACK(src, PROC_REF(end_parley)))
+		boss.grant_escalate(CALLBACK(src, PROC_REF(end_parley)), timeleft(parley_timer))
 		to_chat(boss, span_boldnotice(GHOST_BOSS_KILL_LINE))
 		to_chat(boss, span_boldnotice("Your allies will not attack the adventurers until either side attacks, you use ESCALATE, or [DisplayTimeText(DUNGEON_PARLEY_TIME)] pass after you meet. Talking will not end the battle. Fight to the death!"))
 	else
@@ -148,6 +150,7 @@
 	gate_opened = TRUE
 	polling = FALSE
 	dungeon.set_boss_gates_open(TRUE)
+	dungeon.show_boss_intro()
 
 /datum/dungeon_challenge/proc/announce(message)
 	for(var/mob/living/player as anything in dungeon.get_players())
@@ -257,6 +260,8 @@
 /datum/dungeon_challenge/proc/end()
 	if(QDELETED(src))
 		return
+	if(taken)
+		log_result()
 	stop_parley()
 	open_gate()
 	for(var/datum/weakref/boss_ref as anything in ghost_boss_refs)
@@ -265,6 +270,21 @@
 	restore_fallen()
 	dungeon.challenge = null
 	qdel(src)
+
+/datum/dungeon_challenge/proc/log_result()
+	var/result = "ended without a winner"
+	if(dungeon.state == DUNGEON_STATE_CLEARED)
+		result = "lost"
+	else if(length(get_playing_bosses()))
+		result = "won"
+	var/list/adventurers = list()
+	for(var/datum/weakref/challenger_ref as anything in challengers)
+		var/mob/living/challenger = challenger_ref.resolve()
+		if(challenger)
+			adventurers += key_name(challenger)
+	var/entry = "Dungeon challenge in [dungeon.name]: the bosses [result]. Played by: [english_list(boss_players)]. Adventurers: [english_list(adventurers, nothing_text = "none left")]."
+	log_game("DUNGEON RESULT: [entry]")
+	message_admins(entry)
 
 /datum/dungeon_challenge/proc/release_boss(mob/living/boss)
 	if(!boss)
@@ -357,6 +377,8 @@
 			if(boss_turf?.z != challenger_turf?.z || get_dist(boss_turf, challenger_turf) > DUNGEON_PARLEY_MEET_RANGE)
 				continue
 			parley_timer = addtimer(CALLBACK(src, PROC_REF(end_parley)), DUNGEON_PARLEY_TIME, TIMER_STOPPABLE)
+			for(var/mob/living/ghost_boss as anything in playing)
+				ghost_boss.start_escalate_timer(DUNGEON_PARLEY_TIME)
 			return
 
 /datum/dungeon_challenge/proc/stop_parley()
@@ -394,3 +416,21 @@
 		return
 	log_game("DUNGEON PARLEY: [dungeon.name] ended by [instigator ? key_name(instigator) : "time or damage to a boss"].")
 	announce(span_userdanger("No more parleying! Time to fight!"))
+
+/datum/challenge_vote/dungeon
+	voter_label = "people in dungeon"
+	var/datum/dungeon/dungeon
+
+/datum/challenge_vote/dungeon/New(datum/dungeon/dungeon)
+	src.dungeon = dungeon
+	return ..()
+
+/datum/challenge_vote/dungeon/Destroy()
+	. = ..()
+	dungeon = null
+
+/datum/challenge_vote/dungeon/get_voters()
+	return dungeon.get_players()
+
+/datum/challenge_vote/dungeon/can_summon()
+	return dungeon.can_challenge()

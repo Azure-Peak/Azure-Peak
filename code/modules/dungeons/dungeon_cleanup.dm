@@ -95,7 +95,7 @@
 	for(var/mob/living/player as anything in get_players())
 		if(is_boss(player))
 			continue
-		if(player.stat < UNCONSCIOUS || (player.IsSleeping() && !player.InCritical()))
+		if(player.stat < SOFT_CRIT || (player.IsSleeping() && !player.InCritical()))
 			return FALSE
 		. = TRUE
 
@@ -125,6 +125,7 @@
 	if(has_fallen_players(count_living = TRUE))
 		end_run()
 		return
+	return_belongings()
 	release_party()
 	if(has_losses())
 		restock()

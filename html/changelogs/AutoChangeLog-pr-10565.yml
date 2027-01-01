@@ -1,0 +1,4 @@
+author: "borneblood"
+delete-after: True
+changes:
+  - rscadd: "Added a way for Baothans to skirt around drug production Alchemy requirements, called 'Ruina'. Requires Miracle skill."

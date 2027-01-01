@@ -60,36 +60,53 @@ FACTION_COLORS = {
     "MADHUNT": (215, 140, 245),
     "PALADIN": (250, 240, 165),
     "THESP": (205, 135, 60),
+    "AAVNIC": (215, 200, 110),
+    "BAOTHA": (240, 110, 200),
     "BLKOAK": (120, 190, 110),
     "DESERT": (240, 205, 120),
+    "DESRTR": (200, 195, 75),
     "DWARF": (225, 150, 95),
     "ETRUSC": (120, 215, 150),
     "FORLORN": (190, 190, 215),
+    "FREEBTR": (110, 180, 235),
     "FREI": (170, 205, 255),
     "GARR": (95, 155, 255),
     "GRENZ": (250, 225, 80),
     "GRONN": (160, 230, 245),
-    "HANGYA": (255, 130, 130),
+    "KAZEN": (255, 130, 130),
+    "MATTH": (240, 180, 50),
     "NALEDI": (225, 185, 250),
     "ROUTIER": (205, 170, 130),
     "RUMA": (255, 130, 130),
-    "STEPPE": (215, 200, 110),
     "WRETCH": (235, 45, 45),
 }
 DEFAULT_COLOR = ROLE_COLOR = (255, 255, 255)
 MISSING_COLOR = (255, 70, 70)
 BOX_COLOR = (20, 20, 20, 215)
 
-WORN_ORDER = ("shirt", "pants", "shoes", "belt", "neck", "wrists", "gloves", "armor", "cloak", "mask", "head")
-# Left off when there is armor to show
-CONCEALING_CLOAKS = (
-    "/obj/item/clothing/cloak/cape",
-    "/obj/item/clothing/cloak/graggar",
-    "/obj/item/clothing/cloak/lordcloak",
-    "/obj/item/clothing/cloak/raincloak/furcloak",
-    "/obj/item/clothing/cloak/raincloak/green",
-    "/obj/item/clothing/cloak/wickercloak",
-)
+# slot: (layer, sleeve layer), same as update_icons/clothing.dm
+WORN_LAYERS = {
+    "pants": ("PANTS_LAYER", "LEGSLEEVE_LAYER"),
+    "shoes": ("SHOES_LAYER", "SHOESLEEVE_LAYER"),
+    "shirt": ("SHIRT_LAYER", "SHIRTSLEEVE_LAYER"),
+    "wrists": ("WRISTS_LAYER", "WRISTSLEEVE_LAYER"),
+    "armor": ("ARMOR_LAYER", "ARMORSLEEVE_LAYER"),
+    "belt": ("BELT_LAYER", None),
+    "gloves": ("GLOVES_LAYER", "GLOVESLEEVE_LAYER"),
+    "neck": ("NECK_LAYER", None),
+    "cloak": ("CLOAK_LAYER", "CLOAK_LAYER"),
+    "mask": ("MASK_LAYER", None),
+    "head": ("HEAD_LAYER", None),
+}
+# slot: (body part, slots that hide its sleeves when they cover that part and have none), same as should_hide_sleeves_for_layer()
+SLEEVE_HIDERS = {
+    "gloves": ("ARMS", ("armor", "shirt", "wrists")),
+    "armor": ("ARMS", ("armor", "shirt")),
+    "wrists": ("ARMS", ("armor", "shirt")),
+    "shirt": ("ARMS", ("armor",)),
+    "shoes": ("LEGS", ("pants",)),
+    "pants": ("LEGS", ("pants",)),
+}
 HAND_SIZE = 13
 LABEL_TOP = 19
 ROLE_TOP = 25
@@ -177,30 +194,59 @@ def warn(message, path=None, line=None, level="warning"):
         print(f"{where}:{line}: {level}: {message}" if where else f"{level}: {message}")
 
 
+def sleeve_layers(source, outfit, slot, item, state, color):
+    path = source.get(item, "sleeved")
+    sleeve_layer = WORN_LAYERS[slot][1]
+    if not path or not sleeve_layer:
+        return []
+    part, hiders = SLEEVE_HIDERS.get(slot, (None, ()))
+    for hider in hiders:
+        if (worn := outfit.get(hider)) and source.covers(worn, part) and not source.get(worn, "sleeved"):
+            return []
+    if slot == "cloak" and source.get(item, "alternate_worn_layer") == "UNDER_ARMOR_LAYER":
+        sleeve_layer = "UNDER_ARMORSLEEVE_LAYER"
+    layers = []
+    for side in ("r", "l"):
+        raised = slot == "cloak" and source.get(item, "inhand_mod") == "TRUE" and outfit.get(f"{side}_hand")
+        layers.append((source.layer(sleeve_layer), [slot, path, f"{'x' if raised else ''}{side}_{state}", color, [0, 0]]))
+    return layers
+
+
 def make_recipe(source, label, typepaths):
     faction = label.partition(" - ")[0]
     path, state, tint = BODIES.get(faction, DEFAULT_BODY)
-    recipe = [["body", path, state, tint and list(tint)]]
+    layers = [(source.layer("BODYPARTS_LAYER"), ["body", path, state, tint and list(tint), [0, 0]])]
+    hands = []
     outfit = next(filter(None, map(source.outfit, typepaths)), {})
-    if "armor" in outfit and outfit.get("cloak", "").startswith(CONCEALING_CLOAKS):
-        del outfit["cloak"]
-    for slot in (*WORN_ORDER, "r_hand", "l_hand"):
-        if item := outfit.get(slot):
-            icon = source.get(item, "icon" if slot.endswith("_hand") else "mob_overlay_icon")
+    for slot in (*WORN_LAYERS, "r_hand", "l_hand"):
+        for item in filter(None, (outfit.get(slot), outfit.get(f"{slot}_aesthetic"))):
+            held = slot.endswith("_hand")
+            icon = source.get(item, "icon" if held else "mob_overlay_icon")
             if not icon and slot == "head":
                 icon = DEFAULT_HEAD
             state = source.get(item, "icon_state")
             color = source.get(item, "color")
             color = source.colors.get(color, color)
-            if icon and state:
-                recipe.append([slot, icon, state, color if color and color.startswith("#") and len(color) == 7 else None])
-    return recipe
+            if not state:
+                continue
+            color = color if color and color.startswith("#") and len(color) == 7 else None
+            if held:
+                if icon:
+                    hands.append([slot, icon, state, color, [0, 0]])
+                continue
+            if icon:
+                layer = source.get(item, "alternate_worn_layer") or WORN_LAYERS[slot][0]
+                offset = [(int(source.get(item, f"worn_{axis}_dimension") or SIZE) - SIZE) // 2 for axis in "xy"]
+                layers.append((source.layer(layer), [slot, icon, state, color, offset]))
+            layers += sleeve_layers(source, outfit, slot, item, state, color)
+    layers.sort(key=lambda entry: -entry[0])
+    return [entry for _, entry in layers] + hands
 
 
 def draw(label, recipe, sprites):
     image = Image.new("RGBA", (SIZE, SIZE))
-    for slot, path, state, color in recipe:
-        sprite = sprites.get(path, state)
+    for slot, path, state, color, (left, bottom) in recipe:
+        sprite = sprites.get(path, state) or sprites.get(path, f"{state}_dwarf")
         if not sprite:
             continue
         if state == "human_basic":
@@ -213,8 +259,7 @@ def draw(label, recipe, sprites):
             sprite = sprite.resize([max(1, round(side * scale)) for side in sprite.size], Image.NEAREST)
             position = (0 if slot == "r_hand" else SIZE - sprite.width, LABEL_TOP - sprite.height)
         else:
-            left = (sprite.width - SIZE) // 2
-            top = (sprite.height - SIZE) // 2
+            top = sprite.height - SIZE - bottom
             sprite = sprite.crop((left, top, left + SIZE, top + SIZE))
             position = (0, 0)
         image.alpha_composite(sprite, position)

@@ -271,8 +271,8 @@
 	name = "Abyssor's rest"
 	mix_sound = 'sound/items/fillbottle.ogg'
 	id = /datum/reagent/consumable/virgin_drink/abyssors_rest
-	results = list(/datum/reagent/consumable/virgin_drink/abyssors_rest = 4)
-	required_reagents = list(/datum/reagent/medicine/trait/sleepdraught = 1, /datum/reagent/sleep_powder = 1, /datum/reagent/consumable/caffeine/tea = 1, /datum/reagent/consumable/honey = 1)
+	results = list(/datum/reagent/consumable/virgin_drink/abyssors_rest = 3)
+	required_reagents = list(/datum/reagent/medicine/trait/sleepdraught = 1, /datum/reagent/sleep_powder = 1, /datum/reagent/consumable/caffeine/tea = 1)
 
 /datum/reagent/consumable/virgin_drink/fruit_punch
 	cuisine = CUISINE_NORTH_IMPERIAL|CUISINE_SOUTH_IMPERIAL|CUISINE_OTAVAIS|CUISINE_NORTHERN|CUISINE_ETRUSCAN|CUISINE_SOUTHEASTERN|CUISINE_RANESHENI

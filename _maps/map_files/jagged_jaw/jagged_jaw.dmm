@@ -72048,7 +72048,7 @@
 /turf/open/floor/rogue/rooftop/green/west,
 /area/rogue/outdoors/town/roofs/grim)
 "iHG" = (
-/mob/living/simple_animal/hostile/boss/baroness,
+/mob/living/carbon/human/species/dwarf/mountain/baroness,
 /turf/open/floor/rogue/wood/herringbone,
 /area/rogue/outdoors/mountains/decap/gunduzirak/bossarena)
 "iHH" = (
@@ -97368,10 +97368,6 @@
 	},
 /turf/open/floor/rogue/tile/brownbrick/browner,
 /area/rogue/indoors/town/garrison/grim)
-"lJY" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/primordial/fire,
-/turf/open/lava,
-/area/rogue/under/cave/grimspyre/depths/ancientforge)
 "lKc" = (
 /obj/structure/roguemachine/noticeboard/wall/bulletinboard,
 /obj/structure/closet/crate/chest/neu,
@@ -228646,7 +228642,7 @@ nwY
 nwY
 uRG
 uUm
-lJY
+pBj
 piY
 piY
 nwY

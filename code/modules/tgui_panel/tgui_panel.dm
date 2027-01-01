@@ -14,6 +14,8 @@
 	var/initialized_at
 	/// Debounces the protected-playback notice so a failing track doesn't spam the player.
 	var/protected_playback_warned = FALSE
+	/// Whether this client was already told their WebView2 is outdated.
+	var/outdated_browser_warned = FALSE
 
 /datum/tgui_panel/New(client/client, id)
 	src.client = client
@@ -89,6 +91,8 @@
 		))
 		if(client?.prefs)
 			set_chat_theme(client.prefs.statbrowser_theme)
+		if(islist(payload))
+			warn_outdated_browser(payload["chromium"])
 		return TRUE
 
 	if(type == "audio/setAdminMusicVolume")
@@ -105,6 +109,32 @@
 	if(type == "telemetry")
 		analyze_telemetry(payload)
 		return TRUE
+
+/**
+ * private
+ *
+ * Warns the client once if their WebView2 is older than what tgui is built for.
+ */
+/datum/tgui_panel/proc/warn_outdated_browser(chromium_version)
+	if(outdated_browser_warned || !isnum(chromium_version) || chromium_version >= TGUI_MIN_CHROMIUM_VERSION)
+		return
+	outdated_browser_warned = TRUE
+	// Timers wait for init to finish, and the delay puts this below the MOTD.
+	addtimer(CALLBACK(src, PROC_REF(send_outdated_browser_warning), chromium_version), 6 SECONDS)
+
+/datum/tgui_panel/proc/send_outdated_browser_warning(chromium_version)
+	if(!client)
+		return
+	var/list/message = list(
+		"<span class='reallybig alertwarning'>WebView2 is out of date!</span>",
+		span_big("Some windows may crash or fail to open."),
+		"",
+		"Your version: <b>[chromium_version]</b>",
+		"Required version: <b>[TGUI_MIN_CHROMIUM_VERSION]</b> or later",
+		"",
+		span_big("<a href=\"https://developer.microsoft.com/en-us/microsoft-edge/webview2/\">Download the latest Evergreen Runtime from Microsoft</a>, then restart BYOND."),
+	)
+	to_chat(client, custom_boxed_message("red_box", jointext(message, "<br>")))
 
 /**
  * public

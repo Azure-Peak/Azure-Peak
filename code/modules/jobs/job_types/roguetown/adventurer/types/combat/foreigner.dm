@@ -512,6 +512,9 @@
 	desc = "Thick and protective while remaining light and breezy; the perfect garb for protecting one from the hot sun and the harsh sands of Naledi."
 	color = CLOTHING_BLACK
 
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy/hierophant/civilian/naledi
+	color = CLOTHING_CHALK_WHITE
+
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/black
 	color = CLOTHING_BLACK
 

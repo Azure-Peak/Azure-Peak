@@ -2,6 +2,7 @@
 	name = "Ancient Dwarven Workshop"
 	area_types = list(/area/rogue/under/cave/dwarven_workshop)
 	threat_bands_cleared = DWARVEN_WORKSHOP_THREAT_BANDS
+	recommended_size = DWARVEN_WORKSHOP_FELLOWSHIP_SIZE
 	clear_value = DWARVEN_WORKSHOP_CLEAR_VALUE_MIN
 	clear_value_max = DWARVEN_WORKSHOP_CLEAR_VALUE_MAX
 	boss_guards = DWARVEN_WORKSHOP_BOSS_GUARDS
@@ -19,7 +20,8 @@
 		/datum/dungeon_faction/rogue_dwarves = 15,
 		/datum/dungeon_faction/rogue_mages = 10,
 		/datum/dungeon_faction/goblin_fort/hell_goblins = 15,
-		/datum/dungeon_faction/drow = 20,
+		/datum/dungeon_faction/drow = 10,
+		/datum/dungeon_faction/rogue_kazengunese = 10,
 	)
 
 /datum/dungeon_faction/dwarven_workshop/infernals
@@ -48,6 +50,12 @@
 		/obj/item/rogueweapon/halberd/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
 		/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/rogueweapon/hammer/steel/artifact = 1,
+		/obj/machinery/anvil/artifact = 1,
+		/obj/item/rogueweapon/pick/steel/artifact = 1,
+		/obj/item/dmusicbox/artifact = 1,
 	)
 
 /datum/map_template/dungeon_layout/dwarven_workshop

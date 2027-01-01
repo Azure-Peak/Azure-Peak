@@ -35,9 +35,6 @@
 /turf/open/lava/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
-/turf/open/lava/can_traverse_safely(atom/movable/traveler)
-	return FALSE
-
 /turf/open/lava/ex_act(severity, target)
 	contents_explosion(severity, target)
 
@@ -203,6 +200,9 @@
 	light_outer_range =	4
 	light_power = 1
 	light_color = "#56ff0d"
+
+/turf/open/lava/acid/can_traverse_safely(atom/movable/traveler)
+	return FALSE
 
 /turf/open/lava/acid/burn_stuff(AM)
 	. = 0

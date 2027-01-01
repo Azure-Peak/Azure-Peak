@@ -509,7 +509,9 @@
 	blade_dulling = DULLING_BASH
 	item_chair = null
 	anchored = TRUE
+	interaction_flags_atom = INTERACT_ATOM_UI_INTERACT
 	var/submission = TRUE
+	var/processing = FALSE
 	var/bounty_faction
 	max_integrity = 999999
 
@@ -527,52 +529,160 @@
 
 /obj/structure/chair/arrestchair/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Buckle a bounty target to the chair, then right-click to process them.")
+	. += span_info("Drag a bounty target onto the chair to secure them. Left-click to unbuckle them, or right-click to operate the machine.")
 	if(bounty_faction)
 		. += span_info("This CASTIFICO only claims bounties posted by [bounty_faction].")
 	if(bounty_faction == "church")
 		. += span_info("Claiming a church bounty here earns divine favor for the Church.")
-	. += span_info("If they have an active bounty, they will be fitted with a castifico collar whose effects scale with their bounty, and you will receive a reward.")
+	. += span_info("If they have an active bounty, they will be fitted with a castifico collar whose effects scale with their bounty, and you will receive their bounty reward.")
 	. += span_info("The target can submit or resist. Resisting is fatal.")
 	. += span_info("Outlaws cannot operate this machine.")
 
-/obj/structure/chair/arrestchair/attack_right(mob/living/carbon/human/A)
-	. = ..()
-	submission = TRUE
-	var/mob/living/carbon/human/M = null
-	for(var/l in buckled_mobs)
-		M = l
-		if(HAS_TRAIT(A, TRAIT_OUTLAW))
-			var/def_zone = "[(A.active_hand_index == 2) ? "r" : "l" ]_arm"
-			playsound(A, 'sound/combat/hits/bladed/genstab (1).ogg', 100, FALSE, -1)
-			loc.visible_message(span_warning("The castifico snaps at [A]'s hand!"))
-			to_chat(A, span_danger("The machine wants YOU!"))
-			A.flash_fullscreen("redflash3")
-			A.Stun(10)
-			A.apply_damage(10, BRUTE, def_zone)
-			A.emote("whimper", forced = TRUE)
-			return
-	if(!ismob(M))
-		say("Unable to comply without a subject. Aborting...")
-		playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
-		return
-	if(!ishuman(M))
-		say("Subject is not human. Aborting...")
-		playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
-		return
-	if(!M.buckled)
-		say("Subject is not properly secured. Aborting...")
-		playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
-		return
-	var/obj/item/bodypart/head/headcheck
-	headcheck = M.get_bodypart(check_zone(BODY_ZONE_HEAD))
-	if(!headcheck)
-		say("Subject is missing cranium. Aborting...")
-		playsound(src, 'sound/misc/machineno.ogg', 100, FALSE, -1)
-		return
-	if(!do_after(A, 5 SECONDS, TRUE, M))
-		return
+/obj/structure/chair/arrestchair/user_buckle_mob(mob/living/M, mob/user, check_loc = TRUE)
+	if(check_loc && M.loc != loc)
+		to_chat(user, span_warning("I need to make sure they're sat directly on the chair first before trying to buckle them in."))
+		return FALSE
+	if(processing)
+		return FALSE
+	user.visible_message(
+		span_warning("[user] begins buckling [M] into [src]..."),
+		span_notice("I begin buckling [M] into [src]..."),
+	)
+	if(!do_after(user, 5 SECONDS, TRUE, M))
+		return FALSE
+	. = ..(M, user, check_loc)
+	if(.)
+		SStgui.update_uis(src)
 
+/obj/structure/chair/arrestchair/attack_hand(mob/user)
+	return ..()
+
+/obj/structure/chair/arrestchair/attack_right(mob/user)
+	. = ..()
+	var/mob/living/carbon/human/A = user
+	if(istype(A))
+		open_castifico(A)
+	return TRUE
+
+/obj/structure/chair/arrestchair/proc/open_castifico(mob/living/carbon/human/A)
+	if(processing)
+		return
+	submission = TRUE
+	ui_interact(A)
+
+/obj/structure/chair/arrestchair/user_unbuckle_mob(mob/living/buckled_mob, mob/user)
+	if(buckled_mob == user)
+		user.visible_message(
+			span_warning("[user] struggles against [src]'s restraints..."),
+			span_notice("I struggle against [src]'s restraints..."),
+		)
+		if(!do_after(user, 2 SECONDS, FALSE, src))
+			if(user && user.buckled == src)
+				to_chat(user, span_warning("I fail to break free from [src]."))
+			return FALSE
+	return ..()
+
+/obj/structure/chair/arrestchair/proc/repel_outlaw(mob/living/carbon/human/A)
+	if(!HAS_TRAIT(A, TRAIT_OUTLAW) || !has_buckled_mobs())
+		return FALSE
+	var/def_zone = "[(A.active_hand_index == 2) ? "r" : "l" ]_arm"
+	playsound(A, 'sound/combat/hits/bladed/genstab (1).ogg', 100, FALSE, -1)
+	loc.visible_message(span_warning("The castifico snaps at [A]'s hand!"))
+	to_chat(A, span_danger("The machine wants YOU!"))
+	A.flash_fullscreen("redflash3")
+	A.Stun(10)
+	A.apply_damage(10, BRUTE, def_zone)
+	A.emote("whimper", forced = TRUE)
+	return TRUE
+
+/obj/structure/chair/arrestchair/proc/get_buckled_subject()
+	for(var/mob/subject in buckled_mobs)
+		return subject
+
+/obj/structure/chair/arrestchair/proc/get_bounty_faction_name()
+	switch(bounty_faction)
+		if("crown")
+			return "the Crown"
+		if("church")
+			return "the Church"
+		if("inquisition")
+			return "the Inquisition"
+	return "the relevant faction"
+
+/obj/structure/chair/arrestchair/ui_state(mob/user)
+	return GLOB.human_adjacent_state
+
+/obj/structure/chair/arrestchair/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Castifico", "Castifico")
+		ui.open()
+
+/obj/structure/chair/arrestchair/ui_data(mob/user)
+	var/list/data = list()
+	var/mob/subject = get_buckled_subject()
+	var/can_activate = FALSE
+	var/has_bounty = FALSE
+	var/bounty_amount = 0
+	var/list/bounty_reasons = list()
+	if(ishuman(subject))
+		var/mob/living/carbon/human/H = subject
+		var/obj/item/bodypart/head/headcheck = H.get_bodypart(check_zone(BODY_ZONE_HEAD))
+		can_activate = (H.buckled && headcheck && !processing) ? TRUE : FALSE
+		for(var/datum/bounty/active_bounty in GLOB.head_bounties)
+			var/active_bounty_faction = active_bounty.faction || get_bounty_faction_for_employer(active_bounty.employer)
+			if(active_bounty.target != H.real_name || active_bounty_faction != bounty_faction)
+				continue
+			has_bounty = TRUE
+			bounty_amount += active_bounty.amount
+			var/display_reason = UNLINT(html_decode(active_bounty.reason))
+			display_reason = replacetext(display_reason, "<BR>", "\n")
+			if(length(trim(display_reason)))
+				bounty_reasons += display_reason
+	data["faction_name"] = get_bounty_faction_name()
+	data["subject_name"] = subject ? subject.name : ""
+	data["occupied"] = subject ? TRUE : FALSE
+	data["can_activate"] = can_activate
+	data["has_bounty"] = has_bounty
+	data["bounty_amount"] = bounty_amount
+	data["bounty_reason"] = jointext(bounty_reasons, "\n")
+	return data
+
+/obj/structure/chair/arrestchair/ui_act(action, list/params)
+	. = ..()
+	if(.)
+		return
+	var/mob/living/carbon/human/A = usr
+	if(!istype(A) || !A.canUseTopic(src, BE_CLOSE))
+		return TRUE
+	if(action != "activate")
+		return FALSE
+	if(processing)
+		return TRUE
+	if(repel_outlaw(A))
+		return TRUE
+	var/mob/living/subject = get_buckled_subject()
+	if(!subject)
+		to_chat(A, span_warning("Unable to comply without a subject."))
+		return TRUE
+	if(!ishuman(subject))
+		to_chat(A, span_warning("The subject is not human."))
+		return TRUE
+	var/mob/living/carbon/human/M = subject
+	if(!M.buckled)
+		to_chat(A, span_warning("The subject is not properly secured."))
+		return TRUE
+	var/obj/item/bodypart/head/headcheck = M.get_bodypart(check_zone(BODY_ZONE_HEAD))
+	if(!headcheck)
+		to_chat(A, span_warning("The subject is missing a head."))
+		return TRUE
+	submission = TRUE
+	processing = TRUE
+	SStgui.close_uis(src)
+	INVOKE_ASYNC(src, PROC_REF(process_subject), A, M)
+	return TRUE
+
+/obj/structure/chair/arrestchair/proc/process_subject(mob/living/carbon/human/A, mob/living/carbon/human/M)
 	playsound(src.loc, 'sound/items/beartrap.ogg', 100, TRUE, -1)
 	M.Paralyze(3 SECONDS)
 
@@ -659,6 +769,9 @@
 		sleep(2 SECONDS)
 		playsound(src, 'sound/combat/vite.ogg', 100, FALSE, -1)
 	unbuckle_all_mobs()
+	processing = FALSE
+	if(correct_head && A && !QDELETED(A))
+		to_chat(A, span_danger("Even the wicked may yet find redemption. You are encouraged to find some means by which your prisoner might atone for their crimes against [get_bounty_faction_name()] and earn their freedom - or otherwise, simply release them, leaving them to wander the realm bearing the cursed collar as a lasting mark of shame."))
 
 /obj/structure/chair/arrestchair/proc/giveup(mob/living/carbon/human/M)
 	if(alert(M, "Submit to the collar, or resist and die? You have 10 seconds to decide.", "CHOICE OF LYFE", "Submit", "Perish") == "Perish")

@@ -1341,10 +1341,6 @@
 	},
 /turf/open/floor/rogue/concrete/bronze,
 /area/rogue/under/cave/dwarven_workshop)
-"ef" = (
-/mob/living/simple_animal/hostile/retaliate/rogue/primordial/fire,
-/turf/open/lava,
-/area/rogue/under/cave/dwarven_workshop)
 "eg" = (
 /obj/effect/decal/cleanable/blood/tracks{
 	dir = 6
@@ -3563,7 +3559,7 @@ aa
 aa
 bs
 ab
-ef
+bt
 bl
 bl
 aa

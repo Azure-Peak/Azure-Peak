@@ -19,7 +19,6 @@
 
 	damage = SPELL_DMG(65)
 	cone_range = 4
-	push_dist = 2
 	scorch_stacks = 1
 
 /*
