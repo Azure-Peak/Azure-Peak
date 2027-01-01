@@ -4,36 +4,36 @@
 // contents via the BMtreasury subsystem.
 /obj/structure/roguemachine/headeater/treasureseeker
 	name = "TREASURE SEEKER"
-	desc = "A kin of the HEADEATER, its brass gullet re-tuned by the Bathhouse for gentler appetites. Feed it any trinket and the prize is whisked away to the hoard."
+	desc = "A kin of the HEADEATER, its brass gullet re-tuned by the Bathhouse for gentler appetites. Feed it any artifact and it will be fed to the hoard."
 	icon_state = "goldeater"
+	var/vault_fund_id = "bathhouse"
+	var/bathhouse_only = TRUE
 
 /obj/structure/roguemachine/headeater/treasureseeker/examine()
 	. = ..()
-	. += span_smallnotice("Its jaws open only for the Bath House's own.")
+	if(bathhouse_only)
+		. += span_smallnotice("Its jaws open only for the Bath House's own.")
 
 /obj/structure/roguemachine/headeater/treasureseeker/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Left-click to deposit a treasure into the machine. Right-click to deposit all treasures in front of the machine.")
-	. += span_info("Items deposited into its maw are sent directly to the Bath House's vault and logged in the BRASSFACE's hoard ledger.")
-	. += span_info("Dross is refused. It swallows only what the hoard can turn a profit on - leaving worthless trinkets, loose coin, and containers behind.")
+	. += span_info("Left-click to deposit an artifact into the machine. Right-click to deposit all artifacts in front of the machine.")
+	. += get_vault_info()
 
-/// Only the Bathhouse's own may consign to the hoard
-/obj/structure/roguemachine/headeater/treasureseeker/proc/is_bathhouse_consignor(mob/user)
+/obj/structure/roguemachine/headeater/treasureseeker/proc/get_vault_info()
+	. = list()
+	. += span_info("Items deposited into its maw are sent directly to the Bath House's vault and logged in the BRASSFACE's hoard ledger.")
+	. += span_info("It only accepts artifacts. The vault will pay [BATHHOUSE_VAULT_ARTIFACT_PAY] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)] for every artifact. Duplicates will not pay anything.")
+	. += span_info("Depositing a treasure this way also pays you a lump sum for the artifact immediately ([BATHHOUSE_VAULT_ARTIFACT_BONUS] mammons).")
+	. += span_info("Both sums are for an artifact worth [ARTIFACT_SELLPRICE] mammons, and scale with its worth.")
+
+/obj/structure/roguemachine/headeater/treasureseeker/proc/can_consign(mob/user)
+	if(!bathhouse_only)
+		return TRUE
 	if(!user)
 		return FALSE
 	if(user.job in GLOB.bathhouse_positions)
 		return TRUE
 	return HAS_TRAIT(user, TRAIT_AGENT_BATHHOUSE)
-
-/// Collects the open floor turfs of the bath vault area.
-/obj/structure/roguemachine/headeater/treasureseeker/proc/get_vault_turfs()
-	var/area/vault_area = GLOB.areas_by_type[/area/rogue/outdoors/exposed/bath/vault]
-	if(!vault_area)
-		return list()
-	var/list/turfs = list()
-	for(var/turf/open/floor/vault_floor in vault_area)
-		turfs += vault_floor
-	return turfs
 
 /// Records one consigned item in the hoard ledger. Returns the item's appraised value.
 /obj/structure/roguemachine/headeater/treasureseeker/proc/log_consignment(obj/item/I, mob/user)
@@ -62,19 +62,24 @@
 	for(var/mob/M in hearers(7, destination))
 		to_chat(M, span_notice("[count] items of treasure suddenly appear in a golden flash upon the ground of the vault."))
 
+/obj/structure/roguemachine/headeater/treasureseeker/proc/pay_bonus(mob/user)
+	var/bonus = pay_vault_bonus(vault_fund_id)
+	if(bonus)
+		to_chat(user, span_notice("The vault is paid [bonus] mammons."))
+
 /obj/structure/roguemachine/headeater/treasureseeker/attackby(obj/item/I, mob/user, params)
 	var/mob/living/L = user
 	if(istype(L) && L.used_intent && L.used_intent.type == INTENT_HARM)
 		return // Harm intent bashes the machine; heads and dross alike are refused.
-	if(!is_bathhouse_consignor(user))
+	if(!can_consign(user))
 		to_chat(user, span_warning("[src] stays shut, its brass jaws sealed - the hoard answers only to the Bathhouse."))
 		return TRUE
-	if(!SSBMtreasury.generates_profit(I))
-		to_chat(user, span_warning("[src] sniffs at [I] and turns its brass nose up - the hoard has no taste for such dross."))
+	if(!HAS_TRAIT(I, TRAIT_RELIC))
+		to_chat(user, span_warning("[src] refuses the item in front of you."))
 		return TRUE
-	var/list/turfs = get_vault_turfs()
+	var/list/turfs = get_vault_floors(vault_fund_id)
 	if(!length(turfs))
-		to_chat(user, span_warning("[src] rattles hollowly - the Bathhouse's vault cannot be reached."))
+		to_chat(user, span_warning("[src] rattles hollowly - the vault cannot be reached."))
 		return TRUE
 	var/turf/destination = pick(turfs)
 	if(!user.transferItemToLoc(I, destination))
@@ -84,12 +89,13 @@
 	announce_arrival(I, destination)
 	playsound(loc, 'sound/misc/machinevomit.ogg', 100, TRUE, -1)
 	to_chat(user, span_danger("[src] gulps down [I], whisking it away."))
+	pay_bonus(user)
 	return TRUE
 
 /obj/structure/roguemachine/headeater/treasureseeker/attack_right(mob/user)
 	// The sprite is pixel-shifted over its base turf (as the headeater's is), so the
 	// parent sweeps get_turf(src) - do the same rather than stepping off by dir.
-	if(!is_bathhouse_consignor(user))
+	if(!can_consign(user))
 		to_chat(user, span_warning("[src] stays shut, its brass jaws sealed - the hoard answers only to the Bathhouse."))
 		return
 	var/turf/front = get_turf(src)
@@ -100,19 +106,19 @@
 	for(var/obj/item/I in front.contents)
 		if(I.anchored)
 			continue
-		if(!SSBMtreasury.generates_profit(I)) // Dross is left behind.
+		if(!HAS_TRAIT(I, TRAIT_RELIC)) // Dross is left behind.
 			rejected++
 			continue
 		to_ship += I
 	if(!length(to_ship))
 		if(rejected)
-			to_chat(user, span_warning("[src] turns its brass nose up at the dross before it - nothing there would fatten the hoard."))
+			to_chat(user, span_warning("[src] refuses the item in front of you."))
 		else
 			to_chat(user, span_info("Nothing glitters upon the tile before [src]."))
 		return
-	var/list/turfs = get_vault_turfs()
+	var/list/turfs = get_vault_floors(vault_fund_id)
 	if(!length(turfs))
-		to_chat(user, span_warning("[src] rattles hollowly - the Bathhouse's vault cannot be reached."))
+		to_chat(user, span_warning("[src] rattles hollowly - the vault cannot be reached."))
 		return
 	var/shipped = 0
 	var/turf/last_destination
@@ -143,5 +149,24 @@
 	if(shipped)
 		playsound(loc, 'sound/misc/machinevomit.ogg', 100, TRUE, -1)
 		to_chat(user, span_danger("[src] gulps down [shipped] treasure[shipped > 1 ? "s" : ""], whisking them away."))
+		pay_bonus(user)
 		if(rejected)
 			to_chat(user, span_warning("[src] leaves [rejected] trifle[rejected > 1 ? "s" : ""] untouched - the hoard has no taste for such dross."))
+
+/obj/structure/roguemachine/headeater/treasureseeker/keep
+	desc = "The Keep's Vault holds artifacts of great import to the Duchy. Feed it any artifact and it will be fed to the vault."
+	vault_fund_id = "crown"
+	bathhouse_only = FALSE
+
+/obj/structure/roguemachine/headeater/treasureseeker/keep/get_vault_info()
+	. = list()
+	. += span_info("It only accepts artifacts.")
+	. += get_keep_vault_info()
+	. += span_info("Depositing a treasure this way also pays the Crown a lump sum for the artifact immediately ([KEEP_VAULT_ARTIFACT_BONUS] mammons).")
+
+/obj/structure/roguemachine/headeater/treasureseeker/keep/log_consignment(obj/item/I, mob/user)
+	log_game("[key_name(user)] sent [I] ([I.type]) to the Keep's Vault.")
+	return I.get_real_price() || 0
+
+/obj/structure/roguemachine/headeater/treasureseeker/keep/log_bulk_consignment(item_name, count, total_value, mob/user)
+	log_game("[key_name(user)] sent [item_name] x[count] to the Keep's Vault.")

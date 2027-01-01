@@ -100,3 +100,7 @@
 	category = TRADE_CATEGORY_GEM_COMMON
 	base_price = SELLPRICE_ROSESTONE
 	item_type = /obj/item/carvedgem/rose/rawrose
+
+/datum/trade_good/loose_gems
+	display_category = ITEM_CAT_DECORATION
+	item_type = /obj/item/roguegem

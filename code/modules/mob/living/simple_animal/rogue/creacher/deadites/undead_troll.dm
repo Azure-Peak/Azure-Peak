@@ -1,5 +1,6 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/troll/undead
 	threat_point = THREAT_ELITE
+	natural_wdef = SIMPLEMOB_NATURAL_WDEF_STRONG
 	anatomy_type = /datum/anatomy/biped/tough/undead
 	// Icon credit openkeep troll, edited by Ketrai for undeath
 	icon = 'icons/roguetown/mob/monster/deadites/troll_undead.dmi'
@@ -14,6 +15,8 @@
 	maxHealth = TROLL_HEALTH_UNDEAD
 	ai_controller = /datum/ai_controller/undead_troll
 	move_base_delay = MOVEMENT_DELAY_SPD_3
+	STASPD = 2
+	regenerates = FALSE
 
 	head_butcher = /obj/item/natural/head/troll/undead
 	// Troll flesh is unnatural and doesn't rot easily

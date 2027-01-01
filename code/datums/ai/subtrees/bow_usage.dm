@@ -357,6 +357,8 @@
 	return fallback
 
 /proc/_draw_into_hand(mob/living/carbon/human/pawn, obj/item/it, active = TRUE)
+	if(npc_click_locked(pawn))
+		return FALSE
 	var/was_worn = (it.loc == pawn)
 	if(was_worn)
 		pawn.temporarilyRemoveItemFromInventory(it, force = TRUE)
@@ -365,6 +367,8 @@
 		pawn.dropItemToGround(it, TRUE)
 
 /proc/_enter_bow_stance(datum/ai_controller/controller, mob/living/carbon/human/pawn, obj/item/gun/ballistic/revolver/grenadelauncher/bow)
+	if(npc_click_locked(pawn))
+		return
 	var/is_sling = istype(bow, /obj/item/gun/ballistic/revolver/grenadelauncher/sling)
 	var/obj/item/active = pawn.get_active_held_item()
 	if(active && active != bow && !istype(active, /obj/item/gun/ballistic/revolver/grenadelauncher))
@@ -391,6 +395,8 @@
 /proc/_restore_stashed_weapon(datum/ai_controller/controller, mob/living/carbon/human/pawn, draw_sidearm = FALSE)
 	pawn.remove_movespeed_modifier(MOVESPEED_ID_CHARGING)
 	controller.clear_blackboard_key(BB_ARCHER_NPC_REPOSITION_TURF)
+	if(npc_click_locked(pawn))
+		return
 	var/obj/item/held = pawn.get_active_held_item()
 	var/obj/item/stashed = controller.blackboard[BB_ARCHER_NPC_STASHED_WEAPON]
 	if(QDELETED(stashed))

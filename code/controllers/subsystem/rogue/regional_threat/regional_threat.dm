@@ -34,9 +34,13 @@ SUBSYSTEM_DEF(regionthreat)
 			_highpop_tick = 750 * THREAT_HIGHPOP_TICK_RATE,
 			_faction_weights = list(
 				QUEST_FACTION_FOREST_GOBLIN = 40,
-				QUEST_FACTION_HIGHWAYMAN = 30,
+				QUEST_FACTION_HIGHWAYMAN = 20,
+				QUEST_FACTION_ROGUE_BLACKOAK = 10,
 				QUEST_FACTION_STRAY_DEADITE = 20,
 				QUEST_FACTION_WILD_BEAST = 10,
+			),
+			_ambush_faction_weights = list(
+				QUEST_FACTION_FAE = 10,
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_FOREST_GOBLIN = 20,
@@ -68,6 +72,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_BOG_TROLL = 10,
 				QUEST_FACTION_FOREST_GOBLIN = 5,
 			),
+			_ambush_faction_weights = list(
+				QUEST_FACTION_ZIZITE_CULT = 5,
+			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
 				QUEST_FACTION_GNOLL = 0,
@@ -95,6 +102,9 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_BLEAKISLE_REAVER = 15,
 				QUEST_FACTION_HIGHWAYMAN = 10,
 			),
+			_ambush_faction_weights = list(
+				QUEST_FACTION_GRAGGARITE_CULT = 5,
+			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
 				QUEST_FACTION_GNOLL = 15,
@@ -107,8 +117,7 @@ SUBSYSTEM_DEF(regionthreat)
 			_infamous_target = 5,
 			_infamous_faction_weights = list(
 				QUEST_FACTION_GNOLL = 7,
-			),
-			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_COAST
+			)
 		),
 		new /datum/threat_region(
 			_region_name = THREAT_REGION_MOUNT_DECAP,
@@ -119,13 +128,17 @@ SUBSYSTEM_DEF(regionthreat)
 			_lowpop_tick = 1000 * THREAT_LOWPOP_TICK_RATE,
 			_highpop_tick = 1000 * THREAT_HIGHPOP_TICK_RATE,
 			_faction_weights = list(
-				QUEST_FACTION_HELL_GOBLIN = 25,
+				QUEST_FACTION_HELL_GOBLIN = 20,
 				QUEST_FACTION_TARICHEA_DEADITE = 20,
-				QUEST_FACTION_MOUNT_REAVER = 20,
+				QUEST_FACTION_MOUNT_REAVER = 15,
+				QUEST_FACTION_ROGUE_DWARF = 10,
 				QUEST_FACTION_MOUNTAIN_TROLL = 15,
 				QUEST_FACTION_MINOTAUR = 10,
 				QUEST_FACTION_GREAT_BEAST = 5,
 				QUEST_FACTION_MADMAN = 5,
+			),
+			_ambush_faction_weights = list(
+				QUEST_FACTION_EARTH_ELEMENTAL = 10,
 			),
 			_notorious_faction_weights = list(
 				QUEST_FACTION_DOPPELGANGER = 20,
@@ -138,9 +151,9 @@ SUBSYSTEM_DEF(regionthreat)
 			_notorious_target = 4,
 			_infamous_target = 3,
 			_infamous_faction_weights = list(
+				QUEST_FACTION_DRAKKYN = 10,
 				QUEST_FACTION_GNOLL = 3,
-			),
-			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN
+			)
 		),
 		// Underdark cannot be tamed — min_ambush is high, keeping the region permanently dangerous.
 		new /datum/threat_region(
@@ -151,6 +164,9 @@ SUBSYSTEM_DEF(regionthreat)
 			_fixed_ambush = FALSE,
 			_lowpop_tick = 1200 * THREAT_LOWPOP_TICK_RATE,
 			_highpop_tick = 1200 * THREAT_HIGHPOP_TICK_RATE,
+			_ambush_faction_weights = list(
+				QUEST_FACTION_ZIZITE_CULT = 5,
+			),
 			_faction_weights = list(
 				QUEST_FACTION_DROW = 30,
 				QUEST_FACTION_MIRESPIDER = 25,
@@ -158,25 +174,43 @@ SUBSYSTEM_DEF(regionthreat)
 				QUEST_FACTION_LICH_DEADITE = 10,
 				QUEST_FACTION_MINOTAUR = 10,
 			),
+			_notorious_faction_weights = list(
+				QUEST_FACTION_MINOTAUR = 0,
+			),
 			_tp_budget_multiplier = 1.5,
 			_delivery_reward_multiplier = 2.0,
 			_payout_multiplier = 1.2,
 			_kill_target_floor = 6,
 			_notorious_target = 4,
-			_infamous_target = 3,
-			_blockade_travel_fee = BLOCKADE_TRAVEL_FEE_MOUNTAIN
+			_infamous_target = 3
 		)
 	)
 
 /datum/controller/subsystem/regionthreat/fire(resumed)
 	var/player_count = (SSeconomy && SSeconomy.simulated_player_scalar > 0) ? SSeconomy.simulated_player_scalar : GLOB.player_list.len
 	var/ishighpop = player_count >= LOWPOP_THRESHOLD
+	var/growth_mult = get_threat_growth_pct() / 100
 	for(var/T in threat_regions)
 		var/datum/threat_region/TR = T
 		if(ishighpop)
-			TR.increase_latent_ambush(TR.highpop_tick)
+			TR.increase_latent_ambush(TR.highpop_tick * growth_mult)
 		else
-			TR.increase_latent_ambush(TR.lowpop_tick)
+			TR.increase_latent_ambush(TR.lowpop_tick * growth_mult)
+
+/datum/controller/subsystem/regionthreat/proc/get_threat_growth_pct()
+	if(!SStreasury.find_jawbank_for_fund_id("crown"))
+		return 100
+	var/artifact_count = length(get_vault_artifacts("crown"))
+	return max(THREAT_GROWTH_BASE_PCT - artifact_count * THREAT_GROWTH_ARTIFACT_CUT_PCT, THREAT_GROWTH_MIN_PCT)
+
+/datum/controller/subsystem/regionthreat/proc/reduce_highest_threat(bands)
+	var/datum/threat_region/highest
+	for(var/datum/threat_region/region as anything in threat_regions)
+		if(region.fixed_ambush || region.latent_ambush <= region.min_ambush)
+			continue
+		if(!highest || region.get_threat_weight() > highest.get_threat_weight())
+			highest = region
+	highest?.reduce_latent_ambush(bands * THREAT_POINTS_PER_BAND)
 
 /datum/controller/subsystem/regionthreat/proc/get_region(region_name)
 	for(var/T in threat_regions)

@@ -261,10 +261,10 @@
 				if(beltr.force_reupdate_inhand)
 					prop = beltr?.onprop?["onbelt"]
 					if(!prop)
-						prop = beltr.getonmobprop("onbelt")
+						prop = beltr.get_shown_onmobprop("onbelt")
 						LAZYSET(beltr.onprop, "onbelt", prop)
 				else
-					prop = beltr.getonmobprop("onbelt")
+					prop = beltr.get_shown_onmobprop("onbelt")
 				if(prop)
 					onbelt_overlay = mutable_appearance(beltr.getmoboverlay("onbelt",prop,mirrored=FALSE), layer=-BELT_LAYER)
 					onbelt_behind = mutable_appearance(beltr.getmoboverlay("onbelt",prop,behind=TRUE,mirrored=FALSE), layer=-BELT_BEHIND_LAYER)
@@ -305,10 +305,10 @@
 				if(beltl.force_reupdate_inhand)
 					prop = beltl.onprop?["onbelt"]
 					if(!prop)
-						prop = beltl.getonmobprop("onbelt")
+						prop = beltl.get_shown_onmobprop("onbelt")
 						LAZYSET(beltl.onprop, "onbelt", prop)
 				else
-					prop = beltl.getonmobprop("onbelt")
+					prop = beltl.get_shown_onmobprop("onbelt")
 				if(prop)
 					onbelt_overlay = mutable_appearance(beltl.getmoboverlay("onbelt",prop,mirrored=TRUE), layer=-BELT_LAYER)
 					onbelt_behind = mutable_appearance(beltl.getmoboverlay("onbelt",prop,behind=TRUE,mirrored=TRUE), layer=-BELT_BEHIND_LAYER)
@@ -410,10 +410,10 @@
 				if(backr.force_reupdate_inhand)
 					prop = backr.onprop?["onback"]
 					if(!prop)
-						prop = backr.getonmobprop("onback")
+						prop = backr.get_shown_onmobprop("onback")
 						LAZYSET(backr.onprop, "onback", prop)
 				else
-					prop = backr.getonmobprop("onback")
+					prop = backr.get_shown_onmobprop("onback")
 				if(prop)
 					back_overlay = mutable_appearance(backr.getmoboverlay("onback",prop,mirrored=FALSE), layer=-BACK_LAYER)
 					behindback_overlay = mutable_appearance(backr.getmoboverlay("onback",prop,behind=TRUE,mirrored=FALSE), layer=-BACK_BEHIND_LAYER)
@@ -446,10 +446,10 @@
 				if(backl.force_reupdate_inhand)
 					prop = backl.onprop?["onback"]
 					if(!prop)
-						prop = backl.getonmobprop("onback")
-						LAZYSET(backl.onprop, "onback", backl.getonmobprop("onback"))
+						prop = backl.get_shown_onmobprop("onback")
+						LAZYSET(backl.onprop, "onback", backl.get_shown_onmobprop("onback"))
 				else
-					prop = backl.getonmobprop("onback")
+					prop = backl.get_shown_onmobprop("onback")
 				if(prop)
 					back_overlay = mutable_appearance(backl.getmoboverlay("onback",prop,mirrored=TRUE), layer=-BACK_LAYER)
 					behindback_overlay = mutable_appearance(backl.getmoboverlay("onback",prop,behind=TRUE,mirrored=TRUE), layer=-BACK_BEHIND_LAYER)

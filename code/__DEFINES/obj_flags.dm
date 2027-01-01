@@ -23,35 +23,31 @@
 #define BEING_REMOVED			(1<<0)
 #define IN_INVENTORY			(1<<1) //is this item equipped into an inventory slot or hand of a mob? used for tooltips
 #define FORCE_STRING_OVERRIDE	(1<<2) // used for tooltips
-#define NEEDS_PERMIT			(1<<3) //Used by security bots to determine if this item is safe for public use.
-#define SLOWS_WHILE_IN_HAND		(1<<4)
-#define NO_MAT_REDEMPTION			(1<<5) // Stops you from putting things like an RCD or other items into an ORM or protolathe for materials.
-#define DROPDEL						(1<<6) // When dropped, it calls qdel on itself
-#define NOBLUDGEON				(1<<7)		// when an item has this it produces no "X has been hit by Y with Z" message in the default attackby()
-#define ABSTRACT				(1<<9)	// for all things that are technically items but used for various different stuff
-#define IMMUTABLE_SLOW			(1<<10) // When players should not be able to change the slowdown of the item (Speed potions, etc)
-#define IN_STORAGE				(1<<11) //is this item in the storage item, such as backpack? used for tooltips
-#define SURGICAL_TOOL			(1<<12)	//Tool commonly used for surgery: won't attack targets in an active surgical operation on help intent (in case of mistakes)
-#define DREAM_ITEM				(1<<13) //Otherworldly items from Abyssor's dream. Tend to have special effects!
-#define FRESH_FOOD_ITEM			(1<<14) // Currently only used for fresh meat from butchering to differentiate it from stockpile magic meat.
-#define HAG_ITEM				(1<<15) // Wyrd hag items, they self repair when on grass tiles!
-#define FLOATING_ITEM			(1<<16) // Prevents falling through z-levels. Applied temporarily to items being retrieved from storage.
-#define INHANDS_INVISIBLE		(1<<17) // Whether we see this item when it's held in our hands on examine.
+#define SLOWS_WHILE_IN_HAND		(1<<3)
+#define DROPDEL					(1<<4) // When dropped, it calls qdel on itself
+#define NOBLUDGEON				(1<<5)		// when an item has this it produces no "X has been hit by Y with Z" message in the default attackby()
+#define ABSTRACT				(1<<6)	// for all things that are technically items but used for various different stuff
+#define IN_STORAGE				(1<<7) //is this item in the storage item, such as backpack? used for tooltips
+#define SURGICAL_TOOL			(1<<8)	//Tool commonly used for surgery: won't attack targets in an active surgical operation on help intent (in case of mistakes)
+#define DREAM_ITEM				(1<<9) //Otherworldly items from Abyssor's dream. Tend to have special effects!
+#define FRESH_FOOD_ITEM			(1<<10) // Currently only used for fresh meat from butchering to differentiate it from stockpile magic meat.
+#define HAG_ITEM				(1<<11) // Wyrd hag items, they self repair when on grass tiles!
+#define FLOATING_ITEM			(1<<12) // Prevents falling through z-levels. Applied temporarily to items being retrieved from storage.
+#define INHANDS_INVISIBLE		(1<<13) // Whether we see this item when it's held in our hands on examine.
+#define NO_RESKIN				(1<<14) // Prevent reskins from donator kits, or other such objects.
 
 // Flags for the clothing_flags var on /obj/item/clothing
 
-#define LAVAPROTECT (1<<0)
-#define STOPSPRESSUREDAMAGE		(1<<1)	//SUIT and HEAD items which stop pressure damage. To stop you taking all pressure damage you must have both a suit and head item with this flag.
-#define BLOCK_GAS_SMOKE_EFFECT	(1<<2)	// blocks the effect that chemical clouds would have on a mob --glasses, mask and helmets ONLY!
-#define MASKINTERNALS					(1<<3)		// mask allows internals
-#define NOSLIP					(1<<4)	//prevents from slipping on wet floors, in space etc
-#define THICKMATERIAL				(1<<5)	//prevents syringes, parapens and hypos if the external suit or helmet (if targeting head) has this flag. Example: space suits, biosuit, bombsuits, thick suits that cover your body.
-#define VOICEBOX_TOGGLABLE (1<<6) // The voicebox in this clothing can be toggled.
-#define VOICEBOX_DISABLED (1<<7) // The voicebox is currently turned off.
-#define SCAN_REAGENTS (1<<9) // Allows helmets, masks and glasses to scan reagents.
-#define BLOCKS_SHOVE_KNOCKDOWN (1<<10) // Prevents shovies against a dense object from knocking the wearer down.
-#define SNUG_FIT				(1<<11) //Prevents knock-off from things like hat-throwing.
-#define ANTI_TINFOIL_MANEUVER	(1<<12) //Hats with negative effects when worn (i.e the tinfoil hat).
-#define CANT_SLEEP_IN			(1<<13) //Makes you unable to sleep with this on
-#define TAUR_COMPATIBLE			(1<<14) // Clothing that can be worn by taurs
-#define NOT_SHOW_IN_STORAGE	(1<<15)	// Whether we'll show up if we're held in aesthetic storage.
+#define LAVAPROTECT 			(1<<0)
+#define BLOCK_GAS_SMOKE_EFFECT	(1<<1)	// blocks the effect that chemical clouds would have on a mob --glasses, mask and helmets ONLY!
+#define NOSLIP					(1<<2)	//prevents from slipping on wet floors, in space etc
+#define THICKMATERIAL			(1<<3)	//prevents syringes, parapens and hypos if the external suit or helmet (if targeting head) has this flag. Example: space suits, biosuit, bombsuits, thick suits that cover your body.
+#define VOICEBOX_TOGGLABLE 		(1<<4) // The voicebox in this clothing can be toggled.
+#define VOICEBOX_DISABLED 		(1<<5) // The voicebox is currently turned off.
+#define SCAN_REAGENTS 			(1<<6) // Allows helmets, masks and glasses to scan reagents.
+#define BLOCKS_SHOVE_KNOCKDOWN 	(1<<7) // Prevents shovies against a dense object from knocking the wearer down.
+#define SNUG_FIT				(1<<8) //Prevents knock-off from things like hat-throwing.
+#define ANTI_TINFOIL_MANEUVER	(1<<9) //Hats with negative effects when worn (i.e the tinfoil hat).
+#define CANT_SLEEP_IN			(1<<10) //Makes you unable to sleep with this on
+#define TAUR_COMPATIBLE			(1<<11) // Clothing that can be worn by taurs
+#define NOT_SHOW_IN_STORAGE		(1<<12)	// Whether we'll show up if we're held in aesthetic storage.

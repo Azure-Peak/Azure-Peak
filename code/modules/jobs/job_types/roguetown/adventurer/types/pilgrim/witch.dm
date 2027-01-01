@@ -9,7 +9,6 @@
 		/datum/class_choice/implement/witch,
 		/datum/class_choice/witch_form,
 		/datum/class_choice/witch_skills,
-		/datum/class_choice/cantrip/witch,
 	)
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
 	subclass_spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice)
@@ -136,6 +135,7 @@
 			"neck" = /obj/item/clothing/neck/roguetown/psicross/wood,
 		),
 		"Mystagogue" = list(
+			"spells" = list(/datum/action/cooldown/spell/projectile/arcyne_bolt),
 			"neck" = /obj/item/clothing/neck/roguetown/psicross/wood,
 			"backpack_contents" = list(
 				/obj/item/rogueweapon/spellbook = 1,

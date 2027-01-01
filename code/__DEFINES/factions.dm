@@ -25,6 +25,8 @@
 #define FACTION_GRONNMEN "gronnmen"
 #define FACTION_MADMEN "madmen"
 #define FACTION_PSY_VAULT_GUARD "psy_vault_guard"
+#define FACTION_DUNGEON "dungeon"
+#define FACTION_DUNGEON_2 "dungeon_2"
 #define FACTION_OOZE "ooze"
 
 #define FACTION_INFERNAL "infernal"

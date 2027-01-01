@@ -30,7 +30,7 @@
 		return
 	if(user.incapacitated())
 		return
-	if(!ishuman(user))
+	if(!ishuman(user) && !isanimal(user))
 		return
 	if(!ishuman(target))
 		return
@@ -44,7 +44,8 @@
 		return
 
 	var/mob/living/carbon/human/HT = target
-	var/mob/living/carbon/human/HU = user
+	var/mob/living/HU = user
+	var/mob/living/carbon/human/human_user = ishuman(user) ? user : null
 	var/target_zone = HT.zone_selected
 	var/user_zone = HU.zone_selected
 	var/newcd = (BAIT_RCLICK_CD - HU.get_tempo_bonus(TEMPO_TAG_RCLICK_CD_BONUS))
@@ -113,7 +114,7 @@
 		to_chat(HU, span_notice("[HT.p_they(TRUE)] fell for my bait <b>perfectly</b>! One more!"))
 		to_chat(HT, span_danger("I fall for [HU.p_their()]'s bait <b>perfectly</b>! I'm losing my footing! <b>I can't let this happen again!</b>"))
 
-	if(HU.has_duelist_ring() && HT.has_duelist_ring() || HT.bait_stacks >= 2)	//We're explicitly (hopefully non-lethally) dueling. Flavor.
+	if(human_user?.has_duelist_ring() && HT.has_duelist_ring() || HT.bait_stacks >= 2)	//We're explicitly (hopefully non-lethally) dueling. Flavor.
 		HT.emote("gasp")
 		HT.OffBalance(2 SECONDS)
 		HT.Immobilize(2 SECONDS)
@@ -154,14 +155,37 @@
 	prioritize_turfs = TRUE
 
 /datum/rmb_intent/swift/special_attack(mob/living/user, atom/target)
-	if(!ishuman(user) || user.IsImmobilized() || user.IsStun() || !(user.mobility_flags & MOBILITY_STAND) || user.stat == DEAD || user.grabbedby)
+	if(!ishuman(user))
+		to_chat(user, span_warning("I can't! I do not have the body for this."))
+		return
+
+	if(user.IsImmobilized())
+		to_chat(user, span_warning("I can't! I'm immobilized!"))
+		return
+
+	if(user.IsStun())
+		to_chat(user, span_warning("I can't! I'm stunned!"))
+		return
+
+	if(!(user.mobility_flags & MOBILITY_STAND))
+		to_chat(user, span_warning("I can't! I need to be standing!"))
+		return
+
+	if(user.stat == DEAD)
+		to_chat(user, span_warning("I can't! I'm dead!"))
+		return
+
+	if(user.grabbedby)
+		to_chat(user, span_warning("I can't! I'm grabbed!"))
 		return
 
 	// Infinite blue = This would be without cost.
 	if(user.mind && user.mind.has_antag_datum(/datum/antagonist/skeleton))
+		to_chat(user, span_warning("I can't! I'm a Skeleton!"))
 		return
 
-	if(user.has_status_effect(/datum/status_effect/debuff/markedstepcd))
+	if(user.has_status_effect(/datum/status_effect/debuff/jukecd))
+		to_chat(user, span_warning("I can't! It's on cooldown!"))
 		return
 
 	var/mob/living/carbon/human/H = user
@@ -217,7 +241,7 @@
 		H.visible_message(span_warning("[H] steps into [solid_obstacle]!"), span_warning("I dash into [solid_obstacle]!"))
 		addtimer(CALLBACK(H, TYPE_PROC_REF(/mob/living/carbon/human, Knockdown), 10), 10)
 		if(H.client && !H.client.is_localhost())
-			H.apply_status_effect(/datum/status_effect/debuff/markedstepcd, 15 SECONDS)
+			H.apply_status_effect(/datum/status_effect/debuff/jukecd, 15 SECONDS)
 		return
 
 	// Incredibly hacky, but lets us control how fast we move.
@@ -270,7 +294,7 @@
 			simple_ver = TRUE
 
 	if(H.client && !H.client.is_localhost())
-		H.apply_status_effect(/datum/status_effect/debuff/markedstepcd)
+		H.apply_status_effect(/datum/status_effect/debuff/jukecd)
 
 	if(simple_ver)
 		H.energy_add(-(H.max_energy / 30)) // 3% of blue.
@@ -402,9 +426,8 @@
 	bypasses_click_cd = TRUE
 
 /datum/rmb_intent/riposte/special_attack(mob/living/user, atom/target)
-	if(ishuman(user) && !HAS_TRAIT(user, TRAIT_DEADITE)) //Deadites... are too stiff to even attempt this, let alone think to do this.
-		var/mob/living/carbon/human/H = user
-		H.try_guard()
+	if((ishuman(user) || isanimal(user)) && !HAS_TRAIT(user, TRAIT_DEADITE)) //Deadites... are too stiff to even attempt this, let alone think to do this.
+		user.try_guard()
 	if(HAS_TRAIT(user, TRAIT_DEADITE))
 		to_chat(user, span_warning("...What?")) //Item use, we're just using the default fallback. No humor here.
 

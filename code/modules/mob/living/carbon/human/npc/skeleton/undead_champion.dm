@@ -1,4 +1,5 @@
 /mob/living/carbon/human/species/skeleton/conjured/undead/champion
+	MAP_LABEL("SKEL - CHAMP")
 	skel_fragile = FALSE
 	undead_job = "Undead Champion"
 

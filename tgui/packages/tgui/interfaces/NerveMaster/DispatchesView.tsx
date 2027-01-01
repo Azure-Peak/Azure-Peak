@@ -13,6 +13,10 @@ import {
   SEAL_RED,
   sectionHeaderStyle,
 } from '../common/parchment';
+import {
+  encampmentStatus,
+  encampmentThreat,
+} from '../Noticeboard/AvisaSections/EncampmentsSection';
 import { ATCLoanSection } from './ATCLoanSection';
 import type { Data, EconomicEvent } from './types';
 
@@ -30,6 +34,8 @@ export const DispatchesView = (props: { data: Data }) => {
   const { data } = props;
   const events = data.events || [];
   const blockades = data.blockades || [];
+  const encampments = data.encampments || [];
+  const vault = data.vault;
 
   const p = data.banditry_projection;
   const hasBrigands = !!p && (p.total > 0 || p.debt > 0 || p.hoard_total > 0);
@@ -61,6 +67,23 @@ export const DispatchesView = (props: { data: Data }) => {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {hasLoan && <ATCLoanSection atc_loan={loan} />}
 
+        {!!vault && (
+          <div>
+            <div style={headerStyle}>State of the Vault</div>
+            <div>
+              Unique artifacts in vault: {vault.artifacts.join(', ') || 'None'}.
+            </div>
+            <div>
+              Generating {vault.income} mammons every {vault.interval}.
+            </div>
+            <div>
+              {vault.artifacts.length > 0
+                ? `Reduces threat generation to ${vault.threat_pct}%.`
+                : `Threat generation is at ${vault.threat_pct}%.`}
+            </div>
+          </div>
+        )}
+
         {blockades.length > 0 && (
           <div>
             <div style={headerStyle}>Blockaded Regions</div>
@@ -79,6 +102,50 @@ export const DispatchesView = (props: { data: Data }) => {
                 ))}
               </div>
             ))}
+          </div>
+        )}
+
+        {encampments.length > 0 && (
+          <div>
+            <div style={headerStyle}>Known Encampments & Ruins</div>
+            {encampments.map((encampment) => {
+              const status = encampmentStatus(encampment);
+              return (
+                <div key={encampment.name} style={{ marginBottom: '6px' }}>
+                  <div>
+                    <b>{encampment.name}</b>
+                    {!!encampment.region && (
+                      <span style={smallSoft}>
+                        {' - '}
+                        {[encampment.region, encampment.location]
+                          .filter(Boolean)
+                          .join(', ')}
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ paddingLeft: '10px' }}>
+                    <span style={{ color: status.color }}>{status.text}</span>
+                    {!!encampmentThreat(encampment) && (
+                      <span style={smallSoft}>
+                        , threat {encampmentThreat(encampment).toLowerCase()}
+                      </span>
+                    )}
+                    {!!encampment.reported && (
+                      <span style={smallSoft}>
+                        , last report {encampment.reported}
+                      </span>
+                    )}
+                  </div>
+                  {!!encampment.rumor && (
+                    <div style={{ paddingLeft: '10px' }}>
+                      <span style={smallSoft}>
+                        Rumored artifact: {encampment.rumor}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
 

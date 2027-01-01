@@ -163,6 +163,16 @@
 		)
 	craftdiff = 1
 
+/datum/crafting_recipe/roguetown/survival/peasantry/warscythe
+	name = "militia warscythe (scythe)"
+	result = /obj/item/rogueweapon/scythe/militia
+	reqs = list(
+		/obj/item/rogueweapon/scythe = 1,
+		/obj/item/grown/log/tree/small = 2,
+		/obj/item/rope = 1,
+		)
+	craftdiff = 2
+
 /datum/crafting_recipe/roguetown/survival/peasantry/silverscythe
 	name = "silver scythe"
 	result = /obj/item/rogueweapon/scythe/silver

@@ -79,6 +79,8 @@
 	return null
 
 /proc/ai_draw_stowed_weapon(mob/living/carbon/human/pawn, obj/item/weapon, active = TRUE)
+	if(npc_click_locked(pawn))
+		return FALSE
 	if(active ? pawn.get_active_held_item() : pawn.get_inactive_held_item())
 		return FALSE
 	var/obj/item/container = isitem(weapon.loc) ? weapon.loc : null

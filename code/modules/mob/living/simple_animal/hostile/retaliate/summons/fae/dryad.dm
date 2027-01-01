@@ -16,7 +16,7 @@
 	speak_chance = 1
 	see_in_dark = 6
 	move_base_delay = MOVEMENT_DELAY_CRAWLING
-	base_intents = list(/datum/intent/simple/elementalt2_unarmed)
+	base_intents = list(/datum/intent/simple/elementalt2_unarmed/dryad, /datum/intent/simple/body_slam/wood)
 	butcher_results = list()
 	death_loot = list(/obj/item/magic/fae/heartwoodcore = 1)
 	faction = list(FACTION_FAE)

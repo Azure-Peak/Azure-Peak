@@ -205,14 +205,18 @@ GLOBAL_LIST_EMPTY(soil_list)
 		qdel(attacking_item)
 		return TRUE
 	if(fertilize_amount > 0)
-		if(nutrition >= MAX_PLANT_NUTRITION * 0.8)
-			to_chat(user, span_warning("The soil is already fertilized!"))
-		else
-			to_chat(user, span_notice("I fertilize the soil."))
-			adjust_nutrition(fertilize_amount)
+		if(apply_fertilizer(fertilize_amount, user))
 			consume_ash_unit(attacking_item)
 		return TRUE
 	return FALSE
+
+/obj/structure/soil/proc/apply_fertilizer(amount, mob/user)
+	if(nutrition >= MAX_PLANT_NUTRITION * 0.8)
+		to_chat(user, span_warning("The soil is already fertilized!"))
+		return FALSE
+	to_chat(user, span_notice("I fertilize the soil."))
+	adjust_nutrition(amount)
+	return TRUE
 
 /obj/structure/soil/proc/try_handle_deweed(obj/item/attacking_item, mob/user, params)
 	if(weeds < MAX_PLANT_WEEDS * 0.3)

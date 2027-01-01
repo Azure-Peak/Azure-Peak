@@ -35,15 +35,15 @@
 
 // Undercoast
 #define DETAIL_TEXT_UNDERCOAST ""
-#define DETAIL_TEXT_TEMPLE_SHATTERED_GOD "Masonry now forms impenetrable islands of purposeless granite. Cobblestone fractals underfoot. \n\ A sense of holiness lingers here, despite time."
-#define DETAIL_TEXT_ORC_RUIN "An old coastal wayfort, now filed with Inhumenity like pus in a wound. Beneath salt-stained cliffs, iron-masked raiders sharpen their blades, and prepare for war."
-#define DETAIL_TEXT_MENAGERIE "The Mad Duke kept a menagerie of things here. Even long after his death, the sadism of his jailors lingers as a maddening curse, perpetuating the cycle through those afflicted."
-#define DETAIL_TEXT_MENAGERIE_DEEP "The deepest reaches of the Menagerie held an ancient captive whose influence gradually spread and warped the very walls that held him. The veil between the world and the void is terrifyingly thin here, and nothing is as it seems."
+#define DETAIL_TEXT_OLD_TEMPLE "Masonry now forms impenetrable islands of purposeless granite. Cobblestone fractals underfoot. \n\ A sense of holiness lingers here, despite time."
+#define DETAIL_TEXT_ORC_STRONGHOLD "An old coastal wayfort, now filled with Inhumenity like pus in a wound. Beneath salt-stained cliffs, iron-masked raiders sharpen their blades, and prepare for war."
 
 // Terrorbog
 #define DETAIL_TEXT_TERRORBOG "Fetid sulfuric smell. The land is in misery; my feet find sogging ground choked in vine and scumwater. The land itself is engulfed in its own anguish. Somewhere, a baby bird has tumbled out of its nest and landed in a dark puddle, left to an uncertain fate.\n\
 There used to be temples here, she says. And they used to be tall and grand, and sung praises to Him in all His glory. For a moment, my mind's eagle-eye envisions a white-marble basin in upside-down ziggurat, guarded by an angelic protectorate- and then, the moment fades, and I am in the here and now. once more.\n\
 One must wonder if those stygian-filligreed constructs have survived in the peat and moss."
+#define DETAIL_TEXT_OLD_FORT "One of the many forts built on the northern side of River Azur to hold back the Terrorbog, before it expanded after Azuria breached the levees to stop Otava's advance. Here lie many of the adventurers and soldiers who never made it back home."
+#define DETAIL_TEXT_NORTHERN_FORT "The northernmost fort in the Terrorbog before the levees were breached. When the War of the Valley ended, and the Duke fell short on payment for some of their soldiers, a few occupied the abandoned forts inside the Terrorbog and resorted to brigandage."
 
 // North Coast
 #define DETAIL_TEXT_NORTH_COAST "Chilly winds blow from the palagic northways. This is the part of land where the trading ships hook 'round to return to land after months' voyages- and where they are plundered by ne'er-do-wells. \n\

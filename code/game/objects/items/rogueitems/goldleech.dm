@@ -38,9 +38,9 @@
 
 /obj/item/goldleech/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Use it on a living person for [DisplayTimeText(GOLDLEECH_USE_TIME)] to take [GOLDLEECH_DRAW_BALANCE * 100]% of their MEISTER account balance, between [GOLDLEECH_DRAW_MIN] and [GOLDLEECH_DRAW_MAX] mammon. It will fail if either of you moves.")
+	. += span_info("Use it on a person, living or dead, for [DisplayTimeText(GOLDLEECH_USE_TIME)] to take [GOLDLEECH_DRAW_BALANCE * 100]% of their MEISTER account balance, between [GOLDLEECH_DRAW_MIN] and [GOLDLEECH_DRAW_MAX] mammon. It will fail if either of you moves.")
 	. += span_info("If they cannot pay it, it will become debt which will be deducted from later deposits.")
-	. += span_info("The same person can only be robbed every [DisplayTimeText(GOLDLEECH_DRAW_COOLDOWN)].")
+	. += span_info("The same person can only be robbed every [DisplayTimeText(GOLDLEECH_DRAW_COOLDOWN)]. The cooldown will NOT reduce while they are dead, and will start over from the moment they're revived.")
 	. += span_info("Once it is full, use it on a battered navigator to redeem the money, it can then be reused again.")
 
 /obj/item/goldleech/examine(mob/user)
@@ -86,7 +86,7 @@
 	if(is_loaded())
 		to_chat(user, span_warning("\The [src] is already full."))
 		return FALSE
-	if(victim == user || !ishuman(victim) || !victim.mind || victim.stat == DEAD)
+	if(victim == user || !ishuman(victim) || !victim.mind)
 		to_chat(user, span_warning("\The [src] has no use for this blood."))
 		return FALSE
 	if(!SStreasury.can_goldleech_draw(victim))

@@ -80,6 +80,11 @@
 	var/list/outer = list(list(-2, 0), list(-2, 1), list(-1, 2), list(0, 2), list(1, 2), list(2, 1), list(2, 0))
 	return list(inner, outer, inner)
 
+/datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/axe/troll
+	strike_armor_pen = PEN_MEDIUM
+	charge_slowdown = CHARGING_SLOWDOWN_HEAVY
+	band_damage_mult = list(1, 1.25, 1.5)
+
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/minotaur_sweep/slam
 	name = "Ground Slam"
 	button_icon_state = "ground_slam"

@@ -1,0 +1,9649 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/kings_tomb)
+"ab" = (
+/turf/closed/wall/mineral/rogue/stone/unbreakable,
+/area/rogue/under/cave/kings_tomb)
+"ac" = (
+/turf/open/lava/acid,
+/area/rogue/under/cave/kings_tomb)
+"ad" = (
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"ae" = (
+/obj/structure/fermentation_keg/zagul{
+	icon_state = "barrel_tapped_ready";
+	pixel_x = 7
+	},
+/obj/structure/fermentation_keg/hagwoodbitter{
+	icon_state = "barrel_tapped_ready";
+	pixel_x = -10
+	},
+/obj/structure/fermentation_keg/zagul{
+	icon_state = "barrel_tapped_ready";
+	pixel_y = 11;
+	pixel_x = 7;
+	layer = 3.1
+	},
+/obj/structure/fermentation_keg/hagwoodbitter{
+	icon_state = "barrel_tapped_ready";
+	pixel_y = 11;
+	pixel_x = -10;
+	layer = 3.1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"af" = (
+/obj/machinery/light/rogue/candle/blue/l,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"ag" = (
+/obj/structure/rack/rogue/shelf/big{
+	icon_state = "shelf_biggest";
+	pixel_y = 0
+	},
+/obj/structure/rack/rogue/shelf,
+/obj/item/reagent_containers/glass/bottle/rogue/elfred{
+	pixel_x = -3;
+	pixel_y = 32
+	},
+/obj/item/reagent_containers/glass/bottle/rogue/elfblue{
+	pixel_x = 3;
+	pixel_y = 32
+	},
+/obj/item/reagent_containers/glass/bottle/rogue/beer/jagdtrunk{
+	pixel_x = -3
+	},
+/obj/item/reagent_containers/glass/bottle/rogue/beer/apfelweinheim{
+	pixel_x = 3
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"ah" = (
+/obj/item/roguebin/water,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"ai" = (
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aj" = (
+/obj/structure/rack/rogue/shelf/big{
+	icon_state = "shelf_biggest";
+	pixel_y = 0
+	},
+/obj/structure/rack/rogue/shelf,
+/obj/item/reagent_containers/glass/bottle/rogue/wine{
+	pixel_y = 32
+	},
+/obj/item/reagent_containers/glass/bottle/rogue/wine{
+	pixel_x = 6;
+	pixel_y = 32
+	},
+/obj/item/reagent_containers/glass/bottle/rogue/wine{
+	pixel_x = -6;
+	pixel_y = 32
+	},
+/obj/item/reagent_containers/glass/bottle/rogue/beer/kgunsake{
+	pixel_x = 6
+	},
+/obj/item/reagent_containers/glass/bottle/rogue/beer/kgunplum,
+/obj/item/reagent_containers/glass/bottle/rogue/beer/kgunlager{
+	pixel_x = -6
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"ak" = (
+/turf/closed/wall/mineral/rogue/stone/red_moss{
+	max_integrity = 50000
+	},
+/area/rogue/under/cave/kings_tomb)
+"al" = (
+/obj/structure/fluff/statue/knight/interior,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"am" = (
+/obj/machinery/light/rogue/firebowl/standing/blue,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"an" = (
+/obj/item/natural/wood/plank,
+/obj/item/natural/bundle/bone,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"ao" = (
+/obj/effect/decal/cleanable/debris/woody,
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/kings_tomb)
+"ap" = (
+/obj/item/rogue/painting,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"aq" = (
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"ar" = (
+/obj/structure/roguerock,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"as" = (
+/obj/effect/decal/cleanable/debris/woody,
+/obj/machinery/light/rogue/candle/blue/l,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"at" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/kitchen/fork/aalloy,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"au" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/reagent_containers/glass/cup{
+	pixel_x = 8
+	},
+/obj/item/reagent_containers/glass/cup{
+	pixel_y = 11;
+	pixel_x = -3
+	},
+/obj/item/reagent_containers/glass/cup{
+	pixel_x = -10;
+	pixel_y = 6
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"av" = (
+/obj/structure/mineral_door/wood/red{
+	locked = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aw" = (
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"ax" = (
+/obj/effect/decal/cleanable/debris/woody,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"ay" = (
+/obj/effect/decal/cleanable/debris/woody,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"az" = (
+/obj/machinery/light/rogue/candle/blue/l,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aA" = (
+/obj/structure/fluff/wallclock,
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/effect/decal/cleanable/dirt/cobweb,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aB" = (
+/obj/item/storage/backpack/rogue/backpack,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aC" = (
+/obj/structure/bed/rogue/bedroll,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aD" = (
+/obj/item/rogueweapon/sword/broken,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aE" = (
+/obj/structure/roguerock,
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"aF" = (
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor4-old"
+	},
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"aG" = (
+/obj/structure/chair/wood/rogue{
+	dir = 4
+	},
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"aH" = (
+/obj/item/natural/wood/plank,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"aI" = (
+/obj/item/chair/rogue,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"aJ" = (
+/obj/effect/decal/cleanable/debris/woody{
+	dir = 4
+	},
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"aK" = (
+/obj/structure/chair/wood/rogue{
+	dir = 4
+	},
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"aL" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"aM" = (
+/obj/item/natural/wood/plank,
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor4-old"
+	},
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"aN" = (
+/obj/machinery/light/rogue/candle/blue,
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"aO" = (
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor4-old"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aP" = (
+/obj/effect/landmark/dungeon_guard/mook/ranged,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aQ" = (
+/obj/machinery/light/rogue/oven/south,
+/obj/structure/fluff/railing/border,
+/obj/machinery/light/rogue/hearth{
+	pixel_y = 7;
+	pixel_x = 1
+	},
+/obj/item/cooking/pan,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/kings_tomb)
+"aR" = (
+/obj/structure/toilet,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aS" = (
+/obj/structure/table/wood/poor,
+/obj/item/rogueweapon/huntingknife/chefknife/cleaver,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aT" = (
+/obj/structure/bed/rogue/bedroll{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aU" = (
+/obj/effect/decal/cleanable/dirt/cobweb,
+/obj/structure/table/wood/poor,
+/obj/effect/spawner/lootdrop/general_loot_mid/x3,
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aV" = (
+/obj/structure/bed/rogue/bedroll,
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aW" = (
+/obj/machinery/light/rogue/campfire,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aX" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aY" = (
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"aZ" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"ba" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/reagent_containers/glass/cup/steel{
+	pixel_x = 9;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/food/snacks/rogue/poisonberrybookbread_slice,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bb" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/reagent_containers/glass/cup/steel{
+	pixel_x = 9;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/food/snacks/rogue/handpie/poison,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bc" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/reagent_containers/glass/cup/steel{
+	pixel_x = 9;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bd" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/reagent_containers/glass/cup/steel{
+	pixel_x = 9;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/food/snacks/rogue/poisonberrybookbread,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"be" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bf" = (
+/obj/structure/chair/wood/rogue/fancy,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bg" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bh" = (
+/obj/structure/table/wood/long_table,
+/obj/item/book/rogue/yeoldecookingmanual{
+	pixel_x = 1;
+	pixel_y = 2
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bi" = (
+/obj/structure/table/wood/long_table,
+/obj/item/rogueweapon/huntingknife/chefknife{
+	pixel_x = -3;
+	pixel_y = 13
+	},
+/obj/item/rogueweapon/huntingknife/cleaver{
+	pixel_x = 5;
+	pixel_y = 2
+	},
+/obj/item/kitchen/rollingpin{
+	pixel_y = 5
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bj" = (
+/obj/machinery/light/rogue/oven/south,
+/obj/structure/fluff/railing/border,
+/obj/machinery/light/rogue/hearth{
+	pixel_y = 7;
+	pixel_x = 1
+	},
+/obj/item/reagent_containers/glass/bucket/pot,
+/turf/open/floor/rogue/blocks/stonered/tiny,
+/area/rogue/under/cave/kings_tomb)
+"bk" = (
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bl" = (
+/obj/structure/closet/crate/roguecloset/inn,
+/obj/item/broom{
+	pixel_x = 1;
+	pixel_y = 5
+	},
+/obj/item/soap/bath,
+/obj/item/natural/cloth{
+	pixel_x = 3;
+	pixel_y = 5
+	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bm" = (
+/obj/item/natural/cloth/bandage,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bn" = (
+/obj/machinery/light/rogue/candle/blue{
+	pixel_y = -30;
+	bulb_colour = "#670086"
+	},
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bo" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/reagent_containers/glass/bottle/rogue/poison,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bp" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/candle/candlestick/silver/lit,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bq" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/obj/structure/trap/curse,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bs" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bt" = (
+/obj/structure/chair/wood/rogue/throne,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bu" = (
+/obj/item/natural/bone,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bv" = (
+/obj/structure/bars{
+	icon_state = "barsbent";
+	layer = 2.81
+	},
+/obj/structure/table/wood/poker,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bw" = (
+/obj/structure/table/wood/long_table/right,
+/obj/item/ration,
+/obj/item/ration,
+/obj/item/ration,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bx" = (
+/obj/structure/table/wood/long_table/right,
+/obj/item/millstone{
+	pixel_x = -2;
+	pixel_y = 14
+	},
+/obj/item/reagent_containers/peppermill{
+	pixel_x = -4;
+	pixel_y = -2
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"by" = (
+/obj/structure/mineral_door/wood/red,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bz" = (
+/obj/item/clothing/head/roguetown/helmet/winged/iron,
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bA" = (
+/obj/item/natural/bone,
+/obj/machinery/light/rogue/candle/blue{
+	pixel_y = -30;
+	bulb_colour = "#670086"
+	},
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bB" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/reagent_containers/glass/cup/steel{
+	pixel_x = -9;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/food/snacks/rogue/handpie/poison,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bC" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/reagent_containers/glass/cup/steel{
+	pixel_x = -9;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/food/snacks/rogue/griddle/fruit/poisonberry,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bD" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/reagent_containers/glass/cup/steel{
+	pixel_x = -9;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/food/snacks/rogue/poisonberrybookbread,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bE" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/reagent_containers/glass/cup/steel{
+	pixel_x = -9;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bF" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/structure/trap/curse,
+/obj/item/cooking/platter/aalloy,
+/obj/item/kitchen/fork/aalloy,
+/obj/item/reagent_containers/glass/cup/steel{
+	pixel_x = -9;
+	pixel_y = 9
+	},
+/obj/item/reagent_containers/food/snacks/rogue/poisonberrybookbread_slice,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bG" = (
+/obj/structure/chair/wood/rogue/fancy,
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bH" = (
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bI" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bJ" = (
+/obj/structure/fluff/statue,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bK" = (
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"bL" = (
+/obj/machinery/light/rogue/candle/blue/l,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"bM" = (
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/kings_tomb)
+"bN" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/candle/yellow{
+	pixel_x = -9;
+	pixel_y = 14
+	},
+/obj/item/candle/yellow{
+	pixel_x = -3;
+	pixel_y = 14
+	},
+/obj/item/candle/yellow{
+	pixel_x = 3;
+	pixel_y = 14
+	},
+/obj/item/candle/yellow{
+	pixel_x = 9;
+	pixel_y = 14
+	},
+/obj/item/candle/yellow{
+	pixel_x = -7;
+	pixel_y = 1
+	},
+/obj/item/candle/yellow{
+	pixel_x = -1;
+	pixel_y = 1
+	},
+/obj/item/candle/yellow{
+	pixel_x = 5;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"bO" = (
+/obj/structure/bookcase/random/archive,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bP" = (
+/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+/obj/item/quiver/bolt,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bQ" = (
+/obj/structure/chair/wood/rogue{
+	dir = 8
+	},
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bR" = (
+/obj/structure/chair/wood/rogue{
+	dir = 8
+	},
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bS" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bT" = (
+/obj/item/reagent_containers/glass/bottle/rogue/poison,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"bU" = (
+/obj/machinery/light/rogue/candle/blue/r,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bV" = (
+/obj/structure/closet/crate/chest/crate,
+/obj/item/flint,
+/obj/item/natural/bundle/stick{
+	pixel_y = -6
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"bW" = (
+/obj/structure/fluff/statue/gargoyle/candles,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"bX" = (
+/turf/closed/wall/mineral/rogue/decostone/center,
+/area/rogue/under/cave/kings_tomb)
+"bY" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/kings_tomb)
+"bZ" = (
+/obj/structure/fluff/statue/knight/interior,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"ca" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cb" = (
+/obj/structure/table/vtable,
+/obj/effect/spawner/lootdrop/random_gem,
+/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cc" = (
+/obj/structure/fluff/walldeco/stone{
+	icon_state = "walldec6"
+	},
+/turf/closed/wall/mineral/rogue/stone/unbreakable,
+/area/rogue/under/cave/kings_tomb)
+"cd" = (
+/obj/item/burial_shroud{
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"ce" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "deadking_dead_adventurers";
+	max_integrity = 99999
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cf" = (
+/obj/structure/roguerock,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"cg" = (
+/obj/structure/fluff/walldeco/bigpainting{
+	pixel_x = -29
+	},
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"ch" = (
+/turf/closed/wall/mineral/rogue/decostone/long/east_west{
+	max_integrity = 99999
+	},
+/area/rogue/under/cave/kings_tomb)
+"ci" = (
+/obj/structure/chair/bench/church{
+	dir = 1
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cj" = (
+/obj/structure/table/church,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"ck" = (
+/obj/machinery/light/rogue/candle/floorcandle/alt,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/kings_tomb)
+"cl" = (
+/obj/structure/table/vtable/v2,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cm" = (
+/obj/machinery/light/rogue/candle/blue{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cn" = (
+/obj/structure/lever/wall{
+	dir = 4;
+	pixel_x = 16;
+	redstone_id = "deadking_dead_adventurers"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"co" = (
+/obj/effect/landmark/chest_or_mimic/loot_chest/locked,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cp" = (
+/obj/structure/fluff/statue/knight/interior/r,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"cq" = (
+/obj/machinery/light/rogue/firebowl/standing/blue,
+/obj/item/natural/bundle/bone,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"cr" = (
+/obj/structure/fluff/walldeco/rpainting/crown{
+	pixel_x = 32
+	},
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"cs" = (
+/obj/machinery/light/rogue/candle/blue/r,
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/ruinedwood/herringbone,
+/area/rogue/under/cave/kings_tomb)
+"ct" = (
+/obj/machinery/light/rogue/candle/blue{
+	pixel_y = -30;
+	bulb_colour = "#670086"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cu" = (
+/obj/structure/closet/crate/chest/old_crate,
+/obj/item/reagent_containers/food/snacks/rogue/cheddar,
+/obj/item/reagent_containers/food/snacks/rogue/honey,
+/obj/item/reagent_containers/food/snacks/rogue/honey,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cv" = (
+/obj/machinery/loom,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cw" = (
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor4-old"
+	},
+/obj/structure/table/wood/poor,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cx" = (
+/obj/structure/trap/wall_projectile,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cy" = (
+/obj/structure/trap/wall_projectile/acidsplash{
+	dir = 8;
+	alpha = 20
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cz" = (
+/obj/structure/mineral_door/wood/donjon/stone,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cA" = (
+/obj/machinery/light/rogue/firebowl/church,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cB" = (
+/turf/closed/wall/mineral/rogue/decostone/cand{
+	max_integrity = 99999
+	},
+/area/rogue/under/cave/kings_tomb)
+"cC" = (
+/obj/structure/chair/bench/church/mid{
+	dir = 1
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cD" = (
+/obj/structure/chair/bench/church/mid{
+	dir = 1
+	},
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/kings_tomb)
+"cE" = (
+/obj/structure/table/church/m,
+/obj/structure/lever{
+	redstone_id = "deadking_bossarena_passage1";
+	pixel_y = 15
+	},
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/kings_tomb)
+"cF" = (
+/obj/structure/fluff/statue/femalestatue/zizo,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/kings_tomb)
+"cG" = (
+/obj/structure/fluff/statue/gargoyle/moss,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"cH" = (
+/obj/structure/closet/crate/chest/old_crate,
+/obj/item/reagent_containers/food/snacks/rogue/egg,
+/obj/item/reagent_containers/food/snacks/rogue/egg,
+/obj/item/reagent_containers/food/snacks/rogue/egg,
+/obj/item/reagent_containers/food/snacks/butter,
+/obj/item/reagent_containers/food/snacks/grown/wheat,
+/obj/item/reagent_containers/food/snacks/grown/wheat,
+/obj/item/reagent_containers/food/snacks/grown/wheat,
+/obj/item/reagent_containers/food/snacks/grown/wheat,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cI" = (
+/obj/structure/table/wood/poor,
+/obj/effect/spawner/lootdrop/general_loot_mid/x3,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cJ" = (
+/obj/structure/bed/rogue/bedroll,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cK" = (
+/obj/structure/table/wood/poor,
+/obj/item/candle/candlestick/silver/single,
+/obj/machinery/light/rogue/candle/blue,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cL" = (
+/obj/structure/chair/bench/church/r{
+	dir = 1
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cM" = (
+/obj/structure/table/church/end,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cN" = (
+/obj/machinery/light/rogue/candle/floorcandle,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/kings_tomb)
+"cO" = (
+/obj/structure/table/vtable,
+/obj/item/book/granter/spell/bonechill,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cP" = (
+/obj/structure/fluff/walldeco/painting/seraphina{
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cQ" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cR" = (
+/obj/structure/fluff/walldeco/painting/queen{
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cS" = (
+/obj/structure/fluff/walldeco/painting/skull{
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cT" = (
+/obj/structure/fluff/walldeco/rpainting/forest{
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cU" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	pixel_y = 2
+	},
+/obj/effect/decal/cleanable/debris/stony,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cV" = (
+/obj/structure/mineral_door/wood/donjon/stone,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cW" = (
+/obj/structure/fluff/statue/knight/interior/r,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"cX" = (
+/obj/structure/table/vtable/v2,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"cY" = (
+/obj/structure/closet/crate/chest/gold,
+/mob/living/simple_animal/hostile/retaliate/rogue/bigrat,
+/obj/item/clothing/head/roguetown/decoration/gazelleskull,
+/obj/effect/spawner/lootdrop/staff_spawner,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/kings_tomb)
+"cZ" = (
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/kings_tomb)
+"da" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/debris/stony,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/kings_tomb)
+"db" = (
+/obj/structure/closet/crate/chest/coffinlootbox_middle,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dc" = (
+/obj/structure/closet/crate/chest/coffinlootbox_middle,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dd" = (
+/obj/structure/bars/cemetery,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"de" = (
+/obj/machinery/light/rogue/candle/blue/r,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"df" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/burial_shroud{
+	pixel_y = 8
+	},
+/obj/item/burial_shroud{
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dg" = (
+/obj/item/reagent_containers/food/snacks/smallrat,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/kings_tomb)
+"dh" = (
+/obj/machinery/light/rogue/candle/floorcandle{
+	color = "#2E8B57"
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/kings_tomb)
+"di" = (
+/obj/machinery/light/rogue/candle/blue{
+	pixel_y = -32
+	},
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor4-old"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dj" = (
+/obj/effect/decal/remains/human,
+/obj/item/rogueweapon/sword/broken,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dk" = (
+/obj/structure/lever/wall{
+	dir = 4;
+	pixel_x = 16;
+	redstone_id = "deadking_bridge_pass"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dl" = (
+/obj/effect/decal/cleanable/dirt/dust,
+/obj/effect/decal/cleanable/debris/stony,
+/obj/structure/roguerock,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dm" = (
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/kings_tomb)
+"dn" = (
+/obj/item/reagent_containers/food/snacks/smallrat,
+/obj/machinery/light/rogue/candle/floorcandle/alt{
+	color = "#2E8B57"
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/kings_tomb)
+"do" = (
+/turf/closed/wall/mineral/rogue/stone/window/unbreakable,
+/area/rogue/under/cave/kings_tomb)
+"dp" = (
+/obj/structure/mineral_door/wood/red,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"dq" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "deadking_bridge_pass";
+	max_integrity = 99999
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"dr" = (
+/obj/structure/trap/wall_projectile/acidsplash{
+	dir = 1;
+	alpha = 20
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"ds" = (
+/turf/open/water/river/flow/east,
+/area/rogue/under/cave/kings_tomb)
+"dt" = (
+/obj/item/reagent_containers/food/snacks/smallrat,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/kings_tomb)
+"du" = (
+/obj/structure/bars{
+	color = "#755f48";
+	name = "rusted bars"
+	},
+/obj/structure/bars/passage{
+	density = 0;
+	icon_state = "passage1"
+	},
+/obj/structure/trap/wall_projectile/acidsplash{
+	dir = 8
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"dv" = (
+/obj/structure/bars{
+	color = "#755f48";
+	name = "rusted bars"
+	},
+/obj/structure/bars/passage{
+	density = 0;
+	icon_state = "passage1"
+	},
+/obj/effect/decal/remains/human,
+/obj/structure/trap/wall_projectile/acidsplash{
+	dir = 8
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"dw" = (
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor4-old"
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/kings_tomb)
+"dx" = (
+/obj/item/reagent_containers/glass/bucket{
+	pixel_x = 16;
+	pixel_y = -7
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"dy" = (
+/obj/machinery/light/rogue/candle/blue/l,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"dz" = (
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"dA" = (
+/obj/structure/fermentation_keg/water,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"dB" = (
+/obj/effect/decal/cleanable/debris/stony,
+/obj/structure/roguerock,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"dC" = (
+/obj/structure/flora/roguegrass/bush/wall/tall,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"dD" = (
+/obj/structure/table/wood/poor,
+/obj/item/natural/whetstone{
+	pixel_x = 11;
+	pixel_y = 6
+	},
+/obj/item/rogueweapon/huntingknife,
+/obj/item/roguecoin/copper,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"dE" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/rogueweapon/hoe/copper,
+/obj/item/rogueweapon/shovel/aalloy,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"dF" = (
+/turf/closed/wall/mineral/rogue/stone/moss/unbreakable,
+/area/rogue/under/cave/kings_tomb)
+"dG" = (
+/obj/structure/bars/passage/steel{
+	density = 0;
+	icon_state = "passage1";
+	max_integrity = 9000;
+	redstone_id = "deadking_bridge_2"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"dH" = (
+/obj/effect/decal/cleanable/debris/woody,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dI" = (
+/obj/structure/fluff/walldeco/stone,
+/turf/closed/wall/mineral/rogue/stone/unbreakable,
+/area/rogue/under/cave/kings_tomb)
+"dJ" = (
+/obj/structure/table/wood,
+/obj/item/rogueweapon/tongs,
+/obj/item/rogueweapon/hammer/iron,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dK" = (
+/obj/machinery/light/rogue/candle/blue/l,
+/obj/structure/table/wood,
+/obj/item/ingot/steel,
+/obj/item/ingot/steel,
+/obj/effect/spawner/lootdrop/blacksteel_ingot,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dL" = (
+/obj/structure/table/wood,
+/obj/item/ingot/steel,
+/obj/item/ingot/steel,
+/obj/effect/spawner/lootdrop/blacksteel_ingot,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dM" = (
+/obj/machinery/light/rogue/smelter/great,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dN" = (
+/turf/open/water/river/flow,
+/area/rogue/under/cave/kings_tomb)
+"dO" = (
+/obj/structure/flora/roguegrass/bush/wall/tall,
+/obj/structure/vine,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"dP" = (
+/obj/structure/vine,
+/obj/structure/fluff/railing/border/north{
+	dir = 5
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"dQ" = (
+/obj/structure/fluff/railing/border/north{
+	dir = 4
+	},
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"dR" = (
+/obj/structure/bars/passage/shutter{
+	max_integrity = 999999;
+	redstone_id = "deadking_bridge_trap"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dS" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border/north,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"dT" = (
+/obj/effect/decal/cleanable/debris/woody,
+/obj/item/burial_shroud{
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dU" = (
+/obj/effect/decal/cleanable/dirt/cobweb/cobweb2,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dV" = (
+/obj/structure/fluff/statue/gargoyle/moss,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dW" = (
+/obj/structure/table/wood,
+/obj/item/storage/roguebag,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dX" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dY" = (
+/obj/structure/trap/wall_projectile{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"dZ" = (
+/obj/structure/closet/crate/coffin,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"ea" = (
+/obj/structure/bars/cemetery,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"eb" = (
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"ec" = (
+/obj/structure/flora/roguegrass,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"ed" = (
+/obj/structure/vine,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"ee" = (
+/obj/structure/fluff/railing/border/north,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"ef" = (
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/closed/wall/mineral/rogue/stone/moss/unbreakable,
+/area/rogue/under/cave/kings_tomb)
+"eg" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/obj/effect/particle_effect/smoke{
+	lifetime = 14400
+	},
+/turf/open/water/river/flow/east,
+/area/rogue/under/cave/kings_tomb)
+"eh" = (
+/obj/item/natural/bundle/bone,
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"ei" = (
+/obj/structure/lever{
+	redstone_id = "deadking_bridge_2"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"ej" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border/north,
+/obj/structure/trap/wall_projectile/acidsplash{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"ek" = (
+/obj/structure/fluff/walldeco/maidendrape,
+/turf/open/lava/acid,
+/area/rogue/under/cave/kings_tomb)
+"el" = (
+/obj/item/roguebin/water/gross,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"em" = (
+/obj/machinery/anvil,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"en" = (
+/obj/machinery/light/rogue/forge,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"eo" = (
+/obj/machinery/light/rogue/candle/floorcandle,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"ep" = (
+/obj/structure/fluff/railing/border/north{
+	dir = 9
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"eq" = (
+/obj/structure/fluff/railing/border/north{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"er" = (
+/obj/structure/fluff/statue/gargoyle/moss,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"es" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"et" = (
+/obj/structure/fluff/railing/border,
+/turf/open/water/river/flow/east,
+/area/rogue/under/cave/kings_tomb)
+"eu" = (
+/obj/structure/fluff/walldeco/maidendrape,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"ev" = (
+/obj/machinery/light/rogue/candle/floorcandle/alt,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"ew" = (
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"ex" = (
+/turf/open/water/cleanshallow,
+/area/rogue/under/cave/kings_tomb)
+"ey" = (
+/obj/effect/landmark/dungeon_guard/mook/ranged,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"ez" = (
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-w"
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"eA" = (
+/obj/machinery/light/rogue/candle/blue{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"eB" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border/north,
+/obj/structure/trap/wall_projectile/acidsplash,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"eC" = (
+/obj/structure/rack/rogue,
+/obj/item/clothing/under/roguetown/heavy_leather_pants,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/obj/item/clothing/neck/roguetown/coif/heavypadding,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"eD" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/sword{
+	pixel_y = 3
+	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"eE" = (
+/obj/structure/rack/rogue/shelf,
+/obj/item/flashlight/flare/torch/lantern{
+	pixel_y = 32
+	},
+/obj/item/flashlight/flare/torch/lantern{
+	pixel_x = -4;
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"eF" = (
+/obj/structure/fluff/statue/knight/interior,
+/obj/machinery/light/rogue/candle/floorcandle/alt,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"eG" = (
+/turf/open/water/river/flow/north,
+/area/rogue/under/cave/kings_tomb)
+"eH" = (
+/obj/effect/particle_effect/smoke{
+	lifetime = 14400
+	},
+/turf/open/water/river/flow/east,
+/area/rogue/under/cave/kings_tomb)
+"eI" = (
+/obj/structure/fluff/walldeco/maidendrape,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"eJ" = (
+/obj/structure/fluff/statue/knight/interior,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"eK" = (
+/obj/structure/flora/roguegrass/water/reeds,
+/turf/open/water/river/flow,
+/area/rogue/under/cave/kings_tomb)
+"eL" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "deadking_bridge_2"
+	},
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border/north,
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"eM" = (
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/obj/item/clothing/head/roguetown/helmet/kettle,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"eN" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"eO" = (
+/obj/structure/rack/rogue/shelf,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"eP" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"eQ" = (
+/obj/structure/closet/crate/chest/gold,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/cheap_jewelry_spawner,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"eR" = (
+/obj/structure/closet/crate/chest/gold,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/obj/effect/spawner/lootdrop/general_loot_hi/x3,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"eS" = (
+/obj/structure/closet/crate/chest/gold,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"eT" = (
+/obj/structure/fluff/railing/border/north{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"eU" = (
+/obj/structure/closet/crate/chest/coffinlootbox_middle,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"eV" = (
+/obj/structure/flora/ausbushes/ppflowers,
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"eW" = (
+/obj/effect/decal/cobbleedge{
+	dir = 5;
+	pixel_y = 7
+	},
+/obj/effect/decal/cobbleedge{
+	icon_state = "cobbleedge-sread";
+	pixel_y = -1
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"eX" = (
+/obj/structure/flora/roguegrass/water/reeds,
+/turf/open/water/cleanshallow,
+/area/rogue/under/cave/kings_tomb)
+"eY" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/obj/effect/spawner/lootdrop/random_gem,
+/obj/structure/closet/crate/chest,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/obj/item/reagent_containers/glass/bottle/rogue/strong_antidote,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"eZ" = (
+/obj/structure/lever/wall{
+	redstone_id = "deadking_bridge_trap"
+	},
+/turf/closed/wall/mineral/rogue/stone/window/unbreakable,
+/area/rogue/under/cave/kings_tomb)
+"fa" = (
+/obj/structure/rack/rogue,
+/obj/item/clothing/shoes/roguetown/boots/armor/iron,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"fb" = (
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/obj/item/rogueweapon/mace,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"fc" = (
+/obj/structure/fluff/statue/knight/interior,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"fd" = (
+/obj/effect/decal/cobbleedge{
+	dir = 1;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"fe" = (
+/obj/machinery/light/rogue/candle/floorcandle/alt,
+/turf/closed/wall/mineral/rogue/decostone/long/east_west{
+	max_integrity = 99999
+	},
+/area/rogue/under/cave/kings_tomb)
+"ff" = (
+/obj/effect/decal/cobbleedge{
+	dir = 4;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"fg" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/effect/spawner/lootdrop/crypt_relic_spawner,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"fh" = (
+/obj/structure/fluff/psycross/necra,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"fi" = (
+/obj/structure/chair/bench/church/smallbench{
+	dir = 1;
+	pixel_x = 2;
+	pixel_y = 2
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"fj" = (
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"fk" = (
+/obj/effect/decal/cobbleedge{
+	icon_state = "cobbleedge-sread";
+	pixel_y = -1
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"fl" = (
+/obj/structure/flora/ausbushes/reedbush,
+/turf/open/water/river/flow,
+/area/rogue/under/cave/kings_tomb)
+"fm" = (
+/obj/structure/bars/passage/steel{
+	density = 0;
+	icon_state = "passage1";
+	max_integrity = 99999;
+	redstone_id = "deadking_bridge_pass"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"fn" = (
+/obj/structure/trap/wall_projectile{
+	dir = 4;
+	alpha = 10
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"fo" = (
+/obj/structure/bars/passage{
+	density = 0;
+	icon_state = "passage1"
+	},
+/obj/structure/bars{
+	color = "#755f48";
+	name = "rusted bars"
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"fp" = (
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"fq" = (
+/obj/effect/decal/cleanable/blood/tracks,
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"fr" = (
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor4-old"
+	},
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"fs" = (
+/obj/structure/stairs/fancy/l{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"ft" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "deadking_bossarena_passage2";
+	max_integrity = 99999
+	},
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"fu" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "deadking_bossarena_passage1";
+	max_integrity = 99999
+	},
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"fv" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"fw" = (
+/obj/machinery/light/rogue/firebowl/church,
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"fx" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/obj/structure/stairs/fancy/l,
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"fy" = (
+/obj/structure/bars/passage{
+	density = 0;
+	icon_state = "passage1"
+	},
+/obj/structure/bars{
+	color = "#755f48";
+	name = "rusted bars"
+	},
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"fz" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/turf/open/floor/rogue/carpet/lord/left,
+/area/rogue/under/cave/kings_tomb)
+"fA" = (
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/small,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"fB" = (
+/obj/structure/bars/cemetery,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"fC" = (
+/obj/structure/bars/cemetery,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"fD" = (
+/obj/structure/fluff/railing/border/north{
+	dir = 8
+	},
+/obj/structure/vine,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"fE" = (
+/obj/structure/flora/ausbushes/brflowers,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"fF" = (
+/obj/structure/flora/roguegrass/water/reeds,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
+/turf/open/water/cleanshallow,
+/area/rogue/under/cave/kings_tomb)
+"fG" = (
+/obj/structure/lever/wall{
+	redstone_id = "deadking_bridge_pass"
+	},
+/turf/closed/wall/mineral/rogue/stone/window/unbreakable,
+/area/rogue/under/cave/kings_tomb)
+"fH" = (
+/obj/structure/fluff/grindwheel,
+/obj/machinery/light/rogue/candle/blue/r,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"fI" = (
+/obj/machinery/gear_painter,
+/obj/machinery/light/rogue/candle/blue/r,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"fJ" = (
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fK" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fL" = (
+/obj/structure/stairs/fancy/c{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fM" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "deadking_bossarena_passage2";
+	max_integrity = 99999
+	},
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fN" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "deadking_bossarena_passage1";
+	max_integrity = 99999
+	},
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fO" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fP" = (
+/obj/structure/fluff/statue/gargoyle/candles,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fQ" = (
+/obj/structure/vampthrone,
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fR" = (
+/obj/structure/stairs/fancy/c,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fS" = (
+/obj/structure/bars/passage{
+	density = 0;
+	icon_state = "passage1"
+	},
+/obj/structure/bars{
+	color = "#755f48";
+	name = "rusted bars"
+	},
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fT" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/effect/spawner/lootdrop/crypt_treasure_spawner,
+/obj/effect/spawner/lootdrop/crypt_relic_spawner,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/kings_tomb)
+"fU" = (
+/obj/machinery/light/roguestreet,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"fV" = (
+/obj/structure/fluff/statue/knight/interior/r,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"fW" = (
+/obj/effect/decal/cobbleedge{
+	dir = 9;
+	pixel_x = 2
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"fX" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/railing/border/north,
+/obj/structure/bars/passage/steel{
+	density = 0;
+	icon_state = "passage1";
+	max_integrity = 99999;
+	redstone_id = "deadking_bridge_1"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"fY" = (
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/kings_tomb)
+"fZ" = (
+/obj/structure/stairs/fancy/r{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/kings_tomb)
+"ga" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "deadking_bossarena_passage2";
+	max_integrity = 99999
+	},
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/kings_tomb)
+"gb" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "deadking_bossarena_passage1";
+	max_integrity = 99999
+	},
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/kings_tomb)
+"gc" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/kings_tomb)
+"gd" = (
+/obj/machinery/light/rogue/firebowl/church,
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/kings_tomb)
+"ge" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/obj/structure/stairs/fancy/r,
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/kings_tomb)
+"gf" = (
+/obj/structure/bars/passage{
+	density = 0;
+	icon_state = "passage1"
+	},
+/obj/structure/bars{
+	color = "#755f48";
+	name = "rusted bars"
+	},
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/kings_tomb)
+"gg" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/effect/spawner/lootdrop/dungeon_curio,
+/turf/open/floor/rogue/carpet/lord/right,
+/area/rogue/under/cave/kings_tomb)
+"gh" = (
+/obj/structure/flora/roguetree/burnt,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"gi" = (
+/obj/structure/vine,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"gj" = (
+/obj/structure/fluff/statue/knight/interior/r,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"gk" = (
+/obj/machinery/light/rogue/candle/floorcandle,
+/turf/closed/wall/mineral/rogue/decostone/long/east_west{
+	max_integrity = 99999
+	},
+/area/rogue/under/cave/kings_tomb)
+"gl" = (
+/obj/effect/decal/cobbleedge{
+	dir = 8;
+	icon_state = "borderfall"
+	},
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"gm" = (
+/obj/structure/table/wood/fancy/royalblack,
+/obj/effect/spawner/lootdrop/dungeon_curio,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"gn" = (
+/obj/structure/fluff/railing/border/north{
+	dir = 5
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"go" = (
+/obj/effect/decal/cobbleedge{
+	dir = 9;
+	pixel_x = 13;
+	pixel_y = -1
+	},
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"gp" = (
+/obj/structure/flora/roguegrass/thorn_bush,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"gq" = (
+/obj/structure/table/wood/poor,
+/obj/item/clothing/under/roguetown/chainlegs/iron/kilt,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gr" = (
+/obj/structure/bed/rogue{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gs" = (
+/obj/structure/table/wood/poor,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked{
+	pixel_x = -1;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gt" = (
+/obj/structure/table/wood/poor,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gu" = (
+/obj/structure/closet/crate/chest/gold,
+/obj/effect/spawner/lootdrop/silver_weapon_spawner,
+/obj/effect/spawner/lootdrop/silver_weapon_spawner,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"gv" = (
+/obj/structure/closet/crate/chest/dungeon,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"gw" = (
+/obj/structure/closet/crate/chest/gold,
+/obj/effect/spawner/lootdrop/blacksteel_equipment_spawner,
+/obj/effect/spawner/lootdrop/blacksteel_equipment_spawner,
+/obj/effect/spawner/lootdrop/blacksteel_equipment_spawner,
+/obj/effect/spawner/lootdrop/crypt_treasure_spawner,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"gx" = (
+/obj/machinery/light/roguestreet,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"gy" = (
+/obj/structure/lever{
+	redstone_id = "deadking_bridge_1"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gz" = (
+/obj/structure/fluff/statue/tdummy,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gA" = (
+/obj/structure/fluff/statue/knight/interior/r,
+/obj/machinery/light/rogue/candle/floorcandle/alt,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/kings_tomb)
+"gB" = (
+/obj/structure/closet/dirthole/closed/loot,
+/obj/structure/gravemarker,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"gC" = (
+/obj/structure/fluff/railing/border/north{
+	dir = 9
+	},
+/obj/structure/vine,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"gD" = (
+/obj/structure/fluff/railing/border/north{
+	dir = 8
+	},
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"gE" = (
+/obj/machinery/light/rogue/firebowl/standing/blue,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"gF" = (
+/obj/effect/decal/cleanable/dirt/cobweb{
+	dir = 8
+	},
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gG" = (
+/obj/structure/bed/rogue,
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gH" = (
+/obj/structure/bed/rogue,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gI" = (
+/obj/structure/table/wood/poor,
+/obj/item/clothing/head/roguetown/helmet/heavy/bucket{
+	pixel_x = -6;
+	pixel_y = 2
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gJ" = (
+/obj/structure/mineral_door/wood/red{
+	locked = 1
+	},
+/obj/structure/trap/bomb,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gK" = (
+/obj/effect/landmark/chimeric_calyx_spawner/fifteen,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"gL" = (
+/obj/structure/closet/crate/chest/coffinlootbox_middle,
+/obj/item/natural/bundle/bone,
+/obj/item/roguecoin/gold,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"gM" = (
+/obj/structure/chair/bench{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"gN" = (
+/obj/structure/bars/passage/steel{
+	redstone_id = "deadking_bridge_1";
+	max_integrity = 99999
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"gO" = (
+/obj/structure/bars/passage{
+	density = 0;
+	icon_state = "passage1"
+	},
+/obj/structure/bars{
+	color = "#755f48";
+	name = "rusted bars"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gP" = (
+/obj/structure/fluff/psycross/necra/cloth,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"gQ" = (
+/obj/structure/bars/passage{
+	density = 0;
+	icon_state = "passage1"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"gR" = (
+/obj/structure/bars/cemetery,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"gS" = (
+/obj/structure/closet/crate/chest/coffinlootbox,
+/obj/item/natural/bundle/bone,
+/obj/effect/decal/cleanable/dirt/cobweb{
+	pixel_y = 2
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"gT" = (
+/obj/machinery/light/rogue/firebowl/standing/blue,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gU" = (
+/obj/structure/bars{
+	color = "#755f48";
+	name = "rusted bars"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gV" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/obj/structure/fluff/walldeco/chains{
+	icon_state = "chains2"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gW" = (
+/obj/structure/table/optable,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gX" = (
+/obj/structure/mannequin,
+/obj/item/clothing/suit/roguetown/armor/gambeson/heavy,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gY" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/structure/table/wood,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"gZ" = (
+/obj/machinery/light/roguestreet{
+	dir = 1
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"ha" = (
+/obj/structure/flora/roguetree/burnt,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"hb" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"hc" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"hd" = (
+/obj/machinery/light/rogue/candle/blue{
+	pixel_y = -30;
+	bulb_colour = "#670086"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"he" = (
+/obj/structure/trap/bomb,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hf" = (
+/obj/structure/table/wood/poor/alt,
+/obj/effect/spawner/lootdrop/cheap_jewelry_spawner,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hg" = (
+/obj/structure/closet/crate/roguecloset/dark,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hh" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/obj/structure/table/wood,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hi" = (
+/turf/closed/mineral/rogue,
+/area/rogue/under/cave/kings_tomb)
+"hj" = (
+/obj/structure/mineral_door/bars,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"hk" = (
+/obj/structure/closet/crate/chest/coffinlootbox,
+/obj/item/natural/bundle/bone,
+/obj/item/roguecoin/gold,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"hl" = (
+/obj/structure/lever/wall{
+	pixel_x = -16;
+	redstone_id = "deadking_bridge_pass";
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hm" = (
+/obj/structure/table/wood,
+/obj/item/candle/candlestick/gold/single/lit{
+	pixel_x = 10;
+	pixel_y = 10
+	},
+/obj/item/reagent_containers/glass/cup/claycup{
+	pixel_x = -4;
+	pixel_y = 7
+	},
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked{
+	pixel_x = -1;
+	pixel_y = 1
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/kings_tomb)
+"hn" = (
+/obj/structure/bed/rogue/inn/double,
+/obj/item/bedsheet/rogue/fabric_double,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/kings_tomb)
+"ho" = (
+/obj/machinery/light/rogue/campfire/fireplace{
+	pixel_x = 32;
+	pixel_y = 0
+	},
+/turf/closed/wall/mineral/rogue/stone/unbreakable,
+/area/rogue/under/cave/kings_tomb)
+"hp" = (
+/turf/closed/mineral/random/rogue,
+/area/rogue/under/cave/kings_tomb)
+"hq" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"hr" = (
+/obj/structure/chair/bench{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"hs" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"ht" = (
+/obj/structure/fluff/walldeco/chains{
+	icon_state = "chains4"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hu" = (
+/obj/item/storage/belt/rogue/surgery_bag/full{
+	pixel_y = 10
+	},
+/obj/structure/table/vtable,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hv" = (
+/obj/structure/table/wood,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/kings_tomb)
+"hw" = (
+/turf/closed/wall/mineral/rogue/stone/moss,
+/area/rogue/under/cave/kings_tomb)
+"hx" = (
+/obj/structure/fluff/statue,
+/obj/machinery/light/rogue/candle/floorcandle/alt,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"hy" = (
+/obj/structure/closet/dirthole/closed/loot,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"hz" = (
+/obj/structure/closet/crate/chest/coffinlootbox,
+/obj/item/natural/bundle/bone,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"hA" = (
+/obj/machinery/light/rogue/firebowl/standing/blue,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"hB" = (
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor6-old"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hC" = (
+/obj/structure/table/vtable/v2,
+/obj/structure/lever{
+	redstone_id = "deadking_bossarena_passage2";
+	pixel_y = 15
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hD" = (
+/obj/structure/fluff/railing/border/east,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"hE" = (
+/obj/structure/fluff/railing/border/east,
+/obj/item/burial_shroud{
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"hF" = (
+/obj/structure/bars{
+	color = "#755f48";
+	name = "rusted bars"
+	},
+/obj/structure/bars/passage{
+	density = 0;
+	icon_state = "passage1"
+	},
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"hG" = (
+/obj/structure/fluff/walldeco/chains{
+	icon_state = "chains5"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hH" = (
+/obj/effect/decal/cleanable/blood{
+	icon_state = "floor5-old"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hI" = (
+/obj/structure/vine,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"hJ" = (
+/obj/structure/closet/dirthole/closed/loot,
+/obj/structure/gravemarker{
+	pixel_x = -21
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"hK" = (
+/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/ausbushes/ppflowers,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"hL" = (
+/obj/structure/flora/ausbushes/fullgrass,
+/obj/structure/flora/ausbushes/brflowers,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"hM" = (
+/obj/structure/flora/ausbushes/sparsegrass,
+/obj/structure/flora/ausbushes/ywflowers,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"hN" = (
+/obj/structure/table/wood/poor/alt,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/obj/item/clothing/head/roguetown/wizhat,
+/obj/effect/spawner/lootdrop/staff_spawner,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hO" = (
+/obj/structure/flora/rogueshroom{
+	icon_state = "mush3"
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"hP" = (
+/obj/effect/particle_effect/smoke{
+	lifetime = 14400
+	},
+/obj/structure/fluff/railing/border/west,
+/turf/open/water/river/flow/north,
+/area/rogue/under/cave/kings_tomb)
+"hQ" = (
+/obj/structure/fluff/railing/border/west,
+/turf/open/water/river/flow/north,
+/area/rogue/under/cave/kings_tomb)
+"hR" = (
+/obj/structure/fluff/railing/border/west,
+/obj/effect/particle_effect/smoke{
+	lifetime = 14400
+	},
+/turf/open/water/river/flow/north,
+/area/rogue/under/cave/kings_tomb)
+"hS" = (
+/obj/structure/closet/crate/chest/coffinlootbox_middle,
+/obj/item/natural/bundle/bone,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"hT" = (
+/obj/structure/chair/bench{
+	can_buckle = 0;
+	dir = 8
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"hU" = (
+/obj/machinery/light/rogue/firebowl,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"hV" = (
+/turf/closed/wall/mineral/rogue/stonebrick,
+/area/rogue/under/cave/kings_tomb)
+"hX" = (
+/obj/structure/table/optable,
+/obj/structure/fluff/walldeco/chains{
+	icon_state = "chains4"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"hY" = (
+/obj/structure/bars/cemetery,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"hZ" = (
+/turf/closed/wall/mineral/rogue/decowood,
+/area/rogue/under/cave/kings_tomb)
+"ia" = (
+/obj/structure/fluff/walldeco/maidendrape{
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/obj/machinery/light/rogue/firebowl,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"ib" = (
+/obj/structure/stairs/stone/d{
+	dir = 4
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"ic" = (
+/turf/closed/wall/mineral/rogue/wooddark/window,
+/area/rogue/under/cave/kings_tomb)
+"id" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"ie" = (
+/obj/structure/closet/dirthole/closed/loot,
+/obj/structure/gravemarker{
+	pixel_x = -21
+	},
+/obj/item/bouquet/rosa,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"if" = (
+/obj/structure/chair/stool/rogue,
+/obj/item/clothing/head/roguetown/inqhat/gravehat,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/kings_tomb)
+"ig" = (
+/obj/structure/flora/rogueshroom{
+	icon_state = "mush2"
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"ih" = (
+/obj/structure/closet/dirthole/closed/loot,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"ii" = (
+/obj/structure/fluff/statue/small{
+	desc = "A small statue depicting an elven woman bearing a harp. The engraving reads: 'Here lay the body of Ashley, known to many as the broken tree widow. While her late yills were marred with darkness, her smile never faded.'"
+	},
+/obj/machinery/light/rogue/candle/floorcandle,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"ij" = (
+/obj/effect/decal/cleanable/debris/woody{
+	dir = 1
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"ik" = (
+/obj/effect/decal/cleanable/debris/woody,
+/obj/effect/decal/cleanable/debris/woody{
+	dir = 1
+	},
+/obj/item/rogueweapon/shovel/aalloy,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/kings_tomb)
+"il" = (
+/obj/machinery/light/rogue/firebowl,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"im" = (
+/obj/structure/stairs/stone/d{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"in" = (
+/obj/structure/flora/rogueshroom,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"io" = (
+/obj/structure/vine,
+/turf/closed/wall/mineral/rogue/decowood,
+/area/rogue/under/cave/kings_tomb)
+"ip" = (
+/obj/item/grown/log/tree/stick,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"iq" = (
+/obj/item/alch/irondust,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"ir" = (
+/obj/structure/fluff/statue/small,
+/obj/machinery/light/rogue/candle/floorcandle,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"is" = (
+/obj/structure/chair/bench{
+	dir = 4
+	},
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
+	},
+/obj/structure/fluff/walldeco/church/line,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"it" = (
+/obj/structure/well/poisoned,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"iu" = (
+/obj/item/natural/wood/plank,
+/obj/effect/decal/cleanable/blood/footprints/mud,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"iv" = (
+/obj/effect/decal/cleanable/debris/woody,
+/obj/item/rogueweapon/shovel/aalloy,
+/obj/machinery/light/rogue/oven/east,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"iw" = (
+/obj/item/chair/rogue/chair3,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"ix" = (
+/obj/structure/mineral_door/wood/deadbolt{
+	dir = 1
+	},
+/obj/structure/vine,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"iy" = (
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"iz" = (
+/obj/structure/closet/crate/roguecloset/inn,
+/obj/effect/decal/cleanable/dirt/cobweb,
+/obj/item/clothing/suit/roguetown/shirt/undershirt/black,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"iA" = (
+/obj/structure/closet/dirthole/closed/loot,
+/obj/item/natural/stone{
+	pixel_x = -5;
+	pixel_y = 4
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"iB" = (
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
+	},
+/obj/structure/fluff/walldeco/church/line,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"iC" = (
+/obj/structure/closet/dirthole/closed/loot,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"iD" = (
+/obj/item/reagent_containers/glass/bucket,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"iE" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/pitchfork/aalloy,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"iF" = (
+/obj/effect/decal/cleanable/debris/woody{
+	dir = 4
+	},
+/obj/item/grown/log/tree/small,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"iG" = (
+/obj/machinery/light/rogue/candle/off{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"iH" = (
+/obj/item/rogueweapon/stoneaxe/handaxe/copper,
+/obj/effect/decal/remains/human,
+/obj/item/clothing/cloak/apron/brown,
+/obj/effect/decal/cleanable/blood/old,
+/obj/structure/flora/ausbushes/ppflowers,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"iI" = (
+/obj/item/natural/stone,
+/obj/item/natural/stone{
+	pixel_x = 12;
+	pixel_y = 9
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"iJ" = (
+/obj/structure/chair/bench,
+/obj/structure/fluff/walldeco/church/line{
+	dir = 8;
+	pixel_x = -1
+	},
+/obj/structure/fluff/walldeco/church/line{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"iK" = (
+/obj/structure/fluff/statue{
+	desc = "Dead stone designed to compel living minds. The engraving is faded and unable to be read properly, there is however an Astratan cross roughly carved into the base of the statue."
+	},
+/obj/machinery/light/rogue/candle/floorcandle/alt,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"iL" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/hoe/aalloy,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"iM" = (
+/obj/structure/fluff/grindwheel,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"iN" = (
+/obj/machinery/light/rogue/candle/off,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"iO" = (
+/obj/structure/bed/rogue/inn/hay,
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"iP" = (
+/obj/structure/closet/crate/drawer,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"iQ" = (
+/obj/structure/closet/dirthole/grave,
+/obj/item/natural/bone,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"iR" = (
+/obj/structure/fluff/walldeco/church/line{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"iS" = (
+/turf/closed/wall/mineral/rogue/stone/blue_moss,
+/area/rogue/under/cave/kings_tomb)
+"iT" = (
+/turf/closed/mineral/rogue/iron,
+/area/rogue/under/cave/kings_tomb)
+"iU" = (
+/obj/structure/mineral_door/wood/deadbolt{
+	dir = 8
+	},
+/turf/open/floor/rogue/ruinedwood,
+/area/rogue/under/cave/kings_tomb)
+"iV" = (
+/obj/item/natural/stone{
+	pixel_x = -5;
+	pixel_y = 4
+	},
+/obj/item/natural/stone{
+	pixel_x = -15;
+	pixel_y = -15
+	},
+/obj/machinery/light/rogue/candle/floorcandle/alt{
+	color = "#2E8B57"
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"iW" = (
+/obj/structure/flora/roguegrass/thorn_bush,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"iX" = (
+/obj/structure/fluff/railing/wood/west{
+	pixel_y = -1
+	},
+/obj/structure/flora/roguetree/burnt,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"iY" = (
+/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/fluff/railing/wood/west{
+	pixel_y = -1
+	},
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"iZ" = (
+/obj/structure/flora/roguegrass/thorn_bush,
+/obj/structure/fluff/railing/wood/west{
+	pixel_y = -1
+	},
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"ja" = (
+/obj/structure/fluff/railing/wood/west{
+	pixel_y = -1
+	},
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"jb" = (
+/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/fluff/railing/wood/west{
+	pixel_y = -1
+	},
+/obj/structure/fluff/railing/wood/north,
+/obj/structure/flora/roguetree/burnt,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"jc" = (
+/obj/structure/mineral_door/bars{
+	lockid = "graveyard"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"jd" = (
+/turf/closed/mineral/random/rogue/med,
+/area/rogue/under/cave/kings_tomb)
+"je" = (
+/obj/structure/flora/roguegrass/thorn_bush,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"jf" = (
+/obj/structure/chair/bench/church/smallbench{
+	dir = 1;
+	pixel_x = 2;
+	pixel_y = 2
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"jg" = (
+/obj/structure/chair/bench/church/smallbench{
+	pixel_y = 18
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"jh" = (
+/obj/structure/flora/roguegrass/thorn_bush,
+/obj/structure/fluff/railing/wood/north,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"ji" = (
+/obj/structure/flora/ausbushes/ppflowers,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"jj" = (
+/obj/structure/fluff/statue/gargoyle/moss,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"jk" = (
+/obj/item/grown/log/tree/stick,
+/obj/effect/decal/cleanable/debris/woody{
+	dir = 4
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"jl" = (
+/obj/structure/mineral_door/wood/deadbolt{
+	dir = 4
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"jm" = (
+/obj/machinery/light/roguestreet{
+	dir = 1
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"jn" = (
+/obj/structure/closet/crate/chest/wicker{
+	opened = 1
+	},
+/obj/item/reagent_containers/food/snacks/grown/wheat,
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/kings_tomb)
+"jo" = (
+/turf/open/floor/rogue/ruinedwood/spiral,
+/area/rogue/under/cave/kings_tomb)
+"jp" = (
+/obj/item/grown/log/tree/stick,
+/obj/item/grown/log/tree/small,
+/obj/effect/decal/cleanable/debris/woody{
+	dir = 1
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"jq" = (
+/obj/structure/underworld/carriage_normal,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"jr" = (
+/obj/structure/flora/roguegrass/thorn_bush,
+/obj/structure/fluff/railing/wood/east{
+	layer = 2.8;
+	pixel_x = 8
+	},
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"js" = (
+/obj/structure/fluff/railing/wood/east{
+	layer = 2.8;
+	pixel_x = 8
+	},
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"jt" = (
+/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/fluff/railing/wood/east{
+	layer = 2.8;
+	pixel_x = 8
+	},
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"ju" = (
+/obj/structure/fluff/railing/wood/east{
+	layer = 2.8;
+	pixel_x = 8
+	},
+/obj/structure/fluff/railing/wood/north,
+/obj/structure/flora/roguetree/burnt,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"jv" = (
+/obj/machinery/light/roguestreet{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"jw" = (
+/obj/effect/decal/mossy{
+	dir = 4
+	},
+/obj/effect/decal/mossy,
+/obj/item/roguebin/water,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"jx" = (
+/obj/effect/decal/mossy{
+	dir = 4
+	},
+/obj/machinery/light/rogue/candle,
+/obj/item/grown/log/tree/small,
+/obj/effect/decal/cleanable/debris/woody,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"jy" = (
+/obj/structure/fluff/railing/wood,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"jz" = (
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-e";
+	pixel_x = 7
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	pixel_y = 2
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"jA" = (
+/obj/effect/decal/cobbleedge{
+	dir = 9;
+	pixel_x = 2
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"jB" = (
+/obj/structure/fluff/railing/wood,
+/obj/structure/fluff/railing/wood/east{
+	layer = 2.8;
+	pixel_x = 8
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"jC" = (
+/obj/structure/fluff/railing/wood/east{
+	layer = 2.8;
+	pixel_x = 8
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/kings_tomb)
+"jD" = (
+/obj/structure/fluff/railing/wood/east{
+	layer = 2.8;
+	pixel_x = 8
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"jE" = (
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-w";
+	pixel_y = -7
+	},
+/obj/effect/decal/cobbleedge{
+	icon_state = "cobbleedge-sread";
+	pixel_x = -1;
+	pixel_y = -6
+	},
+/turf/open/floor/rogue/hay,
+/area/rogue/under/cave/kings_tomb)
+"jF" = (
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-w";
+	pixel_y = -7
+	},
+/obj/machinery/light/rogue/torchholder/l,
+/obj/effect/decal/remains/saiga,
+/turf/open/floor/rogue/hay,
+/area/rogue/under/cave/kings_tomb)
+"jG" = (
+/obj/structure/mineral_door/swing_door{
+	keylock = 1;
+	locked = 1;
+	lockid = "farm"
+	},
+/obj/effect/decal/cobbleedge{
+	icon_state = "cobbleedge-n"
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-w";
+	pixel_y = -7
+	},
+/turf/open/floor/rogue/hay,
+/area/rogue/under/cave/kings_tomb)
+"jH" = (
+/obj/structure/flora/ausbushes/ywflowers,
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"jI" = (
+/obj/structure/fermentation_keg/water,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/kings_tomb)
+"jJ" = (
+/obj/structure/fluff/railing/border/east,
+/obj/effect/decal/cobbleedge{
+	icon_state = "cobbleedge-sread";
+	pixel_x = -1;
+	pixel_y = -6
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-e"
+	},
+/turf/open/floor/rogue/hay,
+/area/rogue/under/cave/kings_tomb)
+"jK" = (
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-e"
+	},
+/obj/structure/fluff/railing/border/east,
+/turf/open/floor/rogue/hay,
+/area/rogue/under/cave/kings_tomb)
+"jL" = (
+/obj/structure/roguewindow,
+/turf/open/floor/rogue/concrete,
+/area/rogue/under/cave/kings_tomb)
+"jM" = (
+/obj/structure/fermentation_keg/water,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"jN" = (
+/obj/item/natural/saddle,
+/obj/structure/closet/crate/chest/crate,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"jO" = (
+/obj/effect/decal/cobbleedge{
+	icon_state = "cobbleedge-n";
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/kings_tomb)
+"jP" = (
+/obj/structure/closet/crate/chest/coffinlootbox_middle,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"jQ" = (
+/obj/structure/flora/ausbushes/brflowers,
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"jR" = (
+/obj/effect/landmark/chest_or_mimic/loot_chest/locked,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"jS" = (
+/obj/structure/fluff/statue/knight/r,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/kings_tomb)
+"jT" = (
+/obj/structure/flora/ausbushes/ppflowers,
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/grass,
+/area/rogue/under/cave/kings_tomb)
+"nn" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/effect/landmark/dungeon_guard/mook/ranged,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"FD" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"JE" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/structure/closet/crate/chest/coffinlootbox_middle,
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/kings_tomb)
+"XN" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/kings_tomb)
+"XW" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/churchbrick,
+/area/rogue/under/cave/kings_tomb)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ag
+af
+ae
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ab
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aj
+ai
+ah
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+aa
+aa
+aa
+ab
+ad
+ad
+ab
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+av
+ab
+ab
+au
+at
+ab
+al
+as
+ar
+aa
+aq
+aa
+ap
+ao
+an
+am
+al
+ab
+aa
+aa
+aa
+ab
+ad
+ad
+ak
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aA
+az
+ai
+ai
+az
+ai
+ai
+ab
+aw
+aw
+ay
+ay
+ay
+ay
+ay
+aw
+ax
+aw
+aw
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ak
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(7,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+aU
+aT
+aT
+aS
+ab
+aR
+ab
+aQ
+ai
+aP
+ai
+ai
+ai
+aO
+ab
+aN
+aM
+aL
+aK
+aJ
+aI
+aH
+aG
+aG
+aF
+aw
+ad
+ad
+aE
+ad
+aD
+aC
+aB
+ab
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(8,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+bl
+ai
+nn
+ai
+ab
+bk
+ab
+bj
+ai
+bi
+XN
+bh
+ai
+ai
+av
+bg
+bf
+be
+bb
+bd
+bc
+ba
+bb
+ba
+aZ
+aw
+ad
+ad
+ad
+aY
+aX
+aW
+aV
+ab
+ab
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(9,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+by
+ab
+ab
+ab
+by
+ab
+aQ
+ai
+bx
+ai
+bw
+ai
+ai
+bv
+bu
+bt
+bs
+bp
+bq
+bp
+bq
+bp
+bo
+aw
+bn
+ab
+ad
+ad
+ad
+ai
+ai
+bm
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(10,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+ab
+bO
+bO
+bO
+ab
+bN
+bL
+bM
+bK
+bK
+bL
+bK
+bK
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+aa
+aa
+aa
+aa
+ab
+bJ
+ai
+az
+ai
+ai
+ai
+ab
+bI
+ai
+aP
+aO
+ai
+ai
+ai
+ab
+bH
+bG
+be
+bF
+bC
+bE
+bD
+bC
+bB
+bg
+bA
+ab
+ad
+aE
+aY
+bz
+ai
+aX
+ab
+ad
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(11,1,1) = {"
+aa
+aa
+aa
+cc
+cb
+bK
+bK
+ca
+bK
+bZ
+bY
+bM
+bK
+bK
+bK
+bX
+bW
+bK
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+aa
+aa
+ab
+bJ
+ai
+bU
+aP
+ai
+ai
+ab
+bV
+bU
+ai
+ai
+bU
+ai
+ai
+ab
+bT
+bS
+aw
+bQ
+bR
+bQ
+bR
+bR
+bQ
+aw
+aw
+ad
+ad
+ad
+ad
+aY
+ai
+bP
+ab
+ab
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(12,1,1) = {"
+aa
+aa
+aa
+ab
+cl
+bM
+ck
+cj
+bK
+bM
+bK
+ci
+ci
+ci
+bK
+ch
+bK
+bK
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+ab
+ab
+by
+ab
+ab
+ab
+ai
+ab
+ab
+ab
+ab
+av
+ab
+av
+ab
+ab
+cg
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+aw
+ad
+ad
+ad
+cf
+ad
+ai
+ai
+ce
+ai
+ai
+cd
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(13,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+cF
+bM
+cE
+bM
+bM
+XW
+cD
+cD
+cC
+bK
+cB
+cA
+bK
+cz
+ai
+ac
+ai
+ai
+ac
+cy
+ac
+cx
+ac
+ac
+ai
+ac
+ac
+ab
+aa
+ab
+bl
+ai
+ai
+ai
+ab
+ai
+cw
+cv
+ab
+cu
+ai
+ab
+ai
+ct
+ab
+cp
+cs
+cr
+aw
+aF
+bg
+bT
+bS
+aw
+cq
+cp
+ab
+ad
+aE
+co
+ai
+ai
+ai
+ce
+cn
+ai
+cm
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(14,1,1) = {"
+aa
+aa
+aa
+ab
+cO
+bM
+cN
+cM
+bK
+bM
+bK
+cL
+cL
+cL
+bK
+ch
+bK
+bK
+ab
+ac
+ac
+ac
+ac
+ac
+ai
+ac
+ai
+ac
+ac
+ab
+ac
+ai
+ab
+aa
+ab
+cK
+aC
+cJ
+cI
+ab
+ai
+ai
+ai
+ab
+cH
+bU
+ab
+ab
+ai
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ai
+ai
+ab
+cG
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(15,1,1) = {"
+aa
+aa
+aa
+cc
+cX
+bK
+bK
+ca
+bK
+cW
+bY
+bM
+bK
+bK
+bK
+bX
+bW
+bK
+ab
+ac
+ac
+ab
+ai
+ac
+ac
+ab
+cV
+ab
+ac
+ai
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+av
+ab
+ab
+ab
+ab
+ab
+ab
+ai
+ab
+aa
+aa
+aa
+cU
+ai
+aY
+ai
+ai
+cT
+ai
+ai
+cS
+ai
+ai
+cR
+cQ
+ai
+cP
+ai
+ab
+ai
+ai
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(16,1,1) = {"
+aa
+aa
+aa
+ab
+ab
+ab
+bO
+bO
+bO
+ab
+df
+de
+bM
+bK
+bK
+de
+bK
+bK
+ab
+ac
+ac
+ac
+ai
+ac
+ai
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+dd
+db
+ab
+dc
+ab
+db
+ab
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+ab
+ai
+ab
+aa
+aa
+aa
+aa
+aa
+da
+cZ
+cZ
+cZ
+cZ
+cZ
+cZ
+cZ
+cZ
+cZ
+cZ
+cZ
+cZ
+ai
+ab
+ai
+ai
+ab
+cY
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(17,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ai
+ai
+ai
+ac
+ai
+ac
+ac
+dd
+cQ
+ab
+ai
+ab
+aP
+ab
+ai
+cZ
+cZ
+cZ
+cZ
+cZ
+cZ
+ai
+av
+ai
+ab
+aa
+aa
+aa
+aa
+dl
+ai
+dk
+ai
+ai
+ai
+ai
+cQ
+ai
+ai
+dj
+ai
+ai
+cZ
+ai
+ab
+ai
+di
+ab
+dh
+dg
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(18,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ai
+dr
+ac
+ac
+ac
+ac
+ac
+ai
+ai
+bM
+bM
+bM
+bM
+bM
+bM
+ai
+ai
+ai
+ai
+ai
+ai
+aY
+ai
+ab
+ai
+ab
+ad
+aa
+aa
+aa
+ab
+dq
+ab
+dq
+ab
+ab
+ab
+ab
+dp
+do
+do
+do
+ai
+cZ
+ai
+ab
+ai
+ai
+ab
+dn
+dm
+ad
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(19,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ai
+ac
+ai
+ac
+ai
+ai
+ac
+ai
+bM
+bM
+bM
+bM
+bM
+bM
+ai
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ai
+av
+ai
+dB
+aa
+aa
+ab
+dz
+ab
+ai
+ai
+ab
+ab
+dA
+dz
+dy
+dx
+do
+ai
+dw
+ai
+ab
+dv
+du
+ab
+ab
+dt
+ad
+ds
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(20,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ai
+bM
+bM
+bM
+bM
+bM
+bM
+ai
+ab
+dM
+dL
+dK
+dJ
+ab
+ab
+dI
+dH
+ab
+ai
+ad
+aa
+ab
+ab
+dG
+ab
+ab
+ai
+cm
+ab
+dF
+dF
+dE
+dD
+do
+cQ
+cZ
+ai
+ab
+dz
+dz
+dC
+ab
+ab
+ad
+ds
+ad
+ab
+ab
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(21,1,1) = {"
+aa
+ab
+dZ
+bK
+bK
+ea
+bK
+bK
+bK
+dZ
+ea
+dZ
+bK
+bK
+bK
+dZ
+ea
+dZ
+ea
+dZ
+ab
+aa
+aa
+ac
+ac
+ai
+dY
+ac
+ac
+ac
+ac
+ac
+dd
+ai
+ab
+dX
+ab
+ai
+ab
+ai
+ab
+ai
+ai
+cQ
+dW
+ab
+dV
+dU
+dT
+ab
+ai
+ai
+ab
+ab
+ac
+dS
+ac
+do
+ai
+ai
+dR
+ai
+dF
+dF
+dF
+dF
+cW
+cZ
+cW
+ab
+dQ
+dP
+dO
+dO
+ab
+ab
+dN
+dN
+ds
+ab
+ab
+ac
+ac
+ac
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(22,1,1) = {"
+aa
+ab
+bK
+bK
+bK
+bK
+bK
+bK
+bK
+bK
+bK
+bK
+bK
+eo
+bK
+bK
+bK
+bK
+bK
+bK
+ab
+aa
+aa
+aa
+ai
+ai
+ai
+ac
+ac
+ac
+ac
+ac
+dd
+dc
+ab
+db
+ab
+db
+ab
+av
+ab
+ai
+en
+em
+el
+ab
+ab
+ab
+ai
+ab
+ai
+ai
+ab
+ek
+ac
+ej
+ac
+do
+aO
+ei
+dR
+ai
+eh
+dF
+eg
+ef
+dF
+dp
+ab
+ab
+dC
+ee
+ad
+ed
+ec
+ab
+ab
+ad
+ds
+ad
+ak
+ac
+ac
+ac
+eb
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(23,1,1) = {"
+aa
+ab
+dZ
+bK
+bK
+ea
+bK
+ev
+bX
+eo
+bK
+bK
+ev
+bX
+bK
+bK
+bK
+bK
+bK
+bK
+ab
+aa
+aa
+aa
+co
+ai
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ai
+ab
+ai
+ab
+ab
+ab
+ab
+ab
+ab
+eu
+ab
+ai
+ai
+ab
+dV
+ac
+dS
+ac
+ab
+ai
+ai
+dR
+ai
+cQ
+dF
+et
+es
+dz
+dz
+ab
+er
+eq
+ep
+dC
+dO
+ad
+dO
+ab
+ab
+dN
+ds
+ak
+ac
+ac
+ac
+eb
+eb
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(24,1,1) = {"
+aa
+ab
+bX
+bX
+bX
+bX
+bK
+bK
+eF
+eo
+bK
+bK
+bK
+eF
+ev
+bK
+bX
+bK
+bK
+bK
+ab
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+ab
+ai
+az
+ai
+ai
+ab
+eE
+eD
+eC
+az
+ab
+ab
+ab
+ai
+ab
+ai
+ai
+ab
+ac
+ac
+eB
+ac
+do
+aP
+eA
+ab
+ai
+ai
+dF
+et
+ex
+ez
+dz
+ab
+ab
+dz
+dz
+ed
+ec
+ad
+ey
+ex
+ab
+ab
+ds
+ak
+ac
+ac
+ac
+eb
+eb
+ew
+ad
+aa
+aa
+aa
+aa
+aa
+"}
+(25,1,1) = {"
+aa
+ab
+eS
+eR
+eQ
+bX
+bK
+bK
+bK
+bK
+eP
+bK
+eP
+bK
+bK
+bK
+ch
+bK
+bK
+bK
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ai
+cZ
+cZ
+ai
+ab
+eO
+eN
+eM
+ai
+ab
+dV
+ai
+ai
+ab
+aX
+ai
+ab
+ab
+ac
+eL
+ac
+do
+ai
+ad
+aa
+aq
+ad
+dF
+ds
+eK
+ex
+dz
+eJ
+ab
+ab
+eI
+dC
+dC
+ed
+ed
+ex
+eH
+eG
+ds
+ab
+ac
+ac
+ac
+ac
+eb
+ew
+ad
+ad
+aa
+aa
+aa
+aa
+"}
+(26,1,1) = {"
+aa
+ab
+fg
+bK
+bK
+bX
+cA
+bK
+ff
+ff
+ff
+ff
+ff
+ff
+bK
+fe
+ch
+bK
+bK
+ab
+ab
+ab
+cc
+fd
+bK
+fc
+bK
+bK
+bK
+fc
+bK
+bK
+bK
+fc
+cA
+cc
+ai
+cZ
+cZ
+ai
+ab
+eO
+fb
+fa
+ai
+ab
+ab
+dI
+ai
+ab
+aa
+dX
+ab
+ab
+eZ
+dS
+ac
+do
+ai
+ad
+aa
+aa
+eY
+dF
+ds
+dN
+eX
+eW
+eV
+JE
+ab
+eT
+ed
+dC
+ad
+ec
+ex
+ds
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+eb
+eb
+ad
+ad
+ew
+ew
+aa
+aa
+"}
+(27,1,1) = {"
+aa
+ab
+fz
+fp
+fp
+fy
+fp
+fp
+fx
+fp
+fp
+fp
+fp
+fs
+fp
+ch
+fw
+fp
+fp
+fv
+fv
+fu
+ft
+fs
+fp
+fp
+fp
+fp
+fq
+fq
+fr
+fp
+fq
+fp
+fp
+fo
+ai
+cZ
+cZ
+ai
+ab
+ai
+ai
+ai
+cQ
+ab
+aR
+ab
+fn
+ab
+aa
+ai
+ab
+ab
+ab
+dS
+ac
+ab
+fm
+aa
+aa
+aa
+aa
+aa
+aa
+fl
+ex
+fk
+fj
+fi
+ab
+dC
+dO
+dC
+ed
+dO
+ex
+ds
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+fh
+ew
+ew
+ew
+ad
+aa
+"}
+(28,1,1) = {"
+aa
+ab
+fT
+fJ
+fJ
+fS
+fJ
+fJ
+fR
+fJ
+fQ
+fJ
+fJ
+fL
+fJ
+cB
+fP
+fJ
+fJ
+fO
+fO
+fN
+fM
+fL
+fJ
+fK
+fJ
+fJ
+fJ
+fJ
+fJ
+fJ
+fJ
+fJ
+fJ
+fo
+ai
+cZ
+cZ
+ai
+ab
+fI
+ai
+ai
+fH
+ab
+av
+ab
+ai
+ab
+aa
+ai
+ab
+ab
+fG
+dS
+ac
+do
+ai
+aa
+aa
+aa
+aa
+aa
+aa
+fF
+aq
+ad
+fE
+eU
+ab
+fD
+ed
+ey
+ad
+dC
+ex
+ds
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+fC
+fB
+ew
+fA
+ew
+ad
+aa
+"}
+(29,1,1) = {"
+aa
+ab
+gg
+fY
+fY
+gf
+fY
+fY
+ge
+fY
+fY
+fY
+fY
+fZ
+fY
+ch
+gd
+fY
+fY
+gc
+gc
+gb
+ga
+fZ
+fY
+fY
+fY
+fY
+fY
+fY
+fY
+fY
+fY
+fY
+fY
+fo
+ai
+cZ
+cZ
+dX
+ab
+ab
+ai
+ai
+ab
+ab
+ai
+av
+dH
+ab
+dX
+aX
+ab
+ab
+ac
+fX
+ac
+do
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aq
+fW
+fV
+ab
+ab
+eI
+dO
+dO
+dC
+dC
+ex
+eH
+ab
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+ad
+fU
+ew
+ew
+ew
+ad
+aa
+"}
+(30,1,1) = {"
+aa
+ab
+gm
+bK
+bK
+bX
+cA
+bK
+gl
+gl
+gl
+gl
+gl
+gl
+bK
+gk
+ch
+bK
+bK
+ab
+ab
+ab
+cc
+fd
+bK
+gj
+bK
+bK
+bK
+gj
+bK
+bK
+bK
+gj
+cA
+cc
+ai
+cZ
+cZ
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+ai
+ab
+ai
+ab
+ai
+ai
+ab
+ac
+ac
+eB
+ac
+do
+ey
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aq
+dz
+ab
+ab
+gi
+dz
+ad
+dO
+ec
+ed
+ex
+ab
+ab
+ac
+ac
+ac
+ac
+ac
+gh
+eb
+ad
+ew
+ew
+ew
+ew
+ad
+aa
+"}
+(31,1,1) = {"
+aa
+ab
+gw
+gv
+gu
+bX
+bK
+bK
+bK
+bK
+eP
+bK
+eP
+bK
+bK
+bK
+ch
+bK
+bK
+bK
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ak
+ak
+ak
+ab
+ab
+ab
+ab
+ab
+ab
+cQ
+cZ
+cZ
+ai
+ai
+gr
+gt
+gr
+gs
+gr
+gq
+ab
+ai
+ab
+ai
+ai
+ab
+dV
+ac
+dS
+ac
+ab
+ad
+aa
+aa
+aa
+aa
+aa
+aa
+gp
+go
+dz
+ab
+er
+eT
+gn
+ad
+dO
+ey
+ed
+ab
+ab
+ac
+ac
+ac
+ac
+eb
+eb
+ed
+ad
+ew
+ew
+ew
+ew
+fB
+eb
+aa
+"}
+(32,1,1) = {"
+aa
+ab
+bX
+bX
+bX
+bX
+bK
+bK
+gA
+bK
+bK
+bK
+bK
+gA
+eo
+bK
+bX
+bK
+bK
+bK
+ab
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+ab
+gz
+bU
+ai
+ai
+dX
+ai
+ai
+ai
+ai
+ai
+ai
+ab
+ai
+ab
+ai
+ai
+ab
+ek
+ac
+ej
+ac
+do
+ad
+gy
+aa
+aa
+aa
+ab
+aa
+ab
+ab
+dp
+ab
+ab
+dC
+ee
+ec
+ed
+ec
+ab
+ab
+ac
+ac
+ac
+ac
+ad
+ad
+gx
+ew
+ew
+ew
+ew
+ew
+ew
+fB
+eb
+aa
+"}
+(33,1,1) = {"
+aa
+ab
+dZ
+bK
+bK
+ea
+bK
+ev
+bX
+ev
+bK
+bK
+eo
+bX
+eo
+bK
+bK
+bK
+bK
+bK
+ab
+aa
+gK
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+gJ
+ab
+gH
+gI
+gH
+gt
+gG
+gt
+ab
+ab
+ab
+ai
+aP
+ab
+ab
+ac
+dS
+ac
+do
+ai
+ai
+dR
+gF
+ab
+ab
+ab
+ab
+gE
+dz
+gE
+ab
+gD
+gC
+dO
+dO
+ab
+ab
+ac
+ac
+ac
+ac
+eb
+gB
+dC
+ew
+ew
+ew
+ew
+ew
+ew
+ad
+fB
+gh
+aa
+"}
+(34,1,1) = {"
+aa
+ab
+bK
+bK
+bK
+bK
+bK
+bK
+eo
+bK
+bK
+bK
+bK
+ev
+bK
+bK
+bK
+bK
+bK
+bK
+ab
+aa
+ew
+ed
+aa
+aa
+ac
+ac
+ac
+ac
+eb
+ac
+ac
+aa
+aa
+ab
+ab
+ab
+ab
+ai
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+gO
+gO
+aa
+ab
+ab
+gN
+ab
+ab
+ai
+cm
+ab
+ab
+ab
+gM
+gL
+ab
+dz
+dz
+dz
+ab
+dz
+dz
+dC
+ab
+ab
+ac
+ac
+ac
+ac
+eb
+eb
+ec
+ew
+ew
+ew
+ew
+ew
+ew
+ad
+ad
+fC
+eb
+aa
+"}
+(35,1,1) = {"
+aa
+ab
+dZ
+bK
+bK
+ea
+bK
+bK
+bK
+dZ
+ea
+dZ
+bK
+bK
+bK
+dZ
+ea
+dZ
+ea
+dZ
+ab
+aa
+ad
+ew
+ad
+eb
+ac
+ac
+ac
+gh
+eb
+ac
+ac
+aa
+aa
+ab
+gY
+ai
+ai
+cQ
+ai
+gX
+ab
+gW
+gV
+ai
+gU
+ai
+gT
+ab
+ai
+aa
+aa
+aa
+ab
+dz
+ab
+ai
+ai
+ab
+ab
+gS
+gR
+dz
+dz
+gR
+dz
+dz
+dz
+ab
+gQ
+gQ
+ab
+ab
+ac
+ac
+ac
+ac
+ad
+ad
+gP
+ew
+ew
+ew
+ew
+ew
+ew
+ad
+gB
+eb
+fC
+ac
+aa
+"}
+(36,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+ad
+ew
+ed
+eb
+ac
+ac
+eb
+hi
+eb
+ac
+ac
+aa
+ab
+ab
+hh
+ai
+cZ
+cZ
+cZ
+hg
+ab
+hf
+aO
+ai
+gU
+aO
+ai
+ab
+he
+aa
+aa
+aa
+ab
+dq
+ab
+dq
+ab
+ab
+dz
+hd
+ab
+hc
+ab
+ab
+ew
+dz
+hb
+ab
+dz
+dz
+ab
+ac
+ac
+ac
+ac
+ha
+gB
+ec
+ew
+ew
+aq
+ew
+ew
+gZ
+ad
+ad
+eb
+eb
+ac
+ac
+aa
+"}
+(37,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ew
+hp
+eb
+ac
+ac
+hi
+eb
+ac
+ac
+ac
+ac
+ac
+ab
+aa
+aa
+ho
+hn
+hm
+aa
+ab
+gU
+gO
+gU
+gU
+ai
+ai
+ab
+ai
+aa
+aa
+aa
+ar
+ai
+hl
+ai
+ab
+hk
+dz
+dz
+hc
+ew
+ew
+hc
+ew
+ew
+dz
+hj
+dz
+dz
+ab
+ac
+ac
+ac
+ad
+ad
+gx
+ew
+ew
+ew
+aq
+ew
+fB
+fB
+fB
+fB
+fC
+ac
+ac
+ac
+aa
+"}
+(38,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ew
+hw
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+ab
+hv
+aa
+aa
+ab
+hu
+XN
+ai
+aO
+ai
+ht
+ai
+ai
+ai
+aa
+ar
+aq
+ai
+ai
+ai
+ab
+dI
+gR
+gR
+ab
+hs
+hr
+ab
+er
+ew
+gE
+ab
+dz
+hq
+ab
+ac
+ac
+ac
+ad
+ed
+ew
+ew
+ew
+ew
+ew
+ew
+ad
+ad
+ad
+gh
+ac
+ac
+ac
+ac
+aa
+"}
+(39,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ew
+hw
+hw
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+aa
+aa
+aa
+ab
+hC
+ai
+ai
+ai
+ai
+ai
+hB
+ai
+ai
+ab
+hA
+ai
+ai
+ai
+gT
+ab
+hz
+dz
+dz
+hc
+FD
+ew
+hc
+ew
+ew
+hq
+hj
+dz
+dz
+ab
+ac
+ac
+ac
+fB
+fB
+ew
+ew
+ew
+ew
+ew
+ad
+hy
+hx
+ad
+eb
+ac
+ac
+ac
+ac
+aa
+"}
+(40,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ew
+ew
+ew
+ew
+hw
+hI
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+aa
+aa
+ab
+gU
+gO
+gU
+gU
+hH
+ai
+ai
+hG
+ab
+ab
+ab
+hF
+hF
+hF
+ab
+ab
+ab
+dz
+hd
+ab
+hc
+ab
+ab
+hE
+hD
+hD
+ab
+dz
+dz
+ab
+ac
+ac
+ac
+ad
+ec
+ew
+ew
+ad
+ew
+gZ
+ad
+ad
+ad
+ad
+eb
+ac
+ac
+ac
+ac
+aa
+"}
+(41,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ew
+ew
+ew
+ew
+ew
+hw
+ed
+hw
+hw
+hw
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ak
+aa
+ab
+hN
+ai
+aO
+gU
+ai
+ai
+ai
+dF
+dF
+dz
+dz
+dz
+dz
+dz
+dz
+dz
+ab
+ab
+hz
+gR
+dz
+dz
+gR
+hM
+hL
+hK
+ab
+dz
+ab
+ab
+ac
+ac
+ac
+ad
+hJ
+ew
+ew
+ew
+ew
+ed
+ad
+hy
+hx
+ha
+eb
+ac
+ac
+ac
+ac
+aa
+"}
+(42,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ad
+ad
+ad
+ew
+ew
+ew
+ec
+ad
+hJ
+ad
+ad
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ak
+ab
+hX
+cQ
+hH
+gU
+ai
+gT
+dF
+dF
+hU
+dz
+hV
+dz
+dz
+dz
+hV
+dz
+hU
+ab
+ab
+ab
+hT
+hS
+ab
+hR
+hQ
+hP
+ab
+ab
+ab
+ac
+ac
+ac
+ac
+eb
+hO
+ew
+ad
+ew
+ew
+ad
+fB
+ad
+ad
+ec
+eb
+ac
+ac
+ac
+ac
+aa
+"}
+(43,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+hp
+hp
+hp
+ad
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ha
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ak
+ak
+ak
+ab
+ab
+ak
+ak
+cG
+ab
+ab
+eb
+ia
+ib
+ib
+ib
+ia
+eb
+ak
+ab
+cG
+ab
+ak
+ab
+ab
+ab
+ak
+ak
+ab
+ac
+ac
+ac
+ac
+ac
+fB
+fB
+fB
+ew
+ew
+ew
+hZ
+ed
+fB
+fB
+fB
+hY
+fC
+ac
+ac
+ac
+ac
+aa
+"}
+(44,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+hp
+hp
+hp
+ad
+ad
+ad
+ew
+ew
+ew
+ew
+ew
+ad
+ad
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+es
+dz
+id
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+gB
+ad
+ew
+ew
+ew
+ic
+ad
+gB
+ad
+gB
+ec
+eb
+ac
+ac
+ac
+ac
+aa
+"}
+(45,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+hp
+hp
+hp
+hp
+fB
+fB
+fB
+ew
+ew
+ew
+ew
+ew
+gx
+ad
+eb
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+es
+dz
+id
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+ad
+ha
+ad
+ew
+ew
+ew
+hZ
+ad
+ad
+ad
+ad
+ew
+eb
+ac
+ac
+ac
+ac
+aa
+"}
+(46,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+hp
+hp
+hp
+hp
+ad
+ad
+hI
+ec
+ew
+ew
+ew
+ew
+ew
+ha
+ec
+ad
+ad
+ad
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+es
+dz
+id
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+fh
+ad
+hJ
+ec
+ew
+ew
+ew
+ic
+ad
+ad
+ha
+ew
+eb
+eb
+ac
+ac
+ac
+ac
+aa
+"}
+(47,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+eb
+hp
+hp
+hI
+ii
+ih
+ad
+ad
+ew
+ew
+ew
+ew
+ew
+ew
+ed
+gx
+gB
+ad
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+es
+dz
+id
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+ad
+ad
+dC
+ad
+ad
+ig
+ew
+if
+hZ
+ad
+ie
+ad
+ew
+gh
+eb
+ac
+ac
+ac
+ac
+aa
+"}
+(48,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+eb
+eb
+ad
+ad
+ad
+gP
+ec
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+in
+ad
+eb
+eb
+eb
+eb
+eb
+fC
+fC
+fC
+fC
+fC
+eb
+eb
+il
+im
+im
+im
+il
+eb
+eb
+eb
+eb
+eb
+eb
+eb
+eb
+eb
+eb
+eb
+eb
+eb
+eb
+ad
+dC
+gB
+ec
+ad
+ad
+ad
+ew
+ik
+ij
+ad
+ad
+ec
+ew
+eb
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(49,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+eb
+eb
+eb
+ad
+ad
+hO
+ad
+fB
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ec
+fh
+ed
+ad
+ad
+ha
+fB
+ir
+is
+ir
+iq
+ad
+ad
+ew
+ew
+ew
+ew
+ew
+ad
+ad
+ha
+ad
+hZ
+hZ
+hZ
+hZ
+hZ
+hZ
+hZ
+ip
+ad
+ad
+gB
+ad
+ha
+ad
+ad
+gx
+ew
+ew
+ic
+io
+fB
+fB
+eb
+fC
+fC
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(50,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+eb
+eb
+eb
+ad
+ad
+ih
+ec
+fB
+ig
+ad
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+gx
+hJ
+ec
+ad
+ad
+iC
+iB
+iA
+fB
+ad
+ad
+ew
+ew
+ew
+ew
+ew
+ad
+ad
+ad
+ad
+hZ
+iz
+iy
+ix
+iw
+iv
+ad
+iu
+ij
+ad
+ha
+ec
+it
+ad
+dC
+ew
+ew
+ew
+ad
+ad
+aq
+ec
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(51,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+eb
+ec
+ec
+iK
+ad
+fB
+ad
+ec
+ad
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+dC
+ad
+ad
+iq
+iJ
+ai
+iI
+fB
+ad
+ec
+ew
+ew
+ew
+ew
+ew
+ha
+ad
+dC
+ad
+hZ
+iH
+iG
+hZ
+iy
+iy
+iF
+iE
+hZ
+ip
+dC
+iD
+ec
+ad
+ew
+ew
+ew
+ew
+fh
+ad
+ad
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(52,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+eb
+eb
+eb
+eb
+ad
+fB
+iT
+iT
+iS
+iS
+iS
+eb
+ew
+ew
+ew
+ew
+ew
+ad
+ec
+fB
+iC
+iR
+iQ
+ec
+ad
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ec
+ad
+ec
+io
+iP
+iO
+hZ
+iN
+iM
+iy
+iL
+hZ
+ad
+ad
+ad
+ad
+ew
+ew
+ew
+ad
+hJ
+ad
+eb
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(53,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+iT
+iT
+iT
+iT
+iT
+iT
+iS
+iS
+eb
+ew
+ew
+ew
+ew
+ew
+gx
+fB
+ir
+iR
+iV
+ec
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ad
+ad
+io
+io
+hZ
+hZ
+iU
+hZ
+hZ
+io
+hZ
+ad
+gx
+ew
+ew
+ew
+ew
+ad
+ad
+ad
+gh
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(54,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+iT
+jd
+jd
+jd
+jd
+iT
+iT
+eb
+eb
+eb
+eb
+ad
+ew
+ew
+ew
+hY
+ad
+jc
+ew
+fU
+ew
+jb
+iZ
+ja
+ai
+iZ
+iY
+iX
+ew
+gx
+aq
+ad
+iW
+iW
+ew
+ew
+ew
+dC
+iW
+ad
+ad
+ew
+ew
+ew
+ew
+ew
+ew
+ec
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(55,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+iT
+iT
+jd
+jd
+jd
+iT
+ac
+ac
+eb
+eb
+eb
+eb
+ew
+ec
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+jh
+jg
+ai
+ai
+ai
+jf
+je
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(56,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+iT
+iT
+iT
+iT
+iT
+ac
+ac
+ac
+eb
+ha
+ec
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ai
+ai
+ai
+je
+ai
+ai
+ai
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+aq
+ew
+ew
+ew
+ew
+ew
+ad
+ad
+ew
+aq
+ew
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(57,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+hJ
+eb
+eb
+eb
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ai
+fE
+je
+jj
+je
+ji
+ai
+ew
+ew
+aq
+ad
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ad
+aq
+ew
+ew
+ew
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(58,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+hi
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+eb
+ew
+ew
+ew
+ew
+ew
+ew
+ai
+ai
+ai
+je
+ai
+ai
+ai
+ew
+ew
+ew
+ad
+ew
+ew
+ew
+ew
+ew
+hZ
+jl
+hZ
+jk
+ew
+ec
+ad
+ew
+ew
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(59,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+eb
+eb
+eb
+ew
+ew
+jh
+jg
+ai
+ai
+ai
+jf
+je
+ew
+ew
+ew
+ew
+ew
+ad
+ec
+ad
+ad
+jo
+jo
+jn
+ad
+ad
+in
+ad
+ew
+gP
+ad
+jm
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(60,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+jv
+ew
+ju
+jr
+jt
+ai
+js
+jr
+ew
+ad
+gZ
+hZ
+ad
+ad
+jq
+aq
+ad
+ad
+jo
+ad
+ad
+jp
+ad
+ad
+ad
+dC
+ad
+ec
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(61,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+eb
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+ew
+eb
+ec
+hZ
+ad
+ad
+ad
+ad
+ad
+ad
+hZ
+jx
+jw
+hZ
+ip
+ec
+ad
+ad
+ec
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(62,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+eb
+ak
+ak
+jA
+jz
+eb
+eb
+ew
+ew
+ew
+eb
+eb
+eb
+eb
+ew
+ew
+ed
+ad
+hZ
+ad
+ad
+ad
+eb
+eb
+ad
+hZ
+hZ
+hZ
+hZ
+ad
+ad
+jy
+ad
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(63,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+eb
+eb
+ak
+jH
+dz
+dz
+ak
+eb
+eb
+eb
+eb
+eb
+ac
+ac
+eb
+eb
+eb
+eb
+ad
+hZ
+eb
+ad
+ad
+ad
+ad
+ew
+jG
+jF
+jE
+hZ
+jD
+jC
+jB
+ad
+aq
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(64,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+eb
+eb
+ak
+jQ
+jP
+dz
+jO
+eb
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+ec
+hZ
+eb
+eb
+eb
+jN
+ad
+jM
+jL
+jK
+jJ
+hZ
+jI
+ad
+ad
+aq
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+gh
+eb
+eb
+ac
+ac
+ac
+ac
+aa
+"}
+(65,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+eb
+eb
+eb
+jT
+jS
+jR
+ak
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+ad
+hZ
+hZ
+ic
+hZ
+hZ
+ic
+hZ
+hZ
+ic
+hZ
+hZ
+ad
+ad
+ha
+ad
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+hi
+eb
+ac
+ac
+ac
+aa
+"}
+(66,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ak
+ak
+ak
+ak
+ak
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+ad
+aq
+eb
+ad
+ad
+ad
+ec
+ad
+ad
+ad
+eb
+eb
+eb
+ad
+aq
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+ac
+ac
+ac
+aa
+"}
+(67,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+eb
+ac
+ac
+ac
+ac
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+ac
+ac
+ac
+eb
+eb
+ad
+ec
+eb
+eb
+eb
+ac
+eb
+eb
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+ac
+ac
+ac
+ac
+aa
+"}
+(68,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+eb
+eb
+eb
+eb
+eb
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+ac
+aa
+"}
+(69,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

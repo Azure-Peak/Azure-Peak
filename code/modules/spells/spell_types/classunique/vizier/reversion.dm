@@ -37,8 +37,6 @@
 
 	spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z
 
-	cost = 3
-
 /datum/action/cooldown/spell/vizier/reversion/cast(atom/cast_on)
 	. = ..()
 	var/mob/living/carbon/target = cast_on
