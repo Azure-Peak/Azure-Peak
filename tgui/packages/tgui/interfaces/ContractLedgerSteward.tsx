@@ -373,8 +373,8 @@ const ComposeView = () => {
           disabled={pledgeShortfall <= 0}
           onChange={setCrownTopup}
         >
-          Cover the {coin(pledgeShortfall)} shortfall from the Treasury (
-          {coin(data.crown_purse_balance)})
+          Cover the {pledgeShortfall > 0 ? `${coin(pledgeShortfall)} ` : ''}
+          shortfall from the Treasury ({coin(data.crown_purse_balance)})
         </CheckLine>
       </FormRow>
 
