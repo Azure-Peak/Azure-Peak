@@ -8,6 +8,12 @@
 	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
 	RegisterSignal(boss, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_boss_attacked))
 	RegisterSignal(boss, COMSIG_LIVING_HEALTH_UPDATE, PROC_REF(on_boss_health_update))
+	RegisterSignal(boss, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(on_boss_pre_move))
+
+/datum/dungeon/proc/on_boss_pre_move(mob/living/source, atom/newloc)
+	SIGNAL_HANDLER
+	if(is_type_in_list(get_area(source), area_types) && !is_type_in_list(get_area(newloc), area_types))
+		return COMPONENT_MOVABLE_BLOCK_PRE_MOVE
 
 /datum/dungeon/proc/hold_boss()
 	var/mob/living/boss = boss_ref?.resolve()

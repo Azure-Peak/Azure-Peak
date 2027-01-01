@@ -71,6 +71,8 @@
 /datum/dungeon/proc/get_exit_turf()
 	if(exit_turf)
 		return exit_turf
+	if(state != DUNGEON_STATE_CLEARED)
+		return portal.get_front_turf()
 	var/list/spots = list()
 	for(var/obj/effect/landmark/forlorne/spot as anything in GLOB.forlorne_landmarks)
 		var/area/spot_area = get_area(spot)
@@ -84,11 +86,8 @@
 		return "I cannot leave [name]."
 	return null
 
-/datum/dungeon/proc/get_return_turf()
-	return state == DUNGEON_STATE_CLEARED ? get_exit_turf() : portal.get_front_turf()
-
 /datum/dungeon/proc/open_return()
-	send_return_area(get_return_turf())
+	send_return_area(get_exit_turf())
 
 /datum/dungeon/proc/send_return_area(turf/destination)
 	var/list/untouched = get_untouched_objects()

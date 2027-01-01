@@ -93,7 +93,7 @@
 		. += span_info("The return portal takes [DisplayTimeText(DUNGEON_RETURN_TIME)] to activate.")
 		. += span_info("Clearing a ruin will lower the threat in the region it is in.")
 		. += span_info("Once a ruin is cleared, or everyone inside is wiped out, nobody can enter for [DisplayTimeText(dungeon.reoccupy_delay)] while it stabilizes.")
-		. += span_info("After clearing a ruin, or being wiped out, everyone within will be tossed outside into a random Forlorne spot with the spoils on their body.")
+		. += span_info("After clearing a ruin, everyone within will be tossed outside into a random Forlorne spot with the spoils on their body. If you are wiped out or run out of time, you will be tossed to the entrance instead.")
 		. += span_info("Anything you brought in and left behind will be tossed out with you.")
 		. += span_info("Only people inside the ruin when it is cleared will count as having cleared the ruin, and may not re-enter the ruin for the rest of the round.")
 
@@ -170,7 +170,7 @@
 /obj/structure/fluff/traveltile/dungeon/pocket_exit/return_connected_turfs()
 	if(!dungeon?.portal)
 		return ..()
-	return list(dungeon.get_return_turf())
+	return list(dungeon.get_exit_turf())
 
 /obj/structure/fluff/traveltile/dungeon/pocket_exit/get_mechanics_examine(mob/user)
 	. = ..()
