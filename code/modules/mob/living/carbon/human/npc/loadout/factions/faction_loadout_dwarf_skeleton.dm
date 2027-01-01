@@ -22,6 +22,7 @@
 
 /datum/npc_archetype/dwarfskeleton/knight
 	name = "Dwarf Skeleton Knight"
+	name_culture = /datum/name_culture/dwarven
 	threat_point = THREAT_ELITE
 	statpack = /datum/npc_statpack/heavy/t4
 	melee = SKILL_LEVEL_EXPERT
@@ -34,6 +35,7 @@
 
 /datum/npc_archetype/dwarfskeleton/smith
 	name = "Giant Skeleton Smith"
+	name_culture = /datum/name_culture/dwarven
 	job = "Giant Skeleton Smith"
 	threat_point = THREAT_ELITE
 	statpack = /datum/npc_statpack/heavy/t4

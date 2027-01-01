@@ -440,6 +440,17 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 	else
 		gender = new_gender
 
+/mob/living/carbon/human/proc/apply_culture_name()
+	var/datum/npc_archetype/archetype = get_npc_part(npc_archetype)
+	var/datum/name_culture/culture = get_npc_part(archetype?.name_culture)
+	var/name_file = culture?.roll_name_file(gender)
+	if(!name_file)
+		return
+	var/list/titles = get_boss_class_titles(type, gender)
+	var/template = length(titles) ? pick(titles) : "%N"
+	real_name = replacetext(template, "%N", pick(world.file2list(name_file)))
+	name = real_name
+
 /mob/living/carbon/human/proc/apply_npc_archetype()
 	var/datum/npc_archetype/archetype = get_npc_part(npc_archetype)
 	if(!archetype)

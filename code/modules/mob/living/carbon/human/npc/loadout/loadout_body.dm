@@ -102,10 +102,7 @@
 /datum/npc_body/proc/apply_name(mob/living/carbon/human/H, datum/name_culture/culture)
 	if(!H)
 		return
-	var/name_file = culture?.roll_poser_file(H.gender)
-	if(!name_file)
-		culture = culture?.resolve_mix()
-		name_file = culture?.get_name_file(H.gender)
+	var/name_file = culture?.roll_name_file(H.gender)
 	if(!name_file)
 		name_file = (H.gender == FEMALE) ? female_name_file : male_name_file
 	if(!name_file)

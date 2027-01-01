@@ -46,6 +46,7 @@
 		QDEL_NULL(cf)
 	mob_biotypes = MOB_UNDEAD
 	real_name = "Dwarven Skeleton"
+	apply_culture_name()
 	grant_language(/datum/language/undead)
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -79,7 +80,5 @@
 
 /mob/living/carbon/human/species/dwarfskeleton/smith/after_creation()
 	..()
-	real_name = "Giant Skeleton Smith"
-	name = real_name
 	REMOVE_TRAIT(src, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC)
 	REMOVE_TRAIT(src, TRAIT_EASYDISMEMBER, TRAIT_GENERIC)
