@@ -17,7 +17,8 @@
 	tutorial = "Servitude unto death, was your motto; O' how long it has been since you've died, how sweet the taste of blood; yet you still serve your master's tireless chores. Tend the mansion, heed your lord's command, assist with construction, their will be done."
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/other/vampservant
-	traits_applied = list(TRAIT_CICERONE, TRAIT_SEEDKNOW, TRAIT_SEWING_EXPERT, TRAIT_HOMESTEAD_EXPERT, TRAIT_KEENEARS, TRAIT_UNCONVERTIBLE) //Very good utility, leaning towards RP gimmics.
+	traits_applied = list(TRAIT_CICERONE, TRAIT_SEEDKNOW, TRAIT_SEWING_EXPERT, TRAIT_HOMESTEAD_EXPERT, TRAIT_UNCONVERTIBLE) //Very good utility, leaning towards RP gimmics.
+	subclass_virtues = list(/datum/virtue/utility/keenears)
 	category_tags = list(CTAG_VAMPSERVANT)
 	subclass_stats = list(
 		STATKEY_SPD = 2,
