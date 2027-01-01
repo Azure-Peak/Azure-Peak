@@ -1,0 +1,6 @@
+author: "Quinalion"
+delete-after: True
+changes:
+  - rscadd: "Added a Custom Voicepack option that lets you mix voice lines from different voicepacks."
+  - rscadd: "Masculine Jesters now use the Jester voicepack by default."
+  - qol: "Voice previews in character setup no longer play over each other."
