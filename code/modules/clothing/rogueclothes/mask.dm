@@ -6,6 +6,7 @@
 	else
 		alternate_worn_layer = BACK_LAYER //Above Hair Layer
 	user.update_inv_wear_mask()
+	user.update_inv_head()
 
 /obj/item/clothing/mask/rogue
 	name = ""
@@ -20,10 +21,13 @@
 /obj/item/clothing/mask/rogue/attack_right(mob/user)
 	. = ..()
 
-	if(!adjustable && initial(flags_inv) & HIDEFACE)
-		flags_inv ^= HIDEFACE
-		to_chat(user, span_notice("I adjust mask to [flags_inv & HIDEFACE ? "conceal" : "reveal"] identity."))
-		user.update_inv_wear_mask()
+	if(!adjustable)
+		if(initial(flags_inv) & HIDEFACE)
+			flags_inv ^= HIDEFACE
+			to_chat(user, span_notice("I adjust mask to [flags_inv & HIDEFACE ? "conceal" : "reveal"] identity."))
+			user.update_inv_wear_mask()
+		else
+			return
 
 /obj/item/clothing/mask/rogue/AltRightClick(mob/user)
 	. = ..()
@@ -500,6 +504,8 @@
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
 	armor = null
 	adjustable = FALSE
+	flags_inv = null
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
 	body_parts_covered = null
 	smeltresult = /obj/item/ingot/gold
 	sellprice = 65
@@ -511,6 +517,8 @@
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
 	armor = null
 	adjustable = FALSE
+	flags_inv = null
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
 	body_parts_covered = null
 	smeltresult = /obj/item/ingot/silver
 	sellprice = 50
@@ -524,7 +532,7 @@
 	desc = "A veil made out of golden chains."
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
 	armor = null
-	max_integrity = ARMOR_INT_SIDE_GOLD
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
 	body_parts_covered = FACE
 	smeltresult = /obj/item/ingot/gold
 	sellprice = 65
@@ -535,7 +543,7 @@
 	desc = "A veil made out of silver chains."
 	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
 	armor = null
-	max_integrity = ARMOR_INT_SIDE_GOLD
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
 	body_parts_covered = FACE
 	smeltresult = /obj/item/ingot/silver
 	sellprice = 50
