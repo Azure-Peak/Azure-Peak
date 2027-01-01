@@ -51,6 +51,7 @@
 	ambushable = FALSE
 	d_intent = INTENT_DODGE
 	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_DRUZHINA
 	npc_archetype = /datum/npc_archetype/infamous/steppesman/druzhina
 
 /mob/living/carbon/human/species/human/northern/steppesman_druzhina/after_creation()

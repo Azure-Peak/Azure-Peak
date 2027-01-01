@@ -96,6 +96,7 @@
 	ambushable = FALSE
 	d_intent = INTENT_DODGE
 	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_POACHER
 	npc_archetype = /datum/npc_archetype/infamous/wretch/poacher
 
 /mob/living/carbon/human/species/human/northern/wretch_poacher/after_creation()
