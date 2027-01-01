@@ -23,6 +23,7 @@ const PARCHMENT_VARIANTS: Record<string, (cfg: any) => string> = {
     const skin = cfg?.window?.parchment_skin;
     if (skin === 'leatherbound') return 'parchment-leatherbound';
     if (skin === 'classic_black') return 'parchment-classic-black';
+    if (skin === 'azurite') return 'parchment-azurite';
     if (skin === 'vellum') return 'parchment-vellum';
     return 'parchment';
   },

@@ -16,6 +16,7 @@ GLOBAL_LIST_INIT(parchment_skins, list(
 	"parchment" = "Parchment",
 	"leatherbound" = "Leatherbound",
 	"classic_black" = "Charcoal",
+	"azurite" = "Azurite",
 ))
 
 GLOBAL_LIST_INIT(menu_sound_sets, list(

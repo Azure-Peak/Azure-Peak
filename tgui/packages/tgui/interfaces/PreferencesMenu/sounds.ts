@@ -32,6 +32,7 @@ const SKIN_TO_SET: Record<string, string> = {
   leatherbound: 'leather',
   parchment: 'book',
   vellum: 'paper',
+  azurite: 'stone',
 };
 
 const CUE_GAIN: Record<Cue, number> = {

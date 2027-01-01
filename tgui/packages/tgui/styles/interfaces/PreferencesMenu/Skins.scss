@@ -7,6 +7,7 @@
   --pm-archer: url('~tgui/assets/parchment/art_archer.png');
   --pm-cockatrice: url('~tgui/assets/parchment/art_cockatrice.png');
   --pm-unicorn: url('~tgui/assets/parchment/art_unicorn.png');
+  --pm-figure: var(--color-label);
   --pm-frame: var(--pm-gilt);
   --pm-sprite-light: 1.5;
   --pm-gilt-light: #f6e3a6;
@@ -52,7 +53,8 @@
 .theme-parchment:root,
 .theme-parchment-vellum:root,
 .theme-parchment-leatherbound:root,
-.theme-parchment-classic-black:root {
+.theme-parchment-classic-black:root,
+.theme-parchment-azurite:root {
   --pm-sheet: var(--p-bg);
   --pm-sheet-stripe: rgba(110, 70, 20, 0.13);
   --pm-tab: var(--p-ink-soft);
@@ -171,6 +173,29 @@
   --pm-sheet: #0f0909;
   --pm-sheet-stripe: rgba(255, 190, 190, 0.075);
   --pm-engraved: 0 0 2px #000, 0 0 3px #000, 0 1px 3px #000;
+}
+
+.theme-parchment-azurite:root {
+  --pm-marginalia: url('~tgui/assets/parchment/art_kraken.png');
+  --pm-dragons: url('~tgui/assets/parchment/art_serpent.png');
+  --pm-archer: url('~tgui/assets/parchment/art_roundel.png');
+  --pm-cockatrice: url('~tgui/assets/parchment/art_octopus.png');
+  --pm-unicorn: url('~tgui/assets/parchment/art_seahorse.png');
+  --pm-figure: #d6b060;
+  --pm-row-text: #d6cdb5;
+  --pm-link: #e6b062;
+  --pm-link-hover: #f7e6bd;
+  --pm-warning: #ebb658;
+  --pm-panel: #0d1626;
+  --pm-page: #16243f;
+  --pm-face-top: #243a61;
+  --pm-face-bottom: #1a2b4a;
+  --pm-pressed: #2f4b7e;
+  --pm-edge: #060b15;
+  --pm-groove-dark: rgba(0, 0, 0, 0.6);
+  --pm-groove-light: rgba(170, 200, 245, 0.24);
+  --pm-stripe: rgba(150, 185, 240, 0.055);
+  --pm-sheet-stripe: rgba(150, 190, 255, 0.075);
 }
 
 .theme-parchment-classic-black .Window {

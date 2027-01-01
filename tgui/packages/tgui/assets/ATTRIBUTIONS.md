@@ -31,6 +31,16 @@ Paul Lacroix, "Manners, Customs, and Dress During the Middle Ages, and During th
 - parchment/art_dice_maker.png: https://www.gutenberg.org/cache/epub/10940/images/fig225.png
 - parchment/art_ploughmen.png: https://www.gutenberg.org/cache/epub/10940/images/fig018.png
 
+Henry Lee, "Sea Monsters Unmasked, and Sea Fables Explained" (William Clowes and Sons, 1883).
+- parchment/art_kraken.png: https://www.gutenberg.org/cache/epub/36677/images/fig_007.jpg
+- parchment/art_octopus.png: https://www.gutenberg.org/cache/epub/36677/images/fig02_020.jpg
+- parchment/art_roundel.png: https://www.gutenberg.org/cache/epub/36677/images/fig02_019.jpg
+- parchment/art_physeter.png: https://www.gutenberg.org/cache/epub/36677/images/fig02_024.jpg
+
+John Ashton, "Curious Creatures in Zoology" (John C. Nimmo, 1890).
+- parchment/art_serpent.png: https://www.gutenberg.org/cache/epub/42508/images/i_272.jpg
+- parchment/art_seahorse.png: https://www.gutenberg.org/cache/epub/42508/images/i_234.jpg
+
 J. Romilly Allen, "Celtic Art in Pagan and Christian Times" (Methuen & Co., 1904).
 - parchment/art_knotwork_frame.png: https://www.gutenberg.org/cache/epub/76733/images/image264c.jpg, https://www.gutenberg.org/cache/epub/76733/images/image274b.jpg
 

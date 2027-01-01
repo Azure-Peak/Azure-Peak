@@ -83,7 +83,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    min-width: 116px;
+    min-width: 138px;
     color: var(--color-label);
 
     &__Swatch {
@@ -111,6 +111,10 @@
 
       &--classic_black {
         background: #1a0b0b;
+      }
+
+      &--azurite {
+        background: #2f4b7e;
       }
 
       &:hover,
