@@ -70,7 +70,7 @@
 	athletics = SKILL_LEVEL_EXPERT
 	survival = SKILL_LEVEL_JOURNEYMAN
 	ai_controller = /datum/ai_controller/human_npc/melee/abilities
-	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT, TRAIT_CIVILIZEDBARBARIAN, TRAIT_WEAPONLESS)
+	traits = list(TRAIT_BADTRAINER, TRAIT_DODGEEXPERT, TRAIT_CIVILIZEDBARBARIAN, TRAIT_NPC_PREFERS_UNARMED)
 	skills = list(
 		/datum/skill/combat/unarmed = SKILL_LEVEL_EXPERT,
 		/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
@@ -319,13 +319,60 @@
 	voice = /datum/npc_voice/bandit/duelist
 	voicepacks = list(list(/datum/voicepack/male/evil, /datum/voicepack/female/haughty))
 
+/datum/npc_body/northern_commoner/outlaw/duelist/naledi
+	voice = /datum/npc_voice/bandit/duelist/naledi
+	languages = list(/datum/language/celestial)
+	species_pool = NPC_NALEDI_SPECIES
+	excluded_species = list(/datum/species/demihuman)
+
+/datum/npc_body/northern_commoner/outlaw/pugilist/naledi
+	voice = /datum/npc_voice/bandit/naledi
+	languages = list(/datum/language/celestial)
+	species_pool = NPC_NALEDI_SPECIES
+	excluded_species = list(/datum/species/demihuman)
+
+/datum/npc_body/northern_commoner/outlaw/duelist/ranesheni
+	voice = /datum/npc_voice/bandit/duelist/ranesheni
+	languages = list(/datum/language/raneshi)
+	species_pool = NPC_RANESHENI_SPECIES
+
+/datum/npc_body/northern_commoner/outlaw/battlemaster/ranesheni
+	voice = /datum/npc_voice/bandit/ranesheni
+	languages = list(/datum/language/raneshi)
+	species_pool = NPC_RANESHENI_SPECIES
+
+/datum/npc_body/northern_commoner/outlaw/duelist/etruscan
+	voice = /datum/npc_voice/bandit/duelist/etruscan
+	languages = list(/datum/language/etruscan)
+
+/datum/npc_body/northern_commoner/outlaw/duelist/otavan
+	voice = /datum/npc_voice/bandit/duelist/otavan
+	languages = list(/datum/language/otavan)
+	excluded_species = list(RACES_SMALL /datum/species/goblinp)
+
+/datum/npc_body/northern_commoner/outlaw/duelist/aavnic
+	voice = /datum/npc_voice/bandit/duelist/aavnic
+	languages = list(/datum/language/aavnic)
+
 /datum/npc_body/northern_commoner/outlaw/ranger
 	voice = /datum/npc_voice/bandit/ranger
 	voicepacks = list(list(/datum/voicepack/male/evil, /datum/voicepack/female/haughty))
 
+/datum/npc_body/northern_commoner/outlaw/ranger/etruscan
+	voice = /datum/npc_voice/bandit/ranger/etruscan
+	languages = list(/datum/language/etruscan)
+
+/datum/npc_body/northern_commoner/outlaw/ranger/aavnic
+	voice = /datum/npc_voice/bandit/ranger/aavnic
+	languages = list(/datum/language/aavnic)
+
 /datum/npc_body/northern_commoner/outlaw/tank
 	voice = /datum/npc_voice/bandit/tank
 	voicepacks = list(list(/datum/voicepack/male/knight, /datum/voicepack/female/warrior))
+
+/datum/npc_body/northern_commoner/outlaw/tank/kazengunese
+	voice = /datum/npc_voice/bandit/tank/kazengunese
+	languages = list(/datum/language/kazengunese)
 
 /datum/npc_body/northern_commoner/outlaw/pugilist
 	voice = /datum/npc_voice/bandit
@@ -334,6 +381,14 @@
 /datum/npc_body/northern_commoner/outlaw/battlemaster
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
+
+/datum/npc_body/northern_commoner/outlaw/battlemaster/aavnic
+	voice = /datum/npc_voice/bandit/aavnic
+	languages = list(/datum/language/aavnic)
+
+/datum/npc_body/northern_commoner/outlaw/battlemaster/grenzelhoftian
+	voice = /datum/npc_voice/bandit/grenzelhoftian
+	languages = list(/datum/language/grenzelhoftian)
 
 /datum/npc_body/northern_commoner/outlaw/thespian
 	voice = /datum/npc_voice/bandit
@@ -374,10 +429,7 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/studded/cuirbouilli
 	shirt = /obj/item/clothing/suit/roguetown/shirt/robe/monk
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/cloth/monk
-	gloves = list(
-		/obj/item/clothing/gloves/roguetown/bandages/weighted,
-		/obj/item/clothing/gloves/roguetown/knuckles,
-	)
+	gloves = /obj/item/clothing/gloves/roguetown/bandages/weighted
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	shoes = /obj/item/clothing/shoes/roguetown/footwraps/padded
 	belt = /obj/item/storage/belt/rogue/leather/rope/upgraded
@@ -468,8 +520,8 @@
 	abstract_type = /datum/npc_loadout/armor/thespian
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/bronze
 	beltl = /obj/item/net
-	beltr = /obj/item/flashlight/flare/torch/lantern/prelit
-	backr = /obj/item/quiver/javelin/bronze
+	beltr = /obj/item/quiver/javelin/bronze
+	backpack_contents = list(/obj/item/flashlight/flare/torch/lantern)
 
 /datum/npc_loadout/armor/thespian/thespian
 	head = /obj/item/clothing/head/roguetown/headband/red

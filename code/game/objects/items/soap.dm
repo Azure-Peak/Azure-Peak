@@ -14,6 +14,9 @@
 	grind_results = list(/datum/reagent/lye = 10)
 	dropshrink = 0.7
 	var/cleanspeed = 2 SECONDS //as fast as 5 arcyne Prestidigitation
+	var/bathe_time = 5 SECONDS
+	var/clean_strength = CLEAN_MEDIUM
+	var/infinite = FALSE
 	var/uses = 100
 	var/slipperiness = 10
 	var/datum/pollutant/fragrance/fragrance_type
@@ -44,6 +47,8 @@
 	. += span_notice("[msg]")
 
 /obj/item/soap/proc/decreaseUses(mob/user)
+	if(infinite)
+		return
 	uses--
 	if(uses <= 0)
 		to_chat(user, span_warning("\The [src] crumbles into tiny bits!"))
@@ -110,12 +115,12 @@
 		if(wash_effect && ishuman(target))
 			var/mob/living/carbon/human/H = target
 			H.apply_status_effect(wash_effect)
-		wash_atom(target,CLEAN_MEDIUM)
+		wash_atom(target, clean_strength)
 		to_chat(user, span_notice("I clean \the [target]."))
 		for(var/obj/effect/decal/cleanable/C in target)
 			qdel(C)
 		target.remove_atom_colour(WASHABLE_COLOUR_PRIORITY)
-		SEND_SIGNAL(target, COMSIG_COMPONENT_CLEAN_ACT, CLEAN_MEDIUM)
+		SEND_SIGNAL(target, COMSIG_COMPONENT_CLEAN_ACT, clean_strength)
 		. = TRUE
 	if(.)
 		decreaseUses(user)
@@ -125,10 +130,10 @@
 		span_info("\The [user] begins washing \the [target] with [name]."),
 		span_notice("I begin washing \the [target] with [name].")
 	)
-	if(!do_after(user, 5 SECONDS))
+	if(!do_after(user, bathe_time))
 		return FALSE
 	. = TRUE
-	wash_atom(target,CLEAN_MEDIUM)
+	wash_atom(target, clean_strength)
 	if(wash_effect)
 		target.apply_status_effect(wash_effect)
 	if(HAS_TRAIT(user, TRAIT_GOODLOVER))

@@ -9,7 +9,8 @@
 	category_tags = list(CTAG_TRADER, CTAG_COURTAGENT, CTAG_LICKER_WRETCH)
 	class_select_category = CLASS_CAT_TRADER
 
-	traits_applied = list(TRAIT_HOMESTEAD_EXPERT, TRAIT_KEENEARS)
+	traits_applied = list(TRAIT_HOMESTEAD_EXPERT)
+	subclass_virtues = list(/datum/virtue/utility/keenears)
 	subclass_stats = list(
 		STATKEY_INT = 2,
 		STATKEY_SPD = 2

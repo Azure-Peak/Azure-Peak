@@ -1,13 +1,6 @@
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
-import {
-  Box,
-  DmIcon,
-  Icon,
-  Input,
-  Table,
-  TextArea,
-} from 'tgui-core/components';
-
+import { APMarkdownRichTextInput } from 'tgui/components';
+import { Box, DmIcon, Icon, Input, Table } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { useIncrementalLimit } from './common/IncrementalList';
@@ -494,7 +487,7 @@ const TweakRow = (props: {
               <Box
                 style={previewBoxStyle}
                 overflowY="scroll"
-                height="60px"
+                height="80px"
                 // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
                 dangerouslySetInnerHTML={{
                   // yes yes i know. this is output from the markdown processor and is presanitizeda
@@ -502,15 +495,17 @@ const TweakRow = (props: {
                 }}
               />
             ) : (
-              <TextArea
-                fluid
+              <APMarkdownRichTextInput
                 maxLength={1024}
-                height="60px"
+                height="80px"
                 placeholder="Custom description..."
                 value={localDesc}
-                onChange={(val) => setLocalDesc(val)}
-                onBlur={(val) => commitDesc(val)}
-                dontUseTabForIndent
+                onChange={(val) => {
+                  setLocalDesc(val);
+                }}
+                onBlur={(val) => {
+                  commitDesc(val);
+                }}
               />
             )}
           </Box>
@@ -930,11 +925,13 @@ const LoadoutDisplay = () => {
     ? []
     : Array.from(
         new Set(
-          displayItems.slice(0, limit).flatMap((item) =>
-            (item.preview_layers || [])
-              .map((layer) => tintKey(layer.color))
-              .filter((key): key is string => !!key),
-          ),
+          displayItems
+            .slice(0, limit)
+            .flatMap((item) =>
+              (item.preview_layers || [])
+                .map((layer) => tintKey(layer.color))
+                .filter((key): key is string => !!key),
+            ),
         ),
       );
 

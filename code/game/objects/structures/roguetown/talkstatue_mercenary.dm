@@ -79,6 +79,33 @@
 		return
 	statue.set_role_status(src, statue.mercenary_status, options, "Available", choice)
 
+/mob/living/carbon/human/proc/leave_public_rosters()
+	var/obj/structure/roguemachine/talkstatue/mercenary/statue = SSroguemachine.mercenary_statue
+	if(statue)
+		remove_from_roster(statue.mercenary_status)
+		remove_from_roster(statue.adventurer_status)
+		remove_from_roster(statue.wretch_status)
+		statue.pending_registrations -= key
+		statue.pending_message_links -= key
+	if(length(SSroguemachine.rosewalls))
+		var/obj/structure/roguemachine/rosewall/board = SSroguemachine.rosewalls[1]
+		if(remove_from_roster(board.rosewall_adverts))
+			board.update_all_boards()
+	for(var/agent_name in GLOB.court_agents)
+		if(GLOB.court_agents[agent_name] == src)
+			GLOB.court_agents -= agent_name
+	SStreasury.remove_person(src)
+	remove_verb(src, /mob/living/carbon/human/proc/mercenary_statusupdate)
+	remove_verb(src, /datum/job/roguetown/adventurer/courtagent/proc/remember_employer)
+
+/mob/living/carbon/human/proc/remove_from_roster(list/registry)
+	. = FALSE
+	for(var/roster_key in registry)
+		var/list/entry = registry[roster_key]
+		if(entry["mob"] == src)
+			registry -= roster_key
+			. = TRUE
+
 /obj/structure/roguemachine/talkstatue/mercenary/proc/cycle_mercenary_status(mob/living/carbon/human/user)
 	var/list/merc_data = mercenary_status[user.real_name]
 	var/first_time = FALSE

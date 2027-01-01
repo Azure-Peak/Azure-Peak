@@ -1,0 +1,5 @@
+author: "dopamiin0"
+delete-after: True
+changes:
+  - rscadd: "restless toxin (rubedo locked alchemy craft) prevents narcolepsy sleeping as well"
+  - bugfix: "abyssor's rest is now possible to mix again"

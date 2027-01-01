@@ -1,14 +1,17 @@
 /datum/quest/kill/blockade_defense
 	var/final_offer_timer_id
 	var/summoning_challenge = FALSE
+	var/datum/challenge_vote/blockade/challenge_vote
 	var/greater_challenge = FALSE
 	var/list/challengers = list()
 	var/list/wave_boss_refs = list()
 	var/list/ghost_boss_refs = list()
+	var/list/boss_players = list()
 	var/list/engaged_defenders = list()
 	var/defenders_down_since = 0
 
 /datum/quest/kill/blockade_defense/Destroy()
+	challenge_vote?.finish()
 	end_battleground()
 	return ..()
 
@@ -38,12 +41,26 @@
 		return FALSE
 	if(!user || user != quest_receiver_reference?.resolve() || greater_challenge_blocker())
 		return FALSE
+	var/offer_left = timeleft(final_offer_timer_id)
 	clear_wave_timers()
-	INVOKE_ASYNC(src, PROC_REF(summon_greater_challenge))
+	summoning_challenge = TRUE
+	INVOKE_ASYNC(src, PROC_REF(hold_challenge_vote), user, offer_left)
 	return TRUE
 
+/datum/quest/kill/blockade_defense/proc/hold_challenge_vote(mob/living/user, offer_left)
+	challenge_vote = new(src)
+	var/passed = challenge_vote.hold(user)
+	challenge_vote = null
+	if(QDELETED(src) || complete || failed)
+		return
+	if(passed)
+		summon_greater_challenge()
+		return
+	summoning_challenge = FALSE
+	final_offer_timer_id = addtimer(CALLBACK(src, PROC_REF(end_final_wave), FALSE), max(offer_left, 1), TIMER_STOPPABLE)
+	quest_scroll?.update_quest_text()
+
 /datum/quest/kill/blockade_defense/proc/summon_greater_challenge()
-	summoning_challenge = TRUE
 	announce_to_defenders("A greater challenge is being summoned.")
 	var/list/names = list()
 	for(var/mob/living/M as anything in get_standing_defenders())
@@ -90,6 +107,7 @@
 /datum/quest/kill/blockade_defense/proc/hand_over_boss(mob/living/boss, mob/dead/chosen)
 	boss.accept_ghost_player(chosen)
 	ghost_boss_refs += WEAKREF(boss)
+	boss_players += key_name(boss)
 	RegisterSignal(boss, COMSIG_LIVING_DEATH, PROC_REF(on_ghost_boss_death))
 	to_chat(boss, span_danger("You are [boss.real_name]. The adventurers who broke your blockade have provoked you!"))
 	to_chat(boss, span_danger("You can leave this ground for [NOTORIOUS_BOUNTY_FLEE_TIME / (1 SECONDS)] seconds in total before you count as having fled. [NOTORIOUS_BOUNTY_FLEE_REFILL_LINE]"))
@@ -208,19 +226,39 @@
 	fellowship_roster -= defender_ref
 
 /datum/quest/kill/blockade_defense/proc/check_defenders_down()
+	var/any_recovered = FALSE
+	var/any_awake = FALSE
 	for(var/datum/weakref/defender_ref as anything in engaged_defenders)
 		var/mob/living/defender = defender_ref.resolve()
-		if(defender?.stat == CONSCIOUS)
-			defenders_down_since = 0
-			return
+		if(!defender)
+			continue
+		var/awake = defender.stat == CONSCIOUS
+		any_awake ||= awake
+		if(!counts_as_down(defender, awake))
+			any_recovered = TRUE
+	if(any_recovered)
+		defenders_down_since = 0
+		return
 	if(!defenders_down_since)
 		defenders_down_since = world.time
-	if(world.time - defenders_down_since >= NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE)
+	if(!any_awake && world.time - defenders_down_since >= NOTORIOUS_BOUNTY_PARTY_DOWN_GRACE)
 		fail_hunt()
+
+/datum/quest/kill/blockade_defense/proc/log_challenge_result(defenders_won)
+	var/list/defenders = list()
+	for(var/datum/weakref/defender_ref as anything in fellowship_roster)
+		var/mob/living/defender = defender_ref.resolve()
+		if(defender)
+			defenders += key_name(defender)
+	var/entry = "Blockade challenge in [region]: the bosses [defenders_won ? "lost" : "won"]. Played by: [english_list(boss_players)]. Defenders: [english_list(defenders, nothing_text = "none")]."
+	log_game("BLOCKADE RESULT: [entry]")
+	message_admins(entry)
 
 /datum/quest/kill/blockade_defense/proc/end_final_wave(won)
 	if(complete)
 		return
+	if(greater_challenge)
+		log_challenge_result(won)
 	clear_wave_timers()
 	end_battleground()
 	if(won)
@@ -257,3 +295,25 @@
 			continue
 		SStreasury.mint(SStreasury.get_account(participant), BLOCKADE_FINAL_WAVE_MAMMON_PER_PARTICIPANT, "Final attack reward ([region])", null, LEDGER_CITIZEN_CONTRACTS)
 		to_chat(participant, span_notice("[format_mammon(BLOCKADE_FINAL_WAVE_MAMMON_PER_PARTICIPANT)] mammon has been paid to your account, tax free."))
+
+/datum/challenge_vote/blockade
+	voter_label = "defenders"
+	var/datum/quest/kill/blockade_defense/quest
+
+/datum/challenge_vote/blockade/New(datum/quest/kill/blockade_defense/quest)
+	src.quest = quest
+	return ..()
+
+/datum/challenge_vote/blockade/Destroy()
+	. = ..()
+	quest = null
+
+/datum/challenge_vote/blockade/get_voters()
+	. = list()
+	for(var/datum/weakref/defender_ref as anything in quest.fellowship_roster | quest.quest_receiver_reference)
+		var/mob/living/defender = defender_ref?.resolve()
+		if(defender?.client && defender.stat != DEAD)
+			. += defender
+
+/datum/challenge_vote/blockade/can_summon()
+	return !QDELETED(quest) && !quest.failed && !quest.complete

@@ -13,7 +13,7 @@
 	var/mob/living/carbon/human/pawn = controller.pawn
 	if(pawn.incapacitated())
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
-	if(!isturf(target.loc) || ai_ignores_ground_weapon(target))
+	if(!isturf(target.loc) || ai_ignores_ground_weapon(target, pawn))
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
 	if(npc_click_locked(pawn))
 		return AI_BEHAVIOR_DELAY

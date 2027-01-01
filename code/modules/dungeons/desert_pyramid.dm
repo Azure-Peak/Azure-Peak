@@ -2,6 +2,7 @@
 	name = "Tomb of the Ancient"
 	area_types = list(/area/rogue/under/cave/desert_pyramid)
 	threat_bands_cleared = DESERT_PYRAMID_THREAT_BANDS
+	recommended_size = DESERT_PYRAMID_FELLOWSHIP_SIZE
 	clear_value = DESERT_PYRAMID_CLEAR_VALUE_MIN
 	clear_value_max = DESERT_PYRAMID_CLEAR_VALUE_MAX
 	boss_guards = DESERT_PYRAMID_BOSS_GUARDS
@@ -26,8 +27,8 @@
 		/datum/dungeon_faction/desert_pyramid/void_drake = 40,
 		/datum/dungeon_faction/desert_beasts = 15,
 		/datum/dungeon_faction/ranesheni_raiders = 15,
-		/datum/dungeon_faction/zizites = 10,
-		/datum/dungeon_faction/madmen = 10,
+		/datum/dungeon_faction/rogue_naledi = 15,
+		/datum/dungeon_faction/rogue_grenzelhoftian = 5,
 		/datum/dungeon_faction/rogue_mages = 10,
 	)
 

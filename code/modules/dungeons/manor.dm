@@ -4,6 +4,7 @@
 	area_types = list(/area/rogue/under/cave/dukecourt)
 	guard_spot_budget = MANOR_GUARD_SPOT_BUDGET
 	threat_bands_cleared = MANOR_THREAT_BANDS
+	recommended_size = MANOR_FELLOWSHIP_SIZE
 	clear_value = MANOR_CLEAR_VALUE
 	boss_guards = MANOR_BOSS_GUARDS
 	stash_rooms = MANOR_STASH_ROOMS
@@ -12,8 +13,10 @@
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/manor/fallen_duke = 40,
-		/datum/dungeon_faction/deserters = 30,
-		/datum/dungeon_faction/highwaymen = 30,
+		/datum/dungeon_faction/deserters = 20,
+		/datum/dungeon_faction/rogue_routiers = 10,
+		/datum/dungeon_faction/peasant_rebels = 15,
+		/datum/dungeon_faction/rogue_grenzelhoftian = 15,
 	)
 
 /datum/dungeon_faction/manor/fallen_duke
@@ -44,4 +47,7 @@
 		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
 		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/broom/artifact = 1,
 	)

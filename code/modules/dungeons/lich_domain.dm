@@ -6,6 +6,7 @@
 	drops_artifacts = FALSE
 	area_types = list(/area/rogue/under/cave/licharena)
 	threat_bands_cleared = LICH_DOMAIN_THREAT_BANDS
+	recommended_size = LICH_DOMAIN_FELLOWSHIP_SIZE
 	garrison_weights = list(DUNGEON_GARRISON_HEAVY = 1)
 	extra_bosses = list()
 	ghost_extra_bosses = list()

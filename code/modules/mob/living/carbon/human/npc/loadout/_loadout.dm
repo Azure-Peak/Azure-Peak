@@ -36,10 +36,13 @@ GLOBAL_LIST_INIT(npc_patron_amulets, list(
 	/datum/patron/inhumen/matthios = /obj/item/clothing/neck/roguetown/psicross/inhumen/matthios,
 	/datum/patron/inhumen/baotha = /obj/item/clothing/neck/roguetown/psicross/inhumen/baotha,
 	/datum/patron/old_god = /obj/item/clothing/neck/roguetown/psicross,
+	/datum/patron/divine/undivided = /obj/item/clothing/neck/roguetown/psicross/undivided,
 	/datum/patron/divine/ravox = /obj/item/clothing/neck/roguetown/psicross/ravox,
 	/datum/patron/divine/astrata = /obj/item/clothing/neck/roguetown/psicross/astrata,
 	/datum/patron/divine/malum = /obj/item/clothing/neck/roguetown/psicross/malum,
 	/datum/patron/divine/noc = /obj/item/clothing/neck/roguetown/psicross/noc,
+	/datum/patron/divine/abyssor = /obj/item/clothing/neck/roguetown/psicross/abyssor,
+	/datum/patron/divine/dendor = /obj/item/clothing/neck/roguetown/psicross/dendor,
 ))
 
 GLOBAL_LIST_INIT(npc_gronn_talismans, list(
@@ -49,6 +52,45 @@ GLOBAL_LIST_INIT(npc_gronn_talismans, list(
 	/datum/patron/inhumen/baotha = /obj/item/clothing/neck/roguetown/psicross/inhumen/baothagronn,
 	/datum/patron/divine/abyssor = /obj/item/clothing/neck/roguetown/psicross/abyssor/gronn,
 	/datum/patron/divine/dendor = /obj/item/clothing/neck/roguetown/psicross/dendor/gronn,
+))
+
+GLOBAL_LIST_INIT(npc_custom_fit_categories, list(
+	/obj/item/clothing,
+	/obj/item/rogueweapon,
+	/obj/item/gun,
+	/obj/item/storage/belt/rogue/leather,
+))
+
+GLOBAL_LIST_INIT(npc_custom_fit_common_metals, list(
+	/obj/item/ingot/iron,
+	/obj/item/ingot/bronze,
+	/obj/item/ingot/copper,
+	/obj/item/ingot/tin,
+))
+
+GLOBAL_LIST_INIT(npc_custom_fit_exempt, list(
+	/obj/item/clothing/cloak/apron/blacksmith,
+	/obj/item/clothing/cloak/half/orange,
+	/obj/item/clothing/head/roguetown/armingcap,
+	/obj/item/clothing/head/roguetown/helmet/leather,
+	/obj/item/clothing/neck/roguetown/coif,
+	/obj/item/clothing/neck/roguetown/leather,
+	/obj/item/clothing/wrists/roguetown/bracers/leather,
+	/obj/item/clothing/wrists/roguetown/bracers/leather/heavy,
+	/obj/item/clothing/gloves/roguetown/leather,
+	/obj/item/clothing/gloves/roguetown/fingerless_leather,
+	/obj/item/clothing/suit/roguetown/armor/leather,
+	/obj/item/clothing/suit/roguetown/armor/gambeson,
+	/obj/item/clothing/suit/roguetown/armor/gambeson/light,
+	/obj/item/clothing/suit/roguetown/shirt/undershirt/black,
+	/obj/item/clothing/under/roguetown/trou,
+	/obj/item/clothing/under/roguetown/trou/leather,
+	/obj/item/clothing/under/roguetown/heavy_leather_pants,
+	/obj/item/clothing/shoes/roguetown/boots/leather,
+	/obj/item/clothing/shoes/roguetown/boots/leather/reinforced,
+	/obj/item/storage/belt/rogue/leather,
+	/obj/item/storage/belt/rogue/leather/black,
+	/obj/item/rogueweapon/shield/wood,
 ))
 
 GLOBAL_LIST_INIT(npc_steel_upgrades, list(
@@ -173,6 +215,8 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 	var/accessory
 	var/l_hand
 	var/r_hand
+	var/head_aesthetic
+	var/armor_aesthetic
 
 /datum/npc_loadout/proc/apply(datum/outfit/npc/outfit, mob/living/carbon/human/H, visualsOnly = FALSE)
 	if(!istype(outfit))
@@ -198,6 +242,10 @@ GLOBAL_LIST_INIT(npc_parts, build_npc_parts())
 		outfit.vars[slot] = resolved
 		if(slot in custom_fit_slots)
 			LAZYOR(outfit.custom_fit_types, resolved)
+	if(!isnull(head_aesthetic))
+		outfit.head_aesthetic = resolve_npc_pick(head_aesthetic)
+	if(!isnull(armor_aesthetic))
+		outfit.armor_aesthetic = resolve_npc_pick(armor_aesthetic)
 	for(var/path in bound_weapons)
 		LAZYOR(outfit.bound_types, path)
 	for(var/path in scavenged_from)

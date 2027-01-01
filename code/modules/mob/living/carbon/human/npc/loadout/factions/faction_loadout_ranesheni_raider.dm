@@ -6,7 +6,9 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	threat_point = THREAT_DANGEROUS
-	body = /datum/npc_body/northern_commoner/soldier/bog_deserter
+	name_culture = /datum/name_culture/raneshen
+	patron = NPC_RANESHENI_PATRONS
+	body = /datum/npc_body/northern_commoner/soldier/ranesheni_raider
 	armor_training = ARMOR_CLASS_HEAVY
 	traits = list(TRAIT_STEELHEARTED)
 	melee = SKILL_LEVEL_EXPERT
@@ -14,7 +16,7 @@
 	athletics = SKILL_LEVEL_JOURNEYMAN
 
 /datum/npc_archetype/ranesheni_raider/raider
-	name = "Ranesheni Raider"
+	name = "Ranesheni Akritas"
 	statpack = /datum/npc_statpack/line/t2
 	loadouts = list(
 		/datum/npc_loadout/armor/light/gambeson/ranesheni_raider,
@@ -23,7 +25,7 @@
 	)
 
 /datum/npc_archetype/ranesheni_raider/raider/apprentice
-	name = "Ranesheni Raider (Apprentice)"
+	name = "Ranesheni Psilos"
 	threat_point = THREAT_HIGH
 	tactics = NPC_TACTICS_BASIC
 	statpack = /datum/npc_statpack/line/t1
@@ -31,15 +33,15 @@
 	brawl = SKILL_LEVEL_APPRENTICE
 
 /datum/npc_archetype/ranesheni_raider/raider/journeyman
-	name = "Ranesheni Raider (Journeyman)"
+	name = "Ranesheni Jundi"
 	threat_point = THREAT_TOUGH
 	tactics = NPC_TACTICS_BASIC
 	melee = SKILL_LEVEL_JOURNEYMAN
 	brawl = SKILL_LEVEL_JOURNEYMAN
 
 /datum/npc_archetype/ranesheni_raider/archer
-	name = "Ranesheni Raider Archer"
-	job = "Ranesheni Raider Archer"
+	name = "Ranesheni Toxotes"
+	job = "Ranesheni Toxotes"
 	statpack = /datum/npc_statpack/marksman/t2
 	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT)
 	loadouts = list(
@@ -50,7 +52,8 @@
 	ai_controller = /datum/ai_controller/human_npc/archer
 
 /datum/npc_archetype/ranesheni_raider/archer/journeyman
-	name = "Ranesheni Raider Archer (Journeyman)"
+	name = "Ranesheni Nabbal"
+	job = "Ranesheni Nabbal"
 	threat_point = THREAT_TOUGH
 	tactics = NPC_TACTICS_BASIC
 	melee = SKILL_LEVEL_JOURNEYMAN
@@ -58,8 +61,8 @@
 	skills = list(/datum/skill/combat/bows = SKILL_LEVEL_JOURNEYMAN)
 
 /datum/npc_archetype/ranesheni_raider/veteran
-	name = "Ranesheni Raider Veteran"
-	job = "Ranesheni Raider Veteran"
+	name = "Ranesheni Faris"
+	job = "Ranesheni Faris"
 	threat_point = THREAT_DANGEROUS_PLUS
 	statpack = /datum/npc_statpack/line/t3
 	loadouts = list(
@@ -68,11 +71,18 @@
 		/datum/npc_loadout/weapon/ranesheni_raider_melee_hard,
 	)
 
+//** BODY **//
+
+/datum/npc_body/northern_commoner/soldier/ranesheni_raider
+	voice = /datum/npc_voice/bandit/ranesheni
+	languages = list(/datum/language/raneshi)
+	species_pool = NPC_RANESHENI_SPECIES
+
 //** FLAVOR **//
 
 /datum/npc_loadout/kit/deserter_flavor/ranesheni_raider
 	belt = /obj/item/storage/belt/rogue/leather/shalal
-	cloak = /obj/item/clothing/cloak/cape
+	cloak = /obj/item/clothing/cloak/cape/red
 
 //** WEAPONS **//
 

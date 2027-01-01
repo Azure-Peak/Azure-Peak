@@ -112,8 +112,8 @@
 	name = "Baothan Champion"
 	statpack = /datum/npc_statpack/light/t4
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
-	//u can't have vices as an NPC, so her miracles are mostly useless - can still heal self
-	stat_modifiers = list("speed" = 1)
+	stat_modifiers = list("speed" = 1, "strength" = 2)
+	combat_drug = /obj/item/reagent_containers/powder/moondust
 	patron = /datum/patron/inhumen/baotha
 	armor_training = ARMOR_CLASS_LIGHT
 	loadouts = list(
@@ -223,7 +223,7 @@
 	backl = /obj/item/storage/backpack/rogue/satchel //literally just flavor
 
 /datum/npc_loadout/kit/baotha_knight_flavor
-	miracle_tier = CLERIC_T2 //currently only can do lesser miracle
+	miracle_tier = CLERIC_T3
 	skills = list(
 		/datum/skill/magic/holy = SKILL_LEVEL_EXPERT,
 	)

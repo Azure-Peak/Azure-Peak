@@ -131,6 +131,15 @@
 	item_state = "chap_alt"
 	color = "#dbcde0"
 
+/obj/item/clothing/head/roguetown/chaperon/greyscale/otavan
+	color = CLOTHING_OTAVAN_BLUE
+
+/obj/item/clothing/head/roguetown/chaperon/greyscale/otavan/orange
+	color = CLOTHING_OTAVAN_ORANGE
+
+/obj/item/clothing/head/roguetown/chaperon/greyscale/etruscan
+	color = CLOTHING_GREEN
+
 /obj/item/clothing/head/roguetown/chaperon/greyscale/shepherd
 	name = "mountaineer's chaperon"
 	desc = "A fashionable citygoer's chaperon worn around an insconspicuous iron skullcap. It has a cute little Mamük brooch on the tip of the hood. Szöréndnížine shepherds spend plenty of time in the city and have taken a liking to the chaperon's exaggerated swagger."
@@ -643,6 +652,9 @@
 	name = "turban"
 	desc = "A long, continuous strip of cloth that is wrapped around the top of a persons head. It is worn mostly in the southern reaches of Psydonia."
 	icon_state = "turban"
+
+/obj/item/clothing/head/roguetown/turban/naledi
+	color = CLOTHING_YELLOW_OCHRE
 
 /obj/item/clothing/head/roguetown/articap
 	name = "artificer's cap"

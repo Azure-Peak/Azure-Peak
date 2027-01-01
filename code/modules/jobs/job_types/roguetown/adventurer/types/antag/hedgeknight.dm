@@ -52,7 +52,8 @@
 	backpack_contents = list(
 					/obj/item/rogueweapon/huntingknife/idagger = 1,
 					/obj/item/flashlight/flare/torch = 1,
-					/obj/item/rogueweapon/scabbard/sheath = 1
+					/obj/item/rogueweapon/scabbard/sheath = 1,
+					/obj/item/goldleech = 1,
 					)
 
 	H.adjust_blindness(-3)

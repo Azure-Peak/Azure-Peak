@@ -16,6 +16,7 @@
 	var/run_timer
 	var/run_deadline = 0
 	var/turf/exit_turf
+	var/list/belongings = list()
 	var/obj/structure/fluff/traveltile/dungeon/pocket_exit/exit_portal
 	var/list/cleared_ckeys = list()
 	var/state = DUNGEON_STATE_EMPTY
@@ -60,8 +61,10 @@
 	var/guaranteed_valuable_max = 0
 	var/major = FALSE
 	var/threat_bands_cleared = DUNGEON_CLEAR_THREAT_BANDS
+	var/recommended_size
 	var/clear_count = 0
 	var/datum/dungeon_challenge/challenge
+	var/datum/challenge_vote/dungeon/challenge_vote
 	var/list/spawned_refs = list()
 	var/list/claimed_spawn_turfs = list()
 	var/queued_mobs = 0
@@ -103,6 +106,11 @@
 	var/reoccupy_delay = DUNGEON_REOCCUPY_DELAY
 	var/reoccupy_timer
 	var/reoccupy_pending = FALSE
+	var/obj/structure/dungeon_banner/banner
+	var/list/holders = list()
+	var/last_holder_visit = 0
+	var/hold_warning_timer
+	var/hold_warned = FALSE
 	var/report_state
 	var/report_holder
 	var/report_garrison
@@ -135,6 +143,9 @@
 	if(!arrived_mob.client || arrived_mob.stat == DEAD)
 		return
 	challenge?.enlist(arrived_mob)
+	challenge_vote?.invite(arrived_mob)
+	if(arrived_mob.mind in holders)
+		mark_holder_present()
 	if(!active)
 		activate()
 
@@ -151,6 +162,8 @@
 	if(!has_players())
 		deactivate()
 		return
+	if(length(holders))
+		note_holders()
 	check_downed()
 	presence_timer = addtimer(CALLBACK(src, PROC_REF(check_presence)), DUNGEON_PRESENCE_CHECK, TIMER_STOPPABLE)
 
@@ -192,6 +205,8 @@
 
 /datum/dungeon/proc/on_reoccupy_due()
 	reoccupy_timer = null
+	if(extend_hold())
+		return
 	if(run_timer)
 		end_run()
 	if(active)
@@ -389,7 +404,14 @@
 
 /datum/dungeon/proc/claim_mob(mob/living/claimed, side)
 	set_side(claimed, side)
-	addtimer(CALLBACK(src, PROC_REF(tag_gear), WEAKREF(claimed)), CONTRACT_GEAR_MARK_DELAY)
+	addtimer(CALLBACK(src, PROC_REF(finish_claim), WEAKREF(claimed)), CONTRACT_GEAR_MARK_DELAY)
+
+/datum/dungeon/proc/finish_claim(datum/weakref/mob_ref)
+	var/mob/living/claimed = mob_ref.resolve()
+	if(!claimed)
+		return
+	claimed.faction -= FACTION_CABAL
+	tag_gear(mob_ref)
 
 /datum/dungeon/proc/set_side(mob/living/claimed, side)
 	claimed.faction -= list(FACTION_DUNGEON, FACTION_DUNGEON_2)
@@ -513,8 +535,11 @@
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active)
 		return
 	boss_fight_active = TRUE
+	challenge_vote?.finish()
 	release_boss()
 	INVOKE_ASYNC(src, PROC_REF(scale_boss_fight))
+	if(!challenge)
+		show_boss_intro()
 
 /datum/dungeon/proc/can_challenge()
 	if(state != DUNGEON_STATE_OCCUPIED || boss_fight_active || challenge)
@@ -523,6 +548,9 @@
 	return boss && boss.stat != DEAD && !boss.key
 
 /datum/dungeon/proc/offer_challenge(mob/living/user, obj/structure/trigger)
+	if(challenge_vote)
+		to_chat(user, span_warning("A vote for a greater challenge is underway."))
+		return DUNGEON_TRIGGER_BLOCKED
 	if(challenge?.polling)
 		to_chat(user, span_warning("[trigger] seems stuck."))
 		return DUNGEON_TRIGGER_BLOCKED
@@ -531,13 +559,20 @@
 		return DUNGEON_TRIGGER_BLOCKED
 	if(!can_challenge())
 		return DUNGEON_TRIGGER_PROCEED
-	var/accepted = tgui_alert(user, "You pull at the [trigger.name]... DO YOU WISH TO SUMMON A GREATER CHALLENGE?", name, list("Yes", "No")) == "Yes"
-	if(QDELETED(trigger) || !user.Adjacent(trigger) || !can_challenge())
+	var/accepted = tgui_alert(user, "You pull at the [trigger.name]... DO YOU WISH TO CALL A VOTE FOR A GREATER CHALLENGE (PVP)?", name, list("Yes", "No")) == "Yes"
+	if(QDELETED(trigger) || !user.Adjacent(trigger) || challenge_vote || !can_challenge())
 		return DUNGEON_TRIGGER_BLOCKED
 	if(!accepted)
 		return DUNGEON_TRIGGER_PROCEED
+	if(!hold_challenge_vote(user) || QDELETED(trigger) || !can_challenge())
+		return DUNGEON_TRIGGER_BLOCKED
 	challenge = new /datum/dungeon_challenge(src)
 	return DUNGEON_TRIGGER_CHALLENGED
+
+/datum/dungeon/proc/hold_challenge_vote(mob/living/user)
+	challenge_vote = new(src)
+	. = challenge_vote.hold(user)
+	challenge_vote = null
 
 /datum/dungeon/proc/evict()
 	challenge?.end()
@@ -546,6 +581,7 @@
 	deltimer(reoccupy_timer)
 	reoccupy_timer = null
 	reoccupy_pending = FALSE
+	remove_banner()
 	deltimer(empty_timer)
 	empty_timer = null
 	deltimer(spawn_timer)
@@ -603,6 +639,7 @@
 	if(challenge?.taken && source == boss_ref?.resolve())
 		challenge_beaten = TRUE
 	drop_boss(source)
+	announce_boss_death(source)
 	if(!length(living_bosses))
 		complete()
 
@@ -617,7 +654,9 @@
 	set_boss_gates_open(TRUE)
 	if(repopulates)
 		reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), reoccupy_delay, TIMER_STOPPABLE)
+	place_banner()
 	file_report()
+	announce_clear()
 	if(layout)
 		record_clearers()
 		start_looting()
@@ -640,6 +679,8 @@
 	var/list/global_gear = GLOB.dungeon_global_gear.Copy()
 	var/list/global_utilities = GLOB.dungeon_global_utilities.Copy()
 	var/list/faction_pool = merge_loot(occupier?.completion_pool, occupier2?.completion_pool)
+	var/list/faction_utilities = merge_loot(occupier?.utility_pool, occupier2?.utility_pool)
+	faction_utilities -= SSdungeons.dropped_loot
 	var/has_faction_reward = length(faction_pool)
 	if(has_faction_reward)
 		global_gear -= faction_pool
@@ -652,14 +693,19 @@
 		add_reward(rumored_artifact)
 		rumored_artifact = null
 		first_roll = 2
-	for(var/i in first_roll to artifact_rolls + extra_rolls)
-		add_reward((i <= min_unique_rolls && length(faction_pool)) ? take_dungeon_loot(faction_pool) : take_global_dungeon_loot(global_gear, global_utilities, global_gear_chance))
+	var/total_rolls = artifact_rolls + extra_rolls
 	if(has_faction_reward && prob(DUNGEON_GLOBAL_LOOT_CHANCE))
-		add_reward(take_global_dungeon_loot(global_gear, global_utilities, global_gear_chance))
+		total_rolls++
+	for(var/i in first_roll to total_rolls)
+		if(i == DUNGEON_CURIO_ROLL || (i > DUNGEON_CURIO_ROLL && prob(DUNGEON_CURIO_CHANCE)))
+			add_reward(/obj/item/trade_curio)
+			continue
+		if(i == 1 && global_gear_chance < 100 && prob(DUNGEON_FIRST_UTILITY_CHANCE))
+			add_reward(take_dungeon_loot(length(faction_utilities) ? faction_utilities : global_utilities))
+			continue
+		add_reward((i <= min_unique_rolls && length(faction_pool)) ? take_dungeon_loot(faction_pool) : take_global_dungeon_loot(global_gear, global_utilities, global_gear_chance))
 	if(prob(DUNGEON_BONUS_LOOT_CHANCE))
 		add_reward(pickweight(GLOB.dungeon_bonus_loot))
-	if(prob(DUNGEON_REPLICA_CHANCE))
-		add_reward(pickweight(GLOB.dungeon_replicas))
 	spawn_valuables()
 
 /datum/dungeon/proc/roll_rumored_artifact(required_tag)
@@ -755,6 +801,7 @@
 		"threat" = report_garrison || "",
 		"reported" = report_state ? report_age_label() : "",
 		"major" = major,
+		"size" = recommended_size || "",
 		"bands" = threat_region ? threat_bands_cleared : 0,
 	)
 

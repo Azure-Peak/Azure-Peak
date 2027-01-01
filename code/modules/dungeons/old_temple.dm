@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/mazedungeon)
 	threat_bands_cleared = OLD_TEMPLE_THREAT_BANDS
+	recommended_size = OLD_TEMPLE_FELLOWSHIP_SIZE
 	clear_value = OLD_TEMPLE_CLEAR_VALUE_MIN
 	clear_value_max = OLD_TEMPLE_CLEAR_VALUE_MAX
 	boss_guards = OLD_TEMPLE_BOSS_GUARDS
@@ -12,9 +13,10 @@
 	major = TRUE
 	occupying_factions = list(
 		/datum/dungeon_faction/old_temple/orcs = 40,
-		/datum/dungeon_faction/rogue_mages = 15,
-		/datum/dungeon_faction/rogue_blackoaks = 20,
-		/datum/dungeon_faction/fae = 25,
+		/datum/dungeon_faction/rogue_ruma = 15,
+		/datum/dungeon_faction/rogue_blackoaks = 15,
+		/datum/dungeon_faction/fae = 20,
+		/datum/dungeon_faction/freebooters = 10,
 	)
 
 /datum/dungeon_faction/old_temple/orcs
@@ -49,6 +51,9 @@
 	completion_pool = list(
 		/datum/dungeon_loot_batch/global_gear = 3,
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/structure/handcart/artifact = 1,
 	)
 	valuables = list(
 		/obj/effect/spawner/lootdrop/random_gem = 8,

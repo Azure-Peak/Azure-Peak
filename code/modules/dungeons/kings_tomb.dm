@@ -3,6 +3,7 @@
 	area_types = list(/area/rogue/under/cave/kings_tomb)
 	mook_spot_budget = KINGS_TOMB_MOOK_SPOT_BUDGET
 	threat_bands_cleared = KINGS_TOMB_THREAT_BANDS
+	recommended_size = KINGS_TOMB_FELLOWSHIP_SIZE
 	clear_value = KINGS_TOMB_CLEAR_VALUE_MIN
 	clear_value_max = KINGS_TOMB_CLEAR_VALUE_MAX
 	artifact_rolls = KINGS_TOMB_ARTIFACT_ROLLS
@@ -17,8 +18,10 @@
 	)
 	occupying_factions = list(
 		/datum/dungeon_faction/kings_tomb/undead = 40,
-		/datum/dungeon_faction/zizites = 30,
-		/datum/dungeon_faction/madmen = 30,
+		/datum/dungeon_faction/zizites = 20,
+		/datum/dungeon_faction/rogue_etruscans = 10,
+		/datum/dungeon_faction/freebooters = 15,
+		/datum/dungeon_faction/matthiosites = 15,
 	)
 
 /datum/dungeon_faction/kings_tomb/undead

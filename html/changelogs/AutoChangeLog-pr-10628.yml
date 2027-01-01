@@ -1,0 +1,5 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "You're now warned if your WebView2 is severely outdated."
+  - bugfix: "Fixed issue with Temporal causing crashes by using a backward compatible version for 144 and below."

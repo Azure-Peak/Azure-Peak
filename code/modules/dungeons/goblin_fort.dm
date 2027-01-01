@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/under/cave/goblinfort)
 	threat_bands_cleared = GOBLIN_FORT_THREAT_BANDS
+	recommended_size = GOBLIN_FORT_FELLOWSHIP_SIZE
 	clear_value = GOBLIN_FORT_CLEAR_VALUE
 	boss_guards = GOBLIN_FORT_BOSS_GUARDS
 	guard_spot_share = GOBLIN_FORT_GUARD_SPOT_SHARE
@@ -13,7 +14,8 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/goblin_fort/hell_goblins = 40,
 		/datum/dungeon_faction/dwarven_workshop/infernals = 20,
-		/datum/dungeon_faction/drow = 25,
+		/datum/dungeon_faction/drow = 15,
+		/datum/dungeon_faction/rogue_aavnic = 10,
 		/datum/dungeon_faction/orc_stronghold/orcs = 15,
 	)
 
@@ -43,11 +45,15 @@
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/mace/goden/artifact = 1,
-		/obj/item/goblin_horn = 1,
-		/obj/item/nightsoil_pot = 1,
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/quiver/sling/artifact = 1,
-		/obj/item/dmusicbox = 1,
+	)
+	utility_pool = list(
+		/obj/item/nightsoil_pot = 1,
+		/obj/item/goblin_horn = 1,
+		/obj/item/dmusicbox/artifact = 1,
+		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
+		/obj/item/storage/backpack/rogue/backpack/artifact = 1,
 	)
 
 /datum/dungeon_faction/goblin_fort/hell_goblins/goblin_led

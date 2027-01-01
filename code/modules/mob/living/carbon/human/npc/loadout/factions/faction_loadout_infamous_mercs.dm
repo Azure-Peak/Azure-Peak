@@ -140,7 +140,8 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/grenzelhoft
-	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster/grenzelhoftian
+	patron = NPC_MARTIAL_PATRONS
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_APPRENTICE
 	athletics = SKILL_LEVEL_EXPERT
@@ -226,6 +227,8 @@
 /datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter
 	abstract_type = /datum/npc_archetype/infamous/grenzelhoft/gefechtsgelehrter
 	job = "Gefechtsgelehrter"
+	patron = NPC_MAGE_PATRONS
+	joins_cabal = FALSE
 	stat_modifiers = list("intelligence" = 3, "willpower" = 3, "strength" = -1, "perception" = 3, "speed" = 1)
 	player_statpack = /datum/statpack/mental/scholarly
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -364,7 +367,7 @@
 	faction_tag = "bandits"
 	body = /datum/npc_body/mountain_dwarf
 
-/datum/npc_archetype/infamous/dwarf/grudgebearer_soldier
+/datum/npc_archetype/infamous/dwarf/isenban_dreng
 	name = "Isenban Dreng"
 	job = "Isenban Dreng"
 	stat_modifiers = list("constitution" = 5, "willpower" = 4, "strength" = 2, "speed" = -2)
@@ -378,15 +381,15 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_NOVICE,
 	)
 	loadouts = list(
-		/datum/npc_loadout/armor/heavy/grudgebearer,
+		/datum/npc_loadout/armor/heavy/isenban_dreng,
 		list(
-			/datum/npc_loadout/weapon/grudgebearer/axe = 1,
-			/datum/npc_loadout/weapon/grudgebearer/mace = 1,
+			/datum/npc_loadout/weapon/isenban_dreng/axe = 1,
+			/datum/npc_loadout/weapon/isenban_dreng/mace = 1,
 		),
 		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
-/datum/npc_archetype/infamous/dwarf/trollslayer
+/datum/npc_archetype/infamous/dwarf/hornwulf
 	name = "Hornwulf"
 	job = "Hornwulf"
 	stat_modifiers = list("strength" = 2, "constitution" = 5, "willpower" = 2, "intelligence" = -3, "speed" = -1, "perception" = -1)
@@ -400,15 +403,15 @@
 		/datum/skill/misc/climbing = SKILL_LEVEL_JOURNEYMAN,
 	)
 	loadouts = list(
-		/datum/npc_loadout/armor/trollslayer,
+		/datum/npc_loadout/armor/hornwulf,
 		list(
-			/datum/npc_loadout/weapon/trollslayer/hatchets = 1,
-			/datum/npc_loadout/weapon/trollslayer/greataxe = 1,
+			/datum/npc_loadout/weapon/hornwulf/hatchets = 1,
+			/datum/npc_loadout/weapon/hornwulf/greataxe = 1,
 		),
 		/datum/npc_loadout/kit/infamous_satchel/right,
 	)
 
-/datum/npc_loadout/armor/heavy/grudgebearer
+/datum/npc_loadout/armor/heavy/isenban_dreng
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/dwarven
 	neck = /obj/item/clothing/neck/roguetown/chaincoif
 	cloak = /obj/item/clothing/cloak/forrestercloak/snow
@@ -420,20 +423,20 @@
 	shoes = /obj/item/clothing/shoes/roguetown/boots/armor/dwarven
 	belt = /obj/item/storage/belt/rogue/leather
 
-/datum/npc_loadout/armor/trollslayer
+/datum/npc_loadout/armor/hornwulf
 	armor = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/torso
 	shirt = /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/underskin
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	belt = /obj/item/storage/belt/rogue/leather/hornwulf
 	beltr = /obj/item/storage/hip/headhook
 
-/datum/npc_loadout/armor/trollslayer/apply(datum/outfit/npc/outfit, mob/living/carbon/human/H, visualsOnly = FALSE)
+/datum/npc_loadout/armor/hornwulf/apply(datum/outfit/npc/outfit, mob/living/carbon/human/H, visualsOnly = FALSE)
 	. = ..()
 	if(!visualsOnly && !H.skin_armor)
 		H.skin_armor = new /obj/item/clothing/suit/roguetown/armor/manual/pushups/hornwulf/extremities(H)
 
-/datum/npc_loadout/weapon/grudgebearer
-	abstract_type = /datum/npc_loadout/weapon/grudgebearer
+/datum/npc_loadout/weapon/isenban_dreng
+	abstract_type = /datum/npc_loadout/weapon/isenban_dreng
 	backr = /obj/item/rogueweapon/scabbard/gwstrap
 	bound_weapons = list(
 		/obj/item/rogueweapon/shield/tower/metal/dwarf,
@@ -441,7 +444,7 @@
 		/obj/item/rogueweapon/mace/maul/steel,
 	)
 
-/datum/npc_loadout/weapon/grudgebearer/axe
+/datum/npc_loadout/weapon/isenban_dreng/axe
 	skills = list(/datum/skill/combat/axes = SKILL_LEVEL_EXPERT)
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	weapons = list(
@@ -450,7 +453,7 @@
 		list(/obj/item/rogueweapon/greataxe/steel),
 	)
 
-/datum/npc_loadout/weapon/grudgebearer/mace
+/datum/npc_loadout/weapon/isenban_dreng/mace
 	skills = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT)
 	beltl = /obj/item/rogueweapon/mace/steel
 	weapons = list(
@@ -459,8 +462,8 @@
 		list(/obj/item/rogueweapon/mace/goden/steel),
 	)
 
-/datum/npc_loadout/weapon/trollslayer
-	abstract_type = /datum/npc_loadout/weapon/trollslayer
+/datum/npc_loadout/weapon/hornwulf
+	abstract_type = /datum/npc_loadout/weapon/hornwulf
 	spells = list(/datum/action/cooldown/spell/rage/axedance)
 	beltl = /obj/item/rogueweapon/stoneaxe/woodcut/steel
 	bound_weapons = list(
@@ -468,12 +471,12 @@
 		/obj/item/rogueweapon/stoneaxe/battle/hornwulf,
 	)
 
-/datum/npc_loadout/weapon/trollslayer/hatchets
+/datum/npc_loadout/weapon/hornwulf/hatchets
 	traits = list(TRAIT_DUALWIELDER)
 	r_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf
 	l_hand = /obj/item/rogueweapon/stoneaxe/woodcut/steel/hornwulf
 
-/datum/npc_loadout/weapon/trollslayer/greataxe
+/datum/npc_loadout/weapon/hornwulf/greataxe
 	r_hand = /obj/item/rogueweapon/stoneaxe/battle/hornwulf
 
 //** GRONN **//
@@ -584,7 +587,7 @@
 	brawl = SKILL_LEVEL_EXPERT
 	survival = SKILL_LEVEL_APPRENTICE
 	ai_controller = /datum/ai_controller/human_npc/caster/melee
-	traits = list(TRAIT_BADTRAINER, TRAIT_STRONGBITE, TRAIT_CIVILIZEDBARBARIAN, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_NOPAINSTUN, TRAIT_BLOOD_RESISTANCE)
+	traits = list(TRAIT_BADTRAINER, TRAIT_STRONGBITE, TRAIT_CIVILIZEDBARBARIAN, TRAIT_IGNOREDAMAGESLOWDOWN, TRAIT_NOPAINSTUN, TRAIT_BLOOD_RESISTANCE, TRAIT_NPC_PREFERS_UNARMED)
 	skills = list(
 		/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
 	)
@@ -704,6 +707,7 @@
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/otava
 	body = /datum/npc_body/northern_commoner/outlaw/routier
+	patron = NPC_OTAVAN_PATRONS
 	stat_modifiers = list("constitution" = 4, "willpower" = 2, "strength" = 2, "perception" = 1, "speed" = -1)
 	armor_training = ARMOR_CLASS_HEAVY
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -762,7 +766,8 @@
 	)
 
 /datum/npc_body/northern_commoner/outlaw/routier
-	voice = /datum/npc_voice/bandit
+	voice = /datum/npc_voice/bandit/otavan
+	languages = list(/datum/language/otavan)
 	voicepacks = list(list(/datum/voicepack/male/knight, /datum/voicepack/female/warrior))
 	excluded_species = list(RACES_SMALL /datum/species/goblinp)
 
@@ -772,7 +777,9 @@
 
 /datum/npc_loadout/armor/heavy/routier
 	head = /obj/item/clothing/head/roguetown/helmet/otavan
+	head_aesthetic = /obj/item/clothing/head/roguetown/decoration/greatplume/otavan
 	neck = /obj/item/clothing/neck/roguetown/fencerguard
+	cloak = /obj/item/clothing/cloak/half/otavan
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/otavan
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/otavan
 	gloves = /obj/item/clothing/gloves/roguetown/plate
@@ -909,7 +916,7 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/raneshen
-	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster/ranesheni
 
 /datum/npc_archetype/infamous/desert_rider/janissary
 	name = "Desert Rider Janissary"
@@ -1023,7 +1030,7 @@
 /datum/npc_archetype/infamous/desert_rider/sahir
 	abstract_type = /datum/npc_archetype/infamous/desert_rider/sahir
 	job = "Desert Rider Sahir"
-	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	body = /datum/npc_body/northern_commoner/outlaw/duelist/ranesheni
 	stat_modifiers = list("intelligence" = 3, "willpower" = 2, "perception" = 2, "speed" = 1)
 	player_statpack = /datum/statpack/mental/scholarly
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -1238,11 +1245,12 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/etrusca
+	patron = NPC_ETRUSCAN_PATRONS
 
 /datum/npc_archetype/infamous/etrusca/condottiero
 	name = "Condottiero Ringleader"
 	job = "Condottiero Ringleader"
-	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	body = /datum/npc_body/northern_commoner/outlaw/duelist/etruscan
 	stat_modifiers = list("strength" = 2, "constitution" = 2, "intelligence" = 2, "willpower" = 1)
 	armor_training = ARMOR_CLASS_MEDIUM
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -1262,7 +1270,7 @@
 /datum/npc_archetype/infamous/etrusca/balestriero
 	name = "Balestriero Guildsman"
 	job = "Balestriero Guildsman"
-	body = /datum/npc_body/northern_commoner/outlaw/ranger
+	body = /datum/npc_body/northern_commoner/outlaw/ranger/etruscan
 	stat_modifiers = list("perception" = 3, "willpower" = 2, "speed" = 2)
 	player_statpack = /datum/statpack/mental/aware
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -1285,7 +1293,7 @@
 /datum/npc_archetype/infamous/etrusca/vaquero
 	name = "Vaquero"
 	job = "Vaquero"
-	body = /datum/npc_body/northern_commoner/outlaw/duelist/vaquero
+	body = /datum/npc_body/northern_commoner/outlaw/duelist/etruscan/vaquero
 	name_culture = /datum/name_culture/vaquero
 	stat_modifiers = list("speed" = 3, "intelligence" = 2, "willpower" = 1)
 	player_statpack = /datum/statpack/agile/deft
@@ -1303,7 +1311,7 @@
 		/datum/npc_loadout/kit/infamous_satchel,
 	)
 
-/datum/npc_body/northern_commoner/outlaw/duelist/vaquero
+/datum/npc_body/northern_commoner/outlaw/duelist/etruscan/vaquero
 	excluded_species = list(RACES_SMALL /datum/species/goblinp)
 
 /datum/npc_loadout/armor/medium/condottiero
@@ -1344,6 +1352,7 @@
 
 /datum/npc_loadout/armor/light/vaquero
 	head = /obj/item/clothing/head/roguetown/bardhat
+	mouth = /obj/item/alch/rosa
 	mask = /obj/item/clothing/mask/rogue/facemask/steel
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/full
 	cloak = /obj/item/clothing/cloak/half/rider/red
@@ -1483,7 +1492,8 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/kazengun
-	body = /datum/npc_body/northern_commoner/outlaw/tank
+	body = /datum/npc_body/northern_commoner/outlaw/tank/kazengunese
+	patron = NPC_EASTERN_PATRONS
 	stat_modifiers = list("strength" = 2, "constitution" = 2, "willpower" = 2, "perception" = 2, "intelligence" = 1, "speed" = -1)
 	armor_training = ARMOR_CLASS_HEAVY
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -1550,7 +1560,8 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/aavnr
-	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	body = /datum/npc_body/northern_commoner/outlaw/duelist/aavnic
+	patron = NPC_MARTIAL_PATRONS
 	brawl = SKILL_LEVEL_APPRENTICE
 	survival = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_JOURNEYMAN
@@ -1595,7 +1606,7 @@
 /datum/npc_archetype/infamous/steppesman/kozak
 	name = "Kozak"
 	job = "Kozak"
-	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
+	body = /datum/npc_body/northern_commoner/outlaw/battlemaster/aavnic
 	stat_modifiers = list("speed" = 2, "perception" = 2, "strength" = 1, "willpower" = 1)
 	player_statpack = /datum/statpack/agile/deft
 	brawl = SKILL_LEVEL_JOURNEYMAN
@@ -1617,7 +1628,7 @@
 /datum/npc_archetype/infamous/steppesman/druzhina
 	name = "Druzhina"
 	job = "Druzhina"
-	body = /datum/npc_body/northern_commoner/outlaw/ranger
+	body = /datum/npc_body/northern_commoner/outlaw/ranger/aavnic
 	stat_modifiers = list("perception" = 3, "willpower" = 2, "speed" = 2)
 	player_statpack = /datum/statpack/mental/aware
 	ai_controller = /datum/ai_controller/human_npc/archer
@@ -1718,7 +1729,7 @@
 /datum/npc_archetype/infamous/naledi/hierophant
 	name = "Naledi Hierophant"
 	job = "Naledi Hierophant"
-	body = /datum/npc_body/northern_commoner/outlaw/duelist
+	body = /datum/npc_body/northern_commoner/outlaw/duelist/naledi
 	stat_modifiers = list("intelligence" = 3, "willpower" = 2, "speed" = 2, "perception" = 1, "constitution" = -1)
 	player_statpack = /datum/statpack/mental/scholarly
 	survival = SKILL_LEVEL_NOVICE
@@ -1743,7 +1754,7 @@
 /datum/npc_archetype/infamous/naledi/pontifex
 	name = "Naledi Pontifex"
 	job = "Naledi Pontifex"
-	body = /datum/npc_body/northern_commoner/outlaw/pugilist
+	body = /datum/npc_body/northern_commoner/outlaw/pugilist/naledi
 	stat_modifiers = list("constitution" = 3, "strength" = 2, "willpower" = 2)
 	player_statpack = /datum/statpack/mental/zealous
 	brawl = SKILL_LEVEL_APPRENTICE
@@ -1759,10 +1770,7 @@
 	)
 	loadouts = list(
 		/datum/npc_loadout/armor/light/pontifex,
-		list(
-			/datum/npc_loadout/weapon/pontifex/katar = 1,
-			/datum/npc_loadout/weapon/pontifex/knuckles = 1,
-		),
+		/datum/npc_loadout/weapon/pontifex/katar,
 		/datum/npc_loadout/kit/infamous_satchel/right,
 	)
 
@@ -1818,11 +1826,6 @@
 /datum/npc_loadout/weapon/pontifex/katar
 	r_hand = /obj/item/rogueweapon/katar
 	beltl = /obj/item/rogueweapon/katar
-
-/datum/npc_loadout/weapon/pontifex/knuckles
-	gloves = /obj/item/clothing/gloves/roguetown/knuckles
-	beltl = /obj/item/rogueweapon/katar
-	beltr = /obj/item/rogueweapon/katar
 
 //** BLACK OAK **//
 
@@ -2035,7 +2038,8 @@
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
 	name_culture = /datum/name_culture/ruma
-	body = /datum/npc_body/northern_commoner/outlaw/ruma
+	body = /datum/npc_body/northern_commoner/outlaw/ruma/lingyuese
+	patron = NPC_EASTERN_PATRONS
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	traits = list(TRAIT_BADTRAINER, TRAIT_BLOOD_RESISTANCE, TRAIT_NOPAINSTUN, TRAIT_HONORBOUND)
 
@@ -2096,6 +2100,10 @@
 	voice = /datum/npc_voice/bandit
 	voicepacks = list(list(/datum/voicepack/male/warrior, /datum/voicepack/female/warrior))
 	excluded_species = list(RACES_SMALL /datum/species/goblinp)
+
+/datum/npc_body/northern_commoner/outlaw/ruma/lingyuese
+	voice = /datum/npc_voice/bandit/lingyuese
+	languages = list(/datum/language/lingyuese)
 
 /datum/npc_loadout/armor/light/ruma
 	head = /obj/item/clothing/head/roguetown/mentorhat

@@ -1,0 +1,5 @@
+author: "fffelinid"
+delete-after: True
+changes:
+  - rscadd: "Added a TGUI interface for the Castifico."
+  - qol: "The Castifico now better communicates its mechanics and intended uses when claiming a bounty."

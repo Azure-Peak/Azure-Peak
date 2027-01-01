@@ -19,6 +19,9 @@
 /// Used for rate-limiting to prevent DoS by excessively refreshing a TGUI window
 #define TGUI_REFRESH_FULL_UPDATE_COOLDOWN (1 SECONDS)
 
+/// Oldest WebView2 (Chromium) major version we support. Keep in sync with the browserslist target in tgui/rspack.config.ts
+#define TGUI_MIN_CHROMIUM_VERSION 123
+
 /// Maximum amount of chunks a payload can be split up into
 #define TGUI_MAX_CHUNKS 32
 

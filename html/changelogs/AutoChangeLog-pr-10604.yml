@@ -1,4 +1,0 @@
-author: "TankTheBirb"
-delete-after: True
-changes:
-  - bugfix: "Clipping weapons will now favor the person with the higher fortune. Higher attacker fortune means a greater chance at clipping a weapon, while higher defender fortune means a lower chance of clipping a weapon."

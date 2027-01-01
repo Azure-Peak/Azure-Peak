@@ -39,6 +39,7 @@
 		"virtues" = get_virtues(),
 		"quirks" = get_quirks(),
 		"voicepacks" = get_voicepacks(),
+		"voice_lines" = build_voice_line_catalog(),
 		// Other data
 		"lore_primer" = build_lore_primer_content(),
 	)

@@ -5,7 +5,8 @@
 	button_icon_state = "mob_ability"
 	panel = null
 	use_chance = 100
-	cooldown_time = 180 SECONDS
+	cooldown_time = BARONESS_SUMMON_COOLDOWN
+	npc_escape = TRUE
 	npc_max_range = 24
 	npc_requires_los = FALSE
 
@@ -23,17 +24,37 @@
 	spell_impact_intensity = SPELL_IMPACT_NONE
 	blocked_by_antimagic = FALSE
 	charge_required = FALSE
+	var/list/knights = list()
+
+/datum/action/cooldown/spell/baroness_summon/Destroy()
+	for(var/mob/living/knight as anything in get_living_knights())
+		qdel(knight)
+	knights.Cut()
+	return ..()
+
+/datum/action/cooldown/spell/baroness_summon/proc/get_living_knights()
+	. = list()
+	for(var/datum/weakref/knight_ref as anything in knights)
+		var/mob/living/knight = knight_ref.resolve()
+		if(knight && knight.stat != DEAD)
+			. += knight
 
 /datum/action/cooldown/spell/baroness_summon/can_cast_spell(feedback = TRUE)
-	return ..() && istype(owner, /mob/living/simple_animal/hostile/boss/baroness)
-
-/datum/action/cooldown/spell/baroness_summon/can_use(atom/target)
-	var/mob/living/simple_animal/hostile/boss/baroness/baroness = owner
-	return ..() && baroness.health < baroness.phase_two_health
+	. = ..()
+	if(!.)
+		return
+	var/mob/living/carbon/human/species/dwarf/mountain/baroness/baroness = owner
+	return istype(baroness) && baroness.ward_broken && length(get_living_knights()) < BARONESS_MAX_KNIGHTS
 
 /datum/action/cooldown/spell/baroness_summon/cast(atom/cast_on)
 	. = ..()
-	var/mob/living/simple_animal/hostile/boss/baroness/baroness = owner
-	baroness.spawn_minions(baroness.minions_to_spawn)
+	var/mob/living/baroness = owner
+	var/list/spots = list()
+	for(var/turf/open/spot in range(2, baroness))
+		if(!spot.is_blocked_turf())
+			spots += spot
+	var/mob/living/knight = new /mob/living/carbon/human/species/dwarfskeleton/ambush/knight/summoned(length(spots) ? pick(spots) : get_turf(baroness))
+	knight.faction |= baroness.faction
+	knights += WEAKREF(knight)
 	INVOKE_ASYNC(baroness, TYPE_PROC_REF(/atom/movable, say), "Defend your Matriarch!", null, list("colossus", "yell"))
 	return TRUE

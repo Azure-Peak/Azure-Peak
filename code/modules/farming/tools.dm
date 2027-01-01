@@ -560,20 +560,24 @@
 /obj/item/rogueweapon/scythe/pre_attack(atom/target, mob/living/user, params)
 	if(..())
 		return TRUE
-	if(!istype(user.used_intent, /datum/intent/reap))
+	return try_reap(target, user)
+
+/obj/item/rogueweapon/proc/try_reap(atom/target, mob/living/user)
+	var/datum/intent/reap/reap_intent = user.used_intent
+	if(!istype(reap_intent))
 		return FALSE
 	if(wielded && (isturf(target) || istype(target, /obj/structure/soil) || istype(target, /obj/structure/flora/roguegrass) || istype(target, /obj/structure/flora/grass_stubble)))
-		reap_area(user, get_turf(target))
+		reap_area(user, get_turf(target), reap_intent.reap_time, reap_intent.reap_depth)
 	return TRUE
 
-/obj/item/rogueweapon/scythe/proc/reap_area(mob/living/user, turf/center)
+/obj/item/rogueweapon/proc/reap_area(mob/living/user, turf/center, base_time, depth)
 	var/turf/origin = user.loc
 	if(!isturf(origin) || !center || center == origin || !origin.Adjacent(center))
 		return
 
 	var/direction = telegraph_cardinal(get_dir(origin, center))
 	var/side = turn(direction, 90)
-	var/reap_time = get_farming_do_time(user, 1.5 SECONDS)
+	var/reap_time = get_farming_do_time(user, base_time)
 	user.changeNext_move(CLICK_CD_MELEE)
 	if(!do_after(user, reap_time, target = center))
 		return
@@ -585,7 +589,13 @@
 	playsound(user, pick(BLADEWOOSH_LARGE), 100, FALSE)
 	var/reaped = FALSE
 	var/list/grass_tiles = list()
-	var/list/rows = list(center, get_step(center, direction))
+	var/list/rows = list()
+	var/turf/next_row = center
+	for(var/i in 1 to depth)
+		if(!next_row)
+			break
+		rows += next_row
+		next_row = get_step(next_row, direction)
 	for(var/turf/row in rows)
 		var/list/tiles = list(row, get_step(row, side), get_step(row, turn(side, 180)))
 		for(var/turf/tile in tiles)
@@ -604,7 +614,7 @@
 	else
 		to_chat(user, span_warning("There is nothing to harvest!"))
 
-/obj/item/rogueweapon/scythe/proc/reap_path_clear(turf/origin, turf/destination)
+/obj/item/rogueweapon/proc/reap_path_clear(turf/origin, turf/destination)
 	var/turf/previous = origin
 	for(var/turf/step in get_line(origin, destination))
 		if(step == origin)
@@ -624,6 +634,13 @@
 	candodge = FALSE
 	canparry = FALSE
 	misscost = 0
+	var/reap_time = 1.5 SECONDS
+	var/reap_depth = 2
+
+/datum/intent/reap/dendor
+	desc = "Harvest ripe crops and tall grass in a three-by-four area in front of you, almost instantly."
+	reap_time = DENDOR_REAP_TIME
+	reap_depth = DENDOR_REAP_DEPTH
 
 /obj/item/rogueweapon/scythe/militia
 	desc = "The bane of fields, the trimmer of grass, the harvester of wheat, and - depending on who you ask - the shepherd of souls to the afterlyfe. This one has been reinforced."

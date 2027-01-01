@@ -52,6 +52,8 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/titles_pref = TITLES_M
 	var/clothes_pref = CLOTHES_M
 	var/voice_pack = VOICE_PACK_DEFAULT
+	/// Custom voicepack, emote key -> name from GLOB.voice_line_sources. Not in the list = default pack.
+	var/list/custom_voice_lines = list()
 	var/estate_region = TRADE_REGION_KINGSFIELD
 	var/political_faction = POLITICAL_FACTION_NEUTRAL
 	var/voice_type = VOICE_TYPE_MASC	// LETHALSTONE EDIT: the type of soundpack the mob should use
@@ -275,6 +277,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	validate_customizer_entries()
 	// Descriptors depend on species, so we have to reset them
 	reset_descriptors()
+	validate_custom_voice_lines()
 
 	// actually randomize if allowed
 	if(!skip_random)

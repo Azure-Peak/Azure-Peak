@@ -208,3 +208,15 @@
 /obj/item/clothing/head/roguetown/helmet/heavy/knight/gold/king/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
+
+/obj/item/clothing/suit/roguetown/armor/brigandine/haraate/artifact
+	name = "Tatenashi"
+	desc = "A true warrior of Astrata needs no shield. Only a very thick brigandine."
+	max_integrity = ARMOR_INT_CHEST_PLATE_BRIGANDINE + ARTIFACT_HEAVY_ARMOR_INTEGRITY
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_GOLD
+
+/obj/item/clothing/suit/roguetown/armor/brigandine/haraate/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
