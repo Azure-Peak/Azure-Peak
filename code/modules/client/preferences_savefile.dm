@@ -125,7 +125,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["showrolls"]			>> showrolls
 	S["chatheadshot"]		>> chatheadshot
 	S["tgui_lock"]			>> tgui_lock
-	S["tgui_theme"]			>> tgui_theme
 	S["parchment_skin"]		>> parchment_skin
 	S["menu_sounds"]		>> menu_sounds
 	S["menu_sound_set"]		>> menu_sound_set
@@ -234,11 +233,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	// lists
 	favorited_slots		= SANITIZE_LIST(favorited_slots)
-	if(tgui_theme == "azure_default")
-		tgui_theme = "match"
-	else if(tgui_theme in GLOB.retired_tgui_themes)
-		tgui_theme = GLOB.retired_tgui_themes[tgui_theme]
-	tgui_theme			= sanitize_inlist(tgui_theme, GLOB.tgui_themes, initial(tgui_theme))
 	parchment_skin		= sanitize_inlist(parchment_skin, GLOB.parchment_skins, "leatherbound")
 	menu_sounds			= sanitize_bool(menu_sounds, TRUE)
 	menu_sound_set		= sanitize_inlist(menu_sound_set, GLOB.menu_sound_sets, "match")
@@ -333,7 +327,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["showrolls"], showrolls)
 	WRITE_FILE(S["chatheadshot"] , chatheadshot)
 	WRITE_FILE(S["tgui_lock"], tgui_lock)
-	WRITE_FILE(S["tgui_theme"], tgui_theme)
 	WRITE_FILE(S["parchment_skin"], parchment_skin)
 	WRITE_FILE(S["menu_sounds"], menu_sounds)
 	WRITE_FILE(S["menu_sound_set"], menu_sound_set)
@@ -728,7 +721,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["nsfw_ooc_extra_img"]		>> nsfw_ooc_extra_img
 
 	S["examine_theme"]		>> examine_theme
-	S["textured_flavortext"]	>> textured_flavortext
 	S["textured_ooc_notes"]	>> textured_ooc_notes
 
 	S["body_size"] >> features["body_size"]
@@ -815,10 +807,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		estate_region	= TRADE_REGION_KINGSFIELD
 	political_faction	= sanitize_inlist(political_faction, GLOB.political_factions, POLITICAL_FACTION_NEUTRAL)
 	race_bonus		= sanitize_inlist_no_pick(race_bonus, pref_species.custom_selection, initial(race_bonus))
-	if(examine_theme in GLOB.retired_tgui_themes)
-		examine_theme = GLOB.retired_tgui_themes[examine_theme]
-	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.tgui_themes, initial(examine_theme))
-	textured_flavortext	= sanitize_bool(textured_flavortext, FALSE)
+	if(examine_theme in GLOB.retired_examine_themes)
+		examine_theme = GLOB.retired_examine_themes[examine_theme]
+	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.examine_themes, initial(examine_theme))
 	textured_ooc_notes	= sanitize_bool(textured_ooc_notes, FALSE)
 	taur_type		= sanitize_inlist_no_pick(taur_type, pref_species.get_taur_list(), null)
 	averse_chosen_faction = sanitize_inlist(averse_chosen_faction, GLOB.averse_factions, initial(averse_chosen_faction))
@@ -1024,7 +1015,6 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["song_artist"] , song_artist)
 	WRITE_FILE(S["song_title"] , song_title)
 	WRITE_FILE(S["examine_theme"] , examine_theme)
-	WRITE_FILE(S["textured_flavortext"] , textured_flavortext)
 	WRITE_FILE(S["textured_ooc_notes"] , textured_ooc_notes)
 	WRITE_FILE(S["voice_type"] , voice_type)
 	WRITE_FILE(S["voice_pack"] , voice_pack)

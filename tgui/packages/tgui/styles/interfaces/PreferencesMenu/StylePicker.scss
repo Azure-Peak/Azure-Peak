@@ -18,6 +18,10 @@
     flex-direction: column;
     gap: 6px;
 
+    .PreferencesMenu__Row--steps {
+      grid-template-columns: var(--pm-row-label) minmax(0, 1fr) auto;
+    }
+
     &__Head {
       display: flex;
       align-items: center;

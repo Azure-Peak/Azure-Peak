@@ -4,7 +4,7 @@
 		"descriptors" = ui_data_descriptors(),
 		"descriptors_custom" = ui_data_descriptors_custom(),
 		// Examine Data
-		"examine_theme" = GLOB.tgui_themes[examine_theme] || examine_theme,
+		"examine_theme" = GLOB.examine_themes[examine_theme] || examine_theme,
 		"ooc_extra" = ooc_extra,
 		"song_artist" = song_artist,
 		"song_title" = song_title,

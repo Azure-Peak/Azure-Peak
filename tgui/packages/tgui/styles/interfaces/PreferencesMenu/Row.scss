@@ -120,14 +120,19 @@
     }
 
     &__Pick {
-      overflow: hidden;
       min-width: 0;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
 
       &--warning {
         color: var(--pm-warning);
       }
+    }
+
+    &--steps {
+      grid-template-columns:
+        calc(var(--pm-row-label) - 52px) minmax(0, 1fr)
+        auto;
     }
 
     &--steps .PreferencesMenu__Row__Value {
@@ -135,7 +140,10 @@
       column-gap: 4px;
 
       .PreferencesMenu__Row__Pick {
+        overflow: hidden;
         flex: 0 1 auto;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         margin-left: 4px;
       }
 
@@ -170,11 +178,9 @@
     }
 
     &__Entry {
-      overflow: hidden;
       min-width: 0;
       color: var(--pm-row-text);
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
     }
 
     &--unlabeled {

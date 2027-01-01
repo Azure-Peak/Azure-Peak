@@ -18,7 +18,6 @@ export type AllPagesData = {
 };
 
 export type GameSettingsData = {
-  tgui_theme: string;
   statbrowser_theme: string;
   tgui_lock: BooleanLike;
   ambientocclusion: BooleanLike;

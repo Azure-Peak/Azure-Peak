@@ -18,12 +18,9 @@ type Theme = {
 
 type ThemePickerData = {
   parchment_skins: Theme[];
-  tgui_themes: Theme[];
   examine_themes: Theme[];
   parchment_skin: string;
-  tgui_theme: string;
   examine_theme: string;
-  textured_flavortext: BooleanLike;
   textured_ooc_notes: BooleanLike;
 };
 
@@ -38,7 +35,6 @@ const SWATCHES: Record<string, string> = {
   azure_gilbranze: '#8a6a2c',
   azure_psydonic: '#7d8894',
   azure_lingyue: '#8f2f2f',
-  trey_liam: '#3f6f8f',
 };
 
 const columnStyle: CSSProperties = {
@@ -108,17 +104,14 @@ export const ThemePicker = () => {
   const { act, data } = useBackend<ThemePickerData>();
   const {
     parchment_skins = [],
-    tgui_themes = [],
     examine_themes = [],
     parchment_skin,
-    tgui_theme,
     examine_theme,
-    textured_flavortext,
     textured_ooc_notes,
   } = data;
 
   return (
-    <Window title="Themes" width={740} height={490} theme="parchment">
+    <Window title="Themes" width={500} height={490} theme="parchment">
       <Window.Content>
         <div
           style={{
@@ -131,8 +124,8 @@ export const ThemePicker = () => {
         >
           <div style={columnStyle}>
             <ThemeList
-              title="Parchment Theme"
-              hint="UI Theme to use for paper-themed UI windows"
+              title="TGUI Theme"
+              hint="UI Theme to use for all UI windows"
               themes={parchment_skins}
               selected={parchment_skin}
               onPick={(theme) => act('parchment_skin', { theme })}
@@ -149,15 +142,6 @@ export const ThemePicker = () => {
           </div>
           <div style={columnStyle}>
             <ThemeList
-              title="TGUI Theme"
-              hint="UI Theme to use by default for generic UI windows"
-              themes={tgui_themes}
-              selected={tgui_theme}
-              onPick={(theme) => act('tgui_theme', { theme })}
-            />
-          </div>
-          <div style={columnStyle}>
-            <ThemeList
               title="Examine Theme"
               hint="Choose the theme others see on your examine panel. Saved with your character."
               themes={examine_themes}
@@ -165,14 +149,6 @@ export const ThemePicker = () => {
               onPick={(theme) => act('examine_theme', { theme })}
             />
             <div className="Parchment__Sheet" style={{ padding: '4px 8px' }}>
-              <Button.Checkbox
-                fluid
-                color="transparent"
-                checked={!!textured_flavortext}
-                onClick={() => act('textured_flavortext')}
-              >
-                Textured Flavor Text
-              </Button.Checkbox>
               <Button.Checkbox
                 fluid
                 color="transparent"

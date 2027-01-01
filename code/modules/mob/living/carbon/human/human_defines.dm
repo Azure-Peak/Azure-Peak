@@ -156,7 +156,6 @@
 
 	/// Per-character theme override for examine panel viewers
 	var/examine_theme
-	var/textured_flavortext = FALSE
 	var/textured_ooc_notes = FALSE
 	var/list/img_gallery = list()
 	var/list/nsfw_img_gallery = list()

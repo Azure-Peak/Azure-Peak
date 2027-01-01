@@ -1,6 +1,5 @@
 GLOBAL_DATUM(changelog_tgui, /datum/changelog)
-GLOBAL_LIST_INIT(tgui_themes, list(
-	"match" = "Same as Parchment Theme",
+GLOBAL_LIST_INIT(examine_themes, list(
 	"vellum" = "Vellum",
 	"parchment" = "Parchment",
 	"leatherbound" = "Leatherbound",
@@ -11,10 +10,9 @@ GLOBAL_LIST_INIT(tgui_themes, list(
 	"azure_gilbranze" = "Gilbranze",
 	"azure_psydonic" = "Psydonic",
 	"azure_lingyue" = "Lingyue",
-	"trey_liam" = "Trey Liam"
 ))
 
-GLOBAL_LIST_INIT(retired_tgui_themes, list(
+GLOBAL_LIST_INIT(retired_examine_themes, list(
 	"azure_default" = "classic_black",
 	"azure_ascendant" = "classic_black",
 	"azure_lane" = "azurite",

@@ -426,6 +426,11 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 /datum/preferences/proc/preview_examine(mob/user)
+	for(var/datum/tgui/ui as anything in user.tgui_open_uis)
+		var/datum/examine_panel/open_preview = ui.src_object
+		if(istype(open_preview) && open_preview.pref == src)
+			ui.send_full_update()
+			return
 	var/datum/examine_panel/preview_examine_panel = new()
 	preview_examine_panel.pref = src
 	preview_examine_panel.viewing = user

@@ -111,7 +111,6 @@ const NamedChoiceRow = (props: NamedChoiceRowProps) => {
 const InterfaceSettings = () => {
   const { act, data } = useBackendStrict<AllPagesData & GameSettingsData>();
   const {
-    tgui_theme,
     parchment_skin,
     menu_sounds,
     menu_sound_set,
@@ -138,13 +137,7 @@ const InterfaceSettings = () => {
       />
       <PrefRow.Pick
         label="TGUI Theme"
-        tooltip="UI Theme to use by default for generic UI windows"
-        value={tgui_theme}
-        onClick={() => act('themes')}
-      />
-      <PrefRow.Pick
-        label="Parchment Theme"
-        tooltip="UI Theme to use for paper-themed UI windows"
+        tooltip="UI Theme to use for all UI windows"
         value={parchment_skin}
         onClick={() => act('themes')}
       />

@@ -55,7 +55,7 @@ export const PreferencesMenu = () => {
     <Window
       className="PreferencesMenu__Window"
       theme="parchment"
-      width={1000}
+      width={1100}
       height={initialHeight}
     >
       {/* used for some default changing */}
