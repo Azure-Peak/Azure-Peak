@@ -22,12 +22,16 @@
 		dungeon = null
 	return ..()
 
+/obj/structure/dungeon_banner/examine(mob/user)
+	. = ..()
+	. += span_info(DUNGEON_HOLD_NOTE)
+
 /obj/structure/dungeon_banner/attack_hand(mob/user)
 	. = ..()
 	if(!isliving(user) || !user.mind || !dungeon)
 		return
 	var/was_raised = raised
-	var/question = raised ? "Tear down this banner? The dungeon will repopulate." : "Take over this dungeon? It will not repopulate. However, one of you must return here at least once every [DUNGEON_HOLD_ABSENCE / (1 MINUTES)] minutes."
+	var/question = raised ? "Tear down this banner? The dungeon will repopulate." : "Take over this dungeon? It will not repopulate. However, one of you must return here at least once every [DUNGEON_HOLD_ABSENCE / (1 MINUTES)] minutes.\n\n[DUNGEON_HOLD_NOTE]"
 	if(tgui_alert(user, question, dungeon.name, list("Yes", "No")) != "Yes")
 		return
 	if(QDELETED(src) || !user.Adjacent(src) || !do_after(user, DUNGEON_HOLD_CHANNEL, target = src))
@@ -101,7 +105,6 @@
 	name = "Banner Torn Down"
 	icon = 'icons/roguetown/misc/ravox_flags.dmi'
 	icon_state = "redsmall"
-	var/category
 
 /atom/movable/screen/alert/dungeon_banner_torn/Click()
 	to_chat(usr, span_userdanger(desc))
