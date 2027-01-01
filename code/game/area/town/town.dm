@@ -470,6 +470,13 @@
 	converted_type = /area/rogue/outdoors/exposed/dwarf
 	detail_text = DETAIL_TEXT_AZUREAN_GUILD_OF_CRAFT
 
+/area/rogue/indoors/town/dwarfin/tailor
+	name = "Tailor's Workshop"
+	icon_state = "tailor"
+	droning_sound = 'sound/music/area/indoor.ogg'
+	first_time_text = "TAILOR'S WORKSHOP"
+	detail_text = DETAIL_TEXT_TAILOR_SHOP
+
 /area/rogue/outdoors/exposed/dwarf
 	icon_state = "dwarf"
 	droning_sound = 'sound/music/area/dwarf.ogg'
