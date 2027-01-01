@@ -8,7 +8,6 @@ import { requestVerbs } from './actions';
 import { dispatch } from './dispatch';
 import { setupFocus } from './focus';
 import { setFontSize, setTabsStyle, setTheme } from './handlers';
-import { setupPerf } from './perf';
 import { DEFAULT_TAB } from './store';
 
 function setupApp(): void {
@@ -19,7 +18,6 @@ function setupApp(): void {
 
   setTheme('dark');
   setupFocus();
-  setupPerf();
   window.set_font_size = setFontSize;
   window.set_tabs_style = setTabsStyle;
 

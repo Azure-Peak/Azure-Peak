@@ -1293,11 +1293,6 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 	set hidden = TRUE
 	init_verbs()
 
-/client/verb/debug_stat_panel()
-	set name = "Debug Stat Panel"
-	set hidden = TRUE
-	stat_panel.send_message("create_debug")
-
 /**
  * Handles incoming messages from the stat-panel TGUI.
  */

@@ -5,7 +5,7 @@ import {
   setTab,
   syncVerbTabs,
 } from './actions';
-import { DEBUG_TAB, DEFAULT_TAB, getStat, setStat } from './store';
+import { DEFAULT_TAB, getStat, setStat } from './store';
 import type {
   Cell,
   StatusPart,
@@ -200,14 +200,6 @@ export const handlers: Record<string, (payload: any) => void> = {
     setStat('turf', []);
     if (name) {
       removePermanentTab(name);
-    }
-  },
-
-  create_debug() {
-    if (getStat('permanentTabs').includes(DEBUG_TAB)) {
-      removePermanentTab(DEBUG_TAB);
-    } else {
-      addPermanentTab(DEBUG_TAB);
     }
   },
 

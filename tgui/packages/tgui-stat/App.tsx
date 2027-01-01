@@ -1,8 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { setTab } from './actions';
 import { tabOrder } from './categories';
-import { DEBUG_TAB, DEFAULT_TAB, useStat } from './store';
-import { DebugTab } from './tabs/DebugTab';
+import { DEFAULT_TAB, useStat } from './store';
 import { LinkTable } from './tabs/LinkTable';
 import { McTab } from './tabs/McTab';
 import { StatsTab } from './tabs/StatsTab';
@@ -129,8 +128,6 @@ function Content() {
     body = <McTab />;
   } else if (verbTabs.includes(currentTab)) {
     body = <VerbsTab tab={currentTab} />;
-  } else if (currentTab === DEBUG_TAB) {
-    body = <DebugTab />;
   } else if (currentTab === 'Tickets') {
     body = <TicketsTab />;
   } else if (currentTab === 'SDQL2') {

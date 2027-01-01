@@ -8,7 +8,6 @@ import type {
 } from './types';
 
 export const DEFAULT_TAB = 'Round Info';
-export const DEBUG_TAB = 'Debug Stat Panel';
 
 type StatState = {
   permanentTabs: string[];
