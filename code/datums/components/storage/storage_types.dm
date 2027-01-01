@@ -123,6 +123,50 @@
 /datum/component/storage/concrete/roguetown/cloak/lord
 	max_w_class = WEIGHT_CLASS_BULKY
 
+/datum/component/storage/concrete/roguetown/aesthetic
+	screen_max_rows = 2
+	screen_max_columns = 2
+	max_w_class = WEIGHT_CLASS_GIGANTIC
+	attack_hand_interact = FALSE
+	silent = TRUE
+	rustle_sound = null
+	insert_preposition = "onto"
+	allow_big_nesting = TRUE
+	allow_nesting = TRUE
+	intercept_parent_attack = FALSE
+	intercept_parent_mousedrop = FALSE
+	var/allowed_slots = NONE
+	/// Types accepted regardless of their slot_flags
+	var/list/allowed_types
+	var/static/list/forbidden_types = typecacheof(list(
+		/obj/item/storage,
+		/obj/item/rogueweapon,
+		/obj/item/explosive/fused/bottle,
+		/obj/item/flashlight,
+		/obj/item/recipe_book,
+		/obj/item/reagent_containers/glass,
+	))
+
+/datum/component/storage/concrete/roguetown/aesthetic/New(list/raw_args)
+	cant_hold = forbidden_types
+	return ..()
+
+/datum/component/storage/concrete/roguetown/aesthetic/update_icon()
+	. = ..()
+	var/obj/item/our_parent = real_location()
+	our_parent.update_slot_icon()
+
+/datum/component/storage/concrete/roguetown/aesthetic/can_be_inserted(obj/item/storing, stop_messages, mob/user, worn_check = FALSE, params, storage_click = FALSE)
+	if(!(storing.slot_flags & allowed_slots) && !is_type_in_list(storing, allowed_types))
+		return FALSE
+	// any sort of armoured item is forbidden, it's aesthetic only
+	if(storing.armor?.stab > 0 || storing.armor?.blunt > 0)
+		return FALSE
+	// don't allow recursive nesting, it must be empty
+	if(length(storing.contents))
+		return FALSE
+	return ..()
+
 /datum/component/storage/concrete/roguetown/bin
 	max_w_class = WEIGHT_CLASS_HUGE
 	screen_max_rows = 8
