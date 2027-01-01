@@ -1,4 +1,6 @@
-import { type CSSProperties, useEffect } from 'react';
+import { type CSSProperties, useEffect, useRef, useState } from 'react';
+import { KeyListener } from 'tgui-core/components';
+import type { KeyEvent } from 'tgui-core/events';
 import { type BooleanLike, classes as classNames } from 'tgui-core/react';
 import { decodeHtmlEntities } from 'tgui-core/string';
 
@@ -6,10 +8,12 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { type ClassEntry, ClassPage, type JobEntry } from './ClassPreview';
 import {
+  FONT_SMALL,
   FONT_TITLE,
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
+  inkInputStyle,
   pageStyle,
   SEAL_GREEN,
   SEAL_RED,
@@ -40,9 +44,15 @@ type Data = {
   showing_pilgrims: BooleanLike;
 };
 
+const SEARCH_THRESHOLD = 12;
+
+const optionKey = (id: string, special: BooleanLike) =>
+  `${special ? 'special' : 'class'}:${id}`;
+
 const optionStyle = (active: boolean): CSSProperties => ({
   ...tocLinkStyle(active),
   padding: '3px 12px',
+  outline: 'none',
 });
 
 const answerStyle = (color: string, disabled: boolean): CSSProperties => ({
@@ -93,9 +103,70 @@ export const ClassSelection = () => {
   const { act, data } = useBackend<Data>();
   const { job, groups = [], selected, can_toggle, showing_pilgrims } = data;
 
+  const [search, setSearch] = useState('');
+  const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
+  const current = useRef<string | null>(null);
+
+  const classCount = groups.reduce(
+    (sum, group) => sum + group.classes.length,
+    0,
+  );
+  const searchable = classCount > SEARCH_THRESHOLD;
+  const query = searchable ? search.trim().toLowerCase() : '';
+  const shownGroups = groups
+    .map((group) => ({
+      ...group,
+      classes: group.classes.filter((option) =>
+        option.name.toLowerCase().includes(query),
+      ),
+    }))
+    .filter((group) => group.classes.length > 0);
+
+  const selectedKey = selected
+    ? optionKey(selected.id, selected.special)
+    : null;
+
   useEffect(() => {
     act('refresh');
   }, []);
+
+  useEffect(() => {
+    current.current = selectedKey;
+  }, [selectedKey]);
+
+  const pick = (id: string, special: BooleanLike) => {
+    current.current = optionKey(id, special);
+    act(special ? 'select_special' : 'select_class', { id });
+  };
+
+  const onKeyDown = (key: KeyEvent) => {
+    const letter = key.event.key.toLowerCase();
+    if (letter.length !== 1 || letter === ' ' || key.ctrl || key.alt) {
+      return;
+    }
+    key.event.preventDefault();
+    const options = shownGroups.flatMap((group) =>
+      group.classes.map((option) => ({
+        id: option.id,
+        name: option.name,
+        special: group.special,
+        key: optionKey(option.id, group.special),
+      })),
+    );
+    const start = options.findIndex((option) => option.key === current.current);
+    const next = [
+      ...options.slice(start + 1),
+      ...options.slice(0, start + 1),
+    ].find((option) => option.name.toLowerCase().startsWith(letter));
+    if (!next) {
+      return;
+    }
+    buttons.current[next.key]?.focus();
+    buttons.current[next.key]?.scrollIntoView({ block: 'nearest' });
+    if (next.key !== current.current) {
+      pick(next.id, next.special);
+    }
+  };
 
   return (
     <Window
@@ -105,6 +176,7 @@ export const ClassSelection = () => {
       theme="parchment"
       canClose={false}
     >
+      <KeyListener onKeyDown={onKeyDown} />
       <Window.Content>
         <div
           style={{
@@ -112,39 +184,57 @@ export const ClassSelection = () => {
             height: '100%',
             padding: '8px 12px',
             display: 'flex',
-            gap: '10px',
+            flexDirection: 'column',
+            gap: '8px',
             lineHeight: 1.4,
           }}
         >
+          <div style={{ display: 'flex', flex: 1, minHeight: 0, gap: '10px' }}>
           <div className="Parchment__Rail">
+            {searchable && (
+              <input
+                type="text"
+                placeholder="Search to find a class"
+                value={search}
+                style={{
+                  ...inkInputStyle,
+                  boxSizing: 'border-box',
+                  flexShrink: 0,
+                  width: '100%',
+                  marginBottom: '8px',
+                }}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+            )}
             <div className="Parchment__Sheet Parchment__Scroll">
               {groups.length === 0 && (
                 <div style={{ padding: '8px 12px', color: INK_SOFT }}>
                   No classes available.
                 </div>
               )}
-              {groups.map((group) => (
+              {groups.length > 0 && shownGroups.length === 0 && (
+                <div style={{ padding: '8px 12px', color: INK_SOFT }}>
+                  No classes found.
+                </div>
+              )}
+              {shownGroups.map((group) => (
                 <div key={group.name}>
                   <div className="Parchment__Header">{group.name}</div>
                   {group.classes.map((option, index) => {
-                    const active =
-                      selected?.id === option.id &&
-                      !!selected.special === !!group.special;
+                    const key = optionKey(option.id, group.special);
                     return (
                       <button
                         key={option.id}
+                        ref={(element) => {
+                          buttons.current[key] = element;
+                        }}
                         type="button"
                         className={classNames([
                           'toc-link',
                           index % 2 === 0 && 'Parchment__Row--odd',
                         ])}
-                        style={optionStyle(active)}
-                        onClick={() =>
-                          act(
-                            group.special ? 'select_special' : 'select_class',
-                            { id: option.id },
-                          )
-                        }
+                        style={optionStyle(selectedKey === key)}
+                        onClick={() => pick(option.id, group.special)}
                       >
                         {option.name}
                         {option.plus > 0 && (
@@ -229,6 +319,19 @@ export const ClassSelection = () => {
                 This is my background
               </button>
             </div>
+          </div>
+          </div>
+          <div
+            className="Parchment__Note"
+            style={{
+              flexShrink: 0,
+              color: INK_SOFT,
+              fontSize: FONT_SMALL,
+              textAlign: 'center',
+            }}
+          >
+            By tapping a key on your keyboard, you may select the next class
+            whose name starts with that letter.
           </div>
         </div>
       </Window.Content>
