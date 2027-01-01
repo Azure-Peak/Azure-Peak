@@ -184,6 +184,9 @@
 /obj/item/clothing/cloak/raincloak/white
 	color = CLOTHING_WHITE
 
+obj/item/clothing/cloak/raincloak/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/head/hooded/rainhood
 	name = "hood"
 	desc = "This one will shelter me from the weather and my identity too."
@@ -318,6 +321,12 @@
 /obj/item/clothing/cloak/half/orange
 	color = CLOTHING_ORANGE
 
+/obj/item/clothing/cloak/half/naledi
+	color = CLOTHING_WOAD_BLUE
+
+/obj/item/clothing/cloak/half/otavan
+	color = CLOTHING_OTAVAN_BLUE
+
 /obj/item/clothing/cloak/half/rider
 	name = "rider cloak"
 	icon_state = "guardcloak"
@@ -373,6 +382,9 @@
 
 /obj/item/clothing/cloak/thief_cloak/mageblue
 	color = CLOTHING_MAGE_BLUE
+
+/obj/item/clothing/cloak/thief_cloak/green
+	color = CLOTHING_GREEN
 
 /obj/item/clothing/cloak/volfmantle
 	name = "volf mantle"
@@ -543,6 +555,10 @@
 	detail_tag = "_detail"
 	detail_color = CLOTHING_WHITE
 
+/obj/item/clothing/cloak/poncho/etruscan
+	color = CLOTHING_RED
+	detail_color = CLOTHING_YELLOW_OCHRE
+
 /obj/item/clothing/cloak/poncho/fancycoat
 	name = "fancy coat"
 	desc = "A loose garment that is usually draped across ones upper body. No one's quite sure of its cultural origin but it does look fancy."
@@ -638,6 +654,10 @@
 
 /obj/item/clothing/cloak/cotehardie/mageblue
 	color = CLOTHING_MAGE_BLUE
+
+/obj/item/clothing/cloak/cotehardie/otavan
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
 
 /obj/item/clothing/cloak/forrestercloak/autumn
 	name = "autumneer cloak"
@@ -740,6 +760,11 @@
 /obj/item/clothing/cloak/half/duelcape_alt/Initialize(mapload)
 	. = ..()
 	update_icon()
+
+/obj/item/clothing/cloak/half/duelcape/otavan
+	desc = "A duelist cape, dyed in the typical color of the Otavan routiers."
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
 
 // Cloak, Tabards.
 	// The most regal - if scandalous! - type of Cloak.
@@ -1005,6 +1030,11 @@
 		var/mob/L = loc
 		L.update_inv_cloak()
 
+/obj/item/clothing/cloak/tabard/stabard/otavan
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
+	detail_tag = "_quad"
+
 /obj/item/clothing/cloak/tabard/stabard/surcoat
 	name = "jupon"
 	icon_state = "surcoat"
@@ -1022,6 +1052,16 @@
 	name = "short jupon"
 	icon_state = "surcoat_short"
 	body_parts_covered = CHEST
+
+/obj/item/clothing/cloak/tabard/stabard/surcoat/short/etruscan
+	color = CLOTHING_GREEN
+	detail_color = CLOTHING_RED
+	detail_tag = "_spl"
+
+/obj/item/clothing/cloak/tabard/stabard/surcoat/otavan
+	color = CLOTHING_OTAVAN_BLUE
+	detail_color = CLOTHING_OTAVAN_ORANGE
+	detail_tag = "_quad"
 
 /obj/item/clothing/cloak/tabard/stabard/surcoat/guard
 	desc = "A jupon with the lord's heraldic colors."
@@ -1306,6 +1346,9 @@
 
 /obj/item/clothing/cloak/cape/red
 	color = CLOTHING_RED
+
+/obj/item/clothing/cloak/cape/magenta
+	color = CLOTHING_MAGENTA
 
 /obj/item/clothing/cloak/cape/guard/Initialize(mapload)
 	. = ..()

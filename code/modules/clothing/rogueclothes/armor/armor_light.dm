@@ -108,6 +108,9 @@
 	max_integrity = ARMOR_INT_CHEST_LIGHT_BASE
 	shiftable = FALSE
 
+/obj/item/clothing/suit/roguetown/armor/gambeson/light/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/suit/roguetown/armor/gambeson/light/dark
 	color = "#646464"
 

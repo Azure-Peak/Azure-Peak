@@ -121,6 +121,12 @@
 /obj/item/clothing/head/roguetown/roguehood/shalal/purple
 	color = CLOTHING_PURPLE
 
+/obj/item/clothing/head/roguetown/roguehood/shalal/naledi
+	color = CLOTHING_WOAD_BLUE
+
+/obj/item/clothing/head/roguetown/roguehood/shalal/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab
 	name = "hijab"
 	desc = "Flowing like blood from a wound, this tithe of cloth-and-silk spills out to the shoulders. It carries the telltale mark of Naledian stitcheries."
@@ -142,6 +148,9 @@
 	item_state = "hijab"
 	icon_state = "hijab"
 	naledicolor = TRUE
+
+/obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen/naledi
+	color = CLOTHING_WOAD_BLUE
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/pyro
 	name = "darksooted headscarf"
@@ -295,6 +304,12 @@
 /obj/item/clothing/head/roguetown/roguehood/studded/retinue/Destroy()
 	GLOB.lordcolor -= src
 	return ..()
+
+/obj/item/clothing/head/roguetown/roguehood/studded/purple
+	color = CLOTHING_PURPLE
+
+/obj/item/clothing/head/roguetown/roguehood/studded/magenta
+	color = CLOTHING_MAGENTA
 
 /obj/item/clothing/head/roguetown/antlerhood
 	name = "antlerhood"

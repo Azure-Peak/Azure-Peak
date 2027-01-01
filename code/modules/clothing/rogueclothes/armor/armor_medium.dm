@@ -409,6 +409,14 @@
 /obj/item/clothing/suit/roguetown/armor/brigandine/pyro/attack_right(mob/user)
 	return
 
+/obj/item/clothing/suit/roguetown/armor/brigandine/etruscan
+	detail_tag = "_det"
+	detail_color = CLOTHING_GREEN
+
+/obj/item/clothing/suit/roguetown/armor/brigandine/etruscan/Initialize(mapload)
+	. = ..()
+	update_icon()
+
 /obj/item/clothing/suit/roguetown/armor/brigandine/light
 	name = "lightweight brigandine"
 	desc = "A lightweight coat-of-plates, concealed underneath layers of dyeable leather. \
@@ -468,6 +476,14 @@
 /obj/item/clothing/suit/roguetown/armor/brigandine/light/retinue/Destroy()
 	GLOB.lordcolor -= src
 	return ..()
+
+/obj/item/clothing/suit/roguetown/armor/brigandine/light/etruscan
+	detail_tag = "_detail"
+	detail_color = CLOTHING_RED
+
+/obj/item/clothing/suit/roguetown/armor/brigandine/light/etruscan/Initialize(mapload)
+	. = ..()
+	update_icon()
 
 /obj/item/clothing/suit/roguetown/armor/brigandine/heavy
 	name = "coat of plates"

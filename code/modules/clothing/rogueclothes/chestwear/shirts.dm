@@ -65,6 +65,9 @@
 /obj/item/clothing/suit/roguetown/shirt/undershirt/scarlet
 	color = CLOTHING_SCARLET
 
+/obj/item/clothing/suit/roguetown/shirt/undershirt/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/suit/roguetown/shirt/undershirt/guard
 	color = CLOTHING_AZURE
 
@@ -77,7 +80,6 @@
 /obj/item/clothing/suit/roguetown/shirt/undershirt/guard/Destroy()
 	GLOB.lordcolor -= src
 	return ..()
-
 
 /obj/item/clothing/suit/roguetown/shirt/undershirt/guardsecond
 	color = CLOTHING_PURPLE

@@ -1448,6 +1448,8 @@
 	item_state = "irockhillarmet"
 	icon = 'icons/roguetown/clothing/special/donator.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
+	smeltresult = /obj/item/ingot/iron
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON
 
 /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/heavy/rockhill
 	name = "jacketed plate-and-maille"
@@ -3165,7 +3167,7 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/special/donator_onmob.dmi'
 
 /obj/item/clothing/cloak/eastcloak2/limerobes
-	name = "Eastern Yukata"
+	name = "eastern yukata"
 	desc = "The Yukata, a traditional Kazengun garment, is a casual summer kimono made of cotton or synthetic fabric. \
 	The Yukata is often seen at summer festivals, grand displays, and bathhouses."
 	body_parts_covered = null // Keyhole should show boob size and the outfit is too open to get in the way of sex
@@ -3179,6 +3181,39 @@
 	color = null
 
 /obj/item/clothing/cloak/eastcloak2/limerobes/equipped(mob/user, slot)
+	. = ..()
+	if(ishuman(user))
+		var/mob/living/carbon/human/H = user
+		var/obj/item/organ/breasts/B = H.getorganslot(ORGAN_SLOT_BREASTS)
+
+		if(B && B.breast_size == 3)
+			flags_inv &= ~HIDEBOOB
+			boobed = TRUE
+			boobed_detail = TRUE
+		else
+			flags_inv |= HIDEBOOB
+			boobed = FALSE
+			boobed_detail = FALSE
+
+		H.update_inv_wear_suit()
+
+/obj/item/clothing/suit/roguetown/armor/basiceast/crafteast/loadout/unirobes
+	name = "eastern yukata"
+	desc = "The Yukata, a traditional Kazengun garment, is a casual summer kimono made of cotton or synthetic fabric. \
+	The Yukata is often seen at summer festivals, grand displays, and bathhouses."
+	body_parts_covered = null // Keyhole should show boob size and the outfit is too open to get in the way of sex
+	icon_state = "unirobes"
+	item_state = "unirobes"
+	flags_inv = null
+	icon = 'icons/clothing/donor_clothes.dmi'
+	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
+	sleeved = 'icons/clothing/onmob/donor_sleeves_armor.dmi'
+	sleevetype = "unirobes"
+	color = null
+	detail_color = CLOTHING_RED
+	detail_tag = "_detail"
+
+/obj/item/clothing/suit/roguetown/armor/basiceast/crafteast/loadout/unirobes/equipped(mob/user, slot)
 	. = ..()
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user

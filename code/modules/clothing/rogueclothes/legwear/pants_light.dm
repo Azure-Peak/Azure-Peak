@@ -37,6 +37,9 @@
 	desc = "Funny tights!"
 	color = "#1E3B20"
 
+/obj/item/clothing/under/roguetown/tights/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/under/roguetown/tights/lord
 	color = "#865c9c"
 

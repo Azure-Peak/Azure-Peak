@@ -447,6 +447,10 @@
 	name = "Gift - Regional, Old Dobo Robe"
 	path = /obj/item/clothing/suit/roguetown/armor/basiceast/mentorsuit/loadout
 
+/datum/loadout_item/donator/universal/regional/eastdobodecorated/unirobes
+	name = "Donator Clothing - Dyeable Yukata"
+	path = /obj/item/clothing/suit/roguetown/armor/basiceast/crafteast/loadout/unirobes
+
 // --- NALEDI / RANESHEN ---
 
 /datum/loadout_item/donator/universal/regional/naledipontigambeson
