@@ -1232,6 +1232,14 @@
 
 // Golden amulets
 
+/datum/anvil_recipe/valuables/goldamulet
+	name = "Amulet, Gold"
+	category = "Gold"
+	req_bar = /obj/item/ingot/gold
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/neck/roguetown/carved/goldamulet
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
 /datum/anvil_recipe/valuables/goldamber
 	name = "Amber Amulet, Gold (+1 Amber)"
 	category = "Gold"
@@ -1306,6 +1314,14 @@
 
 // Silver Amulets
 
+/datum/anvil_recipe/valuables/silveramulet
+	name = "Amulet, Silver"
+	category = "Silver"
+	req_bar = /obj/item/ingot/silver
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/neck/roguetown/carved/silveramulet
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
 /datum/anvil_recipe/valuables/silveramber
 	name = "Amber Amulet, Silver (+1 Amber)"
 	category = "Silver"
@@ -1359,7 +1375,7 @@
 	craftdiff = SKILL_LEVEL_EXPERT
 	created_item = /obj/item/clothing/neck/roguetown/carved/silvercoral
 	display_category = ITEM_CAT_VALUABLES_RINGS
-a
+
 /datum/anvil_recipe/valuables/silveropal
 	name = "Opal Amulet, Silver (+1 Opal)"
 	category = "Silver"
@@ -1376,4 +1392,96 @@ a
 	additional_items = list(/obj/item/roguegem/turq)
 	craftdiff = SKILL_LEVEL_EXPERT
 	created_item = /obj/item/clothing/neck/roguetown/carved/silverturq
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+// Misc Gold Jewelry
+
+/datum/anvil_recipe/valuables/goldcirclet
+	name = "Circlet, Gold"
+	category = "Gold"
+	req_bar = /obj/item/ingot/gold
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/head/roguetown/circlet
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+/datum/anvil_recipe/valuables/goldheaddress
+	name = "Headdress, Gold"
+	category = "Gold"
+	req_bar = /obj/item/ingot/gold
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/head/roguetown/circlet/goldheaddress
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+/datum/anvil_recipe/valuables/golddiadem
+	name = "Diadem, Gold"
+	category = "Gold"
+	req_bar = /obj/item/ingot/gold
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/head/roguetown/circlet/golddiadem
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+/datum/anvil_recipe/valuables/goldbracelet
+	name = "Bracelet, Gold"
+	category = "Gold"
+	req_bar = /obj/item/ingot/gold
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/wrists/roguetown/goldbracelet
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+/datum/anvil_recipe/valuables/goldnosering
+	name = "Nose Chain, Gold"
+	category = "Gold"
+	req_bar = /obj/item/ingot/gold
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/mask/rogue/facemask/goldnosechain
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+/datum/anvil_recipe/valuables/goldveil
+	name = "Face Veil, Gold"
+	category = "Gold"
+	req_bar = /obj/item/ingot/gold
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/mask/rogue/facemask/goldveil
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+// Misc Silver Jewelry
+
+/datum/anvil_recipe/valuables/silverheaddress
+	name = "Headdress, Silver"
+	category = "Silver"
+	req_bar = /obj/item/ingot/silver
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/head/roguetown/circlet/silverheaddress
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+/datum/anvil_recipe/valuables/silverdiadem
+	name = "Diadem, Silver"
+	category = "Silver"
+	req_bar = /obj/item/ingot/silver
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/head/roguetown/circlet/silverdiadem
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+/datum/anvil_recipe/valuables/silverbracelet
+	name = "Bracelet, Silver"
+	category = "Silver"
+	req_bar = /obj/item/ingot/silver
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/wrists/roguetown/silverbracelet
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+/datum/anvil_recipe/valuables/silvernosechain
+	name = "Nose Chain, Silver"
+	category = "Silver"
+	req_bar = /obj/item/ingot/silver
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/mask/rogue/facemask/silvernosechain
+	display_category = ITEM_CAT_VALUABLES_RINGS
+
+/datum/anvil_recipe/valuables/silverveil
+	name = "Face Veil, Silver"
+	category = "Silver"
+	req_bar = /obj/item/ingot/silver
+	craftdiff = SKILL_LEVEL_EXPERT
+	created_item = /obj/item/clothing/mask/rogue/facemask/silverveil
 	display_category = ITEM_CAT_VALUABLES_RINGS

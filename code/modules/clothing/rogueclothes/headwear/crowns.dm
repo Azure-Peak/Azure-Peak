@@ -107,4 +107,35 @@
 	icon_state = "circlet_opal"
 	alternate_worn_layer = 8.9 //On top of helmet
 
+/obj/item/clothing/head/roguetown/circlet/golddiadem
+	name = "gold diadem"
+	desc = "A luxurious diadem forged out of gold. Often associated with the nobility of the early Grenzelhoftian Empire."
+	icon_state = "diadem_g"
+	smeltresult = /obj/item/ingot/gold
+
+/obj/item/clothing/head/roguetown/circlet/silverdiadem
+	name = "silver diadem"
+	desc = "A luxurious diadem forged out of silver. Often associated with the nobility of the early Grenzelhoftian Empire "
+	icon_state = "diadem_s"
+	smeltresult = /obj/item/ingot/silver
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+	materia = list(/datum/materia_aspect/lunar)
+
+/obj/item/clothing/head/roguetown/circlet/goldheaddress
+	name = "golden headdress"
+	desc = "A fancy headdress made out of small pieces of gold. Light and fashionable."
+	icon_state = "headdress_g"
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	smeltresult = /obj/item/ingot/gold
+
+/obj/item/clothing/head/roguetown/circlet/silverheaddress
+	name = "silver headdress"
+	desc = "A fancy headdress made out of small pieces of silver. Light and fashionable."
+	icon_state = "headdress_s"
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	smeltresult = /obj/item/ingot/silver
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+	materia = list(/datum/materia_aspect/lunar)
 

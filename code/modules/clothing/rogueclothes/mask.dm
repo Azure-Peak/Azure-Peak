@@ -493,6 +493,56 @@
 	max_integrity = ARMOR_INT_MASK_GOLD
 	smeltresult = /obj/item/ingot/gold
 
+/obj/item/clothing/mask/rogue/facemask/goldnosechain
+	name = "gold nosechain"
+	icon_state = "nosechain_g"
+	desc = "A fashionable nose chain with two rings."
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	armor = null
+	adjustable = FALSE
+	body_parts_covered = null
+	smeltresult = /obj/item/ingot/gold
+	sellprice = 65
+
+/obj/item/clothing/mask/rogue/facemask/silvernosechain
+	name = "silver nosechain"
+	icon_state = "nosechain_s"
+	desc = "A fashionable nose chain with two rings."
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	armor = null
+	adjustable = FALSE
+	body_parts_covered = null
+	smeltresult = /obj/item/ingot/silver
+	sellprice = 50
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+	materia = list(/datum/materia_aspect/lunar)
+
+/obj/item/clothing/mask/rogue/facemask/goldveil
+	name = "golden face veil"
+	icon_state = "veil_g"
+	desc = "A veil made out of golden chains."
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	armor = null
+	max_integrity = ARMOR_INT_SIDE_GOLD
+	body_parts_covered = FACE
+	smeltresult = /obj/item/ingot/gold
+	sellprice = 65
+
+/obj/item/clothing/mask/rogue/facemask/silverveil
+	name = "silver face veil"
+	icon_state = "veil_s"
+	desc = "A veil made out of silver chains."
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	armor = null
+	max_integrity = ARMOR_INT_SIDE_GOLD
+	body_parts_covered = FACE
+	smeltresult = /obj/item/ingot/silver
+	sellprice = 50
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+	materia = list(/datum/materia_aspect/lunar)
+
 /obj/item/clothing/mask/rogue/facemask/yoruku_oni
 	name = "oni mask"
 	desc = "A wood mask carved in the visage of demons said to stalk the mountains of Kazengun."

@@ -1804,6 +1804,27 @@
 	icon_state = "gold_amber"
 	desc = "A luxurious golden amulet encrusted with a polished piece of amber, donnable both on neck and wrist."
 
+/obj/item/clothing/neck/roguetown/carved/goldamulet
+	name = "gold amulet"
+	desc = "A simple gold amulet, donnable on both the neck."
+	icon_state = "amuletg"
+	adjustable = FALSE
+	slot_flags = ITEM_SLOT_NECK
+	smeltresult = /obj/item/ingot/gold
+	sellprice = 65
+
+/obj/item/clothing/neck/roguetown/carved/silveramulet
+	name = "silver amulet"
+	desc = "A simple silver amulet, donnable on both the neck."
+	icon_state = "amulets"
+	adjustable = FALSE
+	slot_flags = ITEM_SLOT_NECK
+	smeltresult = /obj/item/ingot/silver
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+	sellprice = 50
+	materia = list(/datum/materia_aspect/lunar)
+
 /obj/item/clothing/neck/roguetown/collar/prisoner
 	name = "castifico collar"
 	icon_state = "castifico_collar"
