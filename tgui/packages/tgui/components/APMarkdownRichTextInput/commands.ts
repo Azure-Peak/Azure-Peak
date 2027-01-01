@@ -100,7 +100,6 @@ const createDecorationSet = (doc: Node, i: number): DecorationSet => {
   const textContent = doc.textContent;
   const decorations: Decoration[] = parseDecorations(textContent);
 
-  parseDecorations(textContent);
   // for (let i = 0; i < textContent.length; i++) {
   //   const char = textContent[i];
   //   if (char === 's') {
