@@ -120,7 +120,7 @@
     }
 
     .TextArea::placeholder,
-    .ProseMirror-placeholder {
+    .ProseMirror[data-placeholder]::before {
       color: var(--color-label);
       font-style: italic;
       line-height: 1.35;

@@ -210,18 +210,24 @@ const LoadoutHeader = (props: { loadout: LoadoutState }) => {
 
   return (
     <div className="PreferencesMenu__Loadout__Header">
-      <Box color={total_cost >= max_points ? 'bad' : undefined}>
+      <Box bold color={total_cost >= max_points ? 'bad' : undefined}>
         Budget: {total_cost}/{max_points}
       </Box>
-      <Box color={effective_triumph_cost > triumphs ? 'bad' : undefined}>
+      <Box bold color={effective_triumph_cost > triumphs ? 'bad' : 'average'}>
         Triumphs:{' '}
-        {triumph_discount > 0 && total_triumph_cost > 0
-          ? `${total_triumph_cost} (-${Math.min(triumph_discount, total_triumph_cost)} free) = `
-          : null}
+        {triumph_discount > 0 && total_triumph_cost > 0 ? (
+          <>
+            {total_triumph_cost}{' '}
+            <Box inline color="good">
+              (-{Math.min(triumph_discount, total_triumph_cost)} free)
+            </Box>
+            {' = '}
+          </>
+        ) : null}
         {effective_triumph_cost}/{triumphs}
       </Box>
       {is_donator ? (
-        <Box>
+        <Box bold color="average">
           &#9733; Donator - +{donator_bonus} budget, {triumph_discount} TRI free
         </Box>
       ) : null}

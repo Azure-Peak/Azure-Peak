@@ -55,6 +55,15 @@ export const colorSelection = (color: string): Command => {
   };
 };
 
+const selectAllText: Command = (state, dispatch) => {
+  dispatch?.(
+    state.tr.setSelection(
+      TextSelection.create(state.doc, 1, state.doc.content.size - 1),
+    ),
+  );
+  return true;
+};
+
 const insertHardBreak: Command = (state, dispatch) => {
   const text = state.schema.nodes.text;
   if (!text) return false;
@@ -68,6 +77,8 @@ const insertHardBreak: Command = (state, dispatch) => {
 
 export const apmKeymap = keymap({
   Enter: insertHardBreak,
+  'Mod-Enter': insertHardBreak,
+  'Mod-a': selectAllText,
   'Ctrl-z': undo,
   'Ctrl-y': redo,
   // Custom stuff
@@ -80,18 +91,10 @@ export const apmKeymap = keymap({
 export const placeholderPlugin = (placeholder?: string): Plugin => {
   return new Plugin({
     props: {
-      decorations(state) {
-        if (state.doc.content.size > 0) return null;
-
-        const widget = document.createElement('span');
-        widget.className = 'ProseMirror-placeholder';
-        widget.textContent = placeholder || ' ';
-        widget.setAttribute('aria-hidden', 'true');
-
-        return DecorationSet.create(state.doc, [
-          Decoration.widget(0, widget, { side: -1 }),
-        ]);
-      },
+      attributes: (state): Record<string, string> =>
+        state.doc.textContent.length > 0 || !placeholder
+          ? {}
+          : { 'data-placeholder': placeholder },
     },
   });
 };
