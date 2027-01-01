@@ -100,7 +100,6 @@ const createDecorationSet = (doc: Node, i: number): DecorationSet => {
   const textContent = doc.textContent;
   const decorations: Decoration[] = parseDecorations(textContent);
 
-  parseDecorations(textContent);
   // for (let i = 0; i < textContent.length; i++) {
   //   const char = textContent[i];
   //   if (char === 's') {
@@ -133,21 +132,21 @@ const createDecorationSet = (doc: Node, i: number): DecorationSet => {
 const UPDATE_RATE = 100;
 export const markdownDecoratorPlugin = (): Plugin => {
   let i = 1;
-  let nextUpdate = Temporal.Now.instant();
+  let nextUpdate = 0;
   let storedDecorations = DecorationSet.empty;
 
   return new Plugin({
     props: {
       decorations(state) {
         // Limit update rate to UPDATE_RATEms
-        const time = Temporal.Now.instant();
-        if (Temporal.Instant.compare(time, nextUpdate) >= 0) {
+        const time = performance.now();
+        if (time >= nextUpdate) {
           storedDecorations = createDecorationSet(state.doc, i);
           i = (i + 1) / (state.doc.textContent.length - 1);
           if (!Number.isFinite(i)) {
             i = 1;
           }
-          nextUpdate = time.add({ milliseconds: UPDATE_RATE });
+          nextUpdate = time + UPDATE_RATE;
         }
 
         return storedDecorations;
