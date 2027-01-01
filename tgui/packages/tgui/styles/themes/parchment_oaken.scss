@@ -1,0 +1,23 @@
+@use 'parchment_dark' as *;
+
+@include dark-skin(
+  'parchment-oaken',
+  (
+    'bg': #0f1f15,
+    'raised': #16301f,
+    'shade': #2c5038,
+    'titlebar': #0a160e,
+    'ink': #dde3c8,
+    'ink-soft': #b4c0a0,
+    'title': #a8dca6,
+    'green': #7fd69a,
+    'link': #c6dc7c,
+    'link-hover': #f0f7cc,
+    'tint': #4a8a5c,
+    'active': #5fae74,
+    'light': #a8dcb0,
+    'trim': #9cba5c,
+    'field': #08130c,
+    'disabled': #61775f,
+  )
+);

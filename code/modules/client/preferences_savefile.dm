@@ -7,7 +7,7 @@
 //	where you would want the updater procs below to run
 
 //	This also works with decimals.
-#define SAVEFILE_VERSION_MAX	37
+#define SAVEFILE_VERSION_MAX	38
 
 /*
 SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Carn
@@ -53,6 +53,14 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		addtimer(CALLBACK(src, PROC_REF(force_reset_keybindings_direct)), 30)
 	if(current_version < 37 && islist(key_bindings) && !key_bindings["F10"]) // Add the AntagOOC default without resetting custom keybinds
 		key_bindings["F10"] = list("AntagOOC")
+	if(current_version < 38)
+		var/old_theme
+		S["tgui_theme"] >> old_theme
+		if(old_theme && old_theme != "azure_default")
+			old_theme = GLOB.retired_tgui_themes[old_theme] || old_theme
+			if(old_theme in GLOB.parchment_skins)
+				parchment_skin = old_theme
+		S.dir.Remove("tgui_theme")
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 30)
@@ -807,9 +815,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		estate_region	= TRADE_REGION_KINGSFIELD
 	political_faction	= sanitize_inlist(political_faction, GLOB.political_factions, POLITICAL_FACTION_NEUTRAL)
 	race_bonus		= sanitize_inlist_no_pick(race_bonus, pref_species.custom_selection, initial(race_bonus))
-	if(examine_theme in GLOB.retired_examine_themes)
-		examine_theme = GLOB.retired_examine_themes[examine_theme]
-	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.examine_themes, initial(examine_theme))
+	if(examine_theme in GLOB.retired_tgui_themes)
+		examine_theme = GLOB.retired_tgui_themes[examine_theme]
+	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.parchment_skins, initial(examine_theme))
 	textured_ooc_notes	= sanitize_bool(textured_ooc_notes, FALSE)
 	taur_type		= sanitize_inlist_no_pick(taur_type, pref_species.get_taur_list(), null)
 	averse_chosen_faction = sanitize_inlist(averse_chosen_faction, GLOB.averse_factions, initial(averse_chosen_faction))

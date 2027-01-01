@@ -1,0 +1,94 @@
+@use 'sass:map';
+@use 'parchment_base' as *;
+
+@mixin dark-skin($name, $colors) {
+  $ink: map.get($colors, 'ink');
+  $ink-soft: map.get($colors, 'ink-soft');
+  $raised: map.get($colors, 'raised');
+  $tint: map.get($colors, 'tint');
+  $active: map.get($colors, 'active');
+  $light: map.get($colors, 'light');
+  $trim: map.get($colors, 'trim');
+  $field: map.get($colors, 'field');
+  $link: map.get($colors, 'link');
+  $link-hover: map.get($colors, 'link-hover');
+
+  .theme-#{$name}:root {
+    --p-tint-min: 0.78;
+    --p-tint-max: 0.78;
+
+    @include parchment-skin(
+      (
+        'bg': map.get($colors, 'bg'),
+        'bg-light': $raised,
+        'bg-deep': $raised,
+        'bg-shadow': map.get($colors, 'shade'),
+        'titlebar': map.get($colors, 'titlebar'),
+        'ink': $ink,
+        'ink-soft': $ink-soft,
+        'ink-faint': $ink-soft,
+        'label': $ink-soft,
+        'title': map.get($colors, 'title'),
+        'seal-red': #f5a39c,
+        'seal-red-soft': #ec9d97,
+        'seal-green': map.get($colors, 'green'),
+        'seal-blue': #a3c8f5,
+        'seal-amber': #e8b95e,
+        'button-bg': rgba($tint, 0.28),
+        'tab-active-bg': rgba($active, 0.33),
+        'card-bg': rgba($raised, 0.6),
+        'card-shadow': rgba(0, 0, 0, 0.45),
+        'banner-bg': rgba(170, 70, 70, 0.22),
+        'banner-bg-soft': rgba(170, 70, 70, 0.12),
+        'badge-text': map.get($colors, 'titlebar'),
+        'section': rgba($raised, 0.6),
+        'section-shadow': inset 0 0 24px rgba(0, 0, 0, 0.25),
+        'titlebar-shadow': 0 2px 8px rgba(0, 0, 0, 0.5),
+        'accent': rgba($light, 0.28),
+        'accent-bright': rgba($trim, 0.6),
+        'border': rgba($light, 0.28),
+        'line': rgba($light, 0.36),
+        'rule': rgba($light, 0.32),
+        'control-bg': rgba($tint, 0.28),
+        'hover-bg': rgba($tint, 0.5),
+        'hover-border': rgba($trim, 0.7),
+        'hover-shadow': 0 0 6px rgba($trim, 0.2),
+        'active-bg': rgba($tint, 0.6),
+        'active-shadow': inset 1px 1px 3px rgba(0, 0, 0, 0.55),
+        'selected-bg': rgba($active, 0.42),
+        'selected-border': $trim,
+        'selected-text': $link-hover,
+        'field-bg': $field,
+        'selection-bg': rgba($active, 0.55),
+        'disabled': map.get($colors, 'disabled'),
+        'scrollbar-thumb': rgba($light, 0.4),
+        'glow': rgba($light, 0.12),
+        'close': rgba($trim, 0.55),
+        'close-hover': rgba(245, 163, 156, 0.95),
+        'close-hover-bg': rgba(170, 70, 70, 0.25),
+        'link': $link,
+        'link-visited': $link,
+        'link-hover': $link-hover,
+      )
+    );
+
+    .Input {
+      background: $field;
+      border: 2px solid rgba($trim, 0.55);
+      outline: 1px solid rgba(0, 0, 0, 0.6);
+      color: $ink;
+
+      &:focus-within {
+        border-color: $link-hover;
+        box-shadow:
+          inset 2px 2px 4px rgba(0, 0, 0, 0.5),
+          inset -1px -1px 0 rgba(255, 255, 255, 0.05),
+          0 0 5px rgba($trim, 0.45);
+      }
+    }
+  }
+
+  .theme-#{$name} .PreferencesMenu__InfoBar span[style*='color'] {
+    filter: contrast(0.7) brightness(1.7);
+  }
+}

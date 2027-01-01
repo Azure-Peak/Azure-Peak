@@ -50,7 +50,12 @@
 
 .theme-parchment-leatherbound,
 .theme-parchment-classic-black,
-.theme-parchment-azurite {
+.theme-parchment-azurite,
+.theme-parchment-oaken,
+.theme-parchment-raneshen,
+.theme-parchment-gilbranze,
+.theme-parchment-psydonic,
+.theme-parchment-lingyue {
   &[class] .Window.Window--wood {
     @include wood-tone(
       #3a2616,

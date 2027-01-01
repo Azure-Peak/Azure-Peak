@@ -61,7 +61,12 @@ export const FlavorTextPage = () => {
     <Stack fill>
       <Stack fill vertical>
         <Stack.Item align="center">
-          <img src={resolveAsset(headshot)} width="350px" height="350px" />
+          <img
+            src={resolveAsset(headshot)}
+            width="350px"
+            height="350px"
+            style={{ background: 'var(--pm-sheet)' }}
+          />
         </Stack.Item>
         <Stack.Item align="center">
           {artist_credit && (artist_link ?

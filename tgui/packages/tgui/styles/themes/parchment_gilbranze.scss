@@ -1,0 +1,23 @@
+@use 'parchment_dark' as *;
+
+@include dark-skin(
+  'parchment-gilbranze',
+  (
+    'bg': #1b140b,
+    'raised': #2c2111,
+    'shade': #5a4420,
+    'titlebar': #130d06,
+    'ink': #ecdcb4,
+    'ink-soft': #c4b184,
+    'title': #f0ca78,
+    'green': #9fcf86,
+    'link': #f0bb52,
+    'link-hover': #fff0c4,
+    'tint': #a07c34,
+    'active': #cba044,
+    'light': #ffe09a,
+    'trim': #d9ac4c,
+    'field': #0f0a04,
+    'disabled': #7d6d4c,
+  )
+);

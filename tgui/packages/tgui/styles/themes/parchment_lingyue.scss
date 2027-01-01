@@ -1,0 +1,23 @@
+@use 'parchment_dark' as *;
+
+@include dark-skin(
+  'parchment-lingyue',
+  (
+    'bg': #1c0c0a,
+    'raised': #2f1411,
+    'shade': #5f241f,
+    'titlebar': #140706,
+    'ink': #efe0c0,
+    'ink-soft': #c8b594,
+    'title': #f2c75e,
+    'green': #9fcf86,
+    'link': #f0c050,
+    'link-hover': #fff0c4,
+    'tint': #a03a34,
+    'active': #c84a40,
+    'light': #ffc0a0,
+    'trim': #dcae48,
+    'field': #100504,
+    'disabled': #80665a,
+  )
+);

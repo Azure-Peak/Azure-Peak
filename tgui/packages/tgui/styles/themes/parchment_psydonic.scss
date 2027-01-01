@@ -1,0 +1,23 @@
+@use 'parchment_dark' as *;
+
+@include dark-skin(
+  'parchment-psydonic',
+  (
+    'bg': #121419,
+    'raised': #1e2129,
+    'shade': #3c424f,
+    'titlebar': #0c0d11,
+    'ink': #dcdfe6,
+    'ink-soft': #aeb3be,
+    'title': #d5dded,
+    'green': #93cf98,
+    'link': #a9c6ee,
+    'link-hover': #f2f6ff,
+    'tint': #6c7890,
+    'active': #8b9ab8,
+    'light': #d4dcec,
+    'trim': #b4bccb,
+    'field': #090a0d,
+    'disabled': #6b707b,
+  )
+);

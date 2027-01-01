@@ -33,6 +33,11 @@ const SKIN_TO_SET: Record<string, string> = {
   parchment: 'book',
   vellum: 'paper',
   azurite: 'stone',
+  azure_green: 'book',
+  azure_purple: 'leather',
+  azure_gilbranze: 'stone',
+  azure_psydonic: 'stone',
+  azure_lingyue: 'paper',
 };
 
 const CUE_GAIN: Record<Cue, number> = {

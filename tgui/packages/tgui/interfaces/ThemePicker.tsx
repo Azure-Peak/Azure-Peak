@@ -17,8 +17,7 @@ type Theme = {
 };
 
 type ThemePickerData = {
-  parchment_skins: Theme[];
-  examine_themes: Theme[];
+  themes: Theme[];
   parchment_skin: string;
   examine_theme: string;
   textured_ooc_notes: BooleanLike;
@@ -30,11 +29,11 @@ const SWATCHES: Record<string, string> = {
   leatherbound: '#5a432a',
   classic_black: '#1a0b0b',
   azurite: '#2f4b7e',
-  azure_green: '#2c4a2c',
-  azure_purple: '#4b2f63',
-  azure_gilbranze: '#8a6a2c',
+  azure_green: '#3b6d48',
+  azure_purple: '#6b3c86',
+  azure_gilbranze: '#94712e',
   azure_psydonic: '#7d8894',
-  azure_lingyue: '#8f2f2f',
+  azure_lingyue: '#9c332c',
 };
 
 const columnStyle: CSSProperties = {
@@ -68,7 +67,10 @@ const ThemeList = (props: ThemeListProps) => {
   const { title, hint, themes, selected, onPick } = props;
 
   return (
-    <div className="Parchment__Sheet" style={{ overflow: 'hidden' }}>
+    <div
+      className="Parchment__Sheet"
+      style={{ flexShrink: 0, overflow: 'hidden' }}
+    >
       <div className="Parchment__Header">
         {title}{' '}
         <Tooltip content={hint} position="bottom">
@@ -103,15 +105,14 @@ const ThemeList = (props: ThemeListProps) => {
 export const ThemePicker = () => {
   const { act, data } = useBackend<ThemePickerData>();
   const {
-    parchment_skins = [],
-    examine_themes = [],
+    themes = [],
     parchment_skin,
     examine_theme,
     textured_ooc_notes,
   } = data;
 
   return (
-    <Window title="Themes" width={500} height={490} theme="parchment">
+    <Window title="Themes" width={500} height={560} theme="parchment">
       <Window.Content>
         <div
           style={{
@@ -126,7 +127,7 @@ export const ThemePicker = () => {
             <ThemeList
               title="TGUI Theme"
               hint="UI Theme to use for all UI windows"
-              themes={parchment_skins}
+              themes={themes}
               selected={parchment_skin}
               onPick={(theme) => act('parchment_skin', { theme })}
             />
@@ -144,7 +145,7 @@ export const ThemePicker = () => {
             <ThemeList
               title="Examine Theme"
               hint="Choose the theme others see on your examine panel. Saved with your character."
-              themes={examine_themes}
+              themes={themes}
               selected={examine_theme}
               onPick={(theme) => act('examine_theme', { theme })}
             />

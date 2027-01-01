@@ -26,15 +26,10 @@
 	return GLOB.tgui_always_state
 
 /datum/theme_picker/ui_static_data(mob/user)
-	return list(
-		"parchment_skins" = get_choices(GLOB.parchment_skins),
-		"examine_themes" = get_choices(GLOB.examine_themes),
-	)
-
-/datum/theme_picker/proc/get_choices(list/themes)
-	. = list()
-	for(var/key in themes)
-		. += list(list("key" = key, "name" = themes[key]))
+	var/list/themes = list()
+	for(var/key in GLOB.parchment_skins)
+		themes += list(list("key" = key, "name" = GLOB.parchment_skins[key]))
+	return list("themes" = themes)
 
 /datum/theme_picker/ui_data(mob/user)
 	return list(
@@ -58,10 +53,10 @@
 			prefs.parchment_skin = theme_key
 			prefs.save_preferences()
 		if("examine_theme")
-			if(!(theme_key in GLOB.examine_themes))
+			if(!(theme_key in GLOB.parchment_skins))
 				return
-			var/old_name = GLOB.examine_themes[prefs.examine_theme]
-			var/new_name = GLOB.examine_themes[theme_key]
+			var/old_name = GLOB.parchment_skins[prefs.examine_theme]
+			var/new_name = GLOB.parchment_skins[theme_key]
 			prefs.examine_theme = theme_key
 			prefs.verbose_pref_log_change(user, "notice", "Examine Theme", old_name, new_name)
 		if("textured_ooc_notes")

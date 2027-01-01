@@ -17,6 +17,12 @@ John Vinycomb, "Fictitious & Symbolic Creatures in Art" (Chapman and Hall, 1906)
 - parchment/art_griffin.png: https://www.gutenberg.org/cache/epub/40825/images/img058.jpg
 - parchment/art_phoenix.png: https://www.gutenberg.org/cache/epub/40825/images/img071.jpg
 - parchment/art_tigre.png: https://www.gutenberg.org/cache/epub/40825/images/img083.jpg
+- parchment/art_angel.png: https://www.gutenberg.org/cache/epub/40825/images/img014.jpg
+- parchment/art_cloud_dragon.png: https://www.gutenberg.org/cache/epub/40825/images/img020.jpg
+- parchment/art_dragon_phoenix.png: https://www.gutenberg.org/cache/epub/40825/images/img021.jpg
+- parchment/art_pelican.png: https://www.gutenberg.org/cache/epub/40825/images/img077.jpg
+- parchment/art_salamander.png: https://www.gutenberg.org/cache/epub/40825/images/img092.jpg
+- parchment/art_satyral.png: https://www.gutenberg.org/cache/epub/40825/images/img097.jpg
 
 George C. V. Holmes, "Ancient and Modern Ships, Part I: Wooden Sailing-Ships" (Wyman and Sons, 1906).
 - parchment/art_ship.png: https://www.gutenberg.org/cache/epub/33098/images/fig36.png
@@ -40,6 +46,9 @@ Henry Lee, "Sea Monsters Unmasked, and Sea Fables Explained" (William Clowes and
 John Ashton, "Curious Creatures in Zoology" (John C. Nimmo, 1890).
 - parchment/art_serpent.png: https://www.gutenberg.org/cache/epub/42508/images/i_272.jpg
 - parchment/art_seahorse.png: https://www.gutenberg.org/cache/epub/42508/images/i_234.jpg
+- parchment/art_manticora.png: https://www.gutenberg.org/cache/epub/42508/images/i_073.jpg
+- parchment/art_lamb_tree.png: https://www.gutenberg.org/cache/epub/42508/images/i_165.jpg
+- parchment/art_goose_tree.png: https://www.gutenberg.org/cache/epub/42508/images/i_176.jpg
 
 Champfleury, "Histoire de la caricature au moyen âge et sous la renaissance" (E. Dentu, 1875).
 - parchment/art_snail_hunt.png: https://www.gutenberg.org/cache/epub/58661/images/illu046.jpg

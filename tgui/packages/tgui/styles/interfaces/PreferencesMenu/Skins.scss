@@ -54,7 +54,12 @@
 .theme-parchment-vellum:root,
 .theme-parchment-leatherbound:root,
 .theme-parchment-classic-black:root,
-.theme-parchment-azurite:root {
+.theme-parchment-azurite:root,
+.theme-parchment-oaken:root,
+.theme-parchment-raneshen:root,
+.theme-parchment-gilbranze:root,
+.theme-parchment-psydonic:root,
+.theme-parchment-lingyue:root {
   --pm-sheet: var(--p-bg);
   --pm-sheet-stripe: rgba(110, 70, 20, 0.13);
   --pm-tab: var(--p-ink-soft);
@@ -196,6 +201,115 @@
   --pm-groove-light: rgba(170, 200, 245, 0.24);
   --pm-stripe: rgba(150, 185, 240, 0.055);
   --pm-sheet-stripe: rgba(150, 190, 255, 0.075);
+}
+
+.theme-parchment-oaken:root {
+  --pm-grain: url('~tgui/assets/parchment/art_wood_grain.png');
+  --pm-marginalia: url('~tgui/assets/parchment/art_lamb_tree.png');
+  --pm-dragons: url('~tgui/assets/parchment/art_goose_tree.png');
+  --pm-cockatrice: url('~tgui/assets/parchment/art_lamb_tree.png');
+  --pm-figure: #9cba5c;
+  --pm-row-text: #ccd3b6;
+  --pm-link: #c6dc7c;
+  --pm-link-hover: #f0f7cc;
+  --pm-warning: #ebb658;
+  --pm-panel: #0a1710;
+  --pm-page: #122519;
+  --pm-face-top: #2b4d35;
+  --pm-face-bottom: #1c3525;
+  --pm-pressed: #3b6d48;
+  --pm-edge: #050b07;
+  --pm-groove-dark: rgba(0, 0, 0, 0.6);
+  --pm-groove-light: rgba(168, 220, 176, 0.24);
+  --pm-stripe: rgba(168, 220, 176, 0.055);
+  --pm-sheet-stripe: rgba(168, 220, 176, 0.075);
+}
+
+.theme-parchment-raneshen:root {
+  --pm-grain: url('~tgui/assets/parchment/art_leather_grain.png');
+  --pm-marginalia: url('~tgui/assets/parchment/art_manticora.png');
+  --pm-dragons: url('~tgui/assets/parchment/art_manticora.png');
+  --pm-unicorn: url('~tgui/assets/parchment/art_satyral.png');
+  --pm-cockatrice: url('~tgui/assets/parchment/art_satyral.png');
+  --pm-figure: #d2a85a;
+  --pm-row-text: #d6c8d8;
+  --pm-link: #eaa6d6;
+  --pm-link-hover: #fbe0f4;
+  --pm-warning: #ebb658;
+  --pm-panel: #170c1e;
+  --pm-page: #26162f;
+  --pm-face-top: #4a2c5e;
+  --pm-face-bottom: #331e42;
+  --pm-pressed: #6b3c86;
+  --pm-edge: #0b0510;
+  --pm-groove-dark: rgba(0, 0, 0, 0.6);
+  --pm-groove-light: rgba(220, 176, 238, 0.24);
+  --pm-stripe: rgba(220, 176, 238, 0.055);
+  --pm-sheet-stripe: rgba(220, 176, 238, 0.075);
+}
+
+.theme-parchment-gilbranze:root {
+  --pm-marginalia: url('~tgui/assets/parchment/art_salamander.png');
+  --pm-dragons: url('~tgui/assets/parchment/art_salamander.png');
+  --pm-cockatrice: url('~tgui/assets/parchment/art_phoenix.png');
+  --pm-figure: #d9ac4c;
+  --pm-row-text: #dccb9e;
+  --pm-link: #f0bb52;
+  --pm-link-hover: #fff0c4;
+  --pm-warning: #ebb658;
+  --pm-panel: #130d06;
+  --pm-page: #21180c;
+  --pm-face-top: #5a4322;
+  --pm-face-bottom: #3b2b15;
+  --pm-pressed: #75581f;
+  --pm-edge: #0a0602;
+  --pm-groove-dark: rgba(0, 0, 0, 0.6);
+  --pm-groove-light: rgba(255, 224, 154, 0.24);
+  --pm-stripe: rgba(255, 224, 154, 0.055);
+  --pm-sheet-stripe: rgba(255, 224, 154, 0.075);
+}
+
+.theme-parchment-psydonic:root {
+  --pm-marginalia: url('~tgui/assets/parchment/art_angel.png');
+  --pm-dragons: url('~tgui/assets/parchment/art_pelican.png');
+  --pm-unicorn: url('~tgui/assets/parchment/art_angel.png');
+  --pm-figure: #b4bccb;
+  --pm-row-text: #cbcfd8;
+  --pm-link: #a9c6ee;
+  --pm-link-hover: #f2f6ff;
+  --pm-warning: #ebb658;
+  --pm-panel: #0c0d11;
+  --pm-page: #171a20;
+  --pm-face-top: #3b414c;
+  --pm-face-bottom: #2a2e37;
+  --pm-pressed: #505a6e;
+  --pm-edge: #050608;
+  --pm-groove-dark: rgba(0, 0, 0, 0.6);
+  --pm-groove-light: rgba(212, 220, 236, 0.24);
+  --pm-stripe: rgba(212, 220, 236, 0.055);
+  --pm-sheet-stripe: rgba(212, 220, 236, 0.075);
+}
+
+.theme-parchment-lingyue:root {
+  --pm-grain: url('~tgui/assets/parchment/art_wood_grain.png');
+  --pm-marginalia: url('~tgui/assets/parchment/art_dragon_phoenix.png');
+  --pm-dragons: url('~tgui/assets/parchment/art_cloud_dragon.png');
+  --pm-cockatrice: url('~tgui/assets/parchment/art_dragon_phoenix.png');
+  --pm-figure: #dcae48;
+  --pm-row-text: #e0cfae;
+  --pm-link: #f0c050;
+  --pm-link-hover: #fff0c4;
+  --pm-warning: #ebb658;
+  --pm-panel: #140706;
+  --pm-page: #230f0d;
+  --pm-face-top: #752420;
+  --pm-face-bottom: #4e1715;
+  --pm-pressed: #9c332c;
+  --pm-edge: #0a0202;
+  --pm-groove-dark: rgba(0, 0, 0, 0.6);
+  --pm-groove-light: rgba(255, 192, 160, 0.24);
+  --pm-stripe: rgba(255, 192, 160, 0.055);
+  --pm-sheet-stripe: rgba(255, 192, 160, 0.075);
 }
 
 .theme-parchment-classic-black .Window {

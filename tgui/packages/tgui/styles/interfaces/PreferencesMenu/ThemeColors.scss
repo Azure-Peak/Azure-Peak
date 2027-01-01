@@ -1,4 +1,3 @@
-@use 'sass:map';
 @use './Mixins' as *;
 
 $default-colors: (
@@ -9,30 +8,6 @@ $default-colors: (
   'faith-geneism': #818181,
 );
 
-// These define the cs-colors for each theme supported, add new entries with new
-// tgui themes
-$theme-colors: (
-  'azure_gilbranze': (),
-  'azure_green': (),
-  'azure_lingyue': (),
-  'azure_psydonic': (
-    'virtue': #86683b,
-    'vice': #720c0c,
-    'faith': #978311,
-  ),
-  'azure_purple': (
-    'virtue': #86683b,
-    'vice': #880f0f,
-    'faith': #978311,
-  ),
-);
-
 :root {
   @include cs-colors($default-colors);
-}
-
-@each $theme, $colors in $theme-colors {
-  .theme-#{$theme}:root {
-    @include cs-colors(map.merge($default-colors, $colors));
-  }
 }

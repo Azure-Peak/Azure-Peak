@@ -117,7 +117,7 @@
 		for(var/name in mappings)
 			var/url = mappings[name]
 			// Not encoding since asset strings are considered safe
-			if(copytext(name, -4) == ".css")
+			if(copytext(name, -4) == ".css" && name != "v4shim.css")
 				inline_assets_str += "Byond.loadCss('[url]', true);\n"
 			else if(copytext(name, -3) == ".js")
 				inline_assets_str += "Byond.loadJs('[url]', true);\n"

@@ -24,6 +24,11 @@ const SKIN_THEMES: Record<string, string> = {
   leatherbound: 'parchment-leatherbound',
   classic_black: 'parchment-classic-black',
   azurite: 'parchment-azurite',
+  azure_green: 'parchment-oaken',
+  azure_purple: 'parchment-raneshen',
+  azure_gilbranze: 'parchment-gilbranze',
+  azure_psydonic: 'parchment-psydonic',
+  azure_lingyue: 'parchment-lingyue',
 };
 const SKIN_PREFIX = 'skin_';
 

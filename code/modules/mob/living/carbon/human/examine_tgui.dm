@@ -245,7 +245,7 @@
 		char_examine_theme = pref.examine_theme
 		textured_ooc_notes = pref.textured_ooc_notes
 	// Validate — reject unknown keys, fall back to default
-	if(char_examine_theme && !(char_examine_theme in GLOB.examine_themes))
+	if(char_examine_theme && !(char_examine_theme in GLOB.parchment_skins))
 		char_examine_theme = "classic_black"
 
 	var/list/data = list(
