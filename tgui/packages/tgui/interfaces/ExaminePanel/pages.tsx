@@ -114,11 +114,17 @@ export const FlavorTextPage = () => {
               >
                 {oocNotesIndex === 'SFW' && (
                   // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
-                  <Box dangerouslySetInnerHTML={oocHTML} />
+                  <Box
+                    className="ExaminePanel__Prose"
+                    dangerouslySetInnerHTML={oocHTML}
+                  />
                 )}
                 {oocNotesIndex === 'NSFW' && (
                   // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
-                  <Box dangerouslySetInnerHTML={oocnsfwHTML} />
+                  <Box
+                    className="ExaminePanel__Prose"
+                    dangerouslySetInnerHTML={oocnsfwHTML}
+                  />
                 )}
               </Section>
             </Stack.Item>
@@ -158,7 +164,10 @@ export const FlavorTextPage = () => {
           {flavorTextIndex === 'SFW' && (
             <>
               {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
-              <Box dangerouslySetInnerHTML={flavorHTML} />
+              <Box
+                className="ExaminePanel__Prose"
+                dangerouslySetInnerHTML={flavorHTML}
+              />
               {ooc_extra_image && (
                 <Box mt={1} textAlign="center">
                   <Image maxWidth="100%" src={resolveAsset(ooc_extra_image)} />
@@ -169,7 +178,10 @@ export const FlavorTextPage = () => {
           {flavorTextIndex === 'NSFW' && (
             <>
               {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
-              <Box dangerouslySetInnerHTML={nsfwHTML} />
+              <Box
+                className="ExaminePanel__Prose"
+                dangerouslySetInnerHTML={nsfwHTML}
+              />
               {canViewNsfwFlavorText && nsfw_ooc_extra_image && (
                 <Box mt={1} textAlign="center">
                   <Image

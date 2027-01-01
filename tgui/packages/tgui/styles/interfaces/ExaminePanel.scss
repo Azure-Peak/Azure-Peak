@@ -1,0 +1,12 @@
+$pterra-skins: azurite, oaken, raneshen, gilbranze, psydonic, lingyue;
+
+.ExaminePanel__Prose {
+  padding: 0 9px;
+  font-synthesis-weight: auto;
+}
+
+@each $skin in $pterra-skins {
+  .theme-parchment-#{$skin} .ExaminePanel__Prose {
+    font-family: 'Pterra', Georgia, serif;
+  }
+}
