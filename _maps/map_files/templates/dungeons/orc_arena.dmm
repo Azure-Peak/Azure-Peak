@@ -815,10 +815,6 @@
 	},
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/under/cave/orc_arena)
-"nB" = (
-/obj/structure/mineral_door/wood,
-/turf/closed/wall/mineral/rogue/stonebrick,
-/area/rogue/under/cave/orc_arena)
 "oX" = (
 /obj/effect/decal/remains/human{
 	pixel_x = 6;
@@ -2773,7 +2769,7 @@ cN
 cO
 cl
 cl
-nB
+yR
 cl
 ZO
 cl

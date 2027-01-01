@@ -94,6 +94,7 @@ const EncampmentTable = ({
           <th>Region</th>
           <th>Occupied By</th>
           <th>Threat</th>
+          <th>Recommended Fellowship Size</th>
           <th>Threat Cleared</th>
           <th>Rumored Artifact</th>
           <th>Last Report</th>
@@ -122,6 +123,7 @@ const EncampmentTable = ({
                 {status.text}
               </td>
               <td>{encampmentThreat(encampment) || '-'}</td>
+              <td>{encampment.size || '-'}</td>
               <td>{encampment.bands ? `${encampment.bands} bands` : '-'}</td>
               <td>{encampment.rumor || '-'}</td>
               <td style={{ color: INK_SOFT }}>{encampment.reported || '-'}</td>

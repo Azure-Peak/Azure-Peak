@@ -5,6 +5,7 @@
 	area_types = list(/area/rogue/under/cave/taricheamanor)
 	guard_spot_budget = TARICHEA_MANOR_GUARD_SPOT_BUDGET
 	threat_bands_cleared = TARICHEA_MANOR_THREAT_BANDS
+	recommended_size = TARICHEA_MANOR_FELLOWSHIP_SIZE
 	clear_value = TARICHEA_MANOR_CLEAR_VALUE
 	boss_guards = TARICHEA_MANOR_BOSS_GUARDS
 	horde_boss_fight = TRUE
@@ -17,9 +18,10 @@
 	stash_room_guards = TARICHEA_MANOR_STASH_ROOM_GUARDS
 	occupying_factions = list(
 		/datum/dungeon_faction/tarichea_manor/deadites = 40,
-		/datum/dungeon_faction/drow = 20,
-		/datum/dungeon_faction/rogue_mages = 20,
-		/datum/dungeon_faction/madmen = 20,
+		/datum/dungeon_faction/drow = 15,
+		/datum/dungeon_faction/baothans = 20,
+		/datum/dungeon_faction/rogue_aavnic = 15,
+		/datum/dungeon_faction/rogue_psydonites = 10,
 	)
 
 /datum/dungeon_faction/tarichea_manor/deadites
@@ -49,4 +51,7 @@
 		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
 		/obj/item/rogueweapon/halberd/artifact = 1,
 		/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/broom/artifact = 1,
 	)

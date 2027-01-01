@@ -16,6 +16,7 @@
 	var/list/shield_types = list()
 	var/list/excluded_guard_types = list()
 	var/list/completion_pool = list()
+	var/list/utility_pool = list()
 	var/list/valuables = list()
 	var/list/room_type_weights = list()
 	var/list/room_twist_weights = list()

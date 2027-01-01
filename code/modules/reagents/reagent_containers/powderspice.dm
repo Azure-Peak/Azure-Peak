@@ -102,6 +102,12 @@
 				reagents.trans_to(C, 1, transfered_by = thrownthing.thrower, method = "swallow")
 	qdel(src)
 
+/obj/item/reagent_containers/powder/proc/npc_sniff(mob/living/user)
+	user.visible_message(span_notice("[user] sniffs [src]."))
+	playsound(user, 'sound/items/sniff.ogg', 100, FALSE)
+	reagents.trans_to(user, reagents.total_volume, transfered_by = user, method = "swallow")
+	qdel(src)
+
 /obj/item/reagent_containers/powder/attack(mob/M, mob/user, def_zone)
 	if(!canconsume(M, user))
 		return FALSE
@@ -287,11 +293,13 @@
 
 /datum/reagent/moondust/on_mob_metabolize(mob/living/M)
 	M.flash_fullscreen("whiteflash")
-	animate(M.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
-	animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
+	if(M.client)
+		animate(M.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
+		animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
 
 /datum/reagent/moondust/on_mob_end_metabolize(mob/living/M)
-	animate(M.client)
+	if(M.client)
+		animate(M.client)
 
 /datum/reagent/moondust/on_mob_life(mob/living/carbon/M)
 	narcolepsy_drug_up(M)
@@ -333,11 +341,13 @@
 /datum/reagent/moondust_purest/on_mob_metabolize(mob/living/M)
 	M.playsound_local(M, 'sound/ravein/small/hello_my_friend.ogg', 100, FALSE)
 	M.flash_fullscreen("whiteflash")
-	animate(M.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
-	animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
+	if(M.client)
+		animate(M.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
+		animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
 
 /datum/reagent/moondust_purest/on_mob_end_metabolize(mob/living/M)
-	animate(M.client)
+	if(M.client)
+		animate(M.client)
 
 /datum/reagent/moondust_purest/on_mob_life(mob/living/carbon/M)
 	narcolepsy_drug_up(M)
@@ -389,13 +399,15 @@
 	..()
 	L.playsound_local(L, 'sound/ravein/small/hello_my_friend.ogg', 100, FALSE)
 	L.flash_fullscreen("whiteflash")
-	animate(L.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
-	animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
+	if(L.client)
+		animate(L.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
+		animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
 
 /datum/reagent/starsugar/on_mob_end_metabolize(mob/living/L)
 	L.remove_status_effect(/datum/status_effect/buff/starsugar)
 	L.remove_movespeed_modifier(type)
-	animate(L.client)
+	if(L.client)
+		animate(L.client)
 	..()
 
 /datum/reagent/starsugar/on_mob_life(mob/living/carbon/M)

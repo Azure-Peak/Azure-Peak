@@ -21,6 +21,7 @@
 	ambushable = FALSE
 	d_intent = INTENT_DODGE
 	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_SASU
 	npc_archetype = /datum/npc_archetype/infamous/ruma/sasu
 
 /mob/living/carbon/human/species/human/northern/ruma_sasu/after_creation()

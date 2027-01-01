@@ -143,7 +143,7 @@
 	loadouts = list(
 		/datum/npc_loadout/kit/caster/telomancer,
 		/datum/npc_loadout/armor/light/drow,
-		/datum/npc_loadout/kit/drow_flavor,
+		/datum/npc_loadout/kit/drow_flavor/caster,
 	)
 
 /datum/npc_archetype/drow/caster/geomancer
@@ -152,7 +152,7 @@
 	loadouts = list(
 		/datum/npc_loadout/kit/caster/geomancer,
 		/datum/npc_loadout/armor/light/drow,
-		/datum/npc_loadout/kit/drow_flavor,
+		/datum/npc_loadout/kit/drow_flavor/caster,
 	)
 
 /datum/npc_archetype/drow/spellblade
@@ -181,41 +181,44 @@
 
 /datum/npc_loadout/armor/light/drow/apprentice
 	armor = /obj/item/clothing/suit/roguetown/armor/leather
-	pants = /obj/item/clothing/under/roguetown/trou/leather
 	wrists = /obj/item/clothing/wrists/roguetown/bracers/leather
-	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
+	shoes = /obj/item/clothing/shoes/roguetown/boots
 
 //** FLAVOR **//
 
 /datum/npc_loadout/kit/drow_flavor
-	cloak = list(
-		/obj/item/clothing/cloak/raincloak/mortus = 13,
-		/obj/item/clothing/cloak/half/rider/red = 13,
-		/obj/item/clothing/cloak/half = 14,
-		NPC_NOTHING = 60,
-	)
+	custom_fit_slots = list("mask")
+	cloak = /obj/item/clothing/cloak/raincloak/purple
 	mask = list(
-		/obj/item/clothing/mask/rogue/facemask = 40,
-		/obj/item/clothing/mask/rogue/shepherd/shadowmask/delf = 40,
-		/obj/item/clothing/mask/rogue/xylixmask = 20,
+		/obj/item/clothing/head/roguetown/roguehood/shalal/purple = 60,
+		/obj/item/clothing/mask/rogue/facemask/shadowfacemask = 40,
 	)
 	neck = list(
-		/obj/item/clothing/neck/roguetown/coif/heavypadding = 34,
+		/obj/item/clothing/neck/roguetown/coif/heavypadding/black = 34,
 		/obj/item/clothing/neck/roguetown/leather = 33,
 		/obj/item/clothing/neck/roguetown/gorget = 33,
 	)
 	head = list(
 		/obj/item/clothing/head/roguetown/helmet/kettle/iron = 66,
-		/obj/item/clothing/head/roguetown/helmet/leather/volfhelm = 34,
+		/obj/item/clothing/head/roguetown/roguehood/studded/purple = 34,
 	)
 
 /datum/npc_loadout/kit/drow_flavor/archer
-	mask = /obj/item/clothing/mask/rogue/facemask
-	neck = /obj/item/clothing/neck/roguetown/coif/heavypadding
-	head = /obj/item/clothing/head/roguetown/helmet/leather
+	custom_fit_slots = list("mask", "cloak")
+	cloak = /obj/item/clothing/cloak/half/shadowcloak
+	mask = /obj/item/clothing/mask/rogue/facemask/shadowfacemask
+	neck = /obj/item/clothing/neck/roguetown/coif/heavypadding/black
+	head = /obj/item/clothing/head/roguetown/roguehood/studded/purple
+
+/datum/npc_loadout/kit/drow_flavor/caster
+	custom_fit_slots = list("armor", "mask", "cloak")
+	cloak = /obj/item/clothing/cloak/half/shadowcloak
+	armor = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy/shadowrobe
+	head = /obj/item/clothing/head/roguetown/roguehood/studded/purple
 
 /datum/npc_loadout/kit/drow_flavor/scourge
-	mask = /obj/item/clothing/mask/rogue/shepherd/shadowmask/delf
+	cloak = /obj/item/clothing/cloak/scaledcloak
+	mask = /obj/item/clothing/head/roguetown/roguehood/shalal/purple
 	neck = /obj/item/clothing/neck/roguetown/gorget
 	head = /obj/item/clothing/head/roguetown/helmet/kettle/iron
 	belt = /obj/item/storage/belt/rogue/leather/black
@@ -226,7 +229,7 @@
 	cloak = null
 	head = null
 	mask = /obj/item/clothing/mask/rogue/facemask/shadowfacemask
-	neck = /obj/item/clothing/neck/roguetown/coif/heavypadding
+	neck = /obj/item/clothing/neck/roguetown/coif/heavypadding/black
 
 //** WEAPONS **//
 

@@ -91,6 +91,9 @@
 /obj/item/clothing/suit/roguetown/shirt/undershirt/purple
 	color = CLOTHING_PURPLE
 
+/obj/item/clothing/suit/roguetown/shirt/undershirt/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/suit/roguetown/shirt/undershirt/brown
 	color = "#6b5445"
 

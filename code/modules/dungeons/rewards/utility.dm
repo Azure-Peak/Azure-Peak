@@ -290,7 +290,7 @@
 
 /obj/item/endless_bandages
 	name = "endless bandages"
-	desc = "A roll of bandages that just seems to never, ever end."
+	desc = "A roll of bandages that seems to never end...or well, it regrow one once in a while."
 	icon = 'icons/roguetown/items/surgery.dmi'
 	icon_state = "bandageroll2"
 	w_class = WEIGHT_CLASS_SMALL
@@ -319,14 +319,19 @@
 
 /obj/item/endless_bandages/attack_right(mob/user)
 	if(item_flags & IN_STORAGE)
+		to_chat(user, span_warning("I need to take [src] out first."))
 		return
 	take_bandage(user)
 
 /obj/item/endless_bandages/attackby(obj/item/I, mob/user, params)
-	var/datum/component/conjured_supply/supply = GetComponent(/datum/component/conjured_supply)
-	if(!(I in supply.unused))
+	if(!istype(I, /obj/item/natural/cloth/bandage) || !I.GetComponent(/datum/component/conjured_item))
 		return ..()
-	user.transferItemToLoc(I, src)
+	if(length(contents) >= ENDLESS_BANDAGES_MAX)
+		to_chat(user, span_warning("[src] is full."))
+		return TRUE
+	if(user.transferItemToLoc(I, src))
+		var/datum/component/conjured_supply/supply = GetComponent(/datum/component/conjured_supply)
+		supply.track(I)
 	return TRUE
 
 /obj/item/endless_bandages/Entered(atom/movable/arrived, atom/old_loc)
@@ -336,6 +341,8 @@
 /obj/item/endless_bandages/Exited(atom/movable/gone, direction)
 	. = ..()
 	update_icon_state()
+	var/datum/component/conjured_supply/supply = GetComponent(/datum/component/conjured_supply)
+	supply?.on_used(gone)
 
 /obj/item/endless_bandages/update_icon_state()
 	icon_state = length(contents) >= ENDLESS_BANDAGES_MAX ? "bandageroll2" : "bandageroll1"
@@ -354,10 +361,7 @@
 
 /obj/item/endless_bandages/proc/on_bandage_moved(obj/item/bandage, atom/old_loc)
 	SIGNAL_HANDLER
-	if(istype(bandage.loc, /obj/item/bodypart))
-		var/datum/component/conjured_supply/supply = GetComponent(/datum/component/conjured_supply)
-		supply.on_used(bandage)
-	else if(istype(old_loc, /obj/item/bodypart) && !QDELETED(bandage))
+	if(istype(old_loc, /obj/item/bodypart) && !QDELETED(bandage))
 		var/datum/component/conjured_item/conjured = bandage.GetComponent(/datum/component/conjured_item)
 		addtimer(CALLBACK(conjured, TYPE_PROC_REF(/datum/component/conjured_item, dispel)), 1)
 
@@ -502,7 +506,24 @@
 	resistance_flags = FIRE_PROOF
 	smeltresult = null
 	sellprice = ARTIFACT_SELLPRICE
-	COOLDOWN_DECLARE(regrow_cooldown)
+	var/meals_held = 1
+	var/max_bites
+	var/bites_left
+	var/regrow_timer
+	var/list/bites_eaten = list()
+
+/obj/item/reagent_containers/food/snacks/artifact/Initialize(mapload)
+	. = ..()
+	max_bites = bitesize * meals_held
+	bites_left = max_bites
+
+/obj/item/reagent_containers/food/snacks/artifact/examine(mob/user)
+	. = ..()
+	. += span_info("It has [bites_left] of [max_bites] bites left.")
+
+/obj/item/reagent_containers/food/snacks/artifact/get_mechanics_examine(mob/user)
+	. = ..()
+	. += span_info("It regrows a bite every [DisplayTimeText(ENDLESS_FOOD_BITE_DELAY)].")
 
 /obj/item/reagent_containers/food/snacks/artifact/ComponentInitialize()
 	. = ..()
@@ -515,19 +536,31 @@
 	return
 
 /obj/item/reagent_containers/food/snacks/artifact/attack(mob/living/M, mob/living/user, def_zone)
-	if(!COOLDOWN_FINISHED(src, regrow_cooldown))
+	if(!bites_left && user.used_intent.type != INTENT_HARM && !user.cmode)
+		to_chat(user, span_warning("[src] has not regrown yet."))
 		return FALSE
 	return ..()
 
 /obj/item/reagent_containers/food/snacks/artifact/On_Consume(mob/living/eater)
-	var/finished = bitecount >= bitesize
-	if(finished)
-		for(var/reagent_type in list_reagents)
-			reagents.add_reagent(reagent_type, list_reagents[reagent_type], tastes.Copy())
+	reagents.clear_reagents()
+	for(var/reagent_type in list_reagents)
+		reagents.add_reagent(reagent_type, list_reagents[reagent_type], tastes.Copy())
+	var/datum/weakref/eater_ref = WEAKREF(eater)
+	bites_eaten[eater_ref]++
+	bitecount = bites_eaten[eater_ref]
 	..()
-	if(finished)
-		bitecount = 0
-		COOLDOWN_START(src, regrow_cooldown, ENDLESS_FOOD_REGROW_DELAY)
+	if(bitecount >= bitesize)
+		bites_eaten -= eater_ref
+	bitecount = 0
+	bites_left = max(bites_left - 1, 0)
+	if(!regrow_timer)
+		regrow_timer = addtimer(CALLBACK(src, PROC_REF(regrow_bite)), ENDLESS_FOOD_BITE_DELAY, TIMER_STOPPABLE)
+
+/obj/item/reagent_containers/food/snacks/artifact/proc/regrow_bite()
+	regrow_timer = null
+	bites_left++
+	if(bites_left < max_bites)
+		regrow_timer = addtimer(CALLBACK(src, PROC_REF(regrow_bite)), ENDLESS_FOOD_BITE_DELAY, TIMER_STOPPABLE)
 
 /obj/item/reagent_containers/food/snacks/artifact/squyres_delight
 	name = "endless squyre's delight"
@@ -554,6 +587,108 @@
 	bitesize = 3
 	eat_effect = /datum/status_effect/buff/snackbuff
 	extra_eat_effect = /datum/status_effect/buff/sweet
+
+/obj/item/reagent_containers/food/snacks/artifact/onigiri_kai
+	name = "Onigiri Kai"
+	desc = "Unlike the original, this one is an infinite edible riceball."
+	artifact_glow = ARTIFACT_GLOW_SILVER
+	icon = 'modular/Neu_Food/icons/cooked/cooked_rice.dmi'
+	icon_state = "rice"
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_FULL_MEAL)
+	tastes = list("rice" = 1)
+	bitesize = 4
+	eat_effect = /datum/status_effect/buff/mealbuff
+
+/obj/item/reagent_containers/food/snacks/artifact/great_ham
+	name = "Great Haunch of Ham"
+	desc = "This seemingly infinite haunch of smoked ham will sate the hunger of anyone who eat it. How delicious!"
+	artifact_glow = ARTIFACT_GLOW_ORANGE
+	icon = 'modular/Neu_Food/icons/cooked/cooked_meat.dmi'
+	icon_state = "ham_s6"
+	dish_type = DISH_MEAT
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_MEAL_AND_HALF)
+	tastes = list("smoky hog" = 1)
+	w_class = WEIGHT_CLASS_NORMAL
+	bitesize = 6
+	meals_held = 2
+	eat_effect = /datum/status_effect/buff/greatmealbuff
+
+/obj/item/reagent_containers/food/snacks/artifact/cheese_wheel
+	name = "Ancyent Cheese Wheel"
+	desc = "An aged cheese wheel that is likely over century old, and yet, it seems to never, ever, deplete."
+	artifact_glow = ARTIFACT_GLOW_YELLOW
+	icon = 'modular/Neu_Food/icons/others/dairy.dmi'
+	icon_state = "blue_cheese"
+	cuisine = CUISINE_OTAVAIS|CUISINE_NORTHERN|CUISINE_ETRUSCAN
+	dish_type = DISH_DAIRY
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_FULL_MEAL)
+	tastes = list("cheese" = 1)
+	w_class = WEIGHT_CLASS_NORMAL
+	bitesize = 5
+	meals_held = 2
+	eat_effect = /datum/status_effect/buff/snackbuff
+
+/obj/item/reagent_containers/food/snacks/artifact/hardtack
+	name = "Squire Errant's Sustenance"
+	desc = "A stack of hardtack that whenever you divide, seems to regrow over and over and over. It is enough to feed an armee."
+	artifact_glow = ARTIFACT_GLOW_GREY
+	icon = 'modular/Neu_Food/icons/cooked/cooked_baked.dmi'
+	icon_state = "tack6"
+	cuisine = CUISINE_NORTH_IMPERIAL|CUISINE_NORTHERN
+	dish_type = DISH_BREAD
+	faretype = FARE_POOR
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_HALF_MEAL)
+	tastes = list("spelt" = 1)
+	w_class = WEIGHT_CLASS_TINY
+	bitesize = 6
+	meals_held = 4
+
+/obj/item/reagent_containers/food/snacks/artifact/frybird_bucket
+	name = "Kouken's Frybird Bucket"
+	desc = "Also known as \"karaage\", this is a Kazengunese style of frybird with crispy, thin skin made with potato flour, invented back in the dae of the Celestial Empire. This is a sign of Astrata's favor upon the nobles of Kazengun, for letting them eat such a delicious food. This bucket seems to be infinite. It is considered a sacred artifact."
+	artifact_glow = ARTIFACT_GLOW_GOLD
+	artifact_tag = ARTIFACT_TAG_SACRED
+	portable = FALSE
+	icon = 'modular/Neu_Food/icons/cooked/cooked_meat_meal.dmi'
+	icon_state = "frybirdbucket"
+	cuisine = CUISINE_SOUTHEASTERN
+	dish_type = DISH_POULTRY
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_MEAL_AND_QUARTER)
+	tastes = list("frybird" = 1)
+	w_class = WEIGHT_CLASS_NORMAL
+	bitesize = 4
+	meals_held = 3
+	eat_effect = /datum/status_effect/buff/mealbuff
+
+/obj/item/reagent_containers/food/snacks/artifact/dragees
+	name = "Infinite Dragees"
+	desc = "These candies never seems to end..."
+	artifact_glow = ARTIFACT_GLOW_TEAL
+	icon = 'modular/Neu_Food/icons/others/sweet.dmi'
+	icon_state = "dragee3"
+	cuisine = CUISINE_OTAVAIS
+	dish_type = DISH_SWEET|DISH_MEAT
+	faretype = FARE_LAVISH
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_QUARTER_MEAL)
+	tastes = list("nutty sugariness" = 1)
+	w_class = WEIGHT_CLASS_TINY
+	bitesize = 3
+	eat_effect = /datum/status_effect/buff/sweet
+
+/obj/item/reagent_containers/food/snacks/artifact/chocolate
+	name = "Abundant Chocolate"
+	desc = "This chocolate bar never seems to end..."
+	artifact_glow = ARTIFACT_GLOW_PURPLE
+	icon = 'modular/Neu_Food/icons/others/sweet.dmi'
+	icon_state = "chocolate"
+	cuisine = CUISINE_OTAVAIS
+	dish_type = DISH_SWEET|DISH_DAIRY
+	faretype = FARE_LAVISH
+	list_reagents = list(/datum/reagent/consumable/nutriment = NUTRITION_HALF_MEAL)
+	tastes = list("sugary richness" = 1)
+	w_class = WEIGHT_CLASS_TINY
+	bitesize = 4
+	eat_effect = /datum/status_effect/buff/sweet
 
 /obj/item/flashlight/flare/torch/lantern/artifact
 	name = "undying lamptern"
@@ -666,107 +801,6 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/clothing/ring/glow
-	var/glow_color
-	var/glow_range = GLOW_RING_LIGHT_RANGE
-	var/glow_lit = TRUE
-	middle_click_layers = FALSE
-	var/active_item = FALSE
-	var/obj/effect/dummy/lighting_obj/moblight/glow_light
-
-/obj/item/clothing/ring/glow/Destroy()
-	QDEL_NULL(glow_light)
-	return ..()
-
-/obj/item/clothing/ring/glow/equipped(mob/living/user, slot)
-	. = ..()
-	if(active_item || (slot != SLOT_RING && slot != SLOT_GLOVES))
-		return
-	active_item = TRUE
-	user.add_filter("glow_ring_outline", 2, list("type" = "outline", "color" = glow_color, "size" = 0.5))
-	update_glow_light(user)
-
-/obj/item/clothing/ring/glow/proc/update_glow_light(mob/living/user)
-	QDEL_NULL(glow_light)
-	if(active_item && glow_lit)
-		glow_light = user.mob_light(glow_color, glow_range, GLOW_RING_LIGHT_POWER)
-
-/obj/item/clothing/ring/glow/dropped(mob/living/user)
-	. = ..()
-	if(!active_item)
-		return
-	active_item = FALSE
-	user.remove_filter("glow_ring_outline")
-	QDEL_NULL(glow_light)
-
-/obj/item/clothing/ring/glow/get_mechanics_examine(mob/user)
-	. = ..()
-	. += span_info("Middle click to turn the light on or off. The glow stays on.")
-
-/obj/item/clothing/ring/glow/MiddleClick(mob/living/user, params)
-	if(loc != user)
-		return
-	glow_lit = !glow_lit
-	to_chat(user, span_info("I turn the light of [src] [glow_lit ? "on" : "off"]."))
-	update_glow_light(user)
-
-/obj/item/clothing/ring/glow/artifact
-	sellprice = ARTIFACT_SELLPRICE
-
-/obj/item/clothing/ring/glow/artifact/ComponentInitialize()
-	. = ..()
-	AddComponent(/datum/component/artifact)
-
-/obj/item/clothing/ring/glow/artifact/red
-	name = "red ring"
-	desc = "This peculiar artifact makes its bearer bear a very red glow around them, illuminating their surroundings with a red light. It is useful at night. And it has absolutely no disastrous consequences. As we all know, in a realistic world, certain people would not be illuminated with say, a red glow to indicate that they're someone to kill in a contract.</br>It is believed that forty-eight red rings were gifted to the Duke of Azuria in 1441 by a Gronnic Jarl who retrieved them from a vault in the Northern Empty, but most of them were lost in a storm."
-	icon_state = "g_ring_ruby"
-	artifact_glow = ARTIFACT_GLOW_RED
-	glow_color = GLOW_RING_RED
-
-/obj/item/clothing/ring/glow/artifact/blue
-	name = "blue ring"
-	desc = "This peculiar artifact makes its bearer bear a very blue glow around them, illuminating their surroundings with a blue light. It is useful at night. And it has absolutely no disastrous consequences. As we all know, in a realistic world, certain people would not be illuminated with say, a blue glow to indicate that they're someone on the Duchy's side in a contract.</br>It is believed that forty-eight blue rings were gifted to the Duke of Azuria in 1495 by the Pope. However, most of the rings were lost when the caravan was ambushed by Gronnic raiders."
-	icon_state = "g_ring_sapphire"
-	artifact_glow = ARTIFACT_GLOW_BLUE
-	glow_color = GLOW_RING_BLUE
-
-/obj/item/clothing/ring/glow/artifact/green
-	name = "green ring"
-	desc = "If it glows green it has to be an elf.</br>Not to be outdone, the Count of Rosawood ordered forty-eight green rings to be forged in 1497 to match the ones gifted to the Duke of Azuria. Then, it is said that Xylix possessed the artificer-smith responsible and he had them distributed to vagrants and strange people, only leaving one for the Count. The artificer-smith still lyves to this dae in merry contentment."
-	icon_state = "g_ring_emerald"
-	artifact_glow = ARTIFACT_GLOW_GREEN
-	glow_color = GLOW_RING_GREEN
-
-/obj/item/clothing/ring/glow/artifact/psy
-	name = "psyring"
-	desc = "This ring fills you with the light of ENDURING.</br>Hundreds of Psy-rings were worn and brought in by the invading Otavan army during the War of the Valley. Many of them did not make it back with their owners. Some of them still have the names of their owners engraved in them. Others carry a sword or axe mark from when they were hacked off their owner's fingers."
-	icon_state = "psysignet"
-	artifact_glow = ARTIFACT_GLOW_SILVER
-	glow_color = GLOW_RING_PSY
-
-/obj/item/clothing/ring/glow/replica
-	sellprice = REPLICA_GLOW_RING_SELLPRICE
-	glow_range = REPLICA_GLOW_RING_LIGHT_RANGE
-
-/obj/item/clothing/ring/glow/replica/red
-	name = "replica red ring"
-	desc = "An inferior replica of the original legendary red ring, giving off less light than the original. The light can be toggled on and off by MIDDLE-clicking. But not the glow."
-	icon_state = "g_ring_ruby"
-	glow_color = GLOW_RING_RED
-
-/obj/item/clothing/ring/glow/replica/blue
-	name = "replica blue ring"
-	desc = "An inferior replica of the original legendary blue ring, giving off less light than the original. The light can be toggled on and off by MIDDLE-clicking. But not the glow."
-	icon_state = "g_ring_sapphire"
-	glow_color = GLOW_RING_BLUE
-
-/obj/item/clothing/ring/glow/replica/green
-	name = "replica green ring"
-	desc = "An inferior replica of the original legendary green ring, giving off less light than the original. The light can be toggled on and off by MIDDLE-clicking. But not the glow."
-	icon_state = "g_ring_emerald"
-	glow_color = GLOW_RING_GREEN
-
 /obj/item/clothing/ring/ringing_stone
 	name = "ringing stone"
 	desc = "Someone had the genius idea of stapling a sending stone to a gold ring and thus created a two wae communication device. It is unknown why no one else has replicated this experiment."
@@ -797,3 +831,102 @@
 	if(loc != user)
 		return ..()
 	speak_through_stone(user, src, paired_with)
+
+/obj/item/rogueweapon/huntingknife/chefknife/artifact
+	name = "butcherer's knife"
+	desc = "A wicked sharp knife that also has exceptional force. It looks like it will yield extra meat when butchering."
+	force = BUTCHERER_KNIFE_FORCE
+	max_blade_int = 200 + ARTIFACT_SHARPNESS
+	max_integrity = 175 + ARTIFACT_1H_INTEGRITY
+	butcher_extra_meat = BUTCHERER_KNIFE_EXTRA_MEAT
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
+
+/obj/item/rogueweapon/huntingknife/chefknife/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/structure/handcart/artifact
+	name = "handcart of the nomad"
+	desc = "A bottomless handcart, allegedly commissioned en masse by an Aavnic orc raider who decided he needed a better cart to hold his loot. Unfortunately, most of them were stolen after a rival tribe made off with them."
+	resistance_flags = INDESTRUCTIBLE
+	flags_1 = NODECONSTRUCT_1
+	maximum_capacity = NOMAD_HANDCART_CAPACITY
+	upgradeable = FALSE
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
+
+/obj/structure/handcart/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/soap/artifact
+	name = "soap of cleansing"
+	desc = "An herbal soap that is meant to cleanse anything and everything quickly."
+	icon_state = "soap_herbal"
+	grind_results = null
+	cleanspeed = CLEANSING_SOAP_SCRUB_TIME
+	bathe_time = CLEANSING_SOAP_BATHE_TIME
+	clean_strength = CLEAN_GOD
+	infinite = TRUE
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_TEAL
+
+/obj/item/soap/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/broom/artifact
+	name = "broom of the handmaid"
+	desc = "A broom that would clean exceptionally quickly, allegedly owned by one of Hael I's personal handmaidens. It also makes an exceptionally sturdy weapon for a broom, and can SMASH someone away."
+	gripped_intents = list(/datum/intent/use, /datum/intent/mace/strike/wood, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash/wood)
+	force = HANDMAID_BROOM_FORCE
+	force_wielded = HANDMAID_BROOM_FORCE_WIELDED
+	max_integrity = HANDMAID_BROOM_INTEGRITY
+	wdefense = HANDMAID_BROOM_WDEF
+	base_sweep_time = HANDMAID_BROOM_SWEEP_TIME
+	min_sweep_time = HANDMAID_BROOM_SWEEP_TIME
+	firefuel = 0
+	resistance_flags = FIRE_PROOF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PINK
+
+/obj/item/broom/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/lockpick/artifact
+	name = "The skeleton key"
+	desc = "A lockpick that never breaks."
+	resistance_flags = INDESTRUCTIBLE
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_SILVER
+
+/obj/item/lockpick/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/halberd/bardiche/scythe/artifact
+	name = "Dendor's reaping"
+	desc = "A blessed scythe that nearly instantly reaps all of the grasses in front of it, and makes for a great weapon too."
+	gripped_intents = list(/datum/intent/spear/cut/bardiche, /datum/intent/spear/cut/bardiche/cleave, /datum/intent/axe/chop/scythe, /datum/intent/reap/dendor)
+	force = 15 + ARTIFACT_1H_FORCE
+	force_wielded = 33 + ARTIFACT_2H_FORCE
+	max_blade_int = 300 + ARTIFACT_SHARPNESS
+	max_integrity = 300 + ARTIFACT_2H_INTEGRITY
+	wdefense = 5 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_GREEN
+	artifact_tag = ARTIFACT_TAG_SACRED
+
+/obj/item/rogueweapon/halberd/bardiche/scythe/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/halberd/bardiche/scythe/artifact/pre_attack(atom/target, mob/living/user, params)
+	if(..())
+		return TRUE
+	return try_reap(target, user)

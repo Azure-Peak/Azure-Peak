@@ -2969,4 +2969,7 @@ GLOBAL_LIST_INIT(sight_trait_signals, build_sight_trait_signals())
 	if(!key)
 		return
 	ghostize(FALSE)
+	set_ssd_indicator(FALSE)
+	cancel_disconnected_admin_alert()
+	last_logout_time = 0
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)

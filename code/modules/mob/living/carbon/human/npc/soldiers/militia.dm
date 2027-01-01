@@ -15,7 +15,7 @@
 	npc_archetype = /datum/npc_archetype/militia/bowman
 
 /mob/living/carbon/human/species/human/northern/militia/deserter
-	MAP_LABEL("MILITIA - DESERT")
+	MAP_LABEL("MILITIA - DESRTR")
 	npc_archetype = /datum/npc_archetype/militia/deserter
 	threat_point = THREAT_MODERATE
 	ambush_faction = "bandits"

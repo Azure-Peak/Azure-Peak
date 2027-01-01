@@ -2499,6 +2499,11 @@
 	},
 /turf/open/floor/rogue/hexstone,
 /area/rogue/indoors/town/tavern)
+"awI" = (
+/obj/structure/fluff/walldeco/church/line,
+/obj/effect/landmark/deaths_door/exit,
+/turf/open/floor/rogue/churchmarble,
+/area/rogue/under/cave/scarymaze)
 "awL" = (
 /obj/structure/table/wood/long_table/mid/alt,
 /obj/structure/fluff/psycross/copper{
@@ -18621,7 +18626,6 @@
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/outdoors/mountains/decap)
 "dkD" = (
-/obj/effect/landmark/dungeon_stash,
 /obj/effect/decal/cleanable/blood/drip{
 	pixel_x = -2;
 	pixel_y = 1
@@ -44675,7 +44679,6 @@
 /turf/open/floor/rogue/twig,
 /area/rogue/indoors/town)
 "hGD" = (
-/obj/effect/landmark/dungeon_stash,
 /obj/effect/decal/carpet/kover_black{
 	pixel_y = -12
 	},
@@ -81793,6 +81796,12 @@
 "nRO" = (
 /turf/open/floor/rogue/rooftop/green/north,
 /area/rogue/outdoors/mountains)
+"nRT" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 1
+	},
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/taricheamanor)
 "nRU" = (
 /obj/effect/decal/cobbleedge{
 	dir = 5;
@@ -97519,6 +97528,13 @@
 	},
 /turf/open/floor/rogue/concrete,
 /area/rogue/under/town/basement/keep)
+"qwp" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 8
+	},
+/obj/structure/bars/pipe,
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/underdark/north/foundry)
 "qwq" = (
 /obj/effect/decal/herringbone{
 	dir = 5
@@ -101754,7 +101770,6 @@
 /area/rogue/outdoors/town)
 "rhA" = (
 /obj/structure/ritualcircle/necra,
-/obj/effect/landmark/deaths_door/exit,
 /turf/open/floor/rogue/dirt,
 /area/rogue/under/cave/scarymaze)
 "rhC" = (
@@ -104537,6 +104552,12 @@
 	},
 /turf/open/floor/rogue/wood,
 /area/rogue/indoors)
+"rFR" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 8
+	},
+/turf/open/floor/rogue/metal/barograte,
+/area/rogue/under/underdark/north/foundry)
 "rFX" = (
 /obj/structure/stairs,
 /turf/open/floor/rogue/ruinedwood/spiral,
@@ -108542,6 +108563,7 @@
 /turf/open/floor/rogue/carpet/lord/center,
 /area/rogue/under/cave/licharena/bossroom)
 "spc" = (
+/obj/effect/landmark/dungeon_stash,
 /obj/structure/fluff/walldeco/church/line{
 	dir = 8;
 	pixel_x = -4
@@ -117975,10 +117997,6 @@
 /area/rogue/indoors/town)
 "tSG" = (
 /obj/structure/table/wood,
-/obj/item/rogueweapon/stoneaxe/battle{
-	desc = "A steel battleaxe of war. Has a wicked edge. Stained in the blood of countless victims.";
-	name = "gutspiller"
-	},
 /obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -133993,6 +134011,10 @@
 /obj/structure/flora/roguetree/burnt,
 /turf/open/floor/rogue/grasscold,
 /area/rogue/druidsgrove)
+"wGs" = (
+/obj/effect/oneway/dungeon_fog,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/fishmandungeon)
 "wGv" = (
 /obj/structure/fluff/railing/corner/south_east,
 /obj/structure/fluff/railing/corner/south_west,
@@ -135127,6 +135149,12 @@
 	dir = 4
 	},
 /area/rogue/under/cave/his_vault/two)
+"wQl" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 4
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/underdark/north/workers_quarters)
 "wQp" = (
 /obj/structure/fluff/railing/corner/south_west,
 /turf/open/floor/rogue/dirt/road,
@@ -142923,8 +142951,8 @@
 /area/rogue/under/cave/his_vault)
 "ygi" = (
 /obj/structure/rack/rogue/shelf/biggest,
-/obj/effect/spawner/lootdrop/artifact/utility,
-/obj/effect/spawner/lootdrop/artifact/utility,
+/obj/item/trade_curio,
+/obj/item/trade_curio,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/outdoors/exposed/bath/vault)
 "ygj" = (
@@ -152302,8 +152330,8 @@ fVh
 fVh
 fVh
 fVh
-fVh
-xdk
+rFR
+qwp
 fVh
 fVh
 fVh
@@ -178966,7 +178994,7 @@ bgx
 bgx
 cWo
 cWo
-iMb
+wQl
 coA
 tVn
 cpM
@@ -246498,7 +246526,7 @@ fct
 fct
 fES
 pXe
-rry
+wGs
 rry
 rry
 rry
@@ -246950,7 +246978,7 @@ fct
 fct
 fES
 fES
-rry
+wGs
 rry
 rry
 rry
@@ -247402,7 +247430,7 @@ fES
 fES
 fES
 fES
-rry
+wGs
 rry
 lbl
 rry
@@ -507227,7 +507255,7 @@ hBk
 hFC
 ftE
 xag
-bNT
+awI
 kee
 jOW
 bpr
@@ -535157,7 +535185,7 @@ daH
 daH
 daH
 daH
-daH
+nRT
 vAV
 daH
 daH
@@ -535609,7 +535637,7 @@ daH
 daH
 daH
 daH
-daH
+nRT
 vAV
 daH
 daH
@@ -536061,7 +536089,7 @@ daH
 daH
 daH
 daH
-daH
+nRT
 vAV
 daH
 daH

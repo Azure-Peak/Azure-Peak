@@ -11,6 +11,7 @@
 	icon_state = "net"
 	gender = NEUTER
 	throw_speed = 0.8
+	flags_ai_inventory = AI_ITEM_THROWING
 
 /obj/item/net/Initialize(mapload)
 	. = ..()

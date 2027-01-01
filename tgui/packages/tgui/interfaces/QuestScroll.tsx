@@ -193,7 +193,7 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
               tooltip={data.blockade_greater_blocker}
               onClick={() => act('call_greater_challenge')}
             >
-              Give me a GREATER challenge!
+              Call a vote for a GREATER challenge (PVP)
             </ScrollButton>
           </div>
         </>

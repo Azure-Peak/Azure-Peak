@@ -55,18 +55,18 @@
 
 /datum/npc_archetype/rogue_dwarf/miner/bomber
 	name = "Rogue Dwarf Bomber"
-	threat_point = THREAT_HIGH
+	threat_point = THREAT_TOUGH
 	ai_controller = /datum/ai_controller/human_npc/bomber
 	loadouts = list(
-		/datum/npc_loadout/armor/light/rogue_dwarf_miner,
+		/datum/npc_loadout/armor/medium/rogue_dwarf_bomber,
 		/datum/npc_loadout/kit/rogue_dwarf_bombs,
 	)
 
-/datum/npc_archetype/infamous/dwarf/grudgebearer_soldier/rogue
+/datum/npc_archetype/infamous/dwarf/isenban_dreng/rogue
 	threat_point = THREAT_ELITE
 	stat_modifiers = list("constitution" = 3, "willpower" = 2, "strength" = 1, "speed" = -2)
 
-/datum/npc_archetype/infamous/dwarf/trollslayer/rogue
+/datum/npc_archetype/infamous/dwarf/hornwulf/rogue
 	threat_point = THREAT_ELITE
 	stat_modifiers = list("strength" = 1, "constitution" = 3, "willpower" = 1, "intelligence" = -3, "speed" = -1, "perception" = -1)
 
@@ -75,8 +75,9 @@
 /datum/npc_loadout/armor/medium/rogue_dwarf
 	head = list(
 		/obj/item/clothing/head/roguetown/helmet/kettle/minershelm,
-		/obj/item/clothing/head/roguetown/helmet/kettle/iron,
+		/obj/item/clothing/head/roguetown/helmet/horned,
 	)
+	cloak = /obj/item/clothing/cloak/half/orange
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson
@@ -87,8 +88,19 @@
 	belt = /obj/item/storage/belt/rogue/leather/black
 
 /datum/npc_loadout/armor/light/rogue_dwarf_miner
+	cloak = /obj/item/clothing/cloak/apron/blacksmith
 	head = /obj/item/clothing/head/roguetown/helmet/kettle/minershelm
+	neck = /obj/item/clothing/neck/roguetown/leather
 	armor = /obj/item/clothing/suit/roguetown/armor/gambeson
+	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
+	belt = /obj/item/storage/belt/rogue/leather/black
+
+/datum/npc_loadout/armor/medium/rogue_dwarf_bomber
+	head = /obj/item/clothing/head/roguetown/helmet/heavy/dwarven/smith
+	armor = /obj/item/clothing/suit/roguetown/armor/plate/full/dwarven/smith
+	shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/black
+	gloves = /obj/item/clothing/gloves/roguetown/leather
 	pants = /obj/item/clothing/under/roguetown/heavy_leather_pants
 	shoes = /obj/item/clothing/shoes/roguetown/boots/leather
 	belt = /obj/item/storage/belt/rogue/leather/black

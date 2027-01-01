@@ -347,7 +347,7 @@
 
 /datum/action/cooldown/spell/projectile/blowingdust/cast(atom/cast_on)
 	var/mob/living/user = owner
-	switch(user.rmb_intent?.name)
+	switch(npc_controlled() ? "strong" : user.rmb_intent?.name)
 		if("feint")
 			projectile_type = /obj/projectile/magic/blowingdust/spice
 		if("aimed")

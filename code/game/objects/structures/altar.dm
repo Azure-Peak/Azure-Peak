@@ -189,6 +189,9 @@ SUBSYSTEM_DEF(church_altar)
 	if(HAS_TRAIT(offering, TRAIT_CHURCH_IMPORTED))
 		to_chat(user, span_warning("The altar refuses items imported by the Church."))
 		return TRUE
+	if(offering.artifact_tag == ARTIFACT_TAG_CURIO)
+		to_chat(user, span_warning("The altar refuses curios."))
+		return TRUE
 	for(var/obj/item/item as anything in offering.GetAllContents(/obj/item))
 		if(item.unmintable)
 			to_chat(user, span_warning("The altar refuses stolen goods and town property."))

@@ -386,12 +386,17 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	if(A.first_time_text in mind.areas_entered)
 		return
 	mind.areas_entered += A.first_time_text
+	show_area_text(A.first_time_text)
+
+/mob/living/proc/show_area_text(text)
+	if(!client)
+		return
 	var/atom/movable/screen/area_text/T = new()
 	client.screen += T
 	T.maptext = {"<span style='vertical-align:top; text-align:center;
 				color: #820000; font-size: 300%;
 				text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black;
-				font-family: "Blackmoor LET", "Pterra";'>[A.first_time_text]</span>"}
+				font-family: "Blackmoor LET", "Pterra";'>[text]</span>"}
 	T.maptext_width = 205
 	T.maptext_height = 209
 	T.maptext_x = 12

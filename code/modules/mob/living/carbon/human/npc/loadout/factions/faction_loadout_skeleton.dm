@@ -215,6 +215,7 @@
 
 /datum/npc_archetype/skeleton/bogguard/master
 	name = "Bog Skeleton Master"
+	name_culture = /datum/name_culture/azurian
 	threat_point = THREAT_DEADLY
 	statpack = /datum/npc_statpack/line/t3
 	armor_training = ARMOR_CLASS_HEAVY
@@ -229,6 +230,7 @@
 
 /datum/npc_archetype/skeleton/fallenduke
 	name = "The Fallen 'Duke'"
+	name_culture = /datum/name_culture/celestial
 	threat_point = THREAT_ELITE
 	stat_modifiers = null
 	tactics = NPC_TACTICS_TRAINED
@@ -247,6 +249,7 @@
 
 /datum/npc_archetype/skeleton/lich
 	name = "Lich Knight"
+	name_culture = /datum/name_culture/celestial
 	threat_point = THREAT_ELITE
 	stat_modifiers = null
 	tactics = NPC_TACTICS_TRAINED
@@ -287,6 +290,7 @@
 
 /datum/npc_archetype/skeleton/notorious/lich_knight
 	name = "Lich Knight"
+	name_culture = /datum/name_culture/celestial
 	loadouts = list(
 		/datum/npc_loadout/armor/heavy/black_knight/padded,
 		list(
@@ -297,6 +301,7 @@
 
 /datum/npc_archetype/skeleton/notorious/ancient_knight
 	name = "Ancient Death Knight"
+	name_culture = /datum/name_culture/celestial
 	loadouts = list(
 		/datum/npc_loadout/armor/heavy/paalloy_halfplate,
 		list(
@@ -309,6 +314,7 @@
 
 /datum/npc_archetype/skeleton/notorious/bog_master
 	name = "Bog Skeleton Master"
+	name_culture = /datum/name_culture/azurian
 	stat_modifiers = list("strength" = 2, "willpower" = 1, "constitution" = 2)
 	loadouts = list(
 		/datum/npc_loadout/kit/bog_skeleton,
@@ -321,6 +327,7 @@
 
 /datum/npc_archetype/skeleton/zizo
 	name = "Avantyne Skeleton Warrior"
+	name_culture = /datum/name_culture/celestial
 	statpack = /datum/npc_statpack/line/t3 //on par w/ dwarf skeletons
 	stat_modifiers = null
 	tactics = NPC_TACTICS_TRAINED
@@ -338,6 +345,7 @@
 
 /datum/npc_archetype/skeleton/zizo_heavy
 	name = "Avantyne Skeleton Bulwark"
+	name_culture = /datum/name_culture/celestial
 	statpack = /datum/npc_statpack/line/t3 //on par w/ dwarf skeletons
 	stat_modifiers = null
 	tactics = NPC_TACTICS_TRAINED
@@ -355,6 +363,7 @@
 
 /datum/npc_archetype/skeleton/zizo_pyromancer
 	name = "Avantyne Skeleton Pyromancer"
+	name_culture = /datum/name_culture/celestial
 	threat_point = THREAT_ELITE_PLUS + THREAT_CASTER_PREMIUM
 	statpack = /datum/npc_statpack/caster/t4
 	stat_modifiers = list("constitution" = 4, "willpower" = 2)
@@ -375,6 +384,7 @@
 
 /datum/npc_archetype/skeleton/king_guard
 	name = "Forgotten Exarch Guard"
+	name_culture = /datum/name_culture/celestial
 	threat_point = THREAT_ELITE
 	statpack = /datum/npc_statpack/line/t4
 	stat_modifiers = null
@@ -390,6 +400,7 @@
 
 /datum/npc_archetype/skeleton/forgotten_king
 	name = "Forgotten Exarch"
+	name_culture = /datum/name_culture/celestial
 	threat_point = THREAT_ELITE_PLUS
 	statpack = /datum/npc_statpack/skeleton/forgotten_king
 	stat_modifiers = null

@@ -40,6 +40,7 @@
 	ambushable = FALSE
 	d_intent = INTENT_DODGE
 	threat_point = THREAT_APEX
+	boss_class = BOSS_CLASS_BLACKOAK_RANGER
 	boss_name_file = "strings/rt/names/elf/elfwm.txt"
 	boss_female_name_file = "strings/rt/names/elf/elfwf.txt"
 	npc_archetype = /datum/npc_archetype/infamous/blackoak/ranger
