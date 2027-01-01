@@ -41457,10 +41457,12 @@
 "hcq" = (
 /obj/structure/rack/rogue/shelf/biggest,
 /obj/item/natural/bundle/cloth/roll{
-	pixel_y = -4
+	pixel_y = -4;
+	pixel_x = -3
 	},
 /obj/item/natural/bundle/cloth{
-	pixel_y = 8
+	pixel_y = 8;
+	pixel_x = -6
 	},
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -44077,12 +44079,6 @@
 /obj/structure/fluff/railing/border,
 /turf/open/floor/rogue/rooftop/green/east,
 /area/rogue/outdoors/mountains)
-"hAg" = (
-/obj/machinery/light/rogue/lanternpost,
-/obj/structure/flora/roguegrass,
-/obj/structure/flora/ausbushes/ppflowers,
-/turf/open/floor/rogue/grass,
-/area/rogue/outdoors/town)
 "hAl" = (
 /obj/effect/decal/edge{
 	color = "#3f3f3f";
@@ -307094,8 +307090,8 @@ rah
 jfZ
 exD
 wfT
-exD
-hAg
+mZv
+mQr
 oKq
 oKq
 oKq
