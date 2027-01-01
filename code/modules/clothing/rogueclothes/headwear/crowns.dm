@@ -50,6 +50,7 @@
 	icon_state = "circlet"
 	item_state = "circlet"
 	sellprice = 50
+	anvilrepair = /datum/skill/craft/armorsmithing
 	no_loot_taint = TRUE
 
 /obj/item/clothing/head/roguetown/circlet/carvedgem
