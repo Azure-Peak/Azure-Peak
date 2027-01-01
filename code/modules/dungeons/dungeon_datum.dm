@@ -109,6 +109,8 @@
 	var/obj/structure/dungeon_banner/banner
 	var/list/holders = list()
 	var/last_holder_visit = 0
+	var/hold_warning_timer
+	var/hold_warned = FALSE
 	var/report_state
 	var/report_holder
 	var/report_garrison
@@ -143,7 +145,7 @@
 	challenge?.enlist(arrived_mob)
 	challenge_vote?.invite(arrived_mob)
 	if(arrived_mob.mind in holders)
-		last_holder_visit = world.time
+		mark_holder_present()
 	if(!active)
 		activate()
 
