@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "Rolling VL, Lich etc. should remove you from mercenary statue or rosawall and your bank account and stuffs now."
