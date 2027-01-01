@@ -11,7 +11,6 @@ export type FeatureOption =
   | 'breast_size'
   | 'descriptor_prefix'
   | 'descriptor_article'
-  | 'examine_theme'
   | 'bounty_poster'
   | 'wretch_severity'
   | 'bandit_severity'
@@ -48,9 +47,7 @@ export type ConstantData = {
   sprite_accessories: Record<Path, ConstantSpriteAccessory>;
   statpacks: Record<Path, ConstantStatpack>;
   taur_types: Record<Path, ConstantTaurType>;
-  parchment_skins: Record<string, string>;
   menu_sound_sets: Record<string, string>;
-  tgui_themes: Record<string, string>;
   statbrowser_themes: Record<string, string>;
   virtues: Record<Path, ConstantVirtue>;
   quirks: Record<Path, ConstantQuirk>;

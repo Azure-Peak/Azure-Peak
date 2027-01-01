@@ -177,16 +177,14 @@ const CustomDescriptorRow = (props: { descriptor: CustomDescriptor }) => {
 const OtherInfo = () => {
   const { act, data } = useBackendStrict<DescriptorData>();
   const { examine_theme, ooc_extra, song_artist, song_title } = data;
-  const [constantData] = useConstantPrefs();
 
   return (
     <Section title="Other Info">
-      <PrefRow.Dropdown
+      <PrefRow.Pick
         label="Examine Theme"
         tooltip="Choose the theme others see on your examine panel."
-        options={constantData?.feature_options.examine_theme ?? []}
-        selected={examine_theme}
-        onSelected={(value) => act('examine_theme', { value })}
+        value={examine_theme}
+        onClick={() => act('themes')}
       />
       <PrefRow.Field
         label="Song URL"

@@ -1,4 +1,3 @@
-import { useConstantPrefs } from 'pm/constant_data';
 import type { AllPagesData } from 'pm/data';
 import { usePopupId } from 'pm/popups';
 import { useBackendStrict } from 'tgui/backend';
@@ -69,7 +68,9 @@ export const InfoBar = () => {
       >
         Export Save
       </NavConfirm>
-      <SkinPicker />
+      <NavButton variant="link" width="4.2em" onClick={() => act('themes')}>
+        Themes
+      </NavButton>
       <SoundToggle />
     </Box>
   );
@@ -98,36 +99,5 @@ const SoundToggle = () => {
         <Icon name="volume-up" />
       </button>
     </Tooltip>
-  );
-};
-
-const SkinPicker = () => {
-  const [constantData] = useConstantPrefs();
-  const { act, data } = useBackendStrict<AllPagesData>();
-  const { menu_sound_set, parchment_skin } = data;
-
-  return (
-    <Box className="PreferencesMenu__Skins">
-      Skin
-      {Object.entries(constantData?.parchment_skins ?? {}).map(
-        ([value, name]) => (
-          <Tooltip key={value} content={name} position="top">
-            <button
-              type="button"
-              aria-label={name}
-              data-sfx={menu_sound_set === 'match' ? 'none' : undefined}
-              aria-pressed={name === parchment_skin}
-              className={classes([
-                'PreferencesMenu__Skins__Swatch',
-                `PreferencesMenu__Skins__Swatch--${value}`,
-                name === parchment_skin &&
-                  'PreferencesMenu__Skins__Swatch--selected',
-              ])}
-              onClick={() => act('parchment_skin', { value })}
-            />
-          </Tooltip>
-        ),
-      )}
-    </Box>
   );
 };

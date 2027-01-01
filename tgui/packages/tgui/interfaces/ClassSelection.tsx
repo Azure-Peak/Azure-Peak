@@ -6,7 +6,12 @@ import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { type ClassEntry, ClassPage, type JobEntry } from './ClassPreview';
+import {
+  type ClassEntry,
+  ClassPage,
+  type JobEntry,
+  slotText,
+} from './ClassPreview';
 import {
   FONT_SMALL,
   FONT_TITLE,
@@ -15,6 +20,7 @@ import {
   inkButtonStyle,
   inkInputStyle,
   pageStyle,
+  SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
   subtitleStyle,
@@ -55,6 +61,34 @@ const optionStyle = (active: boolean): CSSProperties => ({
   outline: 'none',
 });
 
+const slotColor = (entry: ClassEntry) => {
+  if (entry.slots < 0) {
+    return SEAL_GREEN;
+  }
+  return entry.slots_taken >= entry.slots ? SEAL_RED : SEAL_AMBER;
+};
+
+const SlotBar = (props: { entry?: ClassEntry }) => {
+  const { entry } = props;
+  const known = entry?.slots !== undefined;
+
+  return (
+    <div
+      className="Parchment__Note"
+      style={{
+        flexShrink: 0,
+        marginRight: '15px',
+        color: known ? slotColor(entry) : undefined,
+        fontSize: FONT_TITLE,
+        fontWeight: 'bold',
+        textAlign: 'center',
+      }}
+    >
+      {known ? slotText(entry) : '\u00a0'}
+    </div>
+  );
+};
+
 const answerStyle = (color: string, disabled: boolean): CSSProperties => ({
   ...inkButtonStyle({ color: disabled ? INK_FAINT : color, disabled }),
   flex: 1,
@@ -93,7 +127,7 @@ const SelectedClass = (props: { selected: Selected; job: JobEntry | null }) => {
   }
 
   return (
-    <ClassPage entry={entry} job={job} title="">
+    <ClassPage hideSlots entry={entry} job={job} title="">
       {subclassCard}
     </ClassPage>
   );
@@ -294,6 +328,7 @@ export const ClassSelection = () => {
                 </div>
               )}
             </div>
+            <SlotBar entry={selected?.entry} />
             <div
               style={{
                 display: 'flex',

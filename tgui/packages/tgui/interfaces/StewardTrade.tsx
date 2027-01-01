@@ -56,7 +56,12 @@ export const StewardTrade = () => {
           )}
           {tab === 'regions' && <RegionsView data={data} />}
           {tab === 'petition' && <PetitionView data={data} />}
-          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--merchants" />
+          <div
+            className={`Parchment__Figure Parchment__Figure--foot Parchment__Figure--${
+              tab === 'caravans' ? 'caravan' : 'merchants'
+            }`}
+            style={{ minHeight: tab === 'caravans' ? '150px' : undefined }}
+          />
         </ParchmentPage>
       </Window.Content>
     </Window>

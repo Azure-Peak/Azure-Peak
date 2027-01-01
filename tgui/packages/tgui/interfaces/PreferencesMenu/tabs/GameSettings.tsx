@@ -140,14 +140,13 @@ const InterfaceSettings = () => {
         label="TGUI Theme"
         tooltip="UI Theme to use by default for generic UI windows"
         value={tgui_theme}
-        onClick={() => act('tgui_theme')}
+        onClick={() => act('themes')}
       />
-      <NamedChoiceRow
+      <PrefRow.Pick
         label="Parchment Theme"
         tooltip="UI Theme to use for paper-themed UI windows"
-        action="parchment_skin"
-        names={constantData?.parchment_skins ?? {}}
-        selected={parchment_skin}
+        value={parchment_skin}
+        onClick={() => act('themes')}
       />
       <ToggleRow
         label="Menu Sounds"

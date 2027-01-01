@@ -78,10 +78,7 @@
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("preview_examine")
-			var/datum/examine_panel/preview_examine_panel = new()
-			preview_examine_panel.pref = src
-			preview_examine_panel.viewing = user
-			preview_examine_panel.ui_interact(user)
+			preview_examine(user)
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("formatting_help")
@@ -372,20 +369,6 @@
 				to_chat(user, span_warning("Your rumors and noble gossip entries are empty."))
 			return CHARACTER_ACT_DATA_UPDATE
 
-		if("examine_theme")
-			var/list/choices = get_examine_theme_choices()
-			var/current_display = "None (Use Viewer's)"
-			if(examine_theme)
-				current_display = GLOB.tgui_themes[examine_theme] || examine_theme
-			var/picked = params["value"]
-			if(isnull(picked))
-				picked = tgui_input_list(user, "Choose the theme others see on your examine panel:", "Examine Theme", choices, current_display)
-			if(!(picked in choices))
-				return CHARACTER_ACT_DATA_UPDATE
-			examine_theme = choices[picked]
-			verbose_pref_log_change(user, "notice", "Examine Theme", current_display, picked)
-			return CHARACTER_ACT_DATA_UPDATE
-
 		if("ooc_extra")
 			var/new_extra_link = get_submitted_text(params, MAX_MESSAGE_LEN)
 			if(isnull(new_extra_link))
@@ -442,12 +425,11 @@
 			log_game("[user] has set their song title.")
 			return CHARACTER_ACT_DATA_UPDATE
 
-/proc/get_examine_theme_choices()
-	. = list("None (Use Viewer's)" = null)
-	for(var/theme_key in GLOB.tgui_themes)
-		if(theme_key == "trey_liam")
-			continue
-		.[GLOB.tgui_themes[theme_key]] = theme_key
+/datum/preferences/proc/preview_examine(mob/user)
+	var/datum/examine_panel/preview_examine_panel = new()
+	preview_examine_panel.pref = src
+	preview_examine_panel.viewing = user
+	preview_examine_panel.ui_interact(user)
 
 /datum/preferences/proc/input_image_gallery_entry(mob/user, gallery_name, default, list/valid_extensions = list("jpg", "jpeg", "png"), submitted)
 	var/new_galleryimg = submitted

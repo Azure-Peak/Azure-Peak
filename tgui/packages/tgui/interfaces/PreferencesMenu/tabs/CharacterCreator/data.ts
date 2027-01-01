@@ -261,7 +261,7 @@ export type CustomDescriptor = {
 };
 
 export type ExamineData = {
-  examine_theme: string | null; // null indicates unset
+  examine_theme: string;
   ooc_extra: string | null; // null indicates unset
   song_artist: string | null; // null indicates unset
   song_title: string | null; // null indicates unset

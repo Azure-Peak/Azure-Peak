@@ -80,7 +80,11 @@ export const Goldface = () => {
             </div>
             {mammonBar}
             <VendingPanel data={data} act={act} />
-            <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--merchants" />
+            <div
+              className={`Parchment__Figure Parchment__Figure--foot Parchment__Figure--${
+                isPublic ? 'sea-monster' : 'kraken'
+              }`}
+            />
           </div>
         </Window.Content>
       </Window>
@@ -200,7 +204,7 @@ export const Goldface = () => {
             className={`Parchment__Figure Parchment__Figure--foot Parchment__Figure--${
               activeTab === 'harbor' || activeTab === 'cultural'
                 ? 'ship'
-                : 'merchants'
+                : 'kraken'
             }`}
           />
         </div>

@@ -102,6 +102,8 @@
 	character.nsfw_ooc_extra_img = nsfw_ooc_extra_img
 
 	character.examine_theme = examine_theme
+	character.textured_flavortext = textured_flavortext
+	character.textured_ooc_notes = textured_ooc_notes
 	character.ooc_extra = ooc_extra
 
 	character.song_title = song_title

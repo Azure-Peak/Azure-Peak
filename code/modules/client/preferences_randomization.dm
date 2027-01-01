@@ -118,7 +118,9 @@
 	song_title = null
 	img_gallery = list()
 	nsfw_img_gallery = list()
-	examine_theme = null
+	examine_theme = initial(examine_theme)
+	textured_flavortext = FALSE
+	textured_ooc_notes = FALSE
 
 	// antag too
 	vampire_skin = null

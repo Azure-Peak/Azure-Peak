@@ -206,18 +206,26 @@
 
 	// Examine theme override — use the viewed character's preference
 	var/char_examine_theme
+	var/textured_flavortext = FALSE
+	var/textured_ooc_notes = FALSE
 	if(ishuman(holder))
 		var/mob/living/carbon/human/holder_human = holder
 		char_examine_theme = holder_human.examine_theme
+		textured_flavortext = holder_human.textured_flavortext
+		textured_ooc_notes = holder_human.textured_ooc_notes
 	else if(istype(holder, /mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form))
 		var/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form/pure_ooze = holder
 		char_examine_theme = pure_ooze.examine_theme
+		textured_flavortext = pure_ooze.textured_flavortext
+		textured_ooc_notes = pure_ooze.textured_ooc_notes
 	else if(pref)
 		char_examine_theme = pref.examine_theme
+		textured_flavortext = pref.textured_flavortext
+		textured_ooc_notes = pref.textured_ooc_notes
 	// Validate — reject meme themes and unknown keys, fall back to default
 	if(char_examine_theme)
 		if(!(char_examine_theme in GLOB.tgui_themes) || char_examine_theme == "trey_liam")
-			char_examine_theme = "azure_default"
+			char_examine_theme = "classic_black"
 
 	var/list/data = list(
 		// Identity
@@ -240,7 +248,9 @@
 		"is_vet" = is_vet,
 		"is_donator" = shows_donator_badge(holder?.ckey),
 		"is_naked" = is_naked,
-		"examine_theme" = char_examine_theme,
+		"examine_theme" = get_tgui_theme_id(char_examine_theme),
+		"textured_flavortext" = textured_flavortext,
+		"textured_ooc_notes" = textured_ooc_notes,
 		"song_title" = has_song ? song_title : null
 	)
 	return data

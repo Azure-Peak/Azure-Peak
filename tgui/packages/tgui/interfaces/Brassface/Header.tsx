@@ -9,6 +9,7 @@ import {
   SEAL_RED,
   titleStyle,
 } from '../common/parchment';
+import { FlankedTitle } from '../common/FlankedTitle';
 import { starsIfIlliterate } from './util';
 
 type Props = {
@@ -40,7 +41,9 @@ export const Header = (props: Props) => {
 
   return (
     <>
-      <div style={titleStyle}>{starsIfIlliterate(motto, canRead)}</div>
+      <FlankedTitle figures={['octopus', 'serpent']}>
+        <div style={titleStyle}>{starsIfIlliterate(motto, canRead)}</div>
+      </FlankedTitle>
       <div style={rulerStyle} />
       <div
         style={{

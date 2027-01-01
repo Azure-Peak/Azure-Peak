@@ -192,6 +192,14 @@
     }
   }
 
+  &__Link:not([aria-disabled='true']) {
+    color: var(--pm-link) !important;
+
+    &:hover {
+      color: var(--pm-link-hover) !important;
+    }
+  }
+
   &__Choice {
     padding: 6px 12px;
     cursor: pointer;
@@ -273,6 +281,30 @@
       --figure: url('~tgui/assets/parchment/art_merchants.png');
     }
 
+    &--kraken {
+      --figure: url('~tgui/assets/parchment/art_kraken.png');
+    }
+
+    &--sea-monster {
+      --figure: url('~tgui/assets/parchment/art_physeter.png');
+    }
+
+    &--serpent {
+      --figure: url('~tgui/assets/parchment/art_serpent.png');
+    }
+
+    &--octopus {
+      --figure: url('~tgui/assets/parchment/art_octopus.png');
+    }
+
+    &--caravan {
+      --figure: url('~tgui/assets/parchment/art_caravan.png');
+    }
+
+    &--rider {
+      --figure: url('~tgui/assets/parchment/art_rider.png');
+    }
+
     &--fox {
       --figure: url('~tgui/assets/parchment/art_fox_pulpit.png');
     }
@@ -333,12 +365,27 @@
       --figure: url('~tgui/assets/parchment/art_hare_messenger.png');
     }
 
+    &--hare-joust {
+      --figure: url('~tgui/assets/parchment/art_hare_joust.png');
+    }
+
     &--foot {
       flex: 1 1 0;
       margin-top: auto;
       max-height: 230px;
       padding-top: 14px;
     }
+
+    &--side {
+      height: 110px;
+      margin: 0;
+    }
+  }
+
+  &__Flanked {
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
   }
 
   &__Note {
@@ -375,7 +422,7 @@
 }
 
 @container (max-height: 100px) {
-  .Parchment__Figure::before {
+  .Parchment__Figure:not(.Parchment__Figure--side)::before {
     display: none;
   }
 }

@@ -1,3 +1,5 @@
+import type { BooleanLike } from 'tgui-core/react';
+
 export type ExaminePanelData = {
   // Identity
   character_name: string;
@@ -21,4 +23,6 @@ export type ExaminePanelData = {
   is_donator: boolean;
   is_naked: boolean;
   examine_theme: string | null;
+  textured_flavortext?: BooleanLike;
+  textured_ooc_notes?: BooleanLike;
 };

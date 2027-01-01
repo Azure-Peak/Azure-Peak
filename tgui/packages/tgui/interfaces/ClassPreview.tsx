@@ -362,9 +362,9 @@ const mergeTraits = (...lists: Trait[][]) => {
   return merged;
 };
 
-const slotText = (entry: ClassEntry) => {
+export const slotText = (entry: ClassEntry) => {
   if (entry.slots < 0) {
-    return `${entry.slots_taken}/Unlimited taken`;
+    return 'Unlimited Slots';
   }
   if (entry.slots_taken >= entry.slots) {
     return 'Full';
@@ -375,11 +375,14 @@ const slotText = (entry: ClassEntry) => {
 export const ClassPage = (props: {
   children?: ReactNode;
   entry: ClassEntry;
+  hideSlots?: boolean;
   job: JobEntry | null;
   title: string;
 }) => {
-  const { children, entry, job, title } = props;
-  const meta = [entry.category, slotText(entry)].filter(Boolean).join(' · ');
+  const { children, entry, hideSlots, job, title } = props;
+  const meta = [entry.category, !hideSlots && slotText(entry)]
+    .filter(Boolean)
+    .join(' · ');
   const limits = entry.stat_ceilings.length
     ? entry.stat_ceilings
     : job?.stat_ceilings || [];

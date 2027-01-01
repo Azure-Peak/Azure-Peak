@@ -112,6 +112,7 @@ const LobbyButton = (props: {
   const button = (
     <button
       type="button"
+      className="Parchment__Link"
       aria-disabled={disabled}
       style={{
         ...inkButtonStyle({ disabled }),
@@ -200,6 +201,7 @@ const PreGame = () => {
         <div style={{ display: 'flex', alignItems: 'center', marginTop: 8 }}>
           <button
             type="button"
+            className="Parchment__Link"
             style={{
               ...subTabStyle(!!ready),
               flex: 1,

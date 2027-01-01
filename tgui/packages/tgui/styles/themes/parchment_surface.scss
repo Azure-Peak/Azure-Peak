@@ -251,3 +251,13 @@
     }
   }
 }
+
+[class*='theme-'] .Window .Section.Section--textured {
+  background: var(--pm-grain), var(--color-section);
+}
+
+[class*='theme-parchment'] .Window .Section.Section--textured {
+  background:
+    linear-gradient(color-mix(in srgb, var(--pm-sheet) 50%, transparent) 0 0),
+    var(--pm-grain), linear-gradient(var(--pm-face-top), var(--pm-face-bottom));
+}

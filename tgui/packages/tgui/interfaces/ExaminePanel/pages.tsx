@@ -17,6 +17,8 @@ export const FlavorTextPage = () => {
     is_naked,
     ooc_extra_image,
     nsfw_ooc_extra_image,
+    textured_flavortext,
+    textured_ooc_notes,
   } = data;
   const [oocNotesIndex, setOocNotesIndex] = useState('SFW');
   const [flavorTextIndex, setFlavorTextIndex] = useState('SFW');
@@ -79,6 +81,7 @@ export const FlavorTextPage = () => {
               <Section
                 scrollable
                 fill
+                className={textured_ooc_notes ? 'Section--textured' : undefined}
                 title="OOC Notes"
                 preserveWhitespace
                 buttons={
@@ -123,6 +126,7 @@ export const FlavorTextPage = () => {
           scrollable
           fill
           preserveWhitespace
+          className={textured_flavortext ? 'Section--textured' : undefined}
           title="Flavor Text"
           buttons={
             <>

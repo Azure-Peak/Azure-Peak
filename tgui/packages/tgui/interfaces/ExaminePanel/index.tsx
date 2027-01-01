@@ -44,7 +44,7 @@ export const ExaminePanel = () => {
       title={character_name}
       width={1000}
       height={700}
-      theme={examine_theme || undefined}
+      theme={examine_theme || 'skin_classic_black'}
       buttons={
         <>
           {!!is_donator && (

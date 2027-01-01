@@ -1073,7 +1073,11 @@ const SidePanel = (props: { myTurn: boolean; openPicker: () => void }) => {
               <div style={{ ...noteStyle, padding: '6px 12px' }}>
                 No moves yet.
               </div>
-              <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--dice-maker" />
+              <div
+                className={`Parchment__Figure Parchment__Figure--foot Parchment__Figure--${
+                  data.mode === 'nards' ? 'dice-maker' : 'hare-joust'
+                }`}
+              />
             </>
           )}
         </div>

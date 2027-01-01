@@ -24,9 +24,6 @@
 			load_preferences()
 			to_chat(user, span_notice("PREFERENCES RELOADED."))
 			return CHARACTER_ACT_PREVIEW_UPDATE
-		if("tgui_theme")
-			setTguiStyle(user)
-			return TRUE
 		if("statbrowser_theme")
 			var/new_theme = params["value"]
 			if(isnull(new_theme))
@@ -86,16 +83,6 @@
 			to_chat(user, span_notice("Verbose character creator messages turned [verbose_character_creator ? "on" : "off"]."))
 			return TRUE
 
-/datum/preferences/proc/cycle_parchment_skin()
-	var/list/skins = GLOB.parchment_skins
-	var/list/keys = list()
-	for(var/k in skins)
-		keys += k
-	var/idx = keys.Find(parchment_skin)
-	if(!idx)
-		idx = 1
-	parchment_skin = keys[(idx % keys.len) + 1]
-
 /datum/preferences/proc/cycle_statbrowser_theme()
 	var/list/themes = GLOB.statbrowser_themes
 	var/list/keys = list()
@@ -105,11 +92,6 @@
 	if(!idx)
 		idx = 1
 	statbrowser_theme = keys[(idx % keys.len) + 1]
-
-// Open the theme picker with live preview
-/datum/preferences/proc/setTguiStyle(mob/user)
-	var/datum/theme_picker/picker = new(user)
-	picker.ui_interact(user)
 
 /datum/preferences/proc/ui_act_game_settings_admin(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	var/mob/user = ui.user

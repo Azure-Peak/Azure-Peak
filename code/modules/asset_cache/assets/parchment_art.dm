@@ -3,6 +3,7 @@
 	assets = list(
 		"art_ale_drawer.png" = 'tgui/packages/tgui/assets/parchment/art_ale_drawer.png',
 		"art_archer.png" = 'tgui/packages/tgui/assets/parchment/art_archer.png',
+		"art_caravan.png" = 'tgui/packages/tgui/assets/parchment/art_caravan.png',
 		"art_carpenter.png" = 'tgui/packages/tgui/assets/parchment/art_carpenter.png',
 		"art_cockatrice.png" = 'tgui/packages/tgui/assets/parchment/art_cockatrice.png',
 		"art_dice_maker.png" = 'tgui/packages/tgui/assets/parchment/art_dice_maker.png',
@@ -11,6 +12,7 @@
 		"art_fox_pulpit.png" = 'tgui/packages/tgui/assets/parchment/art_fox_pulpit.png',
 		"art_griffin.png" = 'tgui/packages/tgui/assets/parchment/art_griffin.png',
 		"art_hare_hunter.png" = 'tgui/packages/tgui/assets/parchment/art_hare_hunter.png',
+		"art_hare_joust.png" = 'tgui/packages/tgui/assets/parchment/art_hare_joust.png',
 		"art_hare_messenger.png" = 'tgui/packages/tgui/assets/parchment/art_hare_messenger.png',
 		"art_hare_tabor.png" = 'tgui/packages/tgui/assets/parchment/art_hare_tabor.png',
 		"art_knotwork_frame.png" = 'tgui/packages/tgui/assets/parchment/art_knotwork_frame.png',
@@ -23,6 +25,7 @@
 		"art_phoenix.png" = 'tgui/packages/tgui/assets/parchment/art_phoenix.png',
 		"art_physeter.png" = 'tgui/packages/tgui/assets/parchment/art_physeter.png',
 		"art_ploughmen.png" = 'tgui/packages/tgui/assets/parchment/art_ploughmen.png',
+		"art_rider.png" = 'tgui/packages/tgui/assets/parchment/art_rider.png',
 		"art_roundel.png" = 'tgui/packages/tgui/assets/parchment/art_roundel.png',
 		"art_seahorse.png" = 'tgui/packages/tgui/assets/parchment/art_seahorse.png',
 		"art_seal.png" = 'tgui/packages/tgui/assets/parchment/art_seal.png',

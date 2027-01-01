@@ -282,7 +282,7 @@
 			"key" = window_key,
 			"size" = window_size,
 			"locked" = user.client.prefs.tgui_lock,
-			"theme" = user.client.prefs.tgui_theme,
+			"theme" = get_tgui_theme_id(user.client.prefs.tgui_theme),
 			"parchment_skin" = user.client.prefs.parchment_skin,
 			"scale" = TRUE,
 		),

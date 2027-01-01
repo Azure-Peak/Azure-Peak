@@ -8,9 +8,11 @@ import {
   subtitleStyle,
   titleStyle,
 } from '../common/parchment';
+import { FlankedTitle } from '../common/FlankedTitle';
 import { starsIfIlliterate } from './util';
 
 type Props = {
+  figures: [string, string];
   motto: string;
   canRead: boolean;
   tariffRatePct: number;
@@ -24,6 +26,7 @@ type Props = {
 
 export const TariffHeader = (props: Props) => {
   const {
+    figures,
     motto,
     canRead,
     tariffRatePct,
@@ -36,6 +39,7 @@ export const TariffHeader = (props: Props) => {
   } = props;
   return (
     <>
+      <FlankedTitle figures={figures}>
       <div style={titleStyle}>{starsIfIlliterate(motto, canRead)}</div>
       <div style={subtitleStyle}>
         Crown Import Tariff: <b>{tariffRatePct}%</b>
@@ -50,6 +54,7 @@ export const TariffHeader = (props: Props) => {
           </span>
         )}
       </div>
+      </FlankedTitle>
       {isProprietor && (
         <div
           style={{

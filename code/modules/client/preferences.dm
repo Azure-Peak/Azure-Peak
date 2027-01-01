@@ -30,7 +30,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/list/key_bindings = list()
 
 	var/tgui_lock = TRUE
-	var/tgui_theme = "azure_default"
+	var/tgui_theme = "match"
 	var/parchment_skin = "classic_black"
 	var/menu_sounds = TRUE
 	var/menu_sound_set = "match"
@@ -222,7 +222,10 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/attack_blip_frequency = ATTACK_BLIP_PREF_DEFAULT
 
 	/// Per-character theme override for examine panel viewers
-	var/examine_theme
+	var/examine_theme = "classic_black"
+	var/textured_flavortext = FALSE
+	var/textured_ooc_notes = FALSE
+	var/datum/theme_picker/theme_picker
 
 	// Vocal bark prefs
 	var/bark_id = "mutedc3"

@@ -18,25 +18,30 @@ type Props = Partial<{
 }> &
   BoxProps;
 
-const PARCHMENT_VARIANTS: Record<string, (cfg: any) => string> = {
-  parchment: (cfg) => {
-    const skin = cfg?.window?.parchment_skin;
-    if (skin === 'leatherbound') return 'parchment-leatherbound';
-    if (skin === 'classic_black') return 'parchment-classic-black';
-    if (skin === 'azurite') return 'parchment-azurite';
-    if (skin === 'vellum') return 'parchment-vellum';
-    return 'parchment';
-  },
+const SKIN_THEMES: Record<string, string> = {
+  vellum: 'parchment-vellum',
+  parchment: 'parchment',
+  leatherbound: 'parchment-leatherbound',
+  classic_black: 'parchment-classic-black',
+  azurite: 'parchment-azurite',
+};
+const SKIN_PREFIX = 'skin_';
+
+const resolveTheme = (theme: string, config: any) => {
+  if (theme === 'parchment') {
+    return SKIN_THEMES[config?.window?.parchment_skin] ?? 'parchment';
+  }
+  if (theme.startsWith(SKIN_PREFIX)) {
+    return SKIN_THEMES[theme.slice(SKIN_PREFIX.length)] ?? 'parchment';
+  }
+  return theme;
 };
 
 export function Layout(props: Props) {
-  const { className, theme = 'azure_default', children, ...rest } = props;
+  const { className, theme = 'skin_classic_black', children, ...rest } = props;
   const { config } = useBackend();
 
-  const resolveVariant = PARCHMENT_VARIANTS[theme];
-  const resolvedTheme = resolveVariant ? resolveVariant(config) : theme;
-
-  const themeClass = `theme-${resolvedTheme}`;
+  const themeClass = `theme-${resolveTheme(theme, config)}`;
 
   useEffect(() => {
     document.documentElement.className = themeClass;

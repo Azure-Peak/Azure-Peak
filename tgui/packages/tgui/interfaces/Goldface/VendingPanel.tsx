@@ -48,6 +48,7 @@ export const VendingPanel = (props: { data: VendingData; act: ActFn }) => {
   return (
     <div style={pageStyle}>
       <TariffHeader
+        figures={isPublic ? ['ship', 'sea-monster'] : ['kraken', 'ship']}
         motto={data.motto}
         canRead={canRead}
         tariffRatePct={data.tariff_rate_pct}

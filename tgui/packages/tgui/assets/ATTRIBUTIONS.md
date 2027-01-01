@@ -44,12 +44,17 @@ John Ashton, "Curious Creatures in Zoology" (John C. Nimmo, 1890).
 Champfleury, "Histoire de la caricature au moyen âge et sous la renaissance" (E. Dentu, 1875).
 - parchment/art_snail_hunt.png: https://www.gutenberg.org/cache/epub/58661/images/illu046.jpg
 - parchment/art_hare_hunter.png: https://www.gutenberg.org/cache/epub/58661/images/illu209.jpg
+- parchment/art_hare_joust.png: https://www.gutenberg.org/cache/epub/58661/images/illu203.jpg
 
 Joseph Strutt, "The Sports and Pastimes of the People of England", edited by William Hone (Thomas Tegg, 1845).
 - parchment/art_hare_tabor.png: https://www.gutenberg.org/cache/epub/48983/images/i_312.jpg
 
 J. J. Jusserand, "English Wayfaring Life in the Middle Ages" (T. Fisher Unwin, 1921).
 - parchment/art_hare_messenger.png: https://www.gutenberg.org/cache/epub/58530/images/i220.jpg
+
+J. J. Jusserand, "English Wayfaring Life in the Middle Ages (XIVth Century)", translated by Lucy Toulmin Smith (T. Fisher Unwin).
+- parchment/art_caravan.png: https://www.gutenberg.org/cache/epub/58530/images/i094.jpg
+- parchment/art_rider.png: https://www.gutenberg.org/cache/epub/58530/images/i242.jpg
 
 J. Romilly Allen, "Celtic Art in Pagan and Christian Times" (Methuen & Co., 1904).
 - parchment/art_knotwork_frame.png: https://www.gutenberg.org/cache/epub/76733/images/image264c.jpg, https://www.gutenberg.org/cache/epub/76733/images/image274b.jpg

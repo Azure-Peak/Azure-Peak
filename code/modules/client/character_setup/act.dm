@@ -58,12 +58,10 @@
 		if("changelog")
 			user.client.changelog()
 			return CHARACTER_ACT_DATA_UPDATE
-		if("parchment_skin")
-			var/new_skin = params["value"]
-			if(isnull(new_skin))
-				cycle_parchment_skin()
-			else if(new_skin in GLOB.parchment_skins)
-				parchment_skin = new_skin
+		if("themes")
+			if(!theme_picker)
+				theme_picker = new(src)
+			theme_picker.ui_interact(user)
 			return CHARACTER_ACT_DATA_UPDATE
 		if("menu_sounds")
 			menu_sounds = !menu_sounds
