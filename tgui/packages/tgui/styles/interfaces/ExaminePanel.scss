@@ -10,3 +10,14 @@ $pterra-skins: azurite, oaken, raneshen, gilbranze, psydonic, lingyue;
     font-family: 'Pterra', Georgia, serif;
   }
 }
+
+[class*='theme-parchment'] .Window.ExaminePanel {
+  .Window__rest {
+    background: var(--pm-sheet) !important;
+  }
+
+  .Section {
+    border-color: transparent;
+    box-shadow: none !important;
+  }
+}

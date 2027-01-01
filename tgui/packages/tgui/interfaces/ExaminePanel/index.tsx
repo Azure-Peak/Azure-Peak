@@ -41,6 +41,7 @@ export const ExaminePanel = () => {
 
   return (
     <Window
+      className="ExaminePanel"
       title={character_name}
       width={1000}
       height={700}
