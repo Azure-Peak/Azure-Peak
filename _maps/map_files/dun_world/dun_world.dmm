@@ -33556,9 +33556,6 @@
 /turf/open/floor/rogue/concrete,
 /area/rogue/indoors/town/tavern)
 "fIM" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 1
-	},
 /obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy{
 	pixel_x = -9;
 	pixel_y = 9
@@ -64620,10 +64617,6 @@
 /obj/structure/fluff/statue/tdummy,
 /turf/open/floor/rogue/dirt,
 /area/rogue/outdoors/mountains/decap/stepbelow)
-"kXK" = (
-/obj/effect/oneway/dungeon_fog,
-/turf/open/floor/rogue/cobble,
-/area/rogue/indoors/shelter/bog/bogmanfort)
 "kXL" = (
 /obj/structure/fluff/railing/border/west,
 /turf/open/floor/rogue/rooftop/green/east,
@@ -106993,9 +106986,6 @@
 /turf/open/floor/rogue/grassyel,
 /area/rogue/outdoors/exposed/church)
 "saW" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 1
-	},
 /obj/effect/decal/cleanable/debris/stony,
 /turf/open/floor/rogue/carpet/lord/left,
 /area/rogue/under/cave/scarymaze)
@@ -118007,10 +117997,6 @@
 /area/rogue/indoors/town)
 "tSG" = (
 /obj/structure/table/wood,
-/obj/item/rogueweapon/stoneaxe/battle{
-	desc = "A steel battleaxe of war. Has a wicked edge. Stained in the blood of countless victims.";
-	name = "gutspiller"
-	},
 /obj/effect/spawner/lootdrop/valuable_clutter_spawner,
 /obj/effect/decal/cobbleedge{
 	dir = 1;
@@ -120327,10 +120313,6 @@
 /obj/structure/closet/dirthole/closed/loot,
 /turf/open/floor/rogue/grass,
 /area/rogue/outdoors/bog/north)
-"umH" = (
-/obj/effect/oneway/dungeon_fog,
-/turf/open/floor/rogue/wood,
-/area/rogue/under/cave/orc_stronghold)
 "umI" = (
 /obj/structure/mineral_door/wood/donjon/stone/broken,
 /turf/closed/mineral/random/rogue,
@@ -137416,9 +137398,6 @@
 /turf/open/floor/rogue/cobble/mossy,
 /area/rogue/indoors/shelter/bog/bogmanfort)
 "xkI" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 1
-	},
 /obj/item/ammo_casing/caseless/rogue/heavy_bolt/paalloy{
 	pixel_x = -19;
 	pixel_y = -3
@@ -235600,7 +235579,7 @@ dlp
 vsA
 neP
 cCd
-umH
+bWT
 tSG
 gyL
 kmf
@@ -236052,7 +236031,7 @@ kyW
 neP
 neP
 jnH
-umH
+bWT
 pVa
 gyL
 gyL
@@ -236504,7 +236483,7 @@ kyW
 neP
 neP
 jnH
-umH
+bWT
 hpg
 gyL
 gyL
@@ -402010,7 +401989,7 @@ szz
 umJ
 okU
 iVP
-kXK
+okU
 okU
 fcn
 fni

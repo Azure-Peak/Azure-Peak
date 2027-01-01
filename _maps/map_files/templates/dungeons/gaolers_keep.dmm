@@ -1835,9 +1835,6 @@
 	},
 /area/rogue/under/cave/gaolers_keep)
 "fi" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 1
-	},
 /obj/structure/bars/passage/steel/boss{
 	name = "Ravox's Justice"
 	},
