@@ -244,4 +244,10 @@
   .APMRT__Tooltip {
     background: $bg;
   }
+
+  .APMRT .ProseMirror {
+    border: 1px solid $line;
+    background: $field-bg;
+    color: $ink;
+  }
 }
