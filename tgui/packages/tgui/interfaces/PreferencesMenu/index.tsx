@@ -5,11 +5,12 @@ import { Window } from 'tgui/layouts';
 import { logger } from 'tgui/logging';
 import { Box } from 'tgui-core/components';
 import { fetchRetry } from 'tgui-core/http';
+import { PopupBoundary } from './components/PopupBoundary';
 import { PopupRouteError } from './components/PrefPopup';
 import { useConstantPrefs } from './constant_data';
 import { TAB_CHARACTER, TAB_GAMESETTINGS, TAB_KEYBIND } from './constants';
 import type { AllPagesData } from './data';
-import { getActivePopup } from './popups';
+import { getActivePopup, usePopupId } from './popups';
 import { Header } from './shell/Header';
 import { InfoBar } from './shell/InfoBar';
 import { useMenuSounds } from './sounds';
@@ -20,11 +21,16 @@ import { KeyBinds } from './tabs/KeyBinds';
 export const PreferencesMenu = () => {
   const [, setConstantData] = useConstantPrefs();
   useMenuSounds();
+  const [popupId] = usePopupId();
 
   let popup: ReactNode = null;
   try {
     const Component = getActivePopup();
-    popup = Component ? <Component /> : null;
+    popup = Component ? (
+      <PopupBoundary key={popupId}>
+        <Component />
+      </PopupBoundary>
+    ) : null;
   } catch (e: any) {
     popup = <PopupRouteError e={e} />;
   }

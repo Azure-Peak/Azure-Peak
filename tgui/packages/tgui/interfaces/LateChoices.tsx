@@ -3,6 +3,7 @@ import { type BooleanLike, classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { useClickSounds } from './common/menuSounds';
 import {
   FONT_BODY,
   INK,
@@ -142,6 +143,7 @@ const JobRow = (props: { job: JobOption; odd: boolean }) => {
 
 export const LateChoices = () => {
   const { act, data } = useBackend<Data>();
+  useClickSounds();
   const { round_duration, sieges = [], departments = [] } = data;
 
   return (

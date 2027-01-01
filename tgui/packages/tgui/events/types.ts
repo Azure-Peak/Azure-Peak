@@ -20,9 +20,16 @@ type TguiWindow = {
   fancy: BinaryIO;
   key: string;
   locked: BinaryIO;
+  parchment_skin?: string;
   scale: BinaryIO;
   size: [number, number];
   theme: string;
+};
+
+type MenuSounds = {
+  enabled: BinaryIO;
+  set: string;
+  volume: number;
 };
 
 type User = {
@@ -33,6 +40,7 @@ type User = {
 export type Config = {
   client: Client;
   interface: IFace;
+  menu_sounds?: MenuSounds;
   refreshing: BinaryIO;
   status: number;
   title: string;

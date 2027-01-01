@@ -15,6 +15,7 @@ import {
   subTabStyle,
   titleStyle,
 } from './common/parchment';
+import { useClickSounds } from './common/menuSounds';
 import { TegakiAnimation } from './common/TegakiAnimation';
 
 type Data = {
@@ -46,6 +47,7 @@ type Job = {
 export const NewPlayerPanel = () => {
   const { data } = useBackend<Data>();
   const { ticker_state } = data;
+  useClickSounds();
 
   let calculatedHeight;
   switch (ticker_state) {

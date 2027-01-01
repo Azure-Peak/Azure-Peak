@@ -287,6 +287,11 @@
 			"parchment_skin" = user.client.prefs.parchment_skin,
 			"scale" = TRUE,
 		),
+		"menu_sounds" = list(
+			"enabled" = user.client.prefs.menu_sounds,
+			"set" = user.client.prefs.menu_sound_set,
+			"volume" = user.client.prefs.mastervol,
+		),
 		"client" = list(
 			"ckey" = user.client.ckey,
 			"address" = user.client.address,
