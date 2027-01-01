@@ -26,22 +26,40 @@
       pointer-events: none;
     }
 
-    .PreferencesMenu__Nav--link {
-      color: var(--pm-link);
-      font-size: 12px;
-
-      &:hover {
-        color: var(--pm-link-hover);
-      }
-    }
-
-    &__Name {
-      @include groove;
-      margin-bottom: 3px;
-      padding-bottom: 5px;
+    &__Plate {
+      @include face;
+      flex: none;
+      margin: -8px -7px 2px;
+      padding: 8px 10px;
+      border: 0;
+      border-bottom: 1px solid var(--pm-edge);
+      box-shadow:
+        inset 0 1px 0 var(--pm-groove-light),
+        0 2px 3px var(--pm-groove-dark);
+      color: var(--pm-strong);
+      font: inherit;
       font-size: 18px;
       line-height: 1.15;
       overflow-wrap: anywhere;
+      text-align: left;
+      cursor: var(--cursor-pointer);
+
+      span {
+        display: block;
+        margin-top: 4px;
+        color: var(--pm-link);
+        font-size: 12.5px;
+        white-space: nowrap;
+      }
+
+      &:hover {
+        filter: brightness(1.12);
+
+        span {
+          color: var(--pm-link-hover);
+          text-decoration: underline;
+        }
+      }
     }
 
     &__Group {

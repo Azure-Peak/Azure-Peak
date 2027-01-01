@@ -328,7 +328,7 @@ const PriorityPicker = (props: { cls: Class }) => {
           type="button"
           aria-label={`${cls.title} priority: ${name}`}
           aria-pressed={level === current}
-          title={name}
+          data-hint={name}
           className={classes([
             'PreferencesMenu__Class__Priority',
             `PreferencesMenu__Class__Priority--${name.toLowerCase()}`,

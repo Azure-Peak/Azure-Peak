@@ -19,13 +19,14 @@ type Theme = {
 type ThemePickerData = {
   themes: Theme[];
   parchment_skin: string;
+  ui_textures: BooleanLike;
   examine_theme: string;
   textured_ooc_notes: BooleanLike;
 };
 
 const SWATCHES: Record<string, string> = {
-  vellum: '#f5e9c9',
-  parchment: '#c6af7c',
+  vellum: '#dcca9f',
+  parchment: '#b69e69',
   leatherbound: '#5a432a',
   classic_black: '#1a0b0b',
   azurite: '#2f4b7e',
@@ -107,6 +108,7 @@ export const ThemePicker = () => {
   const {
     themes = [],
     parchment_skin,
+    ui_textures,
     examine_theme,
     textured_ooc_notes,
   } = data;
@@ -131,6 +133,19 @@ export const ThemePicker = () => {
               selected={parchment_skin}
               onPick={(theme) => act('parchment_skin', { theme })}
             />
+            <div
+              className="Parchment__Sheet"
+              style={{ flexShrink: 0, padding: '4px 8px' }}
+            >
+              <Button.Checkbox
+                fluid
+                color="transparent"
+                checked={!!ui_textures}
+                onClick={() => act('ui_textures')}
+              >
+                UI Textures
+              </Button.Checkbox>
+            </div>
             <div
               className="Parchment__Figure"
               style={

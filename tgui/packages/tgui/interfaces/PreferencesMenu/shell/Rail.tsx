@@ -41,10 +41,17 @@ export const Rail = (props: RailProps) => {
 
   return (
     <Box className="PreferencesMenu__Rail">
-      <Box className="PreferencesMenu__Rail__Name">{real_name}</Box>
-      <NavButton variant="link" onClick={() => setPopupId('CharacterSelect')}>
-        Change character <Icon name="angle-right" />
-      </NavButton>
+      <button
+        type="button"
+        data-sfx="none"
+        className="PreferencesMenu__Rail__Plate"
+        onClick={() => setPopupId('CharacterSelect')}
+      >
+        {real_name}
+        <span>
+          Change character <Icon name="angle-right" />
+        </span>
+      </button>
       <Box className="PreferencesMenu__Rail__Group">Character</Box>
       {page('Sheet', Subtab.IDENTITY)}
       {page('Virtues & Vices', Subtab.VIRTUES)}

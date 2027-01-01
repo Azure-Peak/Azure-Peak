@@ -136,6 +136,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["parchment_skin"]		>> parchment_skin
 	S["menu_sounds"]		>> menu_sounds
 	S["menu_sound_set"]		>> menu_sound_set
+	S["ui_textures"]		>> ui_textures
 	S["statbrowser_theme"]	>> statbrowser_theme
 	S["vv_dark_mode"]		>> vv_dark_mode
 	S["preferred_ui_language"] >> preferred_ui_language
@@ -244,6 +245,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	parchment_skin		= sanitize_inlist(parchment_skin, GLOB.parchment_skins, "leatherbound")
 	menu_sounds			= sanitize_bool(menu_sounds, TRUE)
 	menu_sound_set		= sanitize_inlist(menu_sound_set, GLOB.menu_sound_sets, "match")
+	ui_textures			= sanitize_bool(ui_textures, TRUE)
 	statbrowser_theme	= sanitize_inlist(statbrowser_theme, GLOB.statbrowser_themes, "dark")
 	exp					= SANITIZE_LIST(exp)
 	menuoptions			= SANITIZE_LIST(menuoptions)
@@ -338,6 +340,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["parchment_skin"], parchment_skin)
 	WRITE_FILE(S["menu_sounds"], menu_sounds)
 	WRITE_FILE(S["menu_sound_set"], menu_sound_set)
+	WRITE_FILE(S["ui_textures"], ui_textures)
 	WRITE_FILE(S["statbrowser_theme"], statbrowser_theme)
 	WRITE_FILE(S["vv_dark_mode"], vv_dark_mode)
 	WRITE_FILE(S["preferred_ui_language"], preferred_ui_language)

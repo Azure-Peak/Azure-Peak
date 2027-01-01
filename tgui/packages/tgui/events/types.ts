@@ -23,6 +23,7 @@ type TguiWindow = {
   parchment_skin?: string;
   scale: BinaryIO;
   size: [number, number];
+  textures?: BinaryIO;
   theme: string;
 };
 

@@ -285,6 +285,7 @@
 			"locked" = user.client.prefs.tgui_lock,
 			"theme" = "parchment",
 			"parchment_skin" = user.client.prefs.parchment_skin,
+			"textures" = user.client.prefs.ui_textures,
 			"scale" = TRUE,
 		),
 		"menu_sounds" = list(

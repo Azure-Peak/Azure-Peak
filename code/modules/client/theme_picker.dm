@@ -34,6 +34,7 @@
 /datum/theme_picker/ui_data(mob/user)
 	return list(
 		"parchment_skin" = prefs.parchment_skin,
+		"ui_textures" = prefs.ui_textures,
 		"examine_theme" = prefs.examine_theme,
 		"textured_ooc_notes" = prefs.textured_ooc_notes,
 	)
@@ -51,6 +52,9 @@
 			if(!(theme_key in GLOB.parchment_skins))
 				return
 			prefs.parchment_skin = theme_key
+			prefs.save_preferences()
+		if("ui_textures")
+			prefs.ui_textures = !prefs.ui_textures
 			prefs.save_preferences()
 		if("examine_theme")
 			if(!(theme_key in GLOB.parchment_skins))

@@ -10,6 +10,7 @@
 }
 
 [class*='theme-parchment'] .Window.Window--wood {
+  --wood-grain: url('~tgui/assets/parchment/art_wood_grain.png');
   @include wood-tone(
     #6b4524,
     #54341a,
@@ -20,7 +21,7 @@
 
   .TitleBar,
   &::after {
-    --pm-grain: url('~tgui/assets/parchment/art_wood_grain.png');
+    --pm-grain: var(--wood-grain);
     --pm-face-top: var(--wood-top);
     --pm-face-bottom: var(--wood-bottom);
     --pm-edge: var(--wood-edge);
@@ -29,8 +30,7 @@
   }
 
   .Window__rest {
-    background: url('~tgui/assets/parchment/art_wood_grain.png')
-      var(--wood-bottom) !important;
+    background: var(--wood-grain) var(--wood-bottom) !important;
   }
 
   .TitleBar__title,
@@ -65,4 +65,11 @@
       #d9b777
     );
   }
+}
+
+.textures-off:root,
+.textures-off .Window {
+  --pm-grain: linear-gradient(transparent, transparent) !important;
+  --wood-grain: linear-gradient(transparent, transparent) !important;
+  --pm-page-shade: none !important;
 }

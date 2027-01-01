@@ -33,6 +33,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/parchment_skin = "classic_black"
 	var/menu_sounds = TRUE
 	var/menu_sound_set = "match"
+	var/ui_textures = TRUE
 	var/statbrowser_theme = "dark"
 	var/vv_dark_mode = TRUE
 	var/windowflashing = TRUE

@@ -39,7 +39,7 @@ export const NavButton = (props: NavButtonProps) => {
         selected && `${className}--selected`,
       ])}
       style={{ width, '--pm-tab-accent': accent } as CSSProperties}
-      title={title}
+      data-hint={title}
       onBlur={onBlur}
       onClick={onClick}
     >

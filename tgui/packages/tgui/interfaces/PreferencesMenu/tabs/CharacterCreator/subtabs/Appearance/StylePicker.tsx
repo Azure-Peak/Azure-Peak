@@ -93,7 +93,7 @@ export const StylePicker = (props: StylePickerProps) => {
                 ref={style.path === selected ? selectedTile : undefined}
                 type="button"
                 aria-pressed={style.path === selected}
-                title={style.name}
+                data-hint-clipped={style.name}
                 className={classes([
                   'PreferencesMenu__StylePicker__Tile',
                   style.path === selected &&

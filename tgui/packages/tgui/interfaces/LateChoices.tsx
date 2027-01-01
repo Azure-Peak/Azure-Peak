@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { Tooltip } from 'tgui-core/components';
 import { type BooleanLike, classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
@@ -117,24 +118,26 @@ const JobRow = (props: { job: JobOption; odd: boolean }) => {
         }}
       >
         {!!job.has_incompatibilities && (
+          <Tooltip content="Subclass incompatibilities">
           <button
             type="button"
-            title="Subclass incompatibilities"
             style={markStyle(SEAL_RED)}
             onClick={() => act('subclass_incompatibilities', { rank })}
           >
             (!!)
           </button>
+          </Tooltip>
         )}
         {!!job.has_slots_info && (
+          <Tooltip content="Subclass information">
           <button
             type="button"
-            title="Subclass information"
             style={markStyle(SEAL_AMBER)}
             onClick={() => act('subclass_slots', { rank })}
           >
             (!)
           </button>
+          </Tooltip>
         )}
       </span>
     </div>

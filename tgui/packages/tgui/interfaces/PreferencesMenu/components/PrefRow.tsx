@@ -67,18 +67,20 @@ export const PrefRow = (props: PropsWithChildren<RowProps>) => {
 type ValueButtonProps = PropsWithChildren<{
   className?: string;
   pressed?: boolean;
-  title?: string;
+  hint?: string | null;
+  fullText?: string;
   onClick: () => void;
 }>;
 
 const ValueButton = (props: ValueButtonProps) => {
-  const { className, pressed, title, onClick, children } = props;
+  const { className, pressed, hint, fullText, onClick, children } = props;
 
   return (
     <button
       type="button"
       aria-pressed={pressed}
-      title={title}
+      data-hint={hint || undefined}
+      data-hint-clipped={fullText || undefined}
       className={classes(['PreferencesMenu__Row__Button', className])}
       onClick={onClick}
     >
@@ -230,7 +232,8 @@ const PickRow = (props: PickProps) => {
           'PreferencesMenu__Row__Pick',
           warning && 'PreferencesMenu__Row__Pick--warning',
         ])}
-        title={warning || value}
+        hint={warning}
+        fullText={value}
         onClick={onClick}
       >
         <span>
@@ -259,7 +262,7 @@ const Entry = (props: EntryProps) => {
         ) : null
       }
     >
-      <div className="PreferencesMenu__Row__Entry" title={value}>
+      <div className="PreferencesMenu__Row__Entry">
         {tooltip ? (
           <LabeledListLikeTooltip tooltip={tooltip}>
             {value}
@@ -334,7 +337,7 @@ const Field = (props: FieldProps) => {
       ) : (
         <ValueButton
           className="PreferencesMenu__Row__Field"
-          title={current}
+          fullText={current}
           onClick={() => {
             cancelled.current = false;
             setEditing(true);

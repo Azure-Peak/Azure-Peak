@@ -5,6 +5,7 @@ import { Window } from 'tgui/layouts';
 import { logger } from 'tgui/logging';
 import { Box } from 'tgui-core/components';
 import { fetchRetry } from 'tgui-core/http';
+import { HintLayer } from './components/HintLayer';
 import { PopupBoundary } from './components/PopupBoundary';
 import { PopupRouteError } from './components/PrefPopup';
 import { useConstantPrefs } from './constant_data';
@@ -68,6 +69,7 @@ export const PreferencesMenu = () => {
       <Window.Content className="PreferencesMenu">
         {popup}
         <PreferencesMenuContent />
+        <HintLayer />
       </Window.Content>
     </Window>
   );

@@ -67,7 +67,7 @@ export const OutfitPanel = (props: OutfitPanelProps) => {
           >
             <button
               type="button"
-              title={entry.name}
+              data-hint-clipped={entry.name}
               onClick={() => setEditing(entry.name)}
             >
               {entry.name}
@@ -267,7 +267,8 @@ const MassColor = (props: MassColorProps) => {
             <button
               key={color}
               type="button"
-              title={color}
+              aria-label={color}
+              data-hint={color}
               className={classes([
                 'PreferencesMenu__Loadout__Swatch',
                 color === brush && 'PreferencesMenu__Loadout__Swatch--selected',

@@ -36,7 +36,7 @@ export const ItemList = (props: ItemListProps) => {
                 item.cost > pointsLeft &&
                 'PreferencesMenu__Loadout__Item--unaffordable',
             ])}
-            title={item.desc}
+            data-hint-clipped={item.desc}
             onClick={() => onToggle(item)}
           >
             <ItemIcon layers={item.preview_layers} />

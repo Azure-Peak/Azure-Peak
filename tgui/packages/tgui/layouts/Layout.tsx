@@ -46,7 +46,10 @@ export function Layout(props: Props) {
   const { className, theme = 'skin_classic_black', children, ...rest } = props;
   const { config } = useBackend();
 
-  const themeClass = `theme-${resolveTheme(theme, config)}`;
+  const themeClass = classes([
+    `theme-${resolveTheme(theme, config)}`,
+    config?.window?.textures === 0 && 'textures-off',
+  ]);
 
   useEffect(() => {
     document.documentElement.className = themeClass;
