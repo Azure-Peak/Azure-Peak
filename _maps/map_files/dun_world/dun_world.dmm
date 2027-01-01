@@ -2222,12 +2222,6 @@
 /obj/structure/fluff/walldeco/wantedposter/r,
 /turf/open/floor/rogue/cobble,
 /area/rogue/outdoors/town)
-"auk" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 4
-	},
-/turf/open/floor/rogue/cobblerock,
-/area/rogue/outdoors/mountains/decap/minotaurfort)
 "auo" = (
 /obj/machinery/light/rogue/firebowl/standing/blue,
 /turf/open/floor/rogue/concrete,
@@ -47444,9 +47438,6 @@
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/magician)
 "ief" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 1
-	},
 /obj/structure/bars/passage/shutter/boss,
 /turf/open/floor/rogue/naturalstone,
 /area/rogue/under/cave/minotaurcave)
@@ -127954,12 +127945,6 @@
 	},
 /turf/open/floor/rogue/ruinedwood/spiral,
 /area/rogue/indoors/town/magician)
-"vFp" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 1
-	},
-/turf/open/floor/rogue/naturalstone,
-/area/rogue/under/cave/dragonden)
 "vFq" = (
 /obj/structure/fluff/railing/wood,
 /turf/open/floor/rogue/grassred,
@@ -382875,7 +382860,7 @@ gCw
 sbp
 qTf
 fGX
-vFp
+qTf
 mmd
 mmd
 qTf
@@ -383327,7 +383312,7 @@ gCw
 sbp
 vmb
 qTf
-vFp
+qTf
 mmd
 mmd
 qTf
@@ -421776,8 +421761,8 @@ vlv
 sor
 aaL
 aaL
-auk
-auk
+aaL
+aaL
 oyf
 oyf
 oyf
