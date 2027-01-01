@@ -106,6 +106,9 @@
 	var/reoccupy_delay = DUNGEON_REOCCUPY_DELAY
 	var/reoccupy_timer
 	var/reoccupy_pending = FALSE
+	var/obj/structure/dungeon_banner/banner
+	var/list/holders = list()
+	var/last_holder_visit = 0
 	var/report_state
 	var/report_holder
 	var/report_garrison
@@ -139,6 +142,8 @@
 		return
 	challenge?.enlist(arrived_mob)
 	challenge_vote?.invite(arrived_mob)
+	if(arrived_mob.mind in holders)
+		last_holder_visit = world.time
 	if(!active)
 		activate()
 
@@ -155,6 +160,8 @@
 	if(!has_players())
 		deactivate()
 		return
+	if(length(holders))
+		note_holders()
 	check_downed()
 	presence_timer = addtimer(CALLBACK(src, PROC_REF(check_presence)), DUNGEON_PRESENCE_CHECK, TIMER_STOPPABLE)
 
@@ -196,6 +203,8 @@
 
 /datum/dungeon/proc/on_reoccupy_due()
 	reoccupy_timer = null
+	if(extend_hold())
+		return
 	if(run_timer)
 		end_run()
 	if(active)
@@ -570,6 +579,7 @@
 	deltimer(reoccupy_timer)
 	reoccupy_timer = null
 	reoccupy_pending = FALSE
+	remove_banner()
 	deltimer(empty_timer)
 	empty_timer = null
 	deltimer(spawn_timer)
@@ -642,6 +652,7 @@
 	set_boss_gates_open(TRUE)
 	if(repopulates)
 		reoccupy_timer = addtimer(CALLBACK(src, PROC_REF(on_reoccupy_due)), reoccupy_delay, TIMER_STOPPABLE)
+	place_banner()
 	file_report()
 	announce_clear()
 	if(layout)

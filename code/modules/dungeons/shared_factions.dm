@@ -1114,7 +1114,7 @@
 		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
 		/obj/item/grapplinghook/artifact = 1,
 		/obj/item/twstrap/bombstrap/artifact/smoke = 1,
-		/obj/item/lockpickring/artifact = 1,
+		/obj/item/lockpick/artifact = 1,
 	)
 
 /datum/dungeon_faction/highwaymen
@@ -1141,5 +1141,5 @@
 		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
 		/obj/item/grapplinghook/artifact = 1,
 		/obj/item/twstrap/bombstrap/artifact/smoke = 1,
-		/obj/item/lockpickring/artifact = 1,
+		/obj/item/lockpick/artifact = 1,
 	)

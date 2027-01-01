@@ -833,8 +833,8 @@
 	speak_through_stone(user, src, paired_with)
 
 /obj/item/rogueweapon/huntingknife/chefknife/artifact
-	name = "The butcherer's knife"
-	desc = "A wicked sharp knife that also have exceptional force. It looks like it will yield extra meat when butchering."
+	name = "butcherer's knife"
+	desc = "A wicked sharp knife that also has exceptional force. It looks like it will yield extra meat when butchering."
 	force = BUTCHERER_KNIFE_FORCE
 	max_blade_int = 200 + ARTIFACT_SHARPNESS
 	max_integrity = 175 + ARTIFACT_1H_INTEGRITY
@@ -848,8 +848,8 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/structure/handcart/artifact
-	name = "Handcart of the Nomad"
-	desc = "A bottomless handcart, allegedly commissioned en masse by an Aavnic orc raider who decided he needs a better cart to hold his loot. Unfortunately, most of it were stolen after a rival tribe made off with most of it."
+	name = "handcart of the nomad"
+	desc = "A bottomless handcart, allegedly commissioned en masse by an Aavnic orc raider who decided he needed a better cart to hold his loot. Unfortunately, most of them were stolen after a rival tribe made off with them."
 	resistance_flags = INDESTRUCTIBLE
 	flags_1 = NODECONSTRUCT_1
 	maximum_capacity = NOMAD_HANDCART_CAPACITY
@@ -862,8 +862,8 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/item/soap/artifact
-	name = "Soap of Cleansing"
-	desc = "A herbal soap that is meant to cleanse anything, and everything quickly."
+	name = "soap of cleansing"
+	desc = "An herbal soap that is meant to cleanse anything and everything quickly."
 	icon_state = "soap_herbal"
 	grind_results = null
 	cleanspeed = CLEANSING_SOAP_SCRUB_TIME
@@ -878,8 +878,8 @@
 	AddComponent(/datum/component/artifact)
 
 /obj/item/broom/artifact
-	name = "Broom of the Handmaid"
-	desc = "A broom that would clean exceptionally quickly, allegedly owned by one of Hael-I's personal handmaiden. It also makes an exceptionally sturdy weapon for a broom, and can SMASH someone away."
+	name = "broom of the handmaid"
+	desc = "A broom that would clean exceptionally quickly, allegedly owned by one of Hael I's personal handmaidens. It also makes an exceptionally sturdy weapon for a broom, and can SMASH someone away."
 	gripped_intents = list(/datum/intent/use, /datum/intent/mace/strike/wood, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash/wood)
 	force = HANDMAID_BROOM_FORCE
 	force_wielded = HANDMAID_BROOM_FORCE_WIELDED
@@ -897,23 +897,20 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
-/obj/item/lockpick/unbreakable
+/obj/item/lockpick/artifact
+	name = "The skeleton key"
+	desc = "A lockpick that never breaks."
 	resistance_flags = INDESTRUCTIBLE
-
-/obj/item/lockpickring/artifact
-	name = "The Skeleton Key"
-	desc = "A lockpick ring with lockpicks that never break."
-	picks = list(/obj/item/lockpick/unbreakable, /obj/item/lockpick/unbreakable, /obj/item/lockpick/unbreakable)
 	sellprice = ARTIFACT_SELLPRICE
 	artifact_glow = ARTIFACT_GLOW_SILVER
 
-/obj/item/lockpickring/artifact/ComponentInitialize()
+/obj/item/lockpick/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
 
 /obj/item/rogueweapon/halberd/bardiche/scythe/artifact
-	name = "Dendor's Reaping"
-	desc = "A blessed scythe that nearly instantly reap all of the grasses in front of it, and makes for a great weapon too."
+	name = "Dendor's reaping"
+	desc = "A blessed scythe that nearly instantly reaps all of the grasses in front of it, and makes for a great weapon too."
 	gripped_intents = list(/datum/intent/spear/cut/bardiche, /datum/intent/spear/cut/bardiche/cleave, /datum/intent/axe/chop/scythe, /datum/intent/reap/dendor)
 	force = 15 + ARTIFACT_1H_FORCE
 	force_wielded = 33 + ARTIFACT_2H_FORCE

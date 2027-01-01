@@ -179,7 +179,7 @@
 /obj/structure/handcart/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/cart_upgrade))
 		if(!upgradeable)
-			to_chat(user, span_warning("[src] has no need of a wheelbrace."))
+			to_chat(user, span_warning("\The [src] has no need of a wheelbrace."))
 			return
 		var/obj/item/cart_upgrade/brace = I
 		if(brace.ulevel != upgrade_level + 1)

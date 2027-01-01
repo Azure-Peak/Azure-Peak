@@ -43,7 +43,7 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/structure/handcart/artifact = 1,
 	/obj/item/soap/artifact = 1,
 	/obj/item/broom/artifact = 1,
-	/obj/item/lockpickring/artifact = 1,
+	/obj/item/lockpick/artifact = 1,
 	/obj/item/rogueweapon/halberd/bardiche/scythe/artifact = 1,
 	/datum/dungeon_loot_batch/ringing_stones = 1,
 	/datum/dungeon_loot_batch/tinctures = 1,
@@ -396,7 +396,7 @@ GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 		/obj/item/rogueweapon/huntingknife/chefknife/artifact = 1,
 		/obj/item/soap/artifact = 1,
 		/obj/item/broom/artifact = 1,
-		/obj/item/lockpickring/artifact = 1,
+		/obj/item/lockpick/artifact = 1,
 	)
 
 /obj/effect/spawner/lootdrop/artifact/weapon
