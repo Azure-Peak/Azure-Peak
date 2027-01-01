@@ -42,14 +42,15 @@ GLOBAL_LIST_INIT(baotha_drugs, list(
 	click_to_activate = TRUE
 	cast_range = SPELL_RANGE_ADJACENT
 	self_cast_possible = FALSE
-	primary_resource_cost = SPELLCOST_MIRACLE_LEGENDARY
+	primary_resource_cost = 250
 	secondary_resource_cost = SPELLCOST_MIRACLE_MAJOR
 	invocation_type = INVOCATION_NONE
 	charge_required = TRUE
 	charge_time = 5 SECONDS
 	charge_swingdelay_type = SWINGDELAY_CANCEL
-	cooldown_time = 2 MINUTES
-	sound = 'sound/magic/slimesquish.ogg'
+	cooldown_time = 5 MINUTES
+	charge_sound = 'sound/magic/chargingold.ogg'
+	sound = 'sound/magic/woundheal.ogg'
 	spell_flags = SPELL_PSYDON
 	spell_requirements = SPELL_REQUIRES_MIND | SPELL_REQUIRES_HUMAN | SPELL_REQUIRES_SAME_Z | SPELL_REQUIRES_NO_MOVE
 	zizo_spell = TRUE
@@ -170,12 +171,13 @@ GLOBAL_LIST_INIT(baotha_drugs, list(
 	button_icon = 'icons/mob/actions/matthiosmiracles.dmi'
 	spell_color = PATRON_COLOR_MATTHIOS
 	required_items = list(/obj/item/clothing/neck/roguetown/psicross)
-	sound = 'sound/magic/astrata_choir.ogg'
-	charge_sound = 'sound/magic/chargingold.ogg'
+	sound = 'sound/magic/astrata_choir.ogg' // OUR flame, komrade...
 	accepted_crosses = list(/obj/structure/fluff/psycross)
 	cross_hint = "holy or profane cross"
 	revive_pq = 0
 	healing_power = 0
+	cooldown_time = 3 MINUTES
+	primary_resource_cost = 125
 	// "Charity" "Debt" or "Waiver" picked for the cast in progress
 	var/terms
 
