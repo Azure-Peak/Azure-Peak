@@ -1447,6 +1447,8 @@
 	allow for it to be scarfed with ducal colors."
 	icon_state = "irockhillarmet"
 	item_state = "irockhillarmet"
+	smeltresult = /obj/item/ingot/iron
+	max_integrity = ARMOR_INT_HELMET_HEAVY_IRON
 	icon = 'icons/clothing/donor_clothes.dmi'
 	mob_overlay_icon = 'icons/clothing/onmob/donor_clothes.dmi'
 

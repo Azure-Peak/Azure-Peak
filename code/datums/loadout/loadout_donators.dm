@@ -773,7 +773,7 @@
 
 /datum/loadout_item/donator/stinketh
 	name = "Donator Kit - Silver Shashka"
-	path = /obj/item/enchantingkit/stinketh_shashka
+	path = /obj/item/enchantingkit/weapon/stinketh_shashka
 	ckeywhitelist = list("stinkethstonketh")
 
 /datum/loadout_item/donator/stinketh/pike
