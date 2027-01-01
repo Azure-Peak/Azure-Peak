@@ -133,6 +133,7 @@
 #define ARTIFACT_TAG_SACRED "sacred"
 #define ARTIFACT_TAG_SACRED_REGALIA "sacred regalia"
 #define ARTIFACT_TAG_INQUISITION "inquisition"
+#define ARTIFACT_TAG_CURIO "curio"
 #define ARTIFACT_KEEP_TAGS list(ARTIFACT_TAG_REGALIA, ARTIFACT_TAG_SACRED_REGALIA)
 #define ARTIFACT_CHURCH_TAGS list(ARTIFACT_TAG_SACRED, ARTIFACT_TAG_SACRED_REGALIA)
 #define REGALIA_EXPLANATION "The authority of the Azurian Crown depends on many things, one of which is to keep as many symbols of its long reign safe as possible. The vault starts off with two Regalia. It is known that some of the regalias of Azuria are lost, and occasionally rumors of their presence in old ruins will surface. It is wise to send adventurers to retrieve them. Unfortunately, some of these artifacts are also considered sacred to the Church of Azuria."
@@ -143,6 +144,10 @@
 #define DUKESLAYER_FORCE 30
 #define DUKESLAYER_INTEGRITY 400
 #define DUNGEON_ARTIFACT_ROLLS 1
+#define DUNGEON_CURIO_CHANCE 30
+#define CURIO_LIVING_SUBJECT_CHANCE 5
+#define CURIO_ROLE_SUBJECT_CHANCE 60
+#define CURIO_FEATURE_CHANCE 50
 #define DUNGEON_MIN_UNIQUE_ROLLS 1
 #define DUNGEON_GLOBAL_LOOT_CHANCE 50
 #define DUNGEON_RUMOR_COUNT 12

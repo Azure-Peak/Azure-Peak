@@ -30,6 +30,9 @@
 	if(knows_bathhouse)
 		. += span_info("Both sums are for an artifact worth [ARTIFACT_SELLPRICE] mammons, and scale with its worth.")
 
+/obj/structure/roguemachine/headeater/treasureseeker/proc/accepts_artifact(obj/item/I)
+	return HAS_TRAIT(I, TRAIT_RELIC)
+
 /obj/structure/roguemachine/headeater/treasureseeker/proc/can_consign(mob/user)
 	if(!bathhouse_only)
 		return TRUE
@@ -78,7 +81,7 @@
 	if(!can_consign(user))
 		to_chat(user, span_warning("[src] stays shut, its brass jaws sealed - the hoard answers only to the Bathhouse."))
 		return TRUE
-	if(!HAS_TRAIT(I, TRAIT_RELIC))
+	if(!accepts_artifact(I))
 		to_chat(user, span_warning("[src] refuses the item in front of you."))
 		return TRUE
 	var/list/turfs = get_vault_floors(vault_fund_id)
@@ -110,7 +113,7 @@
 	for(var/obj/item/I in front.contents)
 		if(I.anchored)
 			continue
-		if(!HAS_TRAIT(I, TRAIT_RELIC)) // Dross is left behind.
+		if(!accepts_artifact(I)) // Dross is left behind.
 			rejected++
 			continue
 		to_ship += I
@@ -162,9 +165,12 @@
 	vault_fund_id = "crown"
 	bathhouse_only = FALSE
 
+/obj/structure/roguemachine/headeater/treasureseeker/keep/accepts_artifact(obj/item/I)
+	return ..() && I.artifact_tag != ARTIFACT_TAG_CURIO
+
 /obj/structure/roguemachine/headeater/treasureseeker/keep/get_vault_info(mob/user)
 	. = list()
-	. += span_info("It only accepts artifacts.")
+	. += span_info("It only accepts artifacts, and no curios.")
 	. += get_keep_vault_info(user)
 	var/knows_keep = ("crown" in get_known_artifact_buyers(user))
 	. += span_info("Depositing a treasure this way also pays the Crown a lump sum for the artifact immediately[knows_keep ? " (about [KEEP_VAULT_ARTIFACT_BONUS] mammons)" : ""].")

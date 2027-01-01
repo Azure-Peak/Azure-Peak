@@ -142951,8 +142951,8 @@
 /area/rogue/under/cave/his_vault)
 "ygi" = (
 /obj/structure/rack/rogue/shelf/biggest,
-/obj/effect/spawner/lootdrop/artifact/utility,
-/obj/effect/spawner/lootdrop/artifact/utility,
+/obj/item/trade_curio,
+/obj/item/trade_curio,
 /turf/open/floor/rogue/churchbrick,
 /area/rogue/outdoors/exposed/bath/vault)
 "ygj" = (

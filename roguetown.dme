@@ -2155,6 +2155,7 @@
 #include "code\modules\dungeons\rewards\global_loot.dm"
 #include "code\modules\dungeons\rewards\prosthetics.dm"
 #include "code\modules\dungeons\rewards\regalia.dm"
+#include "code\modules\dungeons\rewards\trade_curio.dm"
 #include "code\modules\dungeons\rewards\utility.dm"
 #include "code\modules\dungeons\rewards\weapons_one_handed.dm"
 #include "code\modules\dungeons\rewards\weapons_ranged.dm"

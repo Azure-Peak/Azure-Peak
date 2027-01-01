@@ -53,10 +53,17 @@
 		"The Keep may put it in their vault to generate a modest amount of income and reduce threat generation.[knows_keep ? " This one pays [get_vault_payout("crown", KEEP_VAULT_ARTIFACT_PAY)] mammons every [DisplayTimeText(TREASURY_TICK_AMOUNT)]." : ""]",
 		"The Merchant may sell it for a large amount of favor and gold for good.[knows_merchant ? " This one sells for [get_shipment_payout()] mammons and [ARTIFACT_SHIPMENT_FAVOR] favor." : ""]",
 	)
+	if(artifact_tag == ARTIFACT_TAG_CURIO)
+		output = list("A work of art - or a curio. It is not of any functional use. But it can be sold to the Bathhouse or Merchant. Other factions will have no practical use for it. The value of each curio varies from buyer to buyer. It can be stashed by the Bathhouse to generate income, or directly sold for favor and mammons by the Merchant.")
+		if(knows_bathhouse)
+			output += "This one pays the Bathhouse [get_vault_payout("bathhouse", BATHHOUSE_VAULT_ARTIFACT_PAY)] mammons every [DisplayTimeText(BATHHOUSE_VAULT_PAY_INTERVAL)]."
+		if(knows_merchant)
+			output += "This one sells for [get_shipment_payout()] mammons and [ARTIFACT_SHIPMENT_FAVOR] favor."
+		knows_keep = FALSE
 	if(deposited)
 		output += "This artifact has already been deposited. It is worth less when resold and will not give a deposit bonus."
 	else
-		output += "In addition, the bathhouse and keep will both benefit from a significant lump sum."
+		output += artifact_tag == ARTIFACT_TAG_CURIO ? "In addition, the bathhouse will benefit from a significant lump sum." : "In addition, the bathhouse and keep will both benefit from a significant lump sum."
 		if(knows_bathhouse)
 			output += "This one pays a lump sum of [get_vault_payout("bathhouse", BATHHOUSE_VAULT_ARTIFACT_BONUS)] mammons to the Bathhouse."
 		if(knows_keep)
@@ -133,7 +140,11 @@
 			for(var/obj/candidate in candidates)
 				if(!HAS_TRAIT(candidate, TRAIT_RELIC) || (candidate.type in counted_types))
 					continue
-				counted_types += candidate.type
+				if(candidate.artifact_tag == ARTIFACT_TAG_CURIO)
+					if(fund_id == "crown")
+						continue
+				else
+					counted_types += candidate.type
 				. += candidate
 
 /proc/get_vault_artifact_income(fund_id)
