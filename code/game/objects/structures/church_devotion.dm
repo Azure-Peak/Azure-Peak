@@ -11,7 +11,7 @@ GLOBAL_LIST_INIT(church_relic_patrons, list(
 	/obj/item/rogueweapon/woodstaff/quarterstaff/steel/astrata = /datum/patron/divine/astrata,
 	/obj/item/rogueweapon/sword/sabre/nockhopesh = /datum/patron/divine/noc,
 	/obj/item/rogueweapon/sword/long/kriegmesser/noc = /datum/patron/divine/noc,
-	/obj/item/rogueweapon/mace/maul/noc = /datum/patron/divine/noc
+	/obj/item/rogueweapon/mace/maul/noc = /datum/patron/divine/noc,
 	/obj/item/rogueweapon/woodstaff/quarterstaff/steel/noc = /datum/patron/divine/noc,
 	/obj/item/rogueweapon/stoneaxe/battle/abyssoraxe = /datum/patron/divine/abyssor,
 	/obj/item/rogueweapon/katar/abyssor = /datum/patron/divine/abyssor,
