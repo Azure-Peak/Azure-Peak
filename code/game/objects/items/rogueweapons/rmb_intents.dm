@@ -175,7 +175,7 @@
 		to_chat(user, span_warning("I can't! I'm dead!"))
 		return
 
-	if(user.grabbedby)
+	if(length(user.grabbedby))
 		to_chat(user, span_warning("I can't! I'm grabbed!"))
 		return
 
