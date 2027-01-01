@@ -426,3 +426,13 @@
     display: none;
   }
 }
+
+[class*='theme-parchment']
+  .Parchment__Inert
+  .Button.Button--selected.Button--disabled {
+  border-color: var(--pm-edge);
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.6;
+  color: var(--p-ink-faint) !important;
+}

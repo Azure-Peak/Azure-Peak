@@ -23,5 +23,6 @@ export type ExaminePanelData = {
   is_donator: boolean;
   is_naked: boolean;
   examine_theme: string | null;
+  textured_flavortext?: BooleanLike;
   textured_ooc_notes?: BooleanLike;
 };

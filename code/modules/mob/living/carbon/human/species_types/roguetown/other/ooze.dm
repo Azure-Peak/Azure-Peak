@@ -283,6 +283,7 @@
 	pure_form.familiar_flavortext = body.flavortext
 	pure_form.flavortext_cached = body.flavortext_cached
 	pure_form.examine_theme = body.examine_theme
+	pure_form.textured_flavortext = body.textured_flavortext
 	pure_form.textured_ooc_notes = body.textured_ooc_notes
 	pure_form.familiar_ooc_notes = body.ooc_notes
 	pure_form.ooc_notes_cached = body.ooc_notes_cached

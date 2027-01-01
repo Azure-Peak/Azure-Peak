@@ -223,6 +223,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 
 	/// Per-character theme override for examine panel viewers
 	var/examine_theme = "classic_black"
+	var/textured_flavortext = FALSE
 	var/textured_ooc_notes = FALSE
 	var/datum/theme_picker/theme_picker
 

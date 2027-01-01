@@ -732,6 +732,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["nsfw_ooc_extra_img"]		>> nsfw_ooc_extra_img
 
 	S["examine_theme"]		>> examine_theme
+	S["textured_flavortext"]	>> textured_flavortext
 	S["textured_ooc_notes"]	>> textured_ooc_notes
 
 	S["body_size"] >> features["body_size"]
@@ -821,6 +822,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	if(examine_theme in GLOB.retired_tgui_themes)
 		examine_theme = GLOB.retired_tgui_themes[examine_theme]
 	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.parchment_skins, initial(examine_theme))
+	textured_flavortext	= sanitize_bool(textured_flavortext, FALSE)
 	textured_ooc_notes	= sanitize_bool(textured_ooc_notes, FALSE)
 	taur_type		= sanitize_inlist_no_pick(taur_type, pref_species.get_taur_list(), null)
 	averse_chosen_faction = sanitize_inlist(averse_chosen_faction, GLOB.averse_factions, initial(averse_chosen_faction))
@@ -1026,6 +1028,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["song_artist"] , song_artist)
 	WRITE_FILE(S["song_title"] , song_title)
 	WRITE_FILE(S["examine_theme"] , examine_theme)
+	WRITE_FILE(S["textured_flavortext"] , textured_flavortext)
 	WRITE_FILE(S["textured_ooc_notes"] , textured_ooc_notes)
 	WRITE_FILE(S["voice_type"] , voice_type)
 	WRITE_FILE(S["voice_pack"] , voice_pack)

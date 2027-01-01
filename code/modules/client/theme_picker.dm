@@ -36,6 +36,7 @@
 		"parchment_skin" = prefs.parchment_skin,
 		"ui_textures" = prefs.ui_textures,
 		"examine_theme" = prefs.examine_theme,
+		"textured_flavortext" = prefs.textured_flavortext,
 		"textured_ooc_notes" = prefs.textured_ooc_notes,
 	)
 
@@ -63,6 +64,8 @@
 			var/new_name = GLOB.parchment_skins[theme_key]
 			prefs.examine_theme = theme_key
 			prefs.verbose_pref_log_change(user, "notice", "Examine Theme", old_name, new_name)
+		if("textured_flavortext")
+			prefs.textured_flavortext = !prefs.textured_flavortext
 		if("textured_ooc_notes")
 			prefs.textured_ooc_notes = !prefs.textured_ooc_notes
 		if("preview_examine")

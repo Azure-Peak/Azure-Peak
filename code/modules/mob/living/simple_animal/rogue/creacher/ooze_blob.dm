@@ -151,6 +151,7 @@
 	var/headshot_artist_credit
 	var/headshot_artist_link
 	var/examine_theme
+	var/textured_flavortext = FALSE
 	var/textured_ooc_notes = FALSE
 	var/list/previous_languages
 	var/previous_only_speaks_language

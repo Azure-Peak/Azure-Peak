@@ -21,6 +21,7 @@ type ThemePickerData = {
   parchment_skin: string;
   ui_textures: BooleanLike;
   examine_theme: string;
+  textured_flavortext: BooleanLike;
   textured_ooc_notes: BooleanLike;
 };
 
@@ -110,6 +111,7 @@ export const ThemePicker = () => {
     parchment_skin,
     ui_textures,
     examine_theme,
+    textured_flavortext,
     textured_ooc_notes,
   } = data;
 
@@ -164,10 +166,28 @@ export const ThemePicker = () => {
               selected={examine_theme}
               onPick={(theme) => act('examine_theme', { theme })}
             />
-            <div className="Parchment__Sheet" style={{ padding: '4px 8px' }}>
+            <div
+              className={classes([
+                'Parchment__Sheet',
+                !ui_textures && 'Parchment__Inert',
+              ])}
+              style={{ padding: '4px 8px' }}
+            >
               <Button.Checkbox
                 fluid
                 color="transparent"
+                disabled={!ui_textures}
+                tooltip={!ui_textures && 'UI Textures is off'}
+                checked={!!textured_flavortext}
+                onClick={() => act('textured_flavortext')}
+              >
+                Textured Flavor Text
+              </Button.Checkbox>
+              <Button.Checkbox
+                fluid
+                color="transparent"
+                disabled={!ui_textures}
+                tooltip={!ui_textures && 'UI Textures is off'}
                 checked={!!textured_ooc_notes}
                 onClick={() => act('textured_ooc_notes')}
               >
