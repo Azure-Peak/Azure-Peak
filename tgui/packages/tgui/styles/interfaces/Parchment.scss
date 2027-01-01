@@ -229,7 +229,7 @@
       content: '';
       display: block;
       height: 100%;
-      background: var(--color-label);
+      background: var(--p-loose-ink, var(--color-label));
       -webkit-mask: var(--figure) center bottom / contain no-repeat;
       mask: var(--figure) center bottom / contain no-repeat;
       opacity: 0.75;

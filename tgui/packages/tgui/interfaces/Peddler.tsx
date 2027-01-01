@@ -1,4 +1,3 @@
-import { DmIcon } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
@@ -6,6 +5,7 @@ import { Window } from '../layouts';
 import { formatMammon } from './common/format';
 import { MachineField, MachineRows, readText } from './common/MachineWares';
 import { ParchmentPage } from './common/parchment';
+import { WareIcon } from './common/WareIcon';
 
 type Ware = {
   ref: string;
@@ -57,14 +57,7 @@ export const Peddler = () => {
                   return {
                     key: ware.ref,
                     icon: (
-                      <DmIcon
-                        icon={ware.icon}
-                        icon_state={ware.icon_state}
-                        width="32px"
-                        height="32px"
-                        style={{ flex: 'none' }}
-                        fallback={<span style={{ flex: '0 0 32px' }} />}
-                      />
+                      <WareIcon icon={ware.icon} icon_state={ware.icon_state} />
                     ),
                     name: ware.name,
                     amount: `x${ware.count}`,

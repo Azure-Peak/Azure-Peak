@@ -211,6 +211,8 @@ export type VendingPack = {
   price: number;
   price_base: number;
   price_tariff: number;
+  icon?: string;
+  icon_state?: string;
   has_stats?: BooleanLike;
 };
 

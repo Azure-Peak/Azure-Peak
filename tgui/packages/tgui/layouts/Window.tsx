@@ -41,6 +41,7 @@ type Props = Partial<{
   chromeless: boolean;
   className: string;
   height: number;
+  material: 'wood';
   theme: string;
   title: string;
   titleClassName: string;
@@ -53,6 +54,7 @@ export function Window(props: Props) {
     canClose = true,
     chromeless = false,
     className,
+    material,
     theme,
     title,
     titleClassName,
@@ -121,7 +123,7 @@ export function Window(props: Props) {
 
   return suspended ? null : (
     <Layout
-      className={classes(['Window', className])}
+      className={classes(['Window', material && `Window--${material}`, className])}
       theme={theme || config.window?.theme}
     >
       {!chromeless && (

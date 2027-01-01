@@ -1,15 +1,13 @@
 import {
   compactButtonStyle,
   denseRowStyle,
-  ellipsisCellStyle,
-  FONT_LEAD,
   FONT_SMALL,
-  FONT_TITLE,
   INK,
   INK_FAINT,
   INK_SOFT,
   PriceTag,
 } from '../common/parchment';
+import { WareIcon } from '../common/WareIcon';
 import type { ActFn, VendingPack } from './types';
 import { starsIfIlliterate } from './util';
 
@@ -31,11 +29,13 @@ export const PackRow = (props: Props) => {
     ? `${pack.price_base}m + ${pack.price_tariff}m tariff = ${pack.price}m`
     : `${pack.price}m`;
   return (
-    <div style={{ ...denseRowStyle, padding: '4px 10px' }}>
+    <div style={{ ...denseRowStyle, padding: '2px 8px', lineHeight: 1.2 }}>
+      <WareIcon icon={pack.icon} icon_state={pack.icon_state} />
       <div
         style={{
-          ...ellipsisCellStyle,
-          fontSize: FONT_TITLE,
+          flex: 1,
+          minWidth: 0,
+          overflowWrap: 'anywhere',
           color: INK,
         }}
         title={
@@ -51,7 +51,6 @@ export const PackRow = (props: Props) => {
             style={{
               color: INK_SOFT,
               marginRight: '4px',
-              fontSize: FONT_LEAD,
             }}
           >
             x{pack.qty}

@@ -25,6 +25,7 @@ export const Noticeboard = () => {
       width={1000}
       height={760}
       theme="parchment"
+      material="wood"
     >
       <Window.Content scrollable>
         <ParchmentPage>

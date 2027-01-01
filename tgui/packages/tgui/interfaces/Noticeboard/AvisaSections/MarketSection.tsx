@@ -285,6 +285,7 @@ export const MarketView = ({
   if (!market || categories.length === 0) {
     return (
       <div
+        className="Parchment__Sheet"
         style={{
           color: INK_FAINT,
           textAlign: 'center',

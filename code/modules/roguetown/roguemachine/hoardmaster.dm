@@ -57,6 +57,49 @@
 			unlocked_cats+="Iconoclast"
 	return unlocked_cats
 
+/obj/structure/roguemachine/Hoardmaster/proc/get_pack_section(datum/supply_pack/pack)
+	var/static/list/sections_by_path = list(
+		/obj/item/clothing/gloves/roguetown/knuckles = "Weapons",
+		/obj/item/clothing/mask/cigarette = "Smokes & Powders",
+		/obj/item/clothing/neck/roguetown/talkstone = "Trinkets",
+		/obj/item/clothing/neck/roguetown/blkknight = "Trinkets",
+		/obj/item/clothing/ring = "Trinkets",
+		/obj/item/clothing/head = "Head",
+		/obj/item/clothing/mask = "Head",
+		/obj/item/clothing/neck = "Neck",
+		/obj/item/clothing/suit = "Body",
+		/obj/item/clothing/wrists = "Arms",
+		/obj/item/clothing/gloves = "Arms",
+		/obj/item/clothing/under = "Legs",
+		/obj/item/clothing/shoes = "Legs",
+		/obj/item/rogueweapon/shield = "Shields",
+		/obj/item/rogueweapon/scabbard = "Belts & Bags",
+		/obj/item/rogueweapon/spellbook = "Trinkets",
+		/obj/item/rogueweapon = "Weapons",
+		/obj/item/gun = "Ranged",
+		/obj/item/quiver = "Ranged",
+		/obj/item/storage/belt/rogue/surgery_bag = "Supplies",
+		/obj/item/storage/belt/rogue/leather/tossbelt = "Ranged",
+		/obj/item/storage = "Belts & Bags",
+		/obj/item/twstrap = "Belts & Bags",
+		/obj/item/explosive = "Explosives",
+		/obj/item/reagent_containers/food = "Food",
+		/obj/item/reagent_containers/powder = "Smokes & Powders",
+		/obj/item/reagent_containers/glass/bottle/rogue = "Potions",
+		/obj/item/reagent_containers/glass/bottle/alchemical = "Potions",
+		/obj/item/bodypart = "Prosthetics",
+		/obj/item/scomstone = "Trinkets",
+		/obj/item/scrying = "Trinkets",
+		/obj/item/mattcoin = "Trinkets",
+		/obj/item/goldleech = "Trinkets",
+		/obj/structure/closet/crate = "Crates",
+	)
+	var/first_path = pack.contains[1]
+	for(var/section_path in sections_by_path)
+		if(ispath(first_path, section_path))
+			return sections_by_path[section_path]
+	return "Supplies"
+
 /obj/structure/roguemachine/Hoardmaster/attack_hand(mob/living/user)
 	if(!HAS_TRAIT(user, TRAIT_FREEMAN))
 		return
@@ -102,7 +145,9 @@
 			"group" = PA.group,
 			"count" = length(PA.contains),
 			"cost" = PA.cost,
-		))
+			"section" = get_pack_section(PA),
+			"has_stats" = item_has_stat_card(PA.contains[1]) ? TRUE : FALSE,
+		) + PA.get_display_icon())
 	data["packs"] = packs
 	return data
 
@@ -115,7 +160,7 @@
 		return
 	if(!M.canUseTopic(src, BE_CLOSE))
 		return
-	if(action != "buy")
+	if(action != "buy" && action != "preview")
 		return
 	var/datum/antagonist/bandit/B = M.mind?.has_antag_datum(/datum/antagonist/bandit)
 	if(!B)
@@ -127,6 +172,9 @@
 	var/datum/supply_pack/PA = SSmerchant.supply_packs[path]
 	if(!PA || !(PA.group in get_unlocked_cats(M)))
 		return TRUE
+	if(action == "preview")
+		show_item_stats(M, PA.contains)
+		return FALSE
 	var/cost = PA.cost
 	if(B.favor >= cost)
 		B.favor -= cost

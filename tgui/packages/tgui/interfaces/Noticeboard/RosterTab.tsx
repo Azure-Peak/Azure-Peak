@@ -5,6 +5,7 @@ import {
   INK,
   INK_FAINT,
   INK_SOFT,
+  LOOSE_INK,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
@@ -69,7 +70,7 @@ export const RosterTab = ({ data }: TabProps) => {
 
       <div
         style={{
-          color: INK_SOFT,
+          color: LOOSE_INK,
           textAlign: 'center',
           padding: '4px 0',
           fontSize: FONT_BODY,

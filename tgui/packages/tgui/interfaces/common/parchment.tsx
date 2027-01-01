@@ -11,6 +11,7 @@ export const FONT_HEAD = 'var(--p-font-head)';
 export const INK = 'var(--p-ink)';
 export const INK_SOFT = 'var(--p-ink-soft)';
 export const INK_FAINT = 'var(--p-ink-faint)';
+export const LOOSE_INK = 'var(--p-loose-ink, var(--p-ink-soft))';
 export const PARCHMENT = 'var(--p-bg)';
 export const PARCHMENT_DEEP = 'var(--p-bg-deep)';
 export const PARCHMENT_SHADOW = 'var(--p-bg-shadow)';
@@ -67,13 +68,13 @@ export const titleStyle: CSSProperties = {
   fontSize: '22px',
   fontWeight: 'bold',
   fontFamily: TITLE_FONT,
-  color: TITLE,
+  color: 'var(--p-loose-title, var(--p-title))',
   margin: '0 0 4px 0',
 };
 
 export const subtitleStyle: CSSProperties = {
   textAlign: 'center',
-  color: INK_SOFT,
+  color: LOOSE_INK,
   fontStyle: 'italic',
   fontSize: FONT_BODY,
   marginBottom: '10px',
@@ -81,7 +82,7 @@ export const subtitleStyle: CSSProperties = {
 
 export const rulerStyle: CSSProperties = {
   height: '1px',
-  background: `linear-gradient(90deg, transparent 0%, ${INK_FAINT} 20%, ${INK_FAINT} 80%, transparent 100%)`,
+  background: `linear-gradient(90deg, transparent 0%, var(--p-loose-ink, ${INK_FAINT}) 20%, var(--p-loose-ink, ${INK_FAINT}) 80%, transparent 100%)`,
   border: 'none',
   margin: '8px 0 14px 0',
 };

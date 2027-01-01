@@ -211,7 +211,7 @@
 		"price_tariff" = tariff,
 		"price" = base + tariff,
 		"has_stats" = pack_has_stats(PA) ? TRUE : FALSE,
-	)
+	) + PA.get_display_icon()
 
 /obj/structure/roguemachine/goldface/proc/pack_has_stats(datum/supply_pack/PA)
 	for(var/path in PA.contains)

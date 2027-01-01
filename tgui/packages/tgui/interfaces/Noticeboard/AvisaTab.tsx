@@ -3,7 +3,7 @@ import { useState } from 'react';
 import {
   FONT_BODY,
   INK_FAINT,
-  INK_SOFT,
+  LOOSE_INK,
   inkButtonStyle,
   rulerStyle,
   subTabBarStyle,
@@ -123,7 +123,7 @@ export const AvisaTab = ({ data, act }: TabProps) => {
 
       <div
         style={{
-          color: INK_SOFT,
+          color: LOOSE_INK,
           fontStyle: 'italic',
           fontSize: FONT_BODY,
           marginTop: 8,

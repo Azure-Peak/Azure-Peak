@@ -25,12 +25,15 @@ import {
 import { DawnForecast, forecastVisible } from './common/DawnForecast';
 import { MarketBand } from './common/MarketBand';
 import { formatMammon } from './common/format';
+import { WareIcon } from './common/WareIcon';
 
 type StockRow = {
   ref: string;
   name: string;
   desc: string;
   category: string;
+  icon?: string | null;
+  icon_state?: string | null;
   amount: number;
   limit: number;
   withdraw_price: number;
@@ -150,8 +153,14 @@ const StockRowView = (props: {
         fontSize: FONT_BODY,
       }}
     >
+      <WareIcon icon={row.icon} icon_state={row.icon_state} />
       <div style={{ flex: '1 1 200px', minWidth: 0 }}>
-        <span style={{ color: INK, fontWeight: 'bold' }}>{row.name}</span>
+        <span
+          style={{ color: INK, fontWeight: 'bold', cursor: 'help' }}
+          title={row.desc}
+        >
+          {row.name}
+        </span>
         <RowSeparator />
         <MarketBand label={row.market_label} />
         <span style={{ color: INK_SOFT, marginLeft: '4px' }}>
@@ -190,17 +199,6 @@ const StockRowView = (props: {
             title={`The royal stockpile is buying ${row.royal_buy_units} units of this at a price of ${formatMammon(row.royal_buy_price)}m.${row.royal_buy_premium > 0 ? ` ${formatMammon(row.royal_buy_premium)}m higher than market price.` : ''} It will go straight into the royal stockpile.`}
           >
             ROYAL BUY ({row.royal_buy_units})
-          </span>
-        )}
-        {!compact && row.desc && (
-          <span
-            style={{
-              color: INK_SOFT,
-              fontSize: FONT_BODY,
-              marginLeft: '6px',
-            }}
-          >
-            - {row.desc}
           </span>
         )}
       </div>

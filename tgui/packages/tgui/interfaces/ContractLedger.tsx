@@ -434,7 +434,13 @@ export const ContractLedger = () => {
   );
 
   return (
-    <Window title="Contract Ledger" width={1000} height={760} theme="parchment">
+    <Window
+      title="Contract Ledger"
+      width={1000}
+      height={760}
+      theme="parchment"
+      material="wood"
+    >
       <Window.Content fitted>
         <ParchmentPage
           style={{

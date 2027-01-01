@@ -102,7 +102,7 @@
 		"price_tariff" = tariff,
 		"price" = base + tariff,
 		"contraband" = PA.contraband ? TRUE : FALSE,
-	)
+	) + PA.get_display_icon()
 
 /obj/structure/roguemachine/bathvend/proc/pack_visible_to(datum/supply_pack/PA, can_see_contraband)
 	if(!(PA.group in categories))
