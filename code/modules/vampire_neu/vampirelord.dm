@@ -36,6 +36,7 @@
 		owner.person_knows_me(MF)
 
 	var/mob/living/carbon/human/H = owner.current
+	H.leave_public_rosters()
 	for(var/datum/charflaw/cf in H.charflaws) //flawless blank-slate. basically required to be doing things 24/7
 		H.charflaws.Remove(cf)
 		QDEL_NULL(cf)
@@ -73,6 +74,11 @@
 	REMOVE_TRAIT(H, TRAIT_ARCYNE, null) //no mage stuff
 	REMOVE_TRAIT(H, TRAIT_LEYLINE_ATTUNEMENT, null)
 	H.update_move_intent_slowdown()
+
+/datum/antagonist/vampire/lord/after_name_change()
+	. = ..()
+	var/mob/living/carbon/human/renamed_body = owner.current
+	renamed_body.leave_public_rosters()
 
 /datum/antagonist/vampire/lord/greet()
 	to_chat(owner.current, span_userdanger("I am ancient. I am the Land. And I am now awoken to trespassers upon my domain."))
