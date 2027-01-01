@@ -103,7 +103,7 @@
 /datum/job_subpref/text/get_ui_data(datum/job/job, list/roleprefs)
 	. = ..()
 	var/stored = roleprefs[key]
-	.["value"] = encode && stored ? html_decode(stored) : stored
+	.["value"] = encode && stored ? UNLINT(html_decode(stored)) : stored
 	.["max_length"] = max_length
 	.["multiline"] = multiline
 	.["preview"] = get_preview(roleprefs)

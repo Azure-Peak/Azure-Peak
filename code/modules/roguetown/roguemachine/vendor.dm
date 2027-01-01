@@ -116,7 +116,7 @@
 /obj/structure/roguemachine/proc/starred_text(text)
 	LAZYINITLIST(starred_texts)
 	if(!starred_texts[text])
-		starred_texts[text] = html_decode(stars(text))
+		starred_texts[text] = UNLINT(html_decode(stars(text)))
 	return starred_texts[text]
 
 /obj/structure/roguemachine/vendor/proc/press_button(mob/living/user)
@@ -152,7 +152,7 @@
 		if(!groups[key])
 			groups[key] = list(
 				"ref" = REF(I),
-				"name" = canread ? html_decode(namer) : starred_text(namer),
+				"name" = canread ? UNLINT(html_decode(namer)) : starred_text(namer),
 				"count" = 0,
 				"price" = held_items[I]["PRICE"] || 0,
 				"icon" = "[I.icon]",
@@ -234,7 +234,7 @@
 			var/obj/item/first = matches[1]
 			var/prename = held_items[first]["NAME"]
 			var/group_key = "[first.type]_[prename || first.name]"
-			var/newname = tgui_input_text(user, "Set a new name for this product", name, html_decode(prename), encode = FALSE)
+			var/newname = tgui_input_text(user, "Set a new name for this product", name, UNLINT(html_decode(prename)), encode = FALSE)
 			if(QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE) || locked)
 				return TRUE
 			if(newname)

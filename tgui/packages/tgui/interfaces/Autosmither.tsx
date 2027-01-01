@@ -31,7 +31,6 @@ import {
   buildGroupedRail,
   compareGroupedCategories,
   groupOf,
-  type RailNode,
   RecipeRail,
   SMITHING_GROUP_ORDER,
   subcategoryOf,

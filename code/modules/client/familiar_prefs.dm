@@ -98,14 +98,13 @@
 	if(!link)
 		return
 	var/list/link_parts = splittext(link, ".")
-	var/source = html_encode(link)
 	switch(LOWER_TEXT(link_parts[length(link_parts)]))
 		if("jpg", "jpeg", "png", "gif")
-			familiar_ooc_extra[plane] = "<div align='center'><br><img src=\"[source]\"/></div>"
+			familiar_ooc_extra[plane] = "<div align='center'><br><img src=\"[html_encode(link)]\"/></div>"
 		if("mp4")
-			familiar_ooc_extra[plane] = "<div align='center'><br><video width='288' height='288' controls><source src=\"[source]\" type='video/mp4'></video></div>"
+			familiar_ooc_extra[plane] = "<div align='center'><br><video width='288' height='288' controls><source src=\"[html_encode(link)]\" type='video/mp4'></video></div>"
 		if("mp3")
-			familiar_ooc_extra[plane] = "<div align='center'><br><audio controls><source src=\"[source]\" type='audio/mp3'>Your browser does not support the audio element.</audio></div>"
+			familiar_ooc_extra[plane] = "<div align='center'><br><audio controls><source src=\"[html_encode(link)]\" type='audio/mp3'>Your browser does not support the audio element.</audio></div>"
 
 /proc/count_waiting_familiars()
 	. = list()

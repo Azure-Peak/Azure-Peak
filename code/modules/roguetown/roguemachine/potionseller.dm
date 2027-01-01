@@ -325,7 +325,7 @@
 		var/namer = held_items[I]["NAME"]
 		var/list/ware = list("ref" = "[I]")
 		if(canread)
-			ware["name"] = html_decode(namer)
+			ware["name"] = UNLINT(html_decode(namer))
 			ware["volume"] = volume
 			ware["unit"] = UNIT_FORM_STRING(volume)
 			ware["price"] = price
@@ -363,7 +363,7 @@
 			if(reagents.get_reagent_amount(reagent_type) <= 0)
 				return TRUE
 
-			var/title = html_decode("\The [held_items[reagent_type]["NAME"]]")
+			var/title = UNLINT(html_decode("\The [held_items[reagent_type]["NAME"]]"))
 			var/quantity
 			if(price > 0)
 				var/budget_vol = max(0, round(budget / price))
@@ -390,7 +390,7 @@
 		if("retrieve")
 			if(locked)
 				return TRUE
-			var/quantity = tgui_input_number(user, "How many drams to pour?", html_decode("\The [held_items[reagent_type]["NAME"]]"))
+			var/quantity = tgui_input_number(user, "How many drams to pour?", UNLINT(html_decode("\The [held_items[reagent_type]["NAME"]]")))
 			if(!isnum(quantity) || QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE) || locked)
 				return TRUE
 			if(!held_items[reagent_type])
@@ -441,7 +441,7 @@
 		if("setname")
 			if(locked)
 				return TRUE
-			var/newname = tgui_input_text(user, "Set a new name for this potion", name, html_decode(held_items[reagent_type]["NAME"]), encode = FALSE)
+			var/newname = tgui_input_text(user, "Set a new name for this potion", name, UNLINT(html_decode(held_items[reagent_type]["NAME"])), encode = FALSE)
 			if(QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE) || locked || !held_items[reagent_type])
 				return TRUE
 			if(newname)
