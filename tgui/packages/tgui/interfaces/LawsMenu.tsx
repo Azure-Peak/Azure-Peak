@@ -18,7 +18,7 @@ type Data = {
 
 export const LawsMenu = () => {
   return (
-    <Window width={640} height={720}>
+    <Window theme="parchment" width={640} height={720}>
       <Window.Content>
         <LawsDisplay />
       </Window.Content>
@@ -184,12 +184,12 @@ const ImportExport = (props: {
       <Stack.Item>
         <Box px={1} pt={0.5} pb={0.3}>
           <Box bold fontSize={1.15}>
-            IMPORT / EXPORT LAWS
+            Import / Export Laws
           </Box>
           <Box color="label" fontSize={0.85} mt={0.3}>
             Copy this text to save your laws, or paste saved text here and press
             Apply to fill in the law fields. Applying does not enact anything
-            until you press ENACT LAWS.
+            until you press Enact Laws.
           </Box>
         </Box>
       </Stack.Item>
@@ -302,9 +302,6 @@ const LawsDisplay = () => {
       {/* Header */}
       <Stack.Item>
         <Box px={1} pt={0.5} pb={0.3}>
-          <Box bold fontSize={1.15}>
-            SET LAWS
-          </Box>
           <Box color="label" fontSize={0.85} mt={0.3}>
             Draft the laws by which your subjects shall abide. Changes take
             effect when enacted. Up to <b>{max_laws}</b> laws permitted.
@@ -388,7 +385,7 @@ const LawsDisplay = () => {
                 }
                 onClick={submitLaws}
               >
-                ENACT LAWS
+                Enact Laws
               </Button>
             </Stack.Item>
           </Stack>

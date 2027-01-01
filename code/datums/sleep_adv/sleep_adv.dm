@@ -16,6 +16,7 @@
 	mind = passed_mind
 
 /datum/sleep_adv/Destroy(force)
+	SStgui.close_uis(src)
 	mind = null
 	. = ..()
 
@@ -230,33 +231,49 @@
 	show_ui(mind.current)
 
 /datum/sleep_adv/proc/show_ui(mob/living/user)
-	var/list/dat = list()
-	dat += "<center>Cycle \Roman[sleep_adv_cycle]</center>"
-	dat += "<br><center>Dream, for those who dream may reach higher heights</center><br>"
-	dat += "<center>\Roman[sleep_adv_points]</center>"
+	ui_interact(user)
+
+/datum/sleep_adv/proc/close_ui()
+	SStgui.close_uis(src)
+
+/datum/sleep_adv/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/sleep_adv/ui_status(mob/user, datum/ui_state/state)
+	var/mob/living/dreamer = mind?.current
+	if(!istype(dreamer) || user != dreamer || !dreamer.eyesclosed)
+		return UI_CLOSE
+	return ..()
+
+/datum/sleep_adv/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Dreams", "Dreams")
+		ui.set_autoupdate(FALSE)
+		ui.open()
+
+/datum/sleep_adv/ui_data(mob/user)
+	var/list/data = list()
+	data["cycle"] = "\Roman[sleep_adv_cycle]"
+	data["points"] = "\Roman[sleep_adv_points]"
+	var/list/skills = list()
 	for(var/skill_type in SSskills.all_skills)
 		var/datum/skill/skill = GetSkillRef(skill_type)
 		if(!enough_sleep_xp_to_advance(skill_type, 1))
 			continue
-		var/can_buy = can_buy_skill(skill_type)
 		var/next_level = get_next_level_for_skill(skill_type)
-		var/level_name = SSskills.level_names[next_level]
-		dat += "<br><a [can_buy ? "" : "class='linkOff'"] href='?src=[REF(src)];task=buy_skill;skill_type=[skill_type]'>[skill.name] ([level_name])</a> - \Roman[get_skill_cost(skill_type)]"
-	dat += "<br>"
-	if(rolled_specials > 0)
-		var/can_buy = can_buy_special()
-		dat += "<br><a [can_buy ? "" : "class='linkOff'"] href='?src=[REF(src)];task=buy_special'>Dream something <b>special</b></a> - \Roman[get_special_cost()]"
-		dat += "<br>Specials can have negative or positive effects"
-	dat += "<br><br><center>Your points will be retained<br><a href='?src=[REF(src)];task=continue'>Continue</a></center>"
-	var/datum/browser/popup = new(user, "dreams", "<center>Dreams</center>", 350, 450)
-	popup.set_window_options("can_close=0")
-	popup.set_content(dat.Join())
-	popup.open(FALSE)
-
-/datum/sleep_adv/proc/close_ui()
-	if(!mind.current)
-		return
-	mind.current << browse(null, "window=dreams")
+		skills += list(list(
+			"type" = "[skill_type]",
+			"name" = skill.name,
+			"level" = SSskills.level_names_plain[next_level],
+			"cost" = "\Roman[get_skill_cost(skill_type)]",
+			"can_buy" = can_buy_skill(skill_type) ? TRUE : FALSE,
+		))
+	data["skills"] = skills
+	data["has_special"] = rolled_specials > 0 ? TRUE : FALSE
+	data["special_cost"] = "\Roman[get_special_cost()]"
+	data["can_buy_special"] = can_buy_special() ? TRUE : FALSE
+	return data
 
 /datum/sleep_adv/proc/process_sleep()
 	if(is_considered_sleeping())
@@ -386,26 +403,27 @@
 		to_chat(mind.current, span_smallnotice("I feel that I can be educated in a skill once more."))
 	close_ui()
 
-/datum/sleep_adv/Topic(href, list/href_list)
+/datum/sleep_adv/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	. = ..()
-	if(!mind.current)
+	if(.)
+		return
+	if(!mind?.current || usr != mind.current || !mind.current.eyesclosed)
 		close_ui()
 		return
-	if(!mind.current.eyesclosed)
-		close_ui()
-		return
-	switch(href_list["task"])
+	switch(action)
 		if("buy_skill")
-			var/skill_type = text2path(href_list["skill_type"])
-			if(!skill_type)
-				return
+			var/skill_type = text2path(params["skill_type"])
+			if(!skill_type || !(skill_type in SSskills.all_skills))
+				return TRUE
 			buy_skill(skill_type)
+			return TRUE
 		if("buy_special")
-			buy_special()
+			if(rolled_specials > 0)
+				buy_special()
+			return TRUE
 		if("continue")
 			finish()
-			return
-	show_ui(mind.current)
+			return TRUE
 
 /proc/can_train_combat_skill(mob/living/user, skill_type, target_skill_level)
 	if(!user.mind)

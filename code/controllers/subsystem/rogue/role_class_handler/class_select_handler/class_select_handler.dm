@@ -1,3 +1,6 @@
+#define CLASS_SELECT_REOPEN_DELAY (3 SECONDS)
+#define CLASS_SELECT_REOPEN_LIMIT 10
+
 /*
 	Here we go, the class select handler
 */
@@ -62,11 +65,39 @@
 	// The register id we use
 	var/register_id = null
 
+	var/mob/living/carbon/human/linked_mob
+	var/owner_ckey
+	var/list/job_preview
+	var/finished = FALSE
+	var/reopen_attempts = 0
+
+/datum/class_select_handler/proc/link_to(mob/living/carbon/human/H)
+	linked_client = H.client
+	owner_ckey = H.client.ckey
+	if(linked_mob == H)
+		return
+	if(linked_mob)
+		UnregisterSignal(linked_mob, COMSIG_MOB_LOGIN)
+		SStgui.close_user_uis(linked_mob, src)
+		if(register_id)
+			SSrole_class_handler.remove_class_register_listener(register_id, linked_mob)
+			SSrole_class_handler.add_class_register_listener(register_id, H)
+	linked_mob = H
+	var/datum/job/current_job = SSjob.GetJob(H.job)
+	job_preview = current_job?.get_preview_data()
+	RegisterSignal(H, COMSIG_MOB_LOGIN, PROC_REF(on_mob_login))
+
+/datum/class_select_handler/proc/on_mob_login(mob/source)
+	SIGNAL_HANDLER
+	if(finished || !source.client || source.client.ckey != owner_ckey)
+		return
+	linked_client = source.client
+	addtimer(CALLBACK(src, PROC_REF(second_step)), 2 SECONDS, TIMER_UNIQUE)
 
 /// The normal route for first use of this list. Returns TRUE if there is more than one advclass (need user input), FALSE - if just one (no need for select menu)
 /datum/class_select_handler/proc/initial_setup()
 	if(register_id)
-		SSrole_class_handler.add_class_register_listener(register_id, linked_client.mob)
+		SSrole_class_handler.add_class_register_listener(register_id, linked_mob)
 	if(!assemble_the_CLASSES())
 		return FALSE
 	second_step()
@@ -74,17 +105,26 @@
 
 // The second step, aka we just want to make sure the resources are there and that the menu is being displayed
 /datum/class_select_handler/proc/second_step()
-	var/datum/asset/thicc_assets = get_asset_datum(/datum/asset/simple/blackedstone_class_menu_slop_layout)
-	thicc_assets.send(linked_client)
-
-	browser_slop()
+	if(finished || !linked_client)
+		return
+	reopen_attempts = 0
+	var/datum/tgui/open_ui = SStgui.get_open_ui(linked_mob, src)
+	if(open_ui)
+		open_ui.send_full_update()
+		if(open_ui.window)
+			winset(linked_client, open_ui.window.id, "focus=true")
+		return
+	open_menu()
 
 /datum/class_select_handler/Destroy()
 	if(register_id)
-		SSrole_class_handler.remove_class_register_listener(register_id, linked_client.mob)
+		SSrole_class_handler.remove_class_register_listener(register_id, linked_mob)
 	ForceCloseMenus() // force menus closed
+	if(SSrole_class_handler.class_select_handlers[owner_ckey] == src)
+		SSrole_class_handler.class_select_handlers.Remove(owner_ckey)
 	// Cleanup anything holding references, aka these lists holding refs to class datums and the other two
 	linked_client = null
+	linked_mob = null
 	cur_picked_class = null
 	class_cat_alloc_attempts = null
 	forced_class_additions = null
@@ -163,6 +203,8 @@
 	if(!rolled_classes.len)
 		linked_client.mob.returntolobby()
 		message_admins("CLASS_SELECT_HANDLER HAD PERSON WITH 0 CLASS SELECT OPTIONS. THIS IS REALLY BAD! RETURNED THEM TO LOBBY")
+		qdel(src)
+		return FALSE
 
 	var/list/subprefs = linked_client.prefs?.job_subprefs
 	if(!SSrole_class_handler.roll_losers.Remove(linked_client.ckey) && subprefs && subprefs[H.job] && subprefs[H.job]["favorite_advclass"])
@@ -202,207 +244,171 @@
 			special_selected = FALSE
 		cur_picked_class = null
 
-		if(linked_client) // In the current state we will still auto-adjust cached datums with no linked client
-			linked_client << browse(null, "window=class_select_yea")
+	SStgui.update_uis(src)
 
-	if(linked_client) // So make sure we don't go further than this without one I guess
-		browser_slop()
-
-/datum/class_select_handler/proc/browser_slop()
-	if(!linked_client)
+/datum/class_select_handler/proc/open_menu()
+	if(finished || !linked_client || linked_client.mob != linked_mob)
 		return
-	//Opening tags and empty head
-	var/data = {"
-	<!DOCTYPE html>
-	<html lang='en'>
-	<html>
-		<head>
-			<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
-			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-			<style>
-				@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-				@import url('https://fonts.googleapis.com/css2?family=Jacquarda+Bastarda+9&display=swap');
-			</style>
-			<link rel='stylesheet' type='text/css' href='slop_menustyle2.css'>
-		</head>
-	"}
-
-	//Body tag start
-	data += "<body>"
-
-	//Class href fill-in
-	data += "<div id='top_handwriting'> The fates giveth... </div>"
-	data += "<div id='class_select_box_div'>"
-
-	var/mob/living/carbon/human/H = linked_client.mob
-	if(!H.job)
+	if(SStgui.get_open_ui(linked_mob, src))
 		return
-	if(H.job == "Drifter" && !showing_combat_classes)
-		for(var/datum/advclass/datums in rolled_classes)
-			if(!(CTAG_ADVENTURER in datums.category_tags))
-				continue
-			var/plus_str = ""
-/*			if(rolled_classes[datums] > 0)
-				var/plus_factor = rolled_classes[datums]
+	INVOKE_ASYNC(src, TYPE_PROC_REF(/datum, ui_interact), linked_mob)
 
-				for(var/i in 1 to plus_factor)
-					plus_str += "+" */
-			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'><img class='ninetysskull' src='gragstar.gif' width=32 height=32>[datums.name]<span id='green_plussa'>[plus_str]</span><img class='ninetysskull' src='gragstar.gif' width=32 height=32></a></div>\n"
-	else if(!showing_combat_classes)
-		var/datum/job/selected_job = SSjob.GetJob(H.job)
-		if(selected_job.class_categories == TRUE)
-			var/list/class_cat_list = list()
+/datum/class_select_handler/proc/queue_reopen()
+	if(finished || QDELETED(src) || reopen_attempts >= CLASS_SELECT_REOPEN_LIMIT)
+		return
+	reopen_attempts++
+	addtimer(CALLBACK(src, PROC_REF(open_menu)), CLASS_SELECT_REOPEN_DELAY, TIMER_UNIQUE)
 
-			for(var/datum/advclass/class_categories in rolled_classes)
-				if(!(class_cat_list.Find(class_categories.class_select_category)))
-					class_cat_list += class_categories.class_select_category
+/datum/class_select_handler/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "ClassSelection", "Class Selection")
+		ui.set_autoupdate(FALSE)
+		if(!ui.open())
+			queue_reopen()
 
-			for(var/rolled_categories in class_cat_list)
-				data += "<details class='class_dropdown'>"
-				data += "<summary class='class_category'>[rolled_categories]</summary>\n"
-				for(var/datum/advclass/datums in rolled_classes)
-					if(datums.class_select_category == rolled_categories)
-						var/plus_str = ""
-						data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'>"
-						data += "<img class='ninetysskull' src='gragstar.gif' width=32 height=32>[datums.name]<span id='green_plussa'>[plus_str]</span><img class='ninetysskull' src='gragstar.gif' width=32 height=32>"
-						data += "</a></div>\n"
-				data += "</details>"
+/datum/class_select_handler/ui_state(mob/user)
+	return GLOB.always_state
 
-		else
-			for(var/datum/advclass/datums in rolled_classes)
-				var/plus_str = ""
-				data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'><img class='ninetysskull' src='gragstar.gif' width=32 height=32>[datums.name]<span id='green_plussa'>[plus_str]</span><img class='ninetysskull' src='gragstar.gif' width=32 height=32></a></div>\n"
+/datum/class_select_handler/ui_status(mob/user, datum/ui_state/state)
+	if(finished || !linked_client || user != linked_mob || user.client != linked_client)
+		return UI_CLOSE
+	return UI_INTERACTIVE
 
-	if(special_session_queue && special_session_queue.len)
-		for(var/datum/advclass/datums in special_session_queue)
-			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];special_selected=1;selected_special=\ref[datums];'><img class='ninetysskull' src='gragstar.gif' width=32 height=32>[datums.name]<img class='ninetysskull' src='gragstar.gif' width=32 height=32></a></div>\n"
-
-	if(showing_combat_classes)
-		for(var/datum/advclass/datums in rolled_classes)
-			if(!(CTAG_PILGRIM in datums.category_tags))
-				continue
-			var/plus_str = ""
-/*			if(rolled_classes[datums] > 0)
-				var/plus_factor = rolled_classes[datums]
-
-				for(var/i in 1 to plus_factor)
-					plus_str += "+" */
-			data += "<div class='class_bar_div'><a class='vagrant' href='?src=\ref[src];class_selected=1;selected_class=\ref[datums];'><img class='ninetysskull' src='gragstar.gif' width=32 height=32>[datums.name]<span id='green_plussa'>[plus_str]</span><img class='ninetysskull' src='gragstar.gif' width=32 height=32></a></div>\n"
-	data += "</div>"
-
-	//Buttondiv Segment
-	data += {"
-	<div class='footer'>
-	"}
-
-	if(H.job == "Drifter")
-		data += {"
-			<a class='mo_bottom_buttons' href='?src=\ref[src];show_combat_class=1'>[showing_combat_classes ? "Show Combat Classes" : "Show Pilgrim Classes"]</a>
-		</div>
-		"}
-	else
-		data += {"
-		</div>
-		"}
-
-	//Closing Tags
-	data += {"
-		</body>
-	</html>
-	"}
-
-	linked_client << browse(data, "window=class_handler_main;size=550x700;can_close=0;can_minimize=0;can_maximize=0;can_resize=1;titlebar=1")
-
-/datum/class_select_handler/proc/class_select_slop()
-
-	var/data = {"
-	<!DOCTYPE html>
-	<html lang='en'>
-	<html>
-		<head>
-			<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
-			<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
-			<style>
-				@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
-				@import url('https://fonts.googleapis.com/css2?family=Jacquarda+Bastarda+9&display=swap');
-				@import url('https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap');
-			</style>
-			<link rel='stylesheet' type='text/css' href='slop_menustyle2.css'>
-		</head>
-		<body>
-			<div id="top_bloc">
-				<span class="title_shit">Class Name:</span> <span class="post_title_shit">[cur_picked_class]</span><br>
-				<span class="title_shit">Description:</span> <span class="post_title_shit">[cur_picked_class.tutorial]</span>"}
-	if(cur_picked_class.classes)
-		data += {"<br><br><span class="subclassorz">Subclasses:</span>"}
-		for(var/i in cur_picked_class.classes)
-			data += {"
-			<br><div class="subclass_title">[i]
-			<span class="subclasses">[cur_picked_class.classes[i]]</span></div>
-			"}
-		data += "<br>"
-
-	data += {"</div>
-				<div id='button_div'>
-					<a class='class_desc_YES_LINK' href='?src=\ref[src];yes_to_class_select=1;special_class=0;'>This is my background</a><br>
-					<a class='bottom_buttons' href='?src=\ref[src];no_to_class_select=1'>I reject this background</a>
-				</div>
-			</div>
-		</body>
-	</html>
-	"}
-	if(!cur_picked_class.classes)
-		linked_client << browse(data, "window=class_select_yea;size=610x350;can_close=0;can_minimize=0;can_maximize=0;can_resize=0;titlebar=1")
-	else
-		linked_client << browse(data, "window=class_select_yea;size=610x405;can_close=0;can_minimize=0;can_maximize=0;can_resize=0;titlebar=1")
-
-/datum/class_select_handler/Topic(href, href_list)
+/datum/class_select_handler/ui_close(mob/user)
 	. = ..()
-	if(href_list["class_selected"])
-		var/selected_class = href_list["selected_class"]
-		var/locvar_check = locate(selected_class)
+	queue_reopen()
 
-		// shiiiiiiiiiiiiiiiiet
-		if(locvar_check in SSrole_class_handler.sorted_class_categories[CTAG_CHALLENGE])
+/datum/class_select_handler/ui_static_data(mob/user)
+	return list("job" = job_preview)
+
+/datum/class_select_handler/ui_data(mob/user)
+	return list(
+		"groups" = get_class_groups(),
+		"selected" = get_selected_data(),
+		"can_toggle" = linked_mob?.job == "Drifter",
+		"showing_pilgrims" = showing_combat_classes,
+	)
+
+/datum/class_select_handler/proc/get_class_groups()
+	var/list/groups = list()
+	var/required_tag
+	var/use_categories = FALSE
+	if(showing_combat_classes)
+		required_tag = CTAG_PILGRIM
+	else if(linked_mob?.job == "Drifter")
+		required_tag = CTAG_ADVENTURER
+	else
+		var/datum/job/selected_job = SSjob.GetJob(linked_mob?.job)
+		use_categories = selected_job?.class_categories
+
+	var/list/entries_by_category = list()
+	for(var/datum/advclass/rolled as anything in rolled_classes)
+		if(required_tag && !(required_tag in rolled.category_tags))
+			continue
+		var/category = "Classes"
+		if(use_categories)
+			category = rolled.class_select_category || "Other"
+		if(!entries_by_category[category])
+			entries_by_category[category] = list()
+		entries_by_category[category] += list(list(
+			"id" = "[rolled.type]",
+			"name" = rolled.name,
+			"plus" = rolled_classes[rolled],
+		))
+	for(var/category in entries_by_category)
+		groups += list(list("name" = category, "special" = FALSE, "classes" = entries_by_category[category]))
+
+	if(length(special_session_queue))
+		var/list/special_entries = list()
+		for(var/datum/advclass/special as anything in special_session_queue)
+			special_entries += list(list(
+				"id" = "[special.type]",
+				"name" = special.name,
+				"plus" = 0,
+			))
+		groups += list(list("name" = "Special", "special" = TRUE, "classes" = special_entries))
+	return groups
+
+/datum/class_select_handler/proc/get_selected_data()
+	if(!cur_picked_class)
+		return null
+	var/list/entry
+	if(job_preview?["obscured"])
+		entry = list("name" = cur_picked_class.name, "tutorial" = cur_picked_class.tutorial)
+	else
+		entry = cur_picked_class.get_preview_data()
+	var/list/subclasses = list()
+	for(var/subclass in cur_picked_class.classes)
+		subclasses += list(list("name" = subclass, "desc" = cur_picked_class.classes[subclass]))
+	return list(
+		"id" = "[cur_picked_class.type]",
+		"special" = special_selected,
+		"entry" = entry,
+		"subclasses" = subclasses,
+	)
+
+/datum/class_select_handler/proc/find_class(class_id, list/candidates)
+	if(!istext(class_id))
+		return null
+	for(var/datum/advclass/candidate as anything in candidates)
+		if("[candidate.type]" == class_id)
+			return candidate
+	return null
+
+/datum/class_select_handler/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(. || finished)
+		return
+	if(action == "refresh")
+		return TRUE
+	reopen_attempts = 0
+	switch(action)
+		if("select_class")
+			var/datum/advclass/challenge_class = find_class(params["id"], SSrole_class_handler.sorted_class_categories[CTAG_CHALLENGE])
+			if(challenge_class)
+				plus_power = 0
+				special_selected = FALSE
+				cur_picked_class = challenge_class
+				return TRUE
+
+			// Safety check. Make sure the thing that got rammed into the href is actually in the rolled list
+			// Unless its a challenge class then everyone can jus see it via a click of the button anyways
+			var/datum/advclass/rolled_class = find_class(params["id"], rolled_classes)
+			if(rolled_class)
+				plus_power = rolled_classes[rolled_class]	// Get the plus power too
+				special_selected = FALSE
+				cur_picked_class = rolled_class
+			return TRUE
+
+		if("select_special")
+			var/datum/advclass/special_class = find_class(params["id"], special_session_queue)
+			if(special_class)
+				plus_power = 0
+				special_selected = TRUE
+				cur_picked_class = special_class
+			return TRUE
+
+		if("confirm_class")
+			if(!cur_picked_class || params["id"] != "[cur_picked_class.type]")
+				return TRUE
+			SSrole_class_handler.finish_class_handler(linked_mob, cur_picked_class, src, plus_power, special_selected)
+			return TRUE
+
+		if("reject_class")
 			plus_power = 0
-			cur_picked_class = locvar_check
-			class_select_slop()
-			return
+			special_selected = FALSE
+			cur_picked_class = null
+			return TRUE
 
-		// Safety check. Make sure the thing that got rammed into the href is actually in the rolled list
-		// Unless its a challenge class then everyone can jus see it via a click of the button anyways
-		if(locvar_check in rolled_classes)
-			plus_power = rolled_classes[locvar_check]	// Get the plus power too
-			cur_picked_class = locvar_check
-			class_select_slop()
-		return
-
-	if(href_list["yes_to_class_select"]) // Send the data over and wrap it up.
-		SSrole_class_handler.finish_class_handler(linked_client.mob, cur_picked_class, src, plus_power, special_selected)
-		return
-
-	if(href_list["no_to_class_select"]) // Close the selector window
-		plus_power = 0
-		cur_picked_class = null
-		linked_client << browse(null, "window=class_select_yea")
-		return
-
-	if(href_list["special_selected"])
-		var/special_class = href_list["selected_special"]
-		var/locvar_check = locate(special_class)
-
-		if(locvar_check in special_session_queue)
-			cur_picked_class = locvar_check
-			special_selected = TRUE
-			class_select_slop()
-		return
-
-	if(href_list["show_combat_class"])
-		showing_combat_classes = !showing_combat_classes
-		browser_slop()
-		return
+		if("toggle_combat_classes")
+			if(linked_mob.job == "Drifter")
+				showing_combat_classes = !showing_combat_classes
+			return TRUE
 
 /datum/class_select_handler/proc/ForceCloseMenus()
-	if(linked_client)
-		linked_client << browse(null, "window=class_handler_main")
-		linked_client << browse(null, "window=class_select_yea")
+	finished = TRUE
+	SStgui.close_uis(src)
+
+#undef CLASS_SELECT_REOPEN_DELAY
+#undef CLASS_SELECT_REOPEN_LIMIT

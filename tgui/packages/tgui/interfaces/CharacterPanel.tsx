@@ -2,11 +2,9 @@ import { Fragment, type ReactNode, useMemo, useState } from 'react';
 import {
   Box,
   Button,
-  Divider,
   Icon,
   Input,
   NoticeBox,
-  Section,
   Stack,
   Table,
   Tabs,
@@ -92,7 +90,7 @@ type TabKey = 'build' | 'stats' | 'skills' | 'traits' | 'effects';
 
 type Column = {
   content: ReactNode;
-  width: string;
+  width?: string;
   color?: string;
 };
 
@@ -104,10 +102,7 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: 'effects', label: 'Effects' },
 ];
 
-const HEADER_DIVIDER = '1px solid rgba(255, 255, 255, 0.25)';
-const ROW_DIVIDER = '1px solid rgba(255, 255, 255, 0.08)';
-const HEADER_CELL = { borderBottom: HEADER_DIVIDER };
-const BODY_CELL = { borderBottom: ROW_DIVIDER };
+const ROW_PADDING = { padding: '3px 12px' };
 
 const OTHER_STAT_TOOLTIP =
   'Everything starts at 10. Other covers age, admin edits and anything else not listed.';
@@ -177,19 +172,27 @@ function ColumnItems(props: { columns?: Column[] }) {
   );
 }
 
-function RowHeader(props: { title: string; columns?: Column[] }) {
+function Group(props: {
+  title: string;
+  columns?: Column[];
+  empty?: string;
+  children?: ReactNode;
+}) {
+  const { title, columns, empty, children } = props;
   return (
-    <Stack
-      align="baseline"
-      pb={0.5}
-      color="label"
-      bold
-      style={{ borderBottom: HEADER_DIVIDER }}
-    >
-      <Stack.Item width="1em" />
-      <Stack.Item grow>{props.title}</Stack.Item>
-      <ColumnItems columns={props.columns} />
-    </Stack>
+    <Box className="Parchment__Sheet" mb={1}>
+      <Stack className="Parchment__Header" align="baseline">
+        <Stack.Item grow>{title}</Stack.Item>
+        <ColumnItems columns={columns} />
+      </Stack>
+      {empty ? (
+        <Box color="label" style={ROW_PADDING}>
+          {empty}
+        </Box>
+      ) : (
+        <Box className="Parchment__Rows">{children}</Box>
+      )}
+    </Box>
   );
 }
 
@@ -206,7 +209,7 @@ function ExpandableRow(props: {
   const expanded = expandable && (forceOpen || open);
 
   return (
-    <Box py={0.5} style={{ borderBottom: ROW_DIVIDER }}>
+    <Box style={ROW_PADDING}>
       <Stack
         align="baseline"
         onClick={expandable ? () => setOpen(!open) : undefined}
@@ -238,7 +241,6 @@ function DeltaCell(props: { value: number }) {
     <Table.Cell
       collapsing
       textAlign="center"
-      style={BODY_CELL}
       color={value > 0 ? 'good' : value < 0 ? 'bad' : 'label'}
     >
       {value ? signed(value) : '-'}
@@ -251,7 +253,6 @@ function HeaderCell(props: { children: ReactNode; grow?: boolean }) {
     <Table.Cell
       collapsing={!props.grow}
       textAlign={props.grow ? undefined : 'center'}
-      style={HEADER_CELL}
     >
       {props.children}
     </Table.Cell>
@@ -283,7 +284,7 @@ function HeaderLine(props: { data: Data; onRefresh: () => void }) {
   ];
 
   return (
-    <Stack align="center">
+    <Stack align="center" className="Parchment__Note" mb={1}>
       <Stack.Item grow>
         {entries
           .filter(([, value]) => !!value)
@@ -313,9 +314,12 @@ function BuildTab(props: { data: Data }) {
 
   return (
     <>
-      <Section title="Statpack">
-        {statpack ? (
-          <Box>
+      <Group
+        title="Statpack"
+        empty={statpack ? undefined : 'No statpack recorded.'}
+      >
+        {!!statpack && (
+          <Box style={ROW_PADDING}>
             <Box as="span" bold>
               {statpack.name}
             </Box>
@@ -332,55 +336,46 @@ function BuildTab(props: { data: Data }) {
               </Box>
             )}
           </Box>
-        ) : (
-          <Box color="label">No statpack recorded.</Box>
         )}
-      </Section>
-      <Section
+      </Group>
+      <Group
         title="Virtues"
-        buttons={
-          !!triumphsSpent && (
-            <Box color="average">{triumphsSpent} triumphs spent</Box>
-          )
+        empty={virtues.length ? undefined : 'No virtues recorded.'}
+        columns={
+          virtues.length
+            ? [
+                {
+                  content: triumphsSpent
+                    ? `${triumphsSpent} triumphs spent`
+                    : null,
+                  color: 'average',
+                },
+                { content: 'Source', width: '6em' },
+              ]
+            : undefined
         }
       >
-        {virtues.length ? (
-          <>
-            <RowHeader
-              title="Virtue"
-              columns={[{ content: 'Source', width: '6em' }]}
-            />
-            {virtues.map((virtue, index) => (
-              <ExpandableRow
-                key={`${virtue.name}-${index}`}
-                title={
-                  <>
-                    {virtue.name}
-                    {!!virtue.is_origin && (
-                      <Box as="span" color="label" bold={false}>
-                        {' '}
-                        (origin)
-                      </Box>
-                    )}
-                  </>
-                }
-                sub={<VirtueDetails virtue={virtue} />}
-                columns={[
-                  { content: virtue.source, width: '6em', color: 'label' },
-                ]}
-              />
-            ))}
-          </>
-        ) : (
-          <Box color="label">No virtues recorded.</Box>
-        )}
-      </Section>
-      <Section title="Quirks">
-        <NamedRows entries={quirks} empty="No quirks." />
-      </Section>
-      <Section title="Vices">
-        <NamedRows entries={vices} empty="No vices." />
-      </Section>
+        {virtues.map((virtue, index) => (
+          <ExpandableRow
+            key={`${virtue.name}-${index}`}
+            title={
+              <>
+                {virtue.name}
+                {!!virtue.is_origin && (
+                  <Box as="span" color="label" bold={false}>
+                    {' '}
+                    (origin)
+                  </Box>
+                )}
+              </>
+            }
+            sub={<VirtueDetails virtue={virtue} />}
+            columns={[{ content: virtue.source, width: '6em', color: 'label' }]}
+          />
+        ))}
+      </Group>
+      <NamedGroup title="Quirks" entries={quirks} empty="No quirks." />
+      <NamedGroup title="Vices" entries={vices} empty="No vices." />
     </>
   );
 }
@@ -403,13 +398,14 @@ function VirtueDetails(props: { virtue: VirtueEntry }) {
   return <Box color="label">{parts.join(' · ')}</Box>;
 }
 
-function NamedRows(props: { entries: NamedEntry[]; empty: string }) {
-  const { entries, empty } = props;
-  if (!entries.length) {
-    return <Box color="label">{empty}</Box>;
-  }
+function NamedGroup(props: {
+  title: string;
+  entries: NamedEntry[];
+  empty: string;
+}) {
+  const { title, entries, empty } = props;
   return (
-    <>
+    <Group title={title} empty={entries.length ? undefined : empty}>
       {entries.map((entry, index) => (
         <ExpandableRow
           key={`${entry.name}-${index}`}
@@ -417,13 +413,13 @@ function NamedRows(props: { entries: NamedEntry[]; empty: string }) {
           desc={entry.desc}
         />
       ))}
-    </>
+    </Group>
   );
 }
 
 function StatsTab(props: { stats: StatRow[] }) {
   return (
-    <Section>
+    <Box className="Parchment__Sheet">
       <Table>
         <Table.Row header>
           <HeaderCell grow>Stat</HeaderCell>
@@ -439,8 +435,8 @@ function StatsTab(props: { stats: StatRow[] }) {
         </Table.Row>
         {props.stats.map((row) => (
           <Table.Row key={row.stat}>
-            <Table.Cell style={BODY_CELL}>{statLabel(row.stat)}</Table.Cell>
-            <Table.Cell collapsing textAlign="center" bold style={BODY_CELL}>
+            <Table.Cell>{statLabel(row.stat)}</Table.Cell>
+            <Table.Cell collapsing textAlign="center" bold>
               {row.current}
             </Table.Cell>
             <DeltaCell value={row.statpack} />
@@ -452,7 +448,7 @@ function StatsTab(props: { stats: StatRow[] }) {
           </Table.Row>
         ))}
       </Table>
-    </Section>
+    </Box>
   );
 }
 
@@ -470,7 +466,7 @@ function SkillsTab(props: { skills: SkillRow[] }) {
   }
 
   return (
-    <Section>
+    <Box className="Parchment__Sheet">
       <Table>
         <Table.Row header>
           <HeaderCell grow>Skill</HeaderCell>
@@ -483,8 +479,8 @@ function SkillsTab(props: { skills: SkillRow[] }) {
         </Table.Row>
         {sorted.map((skill) => (
           <Table.Row key={skill.name}>
-            <Table.Cell style={BODY_CELL}>{skill.name}</Table.Cell>
-            <Table.Cell collapsing style={BODY_CELL} pr={1}>
+            <Table.Cell>{skill.name}</Table.Cell>
+            <Table.Cell collapsing pr={1}>
               {skill.level_name}
             </Table.Cell>
             <DeltaCell value={skill.job} />
@@ -493,7 +489,7 @@ function SkillsTab(props: { skills: SkillRow[] }) {
           </Table.Row>
         ))}
       </Table>
-    </Section>
+    </Box>
   );
 }
 
@@ -517,8 +513,8 @@ function TraitsTab(props: { traits: TraitRow[] }) {
   );
 
   return (
-    <Section>
-      <Stack mb={0.5}>
+    <>
+      <Stack mb={1}>
         <Stack.Item grow>
           <Input
             fluid
@@ -538,11 +534,7 @@ function TraitsTab(props: { traits: TraitRow[] }) {
         </Stack.Item>
       </Stack>
       {filtered.length ? (
-        <>
-          <RowHeader
-            title="Trait"
-            columns={[{ content: 'Source', width: '9em' }]}
-          />
+        <Group title="Trait" columns={[{ content: 'Source', width: '9em' }]}>
           {filtered.map((trait) => (
             <ExpandableRow
               key={trait.name}
@@ -558,11 +550,11 @@ function TraitsTab(props: { traits: TraitRow[] }) {
               ]}
             />
           ))}
-        </>
+        </Group>
       ) : (
         <NoticeBox>No traits match.</NoticeBox>
       )}
-    </Section>
+    </>
   );
 }
 
@@ -572,14 +564,13 @@ function EffectsTab(props: { effects: EffectRow[] }) {
   }
 
   return (
-    <Section>
-      <RowHeader
-        title="Effect"
-        columns={[
-          { content: 'Stats', width: '8em' },
-          { content: 'Time left', width: '6em' },
-        ]}
-      />
+    <Group
+      title="Effect"
+      columns={[
+        { content: 'Stats', width: '8em' },
+        { content: 'Time left', width: '6em' },
+      ]}
+    >
       {props.effects.map((effect, index) => (
         <ExpandableRow
           key={`${effect.name}-${index}`}
@@ -595,7 +586,7 @@ function EffectsTab(props: { effects: EffectRow[] }) {
           ]}
         />
       ))}
-    </Section>
+    </Group>
   );
 }
 
@@ -604,11 +595,15 @@ export const CharacterPanel = () => {
   const [tab, setTab] = useState<TabKey>('build');
 
   return (
-    <Window title={`Character: ${data.name}`} width={620} height={640}>
+    <Window
+      title={`Character: ${data.name}`}
+      theme="parchment"
+      width={620}
+      height={640}
+    >
       <Window.Content scrollable>
         <HeaderLine data={data} onRefresh={() => act('refresh')} />
-        <Divider />
-        <Tabs>
+        <Tabs mb={1}>
           {TABS.map((entry) => (
             <Tabs.Tab
               key={entry.key}

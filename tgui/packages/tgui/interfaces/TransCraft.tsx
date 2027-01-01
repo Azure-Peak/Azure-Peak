@@ -217,7 +217,6 @@ export const TransCraft = () => {
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px',
-                      fontSize: FONT_BODY,
                       padding: '4px 10px',
                     }}
                     onClick={() => act('setcatalyst', { catalyst: name })}

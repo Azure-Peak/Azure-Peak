@@ -54,7 +54,9 @@ const subLabelStyle = {
 const tileStyle = (active: boolean): CSSProperties => ({
   padding: '6px 10px',
   border: '1px solid var(--pm-edge)',
-  background: active ? 'rgba(180,200,160,0.18)' : 'var(--pm-sheet-stripe)',
+  background: active
+    ? `color-mix(in srgb, ${SEAL_GREEN} 14%, transparent)`
+    : 'var(--pm-sheet-stripe)',
   borderRadius: '2px',
 });
 
@@ -238,7 +240,7 @@ const TriumphLever = (props: { favor: FavorData }) => {
               style={{
                 position: 'relative',
                 height: '12px',
-                background: 'var(--p-card-bg)',
+                background: 'var(--pm-sheet)',
                 border: `1px solid ${earned ? SEAL_GREEN : PARCHMENT_SHADOW}`,
                 borderRadius: '2px',
                 overflow: 'hidden',

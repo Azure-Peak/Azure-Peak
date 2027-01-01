@@ -94,11 +94,12 @@ const SourceRow = (props: { source: Source }) => {
   const huge = source.state === SourceState.Huge;
 
   return (
-    <Box mb={0.5}>
+    <Box pr={1}>
       <Stack align="center">
         <Stack.Item grow>
           <Button.Checkbox
             fluid
+            color="default"
             checked={source.on}
             disabled={huge}
             onClick={() => act('source', { name: source.name })}
@@ -126,7 +127,7 @@ const SourceRow = (props: { source: Source }) => {
         </Stack.Item>
       </Stack>
       {!!source.on && source.cats.length > 1 && (
-        <Box ml={2}>
+        <Box ml={2} pb={0.5}>
           {source.cats.map((cat) => (
             <Button.Checkbox
               key={cat.name}
@@ -153,11 +154,17 @@ export const SourceList = () => {
   const { sources, others = [], chronicles = [] } = data;
 
   return (
-    <Section title="Logs" fill scrollable>
-      {sources.map((source) => (
-        <SourceRow key={source.name} source={source} />
-      ))}
-      {!sources.length && <Box color="label">No log files in this round.</Box>}
+    <Section title="Logs" fill fitted scrollable>
+      <Box className="Parchment__Pick">
+        {sources.map((source) => (
+          <SourceRow key={source.name} source={source} />
+        ))}
+      </Box>
+      {!sources.length && (
+        <Box color="label" p={1}>
+          No log files in this round.
+        </Box>
+      )}
       {!!others.length && (
         <Collapsible title={`Other files (${others.length})`}>
           {others.map((file) => (
@@ -229,6 +236,7 @@ export const PlayerList = () => {
     <Section
       title="Players"
       fill
+      fitted
       scrollable
       buttons={
         <Button.Checkbox
@@ -240,53 +248,59 @@ export const PlayerList = () => {
         </Button.Checkbox>
       }
     >
-      <Input
-        fluid
-        placeholder="Find by ckey, name or job. Enter adds it."
-        value={query}
-        onChange={setQuery}
-        onEnter={(value) => {
-          if (value.trim()) {
-            act('player', { who: value.trim() });
-            setQuery('');
-          }
-        }}
-      />
-      {loose.map((who) => (
-        <Button.Checkbox
-          key={who}
+      <Box p={1}>
+        <Input
           fluid
-          checked
-          mt={0.5}
-          tooltip="Free text, not seen logging in this round"
-          onClick={() => act('player', { who })}
-        >
-          {who}
-        </Button.Checkbox>
-      ))}
-      {shown.map((person) => (
-        <Box key={person.ckey} mt={0.5}>
-          <Button.Checkbox
-            fluid
-            checked={players.includes(person.ckey)}
-            onClick={() => act('player', { who: person.ckey })}
-          >
-            <b>{person.key}</b>
-            {!!person.jobs.length && (
-              <Box inline color="label" ml={1}>
-                {person.jobs.join(', ')}
+          placeholder="Find by ckey, name or job. Enter adds it."
+          value={query}
+          onChange={setQuery}
+          onEnter={(value) => {
+            if (value.trim()) {
+              act('player', { who: value.trim() });
+              setQuery('');
+            }
+          }}
+        />
+      </Box>
+      <Box className="Parchment__Pick">
+        {loose.map((who) => (
+          <Box key={who}>
+            <Button.Checkbox
+              fluid
+              color="default"
+              checked
+              tooltip="Free text, not seen logging in this round"
+              onClick={() => act('player', { who })}
+            >
+              {who}
+            </Button.Checkbox>
+          </Box>
+        ))}
+        {shown.map((person) => (
+          <Box key={person.ckey}>
+            <Button.Checkbox
+              fluid
+              color="default"
+              checked={players.includes(person.ckey)}
+              onClick={() => act('player', { who: person.ckey })}
+            >
+              <b>{person.key}</b>
+              {!!person.jobs.length && (
+                <Box inline color="label" ml={1}>
+                  {person.jobs.join(', ')}
+                </Box>
+              )}
+            </Button.Checkbox>
+            {!!person.names.length && (
+              <Box ml={2.5} pb={0.5} color="label" fontSize={0.9}>
+                {person.names.join(', ')}
               </Box>
             )}
-          </Button.Checkbox>
-          {!!person.names.length && (
-            <Box ml={2.5} color="label" fontSize={0.9}>
-              {person.names.join(', ')}
-            </Box>
-          )}
-        </Box>
-      ))}
+          </Box>
+        ))}
+      </Box>
       {!people.length && (
-        <Box color="label" mt={1}>
+        <Box color="label" p={1}>
           Nobody found yet. Players show up once the game or manifest log is
           loaded.
         </Box>

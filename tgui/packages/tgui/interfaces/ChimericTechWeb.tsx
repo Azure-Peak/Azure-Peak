@@ -74,7 +74,12 @@ export const ChimericTechWeb = () => {
   });
 
   return (
-    <Window width={600} height={500} title="Chimeric Tech Web">
+    <Window
+      theme="parchment"
+      width={600}
+      height={500}
+      title="Chimeric Tech Web"
+    >
       <Window.Content scrollable>
         {/* Status Header */}
         <Section>
@@ -82,13 +87,13 @@ export const ChimericTechWeb = () => {
             <Stack.Item>
               <Box color="label">
                 Points:{' '}
-                <Box inline color="white" bold>
+                <Box inline bold>
                   {points}
                 </Box>
               </Box>
               <Box color="label">
                 Tier:{' '}
-                <Box inline color="white" bold>
+                <Box inline bold>
                   {tier}
                 </Box>
               </Box>
@@ -117,42 +122,40 @@ export const ChimericTechWeb = () => {
           <Section
             title="Available Research"
             buttons={<SearchBar search={search} setSearch={setSearch} />}
+            fitted
           >
             {filteredChoices.length === 0 && (
-              <NoticeBox>No research matches your search.</NoticeBox>
+              <NoticeBox m={1}>No research matches your search.</NoticeBox>
             )}
-            {filteredChoices.map((node) => (
-              <Box
-                key={node.path}
-                mb={1}
-                py={1}
-                style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}
-              >
-                <Stack align="center">
-                  <Stack.Item grow>
-                    <Box bold fontSize="1.1em" color="teal">
-                      {node.name}
-                    </Box>
-                    <Box color="label">
-                      Tier {node.required_tier} | Cost {node.cost}
-                    </Box>
-                    <Box italic color="gray">
-                      {node.desc}
-                    </Box>
-                  </Stack.Item>
-                  <Stack.Item>
-                    <Button
-                      icon="flask"
-                      color={node.can_afford ? 'good' : 'bad'}
-                      disabled={!node.can_afford}
-                      onClick={() => act('unlock_node', { path: node.path })}
-                    >
-                      {node.can_afford ? 'Unlock' : 'Too Expensive'}
-                    </Button>
-                  </Stack.Item>
-                </Stack>
-              </Box>
-            ))}
+            <div className="Parchment__Rows">
+              {filteredChoices.map((node) => (
+                <Box key={node.path} py={1} px={1.5}>
+                  <Stack align="center">
+                    <Stack.Item grow>
+                      <Box bold fontSize="1.1em">
+                        {node.name}
+                      </Box>
+                      <Box color="label">
+                        Tier {node.required_tier} | Cost {node.cost}
+                      </Box>
+                      <Box italic color="label">
+                        {node.desc}
+                      </Box>
+                    </Stack.Item>
+                    <Stack.Item>
+                      <Button
+                        icon="flask"
+                        color={node.can_afford ? 'good' : 'bad'}
+                        disabled={!node.can_afford}
+                        onClick={() => act('unlock_node', { path: node.path })}
+                      >
+                        {node.can_afford ? 'Unlock' : 'Too Expensive'}
+                      </Button>
+                    </Stack.Item>
+                  </Stack>
+                </Box>
+              ))}
+            </div>
           </Section>
         )}
 
@@ -161,28 +164,24 @@ export const ChimericTechWeb = () => {
           <Section
             title="Unlocked Knowledge"
             buttons={<SearchBar search={search} setSearch={setSearch} />}
+            fitted
           >
             {filteredUnlocked.length === 0 && (
-              <NoticeBox>No discovered technologies found.</NoticeBox>
+              <NoticeBox m={1}>No discovered technologies found.</NoticeBox>
             )}
-            {filteredUnlocked.map((node, i) => (
-              <Box
-                key={i}
-                mb={1}
-                py={1}
-                style={{ borderBottom: '1px solid rgba(255,255,255,0.1)' }}
-              >
-                <Box bold color="good">
-                  {node.name}
+            <div className="Parchment__Rows">
+              {filteredUnlocked.map((node, i) => (
+                <Box key={i} py={1} px={1.5}>
+                  <Box bold color="good">
+                    {node.name}
+                  </Box>
+                  <Box color="label" fontSize="0.9em">
+                    Tier {node.tier}
+                  </Box>
+                  <Box mt={0.5}>{node.desc}</Box>
                 </Box>
-                <Box color="label" fontSize="0.9em">
-                  Tier {node.tier}
-                </Box>
-                <Box color="white" mt={0.5}>
-                  {node.desc}
-                </Box>
-              </Box>
-            ))}
+              ))}
+            </div>
           </Section>
         )}
       </Window.Content>

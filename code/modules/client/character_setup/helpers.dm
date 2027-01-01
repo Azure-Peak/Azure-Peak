@@ -89,10 +89,6 @@
 	if(!user?.client)
 		return
 
-	user << browse(null, "window=triumph_leaderboard")
-	user << browse(null, "window=classhelp")
-	user << browse(null, "window=capturekeypress")
-
 	user.close_reference_windows()
 
 	migrant.hide_ui()

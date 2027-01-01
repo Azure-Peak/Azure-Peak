@@ -2,7 +2,12 @@ import type { CSSProperties } from 'react';
 import { ImageButton } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { ParchmentPage } from './common/parchment';
+import {
+  ParchmentPage,
+  SEAL_AMBER,
+  SEAL_GREEN,
+  SEAL_RED,
+} from './common/parchment';
 
 type Data = {
   recipe: string;
@@ -81,11 +86,11 @@ const answer_check_str = (val: number) => {
 const answer_check_color = (val: number) => {
   switch (val) {
     case 1:
-      return '#558b65';
+      return SEAL_GREEN;
     case -1:
-      return '#7a2020';
+      return SEAL_RED;
     case 0:
-      return '#a08050';
+      return SEAL_AMBER;
   }
 };
 

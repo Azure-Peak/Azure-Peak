@@ -51,7 +51,6 @@ const RailRow = (props: {
     className={classes(['toc-link', props.odd && 'Parchment__Row--odd'])}
     style={{
       ...tocLinkStyle(!!props.active),
-      fontSize: FONT_BODY,
       lineHeight: '17px',
       padding: props.indent ? '3px 12px 3px 24px' : '4px 12px',
     }}

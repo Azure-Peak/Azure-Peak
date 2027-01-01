@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, Section, Stack, Tabs } from 'tgui-core/components';
+import { Button, Section, Tabs } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -43,7 +43,12 @@ export const HagTransmutation = () => {
   const canCommit = !!selectedCurse && total_points >= selectedCurse.cost;
 
   return (
-    <Window width={500} height={600} title="Rite of Transmutation">
+    <Window
+      theme="parchment"
+      width={500}
+      height={600}
+      title="Rite of Transmutation"
+    >
       <Window.Content scrollable>
         <Tabs>
           <Tabs.Tab selected={tab === 0} onClick={() => setTab(0)}>
@@ -55,12 +60,14 @@ export const HagTransmutation = () => {
         </Tabs>
 
         {tab === 0 && (
-          <Section title="Active Pacts">
+          <Section title="Active Pacts" fitted>
             {victims.map((victim) => (
-              <Section key={victim.name} title={victim.name}>
-                <Stack vertical>
+              <div key={victim.name}>
+                <div className="Parchment__Header">{victim.name}</div>
+                <div className="Parchment__Pick">
                   {victim.boons.map((boon) => (
                     <Button
+                      fluid
                       key={boon.id + victim.name}
                       disabled={!boon.transmutable}
                       selected={boon.selected}
@@ -77,24 +84,26 @@ export const HagTransmutation = () => {
                         : '(Active Curse)'}
                     </Button>
                   ))}
-                </Stack>
-              </Section>
+                </div>
+              </div>
             ))}
           </Section>
         )}
 
         {tab === 1 && (
-          <Section title="Available Curses">
-            {curse_options.map((curse) => (
-              <Button
-                key={curse.path}
-                fluid
-                selected={selected_curse_path === curse.path}
-                onClick={() => act('select_curse', { path: curse.path })}
-              >
-                {curse.name} (Cost: {curse.cost} pts)
-              </Button>
-            ))}
+          <Section title="Available Curses" fitted>
+            <div className="Parchment__Pick">
+              {curse_options.map((curse) => (
+                <Button
+                  key={curse.path}
+                  fluid
+                  selected={selected_curse_path === curse.path}
+                  onClick={() => act('select_curse', { path: curse.path })}
+                >
+                  {curse.name} (Cost: {curse.cost} pts)
+                </Button>
+              ))}
+            </div>
           </Section>
         )}
 

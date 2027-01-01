@@ -1,4 +1,4 @@
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
@@ -39,7 +39,7 @@ export const BardSongbook = () => {
   } = data;
 
   return (
-    <Window width={400} height={560} title="Songbook">
+    <Window theme="parchment" width={400} height={560} title="Songbook">
       <Window.Content scrollable>
         {rhythms.length > 0 && (
           <BardRhythmSection
@@ -51,10 +51,11 @@ export const BardSongbook = () => {
         )}
         <Section
           title={`Songs (${song_slots_remaining} slot${song_slots_remaining !== 1 ? 's' : ''} remaining)`}
+          fitted
         >
-          <Stack vertical>
+          <div className="Parchment__Pick">
             {songs.map((song) => (
-              <Stack.Item key={song.type_path}>
+              <div key={song.type_path}>
                 {song.known ? (
                   <Button
                     fluid
@@ -62,7 +63,6 @@ export const BardSongbook = () => {
                       can_unlearn ? 'Click to unlearn' : unlearn_cooldown_text
                     }
                     tooltipPosition="bottom"
-                    color="grey"
                     disabled={!can_unlearn}
                     onClick={() =>
                       act('unlearn_song', {
@@ -87,9 +87,9 @@ export const BardSongbook = () => {
                     {song.name}
                   </Button>
                 )}
-              </Stack.Item>
+              </div>
             ))}
-          </Stack>
+          </div>
         </Section>
       </Window.Content>
     </Window>

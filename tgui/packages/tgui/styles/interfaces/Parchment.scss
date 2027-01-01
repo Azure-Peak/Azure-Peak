@@ -192,6 +192,20 @@
     }
   }
 
+  &__Choice {
+    padding: 6px 12px;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--pm-link-hover);
+    }
+
+    &--selected {
+      @include pressed;
+      box-shadow: var(--p-toc-pressed-shadow);
+    }
+  }
+
   &__Row--odd {
     --p-toc-face: var(--pm-sheet-stripe);
     background: var(--pm-sheet-stripe);

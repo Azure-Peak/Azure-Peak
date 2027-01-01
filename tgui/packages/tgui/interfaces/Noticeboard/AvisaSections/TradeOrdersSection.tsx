@@ -8,16 +8,15 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
+  PETITION_PURPLE,
   SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  tintedInk,
 } from '../../common/parchment';
 import type { NoticeboardData, TradeOrder } from '../types';
 
-const PETITION_PURPLE = '#7a3aa6';
 
 const orderGridStyle: React.CSSProperties = {
   display: 'grid',
@@ -98,7 +97,7 @@ const OrderCard = ({ order }: { order: TradeOrder }) => {
           <span style={badgeStyle(SEAL_GREEN)}>STOCKPILE</span>
         )}
         {!!order.petitioned && (
-          <span style={badgeStyle(tintedInk(PETITION_PURPLE))}>
+          <span style={badgeStyle(PETITION_PURPLE)}>
             STEWARD&apos;S PETITION
           </span>
         )}

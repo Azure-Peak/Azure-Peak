@@ -826,7 +826,6 @@ const RecipePickerRow = memo(
         display: 'flex',
         alignItems: 'center',
         gap: '6px',
-        fontSize: FONT_BODY,
         padding: '3px 12px',
       }}
       onClick={() => onSelect(recipe.ref)}

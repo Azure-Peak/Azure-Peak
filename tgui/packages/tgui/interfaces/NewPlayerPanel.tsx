@@ -289,7 +289,7 @@ const LobbyNotice = (props: { title: string; children?: ReactNode }) => (
 const SettingUpGame = () => <LobbyNotice title="Round Is Starting..." />;
 
 const FinishedGame = () => (
-  <LobbyNotice title="WEEKS END">
+  <LobbyNotice title="Weeks End">
     <div style={{ marginTop: '8px' }}>Thanks For Playing!</div>
     <div style={{ color: INK_SOFT }}>The server will restart soon.</div>
   </LobbyNotice>

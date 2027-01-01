@@ -194,7 +194,7 @@ export const ItemStatCard = (props: {
 
         {coverage.length > 0 && (
           <div className="Parchment__Field">
-            <div style={narrowLabelStyle}>COVERAGE</div>
+            <div style={narrowLabelStyle}>Coverage</div>
             <div style={fieldValueStyle}>{coverage.join(' | ')}</div>
           </div>
         )}
@@ -208,7 +208,7 @@ export const ItemStatCard = (props: {
 
         {skills.length > 0 && (
           <div className="Parchment__Field">
-            <div style={narrowLabelStyle}>ASSOCIATED SKILLS</div>
+            <div style={narrowLabelStyle}>Associated Skills</div>
             <div style={fieldValueStyle}>{skills.join(', ')}</div>
           </div>
         )}

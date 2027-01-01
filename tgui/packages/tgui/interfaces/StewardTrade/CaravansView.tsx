@@ -11,12 +11,12 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
+  PETITION_PURPLE,
   SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  tintedInk,
 } from '../common/parchment';
 import { MinutesLeft } from '../common/MinutesLeft';
 import type {
@@ -32,7 +32,6 @@ import type {
 type Namer = (id: string) => string;
 
 const GRID = '104px minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.95fr)';
-const PETITION_PURPLE = tintedInk('#a872c4');
 
 const mammon = (n: number) => `${formatMammon(n)}m`;
 const signed = (n: number) =>
@@ -1080,7 +1079,9 @@ const FillToggle = (props: {
         width: '28px',
         height: '14px',
         borderRadius: '7px',
-        background: props.on ? 'rgba(106,149,96,0.35)' : 'transparent',
+        background: props.on
+          ? `color-mix(in srgb, ${SEAL_GREEN} 30%, transparent)`
+          : 'transparent',
         border: `1px solid ${props.on ? SEAL_GREEN : INK_FAINT}`,
       }}
     >

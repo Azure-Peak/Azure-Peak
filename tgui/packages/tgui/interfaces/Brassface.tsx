@@ -15,6 +15,7 @@ import {
   INK,
   INK_FAINT,
   INK_SOFT,
+  machineTitle,
   ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
@@ -115,7 +116,7 @@ const LockedView = (props: { motto: string; canRead: boolean }) => (
 );
 
 export const Brassface = () => {
-  const { act, data } = useBackend<BrassfaceData>();
+  const { act, data, config } = useBackend<BrassfaceData>();
   const [tab, setTab] = useState<'shop' | 'hoard' | 'orders' | 'market'>(
     'shop',
   );
@@ -128,7 +129,12 @@ export const Brassface = () => {
 
   if (locked && !isPublic) {
     return (
-      <Window width={720} height={760} theme="parchment">
+      <Window
+        title={machineTitle(config.title)}
+        width={720}
+        height={760}
+        theme="parchment"
+      >
         <Window.Content scrollable>
           <LockedView motto={data.motto} canRead={canRead} />
         </Window.Content>
@@ -137,7 +143,12 @@ export const Brassface = () => {
   }
 
   return (
-    <Window width={720} height={760} theme="parchment">
+    <Window
+      title={machineTitle(config.title)}
+      width={720}
+      height={760}
+      theme="parchment"
+    >
       <Window.Content scrollable>
         <ParchmentPage>
           <Header

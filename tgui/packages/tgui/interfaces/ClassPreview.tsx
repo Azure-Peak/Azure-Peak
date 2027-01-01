@@ -6,7 +6,6 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { sanitizeText } from '../sanitize';
 import {
-  FONT_BODY,
   FONT_SMALL,
   INK_FAINT,
   INK_SOFT,
@@ -43,7 +42,7 @@ type AgeMod = {
   utilities: number;
 };
 
-type ClassEntry = {
+export type ClassEntry = {
   name: string;
   category: string | null;
   tutorial: string | null;
@@ -63,7 +62,7 @@ type ClassEntry = {
   extra_context: string | null;
 };
 
-type JobEntry = {
+export type JobEntry = {
   title: string;
   tutorial: string | null;
   stats: Stat[];
@@ -99,7 +98,6 @@ const noteStyle: CSSProperties = {
 
 const navLinkStyle = (active: boolean): CSSProperties => ({
   ...tocLinkStyle(active),
-  fontSize: FONT_BODY,
   padding: '3px 12px',
 });
 
@@ -374,12 +372,13 @@ const slotText = (entry: ClassEntry) => {
   return `${entry.slots_taken}/${entry.slots} taken`;
 };
 
-const ClassPage = (props: {
+export const ClassPage = (props: {
+  children?: ReactNode;
   entry: ClassEntry;
   job: JobEntry | null;
   title: string;
 }) => {
-  const { entry, job, title } = props;
+  const { children, entry, job, title } = props;
   const meta = [entry.category, slotText(entry)].filter(Boolean).join(' · ');
   const limits = entry.stat_ceilings.length
     ? entry.stat_ceilings
@@ -454,6 +453,7 @@ const ClassPage = (props: {
         limits={limits}
         tutorial={entry.tutorial}
       />
+      {children}
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
         {blocks.length > 0 && (
           <div

@@ -163,7 +163,7 @@ const headerBarStyle: CSSProperties = {
 };
 
 const quorumBannerStyle = (quorate: boolean): CSSProperties => ({
-  background: quorate ? 'rgba(60, 130, 60, 0.12)' : 'rgba(180, 60, 40, 0.12)',
+  background: `color-mix(in srgb, ${quorate ? SEAL_GREEN : SEAL_RED} 12%, transparent)`,
   color: quorate ? SEAL_GREEN : SEAL_RED,
   margin: '-6px -12px 0',
   padding: '4px 12px',

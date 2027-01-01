@@ -114,7 +114,6 @@ const RailRow = (props: {
       style={{
         ...tocLinkStyle(active),
         display: 'flex',
-        fontSize: FONT_BODY,
         lineHeight: '17px',
         padding: indent ? '3px 12px 3px 24px' : '4px 12px',
       }}

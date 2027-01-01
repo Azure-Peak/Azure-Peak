@@ -15,7 +15,6 @@ import {
   compactButtonStyle,
   denseRowStyle,
   ellipsisCellStyle,
-  FONT_BODY,
   FONT_SMALL,
   INK_FAINT,
   INK_SOFT,
@@ -315,7 +314,6 @@ const PickRow = (props: {
       display: 'flex',
       alignItems: 'center',
       gap: '8px',
-      fontSize: FONT_BODY,
     }}
     onClick={props.onClick}
   >

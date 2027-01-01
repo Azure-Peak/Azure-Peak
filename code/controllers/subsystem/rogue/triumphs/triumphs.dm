@@ -149,14 +149,11 @@ SUBSYSTEM_DEF(triumphs)
 		return
 	if(C)
 		var/datum/triumph_buy_menu/check_this = active_triumph_menus[C.ckey]
-		if(check_this)
-			check_this.linked_client = C
-			check_this.triumph_menu_startup_slop()
-		else
-			var/datum/triumph_buy_menu/BIGBOY = new()
-			BIGBOY.linked_client = C
-			active_triumph_menus[C.ckey] = BIGBOY
-			BIGBOY.triumph_menu_startup_slop()
+		if(!check_this)
+			check_this = new()
+			active_triumph_menus[C.ckey] = check_this
+		check_this.linked_client = C
+		check_this.ui_interact(C.mob)
 
 /*
 	This tells all alive triumph datums to re_update their visuals, shitty but ya
@@ -173,14 +170,13 @@ SUBSYSTEM_DEF(triumphs)
 			qdel(current_view)
 			continue
 
-		current_view.show_menu()
+		SStgui.update_uis(current_view)
 
 
 // We cleanup the datum thats just holding the stuff for displaying the menu.
 /datum/controller/subsystem/triumphs/proc/remove_triumph_buy_menu(client/C)
 	if(C && active_triumph_menus[C.ckey])
 		var/datum/triumph_buy_menu/me_local = active_triumph_menus[C.ckey]
-		C << browse(null, "window=triumph_buy_window")
 		active_triumph_menus.Remove(C.ckey)
 		qdel(me_local)
 
@@ -307,9 +303,18 @@ SUBSYSTEM_DEF(triumphs)
 /*
 	TRIUMPH LEADERBOARD STUFF
 */
-// Display leaderboard browser popup
 /datum/controller/subsystem/triumphs/proc/show_triumph_leaderboard(client/C)
+	if(!C?.mob)
+		return
+	C.mob.close_reference_windows(/datum/reference_window/triumph_leaderboard)
+	var/datum/reference_window/triumph_leaderboard/board = new
+	board.ui_interact(C.mob)
 
+/datum/reference_window/triumph_leaderboard
+	interface = "TriumphLeaderboard"
+	title = "Champions of Azure"
+
+/datum/reference_window/triumph_leaderboard/ui_static_data(mob/user)
 	// PQ rank colors
 	var/static/list/position_colors = list(
 		"#0080FF", "#0C86FF", "#198CFF", "#0C70FF", "#0055FF",
@@ -317,33 +322,26 @@ SUBSYSTEM_DEF(triumphs)
 		"#00D5FF", "#00DDF2", "#00E6E6", "#00E6D2", "#00E6BF",
 		"#00D9A3", "#00CC88", "#00BF70", "#00B359", "#00B33C",
 	)
-
-	var/webpagu = "<body style='background: black; color: red;'><B>CHAMPIONS OF AZURE</B><br>"
-	webpagu += "<hr>"
-
-	var/position_number = 0
-	for(var/key in triumph_leaderboard)
-		if(leaderboard_eligible_ckeys && !leaderboard_eligible_ckeys[ckey(key)])
+	var/list/eligible_ckeys = SStriumphs.leaderboard_eligible_ckeys
+	var/list/champions = list()
+	for(var/key in SStriumphs.triumph_leaderboard)
+		if(eligible_ckeys && !eligible_ckeys[ckey(key)])
 			continue
-		position_number++
-		webpagu += "<span style='color: [position_colors[position_number]];'>[position_number]. [key] - [triumph_leaderboard[key]]</span><br>"
-		if(position_number >= length(position_colors))
+		champions += list(list(
+			"key" = key,
+			"triumphs" = SStriumphs.triumph_leaderboard[key],
+			"color" = position_colors[length(champions) + 1],
+		))
+		if(length(champions) >= length(position_colors))
 			break
-	if(!position_number)
-		webpagu += "The hall of triumphs is quite empty, Yes?<br>"
-
-	webpagu += "<hr><div style='color: white;'>"
-	webpagu += "Triumph average: <font color='red'>[isnull(triumph_average) ? "N/A" : triumph_average]</font><br>"
-	webpagu += "PQ average: <font color='red'>[isnull(pq_average) ? "N/A" : pq_average]</font><br>"
-	webpagu += "Total player deaths: <font color='red'>[isnull(total_player_deaths) ? "N/A" : total_player_deaths]</font><br>"
-	webpagu += "Total hours lived: <font color='red'>[isnull(total_hours_lived) ? "N/A" : num2text(total_hours_lived, 10)]</font><br>"
-	webpagu += "Most played classes:[length(most_played_classes) ? "" : " <font color='red'>N/A</font>"]<br>"
-	for(var/i in 1 to length(most_played_classes))
-		webpagu += "[i]. <font color='red'>[most_played_classes[i]]</font><br>"
-	webpagu += "<hr>"
-	webpagu += "<small>Only players with at least 3 hours of living playtime are eligible.</small></div></body>"
-
-	C << browse(webpagu, "window=triumph_leaderboard;size=260x625")
+	return list(
+		"champions" = champions,
+		"triumph_average" = isnull(SStriumphs.triumph_average) ? null : "[SStriumphs.triumph_average]",
+		"pq_average" = isnull(SStriumphs.pq_average) ? null : "[SStriumphs.pq_average]",
+		"total_player_deaths" = isnull(SStriumphs.total_player_deaths) ? null : "[SStriumphs.total_player_deaths]",
+		"total_hours_lived" = isnull(SStriumphs.total_hours_lived) ? null : num2text(SStriumphs.total_hours_lived, 10),
+		"most_played_classes" = SStriumphs.most_played_classes,
+	)
 
 /// Reads every eligible player's save files, so it runs once per round in the background.
 /datum/controller/subsystem/triumphs/proc/load_leaderboard_stats()

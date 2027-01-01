@@ -1,8 +1,20 @@
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
+import { Dropdown } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { formatRatioPct } from './common/format';
+import {
+  buttonRowStyle,
+  CheckLine,
+  ChoiceButton,
+  emptyStyle,
+  FormRow,
+  listRowStyle,
+  noteStyle,
+  SealButton,
+  softStyle,
+} from './ContractLedger/shared';
 import { issueStatusSuffix, LedgerSubTabBar } from './ContractLedgerIssued';
 
 type RumorLogEntry = {
@@ -51,74 +63,20 @@ const regionRewardFlavor = (
   return `${regionName} is a safe region. Rumors from it tend to pay ${formatRatioPct(1 - mult)} less.`;
 };
 
-const FormRow = (props: { label: string; children: ReactNode }) => (
-  <div className="ContractLedger__InnkeeperFormRow">
-    <label className="ContractLedger__InnkeeperLabel">{props.label}</label>
-    {props.children}
-  </div>
-);
-
-const Select = (props: {
-  value: string;
-  onChange: (v: string) => void;
-  options: string[];
-  placeholder: string;
-  disabled?: boolean;
-  disabledPlaceholder?: string;
-}) => (
-  <select
-    className="ContractLedger__InnkeeperSelect"
-    value={props.value}
-    onChange={(e) => props.onChange(e.target.value)}
-    disabled={props.disabled}
-  >
-    <option value="">
-      {props.disabled && props.disabledPlaceholder
-        ? props.disabledPlaceholder
-        : props.placeholder}
-    </option>
-    {props.options.map((o) => (
-      <option key={o} value={o}>
-        {o}
-      </option>
-    ))}
-  </select>
-);
-
-const ModeRadio = (props: {
-  value: DispatchMode;
-  selected: DispatchMode;
-  onChange: (v: DispatchMode) => void;
-  label: string;
-}) => (
-  <label>
-    <input
-      type="radio"
-      name="rumorMode"
-      checked={props.selected === props.value}
-      onChange={() => props.onChange(props.value)}
-    />
-    &nbsp;{props.label}
-  </label>
-);
-
 const HistoryView = (props: { log: RumorLogEntry[] }) => {
   if (!props.log.length) {
-    return (
-      <div className="ContractLedger__InnkeeperEmpty">
-        No rumors whispered yet this week.
-      </div>
-    );
+    return <div style={emptyStyle}>No rumors whispered yet this week.</div>;
   }
   const rows = [...props.log].reverse();
   return (
-    <div className="ContractLedger__InnkeeperHistory">
+    <div className="Parchment__Rows" style={{ margin: '0 -12px' }}>
       {rows.map((r, i) => (
-        <div key={i} className="ContractLedger__InnkeeperHistoryRow">
-          <span className="ContractLedger__InnkeeperHistoryTitle">
-            {r.title}
-          </span>
-          <span className="ContractLedger__InnkeeperHistoryMeta">
+        <div
+          key={i}
+          style={{ ...listRowStyle, justifyContent: 'space-between' }}
+        >
+          <b>{r.title}</b>
+          <span style={softStyle}>
             {r.type} &middot; {r.region} &middot; day {r.day} &middot;{' '}
             {r.in_hands ? 'in hands' : 'on the Ledger'}
             {issueStatusSuffix(r.status, r.refund)}
@@ -168,6 +126,20 @@ const ComposeView = () => {
             ? `Not enough Rumor Points (need ${cost}, have ${data.rumor_points}).`
             : undefined;
 
+  const regionPlaceholder =
+    regionsForType.length === 0
+      ? 'No region will host this type'
+      : '- pick a region -';
+  const regionLabel = (r: string) => {
+    const mult = data.region_scales_by_type?.[type]?.[r];
+    return typeof mult === 'number' && mult !== 1
+      ? `${r} (×${mult} reward)`
+      : r;
+  };
+  const flavor = region
+    ? regionRewardFlavor(region, data.region_scales_by_type?.[type]?.[region])
+    : null;
+
   const dispatch = () => {
     if (disabledReason) return;
     setInflight(true);
@@ -184,145 +156,114 @@ const ComposeView = () => {
 
   return (
     <>
-      <div className="ContractLedger__InnkeeperFlavor">
+      <div style={{ ...noteStyle, marginTop: 0, marginBottom: '8px' }}>
         Pick a rumor to pass to the Guild. The more trouble it brings, the more
         points it costs.
       </div>
 
       <FormRow label="Rumor Type">
-        <select
-          className="ContractLedger__InnkeeperSelect"
-          value={type}
-          onChange={(e) => onTypeChange(e.target.value)}
-        >
-          {typeOptions.map((t) => (
-            <option key={t} value={t}>
-              {t} ({pts(data.rumor_costs[t])})
-            </option>
-          ))}
-        </select>
+        <Dropdown
+          fluid
+          selected={type}
+          displayText={type ? `${type} (${pts(baseCost)})` : undefined}
+          options={typeOptions.map((t) => ({
+            value: t,
+            displayText: `${t} (${pts(data.rumor_costs[t])})`,
+          }))}
+          onSelected={onTypeChange}
+        />
       </FormRow>
 
       <FormRow label="Region">
-        <select
-          className="ContractLedger__InnkeeperSelect"
-          value={region}
-          onChange={(e) => setRegion(e.target.value)}
+        <Dropdown
+          fluid
           disabled={regionsForType.length === 0}
-        >
-          <option value="">
-            {regionsForType.length === 0
-              ? 'No region will host this type'
-              : '- pick a region -'}
-          </option>
-          {regionsForType.map((r) => {
-            const mult = data.region_scales_by_type?.[type]?.[r];
-            const suffix =
-              typeof mult === 'number' && mult !== 1
-                ? ` (×${mult} reward)`
-                : '';
-            return (
-              <option key={r} value={r}>
-                {r}
-                {suffix}
-              </option>
-            );
-          })}
-        </select>
+          selected={region}
+          displayText={region ? regionLabel(region) : regionPlaceholder}
+          options={[
+            { value: '', displayText: regionPlaceholder },
+            ...regionsForType.map((r) => ({
+              value: r,
+              displayText: regionLabel(r),
+            })),
+          ]}
+          onSelected={setRegion}
+        />
+        <div style={{ ...softStyle, minHeight: '1.5em' }}>{flavor}</div>
       </FormRow>
 
-      {region &&
-        (() => {
-          const mult = data.region_scales_by_type?.[type]?.[region];
-          const flavor = regionRewardFlavor(region, mult);
-          if (!flavor) return null;
-          return (
-            <div
-              style={{
-                fontSize: '11px',
-                fontStyle: 'italic',
-                color: '#6b4e2a',
-                padding: '2px 0 6px 0',
-                marginLeft: '6px',
-              }}
-            >
-              {flavor}
-            </div>
-          );
-        })()}
-
-      {needsDestination && (
-        <FormRow label="Rumored Shipment">
-          <Select
-            value={destination}
-            onChange={setDestination}
-            options={data.rumor_destinations || []}
-            placeholder="- pick a destination -"
-          />
-        </FormRow>
-      )}
+      <FormRow label="Rumored Shipment">
+        <Dropdown
+          fluid
+          disabled={!needsDestination}
+          selected={destination}
+          displayText={
+            needsDestination ? destination || '- pick a destination -' : '-'
+          }
+          options={[
+            { value: '', displayText: '- pick a destination -' },
+            ...(data.rumor_destinations || []),
+          ]}
+          onSelected={setDestination}
+        />
+      </FormRow>
 
       <FormRow label="Deliver As">
-        <div className="ContractLedger__InnkeeperModeRow">
-          <ModeRadio
-            value="board"
-            selected={mode}
-            onChange={setMode}
-            label="Post on the Ledger"
-          />
-          <ModeRadio
-            value="hands"
-            selected={mode}
-            onChange={setMode}
-            label="Put in my hands"
-          />
+        <div style={buttonRowStyle}>
+          <ChoiceButton
+            active={mode === 'board'}
+            onClick={() => setMode('board')}
+          >
+            Post on the Ledger
+          </ChoiceButton>
+          <ChoiceButton
+            active={mode === 'hands'}
+            onClick={() => setMode('hands')}
+          >
+            Put in my hands
+          </ChoiceButton>
         </div>
       </FormRow>
 
       <FormRow label="Lucrative">
-        <label>
-          <input
-            type="checkbox"
-            checked={lucrative}
-            onChange={(e) => setLucrative(e.target.checked)}
-          />
-          &nbsp;Spend {pts(Math.round(baseCost * lucrativeMult))} instead of{' '}
-          {pts(baseCost)} for a x{lucrativeMult} reward. Your referral cut grows
-          with the payout.
-        </label>
+        <CheckLine checked={lucrative} onChange={setLucrative}>
+          <div
+            style={{
+              display: 'grid',
+              alignContent: 'center',
+              minHeight: '3em',
+            }}
+          >
+            <span>
+              Spend {pts(Math.round(baseCost * lucrativeMult))} instead of{' '}
+              {pts(baseCost)} for a x{lucrativeMult} reward. Your referral cut
+              grows with the payout.
+            </span>
+          </div>
+        </CheckLine>
       </FormRow>
 
-      {canProclaim && (
-        <FormRow label="Proclaim">
-          <label>
-            <input
-              type="checkbox"
-              checked={proclaimed}
-              onChange={(e) => setProclaimed(e.target.checked)}
-            />
-            &nbsp;+{data.proclamation_threat_pct}% threat, up to +
-            {data.proclamation_pay_pct}% pay{' '}
-            <span
-              title={data.proclamation_help}
-              style={{ cursor: 'help', fontWeight: 'bold' }}
-            >
-              (?)
-            </span>
-          </label>
-        </FormRow>
-      )}
+      <FormRow label="Proclaim">
+        <CheckLine
+          checked={useProclaimed}
+          disabled={!canProclaim}
+          help={data.proclamation_help}
+          onChange={setProclaimed}
+        >
+          +{data.proclamation_threat_pct}% threat, up to +
+          {data.proclamation_pay_pct}% pay
+        </CheckLine>
+      </FormRow>
 
-      <div className="ContractLedger__InnkeeperFormFooter">
-        <button
-          type="button"
-          className="ContractLedger__SignButton"
+      <div style={{ display: 'flex', marginTop: '10px' }}>
+        <SealButton
           disabled={!!disabledReason}
           title={disabledReason}
           onClick={dispatch}
         >
           Whisper Rumor ({pts(cost)}){lucrative ? ' - lucrative' : ''}
           {useProclaimed ? ' - proclaimed' : ''}
-        </button>
+        </SealButton>
       </div>
     </>
   );
@@ -333,15 +274,27 @@ export const InnkeeperRumorPanel = () => {
   const [subTab, setSubTab] = useState<SubTab>('compose');
 
   return (
-    <div className="ContractLedger__Innkeeper">
-      <div className="ContractLedger__InnkeeperHeader">
-        <div className="ContractLedger__InnkeeperTitle">
-          So I have heard&hellip;
-        </div>
-        <div className="ContractLedger__InnkeeperBalance">
-          Rumor Points:&nbsp;<b>{data.rumor_points}</b>
-          <span className="ContractLedger__InnkeeperBalanceFormula">
-            {' '}
+    <div
+      className="Parchment__Sheet Parchment__Card"
+      style={{ width: '720px', margin: '0 auto' }}
+    >
+      <div
+        className="Parchment__Header"
+        style={{ display: 'flex', justifyContent: 'space-between' }}
+      >
+        <span>So I have heard&hellip;</span>
+        <span>Rumor Points: {data.rumor_points}</span>
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '12px',
+          marginBottom: '8px',
+        }}
+      >
+        <div style={{ flex: 1 }}>
+          <div style={softStyle}>
             (+{data.rumor_refill_base} base, +
             {data.rumor_refill_per_player.toFixed(2)}/player &times;{' '}
             {data.rumor_active_players} ={' '}
@@ -356,21 +309,20 @@ export const InnkeeperRumorPanel = () => {
                   data.rumor_refill_per_player * data.rumor_active_players),
             )}
             )
-          </span>
+          </div>
         </div>
+        <LedgerSubTabBar
+          tabs={[
+            { id: 'compose', label: 'Compose' },
+            {
+              id: 'history',
+              label: `History (${(data.rumor_log || []).length})`,
+            },
+          ]}
+          active={subTab}
+          onSelect={setSubTab}
+        />
       </div>
-
-      <LedgerSubTabBar
-        tabs={[
-          { id: 'compose', label: 'Compose' },
-          {
-            id: 'history',
-            label: `History (${(data.rumor_log || []).length})`,
-          },
-        ]}
-        active={subTab}
-        onSelect={setSubTab}
-      />
 
       {subTab === 'compose' && <ComposeView />}
       {subTab === 'history' && <HistoryView log={data.rumor_log || []} />}

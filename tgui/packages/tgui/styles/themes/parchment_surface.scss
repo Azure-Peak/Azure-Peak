@@ -116,4 +116,138 @@
   .Section .Section {
     margin-top: 10px;
   }
+
+  .Tabs {
+    overflow: visible;
+    padding: 0;
+    background: none;
+  }
+
+  .Tab {
+    color: var(--p-ink);
+    transition: none;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .Tabs--horizontal {
+    gap: 4px;
+
+    .Tab {
+      @include raised;
+      min-height: 26px;
+      padding: 0;
+      border: 1px solid;
+      border-radius: 2px;
+
+      &:hover {
+        filter: brightness(1.1);
+      }
+    }
+
+    .Tab--selected {
+      @include pressed;
+      box-shadow: var(--p-tab-pressed-shadow) !important;
+    }
+  }
+
+  .Tabs--vertical {
+    .Tab {
+      padding: 0;
+      border-radius: 0;
+
+      &:nth-child(odd) {
+        background: var(--pm-sheet-stripe);
+      }
+
+      &:hover {
+        color: var(--pm-link-hover);
+      }
+    }
+
+    .Tab--selected {
+      background: var(--pm-grain) var(--pm-pressed) !important;
+      box-shadow:
+        inset 4px 0 0 var(--pm-link),
+        inset 0 1px 3px var(--pm-groove-dark);
+      color: var(--pm-link-hover);
+    }
+  }
+
+  .Table__row:nth-child(odd):not(.Table__row--header) {
+    background: var(--pm-sheet-stripe);
+  }
+
+  .Table__cell {
+    padding: 3px 8px;
+  }
+
+  .Table__row--header {
+    @include face;
+    border-bottom: 1px solid var(--pm-edge);
+
+    .Table__cell {
+      padding: 4px 8px;
+      color: var(--p-title);
+    }
+  }
+
+  .NoticeBox {
+    --p-notice: var(--p-seal-amber);
+    padding: 6px 12px;
+    border: 1px solid var(--pm-edge);
+    border-left: 4px solid var(--p-notice);
+    border-radius: 3px;
+    background: var(--pm-sheet);
+    color: var(--p-ink);
+    font-weight: normal;
+  }
+
+  .NoticeBox--type--info {
+    --p-notice: var(--p-seal-blue);
+  }
+
+  .NoticeBox--type--success {
+    --p-notice: var(--p-seal-green);
+  }
+
+  .NoticeBox--type--danger {
+    --p-notice: var(--p-seal-red);
+  }
+
+  .ProgressBar {
+    @include sunken;
+    border-color: var(--pm-edge);
+    border-radius: 2px;
+    background: var(--pm-sheet);
+    color: var(--p-ink);
+
+    &__fill {
+      background: var(--p-bar, var(--p-seal-amber));
+      opacity: 0.45;
+    }
+
+    &--color--good {
+      --p-bar: var(--p-seal-green);
+    }
+
+    &--color--bad {
+      --p-bar: var(--p-seal-red);
+    }
+  }
+
+  .Input,
+  .TextArea {
+    @include sunken;
+    border: 1px solid var(--pm-edge);
+    border-radius: 2px;
+    background: var(--pm-sheet);
+    color: var(--p-ink);
+
+    &:focus-within {
+      border-color: var(--pm-link);
+    }
+  }
 }

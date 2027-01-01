@@ -401,6 +401,7 @@ const OrbitTargetButton = memo((props: OrbitTargetButtonProps) => {
         backgroundColor: appliedColor,
         color: textColor,
         border: `1px solid ${appliedColor}`,
+        outline: selected ? '2px solid var(--pm-link)' : undefined,
       }
     : undefined;
 
@@ -414,7 +415,7 @@ const OrbitTargetButton = memo((props: OrbitTargetButtonProps) => {
         tooltip={item.tooltip}
         tooltipPosition="bottom-start"
       >
-        <Stack>
+        <Stack style={{ color: textColor }}>
           <Stack.Item>
             {item.displayName}
             {showRole &&
@@ -508,6 +509,7 @@ export const Orbit = () => {
 
   return (
     <Window
+      theme="parchment"
       title={isObserveMode ? 'Observe' : 'Orbit'}
       width={460}
       height={560}

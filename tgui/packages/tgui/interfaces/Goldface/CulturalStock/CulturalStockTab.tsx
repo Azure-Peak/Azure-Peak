@@ -15,7 +15,6 @@ import {
   pageStyle,
   SEAL_GREEN,
   SEAL_RED,
-  titleStyle,
 } from '../../common/parchment';
 import { KinshipBanner } from '../KinshipBanner';
 import type {
@@ -416,7 +415,6 @@ export const CulturalStockTab = (props: Props) => {
   if (!stock.length) {
     return (
       <div style={pageStyle}>
-        <div style={titleStyle}>Cultural Stock</div>
         {banners}
         <div
           style={{
@@ -452,7 +450,6 @@ export const CulturalStockTab = (props: Props) => {
 
   return (
     <div style={pageStyle}>
-      <div style={titleStyle}>Cultural Stock</div>
       {banners}
       <div style={{ ...cardStyle, textAlign: 'center', color: INK_SOFT }}>
         Goods of distinction unloaded by docked vessels. They leave when their

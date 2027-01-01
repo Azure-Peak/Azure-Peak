@@ -88,7 +88,12 @@ export const QuestDebugPanel = () => {
   );
 
   return (
-    <Window width={980} height={680}>
+    <Window
+      title="Quest Debug Panel"
+      theme="parchment"
+      width={980}
+      height={680}
+    >
       <Window.Content scrollable>
         <Section
           title="Debug mode"
@@ -107,9 +112,9 @@ export const QuestDebugPanel = () => {
               Fellowship size and self issue checks are off.
             </NoticeBox>
           ) : (
-            <Box color="label">
+            <NoticeBox info>
               Remove the fellowship size and self issue checks.
-            </Box>
+            </NoticeBox>
           )}
           <Stack align="center" mt={1}>
             <Stack.Item>
@@ -164,16 +169,15 @@ export const QuestDebugPanel = () => {
                 disabled={isTowner}
               />
             </Stack.Item>
-            {isTowner && (
-              <Stack.Item>
-                <Dropdown
-                  width="8em"
-                  selected={issueTier}
-                  options={towner_tiers}
-                  onSelected={(value) => setIssueTier(value)}
-                />
-              </Stack.Item>
-            )}
+            <Stack.Item>
+              <Dropdown
+                width="8em"
+                selected={issueTier}
+                options={towner_tiers}
+                onSelected={(value) => setIssueTier(value)}
+                disabled={!isTowner}
+              />
+            </Stack.Item>
             <Stack.Item>
               <Button
                 icon="hand-holding"
@@ -215,6 +219,7 @@ export const QuestDebugPanel = () => {
         </Section>
 
         <Section
+          fitted
           title={`Contracts (${shown.length})`}
           buttons={
             <Dropdown
@@ -233,7 +238,9 @@ export const QuestDebugPanel = () => {
           }
         >
           {shown.length === 0 ? (
-            <Box color="label">No contracts match this filter.</Box>
+            <Box color="label" p={1}>
+              No contracts match this filter.
+            </Box>
           ) : (
             <Table>
               <Table.Row header>
@@ -246,7 +253,7 @@ export const QuestDebugPanel = () => {
                 <Table.Cell collapsing>Actions</Table.Cell>
               </Table.Row>
               {shown.map((q) => (
-                <Table.Row key={q.ref} className="candystripe">
+                <Table.Row key={q.ref}>
                   <Table.Cell>
                     <Box bold>{q.type}</Box>
                     <Box color="label">{q.title}</Box>

@@ -10,7 +10,7 @@
 }
 
 .DiceIcon__outline {
-  fill: rgba(0, 0, 0, 0.55);
+  fill: var(--pm-sheet);
   stroke: currentColor;
   stroke-width: 4;
   stroke-linejoin: round;
@@ -27,7 +27,7 @@
 
 .DiceIcon__label {
   fill: currentColor;
-  stroke: #000;
+  stroke: var(--p-bg);
   stroke-width: 4px;
   paint-order: stroke;
   stroke-linejoin: round;
@@ -48,11 +48,6 @@
   justify-content: center;
   padding: base.rem(4px) 0;
   margin: 0;
-  color: #8a8a7e;
-
-  &--selected {
-    color: #f9b362;
-  }
 }
 
 .DiceBuilder__Row {
@@ -63,7 +58,7 @@
 
 .DiceBuilder__Label {
   flex: 0 0 base.rem(70px);
-  color: #bbbbad;
+  color: var(--color-label);
 }
 
 .DiceBuilder__Control {
@@ -91,20 +86,7 @@
 
 .DiceBuilder__Heading {
   margin: base.rem(10px) 0 base.rem(4px);
-  color: #bbbbad;
-}
-
-.DiceBuilder__Title {
-  .TitleBar__buttons {
-    order: -1;
-    width: base.rem(45px);
-    margin: 0;
-    text-align: center;
-  }
-
-  .TitleBar__title {
-    text-align: center;
-  }
+  color: var(--color-label);
 }
 
 .DiceBuilder__Stats {
@@ -140,14 +122,6 @@
   }
 }
 
-.DiceBuilder__Stats .Button.DiceBuilder__Stat {
-  &,
-  &:hover,
-  &.Button--selected {
-    border-color: transparent;
-  }
-}
-
 $stat-gods: (
   ravox: #7a1e30,
   dendor: #43622e,
@@ -159,23 +133,30 @@ $stat-gods: (
   baotha: #bb48a9,
 );
 
+.DiceBuilder__Stats .Button.DiceBuilder__Stat[class*='DiceBuilder__God--'] {
+  position: relative;
+  color: var(--god-ink) !important;
+  font-weight: bold;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    border-right: 1px solid var(--pm-edge);
+    background: var(--god);
+  }
+}
+
 @each $god, $colour in $stat-gods {
-  .Button.DiceBuilder__Stat.DiceBuilder__God--#{$god} {
-    background-color: $colour;
-    color: #000;
-    font-weight: bold;
-    opacity: 0.35;
-
-    &:hover {
-      background-color: $colour;
-      opacity: 0.6;
-    }
-
-    &.Button--selected {
-      background-color: $colour;
-      color: #000 !important;
-      opacity: 1;
-    }
+  .DiceBuilder__God--#{$god} {
+    --god: #{$colour};
+    --god-ink: oklch(
+      from #{$colour}
+        clamp(var(--p-tint-min), l, var(--p-tint-max))
+        min(c, var(--p-tint-chroma, 0.15))
+        h
+    );
   }
 }
 
@@ -184,7 +165,8 @@ $stat-gods: (
   align-items: center;
   justify-content: center;
   gap: base.rem(10px);
-  padding: base.rem(6px) 0;
+  width: 100%;
+  padding: base.rem(6px) base.rem(12px);
   font-size: base.rem(15px);
   font-weight: bold;
   text-align: center;
@@ -238,7 +220,7 @@ $stat-gods: (
 .DiceBuilder__HelpTitle {
   margin-top: base.rem(6px);
   font-weight: bold;
-  color: #f9b362;
+  color: var(--p-title);
 }
 
 .DiceBuilder__PreviewSlot {

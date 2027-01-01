@@ -15,6 +15,7 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   stickyLeftCellStyle,
+  tintedInk,
 } from '../../common/parchment';
 import type {
   MarketCategory,
@@ -106,13 +107,13 @@ const ledgerNameStyle: React.CSSProperties = {
 const fillColor = (fill: number, refused: boolean): string => {
   if (refused) return SEAL_RED;
   if (fill >= FILL_RED) return SEAL_RED;
-  if (fill >= FILL_YELLOW) return '#b8851c';
+  if (fill >= FILL_YELLOW) return SEAL_AMBER;
   return SEAL_GREEN;
 };
 
 const demandColor = (mult: number): string => {
   if (mult >= 1.35) return SEAL_RED;
-  if (mult >= 1.15) return '#b8501c';
+  if (mult >= 1.15) return tintedInk('#b8501c');
   if (mult > DEMAND_WARM) return SEAL_AMBER;
   if (mult < 1) return SEAL_BLUE;
   return INK_FAINT;

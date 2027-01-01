@@ -294,21 +294,6 @@ GLOBAL_LIST_EMPTY(chosen_names)
 		return FALSE
 	return TRUE
 
-/datum/preferences/proc/process_link(mob/user, list/href_list)
-	if(href_list["preference"] == "keybindings_set")
-		KeybindingSet(
-			user,
-			href_list["keybinding"],
-			text2num(href_list["clear_key"]),
-			href_list["old_key"],
-			href_list["key"],
-			text2num(href_list["alt"]),
-			text2num(href_list["ctrl"]),
-			text2num(href_list["shift"]),
-			text2num(href_list["numpad"])
-		)
-		return TRUE
-
 /// Does the actual reset
 /datum/preferences/proc/force_reset_keybindings_direct()
 	var/list/oldkeys = key_bindings

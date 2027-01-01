@@ -944,18 +944,41 @@
 	. += "<a href='?src=[REF(src)];directory=1'>Directory:</a> [mailtag]"
 
 /obj/structure/roguemachine/mail/proc/view_directory(mob/user)
-	var/dat
+	GLOB.hermes_directory.ui_interact(user)
+
+GLOBAL_DATUM_INIT(hermes_directory, /datum/machine_directory/hermes, new)
+
+/datum/machine_directory
+	var/title
+
+/datum/machine_directory/proc/get_entries()
+	return list()
+
+/datum/machine_directory/ui_state(mob/user)
+	return GLOB.always_state
+
+/datum/machine_directory/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "MachineDirectory", title)
+		ui.set_autoupdate(FALSE)
+		ui.open()
+
+/datum/machine_directory/ui_data(mob/user)
+	return list("entries" = get_entries())
+
+/datum/machine_directory/hermes
+	title = "Hermes Directory"
+
+/datum/machine_directory/hermes/get_entries()
+	. = list()
 	for(var/obj/structure/roguemachine/mail/X in SSroguemachine.hermailers)
 		if(X.obfuscated)
 			continue
-		if(X.mailtag)
-			dat += "#[X.ournum] [X.mailtag]<br>"
-		else
-			dat += "#[X.ournum] [capitalize(get_area_name(X))]<br>"
-
-	var/datum/browser/popup = new(user, "hermes_directory", "<center>HERMES DIRECTORY</center>", 387, 420)
-	popup.set_content(dat)
-	popup.open(FALSE)
+		. += list(list(
+			"number" = X.ournum,
+			"name" = X.mailtag || capitalize(get_area_name(X, TRUE)),
+		))
 
 /obj/item/roguemachine/mastermail
 	name = "MASTER OF MAILS"

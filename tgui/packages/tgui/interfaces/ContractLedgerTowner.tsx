@@ -1,9 +1,16 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 import { Button } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { formatMammon } from './common/format';
+import { SEAL_AMBER } from './common/parchment';
+import {
+  buttonRowStyle,
+  SealButton,
+  softStyle,
+  Stacked,
+} from './ContractLedger/shared';
 
 type Tier = 'medium' | 'hard' | 'perilous';
 type Funder = 'personal' | 'crown' | 'company';
@@ -65,27 +72,29 @@ type TownerData = {
   towner_max_postings: number;
 };
 
-const toggleStyle = (selected: boolean): React.CSSProperties =>
-  selected
-    ? {
-        backgroundColor: 'hsl(28, 40%, 22%)',
-        color: 'hsl(46, 55%, 92%)',
-        border: '2px solid hsl(28, 40%, 12%)',
-        fontWeight: 'bold',
-      }
-    : {
-        backgroundColor: 'hsl(34, 28%, 70%)',
-        color: 'hsl(28, 40%, 18%)',
-        border: '2px solid hsl(28, 40%, 22%)',
-      };
+const sectionGridStyle: CSSProperties = {
+  display: 'grid',
+  gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+  gap: '10px',
+};
+
+const cardStyle: CSSProperties = {
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '8px',
+  marginBottom: 0,
+};
+
+const PostingHeader = (props: { posting: Posting }) => (
+  <div className="Parchment__Header" style={{ marginBottom: 0 }}>
+    {props.posting.label}
+  </div>
+);
 
 const RulesBlock = (props: { rules?: string[] }) => {
   if (!props.rules || props.rules.length === 0) return null;
   return (
-    <div
-      className="ContractLedger__CardObjective"
-      style={{ marginTop: 4, fontSize: '0.85em', opacity: 0.8 }}
-    >
+    <div style={softStyle}>
       {props.rules.map((r, i) => (
         <div key={i}>- {r}</div>
       ))}
@@ -93,23 +102,20 @@ const RulesBlock = (props: { rules?: string[] }) => {
   );
 };
 
-const SummaryBlock = (props: { bearer?: string; poster?: string }) => {
-  if (!props.bearer && !props.poster) return null;
+const SummaryLine = (props: {
+  label: string;
+  items: (string | undefined)[];
+  active?: string;
+}) => {
+  const items = props.items.filter((item): item is string => !!item);
+  if (!items.length) return null;
   return (
-    <div
-      className="ContractLedger__CardObjective"
-      style={{ marginTop: 6, fontSize: '0.9em', opacity: 0.85 }}
-    >
-      {props.bearer && (
-        <div>
-          <b>To holder:</b> {props.bearer}.
-        </div>
-      )}
-      {props.poster && (
-        <div>
-          <b>To poster:</b> {props.poster}.
-        </div>
-      )}
+    <div>
+      <b>{props.label}</b>
+      <Stacked
+        items={items.map((item) => `${item}.`)}
+        active={`${props.active}.`}
+      />
     </div>
   );
 };
@@ -151,68 +157,59 @@ const ActivePostingCard = (props: {
     : crown
       ? props.purseBalance
       : company
-      ? props.companyBalance
-      : props.balance;
+        ? props.companyBalance
+        : props.balance;
   const canAfford = purse >= cost;
+  const crownNote = (source: string) =>
+    `Crown contract: paid from ${source} at ${props.crownCostMult}x the price.`;
   return (
-    <div className="ContractLedger__Card" style={{ width: 300 }}>
-      <div className="ContractLedger__CardTitle">{props.posting.label}</div>
-      <div className="ContractLedger__CardObjective">{props.posting.blurb}</div>
+    <div className="Parchment__Sheet Parchment__Card" style={cardStyle}>
+      <PostingHeader posting={props.posting} />
+      <div>{props.posting.blurb}</div>
       {crown && (
-        <div
-          className="ContractLedger__CardObjective"
-          style={{ marginTop: 4, fontSize: '0.85em', fontWeight: 'bold' }}
-        >
-          Crown contract: paid from {crownSource} at {props.crownCostMult}x the
-          price.
-        </div>
+        <b>
+          <Stacked
+            items={(props.canPledge
+              ? ['the Treasury', 'the Burgher Pledge']
+              : ['the Treasury']
+            ).map(crownNote)}
+            active={crownNote(crownSource)}
+          />
+        </b>
       )}
       {crown && props.canPledge && (
-        <div
-          className="ContractLedger__CardRow"
-          style={{ marginTop: 6, justifyContent: 'flex-start' }}
-        >
+        <div style={buttonRowStyle}>
           <Button
+            m={0}
             selected={funding === 'treasury'}
             onClick={() => setFunding('treasury')}
-            style={toggleStyle(funding === 'treasury')}
           >
             Treasury ({formatMammon(props.purseBalance)}m)
           </Button>
           <Button
+            m={0}
             selected={funding === 'pledge'}
             onClick={() => setFunding('pledge')}
-            style={toggleStyle(funding === 'pledge')}
           >
             Burgher Pledge ({formatMammon(props.pledgeBalance)}m)
           </Button>
         </div>
       )}
       {company && (
-        <div
-          className="ContractLedger__CardObjective"
-          style={{ marginTop: 4, fontSize: '0.85em', fontWeight: 'bold' }}
-        >
+        <b>
           Company contract: paid from the ATC's treasury at{' '}
           {props.companyCostMult}x the price.
-        </div>
+        </b>
       )}
       <RulesBlock rules={props.posting.rules} />
       {varieties.length > 1 && (
-        <div
-          className="ContractLedger__CardRow"
-          style={{
-            marginTop: 8,
-            flexWrap: 'wrap',
-            justifyContent: 'flex-start',
-          }}
-        >
+        <div style={buttonRowStyle}>
           {varieties.map((v) => (
             <Button
               key={v.key}
+              m={0}
               selected={selectedVariety?.key === v.key}
               onClick={() => setVarietyKey(v.key)}
-              style={toggleStyle(selectedVariety?.key === v.key)}
               tooltip={v.blurb}
             >
               {v.label}
@@ -220,54 +217,50 @@ const ActivePostingCard = (props: {
           ))}
         </div>
       )}
-      <SummaryBlock
-        bearer={summary?.bearer_summary}
-        poster={selectedVariety?.poster_summaries?.[tier]}
+      <SummaryLine
+        label="To holder:"
+        items={TIER_ORDER.map((t) => props.posting.tiers[t]?.bearer_summary)}
+        active={summary?.bearer_summary}
       />
-      <div
-        className="ContractLedger__CardRow"
-        style={{
-          marginTop: 8,
-          justifyContent: 'flex-start',
-          flexWrap: 'wrap',
-        }}
-      >
+      <SummaryLine
+        label="To poster:"
+        items={varieties.flatMap((v) =>
+          TIER_ORDER.map((t) => v.poster_summaries?.[t]),
+        )}
+        active={selectedVariety?.poster_summaries?.[tier]}
+      />
+      <div style={{ ...buttonRowStyle, marginTop: 'auto' }}>
         {TIER_ORDER.map((t) => (
           <Button
             key={t}
+            m={0}
             selected={tier === t}
             onClick={() => setTier(t)}
-            style={toggleStyle(tier === t)}
           >
             {TIER_LABELS[t]} ({props.posting.tiers[t]?.cost}m)
           </Button>
         ))}
       </div>
-      <div
-        className="ContractLedger__CardRow"
-        style={{ marginTop: 6, justifyContent: 'flex-start' }}
-      >
+      <div style={buttonRowStyle}>
         <Button
+          m={0}
           selected={delivery === 'hand'}
           onClick={() => setDelivery('hand')}
-          style={toggleStyle(delivery === 'hand')}
           tooltip="Take the scroll in hand and give it to someone yourself."
         >
           Scroll in hand
         </Button>
         <Button
+          m={0}
           selected={delivery === 'board'}
           onClick={() => setDelivery('board')}
-          style={toggleStyle(delivery === 'board')}
           tooltip="Pin it to the Ledger."
         >
           Post to the Ledger
         </Button>
       </div>
-      <div className="ContractLedger__CardFooter">
-        <button
-          type="button"
-          className="ContractLedger__SignButton"
+      <div style={{ display: 'flex' }}>
+        <SealButton
           disabled={!canAfford || props.atCap}
           title={
             props.atCap
@@ -285,7 +278,7 @@ const ActivePostingCard = (props: {
           }
         >
           {delivery === 'hand' ? 'Draw up' : 'Post'} ({cost}m)
-        </button>
+        </SealButton>
       </div>
     </div>
   );
@@ -298,28 +291,20 @@ const ViewOnlyPostingCard = (props: { posting: Posting }) => {
       : 'unknown';
   const varieties = props.posting.varieties || [];
   return (
-    <div className="ContractLedger__Card" style={{ width: 300, opacity: 0.65 }}>
-      <div className="ContractLedger__CardTitle">{props.posting.label}</div>
-      <div className="ContractLedger__CardObjective">{props.posting.blurb}</div>
+    <div className="Parchment__Sheet Parchment__Card" style={cardStyle}>
+      <PostingHeader posting={props.posting} />
+      <div>{props.posting.blurb}</div>
       <RulesBlock rules={props.posting.rules} />
       {TIER_ORDER.map((t) => (
         <div key={t}>
-          <div
-            className="ContractLedger__CardObjective"
-            style={{ marginTop: 6, fontSize: '0.9em', opacity: 0.85 }}
-          >
-            <b>
-              {TIER_LABELS[t]} ({props.posting.tiers[t]?.cost}m):
-            </b>{' '}
-            {props.posting.tiers[t]?.bearer_summary}.
-          </div>
+          <b>
+            {TIER_LABELS[t]} ({props.posting.tiers[t]?.cost}m):
+          </b>{' '}
+          {props.posting.tiers[t]?.bearer_summary}.
         </div>
       ))}
       {varieties.length > 0 && (
-        <div
-          className="ContractLedger__CardObjective"
-          style={{ marginTop: 6, fontSize: '0.85em', opacity: 0.8 }}
-        >
+        <div>
           <b>Veins:</b>
           {varieties.map((v) => (
             <div key={v.key}>
@@ -328,9 +313,8 @@ const ViewOnlyPostingCard = (props: { posting: Posting }) => {
           ))}
         </div>
       )}
-      <div className="ContractLedger__CardRow" style={{ marginTop: 8 }}>
-        <span className="ContractLedger__CardLabel">Posted by:</span>
-        <span className="ContractLedger__CardValue">{jobs}</span>
+      <div style={{ marginTop: 'auto' }}>
+        <span style={{ color: SEAL_AMBER }}>Posted by:</span> {jobs}
       </div>
     </div>
   );
@@ -363,49 +347,47 @@ export const TownerPostingPanel = () => {
   const anyCrown = yourPostings.some((p) => p.funder === 'crown');
   const anyCompany = yourPostings.some((p) => p.funder === 'company');
 
-  const sectionStyle: React.CSSProperties = {
-    marginTop: 12,
-    marginBottom: 6,
-    fontWeight: 'bold',
-    opacity: 0.85,
-  };
-  const blurbStyle: React.CSSProperties = {
-    marginBottom: 8,
-    opacity: 0.85,
-  };
-
   return (
-    <div style={{ padding: 12 }}>
+    <>
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          marginBottom: 6,
-        }}
+        className="Parchment__Sheet Parchment__Card"
+        style={{ marginBottom: 0 }}
       >
-        <span style={{ fontSize: '1.1em', fontWeight: 'bold' }}>
-          Towner Postings
-        </span>
-        <span>
-          Postings: {data.towner_active_postings} / {data.towner_max_postings} |
-          Balance: {formatMammon(data.balance)}m
-          {anyCrown && <> | Treasury: {formatMammon(data.towner_purse_balance)}m</>}
-          {anyCrown && !!data.towner_can_pledge && (
-            <> | Pledge: {formatMammon(data.towner_pledge_balance)}m</>
+        <div
+          className="Parchment__Header"
+          style={{ display: 'flex', gap: '20px' }}
+        >
+          <span style={{ marginRight: 'auto' }}>Towner Postings</span>
+          <span>
+            Postings: {data.towner_active_postings} / {data.towner_max_postings}
+          </span>
+          <span>Balance: {formatMammon(data.balance)}m</span>
+          {anyCrown && (
+            <span>Treasury: {formatMammon(data.towner_purse_balance)}m</span>
           )}
-          {anyCompany && <> | ATC: {formatMammon(data.towner_company_balance)}m</>}
-        </span>
-      </div>
-      <div style={blurbStyle}>
-        Post a contract paid with your own mammons for goods useful to you. The taker must bring it to you or send it through a HERMES. Only you can open the package.
+          {anyCrown && !!data.towner_can_pledge && (
+            <span>Pledge: {formatMammon(data.towner_pledge_balance)}m</span>
+          )}
+          {anyCompany && (
+            <span>ATC: {formatMammon(data.towner_company_balance)}m</span>
+          )}
+        </div>
+        <div>
+          Post a contract paid with your own mammons for goods useful to you.
+          The taker must bring it to you or send it through a HERMES. Only you
+          can open the package.
+        </div>
+        {yourPostings.length > 0 && (
+          <TownerRegionBar region={region} onPick={setRegion} />
+        )}
       </div>
 
       {yourPostings.length > 0 && (
         <>
-          <div style={sectionStyle}>AVAILABLE TO YOU</div>
-          <TownerRegionBar region={region} onPick={setRegion} />
-          <div className="ContractLedger__Grid">
+          <div className="Parchment__Header Parchment__Header--bar">
+            Available to You
+          </div>
+          <div style={sectionGridStyle}>
             {yourPostings.map((p) => (
               <ActivePostingCard
                 key={p.type}
@@ -427,16 +409,17 @@ export const TownerPostingPanel = () => {
 
       {otherPostings.length > 0 && (
         <>
-          <div style={sectionStyle}>OTHER POSTINGS</div>
-          <div className="ContractLedger__Grid">
+          <div className="Parchment__Header Parchment__Header--bar">
+            Other Postings
+          </div>
+          <div style={sectionGridStyle}>
             {otherPostings.map((p) => (
               <ViewOnlyPostingCard key={p.type} posting={p} />
             ))}
           </div>
         </>
       )}
-
-    </div>
+    </>
   );
 };
 
@@ -450,38 +433,31 @@ const TownerRegionBar = (props: {
   return (
     <div
       style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        gap: 4,
-        marginBottom: 8,
+        ...buttonRowStyle,
+        margin: '8px -12px -10px',
+        padding: '6px 12px',
+        background: 'var(--pm-sheet-stripe)',
       }}
     >
-      <b>Region:</b>
-      <Button
-        selected={!selectedRegion}
-        onClick={() => props.onPick('')}
-        style={toggleStyle(!selectedRegion)}
-      >
+      <span style={{ color: SEAL_AMBER, marginRight: '8px' }}>Region:</span>
+      <Button m={0} selected={!selectedRegion} onClick={() => props.onPick('')}>
         Any
       </Button>
       {regions.map((r) => (
         <Button
           key={r.name}
+          m={0}
           selected={selectedRegion?.name === r.name}
           onClick={() => props.onPick(r.name)}
-          style={toggleStyle(selectedRegion?.name === r.name)}
           tooltip={`${signedPct(r.foes_pct)} foes, ${signedPct(r.haul_pct)} goods.`}
         >
           {r.name}
         </Button>
       ))}
-      {selectedRegion && (
-        <span style={{ opacity: 0.8 }}>
-          {signedPct(selectedRegion.foes_pct)} foes,{' '}
-          {signedPct(selectedRegion.haul_pct)} goods.
-        </span>
-      )}
+      <span style={{ ...softStyle, flex: '0 0 150px', marginLeft: '8px' }}>
+        {!!selectedRegion &&
+          `${signedPct(selectedRegion.foes_pct)} foes, ${signedPct(selectedRegion.haul_pct)} goods.`}
+      </span>
     </div>
   );
 };

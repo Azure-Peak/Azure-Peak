@@ -26,6 +26,11 @@ export const TITLE_FONT = 'var(--p-title-font)';
 export const tintedInk = (color: string) =>
   `oklch(from ${color} clamp(var(--p-tint-min), l, var(--p-tint-max)) min(c, var(--p-tint-chroma, 0.15)) h)`;
 
+export const PETITION_PURPLE = tintedInk('#a872c4');
+
+export const machineTitle = (name: string) =>
+  name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+
 export const SERIF = 'var(--p-font-family, "Lora", Georgia, serif)';
 
 export const pageStyle: CSSProperties = {
@@ -156,9 +161,9 @@ export const tocLinkStyle = (active: boolean): CSSProperties => ({
   boxShadow: active ? 'var(--p-toc-pressed-shadow, none)' : undefined,
   border: 'none',
   borderBottom: `var(--p-toc-line, 1px dashed ${INK_FAINT})`,
-  padding: '4px 8px',
+  padding: '4px 12px',
   fontFamily: SERIF,
-  fontSize: FONT_TITLE,
+  fontSize: FONT_BODY,
   color: active ? INK : INK_SOFT,
   fontWeight: active ? 'var(--p-active-weight, bold)' : 'normal',
   cursor: 'pointer',
@@ -438,8 +443,6 @@ export const RateSeals = (props: { seals: RateSeal[] }) => {
             style={{
               fontSize: FONT_SMALL,
               color: INK_SOFT,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
             }}
           >
             {seal.label}

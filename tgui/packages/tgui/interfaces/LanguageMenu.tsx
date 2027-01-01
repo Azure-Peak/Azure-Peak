@@ -29,7 +29,7 @@ export const LanguageMenu = () => {
   const { admin_mode } = data;
 
   return (
-    <Window width={600}>
+    <Window theme="parchment" width={600}>
       <Window.Content>
         <Stack fill vertical>
           <Stack.Item grow>
@@ -52,7 +52,7 @@ export const KnownLanguages = () => {
   const { languages, admin_mode } = data;
 
   return (
-    <Section title="Known Languages" fill scrollable>
+    <Section title="Known Languages" fill fitted scrollable>
       <Table>
         <Table.Row header>
           <Table.Cell header>Name</Table.Cell>
@@ -93,7 +93,7 @@ export const KnownLanguageRow = (props: { lang: KnownLanguage }) => {
         />
       </Table.Cell>
       {admin_mode ? (
-        <Table.Cell textAlign="Right">
+        <Table.Cell textAlign="right">
           <Button
             onClick={() => act('remove_language', { language_name: lang.name })}
           >
@@ -119,6 +119,7 @@ export const AdminMenu = () => {
         </Button>
       }
       fill
+      fitted
       scrollable
     >
       <Table>

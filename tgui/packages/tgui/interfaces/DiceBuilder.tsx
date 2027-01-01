@@ -215,7 +215,7 @@ export function DiceBuilder() {
       width={440}
       height={allowDifficulty ? 640 : 610}
       title={title}
-      titleClassName="DiceBuilder__Title"
+      theme="parchment"
       buttons={
         <Button
           icon="question-circle"
@@ -350,7 +350,7 @@ export function DiceBuilder() {
             </Section>
           </Stack.Item>
           <Stack.Item grow className="DiceBuilder__PreviewSlot">
-            <Box className="DiceBuilder__Preview">
+            <Box className="DiceBuilder__Preview Parchment__Sheet">
               <DiceIcon sides={sides} label={String(sides)} size={32} />
               <span>{preview}</span>
             </Box>

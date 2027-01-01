@@ -7,16 +7,14 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
+  PETITION_PURPLE,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
   subTabBarStyle,
   subTabStyle,
-  tintedInk,
 } from '../common/parchment';
 import type { Data, PetitionTarget } from './types';
-
-const PETITION_PURPLE = tintedInk('#a872c4');
 
 export const PetitionView = (props: { data: Data }) => {
   const { act } = useBackend<Data>();

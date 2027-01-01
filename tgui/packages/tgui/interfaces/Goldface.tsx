@@ -2,7 +2,12 @@ import { useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { inkButtonStyle, tabBarStyle, tabStyle } from './common/parchment';
+import {
+  inkButtonStyle,
+  machineTitle,
+  tabBarStyle,
+  tabStyle,
+} from './common/parchment';
 import { CulturalStockTab } from './Goldface/CulturalStock/CulturalStockTab';
 import { HarborTab } from './Goldface/Harbor/HarborTab';
 import { LedgerTab } from './Goldface/Ledger/LedgerTab';
@@ -23,7 +28,7 @@ type GoldfaceTab =
 const shellStyle = { minHeight: '100%', paddingBottom: '18px' };
 
 export const Goldface = () => {
-  const { act, data } = useBackend<VendingData>();
+  const { act, data, config } = useBackend<VendingData>();
   const [tab, setTab] = useState<GoldfaceTab>('goods');
   const isCommand = !!data.is_command_center;
   const canRead = !!data.can_read;
@@ -56,7 +61,12 @@ export const Goldface = () => {
 
   if (!isCommand) {
     return (
-      <Window width={880} height={800} theme="parchment">
+      <Window
+        title={machineTitle(config.title)}
+        width={880}
+        height={800}
+        theme="parchment"
+      >
         <Window.Content scrollable>
           <div className="Parchment__Page" style={shellStyle}>
             <div
@@ -96,7 +106,12 @@ export const Goldface = () => {
   }
 
   return (
-    <Window width={880} height={800} theme="parchment">
+    <Window
+      title={machineTitle(config.title)}
+      width={880}
+      height={800}
+      theme="parchment"
+    >
       <Window.Content scrollable>
         <div className="Parchment__Page" style={shellStyle}>
           <div style={{ position: 'relative' }}>

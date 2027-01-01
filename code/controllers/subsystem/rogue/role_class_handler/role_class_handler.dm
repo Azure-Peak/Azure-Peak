@@ -84,19 +84,20 @@ SUBSYSTEM_DEF(role_class_handler)
 	We will cache it per server session via an assc list with a ckey leading to the datum.
 */
 /datum/controller/subsystem/role_class_handler/proc/setup_class_handler(mob/living/carbon/human/H, advclass_rolls_override = null, register_id = null)
+	if(!H?.client)
+		return
 	if(!register_id)
 		if(H.job == "Towner")
 			register_id = "towner"
 	// insure they somehow aren't closing the datum they got and opening a new one w rolls
 	var/datum/class_select_handler/GOT_IT = class_select_handlers[H.client.ckey]
 	if(GOT_IT)
-		if(!GOT_IT.linked_client) // this ref will disappear if they disconnect neways probably, as its a client
-			GOT_IT.linked_client = H.client // Thus we just give it back to them
+		GOT_IT.link_to(H) // the client ref will disappear if they disconnect neways probably, as its a client. Thus we just give it back to them
 		GOT_IT.second_step() // And give them a second dose of something they already dosed on
 		return
 
 	var/datum/class_select_handler/XTRA_MEATY = new()
-	XTRA_MEATY.linked_client = H.client
+	XTRA_MEATY.link_to(H)
 
 		// Hack for Migrants
 	if(advclass_rolls_override)
@@ -104,9 +105,10 @@ SUBSYSTEM_DEF(role_class_handler)
 		//XTRA_MEATY.PQ_boost_divider = 10
 	else
 		var/datum/job/roguetown/RT_JOB = SSjob.GetJob(H.job)
-		if(LAZYLEN(RT_JOB.advclass_cat_rolls))
+		if(LAZYLEN(RT_JOB?.advclass_cat_rolls))
 			XTRA_MEATY.class_cat_alloc_attempts = RT_JOB.advclass_cat_rolls
 		else // no advclasses here sire
+			qdel(XTRA_MEATY)
 			H.queue_ducal_spawn_setup()
 			return
 

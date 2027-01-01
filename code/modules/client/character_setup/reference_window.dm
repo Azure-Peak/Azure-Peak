@@ -70,34 +70,58 @@
 		return
 	switch(action)
 		if("commends")
-			show_commends(ui.user)
+			open_record(ui.user, /datum/reference_window/player_record/commends, "had their commends viewed")
 			return TRUE
 		if("curses")
-			show_curses(ui.user)
+			open_record(ui.user, /datum/reference_window/player_record/curses, "had their curses viewed")
 			return TRUE
 
-/datum/reference_window/player_quality/proc/show_commends(mob/user)
-	log_admin_view(GLOB.directory[target_ckey] || target_ckey, "had their commends viewed")
-	var/list/lines = list("<center>[target_ckey]</center>")
-	var/list/commends = read_save_json("commends.json")
-	for(var/giver in commends)
-		lines += "[giver]: [commends[giver]]<br>"
-	var/datum/browser/noclose/popup = new(user, "commendscheck", "", 370, 220)
-	popup.set_content(lines.Join())
-	popup.open()
+/datum/reference_window/player_quality/proc/open_record(mob/user, record_type, log_text)
+	log_admin_view(GLOB.directory[target_ckey] || target_ckey, log_text)
+	user.close_reference_windows(record_type)
+	var/datum/reference_window/player_record/record = new record_type(target_ckey)
+	record.ui_interact(user)
 
-/datum/reference_window/player_quality/proc/show_curses(mob/user)
-	log_admin_view(GLOB.directory[target_ckey] || target_ckey, "had their curses viewed")
-	var/list/lines = list("<center>[target_ckey]</center>")
-	var/list/curses = read_save_json("curses.json")
-	for(var/curse in CURSE_MASTER_LIST)
-		lines += "[curse] [curses[curse] ? "ENABLED" : "DISABLED"]<br>"
-	var/datum/browser/noclose/popup = new(user, "cursecheck", "", 370, 220)
-	popup.set_content(lines.Join())
-	popup.open()
+/datum/reference_window/player_record
+	interface = "PlayerRecord"
+	var/target_ckey
 
-/datum/reference_window/player_quality/proc/read_save_json(file_name)
+/datum/reference_window/player_record/New(target_ckey)
+	. = ..()
+	src.target_ckey = ckey(target_ckey)
+
+/datum/reference_window/player_record/ui_state(mob/user)
+	return ADMIN_STATE(R_ADMIN)
+
+/datum/reference_window/player_record/ui_static_data(mob/user)
+	return list(
+		"ckey" = target_ckey,
+		"rows" = get_rows(),
+	)
+
+/datum/reference_window/player_record/proc/get_rows()
+	return list()
+
+/datum/reference_window/player_record/proc/read_save_json(file_name)
 	var/json_file = file("data/player_saves/[copytext(target_ckey, 1, 2)]/[target_ckey]/[file_name]")
 	if(!fexists(json_file))
 		return list()
 	return json_decode(file2text(json_file))
+
+/datum/reference_window/player_record/commends
+	title = "Commends"
+
+/datum/reference_window/player_record/commends/get_rows()
+	. = list()
+	var/list/commends = read_save_json("commends.json")
+	for(var/giver in commends)
+		. += list(list("name" = giver, "value" = "[commends[giver]]"))
+
+/datum/reference_window/player_record/curses
+	title = "Curses"
+
+/datum/reference_window/player_record/curses/get_rows()
+	. = list()
+	var/list/curses = read_save_json("curses.json")
+	for(var/curse in CURSE_MASTER_LIST)
+		. += list(list("name" = curse, "value" = curses[curse] ? "Enabled" : "Disabled"))

@@ -17,17 +17,13 @@
 		return
 	user.changeNext_move(CLICK_CD_INTENTCAP)
 	playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
-	var/contents = "<center>FEEDING HOLE<BR>"
 
-	contents += "----------<BR>"
-
-	contents += "Feed the hole<BR>"
-
-	contents += "</center>"
-
-	var/datum/browser/popup = new(user, "FEEDINGHOLE", "", 370, 400)
-	popup.set_content(contents)
-	popup.open()
+/obj/structure/feedinghole/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "FeedingHole", "Feeding Hole")
+		ui.set_autoupdate(FALSE)
+		ui.open()
 
 /obj/structure/feedinghole/attack_right(mob/user)
 	if(ishuman(user))

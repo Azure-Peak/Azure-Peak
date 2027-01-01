@@ -54,7 +54,7 @@ const secondsLeft = (expires_at: number, server_time: number) =>
 export const FellowshipPanel = () => {
   const { data } = useBackend<FellowshipData>();
   return (
-    <Window title="Fellowship" width={520} height={560}>
+    <Window theme="parchment" title="Fellowship" width={520} height={560}>
       <Window.Content>
         {data.in_fellowship ? <FellowshipView /> : <NoFellowshipView />}
       </Window.Content>
@@ -90,7 +90,7 @@ const NoFellowshipView = () => {
               </Button>
             </Stack.Item>
           </Stack>
-          <div style={{ marginTop: '6px', opacity: 0.8 }}>
+          <div style={{ marginTop: '6px', color: 'var(--p-ink-soft)' }}>
             Fellowship members can turn in each other&apos;s contracts at the
             Grand Contract Ledger, and leaders gain extra contract slots.
           </div>
@@ -107,7 +107,7 @@ const NoFellowshipView = () => {
                   <Table.Cell>
                     <b>{inv.fellowship_name}</b>
                     <br />
-                    <span style={{ opacity: 0.7 }}>
+                    <span style={{ color: 'var(--p-ink-soft)' }}>
                       Led by {inv.leader_name} &middot; {inv.member_count}/
                       {inv.max_members} members &middot;{' '}
                       {secondsLeft(inv.expires_at, data.server_time)}s left
@@ -152,7 +152,7 @@ const FellowshipView = () => {
                 <i>Leaderless (the founder is gone).</i>
               )}
               <br />
-              <span style={{ opacity: 0.7 }}>
+              <span style={{ color: 'var(--p-ink-soft)' }}>
                 {members.length} / {data.max_members} members
                 {!!data.total_summons &&
                   ` · ${data.total_summons} summon${data.total_summons === 1 ? '' : 's'}`}
@@ -202,7 +202,7 @@ const FellowshipView = () => {
         </Section>
       </Stack.Item>
       <Stack.Item grow>
-        <Section title="Members" fill scrollable>
+        <Section title="Members" fill fitted scrollable>
           <Table>
             {members.map((m) => (
               <Table.Row key={m.name}>
@@ -236,7 +236,6 @@ const FellowshipView = () => {
                 {!!data.debug_local && (
                   <Button
                     icon="bug"
-                    color="purple"
                     disabled={members.length >= (data.max_members || 8)}
                     onClick={() => act('debug_invite')}
                   >
@@ -261,7 +260,7 @@ const FellowshipView = () => {
                   <Table.Row key={inv.ref}>
                     <Table.Cell>
                       {inv.name}
-                      <span style={{ opacity: 0.6 }}>
+                      <span style={{ color: 'var(--p-ink-soft)' }}>
                         {' '}
                         &middot; {secondsLeft(inv.expires_at, data.server_time)}
                         s left

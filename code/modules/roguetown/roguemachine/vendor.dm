@@ -110,171 +110,162 @@
 		insert(P, user)
 	..()
 
-/obj/structure/roguemachine/vendor/Topic(href, href_list)
-	. = ..()
-	// defensive checks
-	if(!usr || !ishuman(usr))
-		return
+/obj/structure/roguemachine
+	var/list/starred_texts
 
-	// BUY
-	if(href_list["buy"])
-		// ensure caller has permission; buying usually requires machine locked
-		if(!usr.canUseTopic(src, BE_CLOSE) || !locked)
-			return
+/obj/structure/roguemachine/proc/starred_text(text)
+	LAZYINITLIST(starred_texts)
+	if(!starred_texts[text])
+		starred_texts[text] = html_decode(stars(text))
+	return starred_texts[text]
 
-		var/keyorref = href_list["buy"]
-		var/list/matches = get_group_items(keyorref)
-		if(!length(matches))
-			return
-
-		// pick one item from the group to vend
-		var/obj/item/O = matches[1]
-		var/price = held_items[O]["PRICE"] || 0
-
-		// if price > 0, charge buyer; price == 0 is free
-		if(price > 0 && ishuman(usr))
-			if(budget >= price)
-				budget -= price
-				wgain += price
-			else
-				say("NO MONEY NO HONEY!")
-				return
-
-		record_round_statistic(STATS_PEDDLER_REVENUE, held_items[O]["PRICE"])
-		// remove one instance and deliver it
-		held_items -= O
-		if(!usr.put_in_hands(O))
-			O.forceMove(get_turf(src))
-		update_icon()
-
-	// RETRIEVE (take out of vendor by owner/operator; usually only when unlocked)
-	if(href_list["retrieve"])
-		if(!usr.canUseTopic(src, BE_CLOSE) || locked)
-			return
-
-		var/keyorref = href_list["retrieve"]
-		var/list/matches = get_group_items(keyorref)
-		if(!length(matches))
-			return
-
-		var/obj/item/O = matches[1]
-		held_items -= O
-		if(!usr.put_in_hands(O))
-			O.forceMove(get_turf(src))
-		update_icon()
-
-	// CHANGE (convert budget to change for player) - keep original permission logic
-	if(href_list["change"])
-		if(!usr.canUseTopic(src, BE_CLOSE) || !locked)
-			return
-		if(ishuman(usr) && budget > 0)
-			budget = refund_pouch(budget, usr)
-
-	// WITHDRAW GAIN (owner withdraws stored profit when unlocked)
-	if(href_list["withdrawgain"])
-		if(!usr.canUseTopic(src, BE_CLOSE) || locked)
-			return
-		if(ishuman(usr) && wgain > 0)
-			budget2change(wgain, usr)
-			wgain = 0
-
-	// SET NAME (apply name to the whole group)
-	if(href_list["setname"])
-		if(!usr.canUseTopic(src, BE_CLOSE) || locked)
-			return
-
-		var/keyorref = href_list["setname"]
-		var/list/matches = get_group_items(keyorref)
-		if(!length(matches))
-			return
-
-		var/prename = held_items[matches[1]]["NAME"]
-		var/newname = sanitize(input(usr, "SET A NEW NAME FOR THIS PRODUCT", src, prename))
-		// explicit null check: input returns null on cancel; empty string allowed? we block empty.
-		if(newname != null && newname != "")
-			for(var/obj/item/I in matches)
-				held_items[I]["NAME"] = newname
-			update_icon()
-
-	// SET PRICE (apply price to the whole group)
-	if(href_list["setprice"])
-		if(!usr.canUseTopic(src, BE_CLOSE) || locked)
-			return
-
-		var/keyorref = href_list["setprice"]
-		var/list/matches = get_group_items(keyorref)
-		if(!length(matches))
-			return
-
-		var/preprice = held_items[matches[1]]["PRICE"] || 0
-		var/newprice = input(usr, "SET A NEW PRICE FOR THIS PRODUCT", src, preprice) as null|num
-		// explicit null check so 0 is accepted
-		if(newprice != null)
-			// validation: no negative prices, no decimals
-			if(newprice < 0 || findtext(num2text(newprice), "."))
-				return attack_hand(usr)
-			for(var/obj/item/I in matches)
-				held_items[I]["PRICE"] = newprice
-			update_icon()
-
-	// redraw UI with updated groups / counts
-	return attack_hand(usr)
+/obj/structure/roguemachine/vendor/proc/press_button(mob/living/user)
+	user.changeNext_move(CLICK_CD_INTENTCAP)
+	playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
 
 /obj/structure/roguemachine/vendor/attack_hand(mob/living/user)
 	. = ..()
 	if(.)
 		return
-	user.changeNext_move(CLICK_CD_INTENTCAP)
-	playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
+	press_button(user)
+
+/obj/structure/roguemachine/vendor/ui_state(mob/user)
+	return GLOB.human_adjacent_state
+
+/obj/structure/roguemachine/vendor/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "Peddler", "The Peddler, Third Iteration")
+		ui.open()
+
+/obj/structure/roguemachine/vendor/ui_data(mob/user)
+	var/list/data = list()
 	var/canread = user.can_read(src, TRUE)
-	var/contents
-
-	if(canread)
-		contents = "<center>THE PEDDLER, THIRD ITERATION<BR>"
-		if(locked)
-			contents += "<a href='?src=[REF(src)];change=1'>Stored Mammon:</a> [budget]<BR>"
-		else
-			contents += "<a href='?src=[REF(src)];withdrawgain=1'>Stored Profits:</a> [wgain]<BR>"
-	else
-		contents = "<center>[stars("THE PEDDLER, THIRD ITERATION")]<BR>"
-		if(locked)
-			contents += "<a href='?src=[REF(src)];change=1'>[stars("Stored Mammon:")]</a> [budget]<BR>"
-		else
-			contents += "<a href='?src=[REF(src)];withdrawgain=1'>[stars("Stored Profits:")]</a> [wgain]<BR>"
-
-	contents += "</center>"
+	data["can_read"] = canread ? TRUE : FALSE
+	data["locked"] = locked
+	data["money"] = locked ? budget : wgain
 
 	var/list/groups = list()
 	for(var/obj/item/I in held_items)
 		var/namer = held_items[I]["NAME"] || "thing"
 		var/key = "[I.type]_[namer]"
 		if(!groups[key])
-			groups[key] = list("REP" = I, "COUNT" = 0, "PRICE" = held_items[I]["PRICE"])
-		groups[key]["COUNT"] += 1
+			groups[key] = list(
+				"ref" = REF(I),
+				"name" = canread ? html_decode(namer) : starred_text(namer),
+				"count" = 0,
+				"price" = held_items[I]["PRICE"] || 0,
+				"icon" = "[I.icon]",
+				"icon_state" = I.icon_state,
+			)
+		groups[key]["count"] += 1
 
-	// render groups
+	var/list/wares = list()
 	for(var/key in groups)
-		var/obj/item/rep = groups[key]["REP"]
-		var/namer = held_items[rep]["NAME"]
-		var/price = groups[key]["PRICE"]
-		var/count = groups[key]["COUNT"]
+		wares += list(groups[key])
+	data["wares"] = wares
+	return data
 
-		if(locked)
-			if(canread)
-				contents += "[icon2html(rep, user)] [namer] x[count] - [price] <a href='?src=[REF(src)];buy=[REF(rep)]'>BUY</a>"
-			else
-				contents += "[icon2html(rep, user)] [stars(namer)] x[count] - [price] <a href='?src=[REF(src)];buy=[REF(rep)]'>[stars("BUY")]</a>"
+/obj/structure/roguemachine/vendor/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	var/mob/living/carbon/human/user = usr
+	if(!istype(user) || !user.canUseTopic(src, BE_CLOSE))
+		return
+
+	switch(action)
+		if("buy")
+			if(!locked)
+				return TRUE
+			var/list/matches = get_group_items(params["ref"])
+			if(!length(matches))
+				return TRUE
+
+			var/obj/item/O = matches[1]
+			var/price = held_items[O]["PRICE"] || 0
+			if(price > 0)
+				if(budget >= price)
+					budget -= price
+					wgain += price
+				else
+					say("NO MONEY NO HONEY!")
+					return TRUE
+
+			record_round_statistic(STATS_PEDDLER_REVENUE, held_items[O]["PRICE"])
+			held_items -= O
+			if(!user.put_in_hands(O))
+				O.forceMove(get_turf(src))
+			update_icon()
+
+		if("retrieve")
+			if(locked)
+				return TRUE
+			var/list/matches = get_group_items(params["ref"])
+			if(!length(matches))
+				return TRUE
+
+			var/obj/item/O = matches[1]
+			held_items -= O
+			if(!user.put_in_hands(O))
+				O.forceMove(get_turf(src))
+			update_icon()
+
+		if("change")
+			if(!locked)
+				return TRUE
+			if(budget > 0)
+				budget = refund_pouch(budget, user)
+
+		if("withdrawgain")
+			if(locked)
+				return TRUE
+			if(wgain > 0)
+				budget2change(wgain, user)
+				wgain = 0
+
+		if("setname")
+			if(locked)
+				return TRUE
+			var/list/matches = get_group_items(params["ref"])
+			if(!length(matches))
+				return TRUE
+
+			var/obj/item/first = matches[1]
+			var/prename = held_items[first]["NAME"]
+			var/group_key = "[first.type]_[prename || first.name]"
+			var/newname = tgui_input_text(user, "Set a new name for this product", name, html_decode(prename), encode = FALSE)
+			if(QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE) || locked)
+				return TRUE
+			if(newname)
+				newname = sanitize(newname)
+				for(var/obj/item/I in get_group_items(group_key))
+					held_items[I]["NAME"] = newname
+				update_icon()
+
+		if("setprice")
+			if(locked)
+				return TRUE
+			var/list/matches = get_group_items(params["ref"])
+			if(!length(matches))
+				return TRUE
+
+			var/obj/item/first = matches[1]
+			var/preprice = held_items[first]["PRICE"] || 0
+			var/group_key = "[first.type]_[held_items[first]["NAME"] || first.name]"
+			var/newprice = tgui_input_number(user, "Set a new price for this product", name, preprice, round_value = FALSE)
+			if(QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE) || locked)
+				return TRUE
+			if(isnum(newprice) && newprice >= 0 && !findtext(num2text(newprice), "."))
+				for(var/obj/item/I in get_group_items(group_key))
+					held_items[I]["PRICE"] = newprice
+				update_icon()
+
 		else
-			if(canread)
-				contents += "[icon2html(rep, user)] <a href='?src=[REF(src)];setname=[REF(rep)]'>[namer]</a> x[count] - <a href='?src=[REF(src)];setprice=[REF(rep)]'>[price]</a> <a href='?src=[REF(src)];retrieve=[REF(rep)]'>TAKE</a>"
-			else
-				contents += "[icon2html(rep, user)] <a href='?src=[REF(src)];setname=[REF(rep)]'>[stars(namer)]</a> x[count] - <a href='?src=[REF(src)];setprice=[REF(rep)]'>[price]</a> <a href='?src=[REF(src)];retrieve=[REF(rep)]'>[stars("TAKE")]</a>"
+			return
 
-		contents += "<BR>"
-
-	var/datum/browser/popup = new(user, "VENDORTHING", "", 450, 350)
-	popup.set_content(contents)
-	popup.open()
+	press_button(user)
+	return TRUE
 
 /obj/structure/roguemachine/vendor/obj_break(damage_flag)
 	..()
@@ -283,6 +274,7 @@
 		held_items -= I
 	var/turf/T = get_turf(src)
 	budget2change(budget, custom_turf = T)
+	budget = 0
 	set_light(0)
 	update_icon()
 	icon_state = "streetvendor0"

@@ -38,7 +38,6 @@ type Props = {
 const rowStyle = (active: boolean): CSSProperties => ({
   ...tocLinkStyle(active),
   lineHeight: '18px',
-  padding: '4px 12px',
 });
 
 const SidebarList = (props: {

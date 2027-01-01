@@ -21,7 +21,6 @@ import {
   subTabStyle,
   subtitleStyle,
   TITLE,
-  titleStyle,
 } from './common/parchment';
 import { DawnForecast, forecastVisible } from './common/DawnForecast';
 import { MarketBand } from './common/MarketBand';
@@ -370,12 +369,16 @@ export const Stockpile = () => {
   const rows = data.stocks;
   const noDeposit = !!data.no_deposit;
   return (
-    <Window width={780} height={720} theme="parchment">
+    <Window
+      title={data.title || 'Town Stockpile'}
+      width={780}
+      height={720}
+      theme="parchment"
+    >
       <Window.Content scrollable>
         <div
           style={{ ...pageStyle, padding: '18px 18px 28px 18px' }}
         >
-          <div style={titleStyle}>{data.title || 'Town Stockpile'}</div>
           <div style={subtitleStyle}>
             {data.subtitle ||
               'Drop goods at the machine to sell them. Put coins in to buy.'}

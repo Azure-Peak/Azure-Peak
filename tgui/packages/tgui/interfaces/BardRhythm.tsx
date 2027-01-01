@@ -1,5 +1,5 @@
 import { useBackend } from 'tgui/backend';
-import { Button, Section, Stack } from 'tgui-core/components';
+import { Button, Section } from 'tgui-core/components';
 
 type Rhythm = {
   name: string;
@@ -23,10 +23,11 @@ export const BardRhythmSection = (props: Props) => {
   return (
     <Section
       title={`Rhythms (${slots_remaining} slot${slots_remaining !== 1 ? 's' : ''} remaining)`}
+      fitted
     >
-      <Stack vertical>
+      <div className="Parchment__Pick">
         {rhythms.map((rhythm) => (
-          <Stack.Item key={rhythm.type_path}>
+          <div key={rhythm.type_path}>
             {rhythm.known ? (
               <Button
                 fluid
@@ -34,7 +35,6 @@ export const BardRhythmSection = (props: Props) => {
                   can_unlearn ? 'Click to unlearn' : unlearn_cooldown_text
                 }
                 tooltipPosition="bottom"
-                color="grey"
                 disabled={!can_unlearn}
                 onClick={() =>
                   act('unlearn_rhythm', {
@@ -59,9 +59,9 @@ export const BardRhythmSection = (props: Props) => {
                 {rhythm.name}
               </Button>
             )}
-          </Stack.Item>
+          </div>
         ))}
-      </Stack>
+      </div>
     </Section>
   );
 };

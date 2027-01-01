@@ -1,5 +1,5 @@
 import { formatPct, formatSigned, signColor } from '../common/format';
-import { SEAL_GREEN, SEAL_RED } from '../common/parchment';
+import { SEAL_AMBER, SEAL_GREEN, SEAL_RED } from '../common/parchment';
 import { SummarySegment } from '../common/SummarySegment';
 import {
   Breakdown,
@@ -137,7 +137,7 @@ const NotCollectedColumn = (props: { t: TreasurySnapshot }) => {
 const ObligationsColumn = (props: { t: TreasurySnapshot }) => {
   const { t } = props;
   const debtLabel = t.bankruptcy_count > 0 ? 'Receivership' : 'Arrears';
-  const debtColor = t.bankruptcy_count > 0 ? '#c0392b' : '#e07b39';
+  const debtColor = t.bankruptcy_count > 0 ? SEAL_RED : SEAL_AMBER;
   const debtPieces = [
     t.arrears_count > 0 ? `${t.arrears_count}x arrears` : '',
     t.bankruptcy_count > 0 ? `${t.bankruptcy_count}x bankruptcy` : '',

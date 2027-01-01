@@ -68,7 +68,7 @@ const noteStyle: React.CSSProperties = {
 };
 
 const bannerStyle: React.CSSProperties = {
-  background: 'rgba(140,60,30,0.12)',
+  background: 'var(--p-banner-bg-soft)',
   border: `1px solid ${SEAL_RED_SOFT}`,
   color: SEAL_RED_SOFT,
   padding: '6px 10px',
