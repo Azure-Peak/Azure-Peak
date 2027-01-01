@@ -144,7 +144,7 @@ export const MasterOfMails = () => {
               </div>
             </div>
           ))}
-          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--phoenix" />
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--hare-messenger" />
         </ParchmentPage>
       </Window.Content>
     </Window>

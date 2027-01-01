@@ -69,7 +69,7 @@ export const Noticeboard = () => {
           {tab === 'postings' && <PostingsTab data={data} act={act} />}
           {tab === 'avisa' && <AvisaTab data={data} act={act} />}
           {tab === 'roster' && <RosterTab data={data} act={act} />}
-          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--spearman" />
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--snail-hunt" />
         </ParchmentPage>
       </Window.Content>
     </Window>
