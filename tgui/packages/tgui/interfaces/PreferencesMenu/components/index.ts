@@ -1,3 +1,4 @@
+export { AccessoryImage } from './AccessoryImage';
 export { CollapsibleShared } from './CollapsibleShared';
 export { ColorButton, ensureColorHash } from './ColorButton';
 export { CustomImageButton } from './CustomImageButton';
@@ -10,6 +11,5 @@ export { ColorSwatch, PrefRow } from './PrefRow';
 export { QuirkDetails } from './QuirkDetails';
 export { SaveUndo } from './SaveUndo';
 export { SearchPicker } from './SearchPicker';
-export { SpriteAccessoryImageButton } from './SpriteAccessoryImageButton';
 export { TabCollapsible } from './TabCollapsible';
 export { VirtueDetails } from './VirtueDetails';

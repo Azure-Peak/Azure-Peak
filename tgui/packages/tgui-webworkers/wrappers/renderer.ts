@@ -14,6 +14,7 @@ const render = async (
   iconStates: string[],
   offsetX: number,
   imageSize: number,
+  crop?: boolean,
 ) => {
   if (id in savedBlobs) {
     return savedBlobs[id];
@@ -45,6 +46,7 @@ const render = async (
     iconStates,
     offsetX,
     imageSize,
+    crop,
   };
 
   renderWorker.postMessage(req);

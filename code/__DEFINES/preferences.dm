@@ -220,7 +220,6 @@ GLOBAL_LIST_INIT(attack_blip_pref_list, list(
 #define PREFERENCE_POPUP_ORIGIN "\"origin\""
 #define PREFERENCE_POPUP_VIRTUE "\"virtue\""
 #define PREFERENCE_POPUP_SPECIES "\"species\""
-#define PREFERENCE_POPUP_CUSTOMIZER_SELECT "\"customizer_select\""
 #define PREFERENCE_POPUP_STATPACK "\"statpack\""
 #define PREFERENCE_POPUP_TAUR_TYPE "\"taurtype\""
 #define PREFERENCE_POPUP_CLASS_PREFERENCES "\"class_preferences\""

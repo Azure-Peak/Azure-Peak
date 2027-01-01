@@ -61,9 +61,24 @@
     }
   }
 
-  &__Popup .Tab--selected {
-    @include raised;
-    color: var(--pm-nav-selected-text) !important;
+  &__Popup .Tabs--vertical {
+    padding-left: 0;
+
+    .Tab {
+      border-radius: 0;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .Tab--selected {
+      background: var(--pm-grain) var(--pm-pressed) !important;
+      box-shadow:
+        inset 4px 0 0 var(--pm-link),
+        inset 0 1px 3px var(--pm-groove-dark);
+      color: var(--pm-link-hover) !important;
+    }
   }
 
   .PreferencesMenu__Popup__Close {

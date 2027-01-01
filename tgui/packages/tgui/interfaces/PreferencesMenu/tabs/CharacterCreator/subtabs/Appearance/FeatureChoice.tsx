@@ -1,40 +1,62 @@
 import { PrefRow } from 'pm/components';
-import { usePopupId } from 'pm/popups';
-import { CustomizerSelectTask } from 'pm/popups/CustomizerSelect';
+import { useConstantPrefs } from 'pm/constant_data';
 import type { Customizer } from 'pm/tabs/CharacterCreator/data';
 import { Button } from 'tgui-core/components';
 import { useCustomizerAct } from './FeatureRows';
+import { useStyles } from './useStyles';
 
-export const FeatureChoice = (props: { customizer: Customizer }) => {
-  const { customizer } = props;
-  const [, setPopup] = usePopupId();
+type FeatureChoiceProps = {
+  customizer: Customizer;
+  onPickStyle: () => void;
+};
+
+export const FeatureChoice = (props: FeatureChoiceProps) => {
+  const { customizer, onPickStyle } = props;
 
   return (
     <>
       {customizer.customizer_choices_enabled ? (
-        <PrefRow.Pick
-          label="Type"
-          value={customizer.choices.name}
-          onClick={() =>
-            setPopup('CustomizerSelect', {
-              customizer: customizer.type,
-              task: CustomizerSelectTask.MainChoice,
-            })
-          }
-        />
+        <FeatureChoiceType customizer={customizer} />
       ) : null}
-      <FeatureChoiceAccessory customizer={customizer} />
+      <FeatureChoiceAccessory
+        customizer={customizer}
+        onPickStyle={onPickStyle}
+      />
       <FeatureChoiceSpecific customizer={customizer} />
     </>
   );
 };
 
-const FeatureChoiceAccessory = (props: { customizer: Customizer }) => {
+const FeatureChoiceType = (props: { customizer: Customizer }) => {
   const { customizer } = props;
+  const [constantData] = useConstantPrefs();
+  const customizerAct = useCustomizerAct(customizer);
+  const choices = constantData?.customizers[customizer.type]?.choices ?? [];
+
+  return (
+    <PrefRow.Dropdown
+      label="Type"
+      displayText={customizer.choices.name}
+      selected={customizer.choices.type}
+      options={choices.map((value) => ({
+        value,
+        displayText: constantData?.customizer_choices[value]?.name,
+      }))}
+      onSelected={(value) => {
+        if (value !== customizer.choices.type) {
+          customizerAct('change_choice', { value });
+        }
+      }}
+    />
+  );
+};
+
+const FeatureChoiceAccessory = (props: FeatureChoiceProps) => {
+  const { customizer, onPickStyle } = props;
   const { choices } = customizer;
   const { accessory } = choices;
   const customizerAct = useCustomizerAct(customizer);
-  const [, setPopup] = usePopupId();
+  const { step } = useStyles(customizer);
 
   if (!accessory) {
     return null;
@@ -45,11 +67,10 @@ const FeatureChoiceAccessory = (props: { customizer: Customizer }) => {
       <PrefRow.Pick
         label="Style"
         value={accessory.name}
-        onClick={() =>
-          setPopup('CustomizerSelect', {
-            customizer: customizer.type,
-            task: CustomizerSelectTask.AccessoryChoice,
-          })
+        onClick={onPickStyle}
+        onStep={step}
+        stepBlocked={
+          choices.has_custom_hair ? 'Clear your custom hair first' : undefined
         }
         extra={
           accessory.colors ? (

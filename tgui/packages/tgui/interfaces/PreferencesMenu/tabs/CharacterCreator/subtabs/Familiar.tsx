@@ -16,6 +16,13 @@ import {
 const MAX_LINK_LENGTH = 2048;
 const MAX_NAME_LENGTH = 42;
 
+const PLANE_COLORS: Record<string, string> = {
+  fae: '#81c784',
+  infernal: '#ef5350',
+  elemental: '#d4a04a',
+  void: '#ab47bc',
+};
+
 const selectedTextAtom = atom('Flavortext');
 
 export const SubtabFamiliar = () => {
@@ -38,7 +45,9 @@ export const SubtabFamiliar = () => {
       className="PreferencesMenu__Section__NoChildPadding PreferencesMenu__FlavorText"
     >
       <Box className="PreferencesMenu__FlavorText__Main">
-        <PlaneTabs familiar={familiar} />
+        <Box className="PreferencesMenu__Familiar__Planes">
+          <PlaneTabs familiar={familiar} />
+        </Box>
         <Box className="PreferencesMenu__Familiar__Cards">
           <FamiliarCard key={familiar.plane} familiar={familiar} />
           <ExamineCard key={`examine_${familiar.plane}`} familiar={familiar} />
@@ -63,6 +72,7 @@ const PlaneTabs = (props: FamiliarProps) => {
           key={id}
           variant="tab"
           selected={id === plane}
+          accent={PLANE_COLORS[id]}
           mark={named[id] ? undefined : '!'}
           title={named[id] ? undefined : 'No name set'}
           onClick={() => act('familiar_plane', { plane: id })}

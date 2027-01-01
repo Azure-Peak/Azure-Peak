@@ -128,11 +128,14 @@ export type Customizer = {
 export interface CustomizerChoice {
   template: string;
   name: string;
+  type: Path;
   accessory: Accessory | null; // null indicates no accessory
+  has_custom_hair?: BooleanLike;
 }
 
 export type Accessory = {
   name: string;
+  type: Path;
   colors: AccessoryColor[] | null; // null indicates accessory colors are not allowed
 };
 

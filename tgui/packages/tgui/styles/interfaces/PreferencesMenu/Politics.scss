@@ -138,6 +138,19 @@
       }
     }
 
+    &__Card:not(&__Card--horizontal) {
+      height: calc(100% + 6px);
+      margin: -4px 0 0 -7px;
+
+      .PreferencesMenu__Politics__List {
+        border-radius: 0;
+      }
+
+      .PreferencesMenu__Politics__Detail {
+        padding: 4px 0;
+      }
+    }
+
     &__Card--horizontal {
       grid-template-rows: auto minmax(0, 1fr);
       grid-template-columns: minmax(0, 1fr);

@@ -4,6 +4,7 @@ export type RenderRequest = {
   iconRef: string;
   iconStates: string[];
   offsetX: number;
+  crop?: boolean;
 };
 
 export type RenderResponse = {

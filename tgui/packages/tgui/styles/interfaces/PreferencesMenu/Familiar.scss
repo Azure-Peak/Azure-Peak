@@ -1,6 +1,25 @@
 @use './Mixins' as *;
 
 .PreferencesMenu__Familiar {
+  &__Planes {
+    flex: none;
+
+    .PreferencesMenu__Nav::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      border-radius: 0 0 2px 2px;
+      background: var(--pm-tab-accent);
+    }
+
+    .PreferencesMenu__Nav:not(.PreferencesMenu__Nav--selected, :hover)::after {
+      opacity: 0.6;
+    }
+  }
+
   &__Cards {
     display: grid;
     flex: none;

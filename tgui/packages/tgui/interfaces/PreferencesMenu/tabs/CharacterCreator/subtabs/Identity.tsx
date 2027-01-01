@@ -133,6 +133,7 @@ export const SubtabIdentityCardInfo = () => {
       />
       <PrefRow.Field
         label="Nickname"
+        tooltip="Your Nickname will be highlighted in chat when mentioned"
         value={nickname}
         onCommit={(value) => act('nickname', { value })}
         extra={

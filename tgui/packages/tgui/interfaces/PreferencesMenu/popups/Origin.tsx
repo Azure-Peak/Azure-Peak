@@ -74,7 +74,7 @@ const PopupOriginSelectorInner = (props: { constantData: ConstantData }) => {
   return (
     <Stack fill>
       <Stack.Item>
-        <Tabs vertical mt={0}>
+        <Tabs vertical m={0} mr={-1}>
           {available_origins.map((origin) => {
             const virt = virtues[origin];
             if (!virt) {
@@ -84,7 +84,7 @@ const PopupOriginSelectorInner = (props: { constantData: ConstantData }) => {
             return (
               <Tabs.Tab
                 key={origin}
-                ml={1}
+                pl={2}
                 selected={viewing === origin}
                 onClick={() => setViewing(origin)}
                 leftSlot={virt.name}

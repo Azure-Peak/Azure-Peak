@@ -23,8 +23,6 @@
 			data = ui_data_popup_class_preferences(user)
 		if(PREFERENCE_POPUP_COMBAT_MUSIC)
 			data = ui_data_popup_combat_music(user)
-		if(PREFERENCE_POPUP_CUSTOMIZER_SELECT)
-			data = ui_data_popup_customizer_select(user)
 		if(PREFERENCE_POPUP_MARKING_SELECT)
 			data = ui_data_popup_marking_select(user)
 		if(PREFERENCE_POPUP_ORIGIN)

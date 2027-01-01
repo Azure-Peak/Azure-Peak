@@ -65,11 +65,13 @@
 		accessory = SPRITE_ACCESSORY(entry.accessory_type)
 
 	data["name"] = name
+	data["type"] = type
 	data["template"] = tgui_template
 
 	if(accessory)
 		var/list/accessory_data = list(
 			"name" = accessory.name,
+			"type" = accessory.type,
 			"colors" = null,
 		)
 
@@ -156,6 +158,19 @@
 	entry.accessory_type = new_accessory_type
 	var/datum/sprite_accessory/accessory = SPRITE_ACCESSORY(entry.accessory_type)
 	entry.accessory_colors = accessory.get_default_colors(color_key_source_list_from_prefs(prefs))
+
+/datum/customizer_choice/proc/change_accessory_type(datum/preferences/prefs, new_accessory_type, datum/customizer_entry/entry)
+	var/datum/sprite_accessory/old_accessory = SPRITE_ACCESSORY(entry.accessory_type)
+	var/old_colors = entry.accessory_colors
+	set_accessory_type(prefs, new_accessory_type, entry)
+	var/datum/sprite_accessory/new_accessory = SPRITE_ACCESSORY(entry.accessory_type)
+	if(!allows_accessory_color_customization || !old_accessory || !old_colors || new_accessory.color_disabled)
+		return
+	if(new_accessory.color_keys != old_accessory.color_keys)
+		return
+	if(old_colors == old_accessory.get_default_colors(color_key_source_list_from_prefs(prefs)))
+		return
+	entry.accessory_colors = old_colors
 
 /datum/customizer_choice/proc/reset_accessory_colors(datum/preferences/prefs, datum/customizer_entry/entry)
 	if(!entry.accessory_type)

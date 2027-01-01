@@ -37,9 +37,14 @@ export const useSeen = () => {
   return { seen, ref: setElement };
 };
 
-export const useIncrementalLimit = (total: number, resetKey?: string) => {
-  const [limit, setLimit] = useState(CHUNK);
+export const useIncrementalLimit = (
+  total: number,
+  resetKey?: string,
+  atLeast = 0,
+) => {
+  const [grown, setLimit] = useState(CHUNK);
   const [end, setEnd] = useState<HTMLDivElement | null>(null);
+  const limit = Math.max(grown, atLeast + CHUNK);
   const more = limit < total;
 
   useEffect(() => {
@@ -53,7 +58,7 @@ export const useIncrementalLimit = (total: number, resetKey?: string) => {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
-          setLimit((current) => current + CHUNK);
+          setLimit(limit + CHUNK);
         }
       },
       { root: scrollParentOf(end), rootMargin: '0px 0px 600px 0px' },
@@ -67,9 +72,16 @@ export const useIncrementalLimit = (total: number, resetKey?: string) => {
   return { limit, sentinel };
 };
 
-export const IncrementalList = (props: { children: ReactNode[] }) => {
-  const { children } = props;
-  const { limit, sentinel } = useIncrementalLimit(children.length);
+export const IncrementalList = (props: {
+  children: ReactNode[];
+  atLeast?: number;
+}) => {
+  const { children, atLeast } = props;
+  const { limit, sentinel } = useIncrementalLimit(
+    children.length,
+    undefined,
+    atLeast,
+  );
 
   return (
     <>

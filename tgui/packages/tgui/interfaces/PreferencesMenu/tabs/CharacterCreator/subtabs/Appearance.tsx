@@ -5,29 +5,53 @@ import {
   PrefRow,
 } from 'pm/components';
 import { SubtabAppearanceDownstream } from 'pm/downstream/tabs/CharacterCreator/subtabs/Appearance';
+import type { Path } from 'pm/data';
 import { usePopupId } from 'pm/popups';
+import { useState } from 'react';
 import { useBackendStrict } from 'tgui/backend';
 import { Box, Button, Section, Stack } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 import type { AppearanceData, Customizer } from '../data';
 import { FeatureChoice } from './Appearance/FeatureChoice';
+import { StylePicker } from './Appearance/StylePicker';
 
 export const SubtabAppearance = () => {
+  const { data } = useBackendStrict<AppearanceData>();
+  const [picking, setPicking] = useState<Path | null>(null);
+  const customizer = data.customizers.find(
+    (entry) =>
+      entry.type === picking && !entry.disabled && entry.choices.accessory,
+  );
+
   return (
-    <Section
-      fill
-      scrollable
-      className="PreferencesMenu__Section__NoChildPadding"
+    <Box
+      className={classes([
+        'PreferencesMenu__AppearancePage',
+        customizer && 'PreferencesMenu__AppearancePage--picking',
+      ])}
     >
-      <Stack vertical className="PreferencesMenu__Appearance">
-        <Stack.Item>
-          <SubtabAppearanceCardBody />
-        </Stack.Item>
-        <Stack.Item>
-          <SubtabAppearanceCardFeatures />
-        </Stack.Item>
-        <SubtabAppearanceDownstream />
-      </Stack>
-    </Section>
+      <Section
+        fill
+        scrollable
+        className="PreferencesMenu__Section__NoChildPadding"
+      >
+        <Stack vertical className="PreferencesMenu__Appearance">
+          <Stack.Item>
+            <SubtabAppearanceCardBody />
+          </Stack.Item>
+          <Stack.Item>
+            <SubtabAppearanceCardFeatures onPickStyle={setPicking} />
+          </Stack.Item>
+          <SubtabAppearanceDownstream />
+        </Stack>
+      </Section>
+      {customizer ? (
+        <StylePicker
+          customizer={customizer}
+          onClose={() => setPicking(null)}
+        />
+      ) : null}
+    </Box>
   );
 };
 
@@ -173,7 +197,10 @@ const SkinToneSelection = () => {
   );
 };
 
-const SubtabAppearanceCardFeatures = () => {
+const SubtabAppearanceCardFeatures = (props: {
+  onPickStyle: (customizer: Path) => void;
+}) => {
+  const { onPickStyle } = props;
   const { data } = useBackendStrict<AppearanceData>();
   const { customizers } = data;
 
@@ -185,7 +212,10 @@ const SubtabAppearanceCardFeatures = () => {
             .filter((_, i) => i % 2 === column)
             .map((c) => (
               <Stack.Item key={c.name}>
-                <FeatureCard customizer={c} />
+                <FeatureCard
+                  customizer={c}
+                  onPickStyle={() => onPickStyle(c.type)}
+                />
               </Stack.Item>
             ))}
         </Stack>
@@ -194,8 +224,11 @@ const SubtabAppearanceCardFeatures = () => {
   );
 };
 
-const FeatureCard = (props: { customizer: Customizer }) => {
-  const { customizer } = props;
+const FeatureCard = (props: {
+  customizer: Customizer;
+  onPickStyle: () => void;
+}) => {
+  const { customizer, onPickStyle } = props;
   const { act } = useBackendStrict();
 
   return (
@@ -222,7 +255,7 @@ const FeatureCard = (props: { customizer: Customizer }) => {
           Disabled
         </Box>
       ) : (
-        <FeatureChoice customizer={customizer} />
+        <FeatureChoice customizer={customizer} onPickStyle={onPickStyle} />
       )}
     </Section>
   );

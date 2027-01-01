@@ -194,14 +194,37 @@ const Slider = (props: SliderProps) => {
 type PickProps = RowProps & {
   value: string;
   warning?: string | null;
+  onStep?: (by: number) => void;
+  stepBlocked?: string;
   onClick: () => void;
 };
 
 const PickRow = (props: PickProps) => {
-  const { value, warning, onClick, tooltip, ...row } = props;
+  const { value, warning, onStep, stepBlocked, onClick, tooltip, ...row } =
+    props;
 
   return (
-    <PrefRow {...row} tooltip={warning || tooltip}>
+    <PrefRow
+      {...row}
+      tooltip={warning || tooltip}
+      className={onStep ? 'PreferencesMenu__Row--steps' : undefined}
+    >
+      {onStep ? (
+        <>
+          <Button
+            icon="chevron-left"
+            disabled={!!stepBlocked}
+            tooltip={stepBlocked ?? 'Previous'}
+            onClick={() => onStep(-1)}
+          />
+          <Button
+            icon="chevron-right"
+            disabled={!!stepBlocked}
+            tooltip={stepBlocked ?? 'Next'}
+            onClick={() => onStep(1)}
+          />
+        </>
+      ) : null}
       <ValueButton
         className={classes([
           'PreferencesMenu__Row__Pick',

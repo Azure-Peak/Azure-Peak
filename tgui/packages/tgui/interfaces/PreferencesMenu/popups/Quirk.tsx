@@ -241,7 +241,7 @@ const QuirkTab = (props: {
   return (
     <Tabs.Tab
       key={quirk.path}
-      ml={1}
+      pl={1}
       id={`PreferencesMenuPopupVirtueSelectorTab_${quirk.path}`}
       selected={viewing === quirk.path}
       onClick={() => setViewing(quirk.path)}

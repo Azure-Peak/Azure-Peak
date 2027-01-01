@@ -261,7 +261,7 @@ const VirtueTab = (props: {
   return (
     <Tabs.Tab
       key={virtue.path}
-      ml={1}
+      pl={1}
       id={`PreferencesMenuPopupVirtueSelectorTab_${virtue.path}`}
       selected={viewing === virtue.path}
       onClick={() => setViewing(virtue.path)}

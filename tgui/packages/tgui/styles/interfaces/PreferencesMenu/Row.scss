@@ -130,6 +130,28 @@
       }
     }
 
+    &--steps .PreferencesMenu__Row__Value {
+      flex-wrap: nowrap;
+      column-gap: 4px;
+
+      .PreferencesMenu__Row__Pick {
+        flex: 0 1 auto;
+        margin-left: 4px;
+      }
+
+      .Button {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        padding: 0;
+      }
+    }
+
     &__Swatch {
       display: inline-block;
       flex: none;

@@ -11,9 +11,6 @@
 	. = ui_act_popup_combat_music(action, params, ui, state)
 	if(.)
 		return
-	. = ui_act_popup_customizer_select(action, params, ui, state)
-	if(.)
-		return
 	. = ui_act_popup_marking_select(action, params, ui, state)
 	if(.)
 		return

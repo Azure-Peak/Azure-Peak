@@ -132,6 +132,22 @@
 				entry.disabled = !entry.disabled
 			verbose_pref_log_change(user, "notice", "Feature [choice.name]", entry.disabled ? "Enabled" : "Disabled", entry.disabled ? "Disabled" : "Enabled")
 			return CHARACTER_ACT_PREVIEW_UPDATE
+		if("change_choice")
+			var/datum/customizer_choice/new_choice = CUSTOMIZER_CHOICE(text2path(params["value"]))
+			if(!new_choice || !(new_choice.type in customizer.customizer_choices))
+				return CHARACTER_ACT_DATA_UPDATE
+			verbose_pref_log_change(user, "notice", "Feature [customizer.name] choice", choice.name, new_choice.name)
+			customizer_entries -= entry
+			customizer_entries += customizer.create_customizer_entry(src, new_choice.type)
+			return CHARACTER_ACT_PREVIEW_UPDATE
+		if("change_accessory")
+			var/datum/sprite_accessory/accessory = SPRITE_ACCESSORY(text2path(params["value"]))
+			if(!accessory || !(accessory.type in choice.sprite_accessories))
+				return CHARACTER_ACT_DATA_UPDATE
+			var/datum/sprite_accessory/old = SPRITE_ACCESSORY(entry.accessory_type)
+			verbose_pref_log_change(user, "notice", "Feature [customizer.name] accessory", old?.name, accessory.name)
+			choice.change_accessory_type(src, accessory.type, entry)
+			return CHARACTER_ACT_PREVIEW_UPDATE
 		else
 			choice.handle_tgui_act(params, ui, src, entry, customizer_type)
 			return CHARACTER_ACT_PREVIEW_UPDATE
