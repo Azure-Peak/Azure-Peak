@@ -2,6 +2,7 @@ import {
   addPermanentTab,
   announceTab,
   removePermanentTab,
+  requestVerbs,
   setTab,
   syncVerbTabs,
 } from './actions';
@@ -104,7 +105,7 @@ export const handlers: Record<string, (payload: any) => void> = {
       getStat('currentTab') === DEFAULT_TAB &&
       getStat('verbTabs').length === 0
     ) {
-      Byond.command('Fix-Stat-Panel');
+      requestVerbs();
     }
   },
 

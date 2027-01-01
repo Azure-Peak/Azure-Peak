@@ -106,9 +106,6 @@ Add a new override in your modular folder that looks like this:
 			return CHARACTER_ACT_DATA_UPDATE
 		if("headshot_artist_credit")
 			var/new_artist_credit = get_submitted_text(params, MAX_NAME_LEN, encode = TRUE)
-			if(isnull(new_artist_credit))
-				to_chat(user, span_notice("This space is for the name of the artist who made this headshot; it'll be displayed underneath the headshot in the examine window."))
-				new_artist_credit = tgui_input_text(user, "Input the credit for the headshot's artist:", "Headshot", headshot_artist_credit, max_length = MAX_NAME_LEN, encode = TRUE)
 			if(new_artist_credit == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_artist_credit == "")
@@ -121,9 +118,6 @@ Add a new override in your modular folder that looks like this:
 			return CHARACTER_ACT_DATA_UPDATE
 		if("headshot_artist_link")
 			var/new_artist_link = get_submitted_text(params, MAX_MESSAGE_LEN)
-			if(isnull(new_artist_link))
-				to_chat(user, span_notice("If this is set alongside an artist credit, clicking the artist's name will open this link in a browser. It should be used for their website, donation page, or some other way to reach them."))
-				new_artist_link = tgui_input_text(user, "Input the link for the headshot's artist:", "Headshot", headshot_artist_link, max_length = MAX_MESSAGE_LEN, encode = FALSE)
 			if(new_artist_link == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_artist_link == "")

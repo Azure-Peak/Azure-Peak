@@ -7,8 +7,6 @@
 				return CHARACTER_ACT_DATA_UPDATE
 			var/list/choices = list("None") + pref_species.race_titles
 			var/choice = params["value"]
-			if(isnull(choice))
-				choice = tgui_input_list(user, "Choose a cosmetic race title:", "RACE TITLE", choices, race_title || "None")
 			if(choice == "None")
 				verbose_pref_log_change(user, "notice", "Race Title", race_title || "None", "None")
 				race_title = null
@@ -19,8 +17,6 @@
 
 		if("real_name")
 			var/new_name = get_submitted_text(params, MAX_TGUI_INPUT)
-			if(isnull(new_name))
-				new_name = tgui_input_text(user, "The name of this vessel?", "IDENTITY", real_name, encode = FALSE)
 			if(new_name)
 				new_name = reject_bad_name(new_name)
 				if(new_name)
@@ -56,8 +52,6 @@
 
 		if("nickname")
 			var/new_name = get_submitted_text(params, MAX_TGUI_INPUT)
-			if(isnull(new_name))
-				new_name = tgui_input_text(user, "Choose your character's nickname (For Highlighting):", "NICKNAME", nickname, encode = FALSE)
 			if(new_name)
 				new_name = reject_bad_name(new_name)
 				if(new_name)
@@ -69,8 +63,6 @@
 
 		if("pen_name")
 			var/new_pen_name = get_submitted_text(params, MAX_TGUI_INPUT)
-			if(isnull(new_pen_name))
-				new_pen_name = tgui_input_text(user, "Input a pen name to sign HERMES letters with. It cannot be changed once the round begins:", "Pen Name", pen_name, max_length = MAX_NAME_LEN, encode = FALSE)
 			if(isnull(new_pen_name))
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_pen_name == "")
@@ -105,8 +97,6 @@
 
 		if("pronouns")
 			var/pronouns_input = params["value"]
-			if(isnull(pronouns_input))
-				pronouns_input = tgui_input_list(user, "Choose your character's pronouns", "PRONOUNS", GLOB.pronouns_list, pronouns)
 			if(pronouns_input in GLOB.pronouns_list)
 				verbose_pref_log_change(user, "notice", "Pronouns", pronouns, pronouns_input)
 				var/datum/descriptor_choice/stature_choice = DESCRIPTOR_CHOICE(/datum/descriptor_choice/stature)
@@ -124,8 +114,6 @@
 
 		if("clothespref")
 			var/new_clothes = params["value"]
-			if(isnull(new_clothes))
-				new_clothes = clothes_pref == CLOTHES_M ? CLOTHES_F : CLOTHES_M
 			if(new_clothes == clothes_pref || !(new_clothes in list(CLOTHES_M, CLOTHES_F)))
 				return CHARACTER_ACT_DATA_UPDATE
 			verbose_pref_log_change(user, "notice", "Clothes", clothes_pref, new_clothes)
@@ -136,8 +124,6 @@
 			var/list/choices = get_extra_language_choices()
 			var/datum/language/current = extra_language
 			var/chosen_language = params["value"]
-			if(isnull(chosen_language))
-				chosen_language = tgui_input_list(user, "Choose your character's extra language:", "EXTRA LANGUAGE", choices, current::name)
 			if(chosen_language in choices)
 				verbose_pref_log_change(user, "notice", "Extra Language", current::name, chosen_language)
 				if(chosen_language == "None")
@@ -148,8 +134,6 @@
 
 		if("age")
 			var/new_age = params["value"]
-			if(isnull(new_age))
-				new_age = tgui_input_list(user, "Choose your character's age (18-[pref_species.max_age])", "YILS LIVED", pref_species.possible_ages, age)
 			if(new_age in pref_species.possible_ages)
 				verbose_pref_log_change(user, "notice", "Age", age, new_age)
 				age = new_age
@@ -164,8 +148,6 @@
 
 		if("domhand")
 			var/new_domhand = params["value"]
-			if(isnull(new_domhand))
-				new_domhand = domhand == 1 ? 2 : 1
 			if(new_domhand == domhand || !(new_domhand in list(1, 2)))
 				return CHARACTER_ACT_DATA_UPDATE
 			domhand = new_domhand
@@ -190,8 +172,6 @@
 
 		if("voicetype")
 			var/voicetype_input = params["value"]
-			if(isnull(voicetype_input))
-				voicetype_input = tgui_input_list(user, "Choose your character's voice type", "VOICE TYPE", GLOB.voice_types_list, voice_type)
 			if(voicetype_input in GLOB.voice_types_list)
 				verbose_pref_log_change(user, "notice", "Voice Type", LOWER_TEXT(voice_type), LOWER_TEXT(voicetype_input))
 				voice_type = voicetype_input
@@ -236,8 +216,6 @@
 
 		if("charflaw_averse_choice")
 			var/choice = params["value"]
-			if(isnull(choice))
-				choice = tgui_input_list(user, "Who do you loathe?", "AVERSION", GLOB.averse_factions, averse_chosen_faction)
 			if(choice in GLOB.averse_factions)
 				verbose_pref_log_change(user, "notice", "Averse Chosen Faction", averse_chosen_faction, choice)
 				averse_chosen_faction = choice
@@ -426,8 +404,6 @@
 					if(choice in relevant_virtue.picked_choices)
 						subchoices.Remove(choice)
 				var/result = params["value"]
-				if(isnull(result))
-					result = tgui_input_list(user, "What strength shall you wield?", "VIRTUES", subchoices)
 				if(result in subchoices)
 					var/old = relevant_virtue.picked_choices.Join(", ")
 					relevant_virtue.picked_choices.Add(result)
@@ -460,8 +436,6 @@
 				var/list/options = cf.extra_choices.Copy()
 				options -= picked
 				var/result = params["value"]
-				if(isnull(result))
-					result = tgui_input_list(user, "Choose an option:", "[uppertext(cf.name)]", options)
 				if(result && (result in options))
 					var/old = picked.Join(", ")
 					picked += result

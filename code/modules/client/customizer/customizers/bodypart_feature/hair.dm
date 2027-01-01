@@ -82,8 +82,6 @@
 			var/list/choice_list = hair_gradient_types()
 			var/datum/hair_gradient/current = HAIR_GRADIENT(hair_entry.natural_gradient)
 			var/chosen_input = params["value"]
-			if(isnull(chosen_input))
-				chosen_input = tgui_input_list(user, "Choose your natural gradient:", "Natural Gradient", choice_list, current.name)
 			if(!(chosen_input in choice_list))
 				return TRUE
 			prefs.verbose_pref_log_change(user, "notice", "\"[name]\" natural gradient", current.name, chosen_input)
@@ -106,8 +104,6 @@
 			var/list/choice_list = hair_gradient_types()
 			var/datum/hair_gradient/current = HAIR_GRADIENT(hair_entry.dye_gradient)
 			var/chosen_input = params["value"]
-			if(isnull(chosen_input))
-				chosen_input = tgui_input_list(user, "Choose your dye gradient:", "Dye Gradient", choice_list, current.name)
 			if(!(chosen_input in choice_list))
 				return TRUE
 			prefs.verbose_pref_log_change(user, "notice", "\"[name]\" dye gradient", current.name, chosen_input)

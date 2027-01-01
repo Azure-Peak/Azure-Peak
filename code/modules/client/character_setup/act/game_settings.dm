@@ -26,9 +26,7 @@
 			return CHARACTER_ACT_PREVIEW_UPDATE
 		if("statbrowser_theme")
 			var/new_theme = params["value"]
-			if(isnull(new_theme))
-				cycle_statbrowser_theme()
-			else if(new_theme in GLOB.statbrowser_themes)
+			if(new_theme in GLOB.statbrowser_themes)
 				statbrowser_theme = new_theme
 			user.client?.apply_statbrowser_theme()
 			return TRUE
@@ -51,11 +49,7 @@
 			windowflashing = !windowflashing
 			return TRUE
 		if("clientfps")
-			var/desiredfps
-			if(isnull(params["value"]))
-				desiredfps = tgui_input_number(user, "Choose your desired fps. (0 = synced with server tick rate (currently: [world.fps]))", "Client FPS", clientfps, 1000, 0)
-			else
-				desiredfps = text2num(params["value"])
+			var/desiredfps = text2num(params["value"])
 			if(!isnull(desiredfps))
 				desiredfps = clamp(round(desiredfps), 0, 1000)
 				clientfps = desiredfps
@@ -82,16 +76,6 @@
 			verbose_character_creator = !verbose_character_creator
 			to_chat(user, span_notice("Verbose character creator messages turned [verbose_character_creator ? "on" : "off"]."))
 			return TRUE
-
-/datum/preferences/proc/cycle_statbrowser_theme()
-	var/list/themes = GLOB.statbrowser_themes
-	var/list/keys = list()
-	for(var/k in themes)
-		keys += k
-	var/idx = keys.Find(statbrowser_theme)
-	if(!idx)
-		idx = 1
-	statbrowser_theme = keys[(idx % keys.len) + 1]
 
 /datum/preferences/proc/ui_act_game_settings_admin(action, list/params, datum/tgui/ui, datum/ui_state/state)
 	var/mob/user = ui.user

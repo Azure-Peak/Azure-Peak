@@ -10,7 +10,6 @@ import { groupVerbs } from './tabs/VerbsTab';
 type Sent = { type: string; payload?: { tab?: string } };
 
 let sent: Sent[] = [];
-let commands: string[] = [];
 
 function sentOf(type: string): (string | undefined)[] {
   return sent
@@ -22,13 +21,9 @@ beforeEach(() => {
   resetStat();
   resetHandlers();
   sent = [];
-  commands = [];
   Byond.sendMessage = ((type: string | Sent, payload?: Sent['payload']) => {
     sent.push(typeof type === 'string' ? { type, payload } : type);
   }) as typeof Byond.sendMessage;
-  Byond.command = (command: string) => {
-    commands.push(command);
-  };
 });
 
 const VERBS = {
@@ -145,7 +140,7 @@ describe('round info', () => {
 
   it('asks for verbs when none have arrived', () => {
     dispatch('update_stat', { global_data: ['Map: Test'] });
-    expect(commands).toEqual(['Fix-Stat-Panel']);
+    expect(sent.map((message) => message.type)).toEqual(['Update-Verbs']);
   });
 
   it('attaches a same_line link to the row before it', () => {
