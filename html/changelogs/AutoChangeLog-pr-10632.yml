@@ -1,0 +1,4 @@
+author: "Dunn"
+delete-after: True
+changes:
+  - bugfix: "Divine Punishments for offences like profane words last 5 minutes as intended, instead of the whole round"

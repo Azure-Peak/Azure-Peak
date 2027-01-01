@@ -12,6 +12,7 @@ import {
   getCulinaryNameFromBitflag,
   useConstantPrefs,
 } from 'pm/constant_data';
+import { VOICE_PACK_CUSTOM } from 'pm/constants';
 import {
   SubtabIdentityDownstreamPaneLeft,
   SubtabIdentityDownstreamPaneRight,
@@ -329,6 +330,7 @@ const SubtabIdentityCardVoice = () => {
   const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<IdentityData>();
   const { voice_type, voice_color, voice_pack, voice_pitch } = data;
+  const [, setPopup] = usePopupId();
 
   if (!constantData) {
     return <LoadingScreen label="Loading Voice Data..." />;
@@ -370,11 +372,19 @@ const SubtabIdentityCardVoice = () => {
         selected={voice_pack}
         onSelected={(voicepack) => act('set_voicepack', { voicepack })}
         extra={
-          <Button
-            icon="volume-up"
-            tooltip="Preview Voice"
-            onClick={() => act('voicepack_preview')}
-          />
+          <>
+            <Button
+              icon="pen"
+              tooltip="Choose where each voice line comes from"
+              disabled={voice_pack !== VOICE_PACK_CUSTOM}
+              onClick={() => setPopup('VoicepackSelect')}
+            />
+            <Button
+              icon="volume-up"
+              tooltip="Preview Voice"
+              onClick={() => act('voicepack_preview')}
+            />
+          </>
         }
       />
       <PrefRow.Slider

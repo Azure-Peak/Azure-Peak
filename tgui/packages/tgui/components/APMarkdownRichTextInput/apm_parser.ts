@@ -98,8 +98,14 @@ const apmbig: TokenizerAndRendererExtension = {
 export const parseDecorations = (s: string): Decoration[] => {
   const marked = new Marked();
   marked.use({ extensions: [apmcolor, apmsmall, apmbig] });
-  const tokens = marked.lexer(s);
-  addTokenPositions(tokens);
+  let tokens: Token[];
+  try {
+    tokens = new marked.Lexer(marked.defaults).inlineTokens(s);
+    addTokenPositions(tokens);
+  } catch (error) {
+    console.error('Failed to parse markdown decorations', error);
+    return [];
+  }
 
   const decorations: Decoration[] = [];
   const stack = [...tokens];

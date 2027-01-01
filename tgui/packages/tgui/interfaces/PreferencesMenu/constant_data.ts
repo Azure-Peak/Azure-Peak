@@ -59,6 +59,7 @@ export type ConstantData = {
   pronouns: string[];
   averse_factions: string[];
   feature_options: Record<FeatureOption, string[]>;
+  voice_lines: ConstantVoiceLine[];
   // other data
   lore_primer: TrustedHTML;
 };
@@ -196,6 +197,13 @@ export type ConstantCombatMusic = {
   desc: string;
   shortname: string;
   credits: string;
+};
+
+export type ConstantVoiceLine = {
+  key: string;
+  name: string;
+  category: string;
+  variants: string[][];
 };
 
 /** {@link ConstantData.culinary} */

@@ -1,0 +1,54 @@
+.PreferencesMenu {
+  &__VoiceLines {
+    --pm-row-label: 150px;
+    columns: 2;
+    column-gap: 8px;
+
+    > .Section {
+      margin-bottom: 8px !important;
+      break-inside: avoid;
+    }
+
+    .Section__content {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .Section__title {
+      margin-bottom: 0;
+    }
+
+    .PreferencesMenu__Row {
+      margin: 0 calc(-1 * var(--space-m));
+      padding: 0 var(--space-m);
+
+      &:nth-child(odd) {
+        background: var(--pm-stripe);
+      }
+    }
+
+    &__Fixed {
+      color: var(--color-label);
+    }
+
+    &__Option {
+      display: flex;
+      gap: 4px;
+
+      > .PreferencesMenu__Bonus__Option {
+        flex: 1;
+        min-width: 0;
+      }
+
+      > .Button {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  }
+}

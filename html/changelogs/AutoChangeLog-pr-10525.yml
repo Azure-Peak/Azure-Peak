@@ -1,0 +1,4 @@
+author: "Quinalion"
+delete-after: True
+changes:
+  - rscadd: "Added the Unquiet Mind lesser quirk, which gives your character the Psychosis trait. Abyssor followers also learn Abyssal."

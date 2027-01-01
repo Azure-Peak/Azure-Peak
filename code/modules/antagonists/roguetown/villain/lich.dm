@@ -67,6 +67,8 @@
 	for(var/datum/mind/MF in get_minds())
 		owner.become_unknown_to(MF)
 	SSmapping.retainer.liches |= owner
+	var/mob/living/carbon/human/lich_body = owner.current
+	lich_body.leave_public_rosters()
 	. = ..()
 	owner.special_role = name
 	leave_class_selection()
@@ -76,6 +78,11 @@
 	set_stats()
 	greet()
 	return ..()
+
+/datum/antagonist/lich/after_name_change()
+	. = ..()
+	var/mob/living/carbon/human/renamed_body = owner.current
+	renamed_body.leave_public_rosters()
 
 /datum/antagonist/lich/greet()
 	to_chat(owner.current, span_userdanger("An immortal king cries for new subjects. Subdue and conquer."))

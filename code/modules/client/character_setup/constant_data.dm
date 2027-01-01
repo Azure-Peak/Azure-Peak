@@ -47,6 +47,7 @@
 		"pronouns" = GLOB.pronouns_list,
 		"averse_factions" = get_averse_factions(),
 		"feature_options" = get_feature_options(),
+		"voice_lines" = build_voice_line_catalog(),
 		// Other data
 		"lore_primer" = build_lore_primer_content(),
 	)

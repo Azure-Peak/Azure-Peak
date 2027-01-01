@@ -99,6 +99,8 @@
 
 /datum/advclass/mercenary/post_equip(mob/living/carbon/human/H) // has to be here because this is done AFTER subclass selection
 	. = ..()
+	if(H.mind?.has_antag_datum(/datum/antagonist/lich) || H.mind?.has_antag_datum(/datum/antagonist/vampire/lord))
+		return
 	add_verb(H, /mob/living/carbon/human/proc/mercenary_statusupdate)
 	if(istype(SSjob.GetJob(H.job), /datum/job/roguetown/mercenary))
 		add_verb(H, /mob/living/carbon/human/proc/mercenary_end_contract)

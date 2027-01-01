@@ -240,7 +240,7 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	outfit = /datum/outfit/job/roguetown/lord/merchant
 	category_tags = list(CTAG_LORD)
 	noble_income = 275 // Decently high but shouldn't remove any need for economic management
-	traits_applied = list(TRAIT_NOBLE, TRAIT_SEEPRICES, TRAIT_CICERONE, TRAIT_KEENEARS, TRAIT_MEDIUMARMOR, TRAIT_DNR)
+	traits_applied = list(TRAIT_NOBLE, TRAIT_SEEPRICES, TRAIT_CICERONE, TRAIT_MEDIUMARMOR, TRAIT_DNR)
 	subclass_stats = list(
 		STATKEY_LCK = 5,
 		STATKEY_INT = 5,
@@ -264,7 +264,8 @@ GLOBAL_LIST_EMPTY(lord_titles)
 	)
 
 	subclass_virtues = list(
-		/datum/virtue/utility/riding
+		/datum/virtue/utility/riding,
+		/datum/virtue/utility/keenears
 	)
 
 	subclass_stashed_items = list(
