@@ -24,6 +24,7 @@ export const Header = () => {
           <NavButton
             key={tab}
             selected={current_tab === tab}
+            sfx={current_tab === tab ? 'none' : 'page'}
             variant="tab"
             width={width}
             onClick={() => act('change_tab', { tab })}

@@ -3,6 +3,7 @@ import { classes } from 'tgui-core/react';
 
 type NavButtonProps = PropsWithChildren<{
   selected?: boolean;
+  sfx?: string;
   variant: 'tab' | 'rail' | 'link';
   width?: string;
   accent?: string;
@@ -24,6 +25,7 @@ export const NavButton = (props: NavButtonProps) => {
     selected,
     title,
     variant,
+    sfx = variant === 'link' ? undefined : 'none',
     width,
     onBlur,
     onClick,
@@ -40,6 +42,7 @@ export const NavButton = (props: NavButtonProps) => {
       ])}
       style={{ width, '--pm-tab-accent': accent } as CSSProperties}
       data-hint={title}
+      data-sfx={sfx}
       onBlur={onBlur}
       onClick={onClick}
     >

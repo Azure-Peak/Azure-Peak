@@ -24,39 +24,6 @@
     }
   }
 
-  &__FormattingHelp {
-    &__Rule {
-      display: grid;
-      grid-template-columns: 150px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 10px;
-      min-height: 26px;
-      padding: 0 8px;
-
-      &:nth-child(even) {
-        background: var(--p-stripe);
-      }
-
-      code {
-        color: var(--pm-strong);
-      }
-
-      b {
-        font-synthesis: weight;
-      }
-
-      small {
-        color: var(--color-label);
-      }
-    }
-
-    &__Note {
-      margin-top: 8px;
-      padding: 0 8px;
-      color: var(--color-label);
-    }
-  }
-
   &__TextEditor {
     display: flex;
     @include sunken;

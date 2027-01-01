@@ -67,18 +67,20 @@ export const PrefRow = (props: PropsWithChildren<RowProps>) => {
 type ValueButtonProps = PropsWithChildren<{
   className?: string;
   pressed?: boolean;
+  sfx?: string;
   hint?: string | null;
   fullText?: string;
   onClick: () => void;
 }>;
 
 const ValueButton = (props: ValueButtonProps) => {
-  const { className, pressed, hint, fullText, onClick, children } = props;
+  const { className, pressed, sfx, hint, fullText, onClick, children } = props;
 
   return (
     <button
       type="button"
       aria-pressed={pressed}
+      data-sfx={sfx}
       data-hint={hint || undefined}
       data-hint-clipped={fullText || undefined}
       className={classes(['PreferencesMenu__Row__Button', className])}
@@ -108,6 +110,7 @@ const Choice = (props: ChoiceProps) => {
             option === selected && 'PreferencesMenu__Row__Choice--selected',
           ])}
           pressed={option === selected}
+          sfx="none"
           onClick={() => {
             if (option !== selected) {
               onSelected(option);

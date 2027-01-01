@@ -59,11 +59,7 @@ export const PreferencesMenu = () => {
 
   return (
     // TODO: use 900 when display allows
-    <Window
-      className="PreferencesMenu__Window"
-      width={1100}
-      height={initialHeight}
-    >
+    <Window className="Window--own-surface" width={1100} height={initialHeight}>
       {/* used for some default changing */}
       <Window.Content className="PreferencesMenu">
         {popup}

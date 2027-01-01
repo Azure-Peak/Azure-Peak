@@ -51,21 +51,21 @@ const RULES: Rule[] = [
 
 export const FormattingHelp = () => (
   <Window
-    className="PreferencesMenu__Window"
+    className="Window--own-surface"
     title="Formatting Help"
     width={480}
     height={345}
   >
-    <Window.Content className="PreferencesMenu" scrollable>
-      <Box className="PreferencesMenu__FormattingHelp">
+    <Window.Content scrollable>
+      <Box className="FormattingHelp">
         {RULES.map(({ syntax, keys, effect }) => (
-          <Box key={syntax} className="PreferencesMenu__FormattingHelp__Rule">
+          <Box key={syntax} className="FormattingHelp__Rule">
             <code>{syntax}</code>
             <span>{effect}</span>
             <small>{keys}</small>
           </Box>
         ))}
-        <Box className="PreferencesMenu__FormattingHelp__Note">
+        <Box className="FormattingHelp__Note">
           You can use backslash (\) to escape special characters.
         </Box>
       </Box>

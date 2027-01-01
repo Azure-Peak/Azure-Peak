@@ -42,9 +42,7 @@ const ALL_FILES = [
 const CLICKABLE =
   '[data-sfx], button, .Button, .ImageButton__container, .Tab, .Dropdown__control, .Dropdown__menu--entry';
 const SILENT =
-  '[data-sfx="none"], :disabled, [aria-disabled="true"], .Button--disabled, .ImageButton--disabled, .ImageButton--noAction, .PreferencesMenu__Row__Choice';
-const NAV_BUTTON = '.PreferencesMenu__Nav--tab, .PreferencesMenu__Nav--rail';
-const MAIN_TAB = '.PreferencesMenu__Header .PreferencesMenu__Nav--tab';
+  '[data-sfx="none"], :disabled, [aria-disabled="true"], .Button--disabled, .ImageButton--disabled, .ImageButton--noAction';
 const CHECKBOX = '.fa-square-o, .fa-check-square-o';
 
 const cueForTarget = (target: EventTarget | null): Cue | null => {
@@ -54,10 +52,6 @@ const cueForTarget = (target: EventTarget | null): Cue | null => {
 
   const override = hit.getAttribute('data-sfx');
   if (override) return override as Cue;
-  if (hit.matches(NAV_BUTTON)) {
-    if (hit.matches('.PreferencesMenu__Nav--selected')) return null;
-    return hit.matches(MAIN_TAB) ? 'page' : null;
-  }
   return hit.querySelector(CHECKBOX) ? null : 'press';
 };
 

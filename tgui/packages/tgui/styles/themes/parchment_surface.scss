@@ -87,7 +87,7 @@
   }
 }
 
-[class*='theme-parchment'] .Window:where(:not(.PreferencesMenu__Window)) {
+[class*='theme-parchment'] .Window:where(:not(.Window--own-surface)) {
   --p-button-face:
     var(--p-grain), linear-gradient(var(--p-face-top), var(--p-face-bottom));
   --p-button-edge: var(--p-edge);
@@ -133,7 +133,7 @@
 }
 
 .Window__content:where(
-  [class*='theme-parchment'] .Window:not(.PreferencesMenu__Window) *
+  [class*='theme-parchment'] .Window:not(.Window--own-surface) *
 ) {
   .Button:not(.Button--color--transparent) {
     @include raised;
