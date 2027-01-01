@@ -65,6 +65,9 @@
 	if(!istype(weapon, /obj/item/rogueweapon) || !ispath(weapon.associated_skill, /datum/skill/combat))
 		to_chat(H, span_warning("[weapon] is not something I can bind."))
 		return FALSE
+	if(ispath(weapon.associated_skill, /datum/skill/combat/shields))
+		to_chat(H, span_warning("[weapon] is a shield, not a proper weapon!"))
+		return FALSE
 	if(weapon.GetComponent(/datum/component/skill_bind))
 		to_chat(H, span_warning("[weapon] already has an arcyne bond."))
 		return FALSE
