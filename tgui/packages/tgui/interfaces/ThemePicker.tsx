@@ -29,12 +29,12 @@ const SWATCHES: Record<string, string> = {
   parchment: '#b69e69',
   leatherbound: '#5a432a',
   classic_black: '#1a0b0b',
-  azurite: '#2f4b7e',
-  azure_green: '#3b6d48',
+  azurite: '#304367',
+  azure_green: '#305339',
   azure_purple: '#6b3c86',
   azure_gilbranze: '#94712e',
   azure_psydonic: '#7d8894',
-  azure_lingyue: '#9c332c',
+  azure_lingyue: '#6d2b27',
 };
 
 const columnStyle: CSSProperties = {
