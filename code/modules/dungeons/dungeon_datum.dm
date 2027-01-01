@@ -666,6 +666,8 @@
 	var/list/global_gear = GLOB.dungeon_global_gear.Copy()
 	var/list/global_utilities = GLOB.dungeon_global_utilities.Copy()
 	var/list/faction_pool = merge_loot(occupier?.completion_pool, occupier2?.completion_pool)
+	var/list/faction_utilities = merge_loot(occupier?.utility_pool, occupier2?.utility_pool)
+	faction_utilities -= SSdungeons.dropped_loot
 	var/has_faction_reward = length(faction_pool)
 	if(has_faction_reward)
 		global_gear -= faction_pool
@@ -684,6 +686,9 @@
 	for(var/i in first_roll to total_rolls)
 		if(i == DUNGEON_CURIO_ROLL || (i > DUNGEON_CURIO_ROLL && prob(DUNGEON_CURIO_CHANCE)))
 			add_reward(/obj/item/trade_curio)
+			continue
+		if(i == 1 && global_gear_chance < 100 && prob(DUNGEON_FIRST_UTILITY_CHANCE))
+			add_reward(take_dungeon_loot(length(faction_utilities) ? faction_utilities : global_utilities))
 			continue
 		add_reward((i <= min_unique_rolls && length(faction_pool)) ? take_dungeon_loot(faction_pool) : take_global_dungeon_loot(global_gear, global_utilities, global_gear_chance))
 	if(prob(DUNGEON_BONUS_LOOT_CHANCE))

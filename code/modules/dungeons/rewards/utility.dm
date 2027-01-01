@@ -831,3 +831,105 @@
 	if(loc != user)
 		return ..()
 	speak_through_stone(user, src, paired_with)
+
+/obj/item/rogueweapon/huntingknife/chefknife/artifact
+	name = "The butcherer's knife"
+	desc = "A wicked sharp knife that also have exceptional force. It looks like it will yield extra meat when butchering."
+	force = BUTCHERER_KNIFE_FORCE
+	max_blade_int = 200 + ARTIFACT_SHARPNESS
+	max_integrity = 175 + ARTIFACT_1H_INTEGRITY
+	butcher_extra_meat = BUTCHERER_KNIFE_EXTRA_MEAT
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_RED
+
+/obj/item/rogueweapon/huntingknife/chefknife/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/structure/handcart/artifact
+	name = "Handcart of the Nomad"
+	desc = "A bottomless handcart, allegedly commissioned en masse by an Aavnic orc raider who decided he needs a better cart to hold his loot. Unfortunately, most of it were stolen after a rival tribe made off with most of it."
+	resistance_flags = INDESTRUCTIBLE
+	flags_1 = NODECONSTRUCT_1
+	maximum_capacity = NOMAD_HANDCART_CAPACITY
+	upgradeable = FALSE
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PURPLE
+
+/obj/structure/handcart/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/soap/artifact
+	name = "Soap of Cleansing"
+	desc = "A herbal soap that is meant to cleanse anything, and everything quickly."
+	icon_state = "soap_herbal"
+	grind_results = null
+	cleanspeed = CLEANSING_SOAP_SCRUB_TIME
+	bathe_time = CLEANSING_SOAP_BATHE_TIME
+	clean_strength = CLEAN_GOD
+	infinite = TRUE
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_TEAL
+
+/obj/item/soap/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/broom/artifact
+	name = "Broom of the Handmaid"
+	desc = "A broom that would clean exceptionally quickly, allegedly owned by one of Hael-I's personal handmaiden. It also makes an exceptionally sturdy weapon for a broom, and can SMASH someone away."
+	gripped_intents = list(/datum/intent/use, /datum/intent/mace/strike/wood, /datum/intent/spear/thrust/quarterstaff, /datum/intent/mace/smash/wood)
+	force = HANDMAID_BROOM_FORCE
+	force_wielded = HANDMAID_BROOM_FORCE_WIELDED
+	max_integrity = HANDMAID_BROOM_INTEGRITY
+	wdefense = HANDMAID_BROOM_WDEF
+	base_sweep_time = HANDMAID_BROOM_SWEEP_TIME
+	min_sweep_time = HANDMAID_BROOM_SWEEP_TIME
+	firefuel = 0
+	resistance_flags = FIRE_PROOF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_PINK
+
+/obj/item/broom/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/lockpick/unbreakable
+	resistance_flags = INDESTRUCTIBLE
+
+/obj/item/lockpickring/artifact
+	name = "The Skeleton Key"
+	desc = "A lockpick ring with lockpicks that never break."
+	picks = list(/obj/item/lockpick/unbreakable, /obj/item/lockpick/unbreakable, /obj/item/lockpick/unbreakable)
+	sellprice = ARTIFACT_SELLPRICE
+	artifact_glow = ARTIFACT_GLOW_SILVER
+
+/obj/item/lockpickring/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/halberd/bardiche/scythe/artifact
+	name = "Dendor's Reaping"
+	desc = "A blessed scythe that nearly instantly reap all of the grasses in front of it, and makes for a great weapon too."
+	gripped_intents = list(/datum/intent/spear/cut/bardiche, /datum/intent/spear/cut/bardiche/cleave, /datum/intent/axe/chop/scythe, /datum/intent/reap/dendor)
+	force = 15 + ARTIFACT_1H_FORCE
+	force_wielded = 33 + ARTIFACT_2H_FORCE
+	max_blade_int = 300 + ARTIFACT_SHARPNESS
+	max_integrity = 300 + ARTIFACT_2H_INTEGRITY
+	wdefense = 5 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_GREEN
+	artifact_tag = ARTIFACT_TAG_SACRED
+
+/obj/item/rogueweapon/halberd/bardiche/scythe/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/halberd/bardiche/scythe/artifact/pre_attack(atom/target, mob/living/user, params)
+	if(..())
+		return TRUE
+	return try_reap(target, user)

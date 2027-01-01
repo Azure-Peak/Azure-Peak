@@ -240,6 +240,8 @@
 				if(prob(second_chance))
 					var/obj/item/reagent_containers/food/snacks/rogue/meat/humanoid/second_steak = new(get_turf(src))
 					produced_steaks += second_steak
+				for(var/i in 1 to held_item.butcher_extra_meat)
+					produced_steaks += new /obj/item/reagent_containers/food/snacks/rogue/meat/humanoid(get_turf(src))
 				if(rotted)
 					for(var/obj/item/reagent_containers/food/snacks/rogue/meat/humanoid/putrid in produced_steaks)
 						putrid.become_rotten()

@@ -44,3 +44,9 @@
 		/obj/item/rogueweapon/stoneaxe/battle/hornwulf/artifact = 1,
 		/obj/item/dmusicbox = 1,
 	)
+	utility_pool = list(
+		/obj/item/rogueweapon/hammer/steel/artifact = 1,
+		/obj/machinery/anvil/artifact = 1,
+		/obj/item/rogueweapon/pick/steel/artifact = 1,
+		/obj/item/dmusicbox/artifact = 1,
+	)

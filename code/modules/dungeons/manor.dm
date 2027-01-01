@@ -48,3 +48,6 @@
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
 		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/broom/artifact = 1,
+	)

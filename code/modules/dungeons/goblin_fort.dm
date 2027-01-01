@@ -45,11 +45,15 @@
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/mace/goden/artifact = 1,
-		/obj/item/goblin_horn = 1,
-		/obj/item/nightsoil_pot = 1,
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/quiver/sling/artifact = 1,
-		/obj/item/dmusicbox = 1,
+	)
+	utility_pool = list(
+		/obj/item/nightsoil_pot = 1,
+		/obj/item/goblin_horn = 1,
+		/obj/item/dmusicbox/artifact = 1,
+		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
+		/obj/item/storage/backpack/rogue/backpack/artifact = 1,
 	)
 
 /datum/dungeon_faction/goblin_fort/hell_goblins/goblin_led

@@ -200,6 +200,7 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 	var/intdamage_factor = 1
 	/// Damage multiplier against simple animals. Use the ANTIBEAST_* defines.
 	var/antibeast_factor = 1
+	var/butcher_extra_meat = 0
 
 	var/item_quality = ITEM_QUALITY_STANDARD
 	var/has_item_quality = FALSE

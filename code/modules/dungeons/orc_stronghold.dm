@@ -63,6 +63,9 @@
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/quiver/sling/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/structure/handcart/artifact = 1,
+	)
 
 /datum/dungeon_faction/orc_stronghold/gronn
 	name = "Gronnic raiders"

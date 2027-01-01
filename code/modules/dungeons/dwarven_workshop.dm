@@ -51,6 +51,12 @@
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
 		/obj/item/clothing/gloves/roguetown/chain/contraption/voltic/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/rogueweapon/hammer/steel/artifact = 1,
+		/obj/machinery/anvil/artifact = 1,
+		/obj/item/rogueweapon/pick/steel/artifact = 1,
+		/obj/item/dmusicbox/artifact = 1,
+	)
 
 /datum/map_template/dungeon_layout/dwarven_workshop
 	name = "Ancient Dwarven Workshop"

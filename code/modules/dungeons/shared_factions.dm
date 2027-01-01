@@ -52,6 +52,10 @@
 		/datum/dungeon_loot_batch/global_gear = 3,
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
 	)
+	utility_pool = list(
+		/datum/dungeon_loot_batch/tinctures = 1,
+		/obj/item/flashlight/flare/torch/lantern/artifact = 1,
+	)
 
 /datum/dungeon_faction/rogue_azurcaephans
 	name = "rogue Azurcaephans"
@@ -218,6 +222,11 @@
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 	)
+	utility_pool = list(
+		/datum/dungeon_loot_batch/dendor_tinctures = 1,
+		/obj/item/flashlight/flare/torch/lantern/artifact = 1,
+		/obj/item/rogueweapon/halberd/bardiche/scythe/artifact = 1,
+	)
 
 /datum/dungeon_faction/desert_beasts
 	name = "desert beasts"
@@ -246,6 +255,10 @@
 		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact = 1,
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/artifact = 1,
+		/obj/item/bedroll/artifact = 1,
 	)
 
 /datum/dungeon_faction/ranesheni_raiders
@@ -284,6 +297,10 @@
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 		/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/artifact = 1,
+		/obj/item/bedroll/artifact = 1,
+	)
 
 /datum/dungeon_faction/deep_ones
 	family = "deep_ones"
@@ -319,6 +336,11 @@
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/fishingrod/artifact = 1,
+		/obj/item/fishing/bait/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/artifact = 1,
+	)
 
 /datum/dungeon_faction/graggarites
 	family = "orcs"
@@ -352,6 +374,9 @@
 		/obj/item/rogueweapon/greataxe/steel/doublehead/artifact = 1,
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/rogueweapon/huntingknife/chefknife/artifact = 1,
 	)
 
 /datum/dungeon_faction/graggarites/orc_led
@@ -404,6 +429,9 @@
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/rogueweapon/huntingknife/chefknife/artifact = 1,
+	)
 
 /datum/dungeon_faction/deserters
 	name = "deserters"
@@ -444,6 +472,13 @@
 		/obj/item/rogueweapon/sword/long/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+		/obj/item/natural/restoring_whetstone = 1,
+		/obj/item/endless_bandages = 1,
+		/obj/item/bedroll/artifact = 1,
+		/obj/structure/handcart/artifact = 1,
 	)
 
 /datum/dungeon_faction/rogue_blackoaks
@@ -522,6 +557,12 @@
 		/obj/item/rogueweapon/shield/tower/metal/dwarf/artifact = 1,
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/rogueweapon/hammer/steel/artifact = 1,
+		/obj/machinery/anvil/artifact = 1,
+		/obj/item/rogueweapon/pick/steel/artifact = 1,
+		/obj/item/dmusicbox/artifact = 1,
+	)
 
 /datum/dungeon_faction/rogue_kazengunese
 	name = "rogue Kazengunese"
@@ -556,6 +597,11 @@
 		/obj/item/rogueweapon/huntingknife/throwingknife/kazengun/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/brigandine/haraate/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/reagent_containers/food/snacks/artifact/onigiri_kai = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/frybird_bucket = 1,
+	)
 
 /datum/dungeon_faction/rogue_ruma
 	name = "rogue Ruma"
@@ -589,6 +635,11 @@
 		/obj/item/rogueweapon/sword/falx/dadao/artifact = 1,
 		/obj/item/rogueweapon/greatsword/zhanmadao/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact/sheri = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/food/snacks/artifact/onigiri_kai = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/frybird_bucket = 1,
 	)
 
 /datum/dungeon_faction/rogue_aavnic
@@ -627,6 +678,9 @@
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/structure/handcart/artifact = 1,
+	)
 
 /datum/dungeon_faction/rogue_grenzelhoftian
 	name = "rogue Grenzelhoftians"
@@ -663,6 +717,12 @@
 		/obj/item/rogueweapon/spear/partizan/artifact = 1,
 		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
 		/obj/item/rogueweapon/mace/steel/holyseemace/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+		/obj/item/natural/restoring_whetstone = 1,
+		/obj/item/endless_bandages = 1,
+		/obj/item/bedroll/artifact = 1,
 	)
 
 /datum/dungeon_faction/rogue_routiers
@@ -709,6 +769,12 @@
 		/obj/item/rogueweapon/halberd/artifact = 1,
 		/obj/item/rogueweapon/shield/tower/metal/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+		/obj/item/natural/restoring_whetstone = 1,
+		/obj/item/endless_bandages = 1,
+		/obj/item/bedroll/artifact = 1,
+	)
 
 /datum/dungeon_faction/rogue_etruscans
 	name = "rogue Etruscans"
@@ -751,6 +817,12 @@
 		/obj/item/rogueweapon/spear/partizan/artifact = 1,
 		/obj/item/rogueweapon/sword/long/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
+		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+	)
 
 /datum/dungeon_faction/rogue_naledi
 	name = "rogue Naledi"
@@ -791,6 +863,10 @@
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact/janissary = 1,
 		/obj/item/clothing/gloves/roguetown/knuckles/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/artifact = 1,
+		/obj/item/bedroll/artifact = 1,
 	)
 
 /datum/dungeon_faction/rogue_psydonites
@@ -834,6 +910,10 @@
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
 		/obj/item/clothing/gloves/roguetown/knuckles/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/storage/backpack/rogue/satchel/beltpack/artifact = 1,
+		/obj/item/endless_bandages = 1,
+	)
 
 /datum/dungeon_faction/poachers
 	name = "Azurian poachers"
@@ -869,6 +949,13 @@
 		/obj/item/quiver/mechanized/bow/artifact/plenty = 1,
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 		/obj/item/clothing/cloak/wickercloak/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/fishing/bait/artifact = 1,
+		/obj/item/fishingrod/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden = 1,
+		/obj/item/bedroll/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/chefknife/artifact = 1,
 	)
 
 /datum/dungeon_faction/peasant_rebels
@@ -908,6 +995,13 @@
 		/obj/item/rogueweapon/spear/artifact = 1,
 		/obj/item/rogueweapon/mace/cudgel/flanged/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/structure/haybale/artifact = 1,
+		/obj/item/reagent_containers/glass/bucket/artifact = 1,
+		/obj/item/reagent_containers/glass/souppe_pot = 1,
+		/obj/item/twstrap/bombstrap/artifact/pyromaniac = 1,
+		/obj/item/rogueweapon/halberd/bardiche/scythe/artifact = 1,
+	)
 
 /datum/dungeon_faction/freebooters
 	name = "freebooters"
@@ -938,6 +1032,12 @@
 		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
 		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
+		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+	)
 
 /datum/dungeon_faction/baothans
 	name = "Baothan cultists"
@@ -966,6 +1066,13 @@
 		/obj/item/rogueweapon/spear/partizan/artifact = 1,
 		/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact = 1,
 		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/chocolate = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/dragees = 1,
+		/obj/item/soap/artifact = 1,
 	)
 
 /datum/dungeon_faction/matthiosites
@@ -1003,6 +1110,12 @@
 		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
 		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
 	)
+	utility_pool = list(
+		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/twstrap/bombstrap/artifact/smoke = 1,
+		/obj/item/lockpickring/artifact = 1,
+	)
 
 /datum/dungeon_faction/highwaymen
 	name = "highwaymen"
@@ -1023,4 +1136,10 @@
 		/obj/item/rogueweapon/stoneaxe/hurlbat/artifact = 1,
 		/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/twstrap/bombstrap/artifact/smoke = 1,
+		/obj/item/lockpickring/artifact = 1,
 	)

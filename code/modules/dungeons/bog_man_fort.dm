@@ -56,3 +56,9 @@
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
 		/obj/item/clothing/shoes/roguetown/boots/armor/artifact/bog_guard = 1,
 	)
+	utility_pool = list(
+		/obj/item/fishing/bait/artifact = 1,
+		/obj/item/fishingrod/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden = 1,
+		/obj/item/bedroll/artifact = 1,
+	)

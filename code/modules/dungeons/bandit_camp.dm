@@ -46,3 +46,8 @@
 		/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/twstrap/bombstrap/artifact/smoke = 1,
+	)

@@ -52,6 +52,9 @@
 		/datum/dungeon_loot_batch/global_gear = 3,
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/structure/handcart/artifact = 1,
+	)
 	valuables = list(
 		/obj/effect/spawner/lootdrop/random_gem = 8,
 		/obj/effect/spawner/lootdrop/valuable_clutter_spawner = 6,

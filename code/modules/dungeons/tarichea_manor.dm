@@ -52,3 +52,6 @@
 		/obj/item/rogueweapon/halberd/artifact = 1,
 		/obj/item/ammo_casing/caseless/rogue/javelin/steel/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/broom/artifact = 1,
+	)
