@@ -33,6 +33,9 @@
 		return
 
 	switch(action)
+		if("show_polls")
+			handle_player_polling()
+			return TRUE
 		if("ready")
 			var/is_pregame = SSticker.current_state <= GAME_STATE_PREGAME
 			if(is_pregame)

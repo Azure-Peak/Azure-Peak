@@ -54,7 +54,7 @@ export const NewPlayerPanel = () => {
     case TickerState.SettingUp:
     case TickerState.Playing:
     case TickerState.Finished:
-      calculatedHeight = 400;
+      calculatedHeight = 430;
       break;
   }
 
@@ -118,6 +118,11 @@ const NewPlayerButtons = () => {
       <Stack.Item>
         <Button onClick={() => act('show_keybinds')} fluid icon="keyboard">
           Keybindings
+        </Button>
+      </Stack.Item>
+      <Stack.Item>
+        <Button onClick={() => act('show_polls')} fluid icon="poll">
+          Polls
         </Button>
       </Stack.Item>
     </>
