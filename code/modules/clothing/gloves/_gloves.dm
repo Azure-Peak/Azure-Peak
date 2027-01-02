@@ -1,49 +1,5 @@
-/datum/component/storage/concrete/roguetown/gloves
-	screen_max_rows = 2
-	screen_max_columns = 2
-	max_w_class = WEIGHT_CLASS_GIGANTIC
-
-	cant_hold = list(
-		/obj/item/storage,
-		/obj/item/rogueweapon,
-		/obj/item/explosive/fused/bottle,
-		/obj/item/flashlight,
-		/obj/item/recipe_book,
-	)
-
-	attack_hand_interact = FALSE
-	silent = TRUE
-	rustle_sound = null
-
-	insert_preposition = "onto"
-	allow_big_nesting = TRUE
-	allow_nesting = TRUE
-	intercept_parent_attack = FALSE
-	intercept_parent_mousedrop = FALSE
-
-/datum/component/storage/concrete/roguetown/gloves/attackby(datum/source, obj/item/attacking_item, mob/user, params, storage_click)
-	if(is_type_in_list(attacking_item, cant_hold))
-		return FALSE
-	return ..()
-
-/datum/component/storage/concrete/roguetown/gloves/update_icon()
-	. = ..()
-	var/obj/our_parent = real_location()
-	if(ismob(our_parent.loc))
-		var/mob/parent_mob = our_parent.loc
-		parent_mob.update_inv_head()
-
-/datum/component/storage/concrete/roguetown/gloves/can_be_inserted(obj/item/storing, stop_messages, mob/user, worn_check = FALSE, params, storage_click = FALSE)
-	// we only want aesthetically hand items, like rings and gloves, to be addable
-	if(!(storing.slot_flags & (ITEM_SLOT_RING | ITEM_SLOT_GLOVES)))
-		return FALSE
-	// any sort of armoured item is forbidden, it's aesthetic only
-	if(storing.armor?.stab > 0 || storing.armor?.blunt > 0)
-		return FALSE
-	// don't allow recursive nesting, it must be empty
-	if(length(storing.contents))
-		return FALSE
-	return ..()
+/datum/component/storage/concrete/roguetown/aesthetic/gloves
+	allowed_slots = ITEM_SLOT_RING|ITEM_SLOT_GLOVES
 
 /obj/item/clothing/gloves
 	name = "gloves"
@@ -63,7 +19,7 @@
 	grid_height = 32
 	throw_on_break = TRUE
 
-	var/attachment_component = /datum/component/storage/concrete/roguetown/gloves
+	var/attachment_component = /datum/component/storage/concrete/roguetown/aesthetic/gloves
 
 /obj/item/clothing/gloves/Initialize(mapload)
 	. = ..()

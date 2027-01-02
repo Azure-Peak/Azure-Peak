@@ -28,7 +28,7 @@ with light edits to work with roguecode */
 	var/is_overridden = FALSE
 
 	var/static/list/valid_storage_rustlers = list(
-		/datum/component/storage/concrete/roguetown/hat
+		/datum/component/storage/concrete/roguetown/aesthetic/hat
 	)
 
 /datum/component/item_equipped_movement_rustle/Initialize(custom_sounds, move_delay_override, volume_override, extrarange, falloff_exponent, falloff_distance)
