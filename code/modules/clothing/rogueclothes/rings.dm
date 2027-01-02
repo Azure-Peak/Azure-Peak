@@ -1,3 +1,50 @@
+/datum/component/storage/concrete/roguetown/ring
+	screen_max_rows = 2
+	screen_max_columns = 2
+	max_w_class = WEIGHT_CLASS_GIGANTIC
+
+	cant_hold = list(
+		/obj/item/storage,
+		/obj/item/rogueweapon,
+		/obj/item/explosive/fused/bottle,
+		/obj/item/flashlight,
+		/obj/item/recipe_book,
+	)
+
+	attack_hand_interact = FALSE
+	silent = TRUE
+	rustle_sound = null
+
+	insert_preposition = "onto"
+	allow_big_nesting = TRUE
+	allow_nesting = TRUE
+	intercept_parent_attack = FALSE
+	intercept_parent_mousedrop = FALSE
+
+/datum/component/storage/concrete/roguetown/ring/attackby(datum/source, obj/item/attacking_item, mob/user, params, storage_click)
+	if(is_type_in_list(attacking_item, cant_hold))
+		return FALSE
+	return ..()
+
+/datum/component/storage/concrete/roguetown/ring/update_icon()
+	. = ..()
+	var/obj/our_parent = real_location()
+	var/mob/living/carbon/human/wearer = our_parent.loc
+	if(ishuman(wearer))
+		if(wearer.wear_ring == our_parent)
+			wearer.update_inv_wear_id()
+		if(wearer.gloves == our_parent)
+			wearer.update_inv_gloves()
+
+/datum/component/storage/concrete/roguetown/ring/can_be_inserted(obj/item/storing, stop_messages, mob/user, worn_check = FALSE, params, storage_click = FALSE)
+	if(!(storing.slot_flags & ITEM_SLOT_RING))
+		return FALSE
+	if(storing.armor?.stab > 0 || storing.armor?.blunt > 0)
+		return FALSE
+	if(length(storing.contents))
+		return FALSE
+	return ..()
+
 /obj/item/clothing/ring
 	name = "ring"
 	desc = "The only one to rule them all."
@@ -16,7 +63,83 @@
 	alternate_worn_layer = NECK_LAYER
 	no_loot_taint = TRUE
 	var/overarmor
+	var/attachment_component = /datum/component/storage/concrete/roguetown/ring
 	materia = list(/datum/materia_aspect/solar) // in absence of other traits, they're valuable
+
+/obj/item/clothing/ring/Initialize(mapload)
+	. = ..()
+	if(attachment_component)
+		AddComponent(attachment_component)
+
+/obj/item/clothing/ring/get_examine_name(mob/user)
+	var/default_examine_name = ..()
+	if(attachment_component)
+		var/datum/component/storage/concrete/roguetown/our_component = GetComponent(attachment_component)
+		if(length(our_component.item_to_grid_coordinates))
+			var/list/examine_strings = list()
+			for(var/obj/item/thing as anything in our_component.item_to_grid_coordinates)
+				examine_strings += thing.get_examine_name(user)
+			default_examine_name += " ([examine_strings.Join(", ")])"
+	return default_examine_name
+
+/obj/item/clothing/ring/get_mechanics_examine(mob/user)
+	. = ..()
+	if(attachment_component)
+		. += span_info("Shift + RMB will open aesthetic storage, allowing the user to layer extra decorations over \the [src].")
+		. += span_info("Alt + RMB allows the user to toggle aesthetic storage (Shift + RMB) items on or off.")
+
+/obj/item/clothing/ring/ShiftRightClick(mob/user)
+	if(attachment_component)
+		var/datum/component/storage/storage_component = GetComponent(attachment_component)
+		if(storage_component)
+			storage_component.rmb_show(user)
+			return TRUE
+	return ..()
+
+/obj/item/clothing/ring/AltRightClick(mob/user)
+	. = ..()
+	if(!istype(loc, /mob/living/carbon))
+		return
+	if(attachment_component)
+		var/datum/component/storage/concrete/roguetown/storage_component = GetComponent(attachment_component)
+		if(storage_component && length(storage_component.item_to_grid_coordinates))
+			var/list/options = list()
+			for(var/obj/item/clothing/C in storage_component.item_to_grid_coordinates)
+				if(!C || !isclothing(C))
+					continue
+				if(C.item_flags & NOT_SHOW_IN_STORAGE)
+					options["[C.name] (Hidden)"] = C
+				else
+					options["[C.name] (Shown)"] = C
+			var/choice = tgui_input_list(user, "Choose clothing to layer:", "Layering", null|options)
+			if(choice)
+				var/obj/item/clothing/C = options[choice]
+				if(C.item_flags & NOT_SHOW_IN_STORAGE)
+					C.item_flags &= ~NOT_SHOW_IN_STORAGE
+				else
+					C.item_flags |= NOT_SHOW_IN_STORAGE
+				to_chat(user, span_info("[C] will be [(C.item_flags & NOT_SHOW_IN_STORAGE) ? "hidden" : "visible"] \the [src]"))
+				var/mob/living/carbon/human/wearer = loc
+				if(ishuman(wearer))
+					if(wearer.wear_ring == src)
+						wearer.update_inv_wear_id()
+					if(wearer.gloves == src)
+						wearer.update_inv_gloves()
+
+/obj/item/clothing/ring/build_worn_icon(default_layer = 0, default_icon_file = null, isinhands = FALSE, femaleuniform = NO_FEMALE_UNIFORM, override_state = null, female = FALSE, customi = null, sleeveindex, boobed_overlay = FALSE, icon/clip_mask = null)
+	var/mutable_appearance/standing = ..()
+	if(attachment_component)
+		var/datum/component/storage/concrete/roguetown/our_component = GetComponent(attachment_component)
+		if(our_component && length(our_component.item_to_grid_coordinates))
+			for(var/obj/item/thing as anything in our_component.item_to_grid_coordinates)
+				if(thing.item_flags & NOT_SHOW_IN_STORAGE)
+					continue
+				var/mutable_appearance/thing_appearance = thing.build_worn_icon(RING_LAYER, default_icon_file, isinhands, femaleuniform, override_state, female, customi, sleeveindex, boobed_overlay, clip_mask)
+				thing_appearance.appearance_flags = RESET_COLOR
+				thing_appearance.pixel_x -= standing.pixel_x
+				thing_appearance.pixel_y -= standing.pixel_y
+				standing.add_overlay(thing_appearance)
+	return standing
 
 /obj/item/clothing/ring/MiddleClick(mob/user, params)
 	. = ..()
