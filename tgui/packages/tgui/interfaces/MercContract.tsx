@@ -13,6 +13,7 @@ import {
   SEAL_RED,
   subTabStyle,
   subtitleStyle,
+  SEAL_GREEN,
 } from './common/parchment';
 
 type Data = {
@@ -145,7 +146,7 @@ const HirerView = () => {
       <div style={{ marginTop: 10 }}>
         <button
           type="button"
-          style={{ ...inkButtonStyle({ disabled: blocked }), width: '100%' }}
+          style={{ ...inkButtonStyle({ color: SEAL_GREEN, disabled: blocked }), width: '100%' }}
           disabled={blocked}
           onClick={() => act('offer')}
         >

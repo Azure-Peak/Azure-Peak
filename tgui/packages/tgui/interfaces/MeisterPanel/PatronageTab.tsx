@@ -8,6 +8,7 @@ import {
   SEAL_AMBER,
   tabBarStyle,
   tabStyle,
+  SEAL_RED,
 } from '../common/parchment';
 import type { PatronRoster, PatronRosterStatic, TabProps } from './types';
 
@@ -129,7 +130,7 @@ const RosterView = ({
           </div>
           <button
             type="button"
-            style={inkButtonStyle({})}
+            style={inkButtonStyle({ color: SEAL_RED })}
             onClick={() =>
               act('revoke_patronage', {
                 fund_id: fundId,

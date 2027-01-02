@@ -343,24 +343,8 @@
 	"}
 
 
-/datum/book_entry/treasury_merchant/avisa_market
-	name = "06. The Avisa Market Tab"
-
-/datum/book_entry/treasury_merchant/avisa_market/inner_book_html(mob/user)
-	return {"
-		<div>
-		<p><b>AVISA:</b>The Avisa, Azuria's longest running newspaper, for the discerning and intellectual!</p>
-
-		<h3>What it shows</h3>
-		<p>
-			Honestly, just click on it in the noticeboard. It will show you a lot of useful information about the markets. Several producer places have a mini wall mounted noticeboard for this purpose.
-		</p>
-		</div>
-	"}
-
-
 /datum/book_entry/treasury_merchant/escrow
-	name = "07. COMMISSIONER"
+	name = "06. COMMISSIONER"
 
 /datum/book_entry/treasury_merchant/escrow/inner_book_html(mob/user)
 	return {"
@@ -416,7 +400,7 @@
 
 
 /datum/book_entry/treasury_merchant/rag_picker
-	name = "08. The Scrapper / Rag Picker"
+	name = "07. The Scrapper / Rag Picker"
 
 /datum/book_entry/treasury_merchant/rag_picker/inner_book_html(mob/user)
 	return {"

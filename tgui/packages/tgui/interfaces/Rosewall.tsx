@@ -167,7 +167,7 @@ const OwnControls = (props: {
       {myEntry && (
         <button
           type="button"
-          style={inkButtonStyle()}
+          style={inkButtonStyle({ color: SEAL_RED })}
           onClick={() => act('remove_advert')}
         >
           Take Down

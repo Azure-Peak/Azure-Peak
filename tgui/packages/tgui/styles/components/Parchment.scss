@@ -524,6 +524,14 @@
   }
 }
 
+.Parchment__Paper--pinned {
+  position: relative;
+  width: 86%;
+  margin: 20px auto 24px;
+  padding: 20px 26px;
+  transform: rotate(-0.25deg);
+}
+
 .Parchment__Pinned {
   position: relative;
   transition: transform 0.25s ease;
@@ -566,5 +574,13 @@
 
   &--gold {
     --pin: #e7af22;
+  }
+
+  &--left {
+    left: 22px;
+  }
+
+  &--right {
+    left: calc(100% - 22px);
   }
 }

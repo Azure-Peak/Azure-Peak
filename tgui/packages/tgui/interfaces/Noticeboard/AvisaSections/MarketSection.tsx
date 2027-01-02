@@ -203,7 +203,7 @@ const RealmDemandMatrix = (props: {
           marginBottom: 4,
         }}
       >
-        What each foreign realm wants. Hail a ship from a realm at the Goldface
+        Demands from each realm. Hail a ship from a realm at the Goldface
         to raise demand for its categories. With no ship in port, Valuables and
         Seafood keep their full price and every other category pays {noShipPct}%
         of its price.
@@ -300,15 +300,17 @@ export const MarketView = ({
   return (
     <>
       <div style={headerStripStyle}>
-        <div
-          style={{
-            fontWeight: 'bold',
-            fontSize: FONT_TITLE,
-            color: INK,
-          }}
-        >
-          {headerLabel ?? 'State of the Markets'}
-        </div>
+        {headerLabel && (
+          <div
+            style={{
+              fontWeight: 'bold',
+              fontSize: FONT_TITLE,
+              color: INK,
+            }}
+          >
+            {headerLabel}
+          </div>
+        )}
         {market.theme_dispatch && (
           <div
             style={{

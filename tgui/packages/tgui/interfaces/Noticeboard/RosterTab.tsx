@@ -14,6 +14,7 @@ import {
   subtitleStyle,
   titleStyle,
 } from '../common/parchment';
+import { PinnedSheet } from './PinnedSheet';
 import type { MercenaryEntry, TabProps } from './types';
 
 export const RosterTab = ({ data }: TabProps) => {
@@ -24,14 +25,8 @@ export const RosterTab = ({ data }: TabProps) => {
     (roster?.dnd_count ?? 0);
 
   return (
-    <div className="Parchment__Paper">
-      <div
-        style={{
-          ...titleStyle,
-          fontSize: '20px',
-          marginTop: 6,
-        }}
-      >
+    <PinnedSheet>
+      <div style={{ ...titleStyle, fontSize: '20px', marginTop: 6 }}>
         Mercenary Roster
       </div>
       <div style={subtitleStyle}>
@@ -78,7 +73,7 @@ export const RosterTab = ({ data }: TabProps) => {
       >
         Visit the Mercenary Statue for further contact.
       </div>
-    </div>
+    </PinnedSheet>
   );
 };
 

@@ -306,7 +306,7 @@ export const ManifestTab = (props: {
         >
           <button
             type="button"
-            style={inkButtonStyle({ disabled: !canSubmit })}
+            style={inkButtonStyle({ color: SEAL_GREEN, disabled: !canSubmit })}
             disabled={!canSubmit}
             onClick={() => {
               act('submit_manifest', { note });

@@ -9,6 +9,7 @@ import {
   INK,
   INK_SOFT,
   SEAL_AMBER,
+  SEAL_RED,
 } from '../common/parchment';
 import {
   bodyCell,
@@ -122,7 +123,7 @@ export const PayrollView = (props: { data: Data }) => {
                   <div style={buttonCell}>
                     <button
                       type="button"
-                      style={compactButtonStyle()}
+                      style={compactButtonStyle({ color: SEAL_RED })}
                       onClick={() => act('remove_daily_pay', { job: row.job })}
                     >
                       Remove

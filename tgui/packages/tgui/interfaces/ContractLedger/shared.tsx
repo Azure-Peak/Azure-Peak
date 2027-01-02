@@ -7,8 +7,8 @@ import {
   INK_SOFT,
   inkButtonStyle,
   SEAL_AMBER,
-  SEAL_RED,
   SERIF,
+  SEAL_GREEN,
 } from '../common/parchment';
 
 export const softStyle: CSSProperties = { color: INK_SOFT };
@@ -157,7 +157,7 @@ export const SealButton = (props: {
     title={props.title}
     onClick={props.onClick}
     style={{
-      ...inkButtonStyle({ color: SEAL_RED, disabled: props.disabled }),
+      ...inkButtonStyle({ color: SEAL_GREEN, disabled: props.disabled }),
       flex: 1,
       padding: '4px 10px',
     }}

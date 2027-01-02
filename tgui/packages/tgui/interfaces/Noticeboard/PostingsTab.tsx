@@ -14,6 +14,7 @@ import {
   SEAL_RED,
   SERIF,
   titleStyle,
+  SEAL_GREEN,
 } from '../common/parchment';
 import {
   POSTING_TIER_LISTING,
@@ -210,7 +211,7 @@ const PostingCard = ({
         {!!posting.is_own && (
           <button
             type="button"
-            style={inkButtonStyle({})}
+            style={inkButtonStyle({ color: SEAL_RED })}
             onClick={() =>
               act('remove_post', { posting_id: posting.posting_id })
             }
@@ -221,7 +222,7 @@ const PostingCard = ({
         {!posting.is_own && !!posting.can_authority_remove && (
           <button
             type="button"
-            style={inkButtonStyle({})}
+            style={inkButtonStyle({ color: SEAL_RED })}
             onClick={() =>
               act('authority_remove_post', { posting_id: posting.posting_id })
             }
@@ -368,7 +369,7 @@ const PostingForm = ({
         </button>
         <button
           type="button"
-          style={inkButtonStyle({ disabled: !valid })}
+          style={inkButtonStyle({ color: SEAL_GREEN, disabled: !valid })}
           disabled={!valid}
           onClick={onPost}
         >
