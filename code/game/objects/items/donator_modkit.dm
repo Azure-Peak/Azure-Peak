@@ -205,6 +205,11 @@
 			base_implement_name = null
 	return ..()
 
+/obj/item/rogueweapon/scabbard/gwstrap/nodachi/adopt_look(obj/item/look)
+	. = ..()
+	adopted_onmob_props = null
+	hol_comp?.update_icon()
+
 /obj/item/rogueweapon/spellbook/adopt_look(obj/item/rogueweapon/spellbook/look)
 	. = ..()
 	if(istype(look))
@@ -2100,3 +2105,16 @@
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Ssangsudo."
 	target_items = list(/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo)
 	result_item = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/limekatana
+
+// PersephoneQ
+/obj/item/enchantingkit/sakanoue_nodachi
+	name = "'Shayō' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Nodachi."
+	target_items = list(/obj/item/rogueweapon/greatsword/nodachi)
+	result_item = /obj/item/rogueweapon/greatsword/nodachi/sakanoue
+
+/obj/item/enchantingkit/sakanoue_saya
+	name = "'Ornate Kazengun Saya' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Nodachi's Saya."
+	target_items = list(/obj/item/rogueweapon/scabbard/gwstrap/nodachi)
+	result_item = /obj/item/rogueweapon/scabbard/gwstrap/nodachi/sakanoue

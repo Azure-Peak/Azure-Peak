@@ -5890,3 +5890,21 @@
 			boobed_detail = FALSE
 
 		H.update_inv_wear_suit()
+
+// PersephoneQ
+/obj/item/rogueweapon/greatsword/nodachi/sakanoue
+	name = "<font color='#7776a2'>斜陽</font> <font color='#FFC922'>|</font> <font color='#7776a2'>Shayō</font>"
+	desc = "A weighted, single-edged blade from the Kazengi isles, built for unhorsing cavalry riders. This one is oversized, nearly as tall as a man upright, \
+	and bears a handle wrapped in sunset-lit silk, vibrant and opulent. The tsuba, or guard, is forged in the shape of a setting sun. Just above it, someone has \
+	engraved '斜陽' into the gleaming steel of the blade.</br><i><font color='#FFC922'>The heirloom blade of Clan Sakanoue.</font></i>"
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon_state = "sakanoue"
+	sheathe_icon = "sakanoue"
+
+/obj/item/rogueweapon/scabbard/gwstrap/nodachi/sakanoue
+	name = "<font color='#7776a2'>Ornate Kazengun Saya</font>"
+	desc = "A fitted wooden scabbard meant to be paired with its accompanying blade, this one sized for the shape and curve of a large odachi. \
+	The wood has been polished to a mirror sheen and the fittings are dyed in the sunset colours of a noble Kazengunese clan."
+	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon_state = "sakanoue_saya"
+	item_state = "sakanoue_saya"

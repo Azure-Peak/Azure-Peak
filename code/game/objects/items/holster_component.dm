@@ -181,9 +181,9 @@
 	var/obj/item/I = parent
 	if(use_icons)
 		if(sheathed)
-			I.icon_state = "[initial(I.icon_state)]_[sheathed.sheathe_icon]"
+			I.icon_state = "[I.get_base_icon_state()]_[sheathed.sheathe_icon]"
 		else
-			I.icon_state = "[initial(I.icon_state)]"
+			I.icon_state = I.get_base_icon_state()
 
 		I.update_slot_icon()
 
