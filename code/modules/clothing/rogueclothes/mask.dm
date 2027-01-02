@@ -6,6 +6,7 @@
 	else
 		alternate_worn_layer = BACK_LAYER //Above Hair Layer
 	user.update_inv_wear_mask()
+	user.update_inv_head()
 
 /obj/item/clothing/mask/rogue
 	name = ""
@@ -20,10 +21,13 @@
 /obj/item/clothing/mask/rogue/attack_right(mob/user)
 	. = ..()
 
-	if(!adjustable && initial(flags_inv) & HIDEFACE)
-		flags_inv ^= HIDEFACE
-		to_chat(user, span_notice("I adjust mask to [flags_inv & HIDEFACE ? "conceal" : "reveal"] identity."))
-		user.update_inv_wear_mask()
+	if(!adjustable)
+		if(initial(flags_inv) & HIDEFACE)
+			flags_inv ^= HIDEFACE
+			to_chat(user, span_notice("I adjust mask to [flags_inv & HIDEFACE ? "conceal" : "reveal"] identity."))
+			user.update_inv_wear_mask()
+		else
+			return
 
 /obj/item/clothing/mask/rogue/AltRightClick(mob/user)
 	. = ..()
@@ -492,6 +496,56 @@
 	icon_state = "goldmaskc"
 	max_integrity = ARMOR_INT_MASK_GOLD
 	smeltresult = /obj/item/ingot/gold
+
+/obj/item/clothing/mask/rogue/facemask/goldnosechain
+	name = "gold nosechain"
+	icon_state = "nosechain_g"
+	desc = "A fashionable nose chain with two rings."
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	armor = null
+	adjustable = FALSE
+	flags_inv = null
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
+	body_parts_covered = null
+	smeltresult = /obj/item/ingot/gold
+
+/obj/item/clothing/mask/rogue/facemask/silvernosechain
+	name = "silver nosechain"
+	icon_state = "nosechain_s"
+	desc = "A fashionable nose chain with two rings."
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	armor = null
+	adjustable = FALSE
+	flags_inv = null
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
+	body_parts_covered = null
+	smeltresult = /obj/item/ingot/silver
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+	materia = list(/datum/materia_aspect/lunar)
+
+/obj/item/clothing/mask/rogue/facemask/goldveil
+	name = "golden face veil"
+	icon_state = "veil_g"
+	desc = "A veil made out of golden chains."
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	armor = null
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
+	body_parts_covered = FACE
+	smeltresult = /obj/item/ingot/gold
+
+/obj/item/clothing/mask/rogue/facemask/silverveil
+	name = "silver face veil"
+	icon_state = "veil_s"
+	desc = "A veil made out of silver chains."
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	armor = null
+	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
+	body_parts_covered = FACE
+	smeltresult = /obj/item/ingot/silver
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+	materia = list(/datum/materia_aspect/lunar)
 
 /obj/item/clothing/mask/rogue/facemask/yoruku_oni
 	name = "oni mask"

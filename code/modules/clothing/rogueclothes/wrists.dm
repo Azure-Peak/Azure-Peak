@@ -282,6 +282,27 @@
 	GLOB.lordcolor -= src
 	return ..()
 
+/obj/item/clothing/wrists/roguetown/goldbracelet
+	name = "gold bracelets"
+	desc = "A pair of purely decorative golden bracelets, polished to a mirror sheen."
+	slot_flags = ITEM_SLOT_WRISTS
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	icon_state = "braceletg"
+	anvilrepair = /datum/skill/craft/armorsmithing
+	smeltresult = /obj/item/ingot/gold
+
+/obj/item/clothing/wrists/roguetown/silverbracelet
+	name = "silver bracelets"
+	desc = "A pair of purely decorative silver bracelets, polished to a mirror sheen."
+	slot_flags = ITEM_SLOT_WRISTS
+	drop_sound = 'sound/foley/dropsound/chain_drop.ogg'
+	icon_state = "bracelets"
+	anvilrepair = /datum/skill/craft/armorsmithing
+	smeltresult = /obj/item/ingot/silver
+	is_silver = TRUE
+	is_lesser_silver = TRUE
+	materia = list(/datum/materia_aspect/lunar)
+
 /obj/item/clothing/wrists/roguetown/bracers/brigandine
 	name = "brigandine rerebraces"
 	desc = "Brigandine bracers, pauldrons and a set of metal couters, designed to protect the arms while still providing almost complete free range of movement."

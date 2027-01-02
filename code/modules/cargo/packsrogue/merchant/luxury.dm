@@ -88,14 +88,69 @@
 	contains = list(/obj/item/clothing/neck/roguetown/talkstone)
 
 /datum/supply_pack/rogue/luxury/circlet
-	name = "Circlet"
+	name = "Gold Circlet"
 	cost = 80
 	contains = list(/obj/item/clothing/head/roguetown/circlet)
+
+/datum/supply_pack/rogue/luxury/headdressgold
+	name = "Gold Headdress"
+	cost = 120
+	contains = list(/obj/item/clothing/head/roguetown/circlet/goldheaddress)
+
+/datum/supply_pack/rogue/luxury/nosechaingold
+	name = "Gold Nosechain"
+	cost = 120
+	contains = list(/obj/item/clothing/mask/rogue/facemask/goldnosechain)
+
+/datum/supply_pack/rogue/luxury/diademgold
+	name = "Gold Diadem"
+	cost = 120
+	contains = list(/obj/item/clothing/head/roguetown/circlet/golddiadem)
+
+/datum/supply_pack/rogue/luxury/braceletsgold
+	name = "Gold Bracelets"
+	cost = 120
+	contains = list(/obj/item/clothing/wrists/roguetown/goldbracelet)
+
+/datum/supply_pack/rogue/luxury/amuletgold
+	name = "Gold Amulet"
+	cost = 120
+	contains = list(/obj/item/clothing/neck/roguetown/carved/goldamulet)
+
+/datum/supply_pack/rogue/luxury/headdresssilver
+	name = "Silver Headdress"
+	cost = 100
+	contains = list(/obj/item/clothing/head/roguetown/circlet/silverheaddress)
+
+/datum/supply_pack/rogue/luxury/nosechainsilver
+	name = "Silver Nosechain"
+	cost = 100
+	contains = list(/obj/item/clothing/mask/rogue/facemask/silvernosechain)
+
+/datum/supply_pack/rogue/luxury/diademsilver
+	name = "Silver Diadem"
+	cost = 100
+	contains = list(/obj/item/clothing/head/roguetown/circlet/silverdiadem)
+
+/datum/supply_pack/rogue/luxury/braceletssilver
+	name = "Silver Bracelets"
+	cost = 100
+	contains = list(/obj/item/clothing/wrists/roguetown/silverbracelet)
+
+/datum/supply_pack/rogue/luxury/amuletsilver
+	name = "Silver Amulet"
+	cost = 100
+	contains = list(/obj/item/clothing/neck/roguetown/carved/silveramulet)
 
 /datum/supply_pack/rogue/luxury/goldring
 	name = "Gold Ring"
 	cost = 70
 	contains = list(/obj/item/clothing/ring/gold)
+
+/datum/supply_pack/rogue/luxury/silvrering
+	name = "Silver Ring"
+	cost = 55
+	contains = list(/obj/item/clothing/ring/silver)
 
 /datum/supply_pack/rogue/luxury/signet
 	name = "Signet"
