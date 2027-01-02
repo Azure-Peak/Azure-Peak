@@ -210,7 +210,7 @@
 			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
 			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
 		if("Umbra")
-			H.put_in_hands(new /obj/item/rogueweapon/mace/maul/noc(H))
+			H.put_in_hands(new /obj/item/rogueweapon/mace/maul/grand/noc(H))
 			H.adjust_skillrank(/datum/skill/combat/maces, SKILL_LEVEL_NOVICE, TRUE)
 			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
 		if("Swift End")
