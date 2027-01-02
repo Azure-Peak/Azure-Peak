@@ -5,6 +5,7 @@
 	job = "Azurian Poacher"
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	origin = /datum/virtue/origin/azuria
 	threat_point = THREAT_HIGH
 	body = /datum/npc_body/northern_commoner/soldier/highwayman
 	patron = NPC_MARTIAL_PATRONS

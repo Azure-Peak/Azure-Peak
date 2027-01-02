@@ -2,6 +2,7 @@
 
 /datum/npc_archetype/skeleton
 	abstract_type = /datum/npc_archetype/skeleton
+	origin = /datum/virtue/origin/unselectable/skeleton
 	stat_modifiers = list("constitution" = -2, "willpower" = 2, "intelligence" = -6)
 	tactics = NPC_TACTICS_NONE
 	category = FACTION_UNDEAD
@@ -191,6 +192,7 @@
 
 /datum/npc_archetype/skeleton/bogguard
 	name = "Bog Skeleton"
+	origin = /datum/virtue/origin/azuria
 	threat_point = THREAT_MODERATE
 	statpack = /datum/npc_statpack/line/t1
 	armor_training = ARMOR_CLASS_MEDIUM
@@ -314,6 +316,7 @@
 
 /datum/npc_archetype/skeleton/notorious/bog_master
 	name = "Bog Skeleton Master"
+	origin = /datum/virtue/origin/azuria
 	name_culture = /datum/name_culture/azurian
 	stat_modifiers = list("strength" = 2, "willpower" = 1, "constitution" = 2)
 	loadouts = list(

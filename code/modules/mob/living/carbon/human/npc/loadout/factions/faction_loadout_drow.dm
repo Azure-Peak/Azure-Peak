@@ -5,6 +5,7 @@
 	job = "Drow Raider"
 	category = FACTION_DROW
 	faction_tag = "underdark"
+	origin = /datum/virtue/origin/racial/underdark
 	// Elven quickness, and hardier than the light role assumes since they raid rather than skirmish.
 	stat_modifiers = list("speed" = 1, "constitution" = 2)
 	melee = SKILL_LEVEL_EXPERT

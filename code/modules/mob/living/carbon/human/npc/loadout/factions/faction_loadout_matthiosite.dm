@@ -5,6 +5,7 @@
 	job = "Matthiosite"
 	category = FACTION_DUNDEAD
 	faction_tag = FACTION_DUNDEAD
+	origin = /datum/virtue/origin/azuria
 	threat_point = THREAT_HIGH
 	body = /datum/npc_body/northern_commoner/soldier/matthiosite
 	patron = /datum/patron/inhumen/matthios

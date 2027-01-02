@@ -63,6 +63,7 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 	var/threat_point = 0
 	var/body
 	var/name_culture
+	var/origin
 	var/statpack
 	var/patron
 	var/joins_cabal = TRUE
@@ -142,11 +143,20 @@ GLOBAL_LIST_INIT(npc_custom_fit_valuables, list(
 	grant_loadout_spells(H, outfit.loadouts)
 	grant_npc_inspiration(H, outfit.loadouts)
 	apply_stat_modifiers(H)
+	var/datum/name_culture/culture = get_npc_part(name_culture)
+	var/datum/name_culture/heritage = culture?.resolve_mix()
+	apply_origin(H, heritage)
 	if(npc_body)
 		npc_body.apply_appearance(H)
-		npc_body.apply_name(H, get_npc_part(name_culture))
+		npc_body.apply_name(H, culture, heritage)
 		npc_body.finish(H)
 	H.fill_energy()
+
+/datum/npc_archetype/proc/apply_origin(mob/living/carbon/human/H, datum/name_culture/heritage)
+	var/datum/virtue/origin/homeland = resolve_npc_pick(origin) || heritage?.origin
+	if(!homeland || !H.dna?.species)
+		return
+	H.dna.species.origin = initial(homeland.origin_name)
 
 /datum/npc_archetype/proc/give_custom_fit_pouch(mob/living/carbon/human/H)
 	if((!custom_fit_kit && !carries_pouch) || !prob(NPC_CUSTOM_FIT_POUCH_CHANCE))

@@ -5,6 +5,7 @@
 	job = "Bog Deserter"
 	category = FACTION_BANDITS
 	faction_tag = "bandits"
+	origin = /datum/virtue/origin/azuria
 	threat_point = THREAT_DANGEROUS
 	body = /datum/npc_body/northern_commoner/soldier/bog_deserter
 	armor_training = ARMOR_CLASS_HEAVY

@@ -27,6 +27,7 @@
 	abstract_type = /datum/npc_archetype/infamous/anthraxi
 	category = FACTION_DROW
 	faction_tag = "underdark"
+	origin = /datum/virtue/origin/racial/underdark
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	survival = SKILL_LEVEL_JOURNEYMAN
 	athletics = SKILL_LEVEL_EXPERT

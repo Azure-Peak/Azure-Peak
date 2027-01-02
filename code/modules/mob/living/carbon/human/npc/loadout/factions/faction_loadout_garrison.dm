@@ -3,6 +3,7 @@
 /datum/npc_archetype/garrison
 	abstract_type = /datum/npc_archetype/garrison
 	category = FACTION_STATION
+	origin = /datum/virtue/origin/azuria
 	threat_point = THREAT_DEADLY
 	body = /datum/npc_body/northern_commoner/soldier/garrison
 	statpack = /datum/npc_statpack/racial_base

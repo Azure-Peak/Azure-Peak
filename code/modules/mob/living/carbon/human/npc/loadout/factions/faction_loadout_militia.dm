@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/militia
+	origin = /datum/virtue/origin/azuria
 	tactics = NPC_TACTICS_BASIC
 	name = "Militia"
 	job = "Militia"

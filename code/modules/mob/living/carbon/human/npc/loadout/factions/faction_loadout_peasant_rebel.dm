@@ -3,6 +3,7 @@
 /datum/npc_archetype/peasant_rebel
 	abstract_type = /datum/npc_archetype/peasant_rebel
 	job = "Peasant Rebel"
+	origin = /datum/virtue/origin/azuria
 	tactics = NPC_TACTICS_BASIC
 	category = FACTION_BANDITS
 	faction_tag = "bandits"

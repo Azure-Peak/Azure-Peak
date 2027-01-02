@@ -28,6 +28,7 @@
 	job = "Drakkyn Thrall"
 	category = FACTION_LIZARDS
 	faction_tag = FACTION_LIZARDS
+	origin = /datum/virtue/origin/lirvas
 	body = /datum/npc_body/drakkyn_thrall
 
 /datum/npc_archetype/highwayman/archer/drakkyn_thrall
@@ -35,6 +36,7 @@
 	job = "Drakkyn Thrall Archer"
 	category = FACTION_LIZARDS
 	faction_tag = FACTION_LIZARDS
+	origin = /datum/virtue/origin/lirvas
 	body = /datum/npc_body/drakkyn_thrall
 
 /datum/npc_archetype/highwayman/caster/pyromancer/drakkyn_thrall
@@ -42,6 +44,7 @@
 	job = "Drakkyn Thrall Pyromancer"
 	category = FACTION_LIZARDS
 	faction_tag = FACTION_LIZARDS
+	origin = /datum/virtue/origin/lirvas
 	body = /datum/npc_body/drakkyn_thrall
 
 /datum/npc_archetype/highwayman/road_knight/drakkyn_thrall
@@ -49,6 +52,7 @@
 	job = "Drakkyn Thrall Guard"
 	category = FACTION_LIZARDS
 	faction_tag = FACTION_LIZARDS
+	origin = /datum/virtue/origin/lirvas
 	body = /datum/npc_body/drakkyn_thrall
 
 /datum/npc_body/drakkyn_thrall
