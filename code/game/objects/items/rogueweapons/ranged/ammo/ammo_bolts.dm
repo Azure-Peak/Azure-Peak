@@ -19,6 +19,77 @@
 	tumbles_when_thrown = FALSE
 	icon = 'icons/roguetown/weapons/ranged/ammo32.dmi'
 
+/obj/item/ammo_casing/caseless/rogue/bolt/light
+	name = "light bolt"
+	desc = "A lighter, far less sturdier bolt. Made for smaller crossbows."
+	icon_state = "light_bolt"
+	caliber = "lightbolt"
+	ammo_weight = 0.65
+	projectile_type = /obj/projectile/bullet/reusable/bolt/light
+
+/obj/item/ammo_casing/caseless/rogue/bolt/aalloy
+	name = "decrepit bolt"
+	desc = "An ancient bolt, tipped with rotted metal. It lacks the luster that it once held, many centuries ago."
+	icon_state = "ancientbolt"
+	projectile_type = /obj/projectile/bullet/reusable/bolt/aalloy
+	color = "#bb9696"
+
+/obj/item/ammo_casing/caseless/rogue/bolt/paalloy
+	name = "ancient bolt"
+	desc = "An ancient bolt, tipped with polished gilbranze. The razor-thin tip \
+	resembles a sabot more than an arrowhead; something that most alloys cannot reliably withstand."
+	icon_state = "ancientbolt"
+	projectile_type = /obj/projectile/bullet/reusable/bolt/paalloy
+
+/obj/item/ammo_casing/caseless/rogue/bolt/bronze
+	name = "bronze bolt"
+	desc = "Bronze and wood, fitted by-hand to fashion a bolt's fuselage. The \
+	design, perfected over a millennium of trial-and-error, sails with tremendous haste."
+	icon_state = "bronzebolt"
+	projectile_type = /obj/projectile/bullet/reusable/bolt/bronze
+
+/obj/item/ammo_casing/caseless/rogue/bolt/blunt
+	name = "blunt bolt"
+	desc = "A crossbow bolt without the part that pierces skulls. That doesn't mean it won't kill you."
+	projectile_type = /obj/projectile/bullet/reusable/bolt/blunt
+	possible_item_intents = list(/datum/intent/mace/strike)
+	icon_state = "bolt_blunt"
+	force = 5
+
+/obj/item/ammo_casing/caseless/rogue/bolt/holy
+	name = "sunderbolt"
+	desc = "A silver-tipped bolt, containing a small vial of holy water. Though it inflicts lesser wounds on living flesh, it exceeds \
+	when employed against the unholy; a snap and a crack, followed by a fiery surprise. </br>'One baptism for the remission of sins.'"
+	projectile_type = /obj/projectile/bullet/reusable/bolt/holy
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust)
+	caliber = "regbolt"
+	icon_state = "bolt_holywater"
+
+/obj/item/ammo_casing/caseless/rogue/bolt/lightholy
+	name = "light sunderbolt"
+	desc = "A compact silver-tipped bolt, containing a small vial of holy water. Though it inflicts lesser wounds on living flesh, it exceeds when \
+	employed against the unholy; a snap and a crack, followed by a fiery surprise. </br>'One baptism for the remission of sins.'"
+	projectile_type = /obj/projectile/bullet/reusable/bolt/light/holy //Most of the effectiveness comes from the debuffs, rather than the damage itself. Simple, but sweet.
+	possible_item_intents = list(/datum/intent/dagger/cut, /datum/intent/dagger/thrust)
+	caliber = "lightbolt"
+	icon_state = "light_bolt_holywater"
+	ammo_weight = 0.65
+
+/obj/projectile/bullet/reusable/bolt/light/holy
+	name = "light sunderbolt"
+	damage = 35
+	icon_state = "bolthwater_proj"
+	ammo_type = /obj/item/ammo_casing/caseless/rogue/bolt/lightholy
+	embedchance = 100
+	poisontype = /datum/reagent/water/blessed
+	poisonamount = 7
+	is_silver_proj = TRUE
+	antibeast_factor = ANTIBEAST_EXCEPTIONAL
+	speed = 0.8
+	min_range = MIN_BOLT_RANGE - 1
+	max_range = MAX_BOLT_RANGE - 1
+	dam_falloff_factor = DAM_FALLOFF_BOLT
+
 /obj/projectile/bullet/reusable/bolt
 	name = "bolt"
 	damage = 70

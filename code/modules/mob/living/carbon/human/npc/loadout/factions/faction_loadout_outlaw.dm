@@ -459,7 +459,7 @@
 	beltl = /obj/item/flashlight/flare/torch/lantern/prelit
 	r_hand = /obj/item/rogueweapon/sword/rapier
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow
-	backl = /obj/item/quiver/npc
+	backl = /obj/item/quiver/arrows
 	backpack_contents = list(
 		/obj/item/reagent_containers/glass/bottle/waterskin/water,
 		/obj/item/reagent_containers/glass/bottle/alchemical/healthpot,

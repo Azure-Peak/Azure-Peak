@@ -261,13 +261,13 @@
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 	r_hand = /obj/item/rogueweapon/huntingknife/stoneknife
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-	backl = /obj/item/quiver/npc/stone
+	backl = /obj/item/quiver/stonearrows
 
 /datum/npc_loadout/kit/goblin_sling
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 	r_hand = /obj/item/rogueweapon/huntingknife/stoneknife
 	wrists = /obj/item/gun/ballistic/revolver/grenadelauncher/sling
-	neck = /obj/item/quiver/sling/npc
+	neck = /obj/item/quiver/sling/stone
 
 /datum/npc_loadout/kit/goblin_bombs
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin

@@ -246,9 +246,9 @@
 /datum/npc_loadout/weapon/deserter_bow
 	r_hand = /obj/item/rogueweapon/sword/iron
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
-	backl = /obj/item/quiver/npc
+	backl = /obj/item/quiver/arrows
 
 /datum/npc_loadout/weapon/deserter_crossbow
 	r_hand = /obj/item/rogueweapon/sword/iron
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/iron
-	backl = /obj/item/quiver/bolt/npc
+	backl = /obj/item/quiver/bolt/standard

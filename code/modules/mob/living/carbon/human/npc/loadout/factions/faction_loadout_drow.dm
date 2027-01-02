@@ -253,7 +253,7 @@
 /datum/npc_loadout/weapon/drow_bow
 	r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/stalker
 	backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve
-	backl = /obj/item/quiver/npc
+	backl = /obj/item/quiver/arrows
 
 /datum/npc_loadout/weapon/drow_scourge
 	r_hand = /obj/item/rogueweapon/whip/spiderwhip
