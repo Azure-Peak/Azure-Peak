@@ -1,5 +1,6 @@
 //Bobcats are a faster, still hostile, predator — stronger than raccoons but weaker than volfs.
 /mob/living/simple_animal/hostile/retaliate/rogue/bobcat
+	mob_size = MOB_SIZE_SMALL
 	attack_aim = MOB_AIM_LOW
 	anatomy_type = /datum/anatomy/quadruped/trash
 	icon = 'icons/roguetown/mob/monster/bobcat.dmi'
@@ -39,12 +40,10 @@
 	melee_damage_lower = 15
 	melee_damage_upper = 25
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks,
 					/obj/item/natural/bone,
 					/obj/item/natural/hide)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 6
 	STASTR = 6
 	STASPD = 15

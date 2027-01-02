@@ -150,7 +150,7 @@ const SourceRow = (props: { source: Source }) => {
 
 export const SourceList = () => {
   const { act, data } = useBackend<Data>();
-  const { sources, others = [] } = data;
+  const { sources, others = [], chronicles = [] } = data;
 
   return (
     <Section title="Logs" fill scrollable>
@@ -175,6 +175,29 @@ export const SourceList = () => {
                   icon="download"
                   tooltip="Download"
                   onClick={() => act('download', { file })}
+                />
+              </Stack.Item>
+            </Stack>
+          ))}
+        </Collapsible>
+      )}
+      {!!chronicles.length && (
+        <Collapsible title={`Chronicle stats (${chronicles.length})`}>
+          {chronicles.map((file) => (
+            <Stack key={file} align="center">
+              <Stack.Item grow style={{ wordBreak: 'break-all' }}>
+                {file}
+              </Stack.Item>
+              <Stack.Item>
+                <Button
+                  icon="external-link-alt"
+                  tooltip="Open in your text editor"
+                  onClick={() => act('chronicle', { file, open: true })}
+                />
+                <Button
+                  icon="download"
+                  tooltip="Download"
+                  onClick={() => act('chronicle', { file })}
                 />
               </Stack.Item>
             </Stack>

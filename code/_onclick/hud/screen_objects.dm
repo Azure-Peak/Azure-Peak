@@ -412,7 +412,9 @@
 		var/mob/M = usr
 		M.playsound_local(M, 'sound/misc/click.ogg', 100)
 	if(usr.stat == CONSCIOUS)
-		usr.dropItemToGround(usr.get_active_held_item())
+		var/obj/item/held = usr.get_active_held_item()
+		if(held && !held.on_drop_key(usr))
+			usr.dropItemToGround(held)
 
 /atom/movable/screen/act_intent
 	name = "intent"
@@ -1640,6 +1642,15 @@
 				H.mind.display_known_people(H)
 			else
 				to_chat(H, "<span class='warning'>I don't know anyone.</span>")
+	else if(isanimal(usr))
+		examine_ui(usr)
+
+/atom/movable/screen/healths/blood/examine_ui(mob/user)
+	if(isanimal(user))
+		var/mob/living/simple_animal/creature = user
+		to_chat(user, span_info("<b>Health:</b> [max(CEILING(creature.health, 1), 0)] / [creature.maxHealth]"))
+	else
+		..()
 
 /atom/movable/screen/splash
 	icon = 'icons/blank_title.png'
@@ -2099,11 +2110,6 @@
 		if("dawn")
 			icon_state = "dawn"
 			name = "Sir Sun - Dawn"
-	for(var/datum/weather/rain/R in SSweather.curweathers)
-		if(R.stage < 2)
-			add_overlay("clouds")
-		if(R.stage == 2)
-			add_overlay("rainlay")
 
 /atom/movable/screen/proc/set_meter_fill(ratio)
 	ratio = clamp(ratio, 0, 1)

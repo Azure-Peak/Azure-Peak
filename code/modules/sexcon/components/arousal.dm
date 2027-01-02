@@ -166,6 +166,11 @@
 	var/mob/living/mob = parent
 	var/list/parent_sessions = return_sessions_with_user(parent)
 	var/datum/sex_session/highest_priority = return_highest_priority_action(parent_sessions, parent)
+	if(!highest_priority)
+		mob.visible_message(span_love("[mob] makes a mess!"))
+		new /obj/effect/decal/cleanable/coom(get_turf(parent))
+		after_ejaculation(null, mob, mob)
+		return
 	var/mob/living/carbon/human/climaxer
 	var/mob/living/carbon/human/partner
 	var/datum/sex_action/action = SEX_ACTION(highest_priority.current_action)
@@ -187,23 +192,17 @@
 		mob.visible_message(span_love("[mob] climaxes, yet nothing is released!"), vision_distance = (highest_priority.doing_subtly ? 1 : DEFAULT_MESSAGE_RANGE))
 		after_ejaculation(action, climaxer, partner)
 		return
-	if(!highest_priority)	// We reached this part without a dedicated session.
-		mob.visible_message(span_love("[mob] makes a mess!"))
+	var/return_message = action.handle_climax_message(climaxer, partner)
+	if(!return_message)
+		mob.visible_message(span_love("[mob] makes a mess!"), vision_distance = (highest_priority.doing_subtly ? 1 : DEFAULT_MESSAGE_RANGE))
 		var/turf/turf = get_turf(parent)
-		new /obj/effect/decal/cleanable/coom(turf)
+		if(!highest_priority.doing_subtly)
+			new /obj/effect/decal/cleanable/coom(turf)
 		after_ejaculation(action, climaxer, partner)
 	else
-		var/return_message = action.handle_climax_message(climaxer, partner)
-		if(!return_message)
-			mob.visible_message(span_love("[mob] makes a mess!"), vision_distance = (highest_priority.doing_subtly ? 1 : DEFAULT_MESSAGE_RANGE))
-			var/turf/turf = get_turf(parent)
-			if(!highest_priority.doing_subtly)
-				new /obj/effect/decal/cleanable/coom(turf)
-			after_ejaculation(action, climaxer, partner)
-		else
-			handle_climax(return_message, climaxer, partner, action)
-		if(action.knot_on_finish)
-			action.try_knot_on_climax(mob, partner)
+		handle_climax(return_message, climaxer, partner, action)
+	if(action.knot_on_finish)
+		action.try_knot_on_climax(mob, partner)
 
 /datum/component/arousal/proc/ejaculate_special()
 	var/mob/living/mob = parent

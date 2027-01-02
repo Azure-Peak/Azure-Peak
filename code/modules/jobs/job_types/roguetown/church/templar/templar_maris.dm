@@ -30,6 +30,9 @@
 		/datum/skill/craft/cooking = SKILL_LEVEL_APPRENTICE, // fish fillet drying
 	)
 	subclass_languages = list(/datum/language/abyssal)
+	subclass_choices = list(
+		/datum/class_choice/maris_weapon,
+	)
 
 /datum/outfit/job/roguetown/maris/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -59,13 +62,18 @@
 	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_2)
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_MIDDLE_CLASS, H, "Church Funding.", mint_new = TRUE, mint_label = "Church funding", income_acct = LEDGER_CITIZEN_ESTATE)
-	var/weapons = list("Discipline - Unarmed","Knuckledusters","Paintbrush")
-	var/weapon_choice = input(H,"Choose your weapon.", "TAKE UP ARMS") as anything in weapons
-	switch(weapon_choice)
-		if("Discipline - Unarmed")
-			H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
-			H.put_in_hands(new /obj/item/clothing/gloves/roguetown/bandages/pugilist(H))
-		if("Knuckledusters")
-			H.put_in_hands(new /obj/item/clothing/gloves/roguetown/knuckles(H))
-		if("Paintbrush")
-			r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint
+
+/datum/class_choice/maris_weapon
+	name = "Weapon"
+	options = list(
+		"Discipline - Unarmed" = list(
+			"skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_MASTER),
+			"r_hand" = /obj/item/clothing/gloves/roguetown/bandages/pugilist,
+		),
+		"Knuckledusters" = list(
+			"r_hand" = /obj/item/clothing/gloves/roguetown/knuckles,
+		),
+		"Paintbrush" = list(
+			"r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint,
+		),
+	)

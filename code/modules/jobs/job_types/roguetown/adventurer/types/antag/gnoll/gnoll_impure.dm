@@ -6,6 +6,9 @@
 	reset_stats = TRUE
 
 	category_tags = list(CTAG_GNOLL_IMPURE)
+	subclass_choices = list(
+		/datum/class_choice/gnoll_pelt,
+	)
 	outfit = /datum/outfit/job/roguetown/gnoll_impure
 	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_UNLYCKERABLE, TRAIT_NOWW, TRAIT_UNCONVERTIBLE) // Surely this won't be broken.
 	reset_stats = TRUE
@@ -25,13 +28,18 @@
 		/datum/skill/misc/sneaking = SKILL_LEVEL_EXPERT,
 		/datum/skill/misc/hunting = SKILL_LEVEL_APPRENTICE,
 	)
+	subclass_spells = list(
+		/datum/action/cooldown/spell/gnoll/claws,
+	)
 	cmode_music = 'sound/music/combat_graggar.ogg'
 
 /datum/outfit/job/roguetown/gnoll_impure
-	var/vamp_armor_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/impure
-	var/max_fury_stacks = 60
-	var/shard_threshold = 44
-	var/shard_repair_value = 20
+	name_role = "GNOLL"
+	var/head_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/head/impure
+	var/torso_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/torso/impure
+	var/arm_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/arms/impure
+	var/leg_pelt_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/legs/impure
+	var/underhide_type = /obj/item/clothing/suit/roguetown/armor/vampiric/gnoll/underhide/impure
 
 /datum/outfit/job/roguetown/gnoll_impure/pre_equip(mob/living/carbon/human/H)
 	if(H.mind && !H.mind.has_antag_datum(/datum/antagonist/gnoll))
@@ -39,28 +47,15 @@
 		H.mind.add_antag_datum(new_antag)
 		add_verb(H, /mob/living/carbon/human/proc/gnoll_inspect_skin)
 	H.set_species(/datum/species/gnoll)
-	H.skin_armor = new vamp_armor_type(H)
-	H.AddComponent(/datum/component/vampiric_striker, shard_threshold, shard_repair_value, max_fury_stacks)
+	H.equip_gnoll_pelts(head_pelt_type, torso_pelt_type, arm_pelt_type, leg_pelt_type, underhide_type)
 	don_pelt(H)
+	if(H.mind)
+		ask_class_choices(H, extra_defaults = list("Name" = "[pick(GLOB.wolf_prefixes)] [pick(GLOB.wolf_suffixes)]"))
+		to_chat(H, span_notice("Your name is now [H.real_name]."))
 
 /datum/outfit/job/roguetown/gnoll_impure/proc/don_pelt(mob/living/carbon/human/H)
 	if(H.mind)
-		var/pelts = list("firepelt", "rotpelt", "whitepelt", "bloodpelt", "nightpelt", "darkpelt")
-		var/pelt_choice = tgui_input_list(H, "Choose your pelt.", "SPILL THEIR ENTRAILS.", pelts)
 		H.set_blindness(0)
-		H.icon_state = "[pelt_choice]"
-		H.dna?.species?.custom_base_icon = "[pelt_choice]"
-		H.regenerate_icons()
-		H.AddSpell(new /obj/effect/proc_holder/spell/self/claws/gnoll)
 		H.set_patron(/datum/patron/inhumen/graggar)
 
 		to_chat(H, span_bignotice("Born out of echoes of violence, I am no true champion of Graggar. But whoever summoned me is, even if they don't heed his call. They've bested his mightiest gnolls, ready to provide a worthy challenge. As long as they don't deny any honorable duels, I shall serve them."))
-		spawn(50)
-			var/name_choice = alert(H, "What name do you want?", "MY NAME IS [H.real_name]", "Pick New Name", "Random Gnoll Name")
-			switch(name_choice)
-				if("Pick New Name")
-					H.choose_name_popup("GNOLL")
-					to_chat(H, span_notice("Your name is now [H.real_name]."))
-				if("Random Gnoll Name")
-					H.real_name = "[pick(GLOB.wolf_prefixes)] [pick(GLOB.wolf_suffixes)]"
-					to_chat(H, span_notice("Your name is now [H.real_name]."))

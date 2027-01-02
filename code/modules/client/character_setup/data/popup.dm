@@ -39,6 +39,8 @@
 			data = ui_data_popup_virtue(user)
 		if(PREFERENCE_POPUP_QUIRK)
 			data = ui_data_popup_quirk(user)
+		if(PREFERENCE_POPUP_VOICEPACK_SELECT)
+			data = ui_data_popup_voicepack_select(user)
 
 	// doing this kinda weird pattern allows us to shrink the switch statement
 	if(!data)

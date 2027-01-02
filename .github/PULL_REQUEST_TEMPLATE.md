@@ -1,3 +1,5 @@
+<!-- Read the contributing guide before opening a PR: https://github.com/Azure-Peak/Azure-Peak/blob/main/.github/CONTRIBUTING.md -->
+
 ## About The Pull Request
 
 <!-- Describe your pull request. Avoid text walls, use concise bullet points for easier readability. Document every change, or this can delay review and even discourage maintainers from merging your PR. -->

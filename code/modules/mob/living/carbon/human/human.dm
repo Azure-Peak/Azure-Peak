@@ -13,7 +13,7 @@
 					user.visible_message("<span class='danger'>[user] starts to shave [src]'s stubble with [held_item].</span>")
 				if(do_after(user, 50, needhand = 1, target = src))
 					has_stubble = FALSE
-					update_hair()
+					rebuild_obscured_flags()
 				else
 					held_item.melee_attack_chain(user, src, params)
 			else if(facial_hairstyle != "None")
@@ -23,7 +23,7 @@
 					user.visible_message("<span class='danger'>[user] starts to shave [src]'s facehairs with [held_item].</span>")
 				if(do_after(user, 50, needhand = 1, target = src))
 					facial_hairstyle = "None"
-					update_hair()
+					rebuild_obscured_flags()
 					record_round_statistic(STATS_BEARDS_SHAVED)
 					if(dna?.species)
 						if(dna.species.id == "dwarf")
@@ -102,6 +102,8 @@
 	. = ..()
 	if(!GetComponent(/datum/component/arousal))
 		AddComponent(/datum/component/arousal)
+	if(devotion?.npc_granted)
+		devotion.on_player_takeover()
 
 /mob/living/carbon/human/ZImpactDamage(turf/T, levels)
 	var/obj/item/bodypart/affecting
@@ -168,7 +170,7 @@
 		for(var/datum/weakref/W as anything in incoming_fellowship_invites)
 			var/datum/fellowship/F = W.resolve()
 			if(F)
-				F.remove_pending_invite(real_name)
+				F.remove_pending_invite(weak_reference)
 		incoming_fellowship_invites.Cut()
 	return ..()
 
@@ -372,7 +374,6 @@
 		facial_hairstyle = "Shaved"
 	hairstyle = pick("Bedhead", "Bedhead 2", "Bedhead 3")
 	update_body()
-	update_hair()
 
 /mob/living/carbon/human/proc/do_cpr(mob/living/carbon/C)
 	CHECK_DNA_AND_SPECIES(C)
@@ -643,13 +644,8 @@
 	return TRUE
 
 /mob/living/carbon/human/vomit(lost_nutrition = 10, blood = 0, stun = 1, distance = 0, message = 1, toxic = 0)
-	if(blood && (NOBLOOD in dna.species.species_traits) && !HAS_TRAIT(src, TRAIT_TOXINLOVER))
-		if(message)
-			visible_message(span_warning("[src] dry heaves!"), \
-							span_danger("I try to throw up, but there's nothing in your stomach!"))
-		if(stun)
-			Immobilize(200)
-		return 1
+	if(blood && (NOBLOOD in dna.species.species_traits))
+		return TRUE
 	..()
 
 /mob/living/carbon/human/vv_get_dropdown()

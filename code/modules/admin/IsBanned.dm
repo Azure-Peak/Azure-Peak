@@ -65,7 +65,7 @@ GLOBAL_VAR(last_connection)
 
 	//Guest Checking
 	if(!real_bans_only && !C && IsGuestKey(key))
-		if (CONFIG_GET(flag/guest_ban))
+		if (CONFIG_GET(flag/guest_ban) && !(testing_bypass_enabled() && is_localhost_address(address)))
 			log_access("Failed Login: [key] - Guests not allowed")
 			return list("reason"="guest", "desc"="\nReason: Guests not allowed. Please sign in with a byond account.")
 		if (CONFIG_GET(flag/panic_bunker) && SSdbcore.Connect())

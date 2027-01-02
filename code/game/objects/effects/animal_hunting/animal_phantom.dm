@@ -42,6 +42,8 @@
 	var/turf/T = get_turf(src)
 	if(T)
 		var/mob/living/real_mob = new mob_type_to_spawn(T)
+		var/datum/component/domestic_animal/domestic = real_mob.GetComponent(/datum/component/domestic_animal)
+		domestic?.fatten_all()
 		if(rot_path)
 			real_mob.rot_type = rot_path
 		real_mob.faction |= "hunting_ambush"

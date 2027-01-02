@@ -18,10 +18,11 @@
 	icon_state = "mortar"
 	dropshrink = 0.75
 	amount_per_transfer_from_this = 10
-	volume = 100
+	volume = 120
 	experimental_inhand = TRUE
 	reagent_flags = OPENCONTAINER|REFILLABLE|DRAINABLE
 	spillable = TRUE
+	fill_icon_thresholds = list(0, 1, 30, 60, 100) // this is stupid but alchemy filling stuff its important 2 know if u have even 1 reagent but not so much 75
 	var/list/obj/item/to_grind = list()
 
 	grid_width = 32
@@ -32,6 +33,7 @@
 	if(length(to_grind))
 		. += ("[english_list(to_grind)] [length(to_grind) == 1 ? "is" : "are"] inside the mortar ([length(to_grind)]/[MORTAR_MAX_ITEMS]).")
 	. += span_notice("Left click with a pestle to grind the items inside into alchemical ingredients. Middle Click with a pestle to grind or juice them. Right click to remove one. Click it with a container that cannot hold reagents to dump its grindable or juiceable contents in.")
+
 
 /obj/item/reagent_containers/glass/mortar/Exited(atom/movable/gone, direction)
 	. = ..()
@@ -124,6 +126,10 @@
 			to_chat(user, "<span class='warning'>You don't think that will work!</span>")
 		return
 	if(istype(I ,/obj/item/reagent_containers/glass))
+		var/obj/item/reagent_containers/glass/target_glass = I // im being lazy and just putting this in for the one check and not moving it all onto it
+		if(target_glass.closed)
+			to_chat(user, span_warning("[target_glass] is closed!"))
+			return
 		if(user.used_intent.type == INTENT_POUR) //Something like a glass. Player probably wants to transfer TO it.
 
 			if(!I.reagents.total_volume)

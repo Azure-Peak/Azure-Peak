@@ -16,6 +16,8 @@ GLOBAL_LIST_EMPTY(cagent_zadcages)
 	var/list/obj/item/held_payload = list()
 	var/datum/weakref/voyeur_screye
 	var/datum/weakref/voyeur_holder
+	var/datum/weakref/voyeur_marker
+	var/voyeur_timer
 
 /obj/item/zadcage/update_icon()
 	cut_overlays()
@@ -30,6 +32,7 @@ GLOBAL_LIST_EMPTY(cagent_zadcages)
 	STOP_PROCESSING(SSroguemachine, src)
 	if(voyeur_screye)
 		finish_voyeur()
+	end_voyeur_visuals()
 	var/datum/zadlink/link = resolve_link()
 	if(link)
 		link.cage_ref = null
@@ -115,6 +118,7 @@ GLOBAL_LIST_EMPTY(cagent_zadcages)
 	if(!flight || QDELETED(src))
 		return
 	current_occupancy = new /datum/zad_occupancy(src, flight.zads_used, flight.bombs > 0)
+	current_occupancy.incoming_message = flight.message_text
 	visible_message(span_notice("A zad alights on [src]."))
 	for(var/obj/item/I in flight.payload_items)
 		I.forceMove(src)
@@ -244,6 +248,7 @@ GLOBAL_LIST_EMPTY(cagent_zadcages)
 		data["warning_tail"] = current_occupancy.in_warning_tail()
 		data["capacity"] = current_occupancy.zads_capacity
 		data["has_bombs"] = current_occupancy.has_bombs
+		data["incoming_message"] = current_occupancy.incoming_message
 		data["reply_message"] = current_occupancy.reply_message
 	var/list/payload = list()
 	if(user)

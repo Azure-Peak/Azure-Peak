@@ -10,11 +10,6 @@
 		/datum/advclass/innkeeper,
 		/datum/advclass/homesteader,
 	)
-	eligible_regions = list(
-		THREAT_REGION_AZURE_GROVE,
-		THREAT_REGION_AZUREAN_COAST,
-		THREAT_REGION_MOUNT_DECAP,
-	)
 	varieties = list(
 		"cheesemaker" = list(
 			"label" = "Cheesemaking Supplies",

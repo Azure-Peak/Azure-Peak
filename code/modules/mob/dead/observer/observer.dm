@@ -154,7 +154,8 @@ GLOBAL_LIST_EMPTY(displaced_souls)
 	var/datum/devotion/vessel_devotion			// storing this, because the possessor can have devotion and in that case we transfer it over
 	var/datum/patron/vessel_patron				// ditto
 	var/datum/skill_holder/archived_skills		// why are minds like this
-	var/vessel_skills							// tells us whose skills these actually are
+	var/datum/skill_holder/vessel_skills		// tells us whose skills these actually are
+	var/datum/component/possessed_item/curse	// if this soul originated from a possessed item, we need to store this
 
 /mob/dead/observer/eye/screye/displaced_soul/Initialize(mapload)
 	. = ..()
@@ -422,7 +423,11 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		remove_verb(client, GLOB.ghost_verbs)
 	client?.init_verbs()
 	SStgui.on_transfer(src, mind.current) // Transfer NanoUIs.
-	mind.current.key = key
+	var/mob/body = mind.current
+	body.key = key
+	var/area/body_area = get_area(body)
+	if(body_area && body.stat != DEAD)
+		body_area.reconnect_game(body)
 	return TRUE
 
 /mob/dead/observer/returntolobby(modifier as num)
@@ -624,7 +629,7 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 		var/list/dest = list() //List of possible destinations (mobs)
 		var/target = null		//Chosen target.
 
-		dest += getpois(mobs_only=TRUE) //Fill list, prompt user with list
+		dest += getpois(mobs_only=TRUE, skip_antighost = !bypasses_ghost_protection()) //Fill list, prompt user with list
 		target = input(usr, "Please, select a player!", "Jump to Mob", null) as null|anything in dest
 
 		if (!target)//Make sure we actually have a target
@@ -1090,6 +1095,8 @@ This is the proc mobs get to turn into a ghost. Forked from ghostize due to comp
 
 		if(M.stat == DEAD)
 			if(!M.mind && !M.ckey)
+				continue
+			if(HAS_TRAIT(M, TRAIT_CONTRACT_SPAWNED))
 				continue
 			append_serialized_target(data["dead"], M, namecounts_dead, role_color_cache)
 			continue

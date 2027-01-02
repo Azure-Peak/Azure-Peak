@@ -29,7 +29,8 @@
 	. += span_info("GRAB a mob and then click onto the meathook to place it upon said hook.")
 	. += span_redinfo("Living mobs can be hooked. They will take longer to be put on.")
 	. += span_info("CLICK on the hook and WAIT to remove a mob from the hook.")
-	. += span_info("HOOKED ANIMALS will drop extra meat and sometimes other items. Also increases speed by 25%.")
+	. += span_info("You can hook a simple or complex animal onto a meathook that makes slaughtering faster and butchering better. If you have [LIVESTOCK_SLAUGHTER_MIN_SKILL_NAME] or above Butchering skill, using the Butcher intent on a domestic animal next to it will automatically hang it onto the meathook, butchering it better and faster.")
+	. += span_info("On a meathook you butcher as if you have one skill level higher. Every perfect cut has a chance of yielding more. 10% more at Journeyman (First level you can get Perfect), 25% more at Expert, 33% for Master, and 50% for Legendary.")
 	. += span_info("MIDDLE-MOUSE BUTTON on the meathook will \"CLEAR\" it by moving most of the items onto your tile.")
 
 /obj/structure/meathook/attack_hand(mob/user)
@@ -48,36 +49,36 @@
 				return
 			if(user.pulling != L)
 				return
-			if(L.butcher_results)
-				for(var/item in L.butcher_results)
-					if(ispath(item, /obj/item/reagent_containers/food/snacks))
-						L.butcher_results[item] += 1
-			if(L.guaranteed_butcher_results)
-				for(var/item in L.guaranteed_butcher_results)
-					if(ispath(item, /obj/item/reagent_containers/food/snacks))
-						L.guaranteed_butcher_results[item] += 1
-			playsound(src.loc, 'sound/foley/butcher.ogg', 25, TRUE)
+			var/datum/component/domestic_animal/herd = L.GetComponent(/datum/component/domestic_animal)
+			if(herd?.count > 1)
+				L = herd.split_one()
+				if(!L)
+					return
 			L.visible_message(span_danger("[user] hangs [L] on [src]!"), span_danger("[user] hangs you on [src]]!"))
-			L.forceMove(drop_location())
-			L.emote("scream")
-			L.add_splatter_floor()
-			L.adjustBruteLoss(30)
-			L.setDir(2)
-			buckle_mob(L, force=1)
-			var/matrix/rot = matrix(L.transform)
-			if(ispath(L, /mob/living/simple_animal))
-				rot.Turn(90)
-				animate(L, transform = rot, time = 3)
-			else
-				rot.Turn(180)
-				animate(L, transform = rot, time = 3)
-			L.pixel_y = 0
-			L.pixel_x = 0
+			hang(L)
 	else if (has_buckled_mobs())
 		for(var/mob/living/L in buckled_mobs)
 			user_unbuckle_mob(L, user)
 	else
 		..()
+
+/obj/structure/meathook/proc/hang(mob/living/L)
+	playsound(src.loc, 'sound/foley/butcher.ogg', 25, TRUE)
+	L.forceMove(drop_location())
+	L.emote("scream")
+	L.add_splatter_floor()
+	L.adjustBruteLoss(30)
+	L.setDir(2)
+	buckle_mob(L, force=1)
+	var/matrix/rot = matrix(L.transform)
+	if(ispath(L, /mob/living/simple_animal))
+		rot.Turn(90)
+		animate(L, transform = rot, time = 3)
+	else
+		rot.Turn(180)
+		animate(L, transform = rot, time = 3)
+	L.pixel_y = 0
+	L.pixel_x = 0
 
 /obj/structure/meathook/user_buckle_mob(mob/living/M, mob/user, check_loc)
 	return

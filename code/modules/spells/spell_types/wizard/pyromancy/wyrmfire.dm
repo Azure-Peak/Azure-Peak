@@ -78,6 +78,9 @@
 	name = "arced fireball"
 	arcshot = TRUE
 
+/obj/projectile/magic/aoe/fireball/rogue/get_blast_radius()
+	return arcyne_aoe_radius
+
 /obj/projectile/magic/aoe/fireball/rogue/on_hit(target, blocked = FALSE)
 	..()
 	var/mob/living/M = ismob(target) ? target : null
@@ -116,19 +119,19 @@
 					continue
 				if(L.guard_deflect_spell("Fireball", TRUE, caster, punish_caster = FALSE))
 					continue
-				if(arcyne_strike(caster, L, null, aoe_damage, BODY_ZONE_CHEST, \
+				if(arcyne_strike(caster, L, null, aoe_damage, def_zone || BODY_ZONE_CHEST, \
 					BCLASS_BURN, spell_name = "Fireball (Blast)", \
 					allow_shield_check = TRUE, damage_type = BURN, \
-					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
-				apply_scorch_stack(L, 1)
+				apply_scorch_stack(L, 1, def_zone)
 				L.apply_status_effect(/datum/status_effect/debuff/vulnerable, WYRMFIRE_VULNERABLE_DURATION)
 				L.apply_slowdown(1 SECONDS)
 
 	if(arcyne_aoe_radius > 0)
 		var/struct_radius = structural_damage_radius ? structural_damage_radius : arcyne_aoe_radius
 		for(var/turf/T in range(struct_radius, epicenter))
-			T.fire_act()
+			T.fire_act(maxlevel = 1)
 			for(var/atom/A in T)
 				if(ismob(A))
 					continue
@@ -211,8 +214,8 @@
 	playsound(epicenter, pick('sound/misc/explode/incendiary (1).ogg', 'sound/misc/explode/incendiary (2).ogg'), 100, TRUE, 5)
 	for(var/turf/T as anything in turfs)
 		new /obj/effect/temp_visual/dragonfire(T)
-		new /obj/effect/curtain_fire(T, PILLAR_OF_FLAME_CURTAIN_LIFE, caster, aim_zone)
-		T.fire_act()
+		new /obj/effect/curtain_fire(T, PILLAR_OF_FLAME_CURTAIN_LIFE, caster, aim_zone, 1)
+		T.fire_act(maxlevel = 1)
 		for(var/atom/A in T)
 			A.fire_act()
 		for(var/mob/living/L in T)
@@ -223,11 +226,11 @@
 			if(L.guard_deflect_spell("Pillar of Flame", TRUE, caster, punish_caster = FALSE))
 				continue
 			if(istype(caster) && !QDELETED(caster))
-				if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pillar of Flame", damage_type = BURN, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				if(arcyne_strike(caster, L, null, damage, aim_zone || BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pillar of Flame", damage_type = BURN, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustFireLoss(SPELL_DMG_VS(L, damage))
-			apply_scorch_stack(L, 2)
+			apply_scorch_stack(L, 2, aim_zone)
 			L.apply_status_effect(/datum/status_effect/debuff/vulnerable, WYRMFIRE_VULNERABLE_DURATION)
 
 /obj/projectile/magic/aoe/fireball/rogue/artillery
@@ -408,15 +411,16 @@
 		if(dist > max_shake_dist)
 			continue
 		shake_camera(M, 25, CLAMP(6 - (dist * 0.5), 1, 6))
+	var/aim_zone = caster?.zone_selected || BODY_ZONE_CHEST
 	var/list/hit = get_impact_turfs(epicenter)
 	for(var/turf/T in hit)
 		new /obj/effect/temp_visual/dragonfire(T)
 		new /obj/effect/temp_visual/fire(T)
 		if(prob(50))
 			new /obj/effect/temp_visual/explosion(T)
-		T.fire_act()
+		T.fire_act(maxlevel = 1)
 		if(prob(hotspot_chance))
-			new /obj/effect/curtain_fire(T, hotspot_life, caster)
+			new /obj/effect/curtain_fire(T, hotspot_life, caster, null, 1)
 		if(istype(T, /turf/closed/wall))
 			T.take_damage(blast_structural, BRUTE, "blunt", TRUE)
 		for(var/atom/A in T)
@@ -429,11 +433,11 @@
 			if(L.anti_magic_check())
 				continue
 			if(istype(caster) && !QDELETED(caster))
-				if(arcyne_strike(caster, L, null, blast_damage, BODY_ZONE_CHEST, BCLASS_BURN, spell_name = "Pyroclasm", damage_type = BURN, skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+				if(arcyne_strike(caster, L, null, blast_damage, aim_zone, BCLASS_BURN, spell_name = "Pyroclasm", damage_type = BURN, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 			else
 				L.adjustFireLoss(SPELL_DMG_VS(L, blast_damage))
-			apply_scorch_stack(L, 3)
+			apply_scorch_stack(L, 3, aim_zone)
 		for(var/obj/structure/damaged in T)
 			if(!istype(damaged, /obj/structure/flora/newbranch))
 				damaged.take_damage(blast_structural, BRUTE, "blunt", TRUE)
@@ -464,6 +468,9 @@
 				if(!adj.is_blocked_turf(TRUE))
 					next_frontier += adj
 		frontier = next_frontier
+	for(var/turf/T in affected)
+		if(T && T.GetComponent(/datum/component/active_evade))
+			affected -= T
 	return affected
 
 #undef FIREBALL_DAMAGE

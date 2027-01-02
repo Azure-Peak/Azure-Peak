@@ -48,6 +48,18 @@ a:visited {
   }
 }
 
+a.roll-choice {
+  text-decoration: none;
+
+  & > span {
+    text-decoration: underline;
+  }
+
+  &:hover {
+    filter: brightness(1.3);
+  }
+}
+
 .center {
   text-align: center;
 }

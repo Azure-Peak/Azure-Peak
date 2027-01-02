@@ -66,6 +66,9 @@
 		/datum/sprite_accessory/tail/lizard/dtiger,
 		/datum/sprite_accessory/tail/lizard/ltiger,
 		/datum/sprite_accessory/tail/lizard/spikes,
+		/datum/sprite_accessory/tail/large_snake,
+		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		)
 
 /datum/customizer/organ/tail/axian
@@ -92,14 +95,19 @@
 		/datum/sprite_accessory/tail/tiefling/heart,
 		/datum/sprite_accessory/tail/tiefling/drake,
 		/datum/sprite_accessory/tail/tiefling/spear,
+		/datum/sprite_accessory/tail/tiefling/curl,
+		/datum/sprite_accessory/tail/tiefling/straight,
+		/datum/sprite_accessory/tail/tiefling/pointer,
+		/datum/sprite_accessory/tail/tiefling/crooked,
 		/datum/sprite_accessory/tail/large_snake,
 		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		/datum/sprite_accessory/tail/batl,
 		/datum/sprite_accessory/tail/bats,
 		/datum/sprite_accessory/tail/murid,
 		/datum/sprite_accessory/tail/murid_alt,
 		/datum/sprite_accessory/tail/murid_dormouse,
-		/datum/sprite_accessory/tail/guilmon
+		/datum/sprite_accessory/tail/guilmon,
 		)
 
 /datum/customizer/organ/tail/demihuman
@@ -178,6 +186,7 @@
 		/datum/sprite_accessory/tail/zorzor,
 		/datum/sprite_accessory/tail/large_snake,
 		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		/datum/sprite_accessory/tail/large_tails/flagtail
 		)
 
@@ -258,6 +267,7 @@
 		/datum/sprite_accessory/tail/zorzor,
 		/datum/sprite_accessory/tail/large_snake,
 		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		/datum/sprite_accessory/tail/large_tails/flagtail
 		)
 
@@ -275,6 +285,10 @@
 		/datum/sprite_accessory/tail/tiefling/heart,
 		/datum/sprite_accessory/tail/tiefling/drake,
 		/datum/sprite_accessory/tail/tiefling/spear,
+		/datum/sprite_accessory/tail/tiefling/curl,
+		/datum/sprite_accessory/tail/tiefling/straight,
+		/datum/sprite_accessory/tail/tiefling/pointer,
+		/datum/sprite_accessory/tail/tiefling/crooked,
 		/datum/sprite_accessory/tail/cat,
 		/datum/sprite_accessory/tail/monkey,
 		/datum/sprite_accessory/tail/axolotl,
@@ -333,6 +347,9 @@
 		/datum/sprite_accessory/tail/lizard/ltiger,
 		/datum/sprite_accessory/tail/lizard/spikes,
 		/datum/sprite_accessory/tail/rattlesnake,
+		/datum/sprite_accessory/tail/large_snake,
+		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		/datum/sprite_accessory/tail/lynx
 		)
 	allows_accessory_color_customization = TRUE
@@ -406,6 +423,9 @@
 		/datum/sprite_accessory/tail/lizard/dtiger,
 		/datum/sprite_accessory/tail/lizard/ltiger,
 		/datum/sprite_accessory/tail/lizard/spikes,
+		/datum/sprite_accessory/tail/large_snake,
+		/datum/sprite_accessory/tail/large_snake_plain,
+		/datum/sprite_accessory/tail/large_snake_striped,
 		/datum/sprite_accessory/tail/rattlesnake,
 		/datum/sprite_accessory/tail/lynx
 		)
@@ -444,5 +464,9 @@
 		/datum/sprite_accessory/tail/tiefling,
 		/datum/sprite_accessory/tail/tiefling/heart,
 		/datum/sprite_accessory/tail/tiefling/drake,
-		/datum/sprite_accessory/tail/tiefling/spear
+		/datum/sprite_accessory/tail/tiefling/spear,
+		/datum/sprite_accessory/tail/tiefling/curl,
+		/datum/sprite_accessory/tail/tiefling/straight,
+		/datum/sprite_accessory/tail/tiefling/pointer,
+		/datum/sprite_accessory/tail/tiefling/crooked
 		)

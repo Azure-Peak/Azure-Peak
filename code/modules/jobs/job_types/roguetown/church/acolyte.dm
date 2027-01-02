@@ -10,7 +10,7 @@
 	allowed_patrons = ALL_DIVINE_PATRONS
 	allowed_sexes = list(MALE, FEMALE)
 	outfit = /datum/outfit/job/roguetown/monk
-	tutorial = "Chores, some more chores- Even more chores.. Oh how the life of a humble acolyte is exhausting… You have faith, but even you know you gave up a life of adventure for that of the security in the Church. Assist the Bishop in their daily tasks, maybe today will be the day something interesting happens."
+	tutorial = "An emissary of their patron, an Acolyte is a highly-trained priest that upholds the ideals of the Ten, seeks those who have lost their way, and keeps the Church functional. Often considered the 'spiritual warrior' to complement the 'martial warriors' they share rank with; while they have less sway on the matters of security, they are trusted more highly on the matters of religion."
 
 	display_order = JDO_ACOLYTE
 	give_bank_account = TRUE
@@ -29,9 +29,28 @@
 		/datum/advclass/herald,
 	)
 
+/datum/job/roguetown/monk/after_spawn(mob/living/acolyte, mob/player, latejoin = TRUE)
+	. = ..()
+	if(ishuman(acolyte))
+		var/mob/living/carbon/human/H = acolyte
+		var/prev_real_name = H.real_name
+		var/prev_name = H.name
+		var/honorary = "Brother"
+		if(H.titles_pref == TITLES_F)
+			honorary = "Sister"
+		if(findtextEx(H.real_name, "[honorary] ") == 0)
+			H.real_name = "[honorary] [prev_real_name]"
+			H.name = "[honorary] [prev_name]"
+
+		for(var/X in peopleknowme)
+			for(var/datum/mind/MF in get_minds(X))
+				if(MF.known_people)
+					MF.known_people -= prev_real_name
+					H.mind.person_knows_me(MF)
+
 /datum/advclass/acolyte
 	name = "Acolyte"
-	tutorial = "Chores, some more chores- Even more chores.. Oh how the life of a humble acolyte is exhausting… You have faith, but even you know you gave up a life of adventure for that of the security in the Church. Assist the Bishop in their daily tasks, maybe today will be the day something interesting happens."
+	tutorial = "An emissary of their patron, an Acolyte is a highly-trained priest that upholds the ideals of the Ten, seeks those who have lost their way, and keeps the Church functional. Often considered the 'spiritual warrior' to complement the 'martial warriors' they share rank with; while they have less sway on the matters of security, they are trusted more highly on the matters of religion."
 	outfit = /datum/outfit/job/roguetown/monk/basic
 	subclass_languages = list(/datum/language/grenzelhoftian)
 	category_tags = list(CTAG_ACOLYTE)
@@ -219,8 +238,6 @@
 		ADD_TRAIT(H, TRAIT_WATERBREATHING, TRAIT_GENERIC)
 		H.grant_language(/datum/language/abyssal)
 	if(H.patron?.type == /datum/patron/divine/necra) // Death and Moving on - grave diggers.
-		ADD_TRAIT(H, TRAIT_NOSTINK, TRAIT_GENERIC)
-		ADD_TRAIT(H, TRAIT_SOUL_EXAMINE, TRAIT_GENERIC)
 		H.adjust_skillrank(/datum/skill/misc/athletics, SKILL_LEVEL_APPRENTICE, TRUE) // digging graves and carrying bodies builds muscles probably.
 		H.cmode_music = 'sound/music/cmode/church/combat_necra.ogg'
 	if(H.patron?.type == /datum/patron/divine/pestra) // Medicine and Healing - better surgeons and alchemists
@@ -311,7 +328,7 @@
 	H.cmode_music = 'sound/music/cmode/church/combat_acolyte.ogg'
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_MIDDLE_CLASS, H)
-		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	ADD_TRAIT(H, TRAIT_INK_AFFINITY, ROUNDSTART_TRAIT)
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MAJOR, start_maxed = TRUE)

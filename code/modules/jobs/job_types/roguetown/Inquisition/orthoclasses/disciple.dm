@@ -6,6 +6,9 @@
 	outfit = /datum/outfit/job/roguetown/disciple
 	category_tags = list(CTAG_ORTHODOXIST)
 	subclass_languages = list(/datum/language/otavan)
+	subclass_choices = list(
+		/datum/class_choice/disciple_weapon,
+	)
 	traits_applied = list(
 		TRAIT_CIVILIZEDBARBARIAN
 	)
@@ -39,7 +42,6 @@
 
 /datum/outfit/job/roguetown/disciple/pre_equip(mob/living/carbon/human/H, visualsOnly)
 	..()
-	has_loadout = TRUE
 	head = /obj/item/clothing/head/roguetown/roguehood/psydon
 	mask = /obj/item/clothing/head/roguetown/helmet/blacksteel/psythorns
 	backl = /obj/item/storage/backpack/rogue/satchel/otavan
@@ -63,38 +65,47 @@
 
 	change_origin(H, /datum/virtue/origin/otava, "Holy order")
 
-/datum/outfit/job/roguetown/disciple/choose_loadout(mob/living/carbon/human/H)
-	. = ..()
-	var/weapons = list("Abboteer - Pugilist with Master Unarmed, Weaponless Oath & No Wrestling", "Pugilist - Master Athletics, Pain Resistance", "Quarterstaff - Expert Staves, +I PER", "Katar", "Knuckledusters")
-	var/weapon_choice = tgui_input_list(H,"Choose your WEAPON.", "TAKE UP PSYDON'S ARMS.", weapons)
-	switch(weapon_choice)
-		if("Abboteer - Pugilist with Master Unarmed, Weaponless Oath & No Wrestling")
-			H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/misc/swimming, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/unarmed, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/magic/holy, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/clothing/gloves/roguetown/bandages/pugilist, SLOT_GLOVES, TRUE)
-			ADD_TRAIT(H, TRAIT_NOPAINSTUN, JOB_TRAIT)
-			ADD_TRAIT(H, TRAIT_WEAPONLESS, JOB_TRAIT)
-			ADD_TRAIT(H, TRAIT_STRONGBITE, JOB_TRAIT)
-			H.change_stat(STATKEY_INT, 1)
-			H.change_stat(STATKEY_SPD, 1)
-		if("Pugilist - Master Athletics, Pain Resistance")
-			H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_EXPERT, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/clothing/gloves/roguetown/bandages/pugilist, SLOT_GLOVES, TRUE)
-			ADD_TRAIT(H, TRAIT_NOPAINSTUN, JOB_TRAIT)
-		if("Quarterstaff - Expert Staves, +I PER")
-			H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/staves, SKILL_LEVEL_EXPERT, TRUE)
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/woodstaff/quarterstaff/steel/silver/psy)
-			H.equip_to_slot_or_del(new /obj/item/clothing/gloves/roguetown/bandages/weighted, SLOT_GLOVES, TRUE)
-			H.change_stat(STATKEY_PER, 1)
-		if("Katar")
-			H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_EXPERT, TRUE)
-			H.put_in_hands(new /obj/item/rogueweapon/katar/silver/psy)
-			H.equip_to_slot_or_del(new /obj/item/clothing/gloves/roguetown/bandages/weighted, SLOT_GLOVES, TRUE)
-		if("Knuckledusters")
-			H.adjust_skillrank_up_to(/datum/skill/combat/wrestling, SKILL_LEVEL_EXPERT, TRUE)
-			H.equip_to_slot_or_del(new /obj/item/clothing/gloves/roguetown/knuckles/silver/psy, SLOT_GLOVES, TRUE)
+/datum/class_choice/disciple_weapon
+	name = "Weapon"
+	desc = "TAKE UP PSYDON'S ARMS."
+	options = list(
+		"Abboteer" = list(
+			"desc" = "Pugilist with Master Unarmed, Weaponless Oath & No Wrestling",
+			"skills" = list(
+				/datum/skill/misc/athletics = SKILL_LEVEL_MASTER,
+				/datum/skill/misc/swimming = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/unarmed = SKILL_LEVEL_MASTER,
+				/datum/skill/magic/holy = SKILL_LEVEL_JOURNEYMAN,
+			),
+			"stats" = list(STATKEY_INT = 1, STATKEY_SPD = 1),
+			"traits" = list(TRAIT_NOPAINSTUN, TRAIT_WEAPONLESS, TRAIT_STRONGBITE),
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/pugilist,
+		),
+		"Pugilist" = list(
+			"skills" = list(
+				/datum/skill/misc/athletics = SKILL_LEVEL_MASTER,
+				/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
+			),
+			"traits" = list(TRAIT_NOPAINSTUN),
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/pugilist,
+		),
+		"Psydonic Quarterstaff" = list(
+			"skills" = list(
+				/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/staves = SKILL_LEVEL_EXPERT,
+				/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN,
+			),
+			"stats" = list(STATKEY_PER = 1),
+			"r_hand" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/silver/psy,
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/weighted,
+		),
+		"Psydonic Katar" = list(
+			"skills" = list(/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT),
+			"r_hand" = /obj/item/rogueweapon/katar/silver/psy,
+			"gloves" = /obj/item/clothing/gloves/roguetown/bandages/weighted,
+		),
+		"Psydonic Knuckles" = list(
+			"skills" = list(/datum/skill/combat/wrestling = SKILL_LEVEL_EXPERT),
+			"gloves" = /obj/item/clothing/gloves/roguetown/knuckles/silver/psy,
+		),
+	)

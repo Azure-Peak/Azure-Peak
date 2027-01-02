@@ -306,7 +306,7 @@
 	if(HAS_TRAIT(caller, TRAIT_BASHDOORS))
 		return TRUE // bash into it!
 	// it's openable
-	return ishuman(caller) && !locked // only humantype mobs can open doors, as funny as it'd be for a volf to walk in on you ERPing
+	return (ishuman(caller) || HAS_TRAIT(caller, TRAIT_HALTERED)) && !locked // only humantype mobs can open doors, as funny as it'd be for a volf to walk in on you ERPing
 
 /obj/structure/mineral_door/proc/TryToSwitchState(mob/living/user)
 	if(!isliving(user) || isSwitchingStates || !anchored)
@@ -318,7 +318,7 @@
 			return FALSE
 		if(human_user.handcuffed)
 			return FALSE
-	else if(!user.client) // simplemobs aren't allowed to pathfind through doors, currently
+	else if(!user.client && !HAS_TRAIT(user, TRAIT_HALTERED)) // simplemobs aren't allowed to pathfind through doors, currently
 		return FALSE
 	SwitchState(user.m_intent == MOVE_INTENT_SNEAK) // silent when sneaking
 	return TRUE

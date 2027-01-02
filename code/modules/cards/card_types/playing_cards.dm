@@ -4,7 +4,7 @@
 
 /obj/item/deck/playing_cards/get_new_deck()
 	. = ..()
-	for(var/suit in list("spades","clubs","diamonds","hearts"))
+	for(var/suit in list("spades","clubs","dorpels","hearts"))
 		for(var/number in list("ace","two","three","four","five","six","seven","eight","nine","ten","jack","queen","king"))
 			var/datum/playingcard/pcard = new()
 			pcard.set_name("[capitalize(number)] of [capitalize(suit)]")

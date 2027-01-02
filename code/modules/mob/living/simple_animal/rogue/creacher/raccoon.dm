@@ -1,5 +1,6 @@
 //Raccoons are a faster, still hostile, but weakest small predator.
 /mob/living/simple_animal/hostile/retaliate/rogue/raccoon
+	mob_size = MOB_SIZE_SMALL
 	attack_aim = MOB_AIM_LOW
 	anatomy_type = /datum/anatomy/quadruped/trash
 	icon = 'icons/roguetown/mob/monster/raccoon.dmi'
@@ -39,12 +40,10 @@
 	melee_damage_lower = 10
 	melee_damage_upper = 15
 	environment_smash = ENVIRONMENT_SMASH_NONE
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks,
 					/obj/item/natural/bone,
 					/obj/item/natural/hide)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 4
 	STASTR = 4
 	STASPD = 18

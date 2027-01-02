@@ -84,6 +84,8 @@ SUBSYSTEM_DEF(treasury)
 	var/list/poll_levy_owed = list()
 	var/list/poll_levies = list()
 	var/list/poll_levy_grace_until = list()
+	var/list/goldleech_debts = list()
+	var/list/goldleech_draw_until = list()
 	var/levy_rates_changed_day = -1
 	var/list/royal_subsidy_spent = list()
 	var/list/cached_market_rows = null
@@ -97,8 +99,9 @@ SUBSYSTEM_DEF(treasury)
 	var/fined_today_day = -1
 
 /datum/controller/subsystem/treasury/Initialize(mapload)
-	var/roundstart_pop = get_active_player_count()
-	var/seed = CROWN_PURSE_SEED_BASE + rand(500, 1500) + (roundstart_pop * CROWN_PURSE_SEED_PER_PLAYER)
+	var/seed = CROWN_PURSE_SEED_BASE + rand(800, 1200)
+	SSticker.OnRoundstart(CALLBACK(src, PROC_REF(seed_treasury)))
+	SSticker.OnRoundstart(CALLBACK(GLOBAL_PROC, GLOBAL_PROC_REF(record_starting_vault_artifacts)))
 	init_chart_of_accounts()
 	discretionary_fund = new("Treasury", null, seed, CURRENCY_MAMMON)
 	discretionary_fund.ledger_book = LEDGER_BOOK_CROWN
@@ -123,6 +126,17 @@ SUBSYSTEM_DEF(treasury)
 	revalue_stockpile_inventory(opening = TRUE)
 	return ..()
 
+/datum/controller/subsystem/treasury/proc/seed_treasury()
+	var/bonus = mammon_round(get_active_player_count() * CROWN_PURSE_SEED_PER_PLAYER)
+	if(!discretionary_fund || bonus <= 0)
+		return
+	discretionary_fund.balance = mammon_round(discretionary_fund.balance + bonus)
+	post_ledger_entry("opening", "Opening balance (households)", list(
+		list(discretionary_fund.get_cash_account(), bonus, 0),
+		list(ledger_acct(discretionary_fund.ledger_book, LEDGER_KEY_CAPITAL), 0, bonus),
+	), null, discretionary_fund)
+	record_round_statistic(STATS_STARTING_TREASURY, bonus)
+
 /datum/controller/subsystem/treasury/proc/royal_subsidy_remaining(mob/user)
 	return max(0, mammon_round(ROYAL_SUBSIDY_DAILY_ALLOWANCE - (royal_subsidy_spent["\ref[user]"] || 0)))
 
@@ -139,15 +153,23 @@ SUBSYSTEM_DEF(treasury)
 			if(!initial_payment_done)
 				initial_payment_done = TRUE
 				distribute_daily_payments()
-		var/area/A = GLOB.areas_by_type[/area/rogue/indoors/town/vault]
-		for(var/obj/structure/roguemachine/vaultbank/VB in A)
-			if(istype(VB))
-				VB.update_icon()
+			tick_keep_vault_income()
+		var/obj/structure/roguemachine/vaultbank/jawbank = find_jawbank_for_fund_id("crown")
+		jawbank?.update_icon()
 
 	if(ledger_closed_day < GLOB.dayspassed - 1)
 		// Value the stockpile before the totals are frozen so the day closes with it included.
 		revalue_stockpile_inventory()
 		close_books_through(GLOB.dayspassed - 1)
+
+/datum/controller/subsystem/treasury/proc/tick_keep_vault_income()
+	if(!discretionary_fund)
+		return
+	pay_vault_bonus("crown")
+	var/income = get_vault_artifact_income("crown")
+	if(income > 0)
+		mint(discretionary_fund, income, "Keep Vault", null, LEDGER_CROWN_REV_OTHER)
+		record_round_statistic(STATS_KEEP_VAULT_TOTAL_REVENUE, income)
 
 /datum/controller/subsystem/treasury/proc/tick_rural_tax()
 	if(!discretionary_fund)
@@ -327,6 +349,7 @@ SUBSYSTEM_DEF(treasury)
 		send_ooc_note(source ? "<b>MEISTER:</b> You received [format_mammon(amt)]m. ([source])" : "<b>MEISTER:</b> You received [format_mammon(amt)]m.", name = target_name)
 		log_game("CROWN GRANT: [usr ? key_name(usr) : "system"] granted [amt]m to [istype(target, /mob/living) ? key_name(target) : target_name] via [source || "unknown"]")
 		if(isliving(target))
+			collect_goldleech_debt(target)
 			collect_poll_levy_arrears(target)
 	else
 		if(SSgamemode?.roundvoteend)
@@ -376,6 +399,7 @@ SUBSYSTEM_DEF(treasury)
 	if(!account)
 		return FALSE
 	mint(account, amt, "Meister deposit by [character.real_name]", null, LEDGER_CITIZEN_COIN_IN)
+	collect_goldleech_debt(character)
 	collect_poll_levy_arrears(character)
 	return list(amt, 0)
 
@@ -496,6 +520,8 @@ SUBSYSTEM_DEF(treasury)
 	write_off_poll_levy_receivable(poll_levy_owed[person] || 0, "Poll levy arrears written off (departed)")
 	poll_levy_owed -= person
 	poll_levy_grace_until -= person
+	goldleech_debts -= person
+	goldleech_draw_until -= person
 	return TRUE
 
 /datum/controller/subsystem/treasury/proc/apply_rate_adjustments(list/adjustments, good_announcement_text, bad_announcement_text)

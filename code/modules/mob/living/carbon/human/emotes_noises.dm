@@ -238,6 +238,7 @@
 	vary = TRUE
 	show_runechat = FALSE
 	is_animal = TRUE
+	needs_emotion = TRUE
 
 /datum/emote/living/cackle/run_emote(mob/living/user, params, type_override, intentional)
 	. = ..()

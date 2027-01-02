@@ -1,6 +1,12 @@
+GLOBAL_LIST_INIT(royal_stock_withdraw_roles, list(
+	"Steward",
+	"Clerk",
+))
+
 /datum/withdraw_tab
 	var/budget = 0
 	var/compact = TRUE
+	var/use_export_licence = TRUE
 	var/current_category = "Raw Materials"
 	var/list/categories = list("Raw Materials", "Refined", "Alchemy", "Fruit", "Vegetable", "Animal", "Seafood")
 	var/obj/structure/roguemachine/parent_structure = null
@@ -22,6 +28,20 @@
 		return FALSE
 	budget = refund_pouch(budget, user)
 	return TRUE
+
+/datum/withdraw_tab/proc/add_export_licence(list/data, mob/user)
+	if(!SSmerchant_trade?.holds_export_licence(user))
+		return
+	data["export_licence"] = list(
+		"left" = SSmerchant_trade.export_licence_left(),
+		"total" = SSmerchant_trade.export_licence_allowance(),
+		"in_use" = use_export_licence ? TRUE : FALSE,
+	)
+
+/datum/withdraw_tab/proc/toggle_export_licence(mob/user)
+	if(!SSmerchant_trade?.holds_export_licence(user))
+		return
+	use_export_licence = !use_export_licence
 
 /datum/withdraw_tab/proc/add_stock_rows(list/data)
 	var/list/rows = list()
@@ -74,19 +94,42 @@
 		D.check_glut_relief()
 		debit_economic_event_saturation(D.trade_good_id, 1)
 	SStreasury.dirty_market_view(D)
-	var/licensed = !from_royal_stock && !treasury_pays && (user.job in GLOB.atc_positions) && SSmerchant_trade?.export_licence_left() >= total_price
+	var/licensed = !from_royal_stock && !treasury_pays && use_export_licence && SSmerchant_trade?.holds_export_licence(user) && SSmerchant_trade.export_licence_left() >= total_price
 	if(licensed)
 		SSmerchant_trade.export_licence_spent += total_price
-	var/obj/item/I = new D.item_type(parent_structure.loc)
-	I.stockpile_stamped = !licensed
-	I.sellprice = max(1, round(total_price))
-	I.static_price = TRUE
+	var/obj/item/I = D.dispense(parent_structure.loc, total_price, !licensed)
 	if(from_royal_stock)
 		to_chat(user, span_info("[parent_structure] chitters and squeaks."))
 	else if(treasury_pays)
 		to_chat(user, span_info("[parent_structure] chitters and squeaks. Paid from royal subsidy."))
 	if(!user.put_in_hands(I))
 		I.forceMove(get_turf(user))
+	playsound(parent_structure.loc, 'sound/misc/hiss.ogg', 100, FALSE, -1)
+	return TRUE
+
+/datum/withdraw_tab/proc/can_royal_withdraw(mob/user)
+	return ishuman(user) && (user.job in GLOB.royal_stock_withdraw_roles)
+
+/datum/withdraw_tab/proc/add_royal_withdraw(list/data, mob/user)
+	data["royal_withdraw"] = can_royal_withdraw(user) ? TRUE : FALSE
+
+/datum/withdraw_tab/proc/do_royal_withdraw(datum/roguestock/D, mob/user)
+	if(!D || !parent_structure || !can_royal_withdraw(user))
+		return FALSE
+	if(get_dist(parent_structure, user) > 1)
+		return FALSE
+	if(D.royal_stock <= 0)
+		parent_structure.say("There is no [D.name] in the royal stockpile.")
+		return FALSE
+	D.refresh_auto_price()
+	D.royal_stock--
+	SStreasury.dirty_market_view(D)
+	var/obj/item/I = D.dispense(parent_structure.loc, D.market_ask(1))
+	if(!user.put_in_hands(I))
+		I.forceMove(get_turf(user))
+	SStreasury.log_fund_entry(new /datum/treasury_entry(null, SStreasury.discretionary_fund, SStreasury.discretionary_fund, 0, "Royal Stock Withdraw: [D.name] by [user.real_name]"))
+	log_game("ROYAL STOCK WITHDRAW by [user.ckey]: [D.name]")
+	to_chat(user, span_notice("Withdraws [D.name] from the royal stockpile."))
 	playsound(parent_structure.loc, 'sound/misc/hiss.ogg', 100, FALSE, -1)
 	return TRUE
 

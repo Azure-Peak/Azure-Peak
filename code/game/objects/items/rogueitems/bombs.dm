@@ -122,6 +122,9 @@
 	..()
 	if(anchored || (!istype(I, /obj/item/natural/fibers) && !istype(I, /obj/item/natural/bundle/fibers)))
 		return
+	if(craft_blocked)
+		to_chat(user, span_warning("[src] cannot be made into a trap."))
+		return
 	if(locate(/obj/item/tripwire) in get_turf(user))
 		to_chat(user, span_warning("There is already a trap here."))
 		return
@@ -204,8 +207,7 @@
 /obj/item/explosive/fused/process()
 	if(!lit)
 		return PROCESS_KILL
-	if(--fuze <= 0)
-		detonate(TRUE)
+	if(--fuze <= 0 && detonate(TRUE))
 		return PROCESS_KILL
 
 /obj/item/explosive/fused/bottle
@@ -259,15 +261,14 @@
 
 		apply_scorch_stack(target, 1)
 
-	explosion(T, light_impact_range = 2, smoke = (tripcrit > 0), adminlog = FALSE, soundin = BOMB_SOUND, bomb_owner = thrower)
+	explosion(T, light_impact_range = 2, smoke = (tripcrit > 0), soundin = BOMB_SOUND, bomb_owner = thrower)
 	record_round_statistic(STATS_BOMBS_EXPLODED)
 
 	var/spread = (lit || forced) ? firerange : 1 // all credits to ryon!!!
 	for(var/turf/open/O in dview(spread, T))
 		if(istransparentturf(O) || cheap_hypotenuse(O.x, O.y, T.x, T.y) > spread || (locate(/obj/effect/curtain_fire) in O))
 			continue
-		var/obj/effect/curtain_fire/weak/F = new(O)
-		F.caster_ref = WEAKREF(thrower)
+		new /obj/effect/curtain_fire/weak(O, null, thrower)
 
 /obj/item/explosive/fused/powder
 	abstract_type = /obj/item/explosive/fused/powder
@@ -451,7 +452,7 @@
 	victim.apply_slowdown(9 SECONDS)
 	if(victim.STAINT <= 10 || victim.STAPER <= 10 || !victim.mind)
 		victim.Immobilize(5)
-		victim.emote(pick("huh","whimper","fwhine","gasp"))
+		victim.emote(pick("huh","whimper","fwhine","gasp","gulp","blink"))
 	payload.tripcrit = 50
 	payload.light()
 
@@ -511,7 +512,7 @@
 		P.fire(i * 360 / shards + rand(-10, 10))
 
 	playsound(T, BOMB_SOUND, 100)
-	explosion(T, smoke = (tripcrit > 0), adminlog = FALSE, silent = TRUE, bomb_owner = thrower)
+	explosion(T, smoke = (tripcrit > 0), silent = TRUE, bomb_owner = thrower)
 	record_round_statistic(STATS_BOMBS_EXPLODED)
 
 /obj/projectile/bullet/bombshard

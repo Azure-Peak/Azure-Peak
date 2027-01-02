@@ -19,6 +19,21 @@ export const DME_NAME = 'roguetown';
 
 Juke.chdir('../..', import.meta.url);
 
+const define_params_file = 'data/last_define_params.json';
+
+// Have compilation defines changed since last build?
+async function defineParametersChanged(defines: string[]): Promise<boolean> {
+  const defines_string = JSON.stringify(defines);
+  const params_file = Bun.file(define_params_file);
+  if (!(await params_file.exists())) {
+    await params_file.write(defines_string);
+    return true;
+  }
+  const last_params = await params_file.text();
+  await params_file.write(defines_string);
+  return last_params !== defines_string;
+}
+
 export const DefineParameter = new Juke.Parameter({
   type: 'string[]',
   alias: 'D',
@@ -64,8 +79,33 @@ export const DmMapsIncludeTarget = new Juke.Target({
   },
 });
 
+export const NpcMapIconsTarget = new Juke.Target({
+  inputs: [
+    'code/**/*.dm',
+    'tools/map_labels/*.py',
+    'icons/map_icons/npcs.dmi',
+    'icons/mob/human.dmi',
+    'icons/clothing/**/*.dmi',
+    'icons/roguetown/**/*.dmi',
+  ],
+  outputs: ['data/npc_map_icons.stamp'],
+  executes: async () => {
+    const python =
+      process.platform === 'win32'
+        ? 'tools\\bootstrap\\python.bat'
+        : 'tools/bootstrap/python';
+    fs.mkdirSync('data', { recursive: true });
+    try {
+      await Juke.exec(python, ['tools/map_labels/build.py'], { shell: true });
+    } catch {
+      Juke.logger.warn('Could not update the NPC map icons, continuing');
+    }
+  },
+});
+
 export const DmTarget = new Juke.Target({
   parameters: [
+    CiParameter,
     DefineParameter,
     DmVersionParameter,
     WarningParameter,
@@ -73,6 +113,7 @@ export const DmTarget = new Juke.Target({
   ],
   dependsOn: ({ get }) => [
     get(DefineParameter).includes('ALL_TEMPLATES') && DmMapsIncludeTarget,
+    !get(CiParameter) && NpcMapIconsTarget,
   ],
   inputs: [
     '_maps/**',
@@ -86,8 +127,12 @@ export const DmTarget = new Juke.Target({
     `${DME_NAME}.dme`,
     NamedVersionFile,
   ],
-  outputs: ({ get }) => {
-    if (get(DmVersionParameter)) {
+  outputs: async ({ get }) => {
+    if (
+      get(DmVersionParameter) ||
+      (await defineParametersChanged(get(DefineParameter)))
+    ) {
+      // Always rebuild when a dm version is provided or CLI defines have changed from last run
       return []; // Always rebuild when dm version is provided
     }
     return [`${DME_NAME}.dmb`, `${DME_NAME}.rsc`];

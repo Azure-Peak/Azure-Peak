@@ -6,6 +6,10 @@
 	. = list("<span class='info'>✠ ------------ ✠\nThis is \a <EM>[src]</EM>.")
 	if(desc)
 		. += desc
+	if(mob_size > KICK_STUN_MAX_SIZE)
+		. += "This looks like a [get_size_name()] creature. (Kicking it will not stun it.)"
+	else
+		. += "This looks like a [get_size_name()] creature."
 
 	var/m1 = "[t_He] [t_is]"
 	var/m2 = "[t_his]"
@@ -96,6 +100,18 @@
 				. += span_warning("[t_He] look[p_s()] weaker than I.")
 			if(-INFINITY to -5)
 				. += span_warning("<B>[t_He] look[p_s()] much weaker than I.</B>")
+		var/heavy_blows = FALSE
+		var/swift_blows = FALSE
+		for(var/datum/intent/natural_intent as anything in possible_a_intents)
+			switch(natural_intent.natural_wbalance())
+				if(WBALANCE_HEAVY)
+					heavy_blows = TRUE
+				if(WBALANCE_SWIFT)
+					swift_blows = TRUE
+		if(heavy_blows)
+			. += span_warning("[t_He] hit[p_s()] hard.")
+		else if(swift_blows)
+			. += span_warning("[t_He] [t_is] quick.")
 
 	var/datum/anatomy/anat = get_anatomy()
 	if(anat && length(anat.zones) && has_simple_wounds)
@@ -133,4 +149,5 @@
 	if(bbarding)
 		. += span_notice("This animal is wearing a bard: ([bbarding.name]).")
 
+	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)
 	. += "✠ ------------ ✠</span>"

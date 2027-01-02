@@ -1,6 +1,7 @@
 /obj/item/clothing/gloves/roguetown/plate/dwarven
-	name = "grudgebearer dwarven gauntlets"
-	desc = "Forged to fit the stubbiest of fingers."
+	name = "isenban dwarven gauntlets"
+	desc = "Finely sculpted gauntlets, composed of several carefully engineered layers of steel \
+	shaped to the stout silhouette of a dwarf's hand."
 	icon = 'icons/roguetown/clothing/special/race_armor.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/race_armor.dmi'
 	allowed_race = list(/datum/species/dwarf, /datum/species/dwarf/mountain)
@@ -60,7 +61,7 @@
 /obj/item/clothing/gloves/roguetown/knuckles
 	name = "steel knuckles"
 	desc = "A mean looking pair of steel knuckles."
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	icon_state = "steelknuckle"
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gloves.dmi'
 	w_class = WEIGHT_CLASS_SMALL
@@ -70,6 +71,14 @@
 	smeltresult = /obj/item/ingot/steel
 	unarmed_bonus = 8
 	unarmed_weapon_effects = TRUE
+
+/obj/item/clothing/gloves/roguetown/knuckles/Initialize(mapload)
+	. = ..()
+	initialize_church_relic()
+
+/obj/item/clothing/gloves/roguetown/knuckles/Destroy()
+	cleanup_church_relic()
+	return ..()
 
 /obj/item/clothing/gloves/roguetown/knuckles/get_mechanics_examine(mob/user)
 	. = ..()
@@ -104,7 +113,7 @@
 /obj/item/clothing/gloves/roguetown/knuckles/iron
 	name = "iron knuckles"
 	desc = "A mean looking pair of iron knuckles, not that good in quality but they do the job."
-	icon = 'icons/roguetown/weapons/unarmed32.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	icon_state = "ironknuckle"
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/gloves.dmi'
 	w_class = WEIGHT_CLASS_SMALL
@@ -173,6 +182,13 @@
 	icon_state = "eoraknuckle"
 	max_integrity = 150
 	unarmed_bonus = 10//So they are better how they used to be
+
+/obj/item/clothing/gloves/roguetown/knuckles/ravox
+	name = "\"Judge\" and \"Jury\""
+	desc = "A pair of sanctified fighting gloves, bound in justiciar's red. An ancient design for the most primal form of censure.<br>The crime was terrible, the evidence is clear. Your peers consider all, for His court demands it. The sentence is read. Justice requires retribution. Justice requires you.<br>Break this demon, shatter this saint. Strike with sorrow, tearful condemner, and mourn the tragedy of the fool before you. This is the duty of the honourable, the deed of a killer. Justice stands immortal."
+	icon_state = "ravoxknuckle"
+	max_integrity = 150
+	unarmed_bonus = 10
 
 /obj/item/clothing/gloves/roguetown/knuckles/blacksteel
 	name = "blacksteel knuckles"

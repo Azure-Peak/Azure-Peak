@@ -6,6 +6,9 @@
 	forbidden_races = list(RACES_DESPISED)
 
 	outfit = /datum/outfit/job/roguetown/adventurer/blacksmith
+	subclass_choices = list(
+		/datum/class_choice/blacksmith_line,
+	)
 
 	category_tags = list(CTAG_PILGRIM, CTAG_TOWNER)
 	subclass_spells = list(/obj/effect/proc_holder/spell/invoked/takeapprentice)
@@ -46,34 +49,13 @@
 	mouth = /obj/item/rogueweapon/huntingknife
 	pants = /obj/item/clothing/under/roguetown/trou
 	backl = /obj/item/storage/backpack/rogue/backpack
-	if(H.mind)
-		var/smith_type = list("Ironworker", "Bronzeworker")
-		var/smith_choice = tgui_input_list(H, "Choose your line.", "TAKE A PICK", smith_type)
-		switch(smith_choice)
-			if("Ironworker")
-				beltr = /obj/item/rogueweapon/hammer/iron
-				beltl = /obj/item/rogueweapon/tongs
-				backpack_contents = list(
-					/obj/item/flint = 1,
-					/obj/item/rogueore/coal = 4,
-					/obj/item/rogueore/iron = 5,
-					/obj/item/flashlight/flare/torch = 1,
-					/obj/item/recipe_book/blacksmithing = 1,
-					/obj/item/rogueweapon/scabbard/sheath = 1,
-					/obj/item/blueprint/mace_mushroom = 1
-				)
-			if("Bronzeworker")
-				beltr = /obj/item/rogueweapon/hammer/bronze
-				beltl = /obj/item/rogueweapon/tongs/bronze
-				backpack_contents = list(
-					/obj/item/flint = 1,
-					/obj/item/rogueore/copper = 4,
-					/obj/item/rogueore/tin = 2,
-					/obj/item/flashlight/flare/torch = 1,
-					/obj/item/recipe_book/blacksmithing = 1,
-					/obj/item/rogueweapon/scabbard/sheath = 1,
-					/obj/item/blueprint/mace_mushroom = 1
-				)
+	backpack_contents = list(
+		/obj/item/flint = 1,
+		/obj/item/flashlight/flare/torch = 1,
+		/obj/item/recipe_book/blacksmithing = 1,
+		/obj/item/rogueweapon/scabbard/sheath = 1,
+		/obj/item/blueprint/mace_mushroom = 1,
+	)
 	if(H.pronouns == HE_HIM)
 		shoes = /obj/item/clothing/shoes/roguetown/boots/leather
 		shirt = /obj/item/clothing/suit/roguetown/shirt/shortshirt
@@ -82,3 +64,24 @@
 		shoes = /obj/item/clothing/shoes/roguetown/shortboots
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_UPPER_MIDDLE_CLASS, H)
+
+/datum/class_choice/blacksmith_line
+	name = "Line"
+	options = list(
+		"Ironworker" = list(
+			"beltr" = /obj/item/rogueweapon/hammer/iron,
+			"beltl" = /obj/item/rogueweapon/tongs,
+			"backpack_contents" = list(
+				/obj/item/rogueore/coal = 4,
+				/obj/item/rogueore/iron = 5,
+			),
+		),
+		"Bronzeworker" = list(
+			"beltr" = /obj/item/rogueweapon/hammer/bronze,
+			"beltl" = /obj/item/rogueweapon/tongs/bronze,
+			"backpack_contents" = list(
+				/obj/item/rogueore/copper = 4,
+				/obj/item/rogueore/tin = 2,
+			),
+		),
+	)

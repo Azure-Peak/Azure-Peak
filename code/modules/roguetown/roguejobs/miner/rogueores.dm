@@ -230,22 +230,6 @@
 	sellprice = SELLPRICE_IRON_INGOT
 	materia = list(/datum/materia_aspect/metal)
 
-/obj/item/ingot/iron/Initialize(mapload, smelt_quality)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/structure/plough,
-		/datum/crafting_recipe/roguetown/survival/peasantry/thresher,
-		/datum/crafting_recipe/roguetown/survival/peasantry/shovel,
-		/datum/crafting_recipe/roguetown/survival/peasantry/hoe,
-		/datum/crafting_recipe/roguetown/survival/peasantry/pitchfork,
-		/datum/crafting_recipe/roguetown/survival/quarterstaff_iron,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
-
 /obj/item/ingot/iron/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("Iron can be alloyed into steel, by smelting a combination of three iron ingots with a chunk of coal inside of a great furnace.")
@@ -473,7 +457,7 @@
 	sellprice = 130
 
 /obj/item/ingot/avantyne/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_AVANTYNE)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_AVANTYNE))
 
 //Components!
 
@@ -544,7 +528,7 @@
 	dropshrink = 0.7
 
 /obj/item/ingot/component/zizo/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_AVANTYNE)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_AVANTYNE))
 
 /obj/item/ingot/component/graggar
 	name = "vicious fragment"
@@ -553,7 +537,7 @@
 	dropshrink = 0.7
 
 /obj/item/ingot/component/graggar/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_GRAGGAR_MISC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_GRAGGAR_MISC))
 
 /obj/item/ingot/component/matthios
 	name = "gilded fragment"
@@ -562,7 +546,7 @@
 	dropshrink = 0.7
 
 /obj/item/ingot/component/matthios/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_MISC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_MATTHIOS_MISC))
 
 /obj/item/ingot/component/baotha
 	name = "saccharine fragment"
@@ -571,4 +555,4 @@
 	dropshrink = 0.7
 
 /obj/item/ingot/component/baotha/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_BAOTHA_MISC)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_BAOTHA_MISC))

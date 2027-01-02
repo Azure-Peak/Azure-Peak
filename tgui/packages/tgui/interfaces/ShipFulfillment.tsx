@@ -56,9 +56,11 @@ type Data = {
 const TAG_VICTUALLING_FRESH = 'victualling_fresh';
 const TAG_VICTUALLING_PRESERVED = 'victualling_preserved';
 const TAG_VICTUALLING_DRINKS = 'victualling_drinks';
+const TAG_LIVESTOCK = 'livestock';
 
 const SUBSECTION_LABELS: Record<string, string> = {
   bulk: 'Bulk Trade',
+  [TAG_LIVESTOCK]: 'Livestock',
   [TAG_VICTUALLING_FRESH]: 'Victualling - Fresh',
   [TAG_VICTUALLING_PRESERVED]: 'Victualling - Preserved',
   [TAG_VICTUALLING_DRINKS]: 'Victualling - Drinks',
@@ -66,6 +68,8 @@ const SUBSECTION_LABELS: Record<string, string> = {
 
 const SUBSECTION_HINT: Record<string, string> = {
   bulk: 'Bulk demand for the ship to carry back home.',
+  [TAG_LIVESTOCK]:
+    'Mounts bought alive. Drag a branded, fattened animal onto the crate. Only animals bred or tamed locally can be sold.',
   [TAG_VICTUALLING_FRESH]: 'Fresh provisions for the crew.',
   [TAG_VICTUALLING_PRESERVED]: 'Preserved foods for the voyage.',
   [TAG_VICTUALLING_DRINKS]:
@@ -74,6 +78,7 @@ const SUBSECTION_HINT: Record<string, string> = {
 
 const SUBSECTION_ORDER = [
   'bulk',
+  TAG_LIVESTOCK,
   TAG_VICTUALLING_FRESH,
   TAG_VICTUALLING_PRESERVED,
   TAG_VICTUALLING_DRINKS,
@@ -81,6 +86,7 @@ const SUBSECTION_ORDER = [
 
 const SUBSECTION_GROUP: Record<string, 'goods' | 'food' | 'drinks'> = {
   bulk: 'goods',
+  [TAG_LIVESTOCK]: 'goods',
   [TAG_VICTUALLING_FRESH]: 'food',
   [TAG_VICTUALLING_PRESERVED]: 'food',
   [TAG_VICTUALLING_DRINKS]: 'drinks',

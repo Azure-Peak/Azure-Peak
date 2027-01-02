@@ -26,6 +26,14 @@
 	max_integrity = 30
 	opacity = TRUE
 	debris = list(/obj/item/natural/silk = 1)
+	var/gives_silk = TRUE
+
+// a version that can be built by the webspinner quirk holder
+// no silk is returned when destroying these
+/obj/structure/spider/stickyweb/builtweb
+	gives_silk = FALSE
+	static_debris = FALSE
+	debris = FALSE
 
 /obj/structure/spider/stickyweb/attacked_by(obj/item/I, mob/living/user) //Snipping action for webs, scissors turning webs into silk fast!
 	var/snip_time = 50
@@ -35,9 +43,14 @@
 		snip_time = (50 - (sewing_skill * 10))
 		if(!do_after(user, snip_time, target = user))
 			return TRUE
-		for(var/i = 1; i <= amount; i++)
-			new /obj/item/natural/silk (get_turf(src))
-		user.visible_message(span_notice("[user] snips [src] up into silk."))
+
+		if(gives_silk)
+			for(var/i = 1; i <= amount; i++)
+				new /obj/item/natural/silk (get_turf(src))
+			user.visible_message(span_notice("[user] snips [src] up into silk."))
+		else
+			user.visible_message(span_notice("[user] snips [src] apart, the reused silk crumbling apart."))
+
 		user.mind.add_sleep_experience(/datum/skill/craft/sewing, (user.STAINT / 2)) //We're getting experience for harvesting silk!
 		playsound(src, 'sound/items/flint.ogg', 100, TRUE)
 		qdel(src)
@@ -105,3 +118,17 @@
 			L.remove_status_effect(/datum/status_effect/buff/healing/spider_cocoon)
 		A.forceMove(T)
 	return ..()
+
+/obj/structure/spider/cocoon/blood
+	name = "red cocoon"
+	desc = "A red-tinted cocoon that smells faintly of iron and blood, terrifying."
+	color = "#8a1a0f"
+	static_debris = null
+
+/obj/structure/spider/cocoon/blood/Entered(atom/movable/AM, atom/oldLoc)
+	. = ..()
+	ADD_TRAIT(AM, TRAIT_NO_ROT, REF(src))
+
+/obj/structure/spider/cocoon/blood/Exited(atom/movable/AM, atom/newLoc)
+	. = ..()
+	REMOVE_TRAIT(AM, TRAIT_NO_ROT, REF(src))

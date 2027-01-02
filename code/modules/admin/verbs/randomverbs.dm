@@ -1,3 +1,22 @@
+/client/proc/cmd_admin_add_divine_favor()
+	set category = "Admin.Special"
+	set name = "Add Divine Favor"
+	set desc = "Add divine favor to the church's shared pool."
+
+	if(!check_rights(R_ADMIN))
+		return
+
+	var/amount = input(usr, "How much divine favor should be added?", "Add Divine Favor") as num|null
+	if(isnull(amount) || !check_rights(R_ADMIN))
+		return
+	if(!GLOB.church_favor.add(amount, "DIVINE BLESSING"))
+		to_chat(src, span_warning("Enter an amount greater than zero."))
+		return
+
+	log_admin("[key_name(src)] added [amount] divine favor to the church.")
+	message_admins(span_adminnotice("[key_name_admin(src)] added [amount] divine favor to the church."))
+	SSblackbox.record_feedback("tally", "admin_verb", 1, "Add Divine Favor")
+
 /client/proc/cmd_admin_drop_everything(mob/M in GLOB.mob_list)
 	set category = null
 	set name = "Drop Everything"
@@ -257,13 +276,17 @@
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "Object Narrate") //If you are copy-pasting this, ensure the 2nd parameter is unique to the new proc!
 
 /client/proc/cmd_admin_godmode(mob/M in GLOB.mob_list)
-	set category = "Admin.Special"
-	set name = "Godmode"
+	set category = null
+	set name = "Toggle Godmode"
 	if(!check_rights(R_ADMIN))
 		return
 
-	M.status_flags ^= GODMODE
-	to_chat(usr, span_adminnotice("Toggled [(M.status_flags & GODMODE) ? "ON" : "OFF"]"))
+	if(GODMODE_HIDDEN(M))
+		M.status_flags &= ~GODMODE
+	else
+		M.status_flags |= GODMODE
+		M.status_flags &= ~GODMODE_TARGETABLE
+	to_chat(usr, span_adminnotice("Toggled GODMODE [(M.status_flags & GODMODE) ? "ON, ignored by NPCs" : "OFF"]"))
 
 	log_admin("[key_name(usr)] has toggled [key_name(M)]'s nodamage to [(M.status_flags & GODMODE) ? "On" : "Off"]")
 	var/msg = "[key_name_admin(usr)] has toggled [ADMIN_LOOKUPFLW(M)]'s nodamage to [(M.status_flags & GODMODE) ? "On" : "Off"]"
@@ -273,7 +296,7 @@
 
 /client/proc/cmd_admin_godmode_targetable(mob/M in GLOB.mob_list)
 	set category = null
-	set name = "Toggle Godmode"
+	set name = "Toggle Godmode (Targetable)"
 	if(!check_rights(R_ADMIN))
 		return
 
@@ -282,7 +305,7 @@
 	else
 		M.status_flags |= (GODMODE|GODMODE_TARGETABLE)
 	var/enabled = (M.status_flags & GODMODE_TARGETABLE)
-	to_chat(usr, span_adminnotice("Toggled GODMODE [enabled ? "ON" : "OFF"]"))
+	to_chat(usr, span_adminnotice("Toggled GODMODE [enabled ? "ON, targetable by NPCs" : "OFF"]"))
 
 	log_admin("[key_name(usr)] has toggled [key_name(M)]'s targetable nodamage to [enabled ? "On" : "Off"]")
 	var/msg = "[key_name_admin(usr)] has toggled [ADMIN_LOOKUPFLW(M)]'s targetable nodamage to [enabled ? "On" : "Off"]"
@@ -710,29 +733,6 @@ Traitors and the like can also be revived with the previous role mostly intact.
 	var/datum/atom_hud/A = GLOB.huds[ANTAG_HUD_TRAITOR]
 	return A.hudusers[mob]
 
-
-/client/proc/run_weather()
-	set name = "Run Weather"
-	set desc = ""
-	set hidden = 1 //Replaced by particle weather
-
-	if(!holder)
-		return
-
-	var/weather_type = input(usr, "Choose a weather", "Weather")	as null|anything in sortList(subtypesof(/datum/weather), GLOBAL_PROC_REF(cmp_typepaths_asc))
-	if(!weather_type)
-		return
-
-	var/turf/T = get_turf(mob)
-	var/z_level = input(usr, "Z-Level to target?", "Z-Level", T?.z) as num|null
-	if(!isnum(z_level))
-		return
-
-	SSweather.run_weather(weather_type, z_level)
-
-	message_admins("[key_name_admin(usr)] started weather of type [weather_type] on the z-level [z_level].")
-	log_admin("[key_name(usr)] started weather of type [weather_type] on the z-level [z_level].")
-	SSblackbox.record_feedback("tally", "admin_verb", 1, "Run Weather")
 
 /client/proc/show_tip()
 	set category = "Admin.Admin"

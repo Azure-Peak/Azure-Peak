@@ -9,6 +9,9 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/anthrax
 	class_select_category = CLASS_CAT_RACIAL
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BRAVO)
+	subclass_choices = list(
+		/datum/class_choice/anthrax_travelboon,
+	)
 
 	cmode_music = 'sound/music/combat_delf.ogg'
 
@@ -69,16 +72,20 @@
 
 	H.faction += FACTION_SPIDER_LOWERS
 
-	if(H.mind)
-		var/riding = list("Spidertamer (Tameable Spider Mount)", "Shroomwalker (+I to Athletics)")
-		var/ridingchoice = tgui_input_list(H, "Choose your TRAVELBOON.", "ROAM ABROAD AND ROAM FAR.", riding)
-		switch(ridingchoice)
-			if("Spidertamer (Tameable Spider Mount)")
-				apply_virtue(H, new /datum/virtue/utility/riding, VIRTUE_SOURCE_JOB)
-			if("Shroomwalker (+I to Athletics)")
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
-
 	H.merctype = 15
+
+/datum/class_choice/anthrax_travelboon
+	name = "Travelboon"
+	desc = "ROAM ABROAD AND ROAM FAR."
+	options = list(
+		"Spidertamer" = list(
+			"virtues" = list(/datum/virtue/utility/riding),
+			"desc" = "Tameable Spider Mount",
+		),
+		"Shroomwalker" = list(
+			"skills" = list(/datum/skill/misc/athletics = SKILL_LEVEL_MASTER),
+		),
+	)
 
 /datum/advclass/mercenary/anthrax_assassin
 	name = "\"Anthraxi\" Assassin"
@@ -90,6 +97,10 @@
 	outfit = /datum/outfit/job/roguetown/mercenary/anthrax_assassin
 	forbidden_races = list(RACES_ANTHRAX)
 	category_tags = list(CTAG_MERCENARY, CTAG_MERCPARTY_BRAVO)
+	subclass_choices = list(
+		/datum/class_choice/anthrax_assassin_weapon,
+		/datum/class_choice/anthrax_travelboon,
+	)
 	class_select_category = CLASS_CAT_RACIAL
 	cmode_music = 'sound/music/combat_delf.ogg'
 	traits_applied = list(TRAIT_DARKVISION, TRAIT_DODGEEXPERT, TRAIT_ANTHRAXI, TRAIT_ALCHEMY_EXPERT)
@@ -147,26 +158,20 @@
 
 	H.faction += FACTION_SPIDER_LOWERS
 
-	if(H.mind)
-		var/weapon = list("Bow & Poisoned Arrows", "Dual Sabres")
-		var/weaponchoice = tgui_input_list(H, "Choose your WEAPON.", "PICK YOUR INSTRUMENTS.", weapon)
-		switch(weaponchoice)
-			if("Bow & Poisoned Arrows")
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short
-				beltr = /obj/item/quiver/poisonarrows
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE)
-			if("Dual Sabres")
-				l_hand = /obj/item/rogueweapon/sword/sabre/stalker
-				beltr = /obj/item/rogueweapon/scabbard/sword
-				backr = null
-				ADD_TRAIT(H, TRAIT_DUALWIELDER, TRAIT_GENERIC)
-		var/riding = list("Spidertamer (Tameable Spider Mount)", "Shroomwalker (+I to Athletics)")
-		var/ridingchoice = tgui_input_list(H, "Choose your TRAVELBOON.", "ROAM ABROAD AND ROAM FAR.", riding)
-		switch(ridingchoice)
-			if("Spidertamer (Tameable Spider Mount)")
-				apply_virtue(H, new /datum/virtue/utility/riding, VIRTUE_SOURCE_JOB)
-			if("Shroomwalker (+I to Athletics)")
-				H.adjust_skillrank_up_to(/datum/skill/misc/athletics, SKILL_LEVEL_MASTER, TRUE)
-
 	H.merctype = 15
 
+/datum/class_choice/anthrax_assassin_weapon
+	name = "Weapon"
+	desc = "PICK YOUR INSTRUMENTS."
+	options = list(
+		"Bow & Poisoned Arrows" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT),
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/short,
+			"beltr" = /obj/item/quiver/poisonarrows,
+		),
+		"Dual Sabres" = list(
+			"traits" = list(TRAIT_DUALWIELDER),
+			"l_hand" = /obj/item/rogueweapon/sword/sabre/stalker,
+			"beltr" = /obj/item/rogueweapon/scabbard/sword,
+		),
+	)

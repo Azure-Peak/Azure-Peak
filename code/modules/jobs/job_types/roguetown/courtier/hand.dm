@@ -114,7 +114,8 @@
 	outfit = /datum/outfit/job/roguetown/hand/spymaster
 	category_tags = list(CTAG_HAND)
 	subclass_languages = list(/datum/language/thievescant)
-	traits_applied = list(TRAIT_KEENEARS, TRAIT_DODGEEXPERT, TRAIT_PERFECT_TRACKER)//Spy not a royal champion
+	traits_applied = list(TRAIT_DODGEEXPERT, TRAIT_PERFECT_TRACKER)//Spy not a royal champion
+	subclass_virtues = list(/datum/virtue/utility/keenears)
 	subclass_stats = list(
 		STATKEY_SPD = 3,
 		STATKEY_PER = 2,
@@ -317,8 +318,8 @@
 		var/hand_notes_html = agent_prefs?["hand_file_notes"]
 
 		var/list/d_list = agent.get_mob_descriptors()
-		var/trait_desc = "[capitalize(build_coalesce_description_nofluff(d_list, agent, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%"))]"
-		var/stature_desc = "[capitalize(build_coalesce_description_nofluff(d_list, agent, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%"))]"
+		var/trait_desc = build_coalesce_description_nofluff(d_list, agent, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%")
+		var/stature_desc = build_coalesce_description_nofluff(d_list, agent, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%")
 		var/descriptor_name = "[trait_desc] [stature_desc]"
 		var/HTML = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
 			<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><style type=\"text/css\">

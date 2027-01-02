@@ -287,7 +287,7 @@
 		if(helmchoice != "None")
 			head = helmets[helmchoice]
 		// WEAPON CHOICE.
-		var/weapons = list("Arming Sword","Longsword","Broadsword","Mace","Flail","Flail, Studded","Whip","Spear","Axe")
+		var/weapons = list("Arming Sword","Longsword","Broadsword","Mace","Flail","Whip","Spear","Axe")
 		var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "TAKE UP YOUR GOD'S ARMS.", weapons)
 		switch(weapon_choice)
 			if("Arming Sword")
@@ -314,9 +314,6 @@
 			if("Flail")
 				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
 				beltr = /obj/item/rogueweapon/flail
-			if("Flail, Studded")
-				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
-				beltr = /obj/item/rogueweapon/flail/alt
 			if("Whip")
 				H.adjust_skillrank_up_to(/datum/skill/combat/whipsflails, SKILL_LEVEL_JOURNEYMAN, TRUE)
 				beltr = /obj/item/rogueweapon/whip
@@ -393,7 +390,11 @@
 		"The Verses and Acts of the Ten" = /obj/item/book/rogue/bibble,
 		"The Book" = /obj/item/book/rogue/bibble/psy
 	)
-	extra_context = "This subclass has two choice: You can choose T2 miracles or Bardic Inspirations. Taking songs lower your miracles to T1."
+	subclass_choices = list(
+		/datum/class_choice/instrument,
+		/datum/class_choice/cantor_calling,
+		/datum/class_choice/cantor_cloak,
+	)
 
 /datum/outfit/job/roguetown/adventurer/cantor/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -409,38 +410,14 @@
 	belt = /obj/item/storage/belt/rogue/leather/tossbelt/blade/iron
 	beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/special
 	beltl = /obj/item/storage/belt/rogue/pouch/coins/poor
-	var/is_bard = FALSE
-	if(H.mind)
-		var/callings = list("Devotion","Inspiration")
-		var/calling_choice = tgui_input_list(H, "Devote yourself wholly to your patron, or take up the bard's songs? You cannot walk both paths.", "YOUR CALLING", callings)
-		is_bard = (calling_choice == "Inspiration")
-	var/datum/devotion/C = new /datum/devotion(H, H.patron)
-	if(is_bard)
-		C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
-		var/datum/inspiration/I = new /datum/inspiration(H)
-		I.grant_inspiration(H, bard_tier = BARD_T1)
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/vicious_mockery)
-	else
-		C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_2)
-		if (istype (H.patron, /datum/patron/inhumen/zizo))
-			if(H.mind)
-				H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
-				H.mind.AddSpell(new /datum/action/cooldown/spell/minion_mark)
 	backpack_contents = list(
 		/obj/item/flashlight/flare/torch = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 		)
 	H.cmode_music = 'sound/music/cmode/church/combat_reckoning.ogg'
 	switch(H.patron?.type)
-		if(/datum/patron/old_god)
-			if(H.mind)
-				var/cloaks = list("Robe", "Tabard")
-				var/cloakchoice = tgui_input_list(H,"Choose your covering", "DON THY VESTAMENTS", cloaks)
-				switch(cloakchoice)
-					if("Robe")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/absolutionistrobe/black, SLOT_CLOAK, TRUE)
-					if("Tabard")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/tabard/psydontabard/black, SLOT_CLOAK, TRUE)
+		if(/datum/patron/old_god, /datum/patron/divine/undivided)
+			cloak = null
 		if(/datum/patron/divine/astrata)
 			cloak = /obj/item/clothing/cloak/templar/astratancleric
 		if(/datum/patron/divine/noc)
@@ -461,45 +438,41 @@
 			cloak = /obj/item/clothing/cloak/tabard/devotee/xylix
 		if (/datum/patron/divine/pestra)
 			cloak = /obj/item/clothing/cloak/tabard/devotee/pestra
-		if (/datum/patron/divine/undivided)
-			if(H.mind)
-				var/cloaks = list("Cloak", "Tabard")
-				var/cloakchoice = tgui_input_list(H,"Choose your covering", "TAKE UP FASHION", cloaks)
-				switch(cloakchoice)
-					if("Cloak")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/undividedcleric, SLOT_CLOAK, TRUE)
-					if("Tabard")
-						H.equip_to_slot_or_del(new /obj/item/clothing/cloak/templar/undividedcleric, SLOT_CLOAK, TRUE)
 		else
 			cloak = /obj/item/clothing/cloak/cape/crusader
 	H.set_blindness(0)
-	if(H.mind)
-		var/instruments = list("Harp","Lute","Accordion","Guitar","Hurdy-Gurdy","Viola","Vocal Talisman", "Psyaltery", "Flute", "Drum", "Shamisen")
-		var/instrument_choice = tgui_input_list(H, "Choose your instrument.", "TAKE UP ARMS", instruments)
-		switch(instrument_choice)
-			if("Harp")
-				backr = /obj/item/rogue/instrument/harp
-			if("Lute")
-				backr = /obj/item/rogue/instrument/lute
-			if("Accordion")
-				backr = /obj/item/rogue/instrument/accord
-			if("Guitar")
-				backr = /obj/item/rogue/instrument/guitar
-			if("Hurdy-Gurdy")
-				backr = /obj/item/rogue/instrument/hurdygurdy
-			if("Viola")
-				backr = /obj/item/rogue/instrument/viola
-			if("Vocal Talisman")
-				backr = /obj/item/rogue/instrument/vocals
-			if("Psyaltery")
-				backr = /obj/item/rogue/instrument/psyaltery
-			if("Flute")
-				backr = /obj/item/rogue/instrument/flute
-			if("Drum")
-				backr = /obj/item/rogue/instrument/drum
-			if("Shamisen")
-				backr = /obj/item/rogue/instrument/shamisen
 	neck = apply_cleric_pre_equip(H)
+
+/datum/class_choice/cantor_calling
+	name = "Calling"
+	desc = "Devote yourself wholly to your patron, or take up the bard's songs? You cannot walk both paths."
+	options = list(
+		"Devotion" = list("desc" = "T2 miracles."),
+		"Inspiration" = list("stats" = list(STATKEY_SPD = -1), "desc" = "T1 Bard and T1 miracles."),
+	)
+
+/datum/class_choice/cantor_calling/apply(mob/living/carbon/human/H, datum/outfit/outfit, option)
+	. = ..()
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	if(option == "Inspiration")
+		C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_1)
+		var/datum/inspiration/I = new /datum/inspiration(H)
+		I.grant_inspiration(H, bard_tier = BARD_T1)
+		return
+	C.grant_miracles(H, cleric_tier = CLERIC_T2, passive_gain = CLERIC_REGEN_WEAK, devotion_limit = CLERIC_REQ_2)
+	if(H.mind && istype(H.patron, /datum/patron/inhumen/zizo))
+		H.mind.AddSpell(new /datum/action/cooldown/spell/minion_order)
+		H.mind.AddSpell(new /datum/action/cooldown/spell/minion_mark)
+
+/datum/class_choice/cantor_cloak
+	name = "Cloak"
+	desc = "Choose your covering"
+	options = list(
+		"Robe" = list("patron" = /datum/patron/old_god, "cloak" = /obj/item/clothing/cloak/absolutionistrobe/black),
+		"Psydonite Tabard" = list("patron" = /datum/patron/old_god, "cloak" = /obj/item/clothing/cloak/tabard/psydontabard/black),
+		"Undivided Cloak" = list("patron" = /datum/patron/divine/undivided, "cloak" = /obj/item/clothing/cloak/undividedcleric),
+		"Undivided Tabard" = list("patron" = /datum/patron/divine/undivided, "cloak" = /obj/item/clothing/cloak/templar/undividedcleric),
+	)
 
 /datum/advclass/cleric/missionary
 	name = "Missionary"
@@ -740,7 +713,7 @@
 			shoes = /obj/item/clothing/shoes/roguetown/boots
 			belt = /obj/item/storage/belt/rogue/leather/black
 			shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
-			H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_JOURNEYMAN, TRUE)
+			H.adjust_skillrank_up_to(/datum/skill/misc/medicine, SKILL_LEVEL_EXPERT, TRUE)
 			H.adjust_skillrank_up_to(/datum/skill/craft/alchemy, SKILL_LEVEL_JOURNEYMAN, TRUE)
 			ADD_TRAIT(H, TRAIT_NOSTINK, TRAIT_GENERIC)
 		if (/datum/patron/divine/ravox)
@@ -782,24 +755,34 @@
 			armor = /obj/item/clothing/suit/roguetown/shirt/robe //placeholder, anyone who doesn't have cool patron drip sprites just gets generic robes
 			head = /obj/item/clothing/head/roguetown/roguehood
 			shirt = /obj/item/clothing/suit/roguetown/armor/vestments_padded
-	var/datum/devotion/C = new /datum/devotion(H, H.patron)
-	C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_3)	//Minor regen, capped to T3, parity with other Holy and/or Arcyne caster - no others spend 15 minutes idling only to unlock their entire potencial.
 	if(H.mind)
 		var/weapons = list("Woodstaff", "Quarterstaff")
+		if(HAS_TRAIT(H, TRAIT_INK_AFFINITY)) // only painter-path abyssorites get this on missionary
+			weapons |= list("Healing Paintbrush", "Offensive Paintbrush")
 		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
 		switch(weapon_choice)
 			if("Woodstaff")
 				r_hand = /obj/item/rogueweapon/woodstaff
 			if("Quarterstaff")
 				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/iron
+			if("Healing Paintbrush")
+				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint_heal
+			if("Offensive Paintbrush")
+				r_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint
 	if(istype(H.patron, /datum/patron/divine))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast)
+		if(HAS_TRAIT(H, TRAIT_INK_AFFINITY)) // this check NEEDS TO BE DOWN HERE because ink affinity is only granted after /datum/devotion/proc/grant_miracles is called above
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/painter)
+		else
+			H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt)
 	if(istype(H.patron, /datum/patron/inhumen))
-		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
+		H.mind?.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 	if(istype(H.patron, /datum/patron/old_god))
 		H.mind?.AddSpell(new /datum/action/cooldown/spell/psydon/enduring_blast) //99% rock chance, 1% boulder, hilarious.
+
 	neck = apply_cleric_pre_equip(H)
 	if(istype(H.patron, /datum/patron/divine/dendor)) // ONLY missionary gets this, its meant to be a limited language.
 		H.grant_language (/datum/language/beast)
 
 	beltr = /obj/item/flashlight/flare/torch/lantern //post-belt application we put this onto your hip
+	var/datum/devotion/C = new /datum/devotion(H, H.patron)
+	C.grant_miracles(H, cleric_tier = CLERIC_T3, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_3) // milorde, for future reference, please make sure all miracle casters get their miracles AFTER class bonuses, thank u <3

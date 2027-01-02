@@ -5,6 +5,9 @@
 	forbidden_races = list(RACES_DESPISED)
 
 	outfit = /datum/outfit/job/roguetown/adventurer/hunter
+	subclass_choices = list(
+		/datum/class_choice/hunter_weapon,
+	)
 	traits_applied = list(TRAIT_OUTDOORSMAN, TRAIT_SURVIVAL_EXPERT, TRAIT_MASTERFUL_HUNTER, TRAIT_MONSTER_HUNTER)
 	subclass_spells = list(
 		/obj/effect/proc_holder/spell/self/run_for_it,
@@ -69,28 +72,33 @@
 				)
 	if(H.mind)
 		SStreasury.grant_savings(ECONOMIC_LOWER_CLASS, H)
-	if(H.mind)
-		var/weapons = list("Bow","Heavy Crossbow","Light Crossbow")
-		var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", weapons)
-		H.set_blindness(0)
-		switch(weapon_choice)
-			if("Bow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/bows, SKILL_LEVEL_EXPERT, TRUE)
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/towner
-				beltl = /obj/item/quiver/arrows
-			if("Heavy Crossbow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
-				beltl = /obj/item/quiver/bolt/standard
-			if("Light Crossbow")
-				H.adjust_skillrank_up_to(/datum/skill/combat/crossbows, SKILL_LEVEL_EXPERT, TRUE)
-				backr = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow
-				beltl = /obj/item/quiver/bolt/light
+	H.set_blindness(0)
+
+/datum/class_choice/hunter_weapon
+	name = "Weapon"
+	options = list(
+		"Hunting Flatbow" = list(
+			"skills" = list(/datum/skill/combat/bows = SKILL_LEVEL_EXPERT),
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/bow/towner,
+			"beltl" = /obj/item/quiver/arrows,
+		),
+		"Crossbow" = list(
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT),
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow,
+			"beltl" = /obj/item/quiver/bolt/standard,
+		),
+		"Slurbow" = list(
+			"skills" = list(/datum/skill/combat/crossbows = SKILL_LEVEL_EXPERT),
+			"backr" = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/slurbow,
+			"beltl" = /obj/item/quiver/bolt/light,
+		),
+	)
 
 /datum/advclass/hunter/spear
 	name = "Spear-Hunter"
 	tutorial = "You are a close-range hunter. With your spear you hunt the fauna of the glade, skinning what you kill and cooking any meat left over. The job is dangerous but important in the circulation of clothing and light armor."
 	outfit = /datum/outfit/job/roguetown/adventurer/hunter_spear
+	subclass_choices = list()
 	traits_applied = list(TRAIT_OUTDOORSMAN, TRAIT_SURVIVAL_EXPERT, TRAIT_MASTERFUL_HUNTER, TRAIT_MONSTER_HUNTER)
 	townie_contract_gate_exempt = TRUE
 	cmode_music = 'sound/music/cmode/towner/combat_towner2.ogg'

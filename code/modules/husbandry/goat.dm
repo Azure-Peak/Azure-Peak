@@ -1,0 +1,346 @@
+/mob/living/simple_animal/hostile/retaliate/rogue/goat/Initialize(mapload)
+	. = ..()
+	if(tame)
+		tamed()
+	AddElement(/datum/element/ai_retaliate)
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goat/tamed()
+	..()
+	deaggroprob = 50
+	setup_mount(
+		list(TEXT_NORTH = list(0, 6), TEXT_SOUTH = list(0, 6), TEXT_EAST = list(-2, 6), TEXT_WEST = list(2, 6)),
+		MOB_LAYER+0.1,
+	)
+
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goat/update_icon()
+	cut_overlays()
+	..()
+	if(stat != DEAD)
+		add_saddleicon("saddle-f-above", "saddle-f")
+		add_ridericon("goat_mounted")
+
+
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goat/Life()
+	..()
+	if(stat == CONSCIOUS)
+		if(!pulledby)
+			for(var/direction in shuffle(list(1,2,4,8,5,6,9,10)))
+				var/step = get_step(src, direction)
+				if(step)
+					if(locate(/obj/structure/vine) in step || locate(/obj/structure/glowshroom) in step)
+						Move(step, get_dir(src, step))
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goat
+	icon = 'icons/roguetown/mob/monster/gote.dmi'
+	name = "nanny goat"
+	desc = "Renowned for their mountaineering skills and their resilience. Goats are a type of grazing animal kept by communities around the world, particularly the Earii, who live in the Syons. They provide good insulating fur, a decent amount of meat, and are often sheared for a sustainable source of wool to make clothes with. The Syonic goat generally produces very little milk, to the point it is considered uneconomical."
+	icon_state = "goat"
+	icon_living = "goat"
+	icon_dead = "goat_dead"
+	icon_gib = "goat_gib"
+	gender = FEMALE
+	livestock_profile = /datum/livestock_profile/goat
+	blood_toll_bucket = STATS_KILLED_LIVESTOCK
+	mob_biotypes = MOB_ORGANIC|MOB_BEAST
+	emote_see = list("shakes her head.", "chews her cud.")
+	speak_chance = 1
+	see_in_dark = 6
+	ride_move_delay = 8
+	animal_species = /mob/living/simple_animal/hostile/retaliate/rogue/goatmale
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 1, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	head_butcher = /obj/item/natural/head/goat
+	base_intents = list(/datum/intent/simple/headbutt)
+	health = 80
+	maxHealth = 80
+	diet = list(FEED_GRAIN, FEED_FRUIT, FEED_HAY)
+	tame_chance = 25
+	bonus_tame_chance = 15
+	footstep_type = FOOTSTEP_MOB_SHOE
+	faction = list(FACTION_GOATS)
+	attack_verb_continuous = "headbutts"
+	attack_verb_simple = "headbutt"
+	melee_damage_lower = 10
+	melee_damage_upper = 25
+	STASPD = 10
+	STACON = 8
+	STASTR = 12
+	childtype = list(/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet = 50, /mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy = 50)
+	can_buckle = TRUE
+	buckle_lying = 0
+	can_saddle = TRUE
+	remains_type = /obj/effect/decal/remains/cow
+
+	//new ai, old ai off
+	ai_controller = /datum/ai_controller/generic/goat //slightly more agressive retaliation
+	move_base_delay = MOVEMENT_DELAY_SLOW
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goat/tame
+	tame = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goat/tame/saddled/Initialize(mapload)
+	. = ..()
+	ssaddle = new /obj/item/natural/saddle(src)
+	// excuse me please fucking compile again thank you
+	update_icon()
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goat/get_sound(input)
+	switch(input)
+		if("aggro")
+			return pick('sound/vo/mobs/goat/aggro (1).ogg','sound/vo/mobs/goat/aggro (2).ogg')
+		if("pain")
+			return pick('sound/vo/mobs/goat/pain (1).ogg','sound/vo/mobs/goat/pain (2).ogg')
+		if("death")
+			return pick('sound/vo/mobs/goat/death (1).ogg','sound/vo/mobs/goat/death (2).ogg')
+		if("idle")
+			return pick('sound/vo/mobs/goat/idle (1).ogg','sound/vo/mobs/goat/idle (2).ogg','sound/vo/mobs/goat/idle (3).ogg')
+
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatlet
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
+	head_butcher = null
+	icon = 'icons/roguetown/mob/monster/gote.dmi'
+	name = "goat kid"
+	icon_state = "goatlet"
+	icon_living = "goatlet"
+	icon_dead = "goatlet_dead"
+	icon_gib = "goatlet_gib"
+	animal_species = null
+	base_intents = list(/datum/intent/simple/headbutt)
+	health = 20
+	pass_flags = PASSTABLE | PASSMOB
+	mob_size = MOB_SIZE_SMALL
+	maxHealth = 20
+	gender = FEMALE
+	melee_damage_lower = 1
+	melee_damage_upper = 6
+	STACON = 5
+	STASTR = 5
+	STASPD = 5
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/goat
+	can_buckle = FALSE
+	buckle_lying = 0
+	can_saddle = FALSE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goat/simple_limb_hit(zone)
+	if(!zone)
+		return ""
+	switch(zone)
+		if(BODY_ZONE_PRECISE_R_EYE)
+			return "head"
+		if(BODY_ZONE_PRECISE_L_EYE)
+			return "head"
+		if(BODY_ZONE_PRECISE_NOSE)
+			return "snout"
+		if(BODY_ZONE_PRECISE_MOUTH)
+			return "snout"
+		if(BODY_ZONE_PRECISE_SKULL)
+			return "head"
+		if(BODY_ZONE_PRECISE_EARS)
+			return "head"
+		if(BODY_ZONE_PRECISE_NECK)
+			return "neck"
+		if(BODY_ZONE_PRECISE_L_HAND)
+			return "foreleg"
+		if(BODY_ZONE_PRECISE_R_HAND)
+			return "foreleg"
+		if(BODY_ZONE_PRECISE_L_FOOT)
+			return "leg"
+		if(BODY_ZONE_PRECISE_R_FOOT)
+			return "leg"
+		if(BODY_ZONE_PRECISE_STOMACH)
+			return "stomach"
+		if(BODY_ZONE_HEAD)
+			return "head"
+		if(BODY_ZONE_R_LEG)
+			return "leg"
+		if(BODY_ZONE_L_LEG)
+			return "leg"
+		if(BODY_ZONE_R_ARM)
+			return "foreleg"
+		if(BODY_ZONE_L_ARM)
+			return "foreleg"
+
+	return ..()
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale
+	icon = 'icons/roguetown/mob/monster/gote.dmi'
+	name = "billy goat"
+	desc = "Renowned for their mountaineering skills and their resilience. Goats are a type of grazing animal kept by communities around the world, particularly the Earii, who live in the Syons. They provide good insulating fur, a decent amount of meat, and are often sheared for a sustainable source of wool to make clothes with. The Syonic goat generally produces very little milk, to the point it is considered uneconomical."
+	icon_state = "goatmale"
+	icon_living = "goatmale"
+	icon_dead = "goatmale_dead"
+	icon_gib = "goatmale_gib"
+	gender = MALE
+	livestock_profile = /datum/livestock_profile/goat
+	emote_see = list("shakes his head.", "chews his cud.")
+	speak_chance = 1
+	see_in_dark = 6
+	ride_move_delay = 8
+	base_intents = list(/datum/intent/simple/headbutt)
+	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1)
+	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 1, /obj/item/alch/bone = 1)
+	perfect_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 1, /obj/item/natural/bone = 2, /obj/item/alch/bone = 1)
+	head_butcher = /obj/item/natural/head/goat
+	faction = list(FACTION_GOATS)
+	mob_biotypes = MOB_ORGANIC|MOB_BEAST
+	attack_verb_continuous = "headbutts"
+	attack_verb_simple = "headbutt"
+	health = 150
+	maxHealth = 150
+	melee_damage_lower = 25
+	melee_damage_upper = 50
+	environment_smash = ENVIRONMENT_SMASH_NONE
+	diet = list(FEED_GRAIN, FEED_FRUIT, FEED_HAY)
+	footstep_type = FOOTSTEP_MOB_SHOE
+	STACON = 7
+	STASTR = 12
+	STASPD = 14
+	can_buckle = TRUE
+	buckle_lying = 0
+	can_saddle = TRUE
+	tame_chance = 25
+	bonus_tame_chance = 15
+	remains_type = /obj/effect/decal/remains/cow
+
+	//new ai, old ai off
+	ai_controller = /datum/ai_controller/generic/retaliate
+	move_base_delay = MOVEMENT_DELAY_SLOW
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/tame
+	tame = TRUE
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/tame/saddled/Initialize(mapload)
+	. = ..()
+	ssaddle = new /obj/item/natural/saddle(src)
+	update_icon()
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/update_icon()
+	cut_overlays()
+	..()
+	if(stat != DEAD)
+		add_saddleicon("saddle-above", "saddle")
+		add_ridericon("goatmale_mounted")
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/tamed()
+	..()
+	deaggroprob = 20
+	setup_mount(
+		list(TEXT_NORTH = list(0, 6), TEXT_SOUTH = list(0, 6), TEXT_EAST = list(-2, 6), TEXT_WEST = list(2, 6)),
+		MOB_LAYER+0.1,
+	)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/Initialize(mapload)
+	. = ..()
+	if(tame)
+		tamed()
+	AddElement(/datum/element/ai_retaliate)
+	ai_controller.set_blackboard_key(BB_BASIC_FOODS, food_typecache)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/get_sound(input)
+	switch(input)
+		if("aggro")
+			return pick('sound/vo/mobs/goat/aggro (1).ogg','sound/vo/mobs/goat/aggro (2).ogg')
+		if("pain")
+			return pick('sound/vo/mobs/goat/pain (1).ogg','sound/vo/mobs/goat/pain (2).ogg')
+		if("death")
+			return pick('sound/vo/mobs/goat/death (1).ogg','sound/vo/mobs/goat/death (2).ogg')
+		if("idle")
+			return pick('sound/vo/mobs/goat/idle (1).ogg','sound/vo/mobs/goat/idle (2).ogg','sound/vo/mobs/goat/idle (3).ogg')
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/taunted(mob/user)
+	emote("aggro")
+	ai_controller?.force_aggro(user)
+	return
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/eat_plants()
+	..()
+	var/obj/structure/vine/SV = locate(/obj/structure/vine) in loc
+	if(SV)
+		SV.eat(src)
+		food = min(food + LIVESTOCK_FOOD_PER_MEAL, LIVESTOCK_FOOD_CAP)
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/Life()
+	..()
+	if(stat == CONSCIOUS)
+		if(!pulledby)
+			for(var/direction in shuffle(list(1,2,4,8,5,6,9,10)))
+				var/step = get_step(src, direction)
+				if(step)
+					if(locate(/obj/structure/vine) in step || locate(/obj/structure/glowshroom) in step)
+						Move(step, get_dir(src, step))
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goatmale/simple_limb_hit(zone)
+	if(!zone)
+		return ""
+	switch(zone)
+		if(BODY_ZONE_PRECISE_R_EYE)
+			return "head"
+		if(BODY_ZONE_PRECISE_L_EYE)
+			return "head"
+		if(BODY_ZONE_PRECISE_NOSE)
+			return "snout"
+		if(BODY_ZONE_PRECISE_MOUTH)
+			return "snout"
+		if(BODY_ZONE_PRECISE_SKULL)
+			return "head"
+		if(BODY_ZONE_PRECISE_EARS)
+			return "head"
+		if(BODY_ZONE_PRECISE_NECK)
+			return "neck"
+		if(BODY_ZONE_PRECISE_L_HAND)
+			return "foreleg"
+		if(BODY_ZONE_PRECISE_R_HAND)
+			return "foreleg"
+		if(BODY_ZONE_PRECISE_L_FOOT)
+			return "leg"
+		if(BODY_ZONE_PRECISE_R_FOOT)
+			return "leg"
+		if(BODY_ZONE_PRECISE_STOMACH)
+			return "stomach"
+		if(BODY_ZONE_HEAD)
+			return "head"
+		if(BODY_ZONE_R_LEG)
+			return "leg"
+		if(BODY_ZONE_L_LEG)
+			return "leg"
+		if(BODY_ZONE_R_ARM)
+			return "foreleg"
+		if(BODY_ZONE_L_ARM)
+			return "foreleg"
+	return ..()
+
+
+/mob/living/simple_animal/hostile/retaliate/rogue/goat/goatletboy
+	botched_butcher_results = null
+	butcher_results = list(/obj/item/natural/bone = 1)
+	perfect_butcher_results = null
+	head_butcher = null
+	icon = 'icons/roguetown/mob/monster/gote.dmi'
+	name = "goat kid"
+	gender = MALE
+	icon_state = "goatletboy"
+	icon_living = "goatletboy"
+	icon_dead = "goatletboy_dead"
+	icon_gib = "goatletboyt_gib"
+	animal_species = null
+	base_intents = list(/datum/intent/simple/headbutt)
+	health = 20
+	maxHealth = 20
+	pass_flags = PASSTABLE | PASSMOB
+	mob_size = MOB_SIZE_SMALL
+	melee_damage_lower = 1
+	melee_damage_upper = 6
+	STACON = 5
+	STASTR = 5
+	STASPD = 5
+	adult_growth = /mob/living/simple_animal/hostile/retaliate/rogue/goatmale
+	can_buckle = FALSE
+	buckle_lying = 0
+	can_saddle = FALSE

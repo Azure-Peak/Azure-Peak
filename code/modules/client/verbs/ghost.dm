@@ -24,9 +24,6 @@ GLOBAL_LIST_INIT(ghost_verbs, list(
 
 	switch(alert(usr, "Descend to the Underworld?",,"Yes","No"))
 		if("Yes")
-			if(istype(mob, /mob/living/carbon/spirit))
-				return
-
 			if(istype(mob, /mob/living/carbon/human))
 				var/mob/living/carbon/human/D = mob
 				if(D.buried && D.funeral)

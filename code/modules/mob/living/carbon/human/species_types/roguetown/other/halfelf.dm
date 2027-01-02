@@ -35,6 +35,7 @@
 	dam_icon_f = 'icons/roguetown/mob/bodies/dam/dam_female.dmi'
 	soundpack_m = /datum/voicepack/male
 	soundpack_f = /datum/voicepack/female
+	extra_voice_line_sources = list(VOICE_PACK_MASC_ELF, VOICE_PACK_FEM_ELF)
 	allowed_body_builds = STANDARD_BODY_BUILDS
 	default_body_build_m = BODY_BUILD_BULKY
 	default_body_build_f = BODY_BUILD_SLIM
@@ -104,11 +105,11 @@
 		"Grenzel-Azuria" = SKIN_COLOR_GRENZEL_WOODS,
 		"Etrusca-Lirvas" = SKIN_COLOR_ETRUSCA_LIRVAS,
 		"Free Roamers" = SKIN_COLOR_FREE_FOLK,
-		"Avar Borne"	= SKIN_COLOR_AVAR_BORNE,
+		"Aavnr Borne"	= SKIN_COLOR_AAVNR_BORNE,
 		"Shalvine Roamer" = SKIN_COLOR_SHALVINE_AZURE,
 		"Lalve-Steppes" = SKIN_COLOR_LALVE_NALEDI,
 		"Naledi-Otava" = SKIN_COLOR_NALEDI_OTAVA,
-		"Grezel-Avar" = SKIN_COLOR_GRENZEL_AVAR,
+		"Grezel-Aavnr" = SKIN_COLOR_GRENZEL_AAVNR,
 		"Hammer-Gronn" = SKIN_COLOR_HAMMER_GRONN,
 		"Commorah-kin" = SKIN_COLOR_COMMORAH,
 		"Gloomhaven-kin" = SKIN_COLOR_GLOOMHAVEN,

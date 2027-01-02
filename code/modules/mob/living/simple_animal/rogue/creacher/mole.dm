@@ -13,7 +13,7 @@
 	emote_see = null
 	speak_chance = 1
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/claw/mole)
+	base_intents = list(/datum/intent/simple/claw/mole, /datum/intent/simple/maul)
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 2, /obj/item/alch/viscera = 1)
 	butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/steak = 3,
 						/obj/item/natural/hide = 2,
@@ -39,13 +39,11 @@
 	melee_damage_lower = 19
 	melee_damage_upper = 29
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES
-	milkies = FALSE
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/meat,
 	//obj/item/bodypart,
 	//obj/item/organ
 	)
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 7
 	STASTR = 20
 	STASPD = 13

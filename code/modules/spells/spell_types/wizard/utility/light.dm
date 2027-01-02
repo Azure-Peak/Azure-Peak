@@ -96,7 +96,7 @@ GLOBAL_LIST_INIT(orb_tint_messages, list(
 	light_outer_range = 8
 	light_color = LIGHT_COLOR_WHITE
 	force = 10
-	icon = 'icons/roguetown/rav/obj/cult.dmi'
+	icon = 'icons/roguetown/items/spell_orbs.dmi'
 	icon_state = "sphere0"
 	item_state = "sphere0"
 	lefthand_file = 'icons/mob/inhands/items_lefthand.dmi'
@@ -137,15 +137,6 @@ GLOBAL_LIST_INIT(orb_tint_messages, list(
 	var/message = GLOB.orb_tint_messages[tint_name] || "The orb shifts to a [tint_name] glow."
 	to_chat(user, span_notice(message))
 	return TRUE
-
-/obj/item/flashlight/flare/light5e/getonmobprop(tag)
-	. = ..()
-	if(tag)
-		switch(tag)
-			if("gen")
-				return list("shrink" = 0.7,"sx" = -9,"sy" = 3,"nx" = 12,"ny" = 4,"wx" = -6,"wy" = 5,"ex" = 3,"ey" = 6,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 2,"sturn" = 2,"wturn" = -2,"eturn" = -2,"nflip" = 0,"sflip" = 8,"wflip" = 8,"eflip" = 0)
-			if("onbelt")
-				return list("shrink" = 0.3,"sx" = -2,"sy" = -5,"nx" = 4,"ny" = -5,"wx" = 0,"wy" = -5,"ex" = 2,"ey" = -5,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0)
 
 /obj/item/flashlight/flare/light/attack_right(obj/item/i, mob/living/user)
 	turn_off()

@@ -31,7 +31,9 @@
 	. += span_info("Left-click with an item to deposit it for matching ship demands. You need a MEISTER account to deposit.")
 	. += span_info("Right-click to dump everything on your tile into the crate at once.")
 	. += span_info("Certain items like kegs can be click dragged or offloaded in hand.")
+	. += span_info("Click-drag a branded, fattened saiga or fogbeast onto the crate to sell it alive. Only animals bred or tamed locally can be sold.")
 	. += span_info("Stacks, handcarts, and bins are unloaded automatically.")
+	. += span_info("The Merchant or Shophand can ship an artifact when there's any docked vessel. It will earn a large amount of favor and mammons.")
 
 /obj/structure/roguemachine/ship_fulfillment/examine(mob/user)
 	. = ..()
@@ -141,11 +143,15 @@
 /obj/structure/roguemachine/ship_fulfillment/MouseDrop_T(atom/dropped, mob/living/user)
 	if(!ishuman(user))
 		return
-	if(!istype(dropped, /obj/structure/fermentation_keg))
+	var/is_keg = istype(dropped, /obj/structure/fermentation_keg)
+	if(!is_keg && !isanimal(dropped))
 		return ..()
 	if(!user.Adjacent(src) || !user.Adjacent(dropped))
 		return
-	attempt_deposit_keg(dropped, user)
+	if(is_keg)
+		attempt_deposit_keg(dropped, user)
+	else
+		attempt_deposit_animal(dropped, user)
 
 /obj/structure/roguemachine/ship_fulfillment/attack_right(mob/user)
 	if(!ishuman(user))
@@ -251,13 +257,17 @@
 		if(message)
 			say("No account found for [user]. Submit your fingers to a Meister for inspection.")
 		return
+	if(HAS_TRAIT(I, TRAIT_RELIC))
+		if(message && !tally)
+			ship_artifact(I, user)
+		return
 	if(I.atc_sealed)
 		if(message)
 			to_chat(user, span_warning("[I] bears an ATC seal. Foreign captains won't buy ATC stock back."))
 		return
 	if(I.stockpile_stamp_applies())
 		if(message)
-			to_chat(user, span_warning("[I] has  a stockpile stamp. The law against cabotage bars its re-export."))
+			to_chat(user, span_warning("[I] has a stockpile stamp. The law against cabotage bars its re-export."))
 		return
 	var/datum/component/unsellable/unsellable = I.GetComponent(/datum/component/unsellable)
 	if(unsellable)
@@ -353,6 +363,38 @@
 	qdel(I)
 	settle_payout(unit_price, user, ship, line["good_name"], 1, message, sound, tally, quality_delta)
 
+/obj/structure/roguemachine/ship_fulfillment/proc/ship_artifact(obj/item/artifact, mob/user)
+	if(!can_manage(user))
+		to_chat(user, span_warning("Only the Merchant or Shophand can ship an artifact."))
+		return
+	if(artifact.unmintable)
+		to_chat(user, span_warning("[artifact] has a town-property stamp. No captain will take it."))
+		return
+	var/datum/trade_ship/ship
+	for(var/datum/trade_ship/docked as anything in SSmerchant_trade.all_ships)
+		if(docked.accepts_deliveries())
+			ship = docked
+			break
+	if(!ship)
+		to_chat(user, span_warning("There is no docked vessel to ship [artifact] with."))
+		return
+	if(!user.temporarilyRemoveItemFromInventory(artifact))
+		to_chat(user, span_warning("[artifact] is stuck to your hand!"))
+		return
+	var/artifact_name = artifact.name
+	var/datum/component/artifact/relic = artifact.GetComponent(/datum/component/artifact)
+	var/payout = relic ? relic.get_shipment_payout() : ARTIFACT_SHIPMENT_MAMMON
+	log_game("[key_name(user)] shipped the artifact [artifact_name] ([artifact.type]) with [ship.ship_name].")
+	qdel(artifact)
+	SSmerchant_trade.adjust_merchant_favor(ARTIFACT_SHIPMENT_FAVOR)
+	record_round_statistic(STATS_ARTIFACTS_SHIPPED)
+	record_round_statistic(STATS_ARTIFACT_SHIPMENT_REVENUE, payout)
+	record_round_statistic(STATS_ARTIFACT_SHIPMENT_FAVOR, ARTIFACT_SHIPMENT_FAVOR)
+	SStreasury.mint(SStreasury.merchant_fund, payout, "Artifact shipment: [artifact_name] -> [ship.ship_name]", null, LEDGER_MERCHANT_MARGIN_IN)
+	SSmerchant_trade.log_fund_movement("Artifact shipment ([ship.ship_name])", payout)
+	to_chat(user, span_notice("You sell [artifact_name] to the [ship.ship_name]."))
+	playsound(loc, 'sound/misc/disposalflush.ogg', 100, FALSE, -1)
+
 /obj/structure/roguemachine/ship_fulfillment/proc/attempt_deposit_keg(obj/structure/fermentation_keg/keg, mob/user)
 	if(!SSmerchant_trade)
 		return
@@ -381,6 +423,36 @@
 	line["qty_fulfilled"]++
 	qdel(keg)
 	settle_payout(line["offered_price"], user, ship, line["good_name"], 1, TRUE, TRUE)
+
+/obj/structure/roguemachine/ship_fulfillment/proc/attempt_deposit_animal(mob/living/simple_animal/animal, mob/user)
+	if(!SSmerchant_trade)
+		return
+	if(!SStreasury.has_account(user))
+		say("No account found for [user]. Submit your fingers to a Meister for inspection.")
+		return
+	var/datum/component/domestic_animal/domestic = animal.GetComponent(/datum/component/domestic_animal)
+	if(!domestic || !domestic.profile.export_price || animal.ckey)
+		to_chat(user, span_warning("No vessel here is buying [animal]."))
+		return
+	var/blocker = domestic.sale_blocker()
+	if(blocker)
+		to_chat(user, span_warning("[animal] [blocker]. No captain will buy it."))
+		return
+	var/list/match = find_dish_match(domestic.profile.type)
+	if(!match)
+		to_chat(user, span_warning("No vessel here is buying [animal]."))
+		return
+	var/datum/trade_ship/ship = match["ship"]
+	var/list/line = match["line"]
+	var/head = domestic.count
+	var/wanted = line["qty_target"] - line["qty_fulfilled"]
+	if(head > wanted)
+		to_chat(user, span_warning("The [ship.ship_name] only wants [wanted] more. Separate the herd first."))
+		return
+	line["qty_fulfilled"] += head
+	animal.visible_message(span_notice("[animal] [head > 1 ? "are" : "is"] led aboard the [ship.ship_name]."))
+	qdel(animal)
+	settle_payout(line["offered_price"] * head, user, ship, line["good_name"], head, TRUE, TRUE)
 
 /obj/structure/roguemachine/ship_fulfillment/proc/settle_payout(gross, mob/user, datum/trade_ship/ship, good_name, qty, message, sound, list/tally, quality_delta = 0)
 	if(gross <= 0)

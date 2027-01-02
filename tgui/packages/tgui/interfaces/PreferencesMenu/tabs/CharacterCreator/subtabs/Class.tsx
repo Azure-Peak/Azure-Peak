@@ -60,6 +60,9 @@ export const SubtabClass = () => {
       scrollable
       className="PreferencesMenu__Section__NoChildPadding"
     >
+      <Box textAlign="center" italic color="label" py={0.5}>
+        You can preview a class and its subclasses by clicking on its name.
+      </Box>
       <Stack align="space-between" justify="space-around">
         {COLS.map((col, i) => (
           // Math just calculates correct % of space based on how many columns we have with a 3px gap

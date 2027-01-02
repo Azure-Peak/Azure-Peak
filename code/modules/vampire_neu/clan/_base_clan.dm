@@ -113,7 +113,6 @@ And it also helps for the character set panel
 			if (!alt_sprite_greyscale)
 				H.skin_tone = "#fff4e6"
 			H.dna.species.limbs_id = alt_sprite
-			H.update_body_parts()
 			H.update_body()
 
 		setup_vampire_abilities(H)
@@ -152,8 +151,7 @@ And it also helps for the character set panel
 		eyes.heterochromia = FALSE
 		eyes.eye_color = "#AA0000" // Darker red than vampires
 
-	H.update_body()
-	H.update_body_parts(redraw = TRUE)
+	H.update_body(TRUE)
 
 
 /datum/clan/proc/add_non_vampire_member(mob/living/carbon/human/H)
@@ -403,15 +401,12 @@ And it also helps for the character set panel
 		H.set_eye_color(H.vampire_eyes, H.vampire_eyes, TRUE)
 	else
 		H.set_eye_color("#FF0000", "#FF0000", TRUE)
-	H.update_body()
-	H.update_body_parts(redraw = TRUE)
 	//if the character has their vampire ear color set, use that
 	if(!isnull(H.vampire_ears))
 		ears?.accessory_colors = H.vampire_ears
 	else
 		ears?.accessory_colors = H.vampire_skin
-	H.update_body()
-	H.update_body_parts(redraw = TRUE)
+	H.update_body(TRUE)
 
 /// Removes clan-specific vampire look. Called from disguise comment.
 /datum/clan/proc/remove_vampire_look(mob/living/carbon/human/H)

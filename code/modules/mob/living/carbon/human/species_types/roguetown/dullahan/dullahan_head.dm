@@ -503,7 +503,8 @@
 					continue
 				if(!(M.client.prefs.chat_toggles & CHAT_GHOSTEARS)) //they're talking normally and we have hearing at any range off
 					continue
-		if(!is_in_zweb(src.z,tocheck.z))
+		var/turf/listener_turf = get_turf(tocheck)
+		if(!is_in_zweb(speaker_turf.z,listener_turf.z))
 			continue
 		listening |= M
 		the_dead[M] = TRUE
@@ -530,9 +531,9 @@
 			if(istransparentturf(listener_ceiling))
 				listener_has_ceiling = FALSE
 		if((!Zs_too && !isobserver(AM)) || message_mode == MODE_WHISPER)
-			if(loc_check.z != src.loc.z)
+			if(listener_turf.z != speaker_turf.z)
 				continue
-		if(Zs_too && loc_check.z != src.loc.z && !Zs_all)
+		if(Zs_too && listener_turf.z != speaker_turf.z && !Zs_all)
 			if(!Zs_yell && !HAS_TRAIT(AM, TRAIT_KEENEARS))
 				if(listener_turf.z < speaker_turf.z && listener_has_ceiling)	//Listener is below the speaker and has a ceiling above them
 					continue

@@ -41,7 +41,6 @@
 	dodgetime = 40
 	environment_smash = ENVIRONMENT_SMASH_NONE
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 7
 	STASTR = 7
 	STASPD = 12
@@ -58,7 +57,7 @@
 	ai_controller = /datum/ai_controller/undead/wolf
 	move_base_delay = MOVEMENT_DELAY_SLOW
 
-/mob/living/simple_animal/hostile/retaliate/rogue/wolf_undead/AttackingTarget() //7+1d6 vs con to knock ppl down
+/mob/living/simple_animal/hostile/retaliate/rogue/wolf_undead/AttackingTarget() //7+1d6 vs con to slow ppl
 	. = ..()
 
 	if(. && prob(8) && iscarbon(target))
@@ -66,16 +65,16 @@
 		if(world.time >= chomp_cd + 120 SECONDS) //they can do it Once basically
 			chomp_roll = STASTR + (rand(1,6))
 			if(chomp_roll > C.STACON)
-				C.Knockdown(20)
+				C.apply_slowdown(2 SECONDS)
 				C.visible_message(
-					span_danger("\The [src] chomps \the [C]'s legs, knocking them down!"),
-					span_danger("\The [src] tugs me to the ground! I'm winded!")
+					span_danger("\The [src] chomps \the [C]'s legs, slowing them!"),
+					span_danger("\The [src] chomps my legs, slowing me! I'm winded!")
 				)
 				C.adjustOxyLoss(10) //less punishing than zfall bc simplemob
 				C.emote("gasp")
-				playsound(C, 'sound/foley/zfall.ogg', 100, FALSE)
+				playsound(C, 'sound/combat/hits/bladed/genstab (1).ogg', 80, TRUE)
 			else
-				C.visible_message(span_danger("\The [src] fails to drag \the [C] down!"))
+				C.visible_message(span_danger("\The [src] fails to catch \the [C]'s legs!"))
 		chomp_cd = world.time //this goes here i think? ...sure
 
 /mob/living/simple_animal/hostile/retaliate/rogue/wolf_undead/Initialize(mapload)

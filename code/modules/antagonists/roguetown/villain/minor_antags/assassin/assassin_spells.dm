@@ -81,6 +81,15 @@
 		to_chat(user, span_cult("...something is wrong. I feel a tingle, a vision."))
 		return span_warning(dark_realm_target_text)
 
+	var/subject = tracked_target.real_name
+	var/datum/dungeon/target_ruin = SSdungeons.get_portaled_dungeon(tracked_target)
+	var/datum/dungeon/own_ruin = SSdungeons.get_portaled_dungeon(user)
+	if(target_ruin != own_ruin)
+		if(own_ruin)
+			return "[subject] is outside of this ruin."
+		target_turf = get_turf(target_ruin.portal)
+		subject = "[subject] is inside a ruin. Its portal"
+
 	// hacked quest code. they get a proper homing beacon cus this only goes off 1/ a min.
 
 	var/z_level_hint = ""
@@ -112,7 +121,7 @@
 		if(101 to INFINITY)
 			distance_text = "far away"
 
-	return "[tracked_target.real_name] is [distance_text], [distance] paces to the [direction_text] [z_level_hint]."
+	return "[subject] is [distance_text], [distance] paces to the [direction_text] [z_level_hint]."
 
 /// Pass an area to this proc and it will return a string if the area is equal to any given "off-level" map. It returns FALSE, otherwise.
 /datum/action/cooldown/spell/assassin/proc/are_you_ready_to_enter_my_dark_realm(area/target_area)

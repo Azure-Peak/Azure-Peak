@@ -93,7 +93,7 @@ type FoeOption = {
   label: string;
   title?: string;
   objective?: string;
-  veteran_objective?: string | null;
+  proclaimed_objective?: string | null;
 };
 
 type Contract = {
@@ -106,11 +106,12 @@ type Contract = {
   fellowship_reward_rate: number;
   solo_pay_share: number | null;
   size_table: SizeTableData | null;
-  veteran_size_table: SizeTableData | null;
+  proclaimed_size_table: SizeTableData | null;
   deposit: number;
   area: string;
   region: string;
   objective: string;
+  explanation: { title: string; text: string }[] | null;
   threat_bands: number;
   levy_exempt: BooleanLike;
   guild_cut_rate: number;
@@ -122,12 +123,21 @@ type Contract = {
   is_standing: BooleanLike;
   required_fellowship_size: number;
   lapse_minutes: number | null;
-  can_veteran: BooleanLike;
-  veteran: BooleanLike;
-  veteran_reward: number | null;
-  veteran_objective: string | null;
+  can_proclaim: BooleanLike;
+  proclaim_label: string;
+  proclaim_help: string;
+  proclaimed: BooleanLike;
+  proclaimed_reward: number | null;
+  proclaimed_objective: string | null;
   foes: string | null;
   foe_options: FoeOption[] | null;
+  can_lieutenant_mode?: BooleanLike;
+  lieutenant_mode_label?: string;
+  lieutenant_mode_help?: string;
+  lieutenant_mode_reward?: number | null;
+  lieutenant_mode_size_table?: SizeTableData | null;
+  lieutenant_mode_proclaimed_reward?: number | null;
+  lieutenant_mode_proclaimed_size_table?: SizeTableData | null;
 };
 
 type ActiveContract = {
@@ -140,8 +150,12 @@ type ActiveContract = {
   progress_current: number;
   progress_required: number;
   complete: BooleanLike;
-  veteran: BooleanLike;
+  proclaimed: BooleanLike;
 };
+
+type DetailsSection = { title?: string; text: string };
+
+type LedgerDetails = { title: string; sections: DetailsSection[] };
 
 type HoardRecoveryRegion = {
   region: string;
@@ -185,7 +199,7 @@ type ContractLedgerData = {
   quest_claim_towner_jobs: string[];
   quest_claim_lowpop_jobs: string[];
   quest_claim_lowpop_active: BooleanLike;
-  veteran_threat_pct: number;
+  proclamation_help: string;
   take_cooldown_remaining: number;
   user_fellowship_size: number;
   user_is_fellowship_leader: BooleanLike;
@@ -211,6 +225,11 @@ type ContractLedgerData = {
   hoard_recovery_pledge: number;
   hoard_recovery_fellowship_min: number;
   hoard_recovery_hoard_min: number;
+  can_ask_purge?: BooleanLike;
+  purge_cooldown_remaining?: number;
+  ghost_count?: number;
+  purge_cost: number;
+  purge_details?: DetailsSection[] | null;
   scout_regions: ScoutRegion[];
   spoils_tax_rate: number;
   tax_rate: number;
@@ -227,12 +246,20 @@ type ContractLedgerData = {
 const ALL_REGIONS = 'All';
 const ALL_DIFFICULTIES = 'All';
 const STANDING_FILTER = 'Standing';
-const DIFFICULTIES = ['Easy', 'Medium', 'Hard', 'Incursion', 'Notorious'];
+const DIFFICULTIES = [
+  'Easy',
+  'Medium',
+  'Hard',
+  'Incursion',
+  'Notorious',
+  'Infamous',
+];
 const FILTER_BUTTONS = [ALL_DIFFICULTIES, STANDING_FILTER, ...DIFFICULTIES];
 
 type LedgerMode =
   | { kind: 'contracts' }
   | { kind: 'scouts' }
+  | { kind: 'special' }
   | { kind: 'dynamic'; role: string };
 
 type StripTab = 'contracts' | 'postings';
@@ -268,6 +295,8 @@ const difficultyPinClass = (difficulty: string) => {
       return 'ContractLedger__Pin ContractLedger__Pin--incursion';
     case 'Notorious':
       return 'ContractLedger__Pin ContractLedger__Pin--notorious';
+    case 'Infamous':
+      return 'ContractLedger__Pin ContractLedger__Pin--infamous';
     default:
       return 'ContractLedger__Pin';
   }
@@ -276,8 +305,8 @@ const difficultyPinClass = (difficulty: string) => {
 export const ContractLedger = () => {
   const { data } = useBackend<ContractLedgerData>();
   const [mode, setMode] = useState<LedgerMode>({ kind: 'contracts' });
-  const [activeRegion, setActiveRegion] = useState<string>(ALL_REGIONS);
-  const [activeDifficulty, setActiveDifficulty] =
+  const [details, setDetails] = useState<LedgerDetails | null>(null);
+  const [activeRegion, setActiveRegion] = useState<string>(ALL_REGIONS);  const [activeDifficulty, setActiveDifficulty] =
     useState<string>(ALL_DIFFICULTIES);
 
   const dynamicRoles =
@@ -289,6 +318,9 @@ export const ContractLedger = () => {
   const showingDynamic = mode.kind === 'dynamic';
   const showingContracts = mode.kind === 'contracts';
   const activeDynamicRole = mode.kind === 'dynamic' ? mode.role : null;
+  const hasSpecial =
+    (data.hoard_recovery_regions || []).length > 0 ||
+    !!data.can_ask_purge;
 
   const matchesRegion = (c: Contract) =>
     activeRegion === ALL_REGIONS || c.region === activeRegion;
@@ -339,6 +371,22 @@ export const ContractLedger = () => {
             >
               Scout Reports
             </span>
+            {hasSpecial && (
+              <span>
+                <span className="ContractLedger__HeaderSep">|</span>
+                <span
+                  className={
+                    'ContractLedger__HeaderMode ContractLedger__HeaderMode--special' +
+                    (mode.kind === 'special'
+                      ? ' ContractLedger__HeaderMode--active'
+                      : '')
+                  }
+                  onClick={() => setMode({ kind: 'special' })}
+                >
+                  Special
+                </span>
+              </span>
+            )}
             {dynamicRoles.map((role) => (
               <span key={role}>
                 <span className="ContractLedger__HeaderSep">|</span>
@@ -403,11 +451,14 @@ export const ContractLedger = () => {
             </div>
           )}
 
-          {showingContracts && <HoardRecoveryCallStrip />}
-
           <div className="ContractLedger__Board">
             {mode.kind === 'scouts' ? (
               <ScoutsPanel />
+            ) : mode.kind === 'special' ? (
+              <>
+                <HoardRecoveryCallStrip />
+                <PurgeCallStrip onShowDetails={setDetails} />
+              </>
             ) : showingDynamic && activeDynamicRole ? (
               renderDynamicPanel(activeDynamicRole)
             ) : filtered.length === 0 ? (
@@ -418,7 +469,16 @@ export const ContractLedger = () => {
             ) : (
               <div className="ContractLedger__Grid">
                 {filtered.map((c) => (
-                  <ContractCard key={c.ref} contract={c} />
+                  <ContractCard
+                    key={c.ref}
+                    contract={c}
+                    onShowDetails={(shown) =>
+                      setDetails({
+                        title: shown.title,
+                        sections: shown.explanation || [],
+                      })
+                    }
+                  />
                 ))}
               </div>
             )}
@@ -429,6 +489,32 @@ export const ContractLedger = () => {
             activeMax={data.active_max}
             balance={data.balance}
           />
+          {!!details?.sections.length && (
+            <Dialog
+              title={details.title}
+              width="420px"
+              onClose={() => setDetails(null)}
+            >
+              <div
+                style={{
+                  padding: '10px 14px',
+                  fontSize: '0.95em',
+                  maxHeight: '70vh',
+                  overflowY: 'auto',
+                }}
+              >
+                {details.sections.map((section) => (
+                  <div
+                    key={section.text}
+                    className="ContractLedger__DetailsSection"
+                  >
+                    {!!section.title && <b>{section.title}</b>}
+                    <div>{section.text}</div>
+                  </div>
+                ))}
+              </div>
+            </Dialog>
+          )}
         </div>
       </Window.Content>
     </Window>
@@ -497,6 +583,70 @@ const HoardRecoveryCallStrip = () => {
           )}
         </div>
       ))}
+    </div>
+  );
+};
+
+const PurgeCallStrip = (props: {
+  onShowDetails: (details: LedgerDetails) => void;
+}) => {
+  const { act, data } = useBackend<ContractLedgerData>();
+  if (!data.can_ask_purge) return null;
+  const cost = data.purge_cost || 0;
+  const cooldown = data.purge_cooldown_remaining || 0;
+  const [pveOnly, setPveOnly] = useState(false);
+  const blockReason = !data.has_account
+    ? 'No bank account. Register with a Meister first.'
+    : cooldown > 0
+      ? `Another Purge can be prepared in ${Math.ceil(cooldown / 60)}m.`
+      : data.balance < cost
+        ? `You need ${cost} mammon in your account.`
+        : undefined;
+  return (
+    <div
+      style={{
+        margin: '0 8px 4px 8px',
+        padding: '5px 10px',
+        border: '1px solid #6b4a2a',
+        background: 'rgba(120, 60, 30, 0.12)',
+        fontSize: '0.95em',
+      }}
+    >
+      <div style={{ fontWeight: 'bold', marginBottom: '3px' }}>
+        For {cost}m, members of the Inquisition can ask for a location of a
+        wanted heretic. The number of heretics will scale up to the amount of
+        people in your fellowship and so does the challenge.
+      </div>
+      <div style={{ marginBottom: '3px' }}>
+        Number of ghosts and lobby-sitter: {data.ghost_count || 0}
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+        <Button
+          icon="book-open"
+          onClick={() =>
+            props.onShowDetails({
+              title: 'Purge',
+              sections: data.purge_details || [],
+            })
+          }
+        >
+          Details
+        </Button>
+        <Button
+          disabled={!!blockReason}
+          tooltip={blockReason}
+          onClick={() => act('request_purge', { pve_only: pveOnly ? 1 : 0 })}
+        >
+          Ask for a Purge
+        </Button>
+        <Button.Checkbox
+          checked={pveOnly}
+          tooltip="Ghosts are not offered the heretics."
+          onClick={() => setPveOnly(!pveOnly)}
+        >
+          PVE only
+        </Button.Checkbox>
+      </div>
     </div>
   );
 };
@@ -609,7 +759,10 @@ const ScoutsPanel = () => {
   );
 };
 
-const ContractCard = (props: { contract: Contract }) => {
+const ContractCard = (props: {
+  contract: Contract;
+  onShowDetails: (contract: Contract) => void;
+}) => {
   const { act, data } = useBackend<ContractLedgerData>();
   const c = props.contract;
   const noAccount = !data.has_account;
@@ -639,9 +792,17 @@ const ContractCard = (props: { contract: Contract }) => {
     cantAfford ||
     fellowshipShort ||
     notLeader;
-  const [veteran, setVeteran] = useState(false);
+  const [proclaimed, setProclaimed] = useState(false);
+  const [lieutenantMode, setLieutenantMode] = useState(false);
   const [foes, setFoes] = useState<string | null>(null);
-  const useVeteran = veteran && !!c.can_veteran;
+  const useProclaimed = proclaimed && !!c.can_proclaim;
+  const useLieutenantMode = lieutenantMode && !!c.can_lieutenant_mode;
+  const lieutenantModeReward = useProclaimed
+    ? c.lieutenant_mode_proclaimed_reward
+    : c.lieutenant_mode_reward;
+  const proclaimedReward = useLieutenantMode
+    ? (c.lieutenant_mode_proclaimed_reward ?? c.proclaimed_reward)
+    : c.proclaimed_reward;
   const foeOptions = c.foe_options || [];
   const pickedFoes = foeOptions.find(
     (o) => o.key === (foes ?? c.foes),
@@ -651,11 +812,13 @@ const ContractCard = (props: { contract: Contract }) => {
     const index = pickedFoes ? foeOptions.indexOf(pickedFoes) : 0;
     setFoes(foeOptions[(index + step + count) % count].key);
   };
-  const payout = useVeteran
-    ? (c.veteran_reward ?? c.reward)
-    : (c.projected_reward ?? c.reward);
-  const objective = useVeteran
-    ? pickedFoes?.veteran_objective || c.veteran_objective || c.objective
+  const payout =
+    (useLieutenantMode ? lieutenantModeReward : null) ??
+    (useProclaimed
+      ? (c.proclaimed_reward ?? c.reward)
+      : (c.projected_reward ?? c.reward));
+  const objective = useProclaimed
+    ? pickedFoes?.proclaimed_objective || c.proclaimed_objective || c.objective
     : pickedFoes?.objective || c.objective;
   const title = noAccount
     ? 'No bank account. Register with a Meister first.'
@@ -772,28 +935,56 @@ const ContractCard = (props: { contract: Contract }) => {
           </span>
         </div>
       )}
-      {(!!c.can_veteran || !!c.veteran) && (
+      {(!!c.can_proclaim || !!c.proclaimed) && (
         <div className="ContractLedger__CardRow">
           <span className="ContractLedger__CardLabel">
-            Veteran
-            <Tooltip
-              position="top"
-              content={`Increases threat by ${data.veteran_threat_pct}% and rewards by that proportionally.`}
-            >
+            {c.proclaim_label}
+            <Tooltip position="top" content={c.proclaim_help}>
               <Icon name="question-circle" ml={0.4} color="#7a6a4a" />
             </Tooltip>
           </span>
           <span className="ContractLedger__CardValue">
-            {c.veteran ? (
+            {c.proclaimed ? (
               'On'
             ) : (
-              <Button.Checkbox
-                compact
-                checked={veteran}
-                onClick={() => setVeteran(!veteran)}
-              >
-                {veteran ? 'On' : 'Off'}
-              </Button.Checkbox>
+              <>
+                <Button.Checkbox
+                  compact
+                  checked={proclaimed}
+                  onClick={() => setProclaimed(!proclaimed)}
+                >
+                  {proclaimed ? 'On' : 'Off'}
+                </Button.Checkbox>
+                {!proclaimed && proclaimedReward != null && (
+                  <span style={{ color: '#8a7a5a', marginLeft: '0.4em' }}>
+                    ({proclaimedReward} if on)
+                  </span>
+                )}
+              </>
+            )}
+          </span>
+        </div>
+      )}
+      {!!c.can_lieutenant_mode && (
+        <div className="ContractLedger__CardRow">
+          <span className="ContractLedger__CardLabel">
+            {c.lieutenant_mode_label}
+            <Tooltip position="top" content={c.lieutenant_mode_help}>
+              <Icon name="question-circle" ml={0.4} color="#7a6a4a" />
+            </Tooltip>
+          </span>
+          <span className="ContractLedger__CardValue">
+            <Button.Checkbox
+              compact
+              checked={lieutenantMode}
+              onClick={() => setLieutenantMode(!lieutenantMode)}
+            >
+              {lieutenantMode ? 'On' : 'Off'}
+            </Button.Checkbox>
+            {!lieutenantMode && lieutenantModeReward != null && (
+              <span style={{ color: '#8a7a5a', marginLeft: '0.4em' }}>
+                ({lieutenantModeReward} if on)
+              </span>
             )}
           </span>
         </div>
@@ -805,7 +996,12 @@ const ContractCard = (props: { contract: Contract }) => {
         const guild = Math.round(payout * guildRate);
         const purse = payout - levy - guild;
         const sizeTable =
-          (useVeteran && c.veteran_size_table) || c.size_table;
+          (useLieutenantMode &&
+            (useProclaimed
+              ? c.lieutenant_mode_proclaimed_size_table
+              : c.lieutenant_mode_size_table)) ||
+          (useProclaimed && c.proclaimed_size_table) ||
+          c.size_table;
         const sizeRows = sizeTable
           ? toSizeRows(sizeTable, c.required_fellowship_size)
           : null;
@@ -905,7 +1101,16 @@ const ContractCard = (props: { contract: Contract }) => {
         </div>
       )}
       {objective && (
-        <div className="ContractLedger__CardObjective">{objective}</div>
+        <div className="ContractLedger__CardObjective">
+          {objective}
+        </div>
+      )}
+      {!!c.explanation?.length && (
+        <div className="ContractLedger__CardFooter">
+          <Button icon="book-open" onClick={() => props.onShowDetails(c)}>
+            Details
+          </Button>
+        </div>
       )}
       <div className="ContractLedger__CardFooter">
         <button
@@ -916,8 +1121,9 @@ const ContractCard = (props: { contract: Contract }) => {
           onClick={() =>
             act('sign', {
               ref: c.ref,
-              veteran: useVeteran ? 1 : 0,
+              proclaimed: useProclaimed ? 1 : 0,
               foes: pickedFoes?.key,
+              lieutenant_mode: useLieutenantMode ? 1 : 0,
             })
           }
         >
@@ -1194,7 +1400,7 @@ const ActiveStrip = (props: {
                 </span>
                 <span className="ContractLedger__ActiveRow__Meta">
                   {a.type} &middot; {a.difficulty}
-                  {!!a.veteran && ' (Veteran)'} &middot;{' '}
+                  {!!a.proclaimed && ' (Proclaimed)'} &middot;{' '}
                   {a.region || a.area || 'Unknown'}
                   {a.progress_required > 1 &&
                     ` - ${a.progress_current}/${a.progress_required}`}

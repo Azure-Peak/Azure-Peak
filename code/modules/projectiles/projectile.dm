@@ -130,6 +130,7 @@
 	var/guard_deflectable = FALSE
 	/// If TRUE, Guard-deflecting this projectile exposes its firer (riposte punish). Arcyne/wizard bolts opt in.
 	var/expose_caster_on_deflect = FALSE
+	var/reduced_damage = 0
 		//Effects
 	var/stun = 0
 	var/knockdown = 0
@@ -157,6 +158,7 @@
 	var/ammo_type
 
 	var/arcshot = FALSE
+	var/zcross_delay = ZCROSS_STRIKE_DELAY
 	// Is this projectile blacklisted from crossing z-level
 	var/cannot_cross_z = 0
 	var/poisontype
@@ -460,6 +462,11 @@
 		if(damage)
 			damage = round(damage * dam_falloff_factor)
 
+	if(T && T.GetComponent(/datum/component/active_evade))
+		var/datum/component/active_evade/AE = T.GetComponent(/datum/component/active_evade)
+		AE.projectile_react(src)
+		return
+
 	if(QDELETED(src) || !T || !target)		//We're done, nothing's left.
 		if((qdel_self == FORCE_QDEL) || ((qdel_self == QDEL_SELF) && !temporary_unstoppable_movement && !CHECK_BITFIELD(movement_type, UNSTOPPABLE)))
 			qdel(src)
@@ -493,6 +500,81 @@
 #undef QDEL_SELF
 #undef DO_NOT_QDEL
 #undef FORCE_QDEL
+
+/obj/projectile/proc/get_blast_radius()
+	return 0
+
+/obj/projectile/proc/landing_blast_turfs()
+	if(!arcshot || !isturf(original))
+		return null
+	var/blast_radius = get_blast_radius()
+	if(blast_radius <= 0)
+		return null
+	return RANGE_TURFS(blast_radius, original)
+
+/obj/projectile/proc/zcross_drop(turf/below)
+	var/turf/landing = below
+	while(istype(landing, /turf/open/transparent/openspace) && GET_TURF_BELOW(landing))
+		landing = GET_TURF_BELOW(landing)
+	if(hitscan)
+		finalize_hitscan_and_generate_tracers(FALSE)
+	STOP_PROCESSING(SSprojectiles, src)
+	moveToNullspace()
+	new /obj/effect/temp_visual/telegraph/zcross(landing, hitscan ? null : src, nondirectional_sprite ? 0 : 180, zcross_delay)
+	playsound(landing, "whiz", 100, FALSE)
+	landing.visible_message(span_warning("[src] comes arcing down from above!"))
+	addtimer(CALLBACK(src, PROC_REF(zcross_land), landing), zcross_delay)
+
+/obj/projectile/proc/zcross_land(turf/landing)
+	if(QDELETED(src))
+		return
+	forceMove(landing)
+	original = landing
+	process_hit(landing, select_target(landing))
+	if(!QDELETED(src))
+		handle_drop()
+		qdel(src)
+
+/obj/projectile/proc/zcross_rise(turf/from, angle, atom/direct_target)
+	var/turf/aimed = get_turf(original)
+	var/turf/opening = from
+	while(aimed && opening.z < aimed.z && istype(GET_TURF_ABOVE(opening), /turf/open/transparent/openspace))
+		opening = GET_TURF_ABOVE(opening)
+	if(opening == from)
+		return FALSE
+	if(opening.z != aimed.z)
+		aimed = locate(aimed.x, aimed.y, opening.z)
+		original = aimed
+	moveToNullspace()
+	new /obj/effect/temp_visual/telegraph/zcross(aimed, null, 0, zcross_delay)
+	new /obj/effect/temp_visual/telegraph/zcross(opening, hitscan ? null : src, nondirectional_sprite ? 0 : Angle, zcross_delay)
+	playsound(opening, "whiz", 100, FALSE)
+	opening.visible_message(span_warning("[src] comes arcing up from below!"))
+	addtimer(CALLBACK(src, PROC_REF(zcross_emerge), opening, angle, direct_target), zcross_delay)
+	return TRUE
+
+/obj/projectile/proc/zcross_emerge(turf/opening, angle, atom/direct_target)
+	if(QDELETED(src))
+		return
+	forceMove(opening)
+	fire(angle, direct_target)
+
+/obj/projectile/proc/flight_warning_turfs()
+	var/turf/aimed_turf = get_turf(original)
+	if(arcshot)
+		return aimed_turf ? list(aimed_turf) : list()
+	var/turf/start = get_turf(src)
+	var/turf/far_end = get_turf_in_angle(Angle, start, min(range, RANGED_EVADE_NOTICE_RANGE))
+	if(!start || !far_end)
+		return aimed_turf ? list(aimed_turf) : list()
+	var/list/warned = list()
+	for(var/turf/on_path as anything in getline(start, far_end))
+		if(on_path == start)
+			continue
+		if(on_path.density)
+			break
+		warned += on_path
+	return warned
 
 /obj/projectile/proc/select_target(turf/T, atom/target)			//Select a target from a turf.
 	if((original in T) && can_hit_target(original, permutated, TRUE, TRUE))
@@ -569,9 +651,17 @@
 		time_offset += MODULUS(elapsed_time_deciseconds, speed)
 
 	for(var/i in 1 to required_moves)
+		if(colliding)
+			break
 		pixel_move(1, FALSE)
 
 /obj/projectile/proc/fire(angle, atom/direct_target)
+	var/turf/starting = get_turf(src)
+	if(!starting)
+		qdel(src)
+		return
+	if(arcshot && zcross_rise(starting, angle, direct_target))
+		return
 	if(fired_from)
 		SEND_SIGNAL(fired_from, COMSIG_PROJECTILE_BEFORE_FIRE, src, original)
 	//If no angle needs to resolve it from xo/yo!
@@ -586,7 +676,6 @@
 		setAngle(angle)
 	if(spread)
 		setAngle(Angle + ((rand() - 0.5) * spread))
-	var/turf/starting = get_turf(src)
 	if(isnull(Angle))	//Try to resolve through offsets if there's no angle set.
 		if(isnull(xo) || isnull(yo))
 			stack_trace("WARNING: Projectile [type] deleted due to being unable to resolve a target after angle was null!")
@@ -605,8 +694,14 @@
 	trajectory = new(starting.x, starting.y, starting.z, pixel_x, pixel_y, Angle, SSprojectiles.global_pixel_speed)
 	last_projectile_move = world.time
 	fired = TRUE
+	if(!hitscan)
+		for(var/turf/warned_turf as anything in (landing_blast_turfs() || flight_warning_turfs()))
+			for(var/mob/living/aimed_at in warned_turf)
+				SEND_SIGNAL(aimed_at, COMSIG_LIVING_PROJECTILE_INCOMING, src)
 	if(hitscan)
 		process_hitscan()
+		if(!loc)
+			return
 	if(!(datum_flags & PROCESSING_PROJECTILE))
 		START_PROCESSING(SSprojectiles, src)
 	pixel_move(1, FALSE)	//move it now!
@@ -695,12 +790,18 @@
 		process_homing()
 	var/forcemoved = FALSE
 	for(var/i in 1 to SSprojectiles.global_iterations_per_move)
-		if(QDELETED(src))
+		if(QDELETED(src) || !loc)
+			return
+		if(colliding)
 			return
 		trajectory.increment(trajectory_multiplier)
 		var/turf/T = trajectory.return_turf()
 		if(!istype(T))
 			qdel(src)
+			return
+		if(T.GetComponent(/datum/component/active_evade))
+			var/datum/component/active_evade/AE = T.GetComponent(/datum/component/active_evade)
+			AE.projectile_react(src)
 			return
 		if(T.z != loc.z)
 			var/old = loc
@@ -718,7 +819,7 @@
 			step_towards(src, T)
 			hitscan_last = loc
 
-	if(QDELETED(src) || !trajectory)
+	if(QDELETED(src) || !trajectory || !loc || colliding)
 		return
 	if(!hitscanning && !forcemoved)
 		pixel_x = trajectory.return_px() - trajectory.mpx * trajectory_multiplier * SSprojectiles.global_iterations_per_move
@@ -793,12 +894,7 @@
 	var/turf/start_loc = curloc
 
 	if(targloc && curloc)
-		if(arcshot && targloc.z > curloc.z)
-			var/turf/above = get_step_multiz(curloc, UP)
-			if(above)
-				curloc = above
-				start_loc = above
-		else if(arcshot && targloc.z < curloc.z)
+		if(arcshot && targloc.z < curloc.z)
 			var/turf/hole = locate(targloc.x, targloc.y, curloc.z)
 			if(istype(hole, /turf/open/transparent/openspace))
 				target = hole
@@ -870,6 +966,11 @@
 
 /obj/projectile/Crossed(atom/movable/AM) //A mob moving on a tile with a projectile is hit by it.
 	. = ..()
+	if(istype(AM, /obj/projectile))
+		var/obj/projectile/other = AM
+		if(can_collide_with(other))
+			begin_collision(other)
+		return
 	if(isliving(AM) && !(pass_flags & PASSMOB))
 		var/mob/living/L = AM
 		if(can_hit_target(L, permutated, (AM == original)))

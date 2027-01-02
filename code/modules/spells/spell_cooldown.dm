@@ -56,7 +56,7 @@
 	unset_after_click = FALSE
 	selectable_on_cooldown = TRUE
 
-	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION
+	/// Primary resource type: SPELL_COST_NONE, SPELL_COST_STAMINA, SPELL_COST_ENERGY, SPELL_COST_DEVOTION, SPELL_COST_BLOOD
 	var/primary_resource_type = SPELL_COST_STAMINA
 	/// Primary resource cost to cast.
 	var/primary_resource_cost = 0
@@ -202,6 +202,8 @@
 	var/blocked_by_antimagic = TRUE
 	/// If TRUE, casting will -not- apply the combat tag (skips stealth reveal and rest interruption).
 	var/ignore_combat_tag = FALSE
+	/// If FALSE, casting does not end the caster's invisibility or sneaking.
+	var/breaks_invisibility = TRUE
 	/// If TRUE, spell charges on button press, then waits for a separate middle-click to cast.
 	/// If FALSE (default), spell uses hold-and-release: hold middle-click to charge, release to cast.
 	var/charge_then_click = FALSE
@@ -212,6 +214,7 @@
 	var/freeze_cast = FALSE
 	/// Sounds played as the wind-up begins. One is picked at random.
 	var/list/telegraph_sound
+	var/is_ranged_attack = FALSE
 	/// If TRUE, faction allies of the caster are skipped by this spell's area effects.
 	var/spare_allies = FALSE
 	/// Extra offsets for mob_charge_effect, on top of the rune's own. For oversized casters.
@@ -646,6 +649,9 @@
 	if(istype(living_owner) && (primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && !ispath(living_owner.patron.associated_faith, /datum/faith/old_god) && !ispath(GLOB.dominant_faith_tracker.dominant_faith, /datum/faith/old_god))
 		if(living_owner.patron.associated_faith == GLOB.dominant_faith_tracker.dominant_faith)
 			newcd -= base * DOMINANT_FAITH_ADJUST
+			// This subtype ignores adjusted cooldowns when starting its recharge.
+			if(!istype(src, /datum/action/cooldown/spell/miracle) && GLOB.church_devotion.has_fragmented_upgrade(living_owner.patron, "faith"))
+				newcd -= base * DOMINANT_FAITH_ADJUST
 		else
 			newcd += base * DOMINANT_FAITH_ADJUST
 
@@ -697,7 +703,7 @@
 
 	var/stat_value = get_caster_stat(living_owner)
 	if(stat_value > SPELL_SCALING_THRESHOLD)
-		var/diff = min(stat_value, SPELL_POSITIVE_SCALING_THRESHOLD) - SPELL_SCALING_THRESHOLD
+		var/diff = stat_value - SPELL_SCALING_THRESHOLD
 		new_cost -= base_cost * diff * FATIGUE_REDUCTION_PER_INT
 	else if(stat_value < SPELL_SCALING_THRESHOLD)
 		var/diff = SPELL_SCALING_THRESHOLD - stat_value
@@ -739,6 +745,14 @@
 			if(feedback)
 				owner.balloon_alert(owner, "The arcyne rejects what I am!")
 			return FALSE
+
+	var/mob/living/sanctuary_caster = owner
+	if(istype(sanctuary_caster))
+		if(GLOB.church_devotion?.blocks_inhumen_miracles(sanctuary_caster))
+			if(primary_resource_type == SPELL_COST_DEVOTION || GLOB.church_devotion.is_inhumen_patron_miracle(type))
+				if(feedback)
+					sanctuary_caster.balloon_alert(sanctuary_caster, "I stand on sacred ground! The ascendant's influence cannot reach here!")
+				return FALSE
 
 	// Vampires may only use T1 and lesser miracles, for self heal and disguise, more powerful miracles are denied - If you metacheck this I'll skrill you.
 	if(owner.mind?.has_antag_datum(/datum/antagonist/vampire))
@@ -809,6 +823,10 @@
 	if(LAZYLEN(required_items))
 		if(!HAS_TRAIT(owner, TRAIT_HALLOWED))
 			var/found = FALSE
+			for(var/item_type in required_items)
+				if(GLOB.church_devotion?.waives_miracle_psycross(owner, type, item_type))
+					found = TRUE
+					break
 			for(var/obj/item/I in owner.contents)
 				if(is_type_in_list(I, required_items))
 					found = TRUE
@@ -825,7 +843,8 @@
 	if(!epicenter || isnull(impact_radius))
 		return
 	for(var/turf/affected in range(impact_radius, epicenter))
-		. += affected
+		if(affected && !affected.GetComponent(/datum/component/active_evade))
+			. += affected
 
 /proc/get_visible_area_turfs(turf/center, radius)
 	. = list()
@@ -834,7 +853,8 @@
 	var/list/visible = get_hear(radius, center)
 	for(var/turf/T in range(radius, center))
 		if(T in visible)
-			. += T
+			if(!T.GetComponent(/datum/component/active_evade))
+				. += T
 
 /**
  * Check if the target we're casting on is a valid target.
@@ -900,14 +920,15 @@
 				to_chat(owner, span_warning("My hands still tingle from holding a weapon - my arcyne conduits are disrupted! This spell is more exhausting than usual."))
 
 	// Break invisibility on spell cast, same as proc_holder spells
-	if(owner.mob_timers[MT_INVISIBILITY] > world.time)
-		owner.mob_timers[MT_INVISIBILITY] = world.time
-		owner.update_sneak_invis(reset = TRUE)
-	if(isliving(owner))
-		var/mob/living/L = owner
-		if(L.rogue_sneaking)
-			L.mob_timers[MT_FOUNDSNEAK] = world.time
-			L.update_sneak_invis(reset = TRUE)
+	if(breaks_invisibility)
+		if(owner.mob_timers[MT_INVISIBILITY] > world.time)
+			owner.mob_timers[MT_INVISIBILITY] = world.time
+			owner.update_sneak_invis(reset = TRUE)
+		if(isliving(owner))
+			var/mob/living/L = owner
+			if(L.rogue_sneaking)
+				L.mob_timers[MT_FOUNDSNEAK] = world.time
+				L.update_sneak_invis(reset = TRUE)
 
 	// Actually cast the spell. Main effects go here
 	var/cast_result = cast(target)
@@ -923,6 +944,9 @@
 
 	if(QDELETED(src))
 		return TRUE
+
+	if(owner && is_cancel_penalized())
+		owner.spell_cancel_streak = 0
 
 	// Spell succeeded - do invocation and sound effects after cast
 	// Placed after cast() so failed casts don't trigger invocations
@@ -947,6 +971,10 @@
 
 	apply_residual_focus(spent)
 
+	if(attunement_school)
+		var/obj/item/rogueweapon/implement = get_held_implement(owner)
+		implement?.attune_implement(spell_color, attunement_school)
+
 	weapon_penalty_active = FALSE
 
 	// And then proceed with the aftermath of the cast
@@ -955,6 +983,9 @@
 	build_all_button_icons()
 
 	return TRUE
+
+/datum/action/cooldown/spell/proc/can_cast_cross_z()
+	return allow_cross_z
 
 /**
  * Actions done before the actual cast is called.
@@ -979,7 +1010,7 @@
 		if(sig_return & SPELL_CANCEL_CAST)
 			return sig_return
 
-		if(!allow_cross_z)
+		if(!can_cast_cross_z())
 			var/turf/caster_t = get_turf(owner)
 			var/turf/target_t = get_turf(cast_on)
 			if(caster_t && target_t && caster_t.z != target_t.z)
@@ -1082,11 +1113,13 @@
 	SEND_SIGNAL(owner, COMSIG_MOB_AFTER_SPELL_CAST, src, cast_on)
 
 	// Casting while guarding breaks guard stance with a strain
+	if(isliving(owner))
+		var/mob/living/guarding_caster = owner
+		if(guarding_caster.has_status_effect(/datum/status_effect/buff/clash))
+			guarding_caster.bad_guard(span_warning("I can't focus while casting spells!"), cheesy = TRUE)
+
 	if(ishuman(owner))
 		var/mob/living/carbon/human/H = owner
-		if(H.has_status_effect(/datum/status_effect/buff/clash))
-			H.bad_guard(span_warning("I can't focus while casting spells!"), cheesy = TRUE)
-
 		if(!ignore_combat_tag)
 			H.changeNext_inCombat(IN_COMBAT_DELAY)
 
@@ -1216,6 +1249,9 @@
 			owner.nodirchange = TRUE
 		owner.channeling_spell = src
 		announce_telegraph(owner)
+		if(is_ranged_attack && isliving(owner))
+			var/mob/living/caster = owner
+			caster.notify_ranged_windup(charge_time)
 		apply_cast_freeze(owner, charge_time)
 	STOP_PROCESSING(SSfastprocess, src)
 	START_PROCESSING(SSmousecharge, src)
@@ -1364,8 +1400,12 @@
 			SW = living_owner.has_status_effect(/datum/status_effect/swingdelay/penalty)
 		if(SWINGDELAY_CANCEL, SWINGDELAY_CANCELSLOW)
 			SW = living_owner.has_status_effect(/datum/status_effect/swingdelay/disrupt)
-	if(SW && SW.duration != -1)
-		SW.duration = max(SW.duration, world.time + (charge_swingdelay_duration || 20))
+	if(!SW || SW.duration == -1)
+		return
+	if(SW.duration - world.time > 1 SECONDS)
+		return
+	SW.duration = world.time + (charge_swingdelay_duration || 20) + 3 SECONDS
+	SW.renew_mob_effect()
 
 /datum/action/cooldown/spell/proc/is_committed_channel()
 	if(charge_swingdelay_type == SWINGDELAY_NORMAL)
@@ -1431,19 +1471,33 @@
 		return FALSE
 	return (world.time - charge_started_at) >= max(charge_target_time * CANCEL_GRACE_FRACTION, CANCEL_GRACE_MINIMUM)
 
-/datum/action/cooldown/spell/proc/apply_cancel_penalty(was_fully_charged, cost_mult_override = 0)
+/datum/action/cooldown/spell/proc/count_cancel()
+	if(!owner || !is_cancel_penalized())
+		return 0
+	var/last = owner.mob_timers[MT_SPELL_CANCEL]
+	if(!last || world.time > last + CANCEL_STREAK_WINDOW)
+		owner.spell_cancel_streak = 0
+	owner.spell_cancel_streak++
+	owner.mob_timers[MT_SPELL_CANCEL] = world.time
+	return owner.spell_cancel_streak
+
+/datum/action/cooldown/spell/proc/apply_cancel_penalty(was_fully_charged, cost_mult_override = 0, streak = 1)
 	if(!owner)
 		return
+	streak = max(streak, 1)
 
-	var/penalty_cooldown = min(round(get_adjusted_cooldown() * CANCEL_PENALTY_COOLDOWN * cancel_penalty_mult), CANCEL_PENALTY_COOLDOWN_MAX)
+	var/penalty_cooldown = min(round(get_adjusted_cooldown() * CANCEL_PENALTY_COOLDOWN * cancel_penalty_mult), CANCEL_PENALTY_COOLDOWN_MAX) * streak
 	if(penalty_cooldown > 0)
 		StartCooldown(penalty_cooldown)
 
 	if(!cost_mult_override)
-		owner.balloon_alert(owner, was_fully_charged ? "Canceled! Full cost applied!" : "Canceled! Partial cost applied!")
+		if(streak > 1)
+			owner.balloon_alert_to_viewers("Fumbles the spell!", "Canceled again! [streak]x penalty!")
+		else
+			owner.balloon_alert(owner, was_fully_charged ? "Canceled! Full cost applied!" : "Canceled! Partial cost applied!")
 
 	// Last, because a drain that caps the stamina bar emotes and sleeps.
-	var/cost_mult = (cost_mult_override || (was_fully_charged ? CANCEL_PENALTY_COST_CHARGED : CANCEL_PENALTY_COST_PARTIAL)) * cancel_penalty_mult
+	var/cost_mult = (cost_mult_override || (was_fully_charged ? CANCEL_PENALTY_COST_CHARGED : CANCEL_PENALTY_COST_PARTIAL)) * cancel_penalty_mult * streak
 	invoke_resource_cost(primary_resource_type, primary_resource_cost * cost_mult)
 	invoke_resource_cost(secondary_resource_type, secondary_resource_cost * cost_mult)
 
@@ -1456,7 +1510,8 @@
 		deltimer(auto_cancel_timer)
 		auto_cancel_timer = null
 
-	var/penalise = voluntary && is_cancel_penalized() && past_cancel_commitment()
+	var/streak = (voluntary && !cost_mult_override) ? count_cancel() : 0
+	var/penalise = voluntary && is_cancel_penalized() && (streak > 1 || past_cancel_commitment())
 	var/was_fully_charged = fully_charged || charged
 
 	charged = FALSE
@@ -1466,7 +1521,7 @@
 	if(!penalise)
 		return FALSE
 	// Async so the stamina drain (which can emote) leaves the SIGNAL_HANDLER call stack.
-	INVOKE_ASYNC(src, PROC_REF(apply_cancel_penalty), was_fully_charged, cost_mult_override)
+	INVOKE_ASYNC(src, PROC_REF(apply_cancel_penalty), was_fully_charged, cost_mult_override, streak)
 	return TRUE
 
 /// Checks if the current OWNER of the spell is in a valid state to say the spell's invocation
@@ -1521,6 +1576,8 @@
 	var/s_cost = "[primary_resource_cost] stamina"
 	if(primary_resource_type == SPELL_COST_DEVOTION)
 		s_cost = "[primary_resource_cost] devotion"
+	else if(primary_resource_type == SPELL_COST_BLOOD)
+		s_cost = "[primary_resource_cost] blood"
 	else if(primary_resource_type == SPELL_COST_NONE)
 		s_cost = "None"
 
@@ -1557,7 +1614,7 @@
 	return TRUE
 
 /// Check if a specific resource type has enough to cover the cost.
-/// INT scaling applies to stamina and energy costs. Devotion passes through raw.
+/// INT scaling applies to stamina and energy costs. Devotion and blood pass through raw.
 /datum/action/cooldown/spell/proc/check_resource_available(resource_type, base_cost, feedback = TRUE)
 	var/mob/living/caster = owner
 	switch(resource_type)
@@ -1592,6 +1649,15 @@
 			if(!istype(H) || !H.devotion || H.devotion.devotion < base_cost)
 				if(feedback)
 					owner.balloon_alert(owner, "Devotion too weak!")
+				return FALSE
+			return TRUE
+
+		if(SPELL_COST_BLOOD)
+			if(base_cost <= 0)
+				return TRUE
+			if(caster.blood_volume - base_cost < BLOOD_VOLUME_BAD)
+				if(feedback)
+					owner.balloon_alert(owner, "Not enough blood!")
 				return FALSE
 			return TRUE
 
@@ -1644,7 +1710,7 @@
 	L.apply_status_effect(/datum/status_effect/buff/residual_focus, pool)
 
 /// Drain a specific resource type by the given base cost.
-/// INT scaling applies to stamina and energy. Devotion uses raw cost.
+/// INT scaling applies to stamina and energy. Devotion and blood use raw cost.
 /datum/action/cooldown/spell/proc/invoke_resource_cost(resource_type, base_cost)
 	if(resource_type == SPELL_COST_NONE)
 		return
@@ -1676,17 +1742,33 @@
 			H.devotion?.update_devotion(-base_cost)
 			return base_cost
 
+		if(SPELL_COST_BLOOD)
+			if(base_cost <= 0)
+				return
+			var/mob/living/caster = owner
+			caster.blood_volume = max(0, caster.blood_volume - base_cost)
+			return base_cost
+
 /// Examine the spell when shift-clicking the action button.
 /datum/action/cooldown/spell/proc/examine(mob/user)
 	var/list/inspec = list("<br><span class='notice'><b>[name]</b></span>")
-	if(desc)
-		inspec += "\n[desc]"
+	var/display_desc = get_display_desc(owner)
+	if(display_desc)
+		inspec += "\n[display_desc]"
 	if(fluff_desc)
 		inspec += "<br><details><summary><small>Learn More</small></summary><br>[span_notice(fluff_desc)]</details>"
 	var/list/stats = get_spell_statistics(user)
 	if(length(stats))
 		inspec += "<br>" + stats.Join("<br>")
 	to_chat(user, "[inspec.Join()]")
+
+/datum/action/cooldown/spell/get_display_desc(mob/user)
+	. = ..()
+	if(!isliving(user))
+		return .
+	var/mob/living/caster = user
+	if(cooldown_time && !istype(src, /datum/action/cooldown/spell/miracle) && (primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && GLOB.church_devotion?.has_fragmented_upgrade(caster.patron, "faith"))
+		. += "<br>" + span_honeyyellow("<b>Faith I:</b> The dominant-faith cooldown reduction is doubled when this spell uses adjusted cooldowns.")
 
 /// Returns a list of spell statistics for examine display.
 /// Mirrors proc_holder's get_spell_statistics.
@@ -1771,6 +1853,8 @@
 			return "Energy cost"
 		if(SPELL_COST_DEVOTION)
 			return "Devotion cost"
+		if(SPELL_COST_BLOOD)
+			return "Blood cost"
 	return "Cost"
 
 /// Builds the cooldown-related examine lines (headline + stat breakdown + remaining).
@@ -1805,7 +1889,10 @@
 	var/stat_label = get_stat_label()
 	if((primary_resource_type == SPELL_COST_DEVOTION || secondary_resource_type == SPELL_COST_DEVOTION) && !ispath(user.patron.associated_faith, /datum/faith/old_god) && !ispath(GLOB.dominant_faith_tracker.dominant_faith, /datum/faith/old_god))
 		if(user.patron.associated_faith == GLOB.dominant_faith_tracker.dominant_faith)
-			breakdown += span_smallgreen("	Dominant faith: -[DisplayTimeText(base * DOMINANT_FAITH_ADJUST)]")
+			var/faith_adjust = DOMINANT_FAITH_ADJUST
+			if(!istype(src, /datum/action/cooldown/spell/miracle) && GLOB.church_devotion.has_fragmented_upgrade(user.patron, "faith"))
+				faith_adjust *= 2
+			breakdown += span_smallgreen("	Dominant faith: -[DisplayTimeText(base * faith_adjust)]")
 		else
 			breakdown += span_smallred("	Suppressed faith: +[DisplayTimeText(base * DOMINANT_FAITH_ADJUST)]")
 	if(stat_value > SPELL_SCALING_THRESHOLD)
@@ -1834,7 +1921,7 @@
 	var/stat_value = get_caster_stat(user)
 	var/stat_label = get_stat_label()
 	if(stat_value > SPELL_SCALING_THRESHOLD)
-		var/diff = min(stat_value, SPELL_POSITIVE_SCALING_THRESHOLD) - SPELL_SCALING_THRESHOLD
+		var/diff = stat_value - SPELL_SCALING_THRESHOLD
 		var/stat_mod = base_cost * diff * FATIGUE_REDUCTION_PER_INT
 		breakdown += span_smallgreen("	[stat_label]: -[stat_mod]")
 	else if(stat_value < SPELL_SCALING_THRESHOLD)
@@ -1891,7 +1978,8 @@
 	RegisterSignal(source, COMSIG_CLIENT_MOUSEUP, PROC_REF(try_casting))
 	// Getting kicked interrupt your charging. It requires some skills on the part of the martial but is far more frequently
 	// Available than guard stances.
-	RegisterSignal(owner, list(COMSIG_MOB_DEATH, COMSIG_MOB_KICKED_SUCCESSFUL, COMSIG_CARBON_SWAPHANDS), PROC_REF(signal_cancel))
+	RegisterSignal(owner, list(COMSIG_MOB_DEATH, COMSIG_MOB_KICKED_SUCCESSFUL), PROC_REF(signal_cancel))
+	RegisterSignal(owner, COMSIG_CARBON_SWAPHANDS, PROC_REF(signal_cancel_swap))
 	RegisterSignal(owner, COMSIG_MOB_LOGOUT, PROC_REF(signal_cancel_full))
 	if(spell_requirements & SPELL_REQUIRES_NO_MOVE)
 		RegisterSignal(owner, COMSIG_MOVABLE_MOVED, PROC_REF(signal_cancel), TRUE)
@@ -1958,9 +2046,12 @@
 			owner.balloon_alert(owner, "Spell ready — middle-click target!")
 		return
 
-	var/penalised = !success && is_cancel_penalized() && past_cancel_commitment()
-	if(penalised)
-		INVOKE_ASYNC(src, PROC_REF(apply_cancel_penalty), fully_charged)
+	var/penalised = FALSE
+	if(!success)
+		var/streak = count_cancel()
+		penalised = streak && (streak > 1 || past_cancel_commitment())
+		if(penalised)
+			INVOKE_ASYNC(src, PROC_REF(apply_cancel_penalty), fully_charged, 0, streak)
 
 	if(!on_end_charge(success, quiet = penalised)) // Give them another try — end_charging() already re-registered MOUSEDOWN
 		return
@@ -2038,6 +2129,15 @@
 		return
 	owner.balloon_alert(owner, "Channeling was interrupted!")
 
+/datum/action/cooldown/spell/proc/signal_cancel_swap()
+	SIGNAL_HANDLER
+
+	if(QDELETED(src))
+		return
+	if(cancel_casting(voluntary = (usr == owner)))
+		return
+	owner?.balloon_alert(owner, "Channeling was interrupted!")
+
 /datum/action/cooldown/spell/proc/signal_cancel_full()
 	SIGNAL_HANDLER
 
@@ -2103,6 +2203,12 @@
 		return TRUE
 	return FALSE // if it's neither, the keybind does nothing
 
+/datum/action/cooldown/spell/proc/set_fellowship_snap(enabled)
+	if(!supports_fellowship_snap || fellowship_snap == enabled)
+		return
+	fellowship_snap = enabled
+	update_snap_maptext()
+
 /datum/action/cooldown/spell/proc/update_mode_maptext()
 	for(var/datum/hud/hud as anything in viewers)
 		var/atom/movable/screen/movable/action_button/B = viewers[hud]
@@ -2127,11 +2233,15 @@
 		invocations = (islist(mode["invocation"]) ? mode["invocation"] : list(mode["invocation"]))
 	invocation_type = (mode["invocation_type"] || invocation_type)
 	button_icon_state = (mode["icon"] || button_icon_state)
+	if(mob_charge_effect)
+		mob_charge_effect.icon_state = button_icon_state
 	primary_resource_cost = (mode["cost"] || primary_resource_cost)
 	cooldown_time = (mode["cooldown"] || cooldown_time)
 	charge_time = (mode["charge"] || charge_time)
 	charge_slowdown = (mode["slowdown"] || charge_slowdown)
 	sound = (mode["sound"] || sound)
+	if(!isnull(mode["radius"]))
+		impact_radius = mode["radius"]
 	build_all_button_icons()
 	update_mode_maptext()
 	return

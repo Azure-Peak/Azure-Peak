@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/psy_vault_guard
+	tactics = NPC_TACTICS_BASIC
 	name = "Psydonite Tomb Monk"
 	job = "Psydonite Tomb Monk"
 	category = FACTION_PSY_VAULT_GUARD
@@ -16,6 +17,7 @@
 //** BEGIN CLASS VARIENT ARCHETYPES **//
 
 /datum/npc_archetype/psy_vault_guard/guardian
+	tactics = NPC_TACTICS_TRAINED
 	name = "Psydonite Tomb Gaurdian"
 	job = "Psydonite Tomb Gaurdian"
 	threat_point = THREAT_TOUGH
@@ -75,6 +77,7 @@
 //** FULL CASTERS **//
 
 /datum/npc_archetype/psy_vault_guard/caster
+	tactics = NPC_TACTICS_TRAINED
 	name = "Psydonite Tomb Magos"
 	job = "Psydonite Tomb Magos"
 	statpack = /datum/npc_statpack/caster/t4 //final boss to the dungeon, expect a hell of a fight.
@@ -229,11 +232,11 @@
 	backl = /obj/item/quiver/randomfill/highwayman
 
 /datum/npc_loadout/kit/psytomb_mage_lesser
-	spells = list(/datum/action/cooldown/spell/projectile/arc_bolt, /datum/action/cooldown/spell/blink/shadowstep) //unique lbolt into shadowstep skillset, w/ quarterstaff melee
+	spells = list(/datum/action/cooldown/spell/projectile/thunderbolt, /datum/action/cooldown/spell/blink/shadowstep) //unique lbolt into shadowstep skillset, w/ quarterstaff melee
 	weapons = list(
 		list(/obj/item/rogueweapon/woodstaff/quarterstaff/steel),
 	)
 
 /datum/npc_loadout/kit/psytomb_mage_lesser_entry
-	spells = list(/datum/action/cooldown/spell/projectile/lightning_bolt) //no shadowstep so they don't teleport, focuses on stronger lbolts
+	spells = list(/datum/action/cooldown/spell/projectile/ball_lightning) //no shadowstep so they don't teleport, focuses on stronger lbolts
 	//no weapons because the AI will try to break shit

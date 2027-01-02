@@ -284,7 +284,7 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	if(job.plevel_req > client.patreonlevel())
 		return JOB_UNAVAILABLE_GENERIC
 	#ifdef USES_PQ
-	if(!isnull(job.min_pq) && (get_playerquality(ckey) < job.min_pq))
+	if(job.below_min_pq(ckey))
 		return JOB_UNAVAILABLE_PQ
 	if(!isnull(job.max_pq) && (get_playerquality(ckey) > job.max_pq))
 		return JOB_UNAVAILABLE_PQ
@@ -310,7 +310,7 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 		return JOB_UNAVAILABLE_PATRON
 	// Check if the player is on cooldown for the hiv+ role
 	if((job.same_job_respawn_delay) && (ckey in GLOB.job_respawn_delays))
-		if(world.time < GLOB.job_respawn_delays[ckey])
+		if(world.time < GLOB.job_respawn_delays[ckey] && !client.testing_bypass(TESTING_BYPASS_RESPAWN_DELAY))
 			return JOB_UNAVAILABLE_JOB_COOLDOWN
 	if((job.current_positions >= job.total_positions) && job.total_positions != -1)
 		if(job.title == "Assistant")
@@ -321,29 +321,21 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 					return JOB_UNAVAILABLE_SLOTFULL
 		else
 			return JOB_UNAVAILABLE_SLOTFULL
-	if(length(job.get_restricted_virtue_names(client.prefs)))
-		return JOB_UNAVAILABLE_VIRTUESVICE
-	if(length(job.vice_restrictions) || length(job.quirk_restrictions))
-		var/has_restricted_quirk = (client.prefs.quirklesser?.type in job.quirk_restrictions) || (client.prefs.quirkgreater?.type in job.quirk_restrictions)
-		var/has_restricted_vice = FALSE
-		for(var/cf_type in client.prefs.charflaws)
-			if(cf_type in job.vice_restrictions)
-				has_restricted_vice = TRUE
-				break
-		if(has_restricted_quirk || has_restricted_vice)
-			return JOB_UNAVAILABLE_VIRTUESVICE
-	if(length(job.get_quirk_job_lock_names(client.prefs)))
-		return JOB_UNAVAILABLE_VIRTUESVICE
-	if(job.prefs_all_subclasses_restricted(client))
+	if(length(job.get_virtue_vice_restrictions(client.prefs)))
 		return JOB_UNAVAILABLE_VIRTUESVICE
 	if(latejoin && !job.special_check_latejoin(client))
 		return JOB_UNAVAILABLE_GENERIC
 	return JOB_AVAILABLE
 
 /mob/dead/new_player/proc/AttemptLateSpawn(rank)
+	var/datum/job/job = SSjob.GetJob(rank)
 	var/error = IsJobUnavailable(rank, TRUE)
 	if(error != JOB_AVAILABLE)
-		to_chat(src, span_warning("[get_job_unavailable_error_message(error, rank)]"))
+		var/message = get_job_unavailable_error_message(error, rank)
+		var/details = job?.get_unavailable_details(error, client.prefs)
+		if(details)
+			message += " [details]."
+		to_chat(src, span_warning(message))
 		return FALSE
 
 	if(SSticker.late_join_disabled)
@@ -361,7 +353,6 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	character.islatejoin = TRUE
 
 	// Place them before equipping, like roundstart, so relocations during equip (e.g. Forlorne) aren't undone
-	var/datum/job/job = SSjob.GetJob(rank)
 	if(job && !job.override_latejoin_spawn(character))
 
 		SSjob.SendToLateJoin(character)
@@ -500,7 +491,9 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 
 			for(var/job in available_jobs)
 				var/datum/job/job_datum = SSjob.name_occupations[job]
-				var/do_elaborate = job_datum.has_limited_subclasses()
+				var/ducal_heir = istype(job_datum, /datum/job/roguetown/prince)
+				var/do_elaborate = ducal_heir || job_datum.has_limited_subclasses()
+				var/info_href = do_elaborate ? "<a href='?src=[REF(job_datum)];jobsubclassinfo=1'><b><font color = '#6b6743'>(!)</font></b></a>" : ""
 				var/incompatible_subclasses = job_datum.prefs_subclass_compatibility(client)
 				var/incompatible_href = incompatible_subclasses ? "<a href='?src=[REF(job_datum)];jobadvincomp=1'><b><font color = '#df1919'>(!!)</font></b></a>" : ""
 				if(job_datum)
@@ -511,9 +504,9 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 					if(client.prefs.pronouns == SHE_HER && job_datum.f_title)
 						used_name = job_datum.f_title
 					if(job_datum in SSjob.prioritized_jobs)
-						dat += "<a class='job[command_bold]' href='byond://?src=[REF(src)];SelectedJob=[job_datum.title]'><span class='priority'>[used_name] ([job_datum.current_positions])</span></a>"
+						dat += "[ducal_heir ? info_href : ""]<a class='job[command_bold]' href='byond://?src=[REF(src)];SelectedJob=[job_datum.title]'><span class='priority'>[used_name] ([job_datum.current_positions])</span></a>"
 					else
-						dat += "<font size = 3>[incompatible_href][do_elaborate ? "<a href='?src=[REF(job_datum)];jobsubclassinfo=1'><b><font color = '#6b6743'>(!)</font></b></a>" : ""]<a href='byond://?src=[REF(src)];SelectedJob=[job_datum.title]'>[command_bold ? "<b>" : ""][used_name] ([job_datum.current_positions]/[job_datum.total_positions])[command_bold ? "</b>" : ""]</a></font>"
+						dat += "<font size = 3>[incompatible_href][info_href]<a href='byond://?src=[REF(src)];SelectedJob=[job_datum.title]'>[command_bold ? "<b>" : ""][used_name] ([job_datum.current_positions]/[job_datum.total_positions])[command_bold ? "</b>" : ""]</a></font>"
 						dat += "<br>"
 
 			dat += "</fieldset><br>"

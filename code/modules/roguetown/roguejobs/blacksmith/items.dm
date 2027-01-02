@@ -8,6 +8,7 @@
 	smeltresult = null
 	grid_width = 32
 	grid_height = 64
+	obj_flags = UNIQUE_RENAME
 
 /obj/item/roguestatue/gold
 	name = "gold statue"

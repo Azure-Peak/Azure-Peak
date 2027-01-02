@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/infernal/fiend
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/biped/tough/fiend
 	icon = 'icons/mob/summonable/32x32.dmi'
 	name = "fiend"
@@ -14,7 +15,7 @@
 	emote_see = null
 	speak_chance = 1
 	see_in_dark = 6
-	base_intents = list(/datum/intent/simple/bite)
+	base_intents = list(/datum/intent/simple/bite, /datum/intent/simple/bite/crunch, /datum/intent/simple/maul)
 	butcher_results = list()
 	death_loot = list(/obj/item/magic/infernal/flame = 1)
 	faction = list(FACTION_INFERNAL)
@@ -29,7 +30,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STAWIL = 15
 	STACON = 13
 	STASTR = 12

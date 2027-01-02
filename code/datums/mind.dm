@@ -33,6 +33,10 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 
 
 /datum/mind
+	/// A character's proper burial can generate divine favor only once.
+	var/church_burial_favor_given = FALSE
+	/// Sunblessed Anastasis can generate divine favor only once per character.
+	var/church_sunblessed_favor_given = FALSE
 	var/key
 	/// Replaces mob/var/original_name.
 	var/name
@@ -1437,7 +1441,7 @@ GLOBAL_LIST_EMPTY(personal_objective_minds)
 							LI = GLOB.loadout_items_by_name[base_name]
 						if(LI?.triumph_cost)
 							var/discounted_cost = max(0, LI.triumph_cost - user.mind.triumph_discount_remaining)
-							if(discounted_cost > 0 && user.get_triumphs() < discounted_cost)
+							if(discounted_cost > 0 && !SStriumphs.can_afford(user.ckey, discounted_cost))
 								to_chat(user, span_warning("I can't afford [item] — I'd need [discounted_cost] more triumph."))
 								return
 							user.mind.triumph_discount_remaining = max(0, user.mind.triumph_discount_remaining - LI.triumph_cost)

@@ -1,0 +1,93 @@
+2027-01-01:
+  OrbisAnima:
+  - qol: Grinded pepperberries produce poison instead of poison and jackberry juice
+      when juiced.
+  ShadowLarkens:
+  - rscadd: New custom rich text editor that lets you see stuff like bold and color
+      as you type! It also shows a helpful toolbar when you select text which allows
+      you to do stuff like bold and color the selected text. Currently only available
+      in character creation and the loadout menu, but you may see more things converted
+      later on.
+  WeNeedMorePhoron:
+  - rscadd: Makes the Leatherbound Theme no longer an eyesore as I overshot accessibilities
+      guideline
+  - rscadd: Donator kits should be now compatible with most if not all artifacts without
+      overriding their states. Also did the same to deal with certain edgecase.
+  azurexautyr-arch:
+  - rscadd: Donor item for this sweetheart Waziac
+  - rscadd: Added a Personal Donor Item
+  borneblood:
+  - spellcheck: Fixed a typo involving stone tongs, where it said it was iron.
+  - rscadd: Added a missing recipe for militia scythes.
+  radarseas:
+  - qol: Court Magician now spawns w/ a silver sheath for their dagger.
+2027-01-02:
+  Blundir:
+  - bugfix: fixed hud eye button not applying your eye color on spawn
+  Dunn:
+  - bugfix: Divine Punishments for offences like profane words last 5 minutes as intended,
+      instead of the whole round
+  Quinalion:
+  - rscadd: Added a Custom Voicepack option that lets you mix voice lines from different
+      voicepacks.
+  - rscadd: Masculine Jesters now use the Jester voicepack by default.
+  - qol: Voice previews in character setup no longer play over each other.
+  - rscadd: Added the Unquiet Mind lesser quirk, which gives your character the Psychosis
+      trait. Abyssor followers also learn Abyssal.
+  RosySaturniidae:
+  - rscadd: Keen ears can now be toggled. Tune out all that racket
+  WeNeedMorePhoron:
+  - rscadd: Added a few Kazengunese and Lingyue themed artifacts, exclusive to their
+      dungeon faction.
+  - rscadd: Added a lot of dungeon and ambush factions.
+  - rscadd: Most of them reuses existing artifacts from the previous additions that
+      make some sense. Eventually I'll add more.
+  - rscadd: Some other misc. tweaks like patrons for most npcs
+  - rscadd: Added a lot of artifacts. Redid the flavor and drip on most factions to
+      make them visually more distinctive.
+  - rscadd: Fixed some mapping issues yada.
+  - rscadd: Put in recommended fellowship size for most dungeons so that people stop
+      bringing a massive party to dive into a small dungeon and feel like there's
+      a lack of content.
+  - rscadd: The game will now silently check for living players within 15 tiles of
+      a contract when it is picked, and attempt to pick one elsewhere if possible.
+  - rscadd: There's now a maximum of 2 spawn of interference forces per side to mitigate
+      potential abuse of Noto reinforcements.  Also, you cannot be faulted for hitting
+      back.
+  - rscadd: 'Reduced the amount of combat oriented artifacts that can spawn. Added
+      "Curios", art-like artifacts inspired by Dwarf Fortress art that has randomly
+      generated descriptions that is exclusively sold to Bathhouse or Merchant for
+      money. With a non zero chance of easter eggs for non outlaws in round.
+
+      add Added a basic framework for dungeon takeover to stop respawns as a prelude
+      to a far more detailed dungeon takeover system, to be handled in another framework.
+      This allows antags / wretches / random adventurers to take over a dungeon and
+      halt respawn for whatever purpose.'
+  - rscadd: You're now warned if your WebView2 is severely outdated.
+  - bugfix: Fixed issue with Temporal causing crashes by using a backward compatible
+      version for 144 and below.
+  - rscadd: Rolling VL, Lich etc. should remove you from mercenary statue or rosawall
+      and your bank account and stuffs now.
+  - rscadd: Fixes animals meowing showing as unknown man / woman
+  - rscadd: INT above 15 will now scales spell cost down (But not cooldown)
+  azurexautyr-arch:
+  - rscadd: Added a universal donor item - completely dyable decorated dobo robes
+      that show boob size (only for feminine builds as of typing, soon~)
+  borneblood:
+  - rscadd: Added a way for Baothans to skirt around drug production Alchemy requirements,
+      called 'Ruina'. Requires Miracle skill.
+  changelingonberry:
+  - rscadd: More server/player stats are visible in the triumph ranking
+  - bugfix: Triumph rankings show the top twenty again
+  dopamiin0:
+  - balance: ferramancy can't bind shields
+  - rscadd: restless toxin (rubedo locked alchemy craft) prevents narcolepsy sleeping
+      as well
+  - bugfix: abyssor's rest is now possible to mix again
+  fffelinid:
+  - rscadd: Added a TGUI interface for the Castifico.
+  - qol: The Castifico now better communicates its mechanics and intended uses when
+      claiming a bounty.
+  radarseas:
+  - rscadd: Added the GOLDLEECH to bandit inventories on spawn + for 15 favor off
+      the HOARDMASTER

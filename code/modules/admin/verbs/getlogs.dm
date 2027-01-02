@@ -349,7 +349,7 @@ GENERAL_PROTECT_DATUM(/datum/log_viewer)
 	qdel(src)
 
 /datum/log_viewer/ui_static_data(mob/user)
-	return list("days" = days)
+	return list("days" = days, "chronicles" = list_chronicles())
 
 /datum/log_viewer/ui_data(mob/user)
 	var/list/data = list()
@@ -562,6 +562,21 @@ GENERAL_PROTECT_DATUM(/datum/log_viewer)
 			else
 				user << ftp(file(path), "[folder.label]-[replacetext(rel, "/", "-")]")
 			return TRUE
+		if("chronicle")
+			var/name = params["file"]
+			if(!istext(name) || !(name in list_chronicles()))
+				return
+			var/client/user = usr.client
+			if(user.file_spam_check())
+				return
+			var/path = "[CHRONICLE_STATS_DIR]/[name]"
+			message_admins("[key_name_admin(usr)] downloaded chronicle stats [path]")
+			log_admin("[key_name(usr)] downloaded chronicle stats [path]")
+			if(params["open"])
+				user << run(file(path))
+			else
+				user << ftp(file(path), name)
+			return TRUE
 		if("export")
 			if(!length(hidx) || busy)
 				return
@@ -595,6 +610,13 @@ GENERAL_PROTECT_DATUM(/datum/log_viewer)
 			for(var/d in flist("data/logs/[y][m]"))
 				if(part.Find(d))
 					out += copytext("[y][m][d]", 1, -1)
+	return sortList(out, /proc/cmp_text_dsc)
+
+/datum/log_viewer/proc/list_chronicles()
+	var/list/out = list()
+	for(var/name in flist("[CHRONICLE_STATS_DIR]/"))
+		if(endswith(name, ".txt"))
+			out += name
 	return sortList(out, /proc/cmp_text_dsc)
 
 /datum/log_viewer/proc/list_rounds(day)

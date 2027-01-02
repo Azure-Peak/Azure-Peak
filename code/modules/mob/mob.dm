@@ -1032,6 +1032,8 @@ GLOBAL_VAR_INIT(mobids, 1)
 	. = stat
 	stat = new_stat
 	SEND_SIGNAL(src, COMSIG_MOB_STATCHANGE, new_stat, .)
+	if(stat > SOFT_CRIT)
+		update_sneak_invis()
 
 /**
  * Check if the other mob has any factions the same as us
@@ -1431,3 +1433,12 @@ GLOBAL_VAR_INIT(mobids, 1)
 
 /mob/proc/check_equipment_mood_penalty()
 	return
+
+///Get the underworld spirit associated with this mob (from the mind)
+/mob/proc/get_spirit()
+	var/mind_key = key || mind?.key
+	if(!mind_key)
+		return
+	for(var/mob/dead/observer/spirit in GLOB.observer_list)
+		if((ckey(spirit.key) == ckey(mind_key)) || (ckey(spirit.mind?.key) == ckey(mind_key)))
+			return spirit

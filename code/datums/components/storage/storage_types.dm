@@ -5,6 +5,14 @@
 	screen_max_rows = 4
 	max_w_class = WEIGHT_CLASS_NORMAL
 
+/datum/component/storage/concrete/roguetown/satchel/loot
+	screen_max_rows = 7
+	screen_max_columns = 5
+
+/datum/component/storage/concrete/roguetown/satchel/artifact_pack
+	screen_max_rows = ARTIFACT_PACK_ROWS
+	screen_max_columns = ARTIFACT_PACK_COLUMNS
+
 /datum/component/storage/concrete/roguetown/satchel/cloth
 	screen_max_rows = 3
 	screen_max_columns = 2
@@ -14,6 +22,10 @@
 	screen_max_columns = 5
 	max_w_class = WEIGHT_CLASS_NORMAL
 	not_while_equipped = TRUE
+
+/datum/component/storage/concrete/roguetown/backpack/loot
+	screen_max_rows = LOOT_BACKPACK_ROWS
+	screen_max_columns = LOOT_BACKPACK_COLUMNS
 
 /datum/component/storage/concrete/roguetown/surgery_bag
 	screen_max_rows = 5
@@ -104,8 +116,56 @@
 	screen_max_rows = 2
 	screen_max_columns = 2
 
+/datum/component/storage/concrete/roguetown/cloak/artifact_surcoat
+	screen_max_rows = ARTIFACT_SURCOAT_ROWS
+	screen_max_columns = ARTIFACT_SURCOAT_COLUMNS
+
 /datum/component/storage/concrete/roguetown/cloak/lord
 	max_w_class = WEIGHT_CLASS_BULKY
+
+/datum/component/storage/concrete/roguetown/aesthetic
+	screen_max_rows = 2
+	screen_max_columns = 2
+	max_w_class = WEIGHT_CLASS_GIGANTIC
+	attack_hand_interact = FALSE
+	silent = TRUE
+	rustle_sound = null
+	insert_preposition = "onto"
+	allow_big_nesting = TRUE
+	allow_nesting = TRUE
+	intercept_parent_attack = FALSE
+	intercept_parent_mousedrop = FALSE
+	var/allowed_slots = NONE
+	/// Types accepted regardless of their slot_flags
+	var/list/allowed_types
+	var/static/list/forbidden_types = typecacheof(list(
+		/obj/item/storage,
+		/obj/item/rogueweapon,
+		/obj/item/explosive/fused/bottle,
+		/obj/item/flashlight,
+		/obj/item/recipe_book,
+		/obj/item/reagent_containers/glass,
+	))
+
+/datum/component/storage/concrete/roguetown/aesthetic/New(list/raw_args)
+	cant_hold = forbidden_types
+	return ..()
+
+/datum/component/storage/concrete/roguetown/aesthetic/update_icon()
+	. = ..()
+	var/obj/item/our_parent = real_location()
+	our_parent.update_slot_icon()
+
+/datum/component/storage/concrete/roguetown/aesthetic/can_be_inserted(obj/item/storing, stop_messages, mob/user, worn_check = FALSE, params, storage_click = FALSE)
+	if(!(storing.slot_flags & allowed_slots) && !is_type_in_list(storing, allowed_types))
+		return FALSE
+	// any sort of armoured item is forbidden, it's aesthetic only
+	if(storing.armor?.stab > 0 || storing.armor?.blunt > 0)
+		return FALSE
+	// don't allow recursive nesting, it must be empty
+	if(length(storing.contents))
+		return FALSE
+	return ..()
 
 /datum/component/storage/concrete/roguetown/bin
 	max_w_class = WEIGHT_CLASS_HUGE
@@ -223,6 +283,7 @@
 	insert_verb = "place"
 	insert_preposition = "on"
 	max_w_class = WEIGHT_CLASS_NORMAL
+	max_items = 12
 	screen_max_rows = 3
 	screen_max_columns = 4
 	allow_quick_gather = TRUE
@@ -361,6 +422,16 @@
 	screen_max_rows = 2
 	screen_max_columns = 2
 	insert_verb = "place"
+	insert_preposition = "on"
+
+/datum/component/storage/concrete/grid/food/cooking/pan/holding
+	screen_max_rows = HOLDING_PAN_ROWS
+	screen_max_columns = HOLDING_PAN_COLUMNS
+
+/datum/component/storage/concrete/grid/food/cooking/grill
+	screen_max_rows = 3
+	screen_max_columns = 2
+	insert_verb = "lay"
 	insert_preposition = "on"
 
 /datum/component/storage/concrete/grid/food/cooking/oven

@@ -16,7 +16,7 @@
 
 /obj/item/kitchen/fork/get_mechanics_examine(mob/user)
 	. = ..()
-	. += span_info("Left-clicking most foodstuffs with the fork allows you to take a bite from it.")
+	. += span_info("Left-clicking most foodstuffs with [src] allows you to take a bite from it.")
 	. += span_info("Nobler appetites prefer utensils over simply eating and drinking with one's bare hands.")
 
 /datum/intent/dagger/thrust/cutlery
@@ -25,12 +25,23 @@
 	icon_state = "ingouge"
 	attack_verb = list("thrusts","gouges")
 
+/datum/intent/dagger/thrust/cutlery/chopsticks
+	penfactor = PEN_NONE
+
 //
 
 /obj/item/kitchen/fork/aalloy
 	name = "decrepit fork"
 	icon_state = "afork"
 	color = "#bb9696"
+
+/obj/item/kitchen/fork/chopsticks
+	name = "wooden chopsticks"
+	desc = "A pair of wooden sticks used for eating food. Favoured by the Kazengunese and Lingyuese."
+	icon = 'modular/Neu_Food/icons/cookware/chopsticks.dmi'
+	icon_state = "chopsticks_wooden"
+	gender = PLURAL
+	possible_item_intents = list(/datum/intent/use, /datum/intent/dagger/thrust/cutlery/chopsticks)
 
 /obj/item/kitchen/fork/iron
 	name = "iron fork"

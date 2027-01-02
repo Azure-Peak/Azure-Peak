@@ -25,6 +25,9 @@
 	if(victim.blood_volume <= 0)
 		to_chat(src, span_warning("Sigh. No blood left."))
 		return
+	if(isfamiliar(victim)) // i hate vampcode you can't just set someone's vitae to 0 to turn off the mechanic noOOoo you have to do a snowflakey ass if statement in the
+		to_chat(src, span_warning("This isn't blood...?"))
+		return
 
 	var/datum/antagonist/vampire/VDrinker = mind.has_antag_datum(/datum/antagonist/vampire)
 	var/datum/antagonist/vampire/VVictim = victim.mind?.has_antag_datum(/datum/antagonist/vampire)
@@ -53,9 +56,17 @@
 		src.adjustToxLoss(tox_drained)
 
 	if(!VDrinker)
-		if(!(HAS_TRAIT(src, TRAIT_HORDE) || HAS_TRAIT(src, TRAIT_NASTY_EATER) || HAS_TRAIT(src, TRAIT_SANGUIVORE)))
+		if(!(HAS_TRAIT(src, TRAIT_HORDE) || HAS_TRAIT(src, TRAIT_NASTY_EATER) || HAS_TRAIT(src, TRAIT_HEMOPHAGE)))
 			to_chat(src, span_warning("I'm going to puke..."))
 			addtimer(CALLBACK(src, TYPE_PROC_REF(/mob/living/carbon, vomit), 0, TRUE), rand(8 SECONDS, 15 SECONDS))
+		if(HAS_TRAIT(src, TRAIT_HEMOPHAGE) && ishuman(src))
+			var/mob/living/carbon/human/H = src // better nutrition/hydration from carbon blood than still blood
+			H.adjust_nutrition(40)
+			H.adjust_hydration(40)
+			if(H.reagents)
+				H.reagents.add_reagent(/datum/reagent/medicine/vital_essence, 22)
+			if(H.blood_volume < BLOOD_VOLUME_NORMAL)
+				H.blood_volume = min(H.blood_volume+35, BLOOD_VOLUME_NORMAL)
 		return
 
 	if(VDrinker && istype(victim.wear_neck, /obj/item/clothing/neck/roguetown/psicross/silver) || HAS_TRAIT(victim, TRAIT_SILVER_BLESSED))

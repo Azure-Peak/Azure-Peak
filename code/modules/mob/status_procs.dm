@@ -102,6 +102,9 @@
 	GW = locate(/atom/movable/screen/plane_master/game_world_above) in client.screen
 	if(GW)
 		GW.backdrop(src)
+	GW = locate(/atom/movable/screen/plane_master/canopy) in client.screen
+	if(GW)
+		GW.backdrop(src)
 	var/atom/movable/screen/plane_master/game_world/GWW = locate(/atom/movable/screen/plane_master/game_world_walls) in client.screen
 	if(GWW)
 		GWW.backdrop(src)

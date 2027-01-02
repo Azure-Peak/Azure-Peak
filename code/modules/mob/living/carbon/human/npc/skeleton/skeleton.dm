@@ -1,17 +1,5 @@
-GLOBAL_LIST_INIT(skeleton_aggro, list(
-	",w Kill...",
-	",w Fight...",
-	",w Destroy...",
-	"*laugh",
-	"*laugh",
-	"*rage",
-	"*rage",
-	"*rage",
-)) //Single Words or noises, feral and empty of mind. Doesn't need a file.
-
-GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletonaggrolines.txt")) //smarter skeletons have more lines... They're still going feral though and visibly (audably?) show signs of it.
-
 /mob/living/carbon/human/species/skeleton
+	MAP_LABEL("SKEL")
 	name = "skeleton"
 
 	race = /datum/species/human/northern
@@ -39,53 +27,60 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 /mob/living/carbon/human/species/skeleton/npc/after_creation()
 	..()
 	gender = pick(MALE, FEMALE)
-	dna.species.handle_body(src)
-	update_body()
 	src.grant_language(/datum/language/undead)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.skeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
+	apply_culture_name()
 
 /mob/living/carbon/human/species/skeleton/npc/ambush
 	threat_point = THREAT_TRASH
 
 // Ultra easy tier skeleton with no armor and just a single weapon.
 /mob/living/carbon/human/species/skeleton/npc/supereasy
+	MAP_LABEL("SKEL - VE")
 	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/skeleton/supereasy
 
 // Easy tier skeleton, with only incomplete chainmail and kilt
 // Ambushes people in "safe" route. A replacement for old skeletons that were effectively naked.
 /mob/living/carbon/human/species/skeleton/npc/easy
+	MAP_LABEL("SKEL - EZ")
 	threat_point = THREAT_MODERATE
 	npc_archetype = /datum/npc_archetype/skeleton/easy
 
 // Also an "easy" tier skeleton, pirate themed, with a free hand to grab you
 /mob/living/carbon/human/species/skeleton/npc/pirate
+	MAP_LABEL("SKEL - PIRATE")
 	threat_point = THREAT_MODERATE
 	npc_archetype = /datum/npc_archetype/skeleton/pirate/mixed
 
 // Medium tier skeleton, 3 skills.
 /mob/living/carbon/human/species/skeleton/npc/medium
+	MAP_LABEL("SKEL - MED")
 	threat_point = THREAT_HIGH
 	npc_archetype = /datum/npc_archetype/skeleton/medium
 
 // High tier skeleton, 4 skills. Heavy Armor.
 /mob/living/carbon/human/species/skeleton/npc/hard
+	MAP_LABEL("SKEL - HARD")
 	threat_point = THREAT_DANGEROUS
 	npc_archetype = /datum/npc_archetype/skeleton/hard/mixed
 
 // Medium tier skeleton archer, bow skill 3.
 /mob/living/carbon/human/species/skeleton/npc/archer
+	MAP_LABEL("SKEL - ARC")
 	threat_point = THREAT_HIGH
 	npc_archetype = /datum/npc_archetype/skeleton/archer
 
 // For Duke Manor & Zizo Manor - Ground based spread, so no pirate in pool!
 /mob/living/carbon/human/species/skeleton/npc/mediumspread
+	MAP_LABEL("SKEL - MED SP")
 	threat_point = THREAT_HIGH
 	npc_archetype = /datum/npc_archetype/skeleton/mediumspread
 
 // For underdark lich-miniboss + contracts - Cannot tame + different Spread
 /mob/living/carbon/human/species/skeleton/npc/mediumspread/lich
+	MAP_LABEL("SKEL - LICH SP")
 	faction = list(FACTION_LICH)
 	skel_untamable = TRUE //No taming this group w/ tame undead
 	npc_archetype = /datum/npc_archetype/skeleton/mediumspread/lich
@@ -93,40 +88,49 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 // for Lich Dungeon, albeit I think not entirely exclusive, so we don't add untamable
 //They're not re-factionised either unlike the above, sire.
 /mob/living/carbon/human/species/skeleton/npc/hardspread
+	MAP_LABEL("SKEL - HARD SP")
 	threat_point = THREAT_TOUGH
 	npc_archetype = /datum/npc_archetype/skeleton/hardspread
 
 // Casters - keep these in dungeons or contracts only, maybe something else down the line but definitely do not spam these.
 
 /mob/living/carbon/human/species/skeleton/npc/caster
+	MAP_LABEL("SKEL - MAGE")
 	threat_point = THREAT_DANGEROUS
 	npc_archetype = /datum/npc_archetype/skeleton/caster/mixed
 
 /mob/living/carbon/human/species/skeleton/npc/caster/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.smartskeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
 
 /mob/living/carbon/human/species/skeleton/npc/caster/pyromancer
+	MAP_LABEL("SKEL - PYRO")
 	npc_archetype = /datum/npc_archetype/skeleton/caster/pyromancer
 
 /mob/living/carbon/human/species/skeleton/npc/caster/cryomancer
+	MAP_LABEL("SKEL - CRYO")
 	npc_archetype = /datum/npc_archetype/skeleton/caster/cryomancer
 
 /mob/living/carbon/human/species/skeleton/npc/caster/fulgarmancer
+	MAP_LABEL("SKEL - FULG")
 	npc_archetype = /datum/npc_archetype/skeleton/caster/fulgarmancer
 
 /mob/living/carbon/human/species/skeleton/npc/caster/telomancer
+	MAP_LABEL("SKEL - TELO")
 	npc_archetype = /datum/npc_archetype/skeleton/caster/telomancer
 
 /mob/living/carbon/human/species/skeleton/npc/caster/ferramancer
+	MAP_LABEL("SKEL - FERRA")
 	npc_archetype = /datum/npc_archetype/skeleton/caster/ferramancer
 
 /mob/living/carbon/human/species/skeleton/npc/caster/geomancer
+	MAP_LABEL("SKEL - GEO")
 	npc_archetype = /datum/npc_archetype/skeleton/caster/geomancer
 
 //unique duke NPC
 
 /mob/living/carbon/human/species/skeleton/npc/fallenduke
+	MAP_LABEL("SKEL - DUKE")
 	threat_point = THREAT_ELITE
 	cmode = 1
 	setparrytime = 15
@@ -204,6 +208,7 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 	update_body()
 
 /mob/living/carbon/human/species/skeleton/npc/no_equipment
+	MAP_LABEL("SKEL - NAKED")
 
 /mob/living/carbon/human/species/skeleton/npc/no_equipment/after_creation()
 	..()
@@ -215,6 +220,7 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 
 
 /mob/living/carbon/human/species/skeleton/no_equipment
+	MAP_LABEL("SKEL - NAKED")
 	var/datum/weakref/crystal
 
 /mob/living/carbon/human/species/skeleton/no_equipment/death(gibbed, nocutscene = FALSE)
@@ -233,6 +239,7 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 ////////////////////////////////
 
 /mob/living/carbon/human/species/skeleton/conjured
+	MAP_LABEL("SKEL - CONJ")
 	ai_controller = /datum/ai_controller/human_npc/melee
 	d_intent = INTENT_PARRY
 	faction = list()
@@ -384,6 +391,7 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 //*!*!*// Avantyne clad skeletons and high-level gear we do NOT want in the hands of regular players below here //*!*!*//
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc
+	MAP_LABEL("SKEL - LOCKED")
 	ambush_faction = "undead"
 	ai_controller = /datum/ai_controller/human_npc/melee
 	skel_fragile = TRUE
@@ -401,11 +409,10 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 	AddComponent(/datum/component/ai_aggro_system)
 
 	gender = pick(MALE, FEMALE)
-	dna.species.handle_body(src)
-	update_body()
 	src.grant_language(/datum/language/undead)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.skeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton)
 	src.regenerate_icons() //Fixes the weird body with random genders for NPCs.
+	apply_culture_name()
 
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_DUSTABLE, TRAIT_GENERIC) //nessessary
@@ -421,17 +428,46 @@ GLOBAL_LIST_INIT(smartskeleton_aggro, world.file2list("strings/rt/smartskeletona
 ///*!*!*!*/// begin our loadouts ///*!*!*!*///
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo
-	threat_point = THREAT_DANGEROUS_PLUS //above hard
+	MAP_LABEL("SKEL - ZIZO")
+	threat_point = THREAT_ELITE
 	npc_archetype = /datum/npc_archetype/skeleton/zizo
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.smartskeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy
-	threat_point = THREAT_ELITE //above the prior b.c fullplate
+	MAP_LABEL("SKEL - ZIZO HV")
+	threat_point = THREAT_ELITE_PLUS //above the prior b.c fullplate
 	npc_archetype = /datum/npc_archetype/skeleton/zizo_heavy
 
 /mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_heavy/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.smartskeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
+
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_pyromancer
+	MAP_LABEL("SKEL - ZIZO PYR")
+	threat_point = THREAT_ELITE_PLUS + THREAT_CASTER_PREMIUM
+	boss_class = BOSS_CLASS_PYROMANCER
+	skel_fragile = FALSE
+	npc_archetype = /datum/npc_archetype/skeleton/zizo_pyromancer
+
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/zizo_pyromancer/after_creation()
+	..()
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)
+
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/king_guard
+	MAP_LABEL("SKEL - KING GD")
+	threat_point = THREAT_ELITE
+	npc_archetype = /datum/npc_archetype/skeleton/king_guard
+
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/forgotten_king
+	MAP_LABEL("SKEL - KING")
+	threat_point = THREAT_ELITE_PLUS
+	boss_class = BOSS_CLASS_LICH
+	skel_fragile = FALSE
+	npc_archetype = /datum/npc_archetype/skeleton/forgotten_king
+
+/mob/living/carbon/human/species/skeleton/unstrippable_npc/forgotten_king/after_creation()
+	..()
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/skeleton/smart)

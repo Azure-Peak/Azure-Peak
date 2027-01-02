@@ -230,6 +230,9 @@
 
 	var/atom/drop_location = owner.drop_location()
 	var/mob/living/carbon/was_owner = owner
+	SEND_SIGNAL(was_owner, COMSIG_CARBON_REMOVE_LIMB, src, special)
+	if(was_owner.mind || was_owner.last_mind || was_owner.ckey)
+		from_player = TRUE
 	update_limb(dropping_limb = TRUE)
 
 	if(length(wounds))
@@ -278,7 +281,6 @@
 	if(hud_used?.zone_select)
 		hud_used.zone_select.rebuild_limbs()
 	was_owner.update_body()
-	was_owner.update_hair()
 	was_owner.update_mobility()
 
 	// drop_location = null happens when a "dummy human" used for rendering icons on prefs screen gets its limbs replaced.
@@ -292,7 +294,7 @@
 		qdel(src)
 		return TRUE
 
-	if(!special && was_owner?.contract_spawned)
+	if(!special && was_owner && HAS_TRAIT(was_owner, TRAIT_CONTRACT_SPAWNED))
 		sellprice = 0
 		addtimer(CALLBACK(src, PROC_REF(dust_contract_limb)), QUEST_HEAD_DUST_DELAY)
 
@@ -513,7 +515,6 @@
 		C.add_movespeed_modifier("[src.type]_slow", update=TRUE, priority=100, flags=NONE, override=FALSE, multiplicative_slowdown=organ_slowdown, movetypes=GROUND, blacklisted_movetypes=NONE, conflict=FALSE)
 	C.updatehealth()
 	C.update_body()
-	C.update_hair()
 	C.update_damage_overlays()
 	C.update_mobility()
 	var/datum/hud/hud_used = C.hud_used
@@ -581,6 +582,66 @@
 
 		L.attach_limb(src, 1)
 		return 1
+
+/mob/living/carbon/human/proc/reattach_head()
+	var/mob/living/brain/brainmob = last_mind?.current
+	if(!istype(brainmob))
+		return FALSE
+	var/obj/item/bodypart/head/head = brainmob.loc
+	if(!istype(head) || QDELETED(head) || head.owner || !head.brain)
+		return FALSE
+	if(ismob(head.loc))
+		var/mob/holder = head.loc
+		holder.temporarilyRemoveItemFromInventory(head, TRUE)
+	return head.attach_limb(src)
+
+/mob/living/carbon/human/proc/restore_fallen_body(list/severed, list/lost)
+	if(!get_bodypart(BODY_ZONE_HEAD))
+		reattach_head()
+	restore_limbs(severed)
+	restore_organs(lost)
+
+/mob/living/carbon/human/proc/restore_limbs(list/severed)
+	. = FALSE
+	for(var/zone in severed)
+		if(get_bodypart(zone))
+			continue
+		var/datum/weakref/limb_ref = severed[zone]
+		var/obj/item/bodypart/limb = limb_ref.resolve()
+		if(QDELETED(limb))
+			if(regenerate_limb(zone))
+				. = TRUE
+			continue
+		if(limb.owner)
+			continue
+		if(ismob(limb.loc))
+			var/mob/holder = limb.loc
+			holder.temporarilyRemoveItemFromInventory(limb, TRUE)
+		if(limb.attach_limb(src))
+			. = TRUE
+
+/mob/living/carbon/human/proc/restore_organs(list/lost)
+	. = FALSE
+	for(var/slot in lost)
+		if(getorganslot(slot))
+			continue
+		var/datum/weakref/organ_ref = lost[slot]
+		var/obj/item/organ/organ = organ_ref.resolve()
+		var/reused = !QDELETED(organ) && !organ.owner
+		if(!reused)
+			var/datum/organ_dna/blueprint = dna.organ_dna[slot]
+			if(!blueprint?.can_create_organ())
+				continue
+			organ = blueprint.create_organ()
+		if(!get_bodypart(check_zone(organ.zone)))
+			if(!reused)
+				qdel(organ)
+			continue
+		if(ismob(organ.loc))
+			var/mob/holder = organ.loc
+			holder.temporarilyRemoveItemFromInventory(organ, TRUE)
+		organ.Insert(src)
+		. = TRUE
 
 /// Grants or removes the overclock spell based on current prosthetic count
 /obj/item/bodypart/proc/sync_overclock_spell(mob/living/carbon/human/H)

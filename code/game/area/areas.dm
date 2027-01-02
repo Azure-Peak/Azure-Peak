@@ -111,6 +111,7 @@
 	var/converted_type
 
 	var/threat_region = "" // Key used to look up threat region this area belongs to
+	var/datum/dungeon/dungeon
 	/// Message used for deathsight. Try to be deliberately obtuse but not too obtuse.
 	var/deathsight_message
 	/// Custom description displayed when tracking targets with Gnoll Sniff
@@ -178,11 +179,7 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	* returns INITIALIZE_HINT_LATELOAD
 	*/
 /area/Initialize(mapload)
-	if(!outdoors)
-		plane = INDOOR_PLANE
-		icon_state = "mask"
-	else
-		icon_state = ""
+	icon_state = ""
 	layer = AREA_LAYER
 	map_name = name // Save the initial (the name set in the map) name of the area.
 	canSmoothWithAreas = typecacheof(canSmoothWithAreas)
@@ -251,21 +248,7 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	STOP_PROCESSING(SSobj, src)
 	return ..()
 
-/**
-	* Update the icon state of the area
-	*
-	* Im not sure what the heck this does, somethign to do with weather being able to set icon
-	* states on areas?? where the heck would that even display?
-	*/
 /area/update_icon_state()
-//	var/weather_icon
-///	for(var/V in SSweather.curweathers)
-//	/	var/datum/weather/W = V
-//		if(W.stage != END_STAGE && (src in W.impacted_areas))
-//			W.update_areas()
-//			weather_icon = TRUE
-//	if(!weather_icon)
-//		icon_state = null
 	return
 
 /**
@@ -403,12 +386,17 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 	if(A.first_time_text in mind.areas_entered)
 		return
 	mind.areas_entered += A.first_time_text
+	show_area_text(A.first_time_text)
+
+/mob/living/proc/show_area_text(text)
+	if(!client)
+		return
 	var/atom/movable/screen/area_text/T = new()
 	client.screen += T
 	T.maptext = {"<span style='vertical-align:top; text-align:center;
 				color: #820000; font-size: 300%;
 				text-shadow: 1px 1px 2px black, 0 0 1em black, 0 0 0.2em black;
-				font-family: "Blackmoor LET", "Pterra";'>[A.first_time_text]</span>"}
+				font-family: "Blackmoor LET", "Pterra";'>[text]</span>"}
 	T.maptext_width = 205
 	T.maptext_height = 209
 	T.maptext_x = 12
@@ -520,22 +508,15 @@ GLOBAL_LIST_EMPTY(teleportlocs)
 		SSdroning.area_entered(src, boarder.client)
 		boarder.client.update_ambience_pref()
 		SSdroning.play_loop(src, boarder.client)
-		var/found = FALSE
-		for(var/datum/weather/rain/R in SSweather.curweathers)
-			found = TRUE
-		if(found)
-			SSdroning.play_rain(get_area(boarder.client), boarder.client)
 
 /area/reconnect_game(mob/living/boarder)
 	. = ..()
 	if(istype(boarder) && boarder.client)
-		SSdroning.area_entered(src, boarder.client)
+		if(boarder.cmode)
+			boarder.play_cmode_music()
+		else
+			SSdroning.area_entered(src, boarder.client)
 		SSdroning.play_loop(src, boarder.client)
-		var/found = FALSE
-		for(var/datum/weather/rain/R in SSweather.curweathers)
-			found = TRUE
-		if(found)
-			SSdroning.play_rain(get_area(boarder.client), boarder.client)
 
 /area/Topic(href, href_list)
 	..()

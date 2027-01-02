@@ -58,6 +58,9 @@
 	#define VAR_PRIVATE var/SpacemanDMM_private
 	///Protected vars can only be called by things of the same type *or subtypes*.
 	#define VAR_PROTECTED var/SpacemanDMM_protected
+
+	/// Labels for icon and text for the mob. Format is "FACTION - ROLE". Building will draw the icons automatically.
+	#define MAP_LABEL(X) icon = 'icons/map_icons/npcs.dmi'; icon_state = X
 #else
 	#define RETURN_TYPE(X)
 	#define SHOULD_CALL_PARENT(X)
@@ -71,4 +74,6 @@
 	#define VAR_FINAL var
 	#define VAR_PRIVATE var
 	#define VAR_PROTECTED var
+
+	#define MAP_LABEL(X)
 #endif

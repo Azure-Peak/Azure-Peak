@@ -285,12 +285,13 @@
 	static_inventory += using
 	using.update_icon_state()
 
-	using = new /atom/movable/screen/eye_intent
-	using.icon = ui_style
-	using.icon_state = "eye"
-	using.screen_loc = rogueui_eye
-	using.hud = src
-	static_inventory += using
+	var/atom/movable/screen/eye_intent/eye_button = new
+	eye_button.icon = ui_style
+	eye_button.icon_state = "eye"
+	eye_button.screen_loc = rogueui_eye
+	eye_button.hud = src
+	static_inventory += eye_button
+	eye_button.update_icon()
 /*
 	healthdoll = new /atom/movable/screen/healthdoll()
 	healthdoll.icon = ui_style
@@ -401,15 +402,6 @@
 	static_inventory += stressies
 
 	update_health_indicator(owner)
-
-/datum/hud/dextrous/oozeling/proc/update_health_indicator(mob/living/simple_animal/oozeling)
-	if(!bloods || !oozeling)
-		return
-
-	var/health_percent = oozeling.maxHealth > 0 ? CLAMP(oozeling.health / oozeling.maxHealth * 100, 0, 100) : 0
-	var/damage_percent = 100 - health_percent
-	var/damage_state = round(damage_percent, 10)
-	bloods.icon_state = damage_state <= 80 ? "dam[damage_state]" : "damelse"
 
 /datum/hud/dextrous/oozeling/build_hand_slots()
 	for(var/hand_index in hand_slots)

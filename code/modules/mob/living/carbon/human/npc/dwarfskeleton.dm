@@ -1,6 +1,5 @@
-GLOBAL_LIST_INIT(dwarfskeleton_aggro, world.file2list("strings/rt/dskeletonaggrolines.txt"))
-
 /mob/living/carbon/human/species/dwarfskeleton
+	MAP_LABEL("DWFSKEL")
 
 	race = /datum/species/dwarf/mountain
 	gender = MALE
@@ -38,7 +37,7 @@ GLOBAL_LIST_INIT(dwarfskeleton_aggro, world.file2list("strings/rt/dskeletonaggro
 		B.skeletonize(FALSE)
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.dwarfskeleton_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/dwarf_skeleton)
 	if(src.dna && src.dna.species)
 		src.dna.species.species_traits |= NOBLOOD
 		src.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/skeleton]
@@ -47,6 +46,7 @@ GLOBAL_LIST_INIT(dwarfskeleton_aggro, world.file2list("strings/rt/dskeletonaggro
 		QDEL_NULL(cf)
 	mob_biotypes = MOB_UNDEAD
 	real_name = "Dwarven Skeleton"
+	apply_culture_name()
 	grant_language(/datum/language/undead)
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
@@ -66,4 +66,19 @@ GLOBAL_LIST_INIT(dwarfskeleton_aggro, world.file2list("strings/rt/dskeletonaggro
 	update_body()
 
 /mob/living/carbon/human/species/dwarfskeleton/ambush/knight
+	MAP_LABEL("DWFSKEL - KNIGHT")
 	npc_archetype = /datum/npc_archetype/dwarfskeleton/knight
+
+/mob/living/carbon/human/species/dwarfskeleton/ambush/knight/summoned
+
+/mob/living/carbon/human/species/dwarfskeleton/smith
+	MAP_LABEL("DWFSKEL - SMITH")
+	npc_archetype = /datum/npc_archetype/dwarfskeleton/smith
+	threat_point = THREAT_ELITE
+	ambush_faction = "undead"
+	resize = 1.4
+
+/mob/living/carbon/human/species/dwarfskeleton/smith/after_creation()
+	..()
+	REMOVE_TRAIT(src, TRAIT_CRITICAL_WEAKNESS, TRAIT_GENERIC)
+	REMOVE_TRAIT(src, TRAIT_EASYDISMEMBER, TRAIT_GENERIC)

@@ -368,6 +368,8 @@
 
 /obj/projectile/magic/aoe/fireball
 	name = "bolt of fireball"
+	collision_element = PROJECTILE_ELEMENT_FIRE
+	collision_bursts = TRUE
 	icon_state = "fireball"
 	damage = 10
 	damage_type = BRUTE

@@ -7,7 +7,8 @@
 		mind.active = 1
 		mind.current = src
 
-	..()
+	if(!..())
+		return
 
 	if(client)
 		client.update_ooc_verb_visibility()

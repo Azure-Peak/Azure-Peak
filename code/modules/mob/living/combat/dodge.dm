@@ -106,50 +106,11 @@
 		return FALSE
 	if(check_turf.density)
 		return FALSE
+	if(check_turf.GetComponent(/datum/component/active_evade))
+		return FALSE
 	for(var/atom/movable/AM in check_turf.contents)
 		if(AM.density)
 			return FALSE
-	return TRUE
-
-/mob/living/proc/combat_sidestep(atom/target, list/offsets, prefer_flank = FALSE)
-	if(QDELETED(target) || !isturf(loc) || !isturf(target.loc))
-		return FALSE
-	if(!(mobility_flags & MOBILITY_STAND))
-		return FALSE
-	var/target_dir = get_dir(src, target)
-	if(!target_dir)
-		return FALSE
-	var/static/list/lateral_offsets = list(-90, -45, 45, 90)
-	if(!length(offsets))
-		offsets = lateral_offsets
-	var/list/candidates = list()
-	for(var/offset in offsets)
-		var/turf/candidate = get_step(src, turn(target_dir, offset))
-		if(check_dodge_turf(candidate))
-			candidates += candidate
-	if(!length(candidates))
-		return FALSE
-	if(prefer_flank && ismob(target))
-		var/mob/victim = target
-		var/list/frontal = list(victim.dir, turn(victim.dir, 45), turn(victim.dir, -45))
-		var/list/flanking = list()
-		for(var/turf/candidate as anything in candidates)
-			if(!(get_dir(victim, candidate) in frontal))
-				flanking += candidate
-		if(length(flanking))
-			candidates = flanking
-	var/turf/step_to = pick(candidates)
-	var/was_fixedeye = fixedeye
-	tempfixeye = TRUE
-	nodirchange = TRUE
-	fixedeye = TRUE
-	var/moved = Move(step_to, get_dir(src, step_to))
-	nodirchange = FALSE
-	tempfixeye = FALSE
-	fixedeye = was_fixedeye
-	face_atom(target)
-	if(moved)
-		ai_controller?.advance_movement_cooldown()
 	return TRUE
 
 /mob/proc/do_dodge(mob/user, turf/dodge_turf)
@@ -201,6 +162,13 @@
 		if(attacker_weapon.wbalance == WBALANCE_HEAVY && defender.STASPD > attacker.STASPD) //nme weapon is slow, so its easier to dodge if we're faster
 			prob2defend = prob2defend + ( attacker_weapon.wbalance * ((attacker.STASPD - defender.STASPD) * 10) )
 		prob2defend = prob2defend - (attacker_human.get_wskill(attacker_weapon) * 10)
+	else
+		var/datum/intent/natural_intent = attacker?.used_intent
+		var/natural_balance = istype(natural_intent) ? natural_intent.natural_wbalance() : WBALANCE_NORMAL
+		if(natural_balance == WBALANCE_SWIFT && attacker.STASPD > defender.STASPD && !HAS_TRAIT(attacker, TRAIT_FREEBLADE))
+			prob2defend = prob2defend - ( natural_balance * ((attacker.STASPD - defender.STASPD) * 10) )
+		if(natural_balance == WBALANCE_HEAVY && defender.STASPD > attacker.STASPD)
+			prob2defend = prob2defend + ( natural_balance * ((attacker.STASPD - defender.STASPD) * 10) )
 	if(defender_human)
 		if(!defender_human?.check_armor_skill() || defender_human?.legcuffed)
 			defender_human.Knockdown(1)
@@ -238,10 +206,6 @@
 		if(!(defender.mobility_flags & MOBILITY_STAND))
 			prob2defend *= 0.25
 			ignore_DE_bonus = TRUE
-
-		if(defender_human && HAS_TRAIT(defender_human, TRAIT_SENTINELOFWITS))
-			var/sentinel = defender_human.calculate_sentinel_bonus()
-			prob2defend += sentinel
 
 		if(attacker_human && HAS_TRAIT(attacker_human, TRAIT_ARMOUR_LIKED))
 			if(HAS_TRAIT(attacker_human, TRAIT_FENCERDEXTERITY))
@@ -283,6 +247,9 @@
 		if(dualwield_penalty)
 			prob2defend = max(prob2defend - 5, 0)
 
+		if(world.time < mob_timers[MT_STUMBLE])
+			prob2defend = round(prob2defend * 0.5)
+
 		if(src.client?.prefs.showrolls)
 			var/text = "Roll to dodge... [HAS_TRAIT(user, TRAIT_DECEIVING_MEEKNESS) ? "???" : prob2defend]%"
 
@@ -314,10 +281,14 @@
 			prob2defend -= attacker_human.get_wskill(attacker_weapon) * SIMPLEMOB_DODGE_PER_SKILL
 		if(beast)
 			prob2defend -= beast.current_dodge_fatigue()
+		if(defender.has_status_effect(/datum/status_effect/swingdelay/penalty))
+			prob2defend -= 50
 		prob2defend = clamp(prob2defend, 5, SIMPLEMOB_DODGE_CAP)
 		if(client?.prefs.showrolls)
 			to_chat(src, span_info("Roll to dodge... [prob2defend]%"))
 		if(!prob(prob2defend))
+			return FALSE
+		if(!defender.stamina_add(5))
 			return FALSE
 		beast?.spend_dodge_reserve()
 	dodgecd = TRUE
@@ -341,7 +312,7 @@
 		if(dist > 0)
 			probclip += dist * 10
 		if(defender.STALUC != attacker.STALUC)
-			var/lucmod = defender.STALUC - attacker.STALUC
+			var/lucmod = attacker.STALUC - defender.STALUC //if attacker is luckier, add to the chance to clip. if defender is luckier, remove from the chance to clip
 			probclip += lucmod * 10
 		if(prob(probclip) && defender_clip_weapon && attacker_clip_weapon)
 			var/intdam = defender_clip_weapon.max_blade_int ? INTEG_PARRY_DECAY : INTEG_PARRY_DECAY_NOSHARP

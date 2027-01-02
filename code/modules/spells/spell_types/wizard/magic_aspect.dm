@@ -109,7 +109,7 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 	/datum/action/cooldown/spell/miracle/bloodmiracle,
 ))
 
-/datum/magic_aspect/proc/grant_npc_spells(mob/living/target, choice_spell)
+/datum/magic_aspect/proc/grant_npc_spells(mob/living/target, choice_spell, variant_name)
 	if(!isliving(target))
 		return
 	if(!choice_spell)
@@ -126,6 +126,13 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 	paths |= fixed_spells
 	if(choice_spell)
 		paths |= choice_spell
+	var/list/swaps = variant_name ? variants[variant_name] : null
+	for(var/base_path in swaps)
+		var/upgrade = swaps[base_path]
+		if(base_path == VARIANT_ADDITIVE)
+			paths |= upgrade
+		else if(base_path in paths)
+			paths[paths.Find(base_path)] = upgrade
 	for(var/spell_path in paths)
 		if((spell_path in GLOB.utility_spells) || (spell_path in GLOB.npc_skipped_spells))
 			continue
@@ -179,13 +186,13 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 	for(var/spell_path in choice_spells)
 		if(LAZYLEN(skip_spells) && (spell_path in skip_spells))
 			continue
-		var/datum/existing = target.get_spell(spell_path)
+		var/datum/existing = target.get_spell(spell_path, specific = TRUE)
 		if(existing)
 			target.RemoveSpell(existing)
 	for(var/spell_path in fixed_spells)
 		if(LAZYLEN(skip_spells) && (spell_path in skip_spells))
 			continue
-		var/datum/existing = target.get_spell(spell_path)
+		var/datum/existing = target.get_spell(spell_path, specific = TRUE)
 		if(existing)
 			target.RemoveSpell(existing)
 	for(var/variant_name in variants)
@@ -194,13 +201,13 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 			var/upgrade_path = swaps[base_path]
 			if(LAZYLEN(skip_spells) && (upgrade_path in skip_spells))
 				continue
-			var/datum/existing = target.get_spell(upgrade_path)
+			var/datum/existing = target.get_spell(upgrade_path, specific = TRUE)
 			if(existing)
 				target.RemoveSpell(existing)
 	for(var/spell_path in pointbuy_spells)
 		if(LAZYLEN(skip_spells) && (spell_path in skip_spells))
 			continue
-		var/datum/existing = target.get_spell(spell_path)
+		var/datum/existing = target.get_spell(spell_path, specific = TRUE)
 		if(existing)
 			target.RemoveSpell(existing)
 
@@ -255,6 +262,15 @@ GLOBAL_LIST_INIT(npc_skipped_spells, list(
 
 /datum/magic_aspect/pseudo/mistwalker
 	name = "Mistwalker"
+
+/datum/magic_aspect/pseudo/hornwulf
+	name = "Hornwulf"
+
+/datum/magic_aspect/pseudo/lamplighter
+	name = "Lamplighter"
+
+/datum/magic_aspect/pseudo/psydonite
+	name = "Psydonite"
 
 GLOBAL_LIST_INIT(magic_aspects_major, init_magic_aspects(ASPECT_MAJOR))
 GLOBAL_LIST_INIT(magic_aspects_minor, init_magic_aspects(ASPECT_MINOR))

@@ -56,14 +56,14 @@
 	baseturfs = /turf/open/floor/rogue/ruinedwood
 	neighborlay = "dirtedge"
 	climbdiff = 3
-
-	burn_power = 20
-	spread_chance = 4
+	burn_power = 40
+	spread_chance = 1
 
 /turf/closed/wall/mineral/rogue/wood/window
 	name = "wooden window"
 	desc = "A window with a rough-hewn wood frame."
 	opacity = FALSE
+	npc_breakable = TRUE
 	max_integrity = 600
 
 /turf/closed/wall/mineral/rogue/wood/window/CanPass(atom/movable/mover, turf/target)
@@ -91,8 +91,8 @@
 	baseturfs = /turf/open/floor/rogue/ruinedwood
 	neighborlay = "dirtedge"
 	climbdiff = 3
-	burn_power = 20
-	spread_chance = 4
+	burn_power = 40
+	spread_chance = 1
 
 /turf/closed/wall/mineral/rogue/wooddark/horizontal
 	icon_state = "horizwooddark"
@@ -129,8 +129,8 @@
 	baseturfs = /turf/open/floor/rogue/ruinedwood
 	neighborlay = "dirtedge"
 	climbdiff = 3
-	burn_power = 20
-	spread_chance = 4
+	burn_power = 40
+	spread_chance = 1
 
 /turf/closed/wall/mineral/rogue/woodbark/Initialize(mapload)
 	dir = pick(NORTH, SOUTH, EAST, WEST)
@@ -141,6 +141,7 @@
 	desc = "a natural window of dark wood, punched through the stump of a branch."
 	icon_state = "woodbarkwindow"
 	opacity = FALSE
+	npc_breakable = TRUE
 	max_integrity = 850
 
 /turf/closed/wall/mineral/rogue/woodbark/window/CanPass(atom/movable/mover, turf/target)
@@ -152,6 +153,7 @@
 	name = "dark wood window"
 	icon_state = "subwindow"
 	opacity = FALSE
+	npc_breakable = TRUE
 	max_integrity = 800
 
 /turf/closed/wall/mineral/rogue/wooddark/window/CanPass(atom/movable/mover, turf/target)
@@ -172,8 +174,8 @@
 	baseturfs = /turf/open/floor/rogue/ruinedwood
 	neighborlay = "dirtedge"
 	climbdiff = 3
-	burn_power = 20
-	spread_chance = 4
+	burn_power = 40
+	spread_chance = 1
 
 /turf/closed/wall/mineral/rogue/roofwall/center
 	icon_state = "roofTurf_I"
@@ -229,8 +231,8 @@
 	baseturfs = /turf/open/floor/rogue/ruinedwood
 	neighborlay = "dirtedge"
 	climbdiff = 3
-	burn_power = 20
-	spread_chance = 4
+	burn_power = 40
+	spread_chance = 1
 
 /turf/closed/wall/mineral/rogue/decowood/Initialize(mapload)
 	. = ..()
@@ -280,6 +282,7 @@
 	name = "stone window"
 	desc = "A window with a solid and sturdy stone frame."
 	opacity = FALSE
+	npc_breakable = TRUE
 	max_integrity = 800
 
 /turf/closed/wall/mineral/rogue/stone/window/CanPass(atom/movable/mover, turf/target)
@@ -296,6 +299,7 @@
 /turf/closed/wall/mineral/rogue/stone/window/unbreakable
 	name = "heavy stone window"
 	desc = "Seems nigh-indestructible"
+	npc_breakable = FALSE
 	max_integrity = 10000000
 	damage_deflection = 99999999
 
@@ -322,6 +326,7 @@
 
 /turf/closed/wall/mineral/rogue/stone/window/moss/unbreakable
 	desc = "Seems nigh-indestructible"
+	npc_breakable = FALSE
 	max_integrity = 10000000
 	damage_deflection = 99999999
 
@@ -442,6 +447,7 @@
 	name = "brick window"
 	desc = "A window with a solid and sturdy stone frame."
 	opacity = FALSE
+	npc_breakable = TRUE
 	max_integrity = 1400
 
 /////////////////
@@ -567,9 +573,8 @@
 	baseturfs = /turf/open/floor/rogue/twig
 	neighborlay = "dirtedge"
 	climbdiff = 1
-
 	burn_power = 20
-	spread_chance = 9
+	spread_chance = 6
 
 /turf/closed/wall/shroud //vines
 	name = "thick treetop"

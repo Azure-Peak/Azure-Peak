@@ -28,6 +28,35 @@
 /datum/ai_planning_subtree/flee_target/from_flee_key/retaliation
 	bb_key = BB_BASIC_MOB_FLEE_TARGET
 
+/datum/ai_planning_subtree/flee_target/from_flee_key/retaliation/cornered
+
+/datum/ai_planning_subtree/flee_target/from_flee_key/retaliation/cornered/SelectBehaviors(datum/ai_controller/controller, seconds_per_tick)
+	var/atom/target = controller.blackboard[target_key]
+	if(QDELETED(target))
+		return
+	if(get_dist(controller.pawn, target) <= LIVESTOCK_CORNERED_RANGE && is_cornered(controller, target))
+		controller.set_blackboard_key(BB_LIVESTOCK_CORNERED_UNTIL, world.time + LIVESTOCK_CORNERED_FIGHT_TIME)
+	if(world.time < controller.blackboard[BB_LIVESTOCK_CORNERED_UNTIL])
+		controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, target)
+		controller.queue_behavior(/datum/ai_behavior/basic_melee_attack, BB_BASIC_MOB_CURRENT_TARGET, BB_TARGETTING_DATUM, BB_BASIC_MOB_CURRENT_TARGET_HIDING_LOCATION)
+		return SUBTREE_RETURN_FINISH_PLANNING
+	return ..()
+
+/datum/ai_planning_subtree/flee_target/from_flee_key/retaliation/cornered/proc/is_cornered(datum/ai_controller/controller, atom/target)
+	var/atom/movable/pawn = controller.pawn
+	var/turf/here = get_turf(pawn)
+	var/distance = get_dist(here, target)
+	for(var/direction in GLOB.alldirs)
+		var/turf/escape = get_step(here, direction)
+		if(!escape || get_dist(escape, target) <= distance)
+			continue
+		if(escape.is_blocked_turf(source_atom = pawn))
+			continue
+		if(controller.leash_blocks(escape))
+			continue
+		return FALSE
+	return TRUE
+
 
 /// Try to escape from your current target, without performing any other actions.
 /// Reads from some fleeing-specific targetting keys rather than the current mob target.

@@ -11,7 +11,7 @@
 	pixel_x = -16
 	ambushable = FALSE
 	blood_toll_bucket = STATS_KILLED_GREATER_BEASTS
-	base_intents = list(/datum/intent/simple/bite/bear)
+	base_intents = list(/datum/intent/simple/bite/bear, /datum/intent/simple/bite/crunch/committed, /datum/intent/simple/maul/sweep)
 	botched_butcher_results = list(/obj/item/reagent_containers/food/snacks/rogue/meat/bear = 1,
 									/obj/item/natural/hide = 1,
 									/obj/item/natural/fur/direbear = 1,
@@ -40,9 +40,7 @@
 	melee_damage_lower = 50		// Ey, bo-bo!
 	melee_damage_upper = 60		// We're gonna take his pick-in-ick basket!
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES // silly furniture won't stop our boy
-	milkies = FALSE
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	health = BEAR_HEALTH	//volf is 120, saigabuck is 400
 	maxHealth = BEAR_HEALTH
 	food_type = list(/obj/item/reagent_containers/food/snacks,
@@ -84,6 +82,7 @@
 
 /datum/intent/simple/bite/bear
 	clickcd = RAT_ATTACK_SPEED	//Slightly slower than wolfs by .1
+	wbalance = WBALANCE_HEAVY
 
 /mob/living/simple_animal/hostile/retaliate/rogue/direbear/Initialize(mapload)
 	. = ..()

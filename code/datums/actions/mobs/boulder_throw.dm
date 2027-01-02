@@ -1,6 +1,6 @@
 /datum/action/cooldown/spell/telegraphed_strike/mob_ability/ground/hurled_rock/boulder_throw
 	name = "Boulder Throw"
-	desc = "Rips a boulder out of the earth and hurls it."
+	desc = "Rips a boulder out of the earth and hurls it. When it lands, it will spreads fragment all over the place."
 	button_icon_state = "boulder_throw"
 	cooldown_time = 25 SECONDS
 	lockout_time = 25 SECONDS
@@ -17,10 +17,11 @@
 	damage = 75
 	damage_structures = TRUE
 	structure_damage = 75
-	knockdown_on_hit = 1 SECONDS
-	strike_sound = null
+	strike_sound = list('sound/combat/wooshes/blunt/wooshhuge (1).ogg','sound/combat/wooshes/blunt/wooshhuge (2).ogg','sound/combat/wooshes/blunt/wooshhuge (3).ogg')
 	hit_sound = list('sound/combat/hits/smashlimb (1).ogg','sound/combat/hits/smashlimb (2).ogg','sound/combat/hits/smashlimb (3).ogg')
 	impact_sound = list('sound/misc/explode/explosionfar (1).ogg')
+	fragment_count = 24
+	fragment_range = 5
 	rock_type = /obj/effect/temp_visual/thrown_boulder
 
 	var/list/ring_damage_mult = list(1, 0.6, 0.2)
@@ -115,7 +116,7 @@
 /obj/effect/temp_visual/thrown_boulder
 	name = "massive boulder"
 	desc = "A terrifyingly huge slab of rock rocketing through the air."
-	icon = 'icons/roguetown/weapons/ranged/arrow_proj.dmi'
+	icon = 'icons/roguetown/weapons/ranged/arrows32.dmi'
 	icon_state = "boulder"
 	layer = FLY_LAYER
 	plane = GAME_PLANE_UPPER

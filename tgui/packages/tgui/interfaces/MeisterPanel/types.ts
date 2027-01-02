@@ -95,7 +95,6 @@ export type MercContractEntry = {
 export type MercData = {
   is_merc: BooleanLike;
   hired: BooleanLike;
-  cooldown_text: string | null;
   contracts: MercContractEntry[];
 };
 

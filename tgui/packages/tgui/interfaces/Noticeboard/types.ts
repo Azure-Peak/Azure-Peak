@@ -39,6 +39,20 @@ export type ScoutRegion = {
   blockades: ScoutBlockade[];
 };
 
+export type Encampment = {
+  name: string;
+  region: string;
+  location: string;
+  rumor: string;
+  report: '' | 'empty' | 'occupied' | 'cleared' | 'unstable';
+  holder: string;
+  threat: string;
+  reported: string;
+  major: boolean;
+  size: string;
+  bands: number;
+};
+
 export type TradeOrderRequirement = {
   label: string;
   quantity: number;
@@ -141,10 +155,17 @@ export type MercenaryRoster = {
   dnd_count: number;
 };
 
+export type ArtifactClass = {
+  name: string;
+  text: string;
+};
+
 export type NoticeboardData = {
   realm_name: string;
   postings: Posting[];
   scout_regions: ScoutRegion[];
+  encampments: Encampment[];
+  ruptures: Encampment[];
   trade_orders: TradeOrder[];
   harbor_demands: HarborDemand[];
   charters: Charter[];
@@ -152,6 +173,7 @@ export type NoticeboardData = {
   mercenary_roster: MercenaryRoster;
   market_data: MarketData;
   market_refresh_cooldown: number;
+  artifact_classes: ArtifactClass[];
   can_post_listing: boolean;
   can_authority_remove: boolean;
   user_real_name: string;

@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/fae/dryad
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/dryad
 	icon = 'icons/mob/summonable/32x64.dmi'
 	name = "dryad"
@@ -15,7 +16,7 @@
 	speak_chance = 1
 	see_in_dark = 6
 	move_base_delay = MOVEMENT_DELAY_CRAWLING
-	base_intents = list(/datum/intent/simple/elementalt2_unarmed)
+	base_intents = list(/datum/intent/simple/elementalt2_unarmed/dryad, /datum/intent/simple/body_slam/wood)
 	butcher_results = list()
 	death_loot = list(/obj/item/magic/fae/heartwoodcore = 1)
 	faction = list(FACTION_FAE)
@@ -29,7 +30,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 18
 	STASTR = 14
 	STASPD = 4

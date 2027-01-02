@@ -93,7 +93,7 @@
 /obj/item/storage/belt/rogue/leather/battleskirt/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -147,7 +147,7 @@
 /obj/item/storage/belt/rogue/leather/battleskirt/loincloth/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -217,6 +217,9 @@
 	desc = "A pliable sash made of wool meant to wrap tightly around the waist, especially popular with travellers who wear loose shirts."
 	icon_state = "clothsash"
 	item_state = "clothsash"
+
+/obj/item/storage/backpack/rogue
+	abstract_type = /obj/item/storage/backpack/rogue
 
 /obj/item/storage/backpack/rogue/satchel
 	name = "satchel"
@@ -545,7 +548,8 @@
 
 /obj/item/storage/hip/headhook
 	name = "head hook"
-	desc = "an iron hook for storing 6 heads"
+	desc = "A horrible contraption permitting the wearer to wear as many as \
+	six heads from their belt. How else will you prove the deed?"
 	icon = 'icons/roguetown/clothing/belts.dmi'
 	//mob_overlay_icon = 'icons/roguetown/clothing/onmob/belts.dmi' //N/A uncomment when a mob_overlay icon is made and added
 	icon_state = "ironheadhook"
@@ -562,7 +566,8 @@
 
 /obj/item/storage/hip/headhook/bronze
 	name = "bronze head hook"
-	desc = "a bronze hook for storing 12 heads"
+	desc = "A remarkable device which can hold as many as twelve heads upon it at once! \
+	A prize commodity of bounty-hunters who work at industrial scales."
 	icon = 'icons/roguetown/clothing/belts.dmi'
 	//mob_overlay_icon = 'icons/roguetown/clothing/onmob/belts.dmi'
 	icon_state = "bronzeheadhook"
@@ -591,7 +596,8 @@
 
 /obj/item/clothing/climbing_gear/get_mechanics_examine(mob/living/carbon/human/user)
 	. = ..()
-	. += span_info("Adds the ability to jump/leap towards a wall and climb it.")
+	. += span_info("Adds the ability to jump/leap NEAR a wall and attach to it.")
+	. += span_info("Requires you to land on an openspace adjacent to the wall you are trying to attach to. Slamming into the wall will cause you to fall.")
 	. += span_info("Gives you the leaper trait.")
 
 /obj/item/clothing/climbing_gear/equipped(mob/living/carbon/human/user, slot)

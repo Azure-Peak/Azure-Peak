@@ -398,6 +398,10 @@ SUBSYSTEM_DEF(gamemode)
 		else if(living_players && isliving(player))
 			if(!ishuman(player))
 				continue
+			if(HAS_TRAIT(player, TRAIT_POSSESSED)) // no rolling dreamwalker/etc while possessed
+				continue
+			if(HAS_TRAIT(player, TRAIT_CONTRACT_SPAWNED))
+				continue
 			candidate_candidates += player
 
 	for(var/mob/candidate as anything in candidate_candidates)

@@ -163,12 +163,12 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 		qdel(fish)
 
 /// Generates a randomized fish instance from a path for filtering/checking
-/datum/fish_source/proc/generate_fish_instance(fish_path)
+/datum/fish_source/proc/generate_fish_instance(fish_path, mob/fisherman)
 	if(!ispath(fish_path, /obj/item/reagent_containers/food/snacks/fish))
 		return null
 
 	var/obj/item/reagent_containers/food/snacks/fish/fish = new fish_path()
-	fish.randomize_size_and_weight()
+	fish.randomize_size_and_weight(deviation = fishing_size_deviation(fisherman))
 
 	// Store in pool for cleanup and tracking
 	if(!generated_fish_pool)
@@ -255,7 +255,7 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 		return
 	else
 		// Generate a temporary instance for difficulty calculation
-		caught_fish = generate_fish_instance(result)
+		caught_fish = generate_fish_instance(result, fisherman)
 		if(!caught_fish)
 			return
 		temporary_fish = TRUE
@@ -373,7 +373,7 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 		addtimer(CALLBACK(src, PROC_REF(simple_dispense_reward), reward_path, get_turf(fisherman), fishing_spot), FISHING_HOSTILE_WARNING_DELAY)
 		return
 	var/count_key = get_fish_path(reward_path)
-	var/atom/movable/reward = simple_dispense_reward(reward_path, get_turf(fisherman), fishing_spot)
+	var/atom/movable/reward = simple_dispense_reward(reward_path, get_turf(fisherman), fishing_spot, fisherman)
 	if(!reward) //balloon alert instead
 		fisherman.balloon_alert(fisherman, pick(duds))
 		return
@@ -391,14 +391,14 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 	return reward
 
 ///Simplified version of dispense_reward that doesn't need a fisherman.
-/datum/fish_source/proc/simple_dispense_reward(reward_path, atom/spawn_location, atom/fishing_spot)
+/datum/fish_source/proc/simple_dispense_reward(reward_path, atom/spawn_location, atom/fishing_spot, mob/fisherman)
 	if(isnull(reward_path))
 		return null
 
 	if(!spend_reward_count(reward_path))
 		return null
 
-	var/atom/movable/reward = spawn_reward(reward_path, spawn_location, fishing_spot)
+	var/atom/movable/reward = spawn_reward(reward_path, spawn_location, fishing_spot, fisherman)
 	SEND_SIGNAL(src, COMSIG_FISH_SOURCE_REWARD_DISPENSED, reward)
 	return reward
 
@@ -428,7 +428,7 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 	addtimer(CALLBACK(src, PROC_REF(regen_count), reward_path), regen_time)
 
 /// Spawns a reward from a fish instance or path right where the fisherman is. Part of the dispense_reward() logic.
-/datum/fish_source/proc/spawn_reward(reward_path, atom/spawn_location, atom/fishing_spot)
+/datum/fish_source/proc/spawn_reward(reward_path, atom/spawn_location, atom/fishing_spot, mob/fisherman)
 	if(reward_path == FISHING_DUD)
 		return
 
@@ -450,7 +450,7 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 	var/atom/movable/reward = new reward_path(spawn_location)
 	if(isfish(reward))
 		var/obj/item/reagent_containers/food/snacks/fish/caught_fish = reward
-		caught_fish.randomize_size_and_weight()
+		caught_fish.randomize_size_and_weight(deviation = fishing_size_deviation(fisherman))
 	return reward
 
 /// Returns the fish table, with the unavailable items from fish_counts removed.
@@ -498,7 +498,7 @@ GLOBAL_LIST_INIT(specific_fish_icons, generate_specific_fish_icons())
 		if(exclude_prized && ispath(result, /obj/item/reagent_containers/food/snacks/fish) && is_limited(result))
 			continue
 		var/weight = base_table[result]
-		var/obj/item/reagent_containers/food/snacks/fish/fish = generate_fish_instance(result)
+		var/obj/item/reagent_containers/food/snacks/fish/fish = generate_fish_instance(result, fisherman)
 
 		// Apply hook bonuses first
 		weight *= rod.hook.get_hook_bonus_multiplicative(fish || result)

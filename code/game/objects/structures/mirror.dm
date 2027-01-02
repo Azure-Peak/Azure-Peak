@@ -69,7 +69,7 @@
 
 			head.remove_bodypart_feature(current_hair)
 			head.add_bodypart_feature(new_hair)
-			H.update_hair()
+			H.rebuild_obscured_flags()
 
 			playsound(source, 'sound/items/flint.ogg', 50, TRUE)
 			user.visible_message(
@@ -121,7 +121,7 @@
 
 			head.remove_bodypart_feature(current_facial)
 			head.add_bodypart_feature(new_facial)
-			H.update_hair()
+			H.rebuild_obscured_flags()
 
 			playsound(source, 'sound/items/flint.ogg', 50, TRUE)
 			user.visible_message(
@@ -324,9 +324,7 @@
 					else
 						to_chat(H, span_notice("Invalid color. Your color is not bright enough."))
 
-			H.update_body()
-			H.update_hair()
-			H.update_body_parts()
+			should_update = TRUE
 
 		if("hair")
 			var/hairchoice = alert(H, "Hairstyle or hair color?", "Change Hair", "Style", "Color")
@@ -347,7 +345,7 @@
 					if(new_face_color)
 						H.facial_hair_color = sanitize_hexcolor(new_face_color)
 						H.dna.update_ui_block(DNA_FACIAL_HAIR_COLOR_BLOCK)
-				H.update_hair()
+				should_update = TRUE
 
 		if("eyes")
 			var/new_eye_color = color_pick_sanitized(user, "Choose your eye color", "Eye Color", H.eye_color)
@@ -361,7 +359,6 @@
 				H.eye_color = new_eye_color
 				H.dna.features["eye_color"] = new_eye_color
 				H.dna.update_ui_block(DNA_EYE_COLOR_BLOCK)
-				H.update_body_parts()
 				should_update = TRUE
 
 		if("accessory")

@@ -29,13 +29,13 @@
 	food_type = list()
 	movement_type = FLYING
 	footstep_type = FOOTSTEP_MOB_BAREFOOT
-	pooptype = null
 	STACON = 13
 	STASTR = 12
 	STASPD = 8
 	simple_detect_bonus = 20
 	deaggroprob = 0
 	candodge = TRUE
+	d_intent = INTENT_DODGE
 	food = 0
 	attack_sound = null
 	dodgetime = 40

@@ -229,31 +229,9 @@
 	return data
 
 /obj/item/roguemachine/navigator/smuggler/build_navigator_market_data()
-	var/list/data = list(
-		"categories" = list(),
-		"pop_snapshot" = 0,
-		"category_count" = 0,
-	)
 	if(!SSmerchant_trade)
-		return data
-	data["pop_snapshot"] = SSmerchant_trade.pool_pop_snapshot
-	var/list/rows = list()
-	for(var/cat in SSmerchant_trade.bm_pool_capacity)
-		var/cap = SSmerchant_trade.bm_pool_capacity[cat] || 0
-		var/consumed = SSmerchant_trade.bm_pool_consumed[cat] || 0
-		var/fill_ratio = cap > 0 ? min(1, consumed / cap) : 0
-		var/refused = SSmerchant_trade.get_bm_saturation_factor(cat) <= 0
-		rows += list(list(
-			"category" = cat,
-			"capacity" = cap,
-			"consumed" = consumed,
-			"fill_ratio" = fill_ratio,
-			"refused" = refused,
-			"demand_mult" = 1.0,
-			"pending_ship_demand" = 0,
-		))
-	data["categories"] = rows
-	data["category_count"] = length(rows)
+		return list("categories" = list(), "pop_snapshot" = 0, "category_count" = 0)
+	var/list/data = SSmerchant_trade.build_bm_market_data()
 	data["realm_demand_matrix"] = SSmerchant_trade.build_realm_demand_matrix()
 	data["all_buckets"] = all_navigator_buckets()
 	return data
@@ -343,7 +321,7 @@
 			if(!E)
 				continue
 			for(var/obj/I in T)
-				if(I.anchored || !isturf(I.loc) || istype(I, /obj/item/roguecoin)|| istype(I, /obj/structure/handcart))
+				if(I.anchored || !isturf(I.loc) || HAS_TRAIT(I, TRAIT_RELIC) || istype(I, /obj/item/roguecoin)|| istype(I, /obj/structure/handcart))
 					continue
 				if(isitem(I))
 					var/obj/item/IT = I
@@ -356,6 +334,12 @@
 					if(IT.GetComponent(/datum/component/unsellable))
 						continue
 					if(IT.item_quality == ITEM_QUALITY_GIFT)
+						continue
+					var/obj/item/reagent_containers/drug = IT
+					if(istype(drug) && drug.illegal_drug && !is_bm_export)
+						if(!refused_announced)
+							refused_announced = TRUE
+							I.visible_message(span_warning("The balloon refuses [I]. It is illegal."))
 						continue
 				var/base_price = I.get_real_price()
 				var/category = get_derived_category(I.type) || ITEM_CAT_MISCELLANEOUS
@@ -400,6 +384,33 @@
 					if(!refused_announced)
 						refused_announced = TRUE
 						I.visible_message(span_warning("The balloon refuses [I]. That warehouse is full."))
+			for(var/mob/living/simple_animal/animal in T)
+				var/datum/component/domestic_animal/domestic = animal.GetComponent(/datum/component/domestic_animal)
+				if(!domestic || !domestic.profile.export_price || animal.ckey || animal.stat == DEAD)
+					continue
+				if(animal.ssaddle || animal.bbarding || animal.ccaparison || animal.has_buckled_mobs())
+					continue
+				var/blocker = domestic.sale_blocker()
+				if(blocker)
+					if(!refused_announced)
+						refused_announced = TRUE
+						animal.visible_message(span_warning("The balloon refuses [animal]. It [blocker]."))
+					continue
+				if(get_market_saturation(NAVIGATOR_BUCKET_MOUNTS) <= 0)
+					if(!refused_announced)
+						refused_announced = TRUE
+						animal.visible_message(span_warning("The balloon refuses [animal]. That warehouse is full."))
+					continue
+				var/base_price = domestic.profile.export_price * domestic.count
+				var/prize = round(base_price * (1 - fixed_tax))
+				if(prize < 1)
+					continue
+				play_sound = TRUE
+				budgie += prize
+				credit_pool(NAVIGATOR_BUCKET_MOUNTS, base_price)
+				record_material_flow(MATERIAL_FLOW_OUT, is_bm_export ? MATERIAL_SOURCE_BLACK_MARKET : MATERIAL_SOURCE_FOREIGN_EXPORT, animal.type, domestic.count, prize)
+				animal.visible_message(span_warning("[animal] is sucked into the air!"))
+				qdel(animal)
 			budgie = round(budgie)
 			record_round_statistic(is_bm_export ? STATS_TRADE_VALUE_EXPORTED_BM : STATS_TRADE_VALUE_EXPORTED, budgie)
 			if(budgie > 0)

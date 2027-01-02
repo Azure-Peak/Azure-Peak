@@ -10,6 +10,8 @@
 	if(SHOULD_RESIST(living_pawn))
 		controller.queue_behavior(/datum/ai_behavior/resist)
 		if(isliving(living_pawn.pulledby))
+			controller.set_blackboard_key(BB_RESISTING_GRAB, TRUE)
+			SEND_SIGNAL(living_pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_GRABBED, living_pawn.pulledby)
 			controller.set_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET, living_pawn.pulledby)
 			controller.set_blackboard_key(BB_HIGHEST_THREAT_MOB, living_pawn.pulledby)
 		return // Resist + fight, don't block combat.
@@ -29,3 +31,6 @@
 		living_pawn.ai_controller.set_blackboard_key(BB_RESISTING, TRUE)
 	else
 		living_pawn.ai_controller.set_blackboard_key(BB_RESISTING, FALSE)
+		if(controller.blackboard[BB_RESISTING_GRAB])
+			controller.clear_blackboard_key(BB_RESISTING_GRAB)
+			SEND_SIGNAL(living_pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_BROKE_FREE)

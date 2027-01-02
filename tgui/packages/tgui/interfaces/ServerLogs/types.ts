@@ -41,6 +41,7 @@ export type Row = {
 
 export type Data = {
   days: string[];
+  chronicles?: string[];
   day: string | null;
   rounds: string[];
   round: string | null;

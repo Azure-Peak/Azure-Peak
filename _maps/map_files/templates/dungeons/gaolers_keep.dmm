@@ -1,0 +1,4005 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/gaolers_keep)
+"ab" = (
+/turf/closed/wall/mineral/rogue/stonebrick,
+/area/rogue/under/cave/gaolers_keep)
+"ac" = (
+/turf/closed/mineral/random/rogue/med,
+/area/rogue/under/cave/gaolers_keep)
+"ad" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/storage/keyring,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ae" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/obj/structure/fluff/nest,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"af" = (
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"ag" = (
+/obj/item/natural/rock,
+/obj/effect/decal/cobble/mossy{
+	dir = 6
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"ah" = (
+/obj/structure/lever/dungeon/lock,
+/obj/effect/decal/cobble/mossy{
+	dir = 4
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"ai" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 5
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"aj" = (
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ak" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"al" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"am" = (
+/obj/item/natural/bone,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"an" = (
+/obj/structure/fluff/statue/knight/interior,
+/obj/effect/landmark/dungeon_guard/ranged,
+/obj/effect/decal/cobble/mossy{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"ao" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"ap" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
+/obj/structure/closet/crate/chest/neu,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
+/obj/item/reagent_containers/glass/bottle/rogue/strongpoison,
+/obj/effect/decal/cobble/mossy{
+	dir = 5
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"aq" = (
+/obj/structure/fluff/statue/knight/interior,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"ar" = (
+/obj/machinery/light/rogue/torchholder{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"as" = (
+/obj/structure/table/wood,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/tools,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"at" = (
+/obj/structure/closet/crate/chest/crate,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/item/flint,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"au" = (
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/gaolers_keep)
+"av" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/gaolers_keep)
+"aw" = (
+/obj/structure/fluff/walldeco/stone{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"ax" = (
+/obj/structure/chair/wood{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"ay" = (
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"az" = (
+/obj/structure/fluff/walldeco/stone{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"aA" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aB" = (
+/obj/item/needle/thorn,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"aC" = (
+/obj/structure/table/wood,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aD" = (
+/turf/open/floor/rogue/blocks{
+	dir = 1
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aE" = (
+/obj/structure/fluff/statue/knightalt,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aF" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = -32
+	},
+/obj/effect/decal/cobble/mossy{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"aG" = (
+/obj/structure/table/wood{
+	icon_state = "map1"
+	},
+/obj/item/reagent_containers/glass/cup/wooden{
+	pixel_x = 1;
+	pixel_y = 6
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/gaolers_keep)
+"aH" = (
+/obj/structure/table/wood{
+	icon_state = "map4"
+	},
+/obj/item/cooking/platter,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/gaolers_keep)
+"aI" = (
+/obj/item/chair/rogue/fancy,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"aJ" = (
+/obj/structure/mineral_door/wood/violet,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aK" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aL" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aM" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aN" = (
+/obj/effect/decal/cleanable/dirt/cobweb/cobweb2,
+/obj/effect/decal/cobble/mossy{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aO" = (
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/gaolers_keep)
+"aP" = (
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/small,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/gaolers_keep)
+"aQ" = (
+/obj/machinery/light/rogue/torchholder{
+	pixel_y = -32
+	},
+/obj/effect/decal/cobble/mossy{
+	dir = 5
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"aR" = (
+/obj/structure/table/wood{
+	icon_state = "map2"
+	},
+/obj/item/reagent_containers/glass/cup/golden/poison{
+	pixel_x = 12;
+	pixel_y = 16
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/gaolers_keep)
+"aS" = (
+/obj/structure/table/wood{
+	icon_state = "map5"
+	},
+/obj/structure/globe{
+	pixel_x = -10;
+	pixel_y = 0
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/gaolers_keep)
+"aT" = (
+/obj/structure/chair/wood,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"aU" = (
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"aV" = (
+/obj/structure/mineral_door/wood/violet,
+/obj/effect/decal/cobble/mossy{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aW" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/obj/structure/fluff/walldeco/customflag{
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aX" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aY" = (
+/obj/effect/decal/cleanable/dirt/cobweb,
+/obj/structure/fluff/walldeco/customflag{
+	pixel_x = -32
+	},
+/obj/item/roguebin,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"aZ" = (
+/obj/structure/chair/wood{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"ba" = (
+/obj/structure/table/wood{
+	icon_state = "map3"
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/gaolers_keep)
+"bb" = (
+/obj/structure/table/wood{
+	icon_state = "map6"
+	},
+/obj/item/storage/belt/rogue/pouch/coins/poor,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/gaolers_keep)
+"bc" = (
+/obj/structure/fluff/statue/small{
+	pixel_x = 0;
+	pixel_y = 14
+	},
+/obj/structure/table/wood,
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = 32
+	},
+/obj/item/natural/cloth{
+	pixel_x = -12;
+	pixel_y = 5
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bd" = (
+/obj/structure/closet/crate/coffin,
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/decal/remains/human,
+/obj/item/bouquet/rosa,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"be" = (
+/obj/effect/decal/cobbleedge{
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bf" = (
+/obj/structure/rogue/trophy/deer,
+/obj/effect/decal/cobbleedge{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bg" = (
+/obj/structure/roguerock,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/gaolers_keep)
+"bh" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/gaolers_keep)
+"bi" = (
+/obj/structure/mineral_door/wood/violet,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bj" = (
+/obj/effect/decal/cobbleedge,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bk" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bl" = (
+/obj/structure/closet/crate/coffin,
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/decal/remains/human,
+/obj/item/quiver/arrows,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"bm" = (
+/obj/effect/decal/cobble/mossy,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bn" = (
+/obj/structure/mineral_door/wood/violet,
+/obj/effect/decal/cobble/mossy{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bo" = (
+/obj/effect/decal/cobbleedge{
+	dir = 2
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bp" = (
+/obj/structure/closet/crate/chest/crate,
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/gaolers_keep)
+"bq" = (
+/obj/machinery/light/rogue/firebowl/stump,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"br" = (
+/obj/structure/fluff/statue/knight/interior/r,
+/obj/effect/landmark/dungeon_guard/elite,
+/obj/effect/decal/cobble/mossy{
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bs" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bt" = (
+/obj/structure/fluff/statue/knight/interior/r,
+/obj/effect/landmark/dungeon_guard,
+/obj/effect/decal/cobble/mossy{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bu" = (
+/obj/structure/closet/crate/chest/crate,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"bv" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bw" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/obj/effect/decal/cobbleedge{
+	dir = 2
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bx" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/gaolers_keep)
+"by" = (
+/obj/structure/bookcase/random,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/gaolers_keep)
+"bz" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = 32
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bA" = (
+/obj/item/roguestatue/iron{
+	pixel_x = 4;
+	pixel_y = 7
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"bB" = (
+/obj/structure/closet/crate/coffin,
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"bC" = (
+/obj/structure/fluff/statue,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bD" = (
+/obj/structure/fluff/statue/gargoyle/moss,
+/obj/effect/decal/cobble/mossy{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bE" = (
+/obj/machinery/light/rogue/firebowl/stump,
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bF" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bG" = (
+/obj/structure/closet/crate/chest/crate,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bH" = (
+/obj/structure/fluff/wallclock{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bI" = (
+/obj/item/storage/roguebag,
+/obj/effect/decal/mossy{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bJ" = (
+/obj/effect/decal/mossy{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bK" = (
+/obj/effect/decal/mossy{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 1
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bL" = (
+/obj/structure/fluff/walldeco/wallshield{
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 1
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bM" = (
+/obj/structure/fluff/statue/knight/interior,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bN" = (
+/obj/structure/closet/crate/coffin,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/obj/item/burial_shroud,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bO" = (
+/obj/structure/closet/crate/coffin,
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bP" = (
+/obj/structure/closet/crate/coffin,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
+/obj/item/burial_shroud,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bQ" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bR" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/effect/decal/cobble/mossy{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bS" = (
+/obj/item/chair/rogue/crafted,
+/obj/effect/decal/cobble/mossy{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bT" = (
+/obj/structure/closet/crate/roguecloset/inn,
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/tools,
+/obj/item/reagent_containers/glass/bottle/rogue/elfred,
+/obj/item/cooking/platter,
+/obj/item/cooking/platter{
+	pixel_x = 0;
+	pixel_y = 6
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bU" = (
+/obj/effect/decal/cobbleedge{
+	dir = 8;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"bV" = (
+/obj/effect/decal/cobbleedge{
+	dir = 8;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bW" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_x = 32
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 1
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bX" = (
+/obj/machinery/light/rogue/torchholder/r,
+/obj/effect/decal/cobble/mossy{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bY" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_x = 32
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"bZ" = (
+/obj/effect/decal/cobbleedge{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ca" = (
+/obj/effect/decal/cobbleedge{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cb" = (
+/obj/item/pestle,
+/turf/open/floor/rogue/blocks{
+	dir = 1
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cc" = (
+/obj/item/needle/thorn,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cd" = (
+/obj/effect/landmark/dungeon_guard,
+/obj/structure/fluff/walldeco/wallshield{
+	pixel_y = 32
+	},
+/obj/effect/decal/cobble/mossy{
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ce" = (
+/turf/open/floor/rogue/blocks{
+	dir = 4
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cf" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/blocks{
+	dir = 4
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cg" = (
+/obj/machinery/light/rogue/torchholder/l,
+/turf/open/floor/rogue/blocks{
+	dir = 4
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ch" = (
+/obj/effect/decal/cobble/mossy,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"ci" = (
+/obj/structure/table/wood,
+/obj/item/cooking/platter,
+/obj/item/reagent_containers/glass/bowl{
+	pixel_x = 7;
+	pixel_y = 14
+	},
+/obj/effect/decal/cobble/mossy{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/gaolers_keep)
+"cj" = (
+/obj/structure/table/wood,
+/obj/item/reagent_containers/glass/bucket/pot{
+	pixel_x = 1;
+	pixel_y = 8
+	},
+/obj/effect/decal/cobble/mossy{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ck" = (
+/obj/structure/table/wood{
+	dir = 2;
+	icon_state = "longtable"
+	},
+/obj/item/reagent_containers/glass/bottle{
+	pixel_x = 9;
+	pixel_y = 14
+	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cl" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"cm" = (
+/obj/structure/bookcase/random,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cn" = (
+/obj/effect/decal/cobbleedge{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"co" = (
+/obj/effect/decal/cobbleedge{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cp" = (
+/obj/structure/table/wood,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/obj/effect/decal/cobbleedge{
+	dir = 5
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cq" = (
+/obj/structure/table/optable,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cr" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cs" = (
+/obj/machinery/light/rogue/torchholder/c,
+/obj/structure/fluff/alch,
+/obj/item/reagent_containers/glass/bottle/rogue/healthpot,
+/obj/effect/decal/cobble/mossy,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ct" = (
+/obj/structure/rack/rogue,
+/obj/item/reagent_containers/glass/bucket,
+/turf/open/floor/rogue/blocks{
+	dir = 4
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cu" = (
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/obj/machinery/tanningrack,
+/turf/open/floor/rogue/blocks{
+	dir = 4
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cv" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"cw" = (
+/obj/effect/decal/cobble/mossy{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cx" = (
+/obj/machinery/light/rogue/oven/west,
+/obj/effect/decal/cobble/mossy{
+	dir = 5
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cy" = (
+/obj/structure/table/wood{
+	dir = 1;
+	icon_state = "longtable"
+	},
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
+/obj/effect/decal/cleanable/dirt/cobweb/cobweb2,
+/obj/item/reagent_containers/glass/bowl{
+	pixel_x = -7;
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cz" = (
+/obj/item/chair/rogue/crafted{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cA" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cB" = (
+/obj/item/reagent_containers/glass/mortar,
+/obj/structure/fluff/walldeco/wallshield{
+	pixel_y = 32
+	},
+/obj/item/alch/ozium,
+/obj/effect/decal/cobble/mossy{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cC" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cD" = (
+/obj/structure/fluff/statue/knight/interior/r,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cE" = (
+/obj/structure/closet/crate/coffin,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
+/obj/structure/fluff/wallclock/r,
+/obj/item/burial_shroud,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cF" = (
+/obj/structure/closet/crate/coffin,
+/obj/effect/decal/cleanable/dirt/cobweb/cobweb2,
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cG" = (
+/obj/structure/closet/crate/chest/wicker,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"cH" = (
+/obj/effect/decal/cleanable/dirt/cobweb,
+/obj/item/rope,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cI" = (
+/obj/structure/fluff/walldeco/wallshield{
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cJ" = (
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cK" = (
+/obj/structure/table/wood{
+	dir = 8;
+	icon_state = "longtable"
+	},
+/obj/item/reagent_containers/glass/bottle/rogue/stampot{
+	pixel_x = -8;
+	pixel_y = 9
+	},
+/obj/item/rogue/instrument/hurdygurdy{
+	pixel_x = 6;
+	pixel_y = -4
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cL" = (
+/obj/structure/table/wood{
+	icon_state = "longtable";
+	dir = 4
+	},
+/obj/effect/spawner/lootdrop/roguetown/sewers,
+/obj/structure/fluff/walldeco/wallshield{
+	pixel_x = -32
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cM" = (
+/obj/effect/landmark/dungeon_guard,
+/obj/effect/decal/cobble/mossy{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cN" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = 32
+	},
+/obj/effect/decal/cobble/mossy{
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cO" = (
+/obj/effect/decal/remains/human,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cP" = (
+/obj/structure/fluff/statue/knight/interior/r,
+/obj/effect/decal/cobble/mossy{
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cQ" = (
+/obj/structure/fluff/statue/knight/interior/r,
+/obj/effect/decal/cobble/mossy{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cR" = (
+/obj/structure/fluff/walldeco/painting{
+	pixel_y = 32
+	},
+/obj/effect/decal/cobble/mossy,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cS" = (
+/turf/closed/wall/mineral/rogue/stone/window,
+/area/rogue/under/cave/gaolers_keep)
+"cT" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"cU" = (
+/obj/machinery/light/rogue/torchholder/r,
+/obj/structure/closet/crate/chest/neu,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cV" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/gaolers_keep)
+"cW" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = 32
+	},
+/obj/machinery/light/rogue/firebowl/stump,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cX" = (
+/obj/structure/lever/dungeon/lock,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cY" = (
+/obj/structure/closet/crate/chest/neu,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/obj/effect/decal/cobble/mossy{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"cZ" = (
+/obj/structure/bed/rogue/inn/wool,
+/obj/effect/decal/cobble/mossy{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"da" = (
+/obj/structure/closet/crate/chest/neu,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/obj/machinery/light/rogue/torchholder/r,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"db" = (
+/obj/structure/bed/rogue/inn/wool,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"dc" = (
+/obj/structure/closet/crate/chest/neu,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/obj/item/reagent_containers/food/snacks/rogue/crackerscooked,
+/turf/open/floor/rogue/blocks{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"dd" = (
+/turf/closed/mineral/random/rogue,
+/area/rogue/under/cave/gaolers_keep)
+"de" = (
+/obj/structure/closet/crate/chest,
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"df" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/item/reagent_containers/glass/cup{
+	pixel_x = -6;
+	pixel_y = 0
+	},
+/obj/item/reagent_containers/glass/cup{
+	pixel_x = 5;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dg" = (
+/obj/structure/rack/rogue/shelf/big,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dh" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/woodturned,
+/area/rogue/under/cave/gaolers_keep)
+"di" = (
+/obj/effect/landmark/dungeon_guard/ranged,
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/woodturned,
+/area/rogue/under/cave/gaolers_keep)
+"dj" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/gaolers_keep)
+"dk" = (
+/obj/structure/roguerock,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"dl" = (
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dm" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/clock,
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/gaolers_keep)
+"dn" = (
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/gaolers_keep)
+"do" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/gaolers_keep)
+"dp" = (
+/obj/structure/bookcase,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dq" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dr" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/gaolers_keep)
+"ds" = (
+/obj/machinery/light/rogue/chand,
+/turf/open/transparent/openspace,
+/area/rogue/under/cave/gaolers_keep)
+"dt" = (
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"du" = (
+/obj/machinery/light/rogue/torchholder{
+	pixel_y = -32
+	},
+/obj/structure/table/wood,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dv" = (
+/obj/item/reagent_containers/glass/cup/wooden{
+	pixel_x = -5;
+	pixel_y = 3
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dw" = (
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-e"
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dx" = (
+/obj/item/storage/belt/rogue/pouch/coins/mid,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dy" = (
+/obj/effect/decal/remains/wolf,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"dz" = (
+/obj/structure/lever/dungeon/lock,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"dA" = (
+/obj/structure/table/wood,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/tools,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dB" = (
+/obj/effect/decal/cobbleedge{
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dC" = (
+/obj/effect/landmark/dungeon_guard,
+/obj/effect/decal/cobbleedge{
+	dir = 8;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dD" = (
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/gaolers_keep)
+"dE" = (
+/obj/effect/decal/cobbleedge{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dF" = (
+/obj/structure/fluff/railing/border,
+/obj/structure/fluff/walldeco/stone{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/gaolers_keep)
+"dG" = (
+/obj/effect/decal/cobbleedge{
+	dir = 2
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dH" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/gaolers_keep)
+"dI" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = 32
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 5
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dJ" = (
+/obj/item/storage/belt/rogue/pouch/coins/rich,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"dK" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dL" = (
+/obj/structure/fluff/railing/border,
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/gaolers_keep)
+"dM" = (
+/obj/effect/decal/cobbleedge{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dN" = (
+/obj/effect/decal/cobbleedge{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dO" = (
+/obj/structure/table/wood,
+/obj/item/cooking/platter{
+	pixel_x = 3;
+	pixel_y = -4
+	},
+/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
+/obj/effect/decal/cobbleedge{
+	dir = 5
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dP" = (
+/obj/structure/fluff/walldeco/bigpainting{
+	pixel_x = 0
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dQ" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"dR" = (
+/obj/effect/decal/cobbleedge{
+	dir = 8;
+	pixel_y = 1
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dS" = (
+/obj/effect/decal/cobbleedge{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dT" = (
+/obj/structure/fluff/railing/border,
+/obj/effect/landmark/dungeon_guard/elite,
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/gaolers_keep)
+"dU" = (
+/obj/effect/decal/cobbleedge{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dV" = (
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/gaolers_keep)
+"dW" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/woodturned,
+/area/rogue/under/cave/gaolers_keep)
+"dX" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/obj/structure/fluff/walldeco/stone{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/wood,
+/area/rogue/under/cave/gaolers_keep)
+"dY" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"dZ" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = -32
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 5;
+	pixel_x = -6
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"ea" = (
+/obj/machinery/light/rogue/candle/r,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"eb" = (
+/obj/structure/fluff/wallclock/r,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"ec" = (
+/obj/structure/table/wood,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"ed" = (
+/obj/structure/mineral_door/wood/violet,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"ee" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"ef" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"eg" = (
+/obj/structure/closet/crate/chest/old_crate,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/obj/item/reagent_containers/glass/bottle/rogue/healthpot,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eh" = (
+/obj/structure/table/wood{
+	icon_state = "largetable";
+	dir = 6
+	},
+/obj/item/rogueweapon/surgery/scalpel,
+/obj/item/reagent_containers/glass/cup/wooden{
+	pixel_x = -10;
+	pixel_y = 6
+	},
+/obj/structure/fluff/wallclock/l,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ei" = (
+/obj/structure/fluff/walldeco/med{
+	pixel_x = -32
+	},
+/obj/structure/table/wood{
+	dir = 5;
+	icon_state = "largetable"
+	},
+/obj/effect/spawner/lootdrop/roguetown/dungeon/medical,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ej" = (
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ek" = (
+/obj/structure/mineral_door/bars,
+/obj/structure/trap/stun,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"el" = (
+/obj/structure/bed/rogue/shit{
+	name = "makeshift bed"
+	},
+/obj/effect/decal/cleanable/dirt/cobweb,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"em" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"en" = (
+/obj/structure/toilet,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eo" = (
+/obj/structure/plasticflaps,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ep" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eq" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"er" = (
+/obj/item/chair/rogue/crafted{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"es" = (
+/obj/item/needle/thorn,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"et" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/obj/machinery/light/rogue/torchholder{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eu" = (
+/obj/structure/stairs/stone{
+	dir = 4
+	},
+/obj/structure/fluff/walldeco/bigpainting/lake,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ev" = (
+/obj/structure/bed/rogue/shit{
+	name = "makeshift bed"
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ew" = (
+/obj/machinery/light/rogue/torchholder/r,
+/obj/item/cooking/platter,
+/obj/effect/decal/cobbleedge{
+	dir = 10
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ex" = (
+/obj/structure/rack/rogue/shelf/big,
+/obj/item/reagent_containers/glass/mortar{
+	pixel_x = 2;
+	pixel_y = 19
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"ey" = (
+/obj/item/natural/rock/gold,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"ez" = (
+/obj/structure/mineral_door/wood,
+/turf/open/floor/rogue/greenstone{
+	dir = 1
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eA" = (
+/obj/structure/closet/crate/chest/old_crate,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eB" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = -32
+	},
+/obj/effect/decal/cobbleedge{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eC" = (
+/obj/effect/decal/cobbleedge{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eD" = (
+/obj/structure/fluff/walldeco/stone{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/gaolers_keep)
+"eE" = (
+/obj/machinery/light/rogue/torchholder/l,
+/obj/effect/decal/cobbleedge{
+	dir = 5;
+	pixel_x = -6
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eF" = (
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eG" = (
+/obj/structure/mineral_door/wood,
+/turf/open/floor/rogue/greenstone{
+	dir = 4
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eH" = (
+/obj/structure/rack/rogue/shelf/biggest,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/tools,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eI" = (
+/obj/effect/decal/cobbleedge{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eJ" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_x = 32
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eK" = (
+/obj/effect/decal/cobbleedge{
+	dir = 10;
+	icon_state = "cobbleedge-w"
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eL" = (
+/obj/effect/decal/cobbleedge{
+	dir = 5;
+	pixel_x = -6
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eN" = (
+/obj/structure/fluff/walldeco/med{
+	pixel_y = 32
+	},
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"eO" = (
+/obj/structure/fluff/walldeco/customflag{
+	pixel_y = -32
+	},
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eP" = (
+/obj/structure/stone_tile/surrounding_tile{
+	dir = 1
+	},
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"eQ" = (
+/obj/structure/stone_tile/slab/cracked{
+	dir = 5
+	},
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"eR" = (
+/obj/structure/flora/roguegrass/bush,
+/obj/machinery/light/rogue/candle/weak/l,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"eS" = (
+/obj/structure/stone_tile/surrounding_tile,
+/obj/structure/closet/crate/chest,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/spells,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"eU" = (
+/obj/structure/fireaxecabinet/south,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"eV" = (
+/obj/machinery/light/rogue/hearth,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"eW" = (
+/obj/machinery/light/rogue/candle,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/gaolers_keep)
+"eX" = (
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eY" = (
+/obj/machinery/light/rogue/torchholder/c,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"eZ" = (
+/obj/structure/flora/roguegrass/bush,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fa" = (
+/obj/structure/stone_tile/slab/cracked{
+	dir = 8
+	},
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fb" = (
+/obj/structure/flora/roguegrass,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fc" = (
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fd" = (
+/obj/structure/stone_tile/surrounding/cracked{
+	dir = 1
+	},
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fg" = (
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fh" = (
+/obj/structure/mineral_door/wood/violet,
+/turf/open/floor/rogue/greenstone{
+	dir = 1
+	},
+/area/rogue/under/cave/gaolers_keep)
+"fi" = (
+/obj/structure/bars/passage/steel/boss{
+	name = "Ravox's Justice"
+	},
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/gaolers_keep)
+"fj" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fk" = (
+/obj/structure/flora/roguegrass/herb/rosa,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fl" = (
+/obj/structure/telescope,
+/obj/effect/decal/cobbleedge{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"fm" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"fn" = (
+/obj/effect/landmark/dungeon_boss,
+/obj/structure/flora/roguegrass/herb/rosa,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fo" = (
+/obj/structure/flora/roguetree/underworld,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fp" = (
+/obj/structure/stone_tile/slab/cracked{
+	dir = 9
+	},
+/obj/structure/closet/crate/chest/dungeon,
+/obj/effect/spawner/lootdrop/random_gem,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/spells,
+/obj/machinery/light/rogue/candle/weak,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fr" = (
+/turf/closed/wall/mineral/rogue/roofwall/middle{
+	dir = 4
+	},
+/area/rogue/under/cave/gaolers_keep)
+"fs" = (
+/obj/item/storage/belt/rogue/pouch/coins/poor,
+/obj/effect/decal/cobbleedge{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"ft" = (
+/turf/open/floor/rogue/blocks/green{
+	dir = 4
+	},
+/area/rogue/under/cave/gaolers_keep)
+"fu" = (
+/obj/structure/stone_tile/slab/cracked{
+	dir = 1
+	},
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fv" = (
+/obj/structure/stone_tile/slab/cracked,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fw" = (
+/obj/machinery/light/rogue/firebowl/stump,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/gaolers_keep)
+"fx" = (
+/obj/machinery/light/rogue/torchholder/c,
+/obj/effect/decal/cobbleedge{
+	dir = 10
+	},
+/obj/structure/winch/boss,
+/turf/open/floor/rogue/blocks/green{
+	dir = 8
+	},
+/area/rogue/under/cave/gaolers_keep)
+"fy" = (
+/obj/structure/stone_tile/surrounding/cracked{
+	dir = 8
+	},
+/obj/structure/flora/roguegrass/bush,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fA" = (
+/obj/structure/stone_tile/surrounding_tile{
+	dir = 4
+	},
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fB" = (
+/obj/structure/stone_tile/slab/cracked{
+	dir = 10
+	},
+/obj/machinery/light/rogue/candle/weak/r,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+"fC" = (
+/obj/structure/stone_tile/slab/cracked{
+	dir = 5
+	},
+/obj/structure/closet/crate/chest,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/spells,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/money,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
+/turf/open/floor/rogue/grassred,
+/area/rogue/under/cave/gaolers_keep)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ac
+ac
+ac
+ac
+ac
+ac
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ac
+ai
+ah
+ag
+af
+ae
+ad
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ac
+af
+am
+al
+ak
+aj
+af
+ab
+ac
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ac
+at
+af
+aj
+as
+aj
+ar
+ab
+ab
+ab
+aq
+ap
+ao
+an
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,1) = {"
+aa
+aa
+ab
+ab
+ab
+ab
+aE
+aj
+aD
+aC
+aB
+aj
+aA
+ab
+ab
+az
+ay
+ax
+aw
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+av
+au
+aa
+"}
+(7,1,1) = {"
+aa
+ab
+ab
+aO
+ab
+ab
+aN
+aL
+aK
+af
+aM
+aL
+aK
+aJ
+ay
+aI
+aH
+aG
+ay
+aF
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+au
+au
+aa
+"}
+(8,1,1) = {"
+aa
+ab
+aY
+aX
+aW
+ab
+ab
+aV
+ab
+ab
+ai
+ab
+ab
+ab
+aU
+aT
+aS
+aR
+ay
+aQ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aP
+au
+aa
+"}
+(9,1,1) = {"
+aa
+ab
+bf
+be
+aj
+ab
+aK
+aj
+ab
+bd
+am
+ab
+ab
+bc
+ay
+ay
+bb
+ba
+aZ
+ay
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+au
+au
+aa
+"}
+(10,1,1) = {"
+aa
+ab
+bp
+bo
+aD
+bn
+bm
+aj
+ab
+bl
+ak
+ab
+bk
+bj
+ay
+ay
+ay
+aD
+ay
+ay
+ay
+bi
+au
+au
+aa
+bh
+au
+au
+au
+bg
+aa
+"}
+(11,1,1) = {"
+aa
+ab
+bx
+bw
+aj
+ab
+bv
+aj
+ab
+bu
+ae
+ab
+bk
+bj
+ay
+bt
+bs
+bs
+br
+ay
+bq
+ab
+au
+au
+au
+au
+au
+au
+au
+aa
+aa
+"}
+(12,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+bC
+aj
+ab
+bB
+bA
+ab
+ab
+bz
+ay
+ab
+by
+by
+ab
+aj
+ay
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(13,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+bE
+aj
+ab
+ab
+ab
+ab
+bD
+aj
+ay
+ab
+ab
+ab
+ab
+aJ
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(14,1,1) = {"
+aa
+ab
+bP
+bO
+bN
+bM
+aj
+aj
+aj
+bL
+bK
+bJ
+bI
+aj
+bH
+ab
+bG
+bF
+aj
+aj
+ay
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(15,1,1) = {"
+aa
+ab
+cd
+cc
+cb
+ca
+bZ
+be
+bY
+aM
+bX
+aK
+bW
+bV
+bU
+ab
+bT
+aj
+bS
+bR
+bQ
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(16,1,1) = {"
+aa
+ab
+cs
+cr
+cq
+cp
+co
+cn
+ab
+cm
+ab
+cm
+ab
+aX
+cl
+ab
+ck
+aj
+cj
+ci
+ch
+ce
+cg
+ce
+cf
+ce
+aa
+aa
+aa
+aa
+aa
+"}
+(17,1,1) = {"
+aa
+ab
+cB
+cA
+aj
+cz
+aj
+aj
+ab
+ac
+ac
+ac
+ab
+ab
+ab
+ab
+cy
+aj
+cx
+cw
+cv
+ce
+cu
+ce
+ct
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(18,1,1) = {"
+aa
+ab
+cF
+cE
+bO
+cD
+aj
+cC
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+bi
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(19,1,1) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+cN
+aj
+ab
+cw
+cM
+cL
+cK
+cJ
+aj
+aD
+cI
+aj
+aj
+bF
+ay
+ab
+cH
+cG
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(20,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+cR
+aj
+aJ
+aj
+aj
+cr
+aj
+aj
+aj
+cQ
+aL
+cP
+aj
+aj
+ay
+bi
+cO
+ay
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(21,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+aj
+cX
+bF
+aj
+aj
+ab
+ab
+aa
+ab
+ab
+cW
+cV
+ab
+cU
+cT
+cS
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(22,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+dc
+db
+da
+cZ
+cY
+ab
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(23,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ac
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(24,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(25,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(26,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(27,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(28,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(29,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(30,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(31,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+
+(1,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+dd
+dd
+dd
+dd
+dd
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(3,1,2) = {"
+aa
+dd
+dd
+dd
+af
+af
+af
+dd
+aa
+aa
+aa
+aa
+dd
+dd
+dg
+df
+de
+dd
+dd
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(4,1,2) = {"
+aa
+dd
+dd
+af
+af
+dd
+af
+dd
+dd
+aa
+aa
+dd
+dd
+dk
+dj
+di
+dh
+dh
+dd
+dd
+dd
+dd
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(5,1,2) = {"
+aa
+dd
+af
+ak
+dd
+dd
+dp
+dl
+dd
+dd
+dd
+dd
+dd
+af
+do
+dn
+dn
+dn
+dn
+dm
+dl
+dd
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(6,1,2) = {"
+aa
+dd
+af
+dd
+dd
+dl
+ab
+dt
+dd
+dd
+am
+af
+af
+af
+do
+dn
+ds
+dn
+dn
+dr
+dq
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(7,1,2) = {"
+aa
+dd
+dz
+dy
+ab
+dx
+dw
+dv
+dl
+af
+af
+dk
+dd
+af
+do
+dn
+dn
+dn
+dn
+dr
+du
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(8,1,2) = {"
+aa
+dd
+af
+dd
+dd
+dE
+dD
+dC
+dB
+af
+dd
+dd
+dd
+dp
+do
+dn
+dn
+dn
+dn
+dr
+dA
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(9,1,2) = {"
+aa
+dJ
+af
+dd
+ab
+dI
+ab
+dH
+dG
+ab
+ab
+ab
+ab
+ab
+dF
+dn
+dn
+dn
+dn
+dr
+dl
+ab
+ab
+dd
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(10,1,2) = {"
+aa
+dd
+dQ
+dd
+ab
+dP
+dO
+dN
+dM
+dl
+dl
+bk
+dn
+ab
+dL
+dn
+ds
+dn
+dn
+dr
+dl
+dK
+dw
+dl
+dl
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(11,1,2) = {"
+aa
+dd
+dd
+dd
+ab
+dK
+dl
+dl
+dl
+dl
+dl
+bk
+dn
+ab
+dT
+dn
+dn
+dn
+dn
+dr
+dE
+dS
+dD
+dR
+dB
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(12,1,2) = {"
+aa
+dd
+dd
+dd
+ab
+dY
+ab
+dt
+dE
+ab
+ab
+ab
+ab
+ab
+dX
+dW
+dW
+dW
+dW
+dV
+dU
+ab
+dd
+dd
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+"}
+(13,1,2) = {"
+aa
+dd
+dd
+dd
+ab
+dl
+dl
+dE
+dD
+ab
+dd
+dd
+ec
+dl
+dl
+dl
+dl
+dl
+eb
+ea
+dZ
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(14,1,2) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+dd
+dd
+dd
+ee
+dp
+dd
+dd
+dd
+ab
+ab
+ed
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(15,1,2) = {"
+aa
+ab
+el
+ej
+ek
+ej
+ei
+eh
+eg
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+dd
+dd
+dd
+dd
+ef
+dd
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(16,1,2) = {"
+aa
+ab
+en
+eq
+eo
+es
+er
+eq
+ep
+eo
+ej
+en
+ab
+dn
+dn
+ab
+dd
+em
+dd
+dd
+af
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(17,1,2) = {"
+aa
+ab
+ab
+ab
+ab
+ex
+ew
+ej
+ej
+ek
+eq
+ev
+ab
+eu
+et
+ab
+af
+am
+dd
+dd
+dd
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(18,1,2) = {"
+aa
+ab
+eA
+ej
+ab
+ab
+ab
+ez
+ab
+ab
+ab
+ab
+ab
+ej
+ej
+ab
+em
+af
+ey
+dd
+af
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(19,1,2) = {"
+aa
+ab
+eH
+ej
+eG
+eF
+ej
+ej
+eE
+dD
+eD
+eC
+ej
+ej
+eB
+ab
+dd
+af
+af
+af
+af
+dd
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(20,1,2) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ej
+ej
+eJ
+eK
+eK
+eJ
+ej
+ej
+eI
+ab
+dd
+af
+dd
+dd
+af
+dd
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(21,1,2) = {"
+aa
+ab
+eN
+fc
+fc
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ej
+eL
+ab
+dd
+af
+dd
+dk
+af
+dd
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(22,1,2) = {"
+aa
+ab
+eU
+fc
+fc
+fc
+fc
+fc
+eS
+eR
+eQ
+eP
+ab
+ej
+eO
+ab
+dd
+af
+af
+dy
+af
+dk
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(23,1,2) = {"
+aa
+ab
+fg
+fc
+fc
+fc
+fd
+fc
+fb
+fa
+ab
+eZ
+ab
+eY
+eX
+ab
+ab
+ab
+eW
+af
+af
+eV
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(24,1,2) = {"
+aa
+ab
+fc
+fc
+fc
+fc
+fj
+fk
+fk
+fk
+fj
+fb
+fi
+ej
+dl
+fh
+af
+af
+af
+af
+af
+dl
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(25,1,2) = {"
+aa
+ab
+fb
+fc
+fc
+fc
+fc
+fk
+fo
+fn
+fc
+fc
+fi
+dl
+dl
+ed
+af
+dl
+af
+af
+fm
+fl
+cS
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(26,1,2) = {"
+aa
+ab
+fp
+fc
+fk
+fv
+fu
+fk
+fk
+fk
+fj
+fb
+fi
+ej
+ft
+ab
+af
+af
+af
+am
+dl
+fs
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(27,1,2) = {"
+aa
+ab
+fc
+fb
+fc
+fc
+fc
+fy
+fc
+fb
+ab
+eZ
+ab
+fx
+dq
+ab
+dd
+af
+dk
+af
+fw
+ab
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(28,1,2) = {"
+aa
+ab
+fc
+fc
+fc
+fk
+fc
+fc
+fC
+fc
+fB
+fA
+ab
+dD
+dl
+ab
+dd
+dd
+dd
+af
+af
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(29,1,2) = {"
+aa
+ab
+fk
+fc
+fb
+fc
+ab
+ab
+ab
+fv
+ab
+ab
+ab
+eK
+ft
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(30,1,2) = {"
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+fr
+fr
+aa
+fr
+dd
+ab
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(31,1,2) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

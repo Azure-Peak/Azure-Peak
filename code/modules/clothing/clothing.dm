@@ -124,23 +124,23 @@
 	if(!mob_overlay_icon)
 		return FALSE
 	var/icon/worn = new(mob_overlay_icon)
-	return ("[initial(icon_state)]_snout" in worn.IconStates())
+	return ("[get_base_icon_state()]_snout" in worn.IconStates())
 
 /obj/item/clothing/proc/toggle_snout()
 	if(snouted)
 		snouted = FALSE
-		icon_state = initial(icon_state)
+		icon_state = get_base_icon_state()
 	else
 		if(!is_snoutable())
 			return FALSE
 		snouted = TRUE
-		icon_state = "[initial(icon_state)]_snout"
+		icon_state = "[get_base_icon_state()]_snout"
 	update_icon()
 	return TRUE
 
 /obj/item/clothing/proc/restore_snout()
 	if(snouted)
-		icon_state = "[initial(icon_state)]_snout"
+		icon_state = "[get_base_icon_state()]_snout"
 
 /obj/item/proc/get_detail_state(base_state)
 	return base_state
@@ -167,8 +167,8 @@
 	if(get_detail_tag())
 		var/detail_state = "[icon_state][detail_tag]"
 		if(!icon_exists(icon, detail_state))
-			detail_state = "[initial(icon_state)][detail_tag]"
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, detail_state))
+			detail_state = "[get_base_icon_state()][detail_tag]"
+		var/mutable_appearance/pic = mutable_appearance(icon, detail_state)
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()
@@ -177,8 +177,8 @@
 	if(get_altdetail_tag())
 		var/altdetail_state = "[icon_state][altdetail_tag]"
 		if(!icon_exists(icon, altdetail_state))
-			altdetail_state = "[initial(icon_state)][altdetail_tag]"
-		var/mutable_appearance/pic2 = mutable_appearance(icon(icon, altdetail_state))
+			altdetail_state = "[get_base_icon_state()][altdetail_tag]"
+		var/mutable_appearance/pic2 = mutable_appearance(icon, altdetail_state)
 		pic2.appearance_flags = RESET_COLOR
 		if(get_altdetail_color())
 			pic2.color = get_altdetail_color()
@@ -600,7 +600,6 @@ BLIND		// can't see anything
 		to_chat(usr, span_notice("I adjust the suit back to normal."))
 	if(ishuman(usr))
 		var/mob/living/carbon/human/H = usr
-		H.update_inv_w_uniform()
 		H.update_body()
 
 /obj/item/clothing/under/proc/toggle_jumpsuit_adjust()
@@ -639,17 +638,7 @@ BLIND		// can't see anything
 	clothing_flags ^= visor_flags
 	flags_inv ^= visor_flags_inv
 	flags_cover ^= initial(flags_cover)
-	icon_state = "[initial(icon_state)][up ? "up" : ""]"
-	if(visor_vars_to_toggle & VISOR_FLASHPROTECT)
-		flash_protect ^= initial(flash_protect)
-	if(visor_vars_to_toggle & VISOR_TINT)
-		tint ^= initial(tint)
-
-/obj/item/clothing/head/helmet/space/plasmaman/visor_toggling() //handles all the actual toggling of flags
-	up = !up
-	clothing_flags ^= visor_flags
-	flags_inv ^= visor_flags_inv
-	icon_state = "[initial(icon_state)]"
+	icon_state = "[get_base_icon_state()][up ? "up" : ""]"
 	if(visor_vars_to_toggle & VISOR_FLASHPROTECT)
 		flash_protect ^= initial(flash_protect)
 	if(visor_vars_to_toggle & VISOR_TINT)
@@ -754,13 +743,13 @@ BLIND		// can't see anything
 			return examine_text
 
 	var/str
-	str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 BLUNT", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>"
+	str += "<b>ABSORPTION:</b> [colorgrade_rating("🔨 Blunt", armor.blunt, elaborate = TRUE, max_tier = 5)]<br>"
 	str += "<b>BLOCK:</b> "
-	str += "[colorgrade_rating("🪓 SLASH", armor.slash, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🗡️ STAB", armor.stab, elaborate = TRUE)] | "
-	str += "[colorgrade_rating("🏹 PIERCE", armor.piercing, elaborate = TRUE)]"
+	str += "[colorgrade_rating("🪓 Slash", armor.slash, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("🗡️ Stab", armor.stab, elaborate = TRUE)] | "
+	str += "[colorgrade_rating("🏹 Pierce", armor.piercing, elaborate = TRUE)]"
 	if(armor.fire > NONE)
-		str += "<br><b>RESIST:</b> [colorgrade_rating("🔥 FIRE", armor.fire, elaborate = TRUE)]"
+		str += "<br><b>RESIST:</b> [colorgrade_rating("🔥 Fire", armor.fire, elaborate = TRUE)]"
 
 	if(examine_highlight_status)
 		var/heresy_desc = get_examine_highlight_description(examine_highlight_status)

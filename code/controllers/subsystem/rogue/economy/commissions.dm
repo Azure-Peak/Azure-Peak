@@ -21,6 +21,7 @@
 		if(user)
 			to_chat(user, span_warning("The Treasury can't afford this. It has [format_mammon(SStreasury.discretionary_fund.balance)]m and needs [format_mammon(price)]m."))
 		return FALSE
+	record_treasury_expense(TREASURY_FLOW_COMMISSION, treasury_role_of(user), price)
 	C.stock--
 	var/datum/commission_order/order = new()
 	order.commission = C

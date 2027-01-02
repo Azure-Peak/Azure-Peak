@@ -57,6 +57,8 @@
 /mob/living/proc/changeNext_inCombat(num, override = FALSE)
 	in_combat_until = world.time + num
 	hud_used?.defdelay?.mark_dirty()
+	if(rogue_sneaking || m_intent == MOVE_INTENT_SNEAK)
+		update_sneak_invis()
 
 /// Returns TRUE if the mob's in_combat_until has not expired. It returns FALSE otherwise.
 /mob/living/proc/is_in_combat(combat_expire_time = world.time)
@@ -355,6 +357,10 @@
 							continue
 						target = M
 						break
+					var/attack_override = SEND_SIGNAL(T, COMSIG_TURF_ATTACKED, src)
+					if(attack_override & COMPONENT_TURF_DENY_ATTACK)
+						resolveAdjacentClick(T,W,params,used_hand) //hit the turf, but nothing else. This is mostly there for feedback.
+						return
 					if(target)
 						//CanReach already honours used_intent.reach, so this covers reach 2+ intents
 						if(target.Adjacent(src) || CanReach(target, W))
@@ -654,6 +660,12 @@
 
 		checking = next
 
+	if(isliving(src))
+		var/mob/living/L = src
+		if(L.mind && L.used_intent && L.used_intent?.reach > 1)
+			if(COOLDOWN_FINISHED(L, failed_reach_notif))
+				COOLDOWN_START(L, failed_reach_notif, 0.5 SECONDS)
+				ultimate_target.balloon_alert(L, "<font color = '#721d1d'>Can't reach!</font>", y_offset = -7)
 	return FALSE
 
 /atom/movable/proc/IsDirectlyAccessible(atom/target)
@@ -715,7 +727,7 @@ GLOBAL_LIST_EMPTY(reach_dummy_pool)
 					. = TRUE
 					break
 				var/turf/T = get_step(dummy, get_dir(dummy, there))
-				if(!T || !dummy.Move(T))
+				if(!T || !dummy.Move(T) || T.GetComponent(/datum/component/active_evade))
 					break
 
 			dummy.moveToNullspace()

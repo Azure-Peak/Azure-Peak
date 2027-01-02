@@ -1,35 +1,44 @@
 /obj/item/udder
 	name = "udder"
 	var/in_use // so you can't spam milking sounds
+	var/reagent_type = /datum/reagent/consumable/milk
 
-/obj/item/udder/Initialize(mapload)
-	create_reagents(100)
-	reagents.add_reagent(/datum/reagent/consumable/milk, rand(0,20))
+/obj/item/udder/Initialize(mapload, produce_reagent)
+	if(produce_reagent)
+		reagent_type = produce_reagent
+	create_reagents(LIVESTOCK_UDDER_VOLUME)
+	reagents.add_reagent(reagent_type, rand(0,20))
 	. = ..()
 
-/obj/item/udder/proc/generateMilk()
-	reagents.add_reagent(/datum/reagent/consumable/milk, 1)
-
-/obj/item/udder/proc/milkAnimal(obj/O, mob/user)
-	var/obj/item/reagent_containers/glass/G = O
+/obj/item/udder/proc/milkAnimal(obj/item/reagent_containers/glass/container, mob/user, mob/living/simple_animal/animal, pull_time = LIVESTOCK_MILK_PULL_TIME)
 	if(in_use)
 		return
-	if(G.reagents.total_volume >= G.volume)
-		to_chat(user, span_warning("[O] is full."))
+	if(container.reagents.total_volume >= container.volume)
+		to_chat(user, span_warning("[container] is full."))
 		return
-	if(!reagents.has_reagent(/datum/reagent/consumable/milk, 5))
-		to_chat(user, "<span class='warning'>The udder is dry. Wait a bit longer...</span>")
+	if(!reagents.total_volume)
+		to_chat(user, span_warning("The udder is dry. Wait a bit longer..."))
 		return
-	beingmilked()
-	playsound(O, pick('modular/Creechers/sound/milking1.ogg', 'modular/Creechers/sound/milking2.ogg'), 100, TRUE, -1)
-	if(do_after(user, 20, target = src))
-		reagents.trans_to(O, rand(5,10))
-		user.visible_message("<span class='notice'>[user] milks [src] using \the [O].</span>", "<span class='notice'>I milk [src] using \the [O].</span>")
-
-/obj/item/udder/proc/beingmilked()
 	in_use = TRUE
-	sleep(20)
+	var/mob/living/simple_animal/hostile/retaliate/rogue/beast = animal
+	var/holds_still = istype(beast)
+	var/could_act
+	if(holds_still)
+		could_act = beast.can_act
+		beast.can_act = FALSE
+	user.visible_message(span_notice("[user] milks [animal] into \the [container]."), span_notice("I milk [animal] into \the [container]."))
+	while(reagents.total_volume && container.reagents.total_volume < container.volume)
+		playsound(container, pick('modular/Creechers/sound/milking1.ogg', 'modular/Creechers/sound/milking2.ogg'), 100, TRUE, -1)
+		if(!do_after(user, pull_time, target = animal))
+			break
+		reagents.trans_to(container, LIVESTOCK_MILK_PER_PULL)
 	in_use = FALSE
+	if(holds_still && !QDELETED(beast))
+		beast.can_act = could_act
+	if(container.reagents.total_volume >= container.volume)
+		to_chat(user, span_notice("[container] is full."))
+	else if(!reagents.total_volume)
+		to_chat(user, span_notice("The udder is dry."))
 
 //grenchensnacker
 

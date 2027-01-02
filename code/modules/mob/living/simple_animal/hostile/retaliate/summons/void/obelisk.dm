@@ -24,6 +24,7 @@
 		ai_controller?.force_aggro(pulledby)
 
 /mob/living/simple_animal/hostile/retaliate/rogue/voidstoneobelisk
+	mob_size = MOB_SIZE_LARGE
 	icon = 'icons/mob/summonable/32x32.dmi'
 	name = "voidstone obelisk"
 	desc = "A construct from another age. It is marked by glowing sigils!"

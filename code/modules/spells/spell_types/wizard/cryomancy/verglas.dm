@@ -44,6 +44,8 @@
 	default_maptext_x = 5
 	modes = list(list("tag" = "LAY", name = "Lay", "color" = GLOW_COLOR_ICE), list("tag" = "HOLD", name = "Hold", "color" = "#ff6a3d"), list("tag" = "SKATE", name = "Skate", "color" = "#ff6a3d"))
 	var/verglas_radius = 3
+	var/telegraph_delay = 1.5 SECONDS
+	var/spread_step = 0.1 SECONDS
 
 /datum/action/cooldown/spell/verglas/get_impact_turfs(atom/center)
 	return get_visible_area_turfs(get_turf(center), verglas_radius)
@@ -86,8 +88,10 @@
 		return FALSE
 
 	var/hold = (current_mode == VERGLAS_MODE_HOLD)
-	playsound(centerpoint, 'sound/spellbooks/crystal.ogg', 80, TRUE)
-	var/list/spawned = list()
+	var/list/rings = list()
+	for(var/i in 0 to verglas_radius)
+		rings += list(list())
+	var/patch_size = 0
 	for(var/turf/T in get_hear(verglas_radius, centerpoint))
 		if(!(T in get_hear(cast_range, source_turf)))
 			continue
@@ -95,13 +99,36 @@
 			continue
 		if(istype(T, /turf/open/water))
 			continue
-		if(locate(/obj/effect/verglas) in T)
-			continue
-		spawned += new /obj/effect/verglas(T, hold ? 0 : VERGLAS_DURATION)
+		var/ring = clamp(get_dist(centerpoint, T), 0, verglas_radius)
+		var/list/band = rings[ring + 1]
+		band += T
+		patch_size++
+		new /obj/effect/temp_visual/telegraph/ice(T, telegraph_delay + ring * spread_step)
 
-	if(hold && length(spawned))
-		H.apply_status_effect(/datum/status_effect/verglas_concentration, spawned, centerpoint)
+	if(!patch_size)
+		return TRUE
+	var/datum/status_effect/verglas_concentration/concentration
+	if(hold)
+		concentration = H.apply_status_effect(/datum/status_effect/verglas_concentration, list(), centerpoint)
+		if(!concentration)
+			return TRUE
+	for(var/i in 1 to length(rings))
+		addtimer(CALLBACK(src, PROC_REF(form_ring), rings[i], hold, concentration, (i == 1) ? centerpoint : null, i == length(rings)), telegraph_delay + (i - 1) * spread_step)
 	return TRUE
+
+/datum/action/cooldown/spell/verglas/proc/form_ring(list/band, hold, datum/status_effect/verglas_concentration/concentration, turf/sound_turf, last)
+	if(hold && QDELETED(concentration))
+		return
+	if(sound_turf)
+		playsound(sound_turf, 'sound/spellbooks/crystal.ogg', 80, TRUE)
+	for(var/turf/T as anything in band)
+		if(T.density || (locate(/obj/effect/verglas) in T))
+			continue
+		var/obj/effect/verglas/ice = new(T, hold ? 0 : VERGLAS_DURATION)
+		if(hold)
+			concentration.tiles += ice
+	if(hold && last && !length(concentration.tiles))
+		qdel(concentration)
 
 /obj/effect/verglas
 	name = "verglas"
@@ -113,15 +140,21 @@
 	mouse_opacity = MOUSE_OPACITY_TRANSPARENT
 	light_outer_range = 1
 	light_color = GLOW_COLOR_ICE
+	///turf fuel held back while the ice covers it
+	var/fuel = 0
 
 /obj/effect/verglas/Initialize(mapload, lifespan = 0)
 	. = ..()
-	RegisterSignal(get_turf(src), COMSIG_ATOM_ENTERED, PROC_REF(on_entered))
+	var/turf/T = get_turf(src)
+	RegisterSignal(T, COMSIG_ATOM_ENTERED, PROC_REF(on_entered))
+	fuel = T.quench(TRUE)
 	if(lifespan)
 		QDEL_IN(src, lifespan)
 
 /obj/effect/verglas/Destroy()
-	UnregisterSignal(get_turf(src), COMSIG_ATOM_ENTERED)
+	var/turf/T = get_turf(src)
+	UnregisterSignal(T, COMSIG_ATOM_ENTERED)
+	T?.burn_power += fuel
 	return ..()
 
 /obj/effect/verglas/proc/on_entered(datum/source, atom/movable/AM, atom/old_loc)

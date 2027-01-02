@@ -133,26 +133,12 @@ GLOBAL_LIST_EMPTY(respawncounts)
 		return
 
 	if(href_list["viewstats"])
-		show_round_stats(href_list["featured_stat"])
-		return
-
-	if(href_list["viewinfluences"])
-		show_influences()
+		open_chronicle()
 		return
 
 	// Schizohelp
 	if(href_list["schizohelp"])
 		answer_schizohelp(locate(href_list["schizohelp"]))
-		return
-
-	if(href_list["viewchronicle"])
-		var/tab = href_list["chronicletab"] || "The Realm"
-		show_chronicle(tab)
-		return
-
-	if(href_list["vieweconomics"])
-		var/datum/economic_chronicle/chronicle = get_economic_chronicle()
-		chronicle.ui_interact(mob)
 		return
 
 	if(href_list["open_encyclopedia"])
@@ -195,15 +181,38 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 	..()	//redirect to hsrc.Topic()
 
-/client/proc/is_localhost()
+/proc/is_localhost_address(address)
 	var/static/list/localhost_addresses = list("127.0.0.1", "::1")
 	return isnull(address) || (address in localhost_addresses)
+
+/client/proc/is_localhost()
+	return is_localhost_address(address)
+
+/client/proc/testing_bypass(skipped)
+	if(!testing_bypass_enabled() || !is_localhost())
+		return FALSE
+	if(skipped && !(skipped in testing_bypass_notified))
+		LAZYADD(testing_bypass_notified, skipped)
+		to_chat(src, span_notice("Testing bypass is on. Skipped: [skipped]. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
+	return TRUE
+
+/client/proc/announce_testing_bypass()
+	if(!is_localhost())
+		return
+	if(testing_bypass_enabled())
+		to_chat(src, span_notice("Testing bypass is on. Local clients will skip guest ban, PQ requirements, triumph costs and same job respawn delays. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
+	else
+		to_chat(src, span_notice("Testing bypass is off. Toggle it with [TESTING_BYPASS_VERB] in the Server tab."))
+
+/client/proc/open_chronicle()
+	var/datum/chronicle/chronicle = get_chronicle()
+	chronicle.ui_interact(mob)
 
 /client/proc/view_stats()
 	set name = "View Chronicle"
 	set category = "OOC"
 
-	show_round_stats(pick_assoc(GLOB.featured_stats))
+	open_chronicle()
 
 /client/proc/cmd_admin_view_chronicle()
 	set category = "Debug"
@@ -212,21 +221,9 @@ GLOBAL_LIST_EMPTY(respawncounts)
 
 	if(!check_rights(R_ADMIN|R_DEBUG))
 		return
-	show_round_stats(pick_assoc(GLOB.featured_stats))
+	open_chronicle()
 	log_admin("[key_name(src)] opened the Chronicle preview.")
 	SSblackbox.record_feedback("tally", "admin_verb", 1, "View Chronicle")
-
-/client/proc/cmd_admin_view_economics()
-	set category = "Debug"
-	set name = "View Economics"
-	set desc = "Open the Realm Economics panel without waiting for round end."
-
-	if(!check_rights(R_ADMIN|R_DEBUG))
-		return
-	var/datum/economic_chronicle/chronicle = get_economic_chronicle()
-	chronicle.ui_interact(mob)
-	log_admin("[key_name(src)] opened the Realm Economics preview.")
-	SSblackbox.record_feedback("tally", "admin_verb", 1, "View Economics")
 
 /*
  * Call back proc that should be checked in all paths where a client can send messages
@@ -344,6 +341,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 			var/datum/admin_rank/localhost_rank = new("!localhost!", R_EVERYTHING, R_DBRANKS, R_EVERYTHING) //+EVERYTHING -DBRANKS *EVERYTHING
 			new /datum/admins(localhost_rank, ckey, 1, 1)
 	check_localhost_command_bar()
+	announce_testing_bypass()
 
 	//preferences datum - also holds some persistent data for the client (because we may as well keep these datums to a minimum)
 	prefs = GLOB.preferences_datums[ckey]
@@ -435,8 +433,11 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		update_movement_keys()
 
 	if(alert_mob_dupe_login)
-		spawn()
-			alert(mob, "You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
+		if(is_localhost())
+			to_chat(src, span_warning("You have logged in with the same key / IP that is already in round, but because you're in localhost there'll be no popup warning"))
+		else
+			spawn()
+				alert(mob, "You have logged in already with another key this round, please log out of this one NOW or risk being banned!")
 
 	tgui_panel.initialize()
 	stat_panel.initialize(
@@ -560,7 +561,7 @@ GLOBAL_LIST_EMPTY(external_rsc_urls)
 		convert_notes_sql(ckey)
 
 	add_patreon_verbs()
-	is_donator = is_donator(ckey)
+	refresh_donator_status()
 	to_chat(src, get_message_output("message", ckey))
 
 	if(!winexists(src, "asset_cache_browser")) // The client is using a custom skin, tell them.

@@ -43,9 +43,10 @@
 	var/mob/living/living_pawn = controller.pawn
 	if(living_pawn.stat != CONSCIOUS)
 		return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED
-	living_pawn.emote("scream")
-	living_pawn.visible_message(span_danger("[living_pawn] shouts for aid!"))
 	var/atom/current_target = controller.blackboard[target_key]
+	if(!(SEND_SIGNAL(living_pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_CALL_HELP, current_target) & COMPONENT_NPC_BARKED))
+		living_pawn.emote("scream")
+		living_pawn.visible_message(span_danger("[living_pawn] shouts for aid!"))
 
 	for(var/mob/living/carbon/human/ally in view(9, living_pawn))
 		if(ally == living_pawn)

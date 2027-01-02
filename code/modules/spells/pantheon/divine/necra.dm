@@ -320,7 +320,7 @@ GLOBAL_DATUM_INIT(_corpse_sort_ref, /mob, null)
 	var/list/forsaken = list()
 
 	for(var/mob/living/carbon/C in GLOB.dead_mob_list)
-		if(QDELETED(C) || C.burialrited || C.contract_spawned)
+		if(QDELETED(C) || C.burialrited || HAS_TRAIT(C, TRAIT_CONTRACT_SPAWNED))
 			continue
 
 		// --- classification ---
@@ -368,8 +368,8 @@ GLOBAL_DATUM_INIT(_corpse_sort_ref, /mob, null)
 			var/stature_desc = ""
 
 			if(d_list)
-				trait_desc = capitalize(build_coalesce_description_nofluff(d_list, C, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%"))
-				stature_desc = capitalize(build_coalesce_description_nofluff(d_list, C, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%"))
+				trait_desc = build_coalesce_description_nofluff(d_list, C, list(MOB_DESCRIPTOR_SLOT_TRAIT), "%DESC1%")
+				stature_desc = build_coalesce_description_nofluff(d_list, C, list(MOB_DESCRIPTOR_SLOT_STATURE), "%DESC1%")
 
 			descriptor_name = trim("[trait_desc] [stature_desc]")
 

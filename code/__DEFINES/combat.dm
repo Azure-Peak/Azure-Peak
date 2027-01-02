@@ -107,6 +107,8 @@ GLOBAL_LIST_INIT(ranged_draw_curve, list(1, 0.79, 0.58, 0.33, 0.17, 0.08, 0))
 #define ACC_RANGED_VISUAL_REACH 7
 #define ACC_RANGED_FARSIGHT_PENALTY 10
 #define ACC_RANGED_ZCROSS_PENALTY 20
+#define ZCROSS_STRIKE_DELAY TELEGRAPH_DODGEABLE
+#define ZCROSS_RANGED_STRIKE_DELAY TELEGRAPH_SKILLSHOT
 #define ACC_RANGED_NPC_BASE 60
 #define RANGED_ULTRA_PRECISE_HIT_PENALTY -25
 #define RANGED_MAX_PRECISE_HIT_CHANCE 90
@@ -320,6 +322,9 @@ GLOBAL_LIST_INIT(ranged_draw_curve, list(1, 0.79, 0.58, 0.33, 0.17, 0.08, 0))
 #define SHOVE_KNOCKDOWN_HUMAN 30
 #define SHOVE_KNOCKDOWN_TABLE 30
 #define SHOVE_KNOCKDOWN_COLLATERAL 10
+#define KICK_STUN_ANIMAL (3 SECONDS)
+#define KICK_STUN_ANIMAL_COLLATERAL (2 SECONDS)
+#define KICK_STUN_MAX_SIZE MOB_SIZE_HUMAN
 #define SHOVE_CHAIN_PARALYZE 40
 
 //Shove slowdown
@@ -465,6 +470,7 @@ GLOBAL_LIST_INIT(shove_disarming_types, typecacheof(list(
 //Base weapon-defense for an unarmed parry. Multiplied by PARRY_PER_WDEF_POINT to become a parry percentage.
 #define UNARMED_BASE_WDEF_BARE 2		// Bare fists — still bad, but not hopeless
 #define UNARMED_BASE_WDEF_EQUIPPED 8	// Bracers / knuckles / bandages — 80 base parry for expert pugilists
+#define SIMPLEMOB_NATURAL_WDEF_STRONG 4
 
 /// Damage multiplier of silver weapons against mobs with TRAIT_SIMPLE_WOUNDS
 #define SILVER_SIMPLEMOB_DAM_MULT 3
@@ -536,6 +542,8 @@ GLOBAL_LIST_INIT(shove_disarming_types, typecacheof(list(
 	#define TEMPO_DODGE_LOSS_NONE 2
 #define TEMPO_TAG_BINDABLE "defbindable"
 #define TEMPO_TAG_EQUIPTOSS "equiptoss"
+#define TEMPO_MARK_SLOW "markslow"
+#define TEMPO_MARK_EFFECT "markvuln"
 
 #define TEMPO_FACTION_KEEP (1 << 0)
 #define TEMPO_FACTION_WRETCH (1 << 1)

@@ -286,9 +286,6 @@
 					continue
 				candidates += G
 
-			for(var/mob/living/carbon/spirit/bigchungus in GLOB.player_list)
-				candidates += bigchungus
-
 			for(var/mob/dead/new_player/lobby_nerd in GLOB.player_list)
 				candidates += lobby_nerd
 

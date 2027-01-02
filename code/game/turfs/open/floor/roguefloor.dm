@@ -74,6 +74,9 @@
 //	smooth = SMOOTH_MORE
 //	canSmoothWith = list(/turf/closed/mineral/rogue, /turf/closed/mineral, /turf/closed/wall/mineral/rogue/stonebrick, /turf/closed/wall/mineral/rogue/wood, /turf/closed/wall/mineral/rogue/wooddark, /turf/closed/wall/mineral/rogue/decowood, /turf/closed/wall/mineral/rogue/decostone, /turf/closed/wall/mineral/rogue/stone, /turf/closed/wall/mineral/rogue/stone/moss, /turf/open/floor/rogue/cobble, /turf/open/floor/rogue/dirt, /turf/open/floor/rogue/grass)
 	neighborlay = "dirtedge"
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/ruinedwood/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -112,6 +115,9 @@
 	tiled_dirt = FALSE
 	landsound = 'sound/foley/jumpland/grassland.wav'
 	slowdown = 0
+	burn_power = 16
+	spread_chance = 10
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/twig
 	name = "twig flooring"
@@ -123,6 +129,9 @@
 	tiled_dirt = FALSE
 	landsound = 'sound/foley/jumpland/grassland.wav'
 	slowdown = 0
+	burn_power = 16
+	spread_chance = 6
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/twig/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -151,6 +160,9 @@
 	smooth = SMOOTH_MORE
 	landsound = 'sound/foley/jumpland/woodland.wav'
 	canSmoothWith = list(/turf/open/floor/rogue/wood,/turf/open/floor/carpet)
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/wood/nosmooth //these are here so we can put wood floors next to each other but not have them smooth
 	name = "wooden floorboards"
@@ -168,6 +180,9 @@
 	barefootstep = FOOTSTEP_HARD_BAREFOOT
 	clawfootstep = FOOTSTEP_WOOD_CLAW
 	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/woodturned/nosmooth
 	name = "wooden floorboards"
@@ -185,6 +200,9 @@
 	clawfootstep = FOOTSTEP_WOOD_CLAW
 	heavyfootstep = FOOTSTEP_GENERIC_HEAVY
 	tiled_dirt = FALSE
+	burn_power = 30
+	spread_chance = 2
+	burnthrough = TRUE
 
 /turf/open/floor/rogue/rooftop/north
 	dir = 1
@@ -285,7 +303,6 @@
 	canSmoothWith = list(/turf/open/floor/rogue/snow,
 						/turf/open/floor/rogue/frozen_water,)
 	neighborlay = "snowedge"
-	spread_chance = 0
 	snowy = TRUE
 
 /turf/open/floor/rogue/snow/Initialize(mapload)
@@ -305,6 +322,10 @@
 			qdel(C)
 
 	. = ..()
+
+/turf/open/floor/rogue/snow/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
+	return scoop_away_snow(user)
 
 /turf/open/floor/rogue/snow/Crossed(atom/movable/O)
 	..()
@@ -332,7 +353,6 @@
 	canSmoothWith = list(/turf/open/floor/rogue/snowrough,
 						/turf/open/floor/rogue/frozen_water,)
 	neighborlay = "snowroughedge"
-	spread_chance = 0
 
 /turf/open/floor/rogue/snowrough/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -340,6 +360,10 @@
 
 /turf/open/floor/rogue/snowrough/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
+
+/turf/open/floor/rogue/snowrough/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
+	return scoop_away_snow(user)
 
 /turf/open/floor/rogue/snowpatchy
 	name = "patchy snow"
@@ -360,6 +384,10 @@
 
 /turf/open/floor/rogue/snowpatchy/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
+
+/turf/open/floor/rogue/snowpatchy/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
+	return scoop_away_snow(user)
 
 /turf/open/floor/rogue/grasscold
 	name = "tundra grass"
@@ -387,6 +415,10 @@
 
 /turf/open/floor/rogue/grasscold/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
+
+/turf/open/floor/rogue/grasscold/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	to_chat(user, span_warning("There is grass in the way."))
+	return TRUE
 
 /// Mapper-placed flavor grass (grassred/grassyel/grasscold) skips SSseason's normal color-cycling
 /// (keeps its own identity year-round) but still gets this Winter-only ChangeTurf() pair, so it
@@ -426,6 +458,10 @@
 /turf/open/floor/rogue/grassred/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
+/turf/open/floor/rogue/grassred/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	to_chat(user, span_warning("There is grass in the way."))
+	return TRUE
+
 /// See /turf/open/floor/rogue/grasscold/winter for why this exists.
 /turf/open/floor/rogue/grassred/winter
 	icon_state = "snow"
@@ -461,6 +497,10 @@
 /turf/open/floor/rogue/grassyel/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
 
+/turf/open/floor/rogue/grassyel/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	to_chat(user, span_warning("There is grass in the way."))
+	return TRUE
+
 /// See /turf/open/floor/rogue/grasscold/winter for why this exists.
 /turf/open/floor/rogue/grassyel/winter
 	icon_state = "snow"
@@ -489,9 +529,8 @@
 						/turf/open/floor/rogue/snowrough,
 						/turf/open/floor/rogue/frozen_water) // one-sided, see dirt/winter
 	neighborlay = "grassedge"
-
-	spread_chance = 15
 	burn_power = 6
+	spread_chance = 5
 
 /turf/open/floor/rogue/grass/Initialize(mapload)
 	dir = pick(GLOB.cardinals)
@@ -505,6 +544,10 @@
 
 /turf/open/floor/rogue/grass/cardinal_smooth(adjacencies)
 	roguesmooth(adjacencies)
+
+/turf/open/floor/rogue/grass/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	to_chat(user, span_warning("There is grass in the way."))
+	return TRUE
 
 /turf/open/floor/rogue/dirt/ambush
 	name = "dirt"
@@ -583,6 +626,142 @@
 		else
 			qdel(I)
 	.=..()
+
+/turf/open/floor/rogue/dirt/scoop_turf(mob/living/user, datum/component/spade/scoop)
+	if(SSseason.thaw_path_turf(src))
+		return scoop_away_snow(user)
+	switch(scoop.mode)
+		if(SCOOP_MODE_HOLE)
+			scoop_dirt(user, scoop)
+		if(SCOOP_MODE_SOLIDS)
+			sift_solids(user)
+		if(SCOOP_MODE_BAIT)
+			sift_bait(user)
+	return TRUE
+
+/turf/open/floor/rogue/dirt/proc/scoop_dirt(mob/living/user, datum/component/spade/scoop)
+	var/turf/T = src
+	if(!scoop.heldclod && istype(user.rmb_intent, /datum/rmb_intent/strong) && HAS_TRAIT(user, TRAIT_GRAVEROBBER))
+		if(holie && holie.stage >= 3)
+			return
+
+		to_chat(user, span_notice("I tear into the earth, carving out a pit!"))
+
+		if(do_after(user, 2 SECONDS, target = T))
+			var/obj/structure/closet/dirthole/H = null
+
+			if(istype(T, /turf/open/floor/rogue/dirt))
+				var/turf/open/floor/rogue/dirt/curD = T
+				H = curD.holie
+
+			if(!H)
+				if(istype(T, /turf/open/floor/rogue/dirt/road))
+					H = new /obj/structure/closet/dirthole(T)
+				else
+					T.ChangeTurf(/turf/open/floor/rogue/dirt/road, flags = CHANGETURF_INHERIT_AIR)
+					var/turf/open/floor/rogue/dirt/newD = T
+					H = newD.holie
+
+			if(H)
+				H.stage = 3
+				H.faildirt = 0
+				H.climb_offset = 0
+				H.locked = FALSE
+				H.opened = TRUE
+				H.update_icon()
+
+				scoop.hold_clod()
+
+				var/list/spawn_turfs = list(
+					user,
+					get_step(user, NORTH),
+					get_step(user, SOUTH),
+					get_step(user, EAST),
+					get_step(user, WEST)
+				)
+
+				var/spawned = 0
+				for(var/turf/spawnT in spawn_turfs)
+					if(!spawnT) continue
+					new /obj/item/natural/dirtclod(spawnT)
+					spawned++
+					if(spawned >= 3)
+						break
+
+				playsound(T,'sound/items/dig_shovel.ogg', 100, TRUE)
+		return
+
+	if(scoop.heldclod)
+		if(holie && holie.stage < 4)
+			holie.scoop_hole(user, scoop)
+			return
+		// Prevent deleting graves by changing the turf it's on if there is a grave on the turf
+		if(holie)
+			to_chat(user, span_warning("I cannot put the clod here, there's a grave in the way"))
+			return
+		if(istype(T, /turf/open/floor/rogue/dirt/road))
+			scoop.delete_clod()
+			T.ChangeTurf(/turf/open/floor/rogue/dirt, flags = CHANGETURF_INHERIT_AIR)
+		else
+			scoop.drop_clod(T)
+		playsound(T,'sound/items/empty_shovel.ogg', 100, TRUE)
+		return
+
+	if(holie)
+		holie.scoop_hole(user, scoop)
+		return
+	if(istype(T, /turf/open/floor/rogue/dirt/road))
+		new /obj/structure/closet/dirthole(T)
+	else
+		T.ChangeTurf(/turf/open/floor/rogue/dirt/road, flags = CHANGETURF_INHERIT_AIR)
+	scoop.hold_clod()
+	playsound(T,'sound/items/dig_shovel.ogg', 100, TRUE)
+
+/turf/open/floor/rogue/dirt/proc/sift_solids(mob/living/user)
+	var/min_loot = 1
+	var/skill_influence = min(user.get_skill_level(/datum/skill/craft/ceramics) + user.get_skill_level(/datum/skill/labor/mining), 6)
+	playsound(src,'sound/items/dig_shovel.ogg', 100, TRUE)
+	to_chat(user, span_notice("I start digging up solids..."))
+	if(!do_after(user, max((4 - (skill_influence / 2)), 1) SECONDS))	// 4 seconds, down to 1 if our skills are high enough.
+		return
+	min_loot += skill_influence
+	min_loot += (user.STALUC - 10)
+	min_loot += rand(0, 2)
+	for(var/i in 1 to min_loot)
+		if(muddy)
+			if(prob(80))
+				new /obj/item/natural/clay(src)
+			else
+				new /obj/item/natural/stone(src)
+		else
+			if(prob(80))
+				new /obj/item/natural/stone(src)
+			else
+				new /obj/item/natural/clay(src)
+	playsound(src,'sound/items/empty_shovel.ogg', 100, TRUE)
+
+/turf/open/floor/rogue/dirt/proc/sift_bait(mob/living/user)
+	var/min_loot = 1
+	var/skill_influence = min(user.get_skill_level(/datum/skill/labor/fishing) + user.get_skill_level(/datum/skill/misc/medicine), 6)
+	playsound(src,'sound/items/dig_shovel.ogg', 100, TRUE)
+	to_chat(user, span_notice("I start digging up bait..."))
+	if(!do_after(user, max((4 - (skill_influence / 2)), 1) SECONDS))	// 4 seconds, down to 1 if our skills are high enough.
+		return
+	min_loot += skill_influence
+	min_loot += (user.STALUC - 10)
+	min_loot += rand(0, 2)
+	for(var/i in 1 to min_loot)
+		if(muddy)
+			if(prob(5))
+				new /obj/item/natural/worms/grubs(src)
+			else if(prob(20))
+				new /obj/item/natural/worms/leech(src)
+			else
+				new /obj/item/natural/worms(src)
+		else
+			if(prob(50))
+				new /obj/item/natural/worms(src)
+	playsound(src,'sound/items/empty_shovel.ogg', 100, TRUE)
 
 /turf/open/floor/rogue/dirt/Destroy()
 	if(holie)

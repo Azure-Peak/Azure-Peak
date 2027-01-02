@@ -19,7 +19,7 @@
 /// Skeletonizes the owner using shared become_skeleton() proc.
 /datum/antagonist/unbound_death_knight/proc/skeletonize()
 	var/mob/living/carbon/human/L = owner.current
-	L.become_skeleton()
+	L.become_skeleton(FALSE)
 	ADD_TRAIT(L, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(L, TRAIT_SHATTER_KILL, TRAIT_GENERIC)
 	ADD_TRAIT(L, TRAIT_NONAMESTEAL, TRAIT_GENERIC)
@@ -33,7 +33,7 @@
 	var/mob/living/carbon/human/H = owner.current
 	H.cmode_music = 'sound/music/combat_cult.ogg'
 	H.faction = list(FACTION_UNDEAD)
-	H.equipOutfit(/datum/outfit/job/roguetown/unbound_deathknight)
+	H.equip_outfit_async(/datum/outfit/job/roguetown/unbound_deathknight)
 
 /datum/antagonist/unbound_death_knight/greet()
 	sleep(5 SECONDS) // Lets all other messages finish before we start.
@@ -104,6 +104,13 @@
 	to_chat(owner, "<span class='pulsedeath'>Suddenly, you remember your master's last commandment...</span>")
 	owner.announce_objectives()
 
+/datum/outfit/job/roguetown/unbound_deathknight
+	name = "Unbound Death Knight"
+	class_choices = list(
+		/datum/class_choice/unbound_helm,
+		/datum/class_choice/unbound_deathknight_weapon,
+	)
+
 /datum/outfit/job/roguetown/unbound_deathknight/pre_equip(mob/living/carbon/human/H)
 	..()
 
@@ -141,44 +148,56 @@
 	//we allow swift intent, solo full antag undead
 	H.adjust_blindness(-3)
 
-	var/helmets = list(
-		"Pigface Bascinet"	= /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/black,
-		"Guard Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/guard/black,
-		"Barred Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/sheriff/black,
-		"Bucket Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/bucket/black,
-		"Knight Helmet"		= /obj/item/clothing/head/roguetown/helmet/heavy/knight/black,
-		"Visored Sallet"	= /obj/item/clothing/head/roguetown/helmet/sallet/visored/black,
-		"Armet"				= /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/black,
-		"Hounskull Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/black,
-		"Etruscan Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan/black,
-		"Slitted Kettle"	= /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle/black,
-	)
-	var/helmchoice = tgui_input_list(H, "Choose your Helm.", "TAKE UP HELMS", helmets)
-	if(helmchoice != "None")
-		head = helmets[helmchoice]
-
-	var/weapon_choice = tgui_input_list(H, "Choose your weapon.", "TAKE UP ARMS", list("Longsword", "Warhammer", "Halberd"))
-	switch(weapon_choice)
-		if("Longsword")
-			beltl = /obj/item/rogueweapon/scabbard/sword
-			l_hand = /obj/item/rogueweapon/sword/long
-			backl = /obj/item/rogueweapon/shield/tower/metal
-			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
-		if ("Warhammer")
-			beltr = /obj/item/rogueweapon/mace/warhammer/steel
-			backl = /obj/item/rogueweapon/shield/tower/metal
-			H.adjust_skillrank(/datum/skill/combat/maces, 1, TRUE)
-		if("Halberd")
-			backl = /obj/item/rogueweapon/scabbard/gwstrap
-			r_hand = /obj/item/rogueweapon/halberd
-			H.adjust_skillrank(/datum/skill/combat/polearms, 1, TRUE)
-
 	backpack_contents = list(
 		/obj/item/rogueweapon/huntingknife/idagger/steel/special = 1,
 		/obj/item/rogueweapon/scabbard/sheath = 1
 	)
 	H.set_blindness(0)
-	H.select_skeleton_features()
+	var/datum/skeleton_features/features = new(H, FALSE, null, TRUE)
+	var/list/questions = list()
+	var/list/defaults = list()
+	var/list/validators = list()
+	var/list/descriptions = list()
+	features.add_questions(questions, defaults, validators, descriptions)
+	features.apply(H, ask_class_choices(H, questions, defaults, validators, descriptions))
+
+/datum/class_choice/unbound_helm
+	name = "Helm"
+	slot = "head"
+	options = list(
+		"Pigface Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/black,
+		"Steel Savoyard" = /obj/item/clothing/head/roguetown/helmet/heavy/guard/black,
+		"Barred Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/sheriff/black,
+		"Bucket Helmet" = /obj/item/clothing/head/roguetown/helmet/heavy/bucket/black,
+		"Knight's Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/black,
+		"Visored Sallet" = /obj/item/clothing/head/roguetown/helmet/sallet/visored/black,
+		"Armet" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/armet/black,
+		"Hounskull Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/hounskull/black,
+		"Klappvisier Bascinet" = /obj/item/clothing/head/roguetown/helmet/bascinet/etruscan/black,
+		"Slitted Kettle" = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle/black,
+		"None",
+	)
+
+/datum/class_choice/unbound_deathknight_weapon
+	name = "Weapon"
+	options = list(
+		"Longsword" = list(
+			"skills" = list(/datum/skill/combat/swords = SKILL_LEVEL_EXPERT),
+			"beltl" = /obj/item/rogueweapon/scabbard/sword,
+			"l_hand" = /obj/item/rogueweapon/sword/long,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Steel Warhammer" = list(
+			"skills" = list(/datum/skill/combat/maces = SKILL_LEVEL_EXPERT),
+			"beltr" = /obj/item/rogueweapon/mace/warhammer/steel,
+			"backl" = /obj/item/rogueweapon/shield/tower/metal,
+		),
+		"Halberd" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_EXPERT),
+			"backl" = /obj/item/rogueweapon/scabbard/gwstrap,
+			"r_hand" = /obj/item/rogueweapon/halberd,
+		),
+	)
 
 /obj/item/clothing/head/roguetown/helmet/bascinet/pigface/black
 	color = CLOTHING_BLACK

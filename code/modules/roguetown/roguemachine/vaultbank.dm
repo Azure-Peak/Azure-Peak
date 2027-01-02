@@ -11,6 +11,7 @@
 	animate_dmg = TRUE
 	attacked_sound = list("sound/combat/hits/onmetal/metalimpact (1).ogg", "sound/combat/hits/onmetal/metalimpact (2).ogg")
 	var/datum/fund/linked_fund
+	var/vault_area = /area/rogue/indoors/town/vault
 	COOLDOWN_DECLARE(patronage_writ_cooldown)
 	var/fund_warned = FALSE
 	var/alert_jobs = list("Grand Duke", "Steward", "Clerk")
@@ -220,12 +221,6 @@
 	hits_since_lump = 0
 	update_icon()
 
-/obj/structure/roguemachine/vaultbank/proc/gethit(obj/structure/roguemachine/vaultbank)
-	var/oldx = pixel_x
-	animate(src, pixel_x = oldx+2, time = 0.5)
-	animate(pixel_x = oldx-2, time = 0.5)
-	animate(pixel_x = oldx, time = 0.5)
-
 /obj/structure/roguemachine/vaultbank/proc/shaking(obj/structure/roguemachine/vaultbank)
 	var/oldx = pixel_x
 	animate(src, pixel_x = oldx+1, time = 0.5)
@@ -343,7 +338,7 @@
 		return
 
 	user.changeNext_move(CLICK_CD_INTENTCAP)
-	gethit(src)
+	shake_on_hit()
 	if (drilling)
 		playsound(src, 'sound/misc/drillhit.ogg', 70, TRUE)
 		knockitoff += 1
@@ -412,6 +407,8 @@
 		. += span_warning("This jawbank isn't linked to a fund. Notify staff.")
 	. += span_info("You can't use the Jawbank directly. It holds an institution's fund. To withdraw or lend from it, use the Institutional tab at a Meister.")
 	. += span_info("Strike it with any weapon to throttle coins loose. Heavier strikes are louder and more reliable. When coin spills, people nearby and on the floors above and below will hear it.")
+	if(get_fund_id() == "crown")
+		. += get_keep_vault_info(user)
 
 
 /obj/structure/roguemachine/vaultbank/proc/get_authority_label()
@@ -733,13 +730,13 @@
 /obj/structure/roguemachine/vaultbank/church/can_issue_loan(mob/user)
 	if(!user)
 		return FALSE
-	return user.job == "Bishop" || user.job == "Martyr"
+	return has_church_head_authority(user) || user.job == "Martyr"
 
 /obj/structure/roguemachine/vaultbank/church/allowed_rates()
 	return list(0, 10, 15, 20, 25, 50)
 
 /obj/structure/roguemachine/vaultbank/church/get_authority_label()
-	return "the Bishop or Martyr"
+	return "the Bishop, Vicar, or Martyr"
 
 /obj/structure/roguemachine/vaultbank/church/get_patronage_writ_path()
 	return /obj/item/patronage_writ/benefactor
@@ -824,6 +821,7 @@
 	desc = "A biomechanical obelisk that secures the takings of the Azurian Bathhouse. Throttle it with a strike to spill that which is rightfully yours."
 	alert_jobs = list("Bathmaster", "Bathhouse Attendant")
 	alert_location = "the Bathhouse"
+	vault_area = /area/rogue/outdoors/exposed/bath/vault
 	bash_floor = 500
 	lump_payout = 100
 	allowance_groups = list(ALLOWANCE_GROUP_WORKER = "Workers", ALLOWANCE_GROUP_AGENT = "Agents")

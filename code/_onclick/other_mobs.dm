@@ -43,6 +43,10 @@
 			var/datum/intent/dualwield_cached_intent = used_intent
 			dualwield_armed = process_dualwield() // if we return TRUE, we're primed
 			used_intent = dualwield_cached_intent
+		if(isanimal(L) && used_intent.type != INTENT_HELP && L.has_status_effect(/datum/status_effect/buff/clash))
+			var/mob/living/simple_animal/beast = L
+			beast.guard_riposte(src)
+			return
 		if(L.has_status_effect(/datum/status_effect/buff/clash) && L.get_active_held_item() && ishuman(L))
 			var/mob/living/carbon/human/H = L
 			var/obj/item/IM = L.get_active_held_item()
@@ -64,6 +68,7 @@
 		if(L.checkmiss(src))
 			return
 		if(HAS_TRAIT(src, TRAIT_EMPOWERED_UNARMED) || !L.checkdefense(used_intent, src))
+			SEND_SIGNAL(src, COMSIG_HUMAN_MELEE_UNARMED_ATTACK_SUCCESS, L, proximity)
 			L.attack_hand(src, params)
 			if(dualwield_armed && !dualwield_processing)
 				fire_dualwield_paired(L, params)

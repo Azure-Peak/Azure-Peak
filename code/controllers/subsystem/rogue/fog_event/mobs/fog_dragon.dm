@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/revenant/dragon
+	mob_size = MOB_SIZE_MASSIVE
 	name = "drakkyn revenant"
 	desc = "Even the drakkyn arise to enact revenge upon the living. Run."
 	icon = 'modular/icons/mob/96x96/revenant_dragon.dmi'
@@ -32,7 +33,6 @@
 	. = ..()
 
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_INFINITE_STAMINA, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NOHUNGER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_TOXIMMUNE, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_BLOODLOSS_IMMUNE, TRAIT_GENERIC)

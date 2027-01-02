@@ -1,6 +1,7 @@
 
 //see volf.dm for parent animal
 /mob/living/simple_animal/hostile/retaliate/rogue/wolf/dire
+	mob_size = MOB_SIZE_LARGE
 	anatomy_type = /datum/anatomy/quadruped/standard
 	icon = 'icons/roguetown/mob/monster/direvolf.dmi'
 	name = "direvolf"
@@ -30,9 +31,11 @@
 						/obj/item/alch/viscera = 4,
 						/obj/item/natural/fur/wolf = 3,
 						/obj/item/natural/bone = 4)
-	threat_point = THREAT_DEADLY
-	health = BEAR_HEALTH	//volf is 120, direbear is 500
-	maxHealth = BEAR_HEALTH
+	threat_point = THREAT_DANGEROUS_PLUS
+	combat_skill = SKILL_LEVEL_EXPERT
+	health = DIREVOLF_HEALTH	//volf is 120, direbear is 650
+	maxHealth = DIREVOLF_HEALTH
+	base_intents = list(/datum/intent/simple/bite/volf/swift, /datum/intent/simple/bite/crunch/committed, /datum/intent/simple/maul)
 	melee_damage_lower = 50		// Ouch!!
 	melee_damage_upper = 60
 	environment_smash = ENVIRONMENT_SMASH_STRUCTURES // silly furniture won't stop our boy

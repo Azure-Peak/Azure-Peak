@@ -319,7 +319,7 @@
 	LAZYOR(shown_to, viewer)
 
 /obj/effect/track/proc/hide_images()
-	for(var/client/viewer as anything in shown_to)
+	for(var/client/viewer in shown_to)
 		viewer.images -= real_image
 		viewer.images -= marked_image
 	shown_to = null
@@ -462,6 +462,8 @@
 	if(!mind)
 		return
 	if(!(movement_type & GROUND) || (movement_type & (FLOATING|FLYING))) //For some reason some mobs have both ground and flying at once.
+		return
+	if(HAS_TRAIT(src, TRAIT_TRACKLESS))
 		return
 	var/probability = round(track_creation_prob(new_turf), 0.1)
 	if(!probability)

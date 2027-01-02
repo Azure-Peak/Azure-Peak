@@ -151,7 +151,7 @@
 		for(var/turf/T in turfs)
 			if(!isopenturf(T) || (T in burnt_turfs))
 				continue
-			new /obj/effect/hotspot/vampiric(T, 125, 100+T0C, owner.clan)
+			new /obj/effect/hotspot/vampiric(T, owner.clan)
 			for(var/mob/living/L in T.contents)
 				if(L.clan == owner.clan)
 					continue
@@ -168,7 +168,7 @@
 	item_state = null
 	lefthand_file = null
 	righthand_file = null
-	icon = 'icons/roguetown/weapons/special/claws.dmi'
+	icon = 'icons/roguetown/weapons/melee/unarmed32.dmi'
 	lefthand_file = 'icons/mob/inhands/weapons/claws_lefthand.dmi'
 	righthand_file = 'icons/mob/inhands/weapons/claws_righthand.dmi'
 	icon_state = "claws"

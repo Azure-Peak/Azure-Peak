@@ -1,63 +1,26 @@
-GLOBAL_LIST_INIT(goblin_aggro, world.file2list("strings/rt/goblinaggrolines.txt"))
-
-GLOBAL_LIST_INIT(goblin_pyromancer_aggro, list(
-	"SFERA IGNA!",
-	"EVOMOO FLAMAS!",
-	"IGNA EERAY!",
-	"VELUM... VELAM... FIRE CURTAIN THING!",
-	"MAYA SFERA IGNA!",
-	"IGNA SFERA BOMBADA!",
-))
-
-GLOBAL_LIST_INIT(goblin_brickomancer_aggro, list(
-	"VALTAREM!",
-	"VALTA... BRICK!",
-	"BRICK!",
-	"MAGIC BRICK!",
-	"ME WIZARD!",
-	"EAT BRICK!",
-))
-
-GLOBAL_LIST_INIT(goblin_knifomancer_aggro, list(
-	"DESPERTA FERRO!",
-	"DESPERTA... KNIFE!",
-	"BRICK IS FOR STUPID!",
-	"ME SMART WIZARD!",
-	"MAGIC KNIFE!",
-	"CATCH KNIFE!",
-))
-
-GLOBAL_LIST_INIT(goblin_magos_aggro, list(
-	"MAGICAE SAGITTA!",
-	"MAGICAY SAGEETA!",
-	"SAGITTA! SAGITTA! SAGITTA!",
-	"ONE SPELL RULE WORLD!",
-	"YOU PRACTICE BLADE! ME PRACTICE BOLT!",
-	"BOLT!",
-))
-
 /mob/living/carbon/human/species/goblin
 	name = "goblin"
 	npc_archetype = /datum/npc_archetype/goblin/warrior
 
 	icon = 'icons/roguetown/mob/monster/goblins.dmi'
 	icon_state = "goblin"
+	MAP_LABEL("GOB")
 	race = /datum/species/goblin
 	gender = MALE
 	blood_toll_bucket = STATS_KILLED_GOBLINS
 	bodyparts = list(/obj/item/bodypart/chest/goblin, /obj/item/bodypart/head/goblin, /obj/item/bodypart/l_arm/goblin,
 					/obj/item/bodypart/r_arm/goblin, /obj/item/bodypart/r_leg/goblin, /obj/item/bodypart/l_leg/goblin)
-	rot_type = /datum/component/rot/corpse/goblin
 	ambushable = FALSE
 	base_intents = list(INTENT_HELP, INTENT_DISARM, INTENT_GRAB, /datum/intent/unarmed/claw)
 	a_intent = INTENT_HELP
 	possible_mmb_intents = list(INTENT_SPECIAL, INTENT_JUMP, INTENT_KICK, INTENT_BITE)
 
 /mob/living/carbon/human/species/goblin/npc
+	MAP_LABEL("GOB")
 	ai_controller = /datum/ai_controller/human_npc
-	dodgetime = 30
 
 /mob/living/carbon/human/species/goblin/siege //Slightly smarter varient for players in seiges, meant to last longer than the regular horde's masses + can do specials to make it worth a midround threat
+	MAP_LABEL("GOB - SIEGE")
 	npc_archetype = /datum/npc_archetype/goblin/siege
 
 /mob/living/carbon/human/species/goblin/siege/after_creation()
@@ -68,6 +31,7 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 	real_name = "goblin soldier"
 
 /mob/living/carbon/human/species/goblin/npc/siege //Slightly smarter varient for sieges
+	MAP_LABEL("GOB - SIEGE")
 	ai_controller = /datum/ai_controller/human_npc
 	setparrytime = 30 //More competent than their lobotomised counterparts and can parry
 	a_intent = INTENT_HELP
@@ -91,56 +55,89 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 	ambush_faction = "goblins"
 
 /mob/living/carbon/human/species/goblin/npc/archer
+	MAP_LABEL("GOB - ARC")
 	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/goblin/archer
 
 /mob/living/carbon/human/species/goblin/npc/slinger
+	MAP_LABEL("GOB - SLING")
 	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/goblin/slinger
 
 /mob/living/carbon/human/species/goblin/npc/archer/cave
+	MAP_LABEL("CAVEGOB - ARC")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/archer/sea
+	MAP_LABEL("SEAGOB - ARC")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/archer/moon
+	MAP_LABEL("MOONGOB - ARC")
 	npc_archetype = /datum/npc_archetype/goblin/archer/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/archer/hell
+	MAP_LABEL("HELLGOB - ARC")
 	npc_archetype = /datum/npc_archetype/goblin/archer/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/slinger/cave
+	MAP_LABEL("CAVEGOB - SLING")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/slinger/sea
+	MAP_LABEL("SEAGOB - SLING")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/slinger/moon
+	MAP_LABEL("MOONGOB - SLING")
 	npc_archetype = /datum/npc_archetype/goblin/slinger/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/slinger/hell
+	MAP_LABEL("HELLGOB - SLING")
 	npc_archetype = /datum/npc_archetype/goblin/slinger/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/bomber/cave
+	MAP_LABEL("CAVEGOB - BOMB")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/bomber/sea
+	MAP_LABEL("SEAGOB - BOMB")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/bomber/moon
+	MAP_LABEL("MOONGOB - BOMB")
 	npc_archetype = /datum/npc_archetype/goblin/bomber/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/bomber/hell
+	MAP_LABEL("HELLGOB - BOMB")
 	npc_archetype = /datum/npc_archetype/goblin/bomber/hell
 	race = /datum/species/goblin/hell
 
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant
+	MAP_LABEL("GOB - BOMB LT")
+	threat_point = THREAT_MODERATE + THREAT_CASTER_PREMIUM
+	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/sea
+	MAP_LABEL("SEAGOB - BOMB LT")
+	race = /datum/species/goblin/sea
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/moon
+	MAP_LABEL("MOONGOB - BOMB LT")
+	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant/moon
+	race = /datum/species/goblin/moon
+/mob/living/carbon/human/species/goblin/npc/bomber/lieutenant/hell
+	MAP_LABEL("HELLGOB - BOMB LT")
+	npc_archetype = /datum/npc_archetype/goblin/bomber/lieutenant/hell
+	race = /datum/species/goblin/hell
+
 /mob/living/carbon/human/species/goblin/hell
+	MAP_LABEL("HELLGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/hell
 	name = "hell goblin"
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/hell
+	MAP_LABEL("HELLGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/ambush/hell
+	MAP_LABEL("HELLGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/hell
 	race = /datum/species/goblin/hell
 
@@ -154,14 +151,17 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 	H.visible_message("<span class='blue'>Infernal dust falls from [H]!</span>")
 
 /mob/living/carbon/human/species/goblin/cave
+	MAP_LABEL("CAVEGOB")
 	npc_archetype = null // Player goblin job spawns into this type, it brings its own stats and gear
 	name = "cave goblin"
 	race = /datum/species/goblin/cave
 
 /mob/living/carbon/human/species/goblin/npc/cave
+	MAP_LABEL("CAVEGOB")
 	race = /datum/species/goblin/cave
 
 /mob/living/carbon/human/species/goblin/npc/ambush/cave
+	MAP_LABEL("CAVEGOB")
 	threat_point = THREAT_TRASH
 	race = /datum/species/goblin/cave
 
@@ -170,13 +170,16 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 	raceicon = "goblin_cave"
 
 /mob/living/carbon/human/species/goblin/sea
+	MAP_LABEL("SEAGOB")
 	name = "sea goblin"
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/sea
+	MAP_LABEL("SEAGOB")
 	threat_point = THREAT_TRASH
 	ambush_faction = "goblins"
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/ambush/sea
+	MAP_LABEL("SEAGOB")
 	threat_point = THREAT_TRASH
 	race = /datum/species/goblin/sea
 /datum/species/goblin/sea
@@ -184,13 +187,16 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 	id = "goblin_sea"
 
 /mob/living/carbon/human/species/goblin/moon
+	MAP_LABEL("MOONGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/moon
 	name = "moon goblin"
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/moon
+	MAP_LABEL("MOONGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/ambush/moon
+	MAP_LABEL("MOONGOB")
 	npc_archetype = /datum/npc_archetype/goblin/warrior/moon
 	threat_point = THREAT_TRASH
 	race = /datum/species/goblin/moon
@@ -257,7 +263,7 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 	H.update_transform()
 	return TRUE
 
-/mob/living/carbon/human/species/goblin/update_body()
+/mob/living/carbon/human/species/goblin/update_body(redraw = FALSE)
 	remove_overlay(BODY_LAYER)
 	if(!dna || !dna.species)
 		return
@@ -326,7 +332,7 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 	..()
 	// Goblins shrug off their own bottle bombs
 	ADD_TRAIT(src, TRAIT_HARDSOLE, INNATE_TRAIT)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.goblin_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin)
 	gender = MALE
 	if(src.dna && src.dna.species)
 		src.dna.species.soundpack_m = GLOB.voice_packs[/datum/voicepack/other/goblin]
@@ -347,9 +353,10 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 		charflaws.Remove(cf)
 		QDEL_NULL(cf)
 	update_body()
-	faction = list(FACTION_ORCS)
+	faction -= FACTION_NEUTRAL
+	faction |= FACTION_ORCS
 	if(is_species(src, /datum/species/goblin/hell))
-		faction += FACTION_INFERNAL
+		faction |= FACTION_INFERNAL
 		ADD_TRAIT(src, TRAIT_FIRE_RESIST, TRAIT_GENERIC) //50% less fire damage.
 	name = "goblin"
 	real_name = "goblin"
@@ -363,49 +370,6 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 	if(is_species(src, /datum/species/goblin/sea))
 		ADD_TRAIT(src, TRAIT_NOBREATH, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_TOXIMMUNE, TRAIT_GENERIC)
-	AddComponent(/datum/component/npc_death_line, GLOB.npc_death_lines_goblin, 25)
-
-/datum/component/rot/corpse/goblin/process()
-	var/amt2add = 10 //1 second
-	var/time_elapsed = last_process ? (world.time - last_process)/10 : 1
-	if(last_process)
-		amt2add = ((world.time - last_process)/10) * amt2add
-	last_process = world.time
-	amount += amt2add
-	if(has_world_trait(/datum/world_trait/pestra_mercy))
-		amount -= 5 * time_elapsed
-	var/mob/living/carbon/C = parent
-	if(!C)
-		qdel(src)
-		return
-	if(C.stat != DEAD)
-		qdel(src)
-		return
-	var/should_update = FALSE
-	if(amount > 20 MINUTES)
-		for(var/obj/item/bodypart/B in C.bodyparts)
-			if(!B.skeletonized)
-				B.skeletonized = TRUE
-				should_update = TRUE
-	else if(amount > 12 MINUTES)
-		for(var/obj/item/bodypart/B in C.bodyparts)
-			if(!B.rotted)
-				B.rotted = TRUE
-				should_update = TRUE
-			if(B.rotted)
-				var/turf/open/T = C.loc
-				if(istype(T))
-					T.pollute_turf(/datum/pollutant/rot, 1)
-	if(should_update)
-		C.update_body()
-	if(amount > 20 MINUTES)
-		if(C.mind || C.last_mind || C.ckey)
-			qdel(src)
-			return
-		if(amount > 25 MINUTES)
-			qdel(src)
-			C.dust(drop_items = FALSE)
-
 
 //////////////////	OUTFITS	//////////////////
 /datum/outfit/job/roguetown/npc/goblin/pre_equip(mob/living/carbon/human/H)
@@ -422,7 +386,7 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 			armor = /obj/item/clothing/suit/roguetown/armor/leather/hide/goblin
 			H.name = "goblin pyromancer"
 			H.real_name = "goblin pyromancer"
-			SEND_SIGNAL(H, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.goblin_pyromancer_aggro, TRUE)
+			H.AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/pyromancer)
 	else
 		H.STACON = 4
 	H.STAWIL = 4
@@ -486,79 +450,95 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 	//Upto is nessessary so latejoin goblins on raids don't have EXPERT SKILLS WHAAAAAAAAAT
 
 /mob/living/carbon/human/species/goblin/npc/bomber
+	MAP_LABEL("GOB - BOMB")
 	name = "goblin pyromancer"
 	threat_point = THREAT_MODERATE
 	npc_archetype = /datum/npc_archetype/goblin/bomber
 
 /mob/living/carbon/human/species/goblin/npc/bomber/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.goblin_pyromancer_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/pyromancer)
 	name = "goblin pyromancer"
 	real_name = "goblin pyromancer"
 
 /mob/living/carbon/human/species/goblin/npc/brickomancer
+	MAP_LABEL("GOB - BRICK")
 	name = "goblin brickomancer"
 	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/goblin/brickomancer
 
 /mob/living/carbon/human/species/goblin/npc/brickomancer/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.goblin_brickomancer_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/brickomancer)
 	name = "goblin brickomancer"
 	real_name = "goblin brickomancer"
 
 /mob/living/carbon/human/species/goblin/npc/brickomancer/cave
+	MAP_LABEL("CAVEGOB - BRICK")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/brickomancer/sea
+	MAP_LABEL("SEAGOB - BRICK")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/brickomancer/moon
+	MAP_LABEL("MOONGOB - BRICK")
 	npc_archetype = /datum/npc_archetype/goblin/brickomancer/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/brickomancer/hell
+	MAP_LABEL("HELLGOB - BRICK")
 	npc_archetype = /datum/npc_archetype/goblin/brickomancer/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/knifomancer
+	MAP_LABEL("GOB - KNIFE")
 	name = "goblin knifomancer"
 	threat_point = THREAT_LOW
 	npc_archetype = /datum/npc_archetype/goblin/knifomancer
 
 /mob/living/carbon/human/species/goblin/npc/knifomancer/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.goblin_knifomancer_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/knifomancer)
 	name = "goblin knifomancer"
 	real_name = "goblin knifomancer"
 
 /mob/living/carbon/human/species/goblin/npc/knifomancer/cave
+	MAP_LABEL("CAVEGOB - KNIFE")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/knifomancer/sea
+	MAP_LABEL("SEAGOB - KNIFE")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/knifomancer/moon
+	MAP_LABEL("MOONGOB - KNIFE")
 	npc_archetype = /datum/npc_archetype/goblin/knifomancer/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/knifomancer/hell
+	MAP_LABEL("HELLGOB - KNIFE")
 	npc_archetype = /datum/npc_archetype/goblin/knifomancer/hell
 	race = /datum/species/goblin/hell
 
 /mob/living/carbon/human/species/goblin/npc/magos
+	MAP_LABEL("GOB - MAGE")
 	name = "goblin magos"
 	threat_point = THREAT_MODERATE
 	npc_archetype = /datum/npc_archetype/goblin/magos
 
 /mob/living/carbon/human/species/goblin/npc/magos/after_creation()
 	..()
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.goblin_magos_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/goblin/magos)
 	name = "goblin magos"
 	real_name = "goblin magos"
 
 /mob/living/carbon/human/species/goblin/npc/magos/cave
+	MAP_LABEL("CAVEGOB - MAGE")
 	race = /datum/species/goblin/cave
 /mob/living/carbon/human/species/goblin/npc/magos/sea
+	MAP_LABEL("SEAGOB - MAGE")
 	race = /datum/species/goblin/sea
 /mob/living/carbon/human/species/goblin/npc/magos/moon
+	MAP_LABEL("MOONGOB - MAGE")
 	npc_archetype = /datum/npc_archetype/goblin/magos/moon
 	race = /datum/species/goblin/moon
 /mob/living/carbon/human/species/goblin/npc/magos/hell
+	MAP_LABEL("HELLGOB - MAGE")
 	npc_archetype = /datum/npc_archetype/goblin/magos/hell
 	race = /datum/species/goblin/hell
 
@@ -632,8 +612,7 @@ GLOBAL_LIST_INIT(goblin_magos_aggro, list(
 	if(N.mind)
 		N.mind.add_antag_datum(new /datum/antagonist/goblin()) //Ensures we are in fact, a goblin (so friend/foe examines + admin antag tracking)
 	to_chat(N, span_danger("You are a disposable antagonist, expect to die rather quickly. Now go cause problems and stir some conflict! Remember to roleplay where possible."))
-	if(!N.cmode)	//Turns on combat mode if its not on, so you're immedately ready to do your thing
-		N.toggle_cmode()
+	N.set_cmode(TRUE)
 	qdel(user)
 
 

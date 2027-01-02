@@ -27,10 +27,6 @@
 		seton(TRUE)
 	. = ..()
 
-/obj/machinery/light/rogue/weather_trigger(W)
-	if(W==/datum/weather/rain)
-		START_PROCESSING(SSweather,src)
-
 /obj/machinery/light/rogue/OnCrafted(dirin, user)
 	. = ..()
 	can_damage = TRUE
@@ -95,15 +91,8 @@
 		update_icon()
 		if(soundloop)
 			soundloop.start()
-		addtimer(CALLBACK(src, PROC_REF(trigger_weather)), rand(5,20))
 		on_ignited()
 		return TRUE
-
-/obj/proc/trigger_weather()
-	if(!QDELETED(src))
-		if(isturf(loc))
-			var/turf/T = loc
-			T.trigger_weather(src)
 
 /obj/machinery/light/rogue/CanAStarPass(ID, to_dir, atom/movable/caller)
 	if(on && crossfire && isliving(caller))
@@ -247,6 +236,7 @@
 				return
 			if(user.used_intent?.type != INTENT_SPLASH)
 				W.spark_act()
+				user.log_arson(W, src)
 	. = ..()
 
 /obj/machinery/light/rogue/take_damage(damage_amount, damage_type = BRUTE, damage_flag = 0, sound_effect = 1)

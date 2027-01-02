@@ -76,9 +76,11 @@ LICH SKELETONS
 
 	H.adjust_blindness(-3)
 	var/weapons = list("Gladius","Khopesh","Shortsword","Axe","Flail")
-	var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "RAGE AGAINST THE LYVING.", weapons)
+	var/legionnairesidearm = list("A Javelin's Bag + Ancient Shield", "A Throwing Net + Ancient Shield", "A Sling With Decrepit Pellets + Wooden Shield", "An Ancient Dagger + Ancient Shield")
+	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak + Greathood", "Black Toga")
+	var/list/answers = H.select_skeleton_features(TRUE, list("Weapon" = weapons, "Sidearm" = legionnairesidearm, "Cloak" = tabards), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
-	switch(weapon_choice)
+	switch(answers?["Weapon"])
 		if("Gladius")
 			beltr = /obj/item/rogueweapon/sword/short/gladius/pagladius
 			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
@@ -94,9 +96,7 @@ LICH SKELETONS
 		if("Flail")
 			beltr = /obj/item/rogueweapon/flail/sflail/paflail
 			H.adjust_skillrank(/datum/skill/combat/whipsflails, 1, TRUE)
-	var/legionnairesidearm = list("A Javelin's Bag + Ancient Shield", "A Throwing Net + Ancient Shield", "A Sling With Decrepit Pellets + Wooden Shield", "An Ancient Dagger + Ancient Shield")
-	var/legionnairesidearm_choice = tgui_input_list(H, "Choose your SYDEARM.", "RAGE AGAINST THE LYVING.", legionnairesidearm)
-	switch(legionnairesidearm_choice)
+	switch(answers?["Sidearm"])
 		if("A Javelin's Bag + Ancient Shield")
 			beltl = /obj/item/quiver/javelin/paalloy
 			backr = /obj/item/rogueweapon/shield/bronze/paalloy
@@ -111,9 +111,7 @@ LICH SKELETONS
 		if("An Ancient Dagger + Ancient Shield")
 			beltl = /obj/item/rogueweapon/huntingknife/idagger/steel/padagger
 			backr = /obj/item/rogueweapon/shield/bronze/paalloy
-	var/tabards = list("Black Jupon", "Black Tabard", "Black Cloak + Greathood", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR MASTER'S HERALDRY.", tabards)
-	switch(tabard_choice)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich
 		if("Black Tabard")
@@ -181,9 +179,10 @@ LICH SKELETONS
 	)
 	H.adjust_blindness(-3)
 	var/weapons = list("Bow & 24 Arrows", "Bow & 24 Broadheads", "Longbow & 24 Arrows", "Longbow & 24 Broadheads", "Crossbow & 16 Bolts", "Sling + Ancient Shield")
-	var/weapon_choice = tgui_input_list(H, "Choose your MISSILE.", "CONDEMN THE LYVING FROM AFAR.", weapons)
+	var/tabards = list("Black Cloak + Greathood", "Black Jupon", "Black Tabard", "Black Toga")
+	var/list/answers = H.select_skeleton_features(TRUE, list("Missile" = weapons, "Cloak" = tabards), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
-	switch(weapon_choice)
+	switch(answers?["Missile"])
 		if("Bow & 24 Arrows")
 			l_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/bow
 			beltl = /obj/item/quiver/paalloy
@@ -210,9 +209,7 @@ LICH SKELETONS
 			H.adjust_skillrank(/datum/skill/combat/slings, 1, TRUE)
 			H.adjust_skillrank(/datum/skill/combat/shields, 2, TRUE) //Not enough to do shield specials w/knifepick or stabs, go legionnaire for that.
 			backr = /obj/item/rogueweapon/shield/bronze/paalloy // the midground for less damage output w/more defensive value vs ranged in turn. Yes you can use the sling with it.
-	var/tabards = list("Black Cloak + Greathood", "Black Jupon", "Black Tabard", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR MASTER'S HERALDRY.", tabards)
-	switch(tabard_choice)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich
 		if("Black Tabard")
@@ -280,9 +277,11 @@ LICH SKELETONS
 
 	H.adjust_blindness(-3)
 	var/weapons = list("Greatweapon - Greatsword, -2 CON / +2 STR / -1 SPD", "Greatweapon - Grand Mace, -3 CON / +2 STR / -1 SPD", "Pikeman - Spear, +1 STR", "Pikeman - Bardiche, +1 STR", "Shieldbearer - Mace + Shield, +3 WIL / -1 SPD", "Shieldbearer - Warhammer + Shield, +3 WIL / -1 SPD")
-	var/weapon_choice = tgui_input_list(H, "Choose your DISCIPLINE.", "DEVASTATE THE LYVING UP CLOSE.", weapons)
+	var/armors = list("Sayovard + Cuirass & Hauberk", "Bascinet + Heavy Hauberk")
+	var/tabards = list("Black Tabard", "Black Jupon", "Black Cloak + Greathood", "Black Toga")
+	var/list/answers = H.select_skeleton_features(TRUE, list("Discipline" = weapons, "Plate" = armors, "Cloak" = tabards), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
-	switch(weapon_choice)
+	switch(answers?["Discipline"])
 		if("Greatweapon - Greatsword, -2 CON / +2 STR / -1 SPD") //Nasty Special, decent strength, slower, lower con.
 			r_hand = /obj/item/rogueweapon/greatsword/paalloy
 			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE) //Tradeoff is no expert shield skill + -2 CON
@@ -317,9 +316,7 @@ LICH SKELETONS
 			H.adjust_skillrank(/datum/skill/combat/shields, 2, TRUE) //Upto expert
 			H.change_stat(STATKEY_WIL, 3)
 			H.change_stat(STATKEY_SPD, -1)
-	var/armors = list("Sayovard + Cuirass & Hauberk", "Bascinet + Heavy Hauberk")
-	var/armor_choice = tgui_input_list(H, "Choose your PLATE.", "SHRUG OFF THINE BLOWS.", armors)
-	switch(armor_choice)
+	switch(answers?["Plate"])
 		if("Sayovard + Cuirass & Hauberk")
 			head = /obj/item/clothing/head/roguetown/helmet/heavy/guard/paalloy
 			shirt = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy
@@ -330,9 +327,7 @@ LICH SKELETONS
 			wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy/chain
 			shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/light
 			armor = /obj/item/clothing/suit/roguetown/armor/chainmail/hauberk/paalloy/heavy
-	var/tabards = list("Black Tabard", "Black Jupon", "Black Cloak + Greathood", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR MASTER'S HERALDRY.", tabards)
-	switch(tabard_choice)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich
 		if("Black Tabard")
@@ -363,6 +358,7 @@ LICH SKELETONS
 	H.STAWIL = 10
 	H.STAINT = 6
 	H.STAPER = 9
+	H.STALUC = 12
 
 	//No medium armor because avantyne half-plate exists and we don't want legionarrie ++
 	ADD_TRAIT(H, TRAIT_HOMESTEAD_EXPERT, TRAIT_GENERIC)
@@ -426,9 +422,10 @@ LICH SKELETONS
 
 	H.adjust_blindness(-3)
 	var/tabards = list("Black Cloak", "Black Jupon", "Black Tabard", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR MASTER'S HERALDRY.", tabards)
+	var/hats = list("Function (Gilbranze Helmet)", "Form (Sapper Cap)")
+	var/list/answers = H.select_skeleton_features(TRUE, list("Cloak" = tabards, "Hat" = hats), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
-	switch(tabard_choice)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich
 		if("Black Tabard")
@@ -438,9 +435,7 @@ LICH SKELETONS
 		if("Black Toga")
 			cloak = /obj/item/clothing/cloak/tabard/toga/lich
 
-	var/hats = list("Function (Gilbranze Helmet)", "Form (Sapper Cap)")
-	var/hat_choice = tgui_input_list(H, "Choose your HAT.", "ARMOR OR STYLE.", hats)
-	switch(hat_choice)
+	switch(answers?["Hat"])
 		if("Function (Gilbranze Helmet)")
 			head = /obj/item/clothing/head/roguetown/helmet/kettle/minershelm
 		if("Form (Sapper Cap)")
@@ -511,18 +506,17 @@ LICH SKELETONS
 
 	H.adjust_blindness(-3)
 	var/weapons = list("Gladius", "Dagger")
-	var/weapon_choice = tgui_input_list(H, "Choose your SIDEARM.", "BREAK THE CASTLES WHICH HIDE THE LYVING.", weapons)
+	var/tabards = list("Black Cloak + Greathood", "Black Jupon", "Black Toga")
+	var/list/answers = H.select_skeleton_features(TRUE, list("Sidearm" = weapons, "Cloak" = tabards), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
-	switch(weapon_choice)
+	switch(answers?["Sidearm"])
 		if("Gladius")
 			beltr = /obj/item/rogueweapon/sword/short/gladius/pagladius
 			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
 		if("Dagger")
 			beltr = /obj/item/rogueweapon/huntingknife/idagger/steel/padagger
 			H.adjust_skillrank(/datum/skill/combat/knives, 1, TRUE)
-	var/tabards = list("Black Cloak + Greathood", "Black Jupon", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR MASTER'S HERALDRY.", tabards)
-	switch(tabard_choice)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich
 		if("Black Cloak + Greathood")
@@ -592,9 +586,10 @@ LICH SKELETONS
 
 	H.adjust_blindness(-3)
 	var/weapons = list("Flamberge", "Flail + Greatshield")
-	var/weapon_choice = tgui_input_list(H, "Choose your GREATWEAPON.", "FELL THE CHAMPIONS OF THE LYVING.", weapons)
+	var/tabards = list("Black Tabard", "Black Jupon", "Black Toga")
+	var/list/answers = H.select_skeleton_features(TRUE, list("Greatweapon" = weapons, "Cloak" = tabards), name_role = "FORTIFIED SKELETON")
 	H.set_blindness(0)
-	switch(weapon_choice)
+	switch(answers?["Greatweapon"])
 		if("Flamberge")
 			r_hand = /obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy //Distance and damage as well as crowd control with high strength.
 			backr = /obj/item/rogueweapon/scabbard/gwstrap
@@ -604,9 +599,7 @@ LICH SKELETONS
 			l_hand = /obj/item/rogueweapon/shield/bronze/great/paalloy //study, range resistance vs range to tradeoff for no reach + sweep.
 			H.adjust_skillrank(/datum/skill/combat/whipsflails, 1, TRUE)
 			H.adjust_skillrank(/datum/skill/combat/shields, 1, TRUE)
-	var/tabards = list("Black Tabard", "Black Jupon", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR MASTER'S HERALDRY.", tabards)
-	switch(tabard_choice)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich
 		if("Black Tabard")
@@ -689,13 +682,21 @@ LICH SKELETONS
 		H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 0, "utilities" = 5))
 
 	H.adjust_blindness(-3)
+	var/list/questions = list()
+	switch(spellblade_chant_selected)
+		if("blade")
+			questions["Blade"] = list("Ancient Khopesh", "Ancient Longsword", "Ancient Dagger")
+		if("phalangite")
+			questions["Spear"] = list("Ancient Spear", "Ancient Bardiche")
+		if("macebearer")
+			questions["Weapon"] = list("Ancient Mace", "Ancient Warhammer", "Ancient Grand Mace", "Ancient Flail", "Ancient Alloy Axe", "Steel Greataxe")
+	questions["Cloak"] = list("Black Tabard", "Black Jupon", "Black Toga")
+	var/list/answers = H.select_skeleton_features(TRUE, questions, name_role = "FORTIFIED SKELETON")
 	// used to handle skill assignment automatically
 	var/obj/item/rogueweapon/granted_weapon = null
 	switch(spellblade_chant_selected)
 		if("blade")
-			var/weapons = list("Ancient Khopesh", "Ancient Longsword", "Ancient Dagger")
-			var/weapon_choice = tgui_input_list(H, "Choose your BLADE.", "RAGE AGAINST THE LYVING.", weapons)
-			switch(weapon_choice)
+			switch(answers?["Blade"])
 				if("Ancient Khopesh")
 					beltr = granted_weapon = /obj/item/rogueweapon/sword/sabre/palloy
 				if("Ancient Longsword")
@@ -703,9 +704,7 @@ LICH SKELETONS
 				if("Ancient Dagger")
 					beltr = granted_weapon = /obj/item/rogueweapon/huntingknife/idagger/steel/padagger
 		if("phalangite")
-			var/weapons = list("Ancient Spear", "Ancient Bardiche")
-			var/weapon_choice = tgui_input_list(H, "Choose your SPEAR.", "RAGE AGAINST THE LYVING.", weapons)
-			switch(weapon_choice)
+			switch(answers?["Spear"])
 				if("Ancient Spear")
 					r_hand = granted_weapon = /obj/item/rogueweapon/spear/paalloy
 					backr = /obj/item/rogueweapon/scabbard/gwstrap
@@ -713,9 +712,7 @@ LICH SKELETONS
 					r_hand = granted_weapon = /obj/item/rogueweapon/halberd/bardiche/paalloy
 					backr = /obj/item/rogueweapon/scabbard/gwstrap
 		if("macebearer")
-			var/weapons = list("Ancient Mace", "Ancient Warhammer", "Ancient Grand Mace", "Ancient Alloy Axe", "Steel Greataxe")
-			var/weapon_choice = tgui_input_list(H, "Choose your WEAPON.", "RAGE AGAINST THE LYVING.", weapons)
-			switch(weapon_choice)
+			switch(answers?["Weapon"])
 				if("Ancient Mace")
 					beltr = granted_weapon = /obj/item/rogueweapon/mace/steel/palloy
 				if("Ancient Warhammer")
@@ -723,6 +720,8 @@ LICH SKELETONS
 				if("Ancient Grand Mace")
 					r_hand = granted_weapon = /obj/item/rogueweapon/mace/goden/steel/paalloy
 					backr = /obj/item/rogueweapon/scabbard/gwstrap
+				if("Ancient Flail")
+					beltr = granted_weapon = /obj/item/rogueweapon/flail/sflail/paflail
 				if("Ancient Alloy Axe")
 					beltr = granted_weapon = /obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe
 				if("Steel Greataxe")
@@ -742,9 +741,7 @@ LICH SKELETONS
 		existing_eyes.Remove(H, TRUE)
 		existing_eyes.Insert(H)
 
-	var/tabards = list("Black Tabard", "Black Jupon", "Black Toga")
-	var/tabard_choice = tgui_input_list(H, "Choose your CLOAK.", "BEAR YOUR MASTER'S HERALDRY.", tabards)
-	switch(tabard_choice)
+	switch(answers?["Cloak"])
 		if("Black Jupon")
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich
 		if("Black Tabard")
@@ -834,7 +831,7 @@ LICH SKELETONS
 	H.adjust_blindness(-3)
 
 	//Our offensive kit
-	H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_blast/inhumen)
+	H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
 	H.mind.AddSpell(new /datum/action/cooldown/spell/raise_deadite) //SPREAD THE... ROT? turn-player-corpses-into-player-zombies spell. No skeleton mitosis please.
 	//Our Utility Spells
 	H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular)
@@ -847,6 +844,8 @@ LICH SKELETONS
 
 	H.mind.RemoveSpell(/datum/action/cooldown/spell/miracle/bloodmiracle) //We don't have blood, QOL since we can't use this.
 
+	H.select_skeleton_features(TRUE, name_role = "FORTIFIED SKELETON")
+
 	// Reorder undead eyes action to the end, hacky but makes it easier to focus.
 	var/obj/item/organ/eyes/existing_eyes = H.getorganslot(ORGAN_SLOT_EYES)
 	if(existing_eyes)
@@ -855,9 +854,8 @@ LICH SKELETONS
 
 	H.energy = H.max_energy
 
-/////////////////////////////
-// UNIQUE ITEMS!			//
-/////////////////////////////
+// Deadite-specific Unique Items.
+	// Rule of thumb; don't make any of this craftable. You should only be able to find it off the dead(ites).
 /obj/item/clothing/suit/roguetown/armor/vestments_padded/lich //Zizo acolyte esc-robes, armor is meant to be the same as padded vestaments
 	name = "decrepit unholy undervestaments"
 	desc = "Roughspun fabrics, silks and burlap from beyond your lyfetyme, wrapped and coiled around the waist uncomfortably tight.</br>Its adorned with inverted psycrosses in the stitchwork, a sworn unbreakable promise against the orders that bind this world to stagnation.</br></br>‎<font color='FF0000'>..Just looking at the fabric makes you feel like you're being watched..</font>"
@@ -869,9 +867,7 @@ LICH SKELETONS
 	resistance_flags = FIRE_PROOF //All you get in exchange for herecy-marked gear
 
 /obj/item/clothing/suit/roguetown/armor/vestments_padded/lich/get_examine_highlight_status() //Literally worn by oath-sworn enemies to the Ten and Psydon, there's no subtle-part about this.
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_CLOTHING)
-
-//Do not make this craftable, please. Role Specific. ^
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_CLOTHING))
 
 /obj/item/clothing/wrists/roguetown/bracers/cloth/lich
 	name = "decrepit padded wrappings"
@@ -900,36 +896,27 @@ LICH SKELETONS
 	resistance_flags = FIRE_PROOF //All you get in exchange for herecy-marked gear
 
 /obj/item/clothing/head/roguetown/roguehood/lich_sectarian/get_examine_highlight_status() //Literally worn by oath-sworn enemies to the Ten and Psydon, there's no subtle-part about this.
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_CLOTHING)
-
-//Do not make this craftable, please. Role Specific. ^
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_ZIZO_CLOTHING))
 
 /obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket/lich
 	name = "decrepit sapper jacket"
 	desc = "A jacket of rugged leather with some scraps of fur and roughspun fabrics from beyond your lyfetime, donned by those who are condemned to toil forevermore."
 	color = "#d6bbbb"
 
-//Do not make this craftable, please. Role Specific. ^
-
 /obj/item/clothing/head/roguetown/articap/lich
 	name = "decrepit sapper cap"
 	desc = "A cap of decrepit leather from beyond your lyfetime, donned by those who are condemned forever to restless toil. </br>It holds an eerie resemblence to those worn by artificers of this dae and yil."
 	color = "#d6bbbb"
 
-//Do not make this craftable, please. Role Specific. ^
-
 /obj/item/clothing/under/roguetown/trou/artipants/lich
 	name = "decrepit sapper trousers"
 	desc = "A set of trousers of leathers and roughspun fabric from beyond your lyfetime, donned by those who are condemned to toil forevermore."
-
-//Do not make this craftable, please. Role Specific. ^
 
 /obj/item/clothing/suit/roguetown/shirt/undershirt/artificer/lich
 	name = "decrepit sapper shirt"
 	desc = "A shirt of roughspun fabrics and leather from beyond your lyfetime, donned by those who are condemned to toil forevermore."
 	color = "#d6bbbb"
 
-//Do not make this craftable, please. Role Specific. ^
 
 /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith/lich
 	name = "decrepit forge gauntlets"
@@ -1013,77 +1000,3 @@ LICH SKELETONS
 	icon_state = "guard_hood" // The same as the guard hood however to break it from using the lords colors it has been given its own item path
 	item_state = "guard_hood"
 	body_parts_covered = CHEST
-
-/obj/item/rogueweapon/greatsword/grenz/flamberge/aalloy
-	name = "decrepit flamberge"
-	desc = "Rotted metal and decaying bogleather, meticulously woven together to fashion a flame-bladed swan song for Psydonia's final descendants. </br>'Oh, how valiant His sacrifice was! But now He lies, sleeping and witless to the world-anew.' </br>'And now, He sleeps. And now, He weeps.'"
-	icon_state = "ancientflamb"
-	smeltresult = /obj/item/ingot/aaslag
-	max_integrity = 150
-	force = 12 //Lower than one-handed zwei, higher than decrepit greatsword
-	force_wielded = 28 //Slightly lower than zwei wielded, +3 over decrepit greatsword
-	blade_dulling = DULLING_SHAFT_CONJURED
-	color = "#bb9696"
-	smeltresult = /obj/item/ingot/aaslag
-	anvilrepair = null
-
-/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy
-	name = "ancient flamberge"
-	desc = "Polished gilbranze and velvety saigaleather, masterfully bound together to hewn a greatsword of archaic opulence. One must remember that even the undying aren't consigned to the Archdevil's grasp; for those of true faith and nobleheartedness can persist in penitence."
-	icon_state = "ancientflamb"
-	smeltresult = /obj/item/ingot/aaslag
-
-/obj/item/rogueweapon/shield/tower/metal/great/getonmobprop(tag)
-	. = ..()
-	if(tag)
-		switch(tag)
-			if("gen")
-				return list("shrink" = 0.6,"sx" = -5,"sy" = -1,"nx" = 6,"ny" = -1,"wx" = 0,"wy" = -2,"ex" = 0,"ey" = -2,"northabove" = 0,"southabove" = 1,"eastabove" = 1,"westabove" = 0,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 0,"sflip" = 0,"wflip" = 0,"eflip" = 0)
-			if("onback")
-				return list("shrink" = 0.6,"sx" = 1,"sy" = 4,"nx" = 1,"ny" = 2,"wx" = 3,"wy" = 3,"ex" = -3,"ey" = 3,"nturn" = 0,"sturn" = 0,"wturn" = 0,"eturn" = 0,"nflip" = 8,"sflip" = 0,"wflip" = 0,"eflip" = 0,"northabove" = 1,"southabove" = 0,"eastabove" = 0,"westabove" = 0)
-
-/obj/item/rogueweapon/shield/bronze/great/paalloy
-	name = "ancient greatshield"
-	desc = "A heavy venerable shield, taller and thicker than most of their contemporaries, yet masterfully crafted O' so much more as well, rebuking arrow and bolt alyke \
-	and yet it serves in a twisted change against its old purpose to preserve lyfe, it shall serve as a bulwark to herald the march of Her legionarries to end lyfe."
-	icon_state = "ancientgreatshield"
-	item_state = "ancientgreatshield"
-	max_integrity = 400 //High integrity and passive projectile-blocking as a difficult to obtain usually role exclusive shield.
-	force = 30
-	smeltresult = /obj/item/ingot/aaslag
-
-/obj/item/rogueweapon/shield/bronze/great/aalloy
-	name = "decrepit greatshield"
-	desc = "A tarnished heavy once-venerable shield of fraying bronze. It has survived unspeakable calamities and eons, once rebuking arrow and bolt alyke; yet now its no better than \
-	a battered hunk of metal with dents threatening to rip open. It failed its former owner and it won't be long until its own frail husk is reduced to nothing."
-	icon_state = "ancientgreatshield"
-	item_state = "ancientgreatshield"
-	max_integrity = 180 //Generous integrity and passive projectile-blocking for a decrepit shield.
-	force = 18
-	coverage = 60
-	blade_dulling = DULLING_SHAFT_CONJURED
-	color = "#bb9696"
-	minstr = 13 //Requires a hefty natural +STR modifier and statpack/potions to double as a melee weapon (not you'd want to use it as one), for most classes. Note that it has a heavier charge time and active stamina drain, too, as.. well, it's quite heavy.
-	smeltresult = /obj/item/ingot/aaslag
-
-/obj/item/rogueweapon/shield/bronze/paalloy
-	name = "ancient hoplon shield"
-	desc = "The finest companion to a javelin and gladius, in Her name; a deceptively thin-yet-sturdy shield of gilbranze. This alloy even this thin, used to once surpass steel yet despite aeon's grip being lyfted, it never will regain its former strength."
-	icon_state = "ancientlegionshield"
-	force = 15
-	throwforce = 25 // DO NOT GIVE ANYTHING; BUT TAKE FROM THEM.. EVERYTHING!
-	minstr = 9 //Decently heavy to use as a melee weapon. But lighter due to thinner material.
-	max_integrity = 180 //Intended to be weaker than the bronze shield, for balance reasonings but its cheaper than an iron shield ingot wise
-	//for lore's sake its thinner than steel shields since it used to work as well since gilbranze was once stronger than steel, now its sort of worn its former durability away.
-
-/obj/item/rogueweapon/shield/bronze/aalloy
-	name = "decrepit hoplon shield"
-	desc = "A near-paradoxically thin-yet-somehow-intact shield of fraying bronze, impossibly remaining barely intact; yet in spite of this, a mere press of the thumb alone will bend a dent into it irreversibly."
-	icon_state = "ancientlegionshield"
-	force = 10
-	throwforce = 8 // Its basically a chunk of crumbling metal
-	blade_dulling = DULLING_SHAFT_CONJURED
-	color = "#bb9696"
-	coverage = 25
-	minstr = 8 //Barely anything left of it sire.
-	max_integrity = 60

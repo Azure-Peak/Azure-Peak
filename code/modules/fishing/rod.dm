@@ -1,8 +1,8 @@
 /obj/item/fishingrod
+	name = "fishing rod"
+	desc = "The tool of the battle against the dark waters below, made from weathered wood and coarse twine."
 	force = 12
 	possible_item_intents = list(ROD_CAST, ROD_AUTO, SPEAR_BASH)
-	name = "fishing rod"
-	desc = "Made from weathered wood and coarse twine. The tool of the battle against the dark waters below."
 	icon_state = "rod"
 	icon = 'icons/roguetown/weapons/tools.dmi'
 	sharpness = IS_BLUNT
@@ -245,7 +245,7 @@
 		return
 	var/isfish = isfish(reward)
 	// catching things that aren't fish or alive mobs doesn't consume baits.
-	if(isnull(baited) || HAS_TRAIT(baited, TRAIT_BAIT_UNCONSUMABLE))
+	if(isnull(baited))
 		return
 	if(isliving(reward))
 		var/mob/living/caught_mob = reward
@@ -268,6 +268,8 @@
 		record_round_statistic(STATS_FISH_CAUGHT)
 		record_featured_stat(FEATURED_STATS_FISHERS, user)
 
+	if(HAS_TRAIT(baited, TRAIT_BAIT_UNCONSUMABLE))
+		return
 	if(!prob(FISHING_BAIT_SPEND_CHANCE_BASE - user.get_skill_level(/datum/skill/labor/fishing) * FISHING_BAIT_SPEND_CHANCE_PER_SKILL))
 		return
 	if(baited.baitresilience > 1)
@@ -339,7 +341,7 @@
 	if(fishing_line)
 		QDEL_NULL(fishing_line)
 	var/beam_color = line?.line_color || default_line_color
-	fishing_line = new(firer, target, icon_state = "fishing_line", beam_color = beam_color, emissive = FALSE, override_target_pixel_y = target_py, time = INFINITY, render_on_z_levels = TRUE)
+	fishing_line = new(firer, target, icon_state = "fishing_line", beam_color = beam_color, emissive = FALSE, override_target_pixel_y = target_py, time = INFINITY, render_on_z_levels = TRUE, beam_plane = GAME_PLANE_FOV_HIDDEN)
 	fishing_line.lefthand = !(firer.get_held_index_of_item(src) % 2)
 	RegisterSignal(fishing_line, COMSIG_BEAM_BEFORE_DRAW, PROC_REF(check_los))
 	RegisterSignal(fishing_line, COMSIG_QDELETING, PROC_REF(clear_line))
@@ -511,30 +513,6 @@
 	starting_reel = /obj/item/fishing/reel/leather
 	starting_hook = /obj/item/fishing/hook/iron
 
-/obj/item/fishingrod/bronze
-	name = "bronze fishing rod"
-	desc = "A tool of religious importance, used by wide-brimmed priests who offer wriggling sacrifices to the endless waves beneath."
-	icon_state = "bronzerod"
-	max_integrity = 200
-	difficulty_modifier = FISHING_ROD_BRONZE_DIFFICULTY
-
-/obj/item/fishingrod/blacksteel
-	name = "blacksteel fishing rod"
-	desc = "G'morning! Nice dae for fishin', ain't it? Hu-hah!"
-	icon_state = "blacksteelrod"
-	max_integrity = 333
-	difficulty_modifier = FISHING_ROD_BLACKSTEEL_DIFFICULTY
-	bait_height_mult = FISHING_ROD_BLACKSTEEL_BAIT_HEIGHT
-
-/obj/item/fishingrod/aalloy
-	name = "ancient fishing rod"
-	desc = "The Comet Syon's impact drowned the world, long ago. The waves've long since receded, but His greatest works remain shrouded far beneath the sea."
-	icon_state = "arod"
-	color = "#bb9696"
-	sellprice = 15
-	difficulty_modifier = FISHING_ROD_ANCIENT_DIFFICULTY
-	bait_height_mult = FISHING_ROD_ANCIENT_BAIT_HEIGHT
-
 /obj/projectile/fishing_cast
 	name = "fishing hook"
 	icon = 'icons/roguetown/items/fishing.dmi'
@@ -625,3 +603,27 @@
 
 	override_origin_pixel_x += origin.pixel_x
 	override_origin_pixel_y += origin.pixel_y
+
+/obj/item/fishingrod/bronze
+	name = "bronze fishing rod"
+	desc = "A tool of religious importance, used by wide-brimmed priests who offer wriggling sacrifices to the endless waves beneath."
+	icon_state = "bronzerod"
+	max_integrity = 200
+	difficulty_modifier = FISHING_ROD_BRONZE_DIFFICULTY
+
+/obj/item/fishingrod/blacksteel
+	name = "blacksteel fishing rod"
+	desc = "G'morning! Nice dae for fishin', ain't it? Hu-hah!"
+	icon_state = "blacksteelrod"
+	max_integrity = 333
+	difficulty_modifier = FISHING_ROD_BLACKSTEEL_DIFFICULTY
+	bait_height_mult = FISHING_ROD_BLACKSTEEL_BAIT_HEIGHT
+
+/obj/item/fishingrod/aalloy
+	name = "ancient fishing rod"
+	desc = "The Comet Syon's impact drowned the world, long ago. The waves've long since receded, but His greatest works remain shrouded far beneath the sea."
+	icon_state = "arod"
+	color = "#bb9696"
+	sellprice = 15
+	difficulty_modifier = FISHING_ROD_ANCIENT_DIFFICULTY
+	bait_height_mult = FISHING_ROD_ANCIENT_BAIT_HEIGHT

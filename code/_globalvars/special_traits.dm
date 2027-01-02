@@ -47,7 +47,7 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 		apply_lastlegs_trait(character, player, MERCILESS_ROUND)
 	if(player.prefs.qsr_pref)
 		apply_qsr_trait(character, player)
-	character.mind.triumph_discount_remaining = is_donator(player.ckey) ? 3 : 0 // donators get first 3 triumph points free, spent on retrieval
+	character.mind.triumph_discount_remaining = donator_triumph_discount(get_donator_tier(player.ckey))
 	for(var/item_name in player.prefs.gear_list)
 		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
 		if(!LI)
@@ -75,6 +75,11 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 		REMOVE_TRAIT(H, TRAIT_CRITICAL_RESISTANCE, null)
 		to_chat(H, span_warning("My limbs are too frail and my body too tough... the contradiction leaves me unable to resist critical wounds."))
 
+	if(HAS_TRAIT(H, TRAIT_HEMOPHAGE) && (HAS_TRAIT(H, TRAIT_NOHUNGER) || HAS_TRAIT(H, TRAIT_NASTY_EATER)))
+		to_chat(H, "My reliance on lyfeblood cannot be severed!")
+		REMOVE_TRAIT(H, TRAIT_NOHUNGER, SPECIES_TRAIT)
+		REMOVE_TRAIT(H, TRAIT_NASTY_EATER, null)
+
 	var/datum/advclass/advclass = H.get_advclass_datum()
 	if(advclass?.tempo_capable && H.mind.assigned_role != "Court Agent" && H.mind.assigned_role != "Adventurer" && H.mind.assigned_role != "Towner") // (Easier to filter these out than apply the bool to every subclass)
 		if(!H.mind.has_antag_datum(/datum/antagonist/skeleton) && !H.mind.has_antag_datum(/datum/antagonist/lich) && !H.mind.has_antag_datum(/datum/antagonist/vampire) && !H.mind.has_antag_datum(/datum/antagonist/vampire/lord))
@@ -82,6 +87,14 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 	return TRUE
 
 /proc/apply_voicepacks(mob/living/carbon/human/character, client/player)
+	if(player.prefs.voice_pack == VOICE_PACK_CUSTOM)
+		var/datum/species/species = character.dna.species
+		var/list/custom_lines = player.prefs.custom_voice_lines
+		var/datum/voicepack/default_pack_f = species.soundpack_f || species.soundpack_m
+		species.soundpack_m = new /datum/voicepack/custom(custom_lines, species.soundpack_m)
+		species.soundpack_f = new /datum/voicepack/custom(custom_lines, default_pack_f)
+		return
+
 	if(player.prefs.voice_pack != "Default")
 		var/datum/voicepack/VP = GLOB.voice_packs[GLOB.voice_packs_list[player.prefs.voice_pack]]
 		character.dna.species.soundpack_m = VP
@@ -120,7 +133,6 @@ GLOBAL_LIST_INIT(special_traits, build_special_traits())
 		if((language_type && language_type != "None"))
 			character.grant_language(language_type)
 		if(origin_type.job_origin == TRUE)
-			apply_virtue(character, origin_type, VIRTUE_SOURCE_JOB)
 			player.prefs.virtue_origin = origin_type.last_origin
 		else
 			if(origin_check(origin_type, species))

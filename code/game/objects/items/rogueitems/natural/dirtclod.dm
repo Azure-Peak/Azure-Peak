@@ -9,28 +9,18 @@
 
 	var/being_deleted = FALSE
 
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/survival/wickercloak
-	)
-
 /obj/item/natural/dirtclod/Initialize(mapload)
 	icon_state = "clod[rand(1,2)]"
 	..()
 
-	var/datum/element/slapcrafting/E = AddElement(/datum/element/slapcrafting, slapcraft_recipe_list)
-	if(E)
-		E.slapcraft_recipes = slapcraft_recipe_list
-
-/obj/item/natural/dirtclod/attackby(obj/item/W, mob/user, params)
-	if(istype(W, /obj/item/rogueweapon/shovel))
-		var/obj/item/rogueweapon/shovel/S = W
-		if(!S.heldclod && user.used_intent.type == /datum/intent/shovelscoop)
-			playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
-			forceMove(S)
-			S.heldclod = src
-			W.update_icon()
-			return
+/obj/item/natural/dirtclod/shovel_act(mob/living/user, obj/item/I)
 	..()
+	var/datum/component/spade/scoop = I.GetComponent(/datum/component/spade)
+	if(!scoop || scoop.heldclod)
+		return FALSE
+	playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
+	scoop.hold_clod(src)
+	return TRUE
 
 /obj/item/natural/dirtclod/attack_obj(obj/O, mob/living/user)
 	if(!isitem(O))
@@ -126,25 +116,19 @@
 	dir = pick(GLOB.cardinals)
 	..()
 
-/obj/structure/fluff/clodpile/attackby(obj/item/W, mob/user, params)
-	if(istype(W, /obj/item/rogueweapon/shovel))
-		var/obj/item/rogueweapon/shovel/S = W
-		if(user.used_intent.type == /datum/intent/shovelscoop)
-			if(!S.heldclod)
-				playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
-				var/obj/item/natural/dirtclod/J = new(S)
-				S.heldclod = J
-				W.update_icon()
-				dirtamt--
-				if(dirtamt <= 0)
-					qdel(src)
-				return
-			else
-				playsound(loc, 'sound/items/empty_shovel.ogg', 100, TRUE)
-				var/obj/item/I = S.heldclod
-				S.heldclod = null
-				qdel(I)
-				W.update_icon()
-				dirtamt = min(dirtamt + 1, 5)
-				return
+/obj/structure/fluff/clodpile/shovel_act(mob/living/user, obj/item/I)
 	..()
+	var/datum/component/spade/scoop = I.GetComponent(/datum/component/spade)
+	if(!scoop)
+		return FALSE
+	if(scoop.heldclod)
+		playsound(loc, 'sound/items/empty_shovel.ogg', 100, TRUE)
+		scoop.delete_clod()
+		dirtamt = min(dirtamt + 1, 5)
+		return TRUE
+	playsound(loc, 'sound/items/dig_shovel.ogg', 100, TRUE)
+	scoop.hold_clod()
+	dirtamt--
+	if(dirtamt <= 0)
+		qdel(src)
+	return TRUE

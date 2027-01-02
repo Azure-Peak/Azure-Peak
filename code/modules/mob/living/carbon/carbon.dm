@@ -293,7 +293,7 @@
 		visible_message("<span class='danger'>[src] throws [thrown_thing].</span>", \
 						"<span class='danger'>I toss [thrown_thing].</span>")
 		log_message("has thrown [thrown_thing]", LOG_ATTACK)
-		thrown_thing.safe_throw_at(target, thrown_range, thrown_speed, src, null, null, null, move_force)
+		thrown_thing.safe_throw_at(target, thrown_range, thrown_speed, src, spin = isitem(thrown_thing), force = move_force)
 		changeNext_move(CLICK_CD_MELEE)
 		if(!used_sound)
 			used_sound = pick(PUNCHWOOSH)
@@ -878,6 +878,10 @@
 		see_invisible = see_override
 	. = ..()
 
+/mob/living/carbon/proc/reset_lightning()
+	if(lightning_flashing)
+		lightning_flashing = FALSE
+		update_sight()
 
 //to recalculate and update the mob's total tint from tinted equipment it's wearing.
 /mob/living/carbon/proc/update_tint()

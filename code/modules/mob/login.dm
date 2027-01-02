@@ -24,6 +24,8 @@
 
 
 /mob/Login()
+	if(!client)
+		return FALSE
 	GLOB.player_list |= src
 	lastKnownIP	= client.address
 	computer_id	= client.computer_id
@@ -98,6 +100,7 @@
 	if(isliving(src))
 		enable_client_mobs_in_contents(client)
 	SEND_SIGNAL(src, COMSIG_MOB_CLIENT_LOGIN, client)
+	return TRUE
 
 /**
 	* Checks if the attached client is an admin and may deadmin them

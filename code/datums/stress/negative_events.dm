@@ -107,6 +107,11 @@
 	stressadd = 4
 	desc = span_red("YUCK!")
 
+/datum/stressevent/took_altar_offering
+	timer = 20 MINUTES
+	stressadd = 10
+	desc = span_boldred("I have stolen from the Ten's altar! The gods frown upon me.")
+
 /datum/stressevent/psycurse
 	timer = 5 MINUTES
 	stressadd = 5
@@ -389,7 +394,7 @@
 	stressadd = 2
 	desc = span_red("Oww, my head...")
 
-/datum/stressevent/psycurse
+/datum/stressevent/psycursepermanent
 	stressadd = 3
 	desc = span_boldred("Oh no! I've received divine punishment!")
 	timer = 999 MINUTES

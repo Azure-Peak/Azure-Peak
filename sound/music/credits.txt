@@ -33,6 +33,7 @@ combat_holy.ogg: Jesper Kyd - Light of the Imperium
 combat_jester.ogg: OFF - Pepper Steak
 combat_knight.ogg: T87-Sulfurhead - Durandal [https://www.youtube.com/@T87-Sulfurhead]
 combat_maniac2.ogg: Thomas Bangalter - Stress
+combat_maniac.ogg: 3TEETH - NIHIL
 combat_matthios.ogg: T87-Sulfurhead - Amontillado [https://www.youtube.com/@T87-Sulfurhead]
 combat_necra: T-87 SULFURHEAD - Formerly Known as Toulouse Lautrec[https://www.youtube.com/@T87-Sulfurhead]
 combat_ozium.ogg: Light Club - FAHKEET

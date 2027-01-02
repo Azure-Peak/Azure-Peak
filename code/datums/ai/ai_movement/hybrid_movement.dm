@@ -35,6 +35,8 @@
 			controller.add_blackboard_key(future_path_blackboard_key, null)
 		if(!COOLDOWN_FINISHED(controller, movement_cooldown))
 			continue
+		if(controller.blackboard[BB_EVADE_ESCAPING])
+			continue
 		controller.advance_movement_cooldown()
 
 		if(!controller.can_move())

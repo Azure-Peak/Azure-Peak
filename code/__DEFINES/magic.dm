@@ -14,7 +14,7 @@
 #define SPELL_COST_ENERGY 2
 /// Miracle: uses devotion. Will be evaluated for unification later.
 #define SPELL_COST_DEVOTION 3
-/// Literal blood volume — NOT IMPLEMENTED yet
+/// Literal blood volume. Refused if it would drop the caster below BLOOD_VOLUME_BAD.
 #define SPELL_COST_BLOOD 4
 /// Vampire vitae — NOT IMPLEMENTED yet, to be converted later
 #define SPELL_COST_VITAE 5

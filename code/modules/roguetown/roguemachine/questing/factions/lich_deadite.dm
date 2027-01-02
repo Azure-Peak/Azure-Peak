@@ -5,6 +5,7 @@
 	group_word = "horde"
 	faction_tag = FACTION_LICH
 	can_blockade = TRUE
+	can_notorious = FALSE
 	category = FACTION_CAT_UNDEAD
 	mob_types = list(
 		/mob/living/carbon/human/species/skeleton/npc/mediumspread = 45,

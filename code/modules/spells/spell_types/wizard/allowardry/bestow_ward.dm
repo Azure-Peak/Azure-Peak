@@ -26,7 +26,7 @@
 	hold_drain = 1
 	charge_slowdown = CHARGING_SLOWDOWN_MEDIUM
 	charge_sound = 'sound/magic/charging.ogg'
-	cooldown_time = 1.5 MINUTES
+	cooldown_time = 2 MINUTES
 
 	associated_skill = /datum/skill/magic/arcane
 	spell_tier = 2
@@ -123,7 +123,7 @@
 /obj/item/clothing/suit/roguetown/armor/manual/arcyne_ward/bestowed
 	name = "bestowed ward"
 	desc = "An arcyne ward placed by another mage. It cannot be dismissed - it must be weathered or destroyed."
-	max_integrity = 200
+	max_integrity = 100
 	arcyne_armor_tier = ARCYNE_WARD_TIER_OTHER
 	ward_color = GLOW_COLOR_WARD
 	armor = ARMOR_BRIGANDINE

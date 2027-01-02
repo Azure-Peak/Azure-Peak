@@ -284,9 +284,51 @@ GLOBAL_LIST_INIT(hair_preview_dirs, list(SOUTH, WEST, NORTH, EAST))
 			target_icon.DrawBox(fillcolor, run_start, pixel_y, 32, pixel_y)
 	return target_icon
 
+/// ICON_SUBTRACT would only darken them, since it leaves the alpha channel alone. The mask is in mob
+/// space, so shift_x and shift_y are the pixel offset the icon is drawn with.
+/proc/hairmaskKeepIcon(mask, shift_x = 0, shift_y = 0)
+	var/icon/keep_icon = icon('icons/effects/effects.dmi', "nothing")
+	for(var/pixel_y in 1 to 32)
+		var/mask_y = pixel_y + shift_y
+		var/run_start = 0
+		for(var/pixel_x in 1 to 32)
+			var/mask_x = pixel_x + shift_x
+			var/erased = FALSE
+			if(mask_x >= 1 && mask_x <= 32 && mask_y >= 1 && mask_y <= 32)
+				var/pixel_index = ((mask_y - 1) << 5) + mask_x - 1
+				var/hex_value = hairmask_hex_value(mask, (pixel_index >> 2) + 1)
+				erased = hex_value > 0 && (hex_value & (1 << (pixel_index & 3)))
+			if(!erased)
+				if(!run_start)
+					run_start = pixel_x
+				continue
+			if(run_start)
+				keep_icon.DrawBox("#FFFFFF", run_start, pixel_y, pixel_x - 1, pixel_y)
+				run_start = 0
+		if(run_start)
+			keep_icon.DrawBox("#FFFFFF", run_start, pixel_y, 32, pixel_y)
+	return keep_icon
+
+/// Directional copy of one icon state with the masked pixels of each direction cleared. Built the same
+/// way as the painted overlay, so the result is meant to be shown with a null icon_state.
+/proc/hairmaskEraseIcon(icon/source_icon, source_state, list/erase_masks, shift_x = 0, shift_y = 0)
+	var/icon/result = icon('icons/effects/effects.dmi', "nothing")
+	if(!source_icon || !result)
+		return null
+	for(var/preview_dir in GLOB.hair_preview_dirs)
+		var/icon/dir_icon = icon(source_icon, source_state, dir = preview_dir)
+		if(!dir_icon)
+			continue
+		var/mask = hairmask_get(erase_masks, preview_dir)
+		if(mask)
+			dir_icon.Blend(hairmaskKeepIcon(mask, shift_x, shift_y), ICON_MULTIPLY)
+		result.Insert(dir_icon, dir = preview_dir)
+	return result
+
 /proc/hair_entry_masks(datum/customizer_entry/hair/hair_entry)
 	if(!hair_entry)
 		return null
+	hair_entry.erasemasks = hairmask_list(hair_entry.erasemasks, TRUE) || hairmask_list(hair_entry.erasemasks)
 	hair_entry.colormasks = hairmask_layers(hair_entry.colormasks, TRUE) || hairmask_layers(hair_entry.colormasks)
 	// Legacy savefiles stored a single-colour add-mask alongside the layer list; fold it in once.
 	var/list/addmasks = hairmask_list(hair_entry.addmasks, TRUE) || hairmask_list(hair_entry.addmasks)
@@ -304,8 +346,10 @@ GLOBAL_LIST_INIT(hair_preview_dirs, list(SOUTH, WEST, NORTH, EAST))
 	hair_entry_masks(hair_entry)
 	hair_entry.maskjson = hair_entry.colormasks ? json_encode(hair_entry.colormasks) : null
 	hair_entry.addjson = null
+	hair_entry.erasejson = hair_entry.erasemasks ? json_encode(hair_entry.erasemasks) : null
 	hair_entry.colormasks = null
 	hair_entry.addmasks = null
+	hair_entry.erasemasks = null
 
 /proc/hair_unpack(datum/customizer_entry/hair/hair_entry)
 	if(!hair_entry)
@@ -314,16 +358,21 @@ GLOBAL_LIST_INIT(hair_preview_dirs, list(SOUTH, WEST, NORTH, EAST))
 		hair_entry.colormasks = hairmask_palette_layers(safe_json_decode(hair_entry.maskjson), hair_entry)
 	if(!hair_entry.addmasks && hair_entry.addjson)
 		hair_entry.addmasks = hairmask_list(safe_json_decode(hair_entry.addjson))
+	if(!hair_entry.erasemasks && hair_entry.erasejson)
+		hair_entry.erasemasks = hairmask_list(safe_json_decode(hair_entry.erasejson))
 	hair_entry.maskjson = null
 	hair_entry.addjson = null
+	hair_entry.erasejson = null
 
 /proc/hair_clear(datum/customizer_entry/hair/hair_entry)
 	if(!hair_entry)
 		return
 	hair_entry.colormasks = null
 	hair_entry.addmasks = null
+	hair_entry.erasemasks = null
 	hair_entry.maskjson = null
 	hair_entry.addjson = null
+	hair_entry.erasejson = null
 	hair_entry.custom_mask_version++
 
 /proc/hair_colour_mix(colour, target, amount)

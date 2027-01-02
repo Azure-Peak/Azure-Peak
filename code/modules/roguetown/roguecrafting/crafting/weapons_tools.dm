@@ -163,6 +163,16 @@
 		)
 	craftdiff = 1
 
+/datum/crafting_recipe/roguetown/survival/peasantry/warscythe
+	name = "militia warscythe (scythe)"
+	result = /obj/item/rogueweapon/scythe/militia
+	reqs = list(
+		/obj/item/rogueweapon/scythe = 1,
+		/obj/item/grown/log/tree/small = 2,
+		/obj/item/rope = 1,
+		)
+	craftdiff = 2
+
 /datum/crafting_recipe/roguetown/survival/peasantry/silverscythe
 	name = "silver scythe"
 	result = /obj/item/rogueweapon/scythe/silver
@@ -314,6 +324,16 @@
 		)
 	craftdiff = 1
 
+/datum/crafting_recipe/roguetown/survival/scrapsaw
+	name = "crude handsaw"
+	display_category = ITEM_CAT_TOOLS_FIELD
+	category = "Tools"
+	result = /obj/item/rogueweapon/handsaw/crude
+	reqs = list(
+		/obj/item/grown/log/tree/stick = 1,
+		/obj/item/natural/fibers = 2,
+		/obj/item/natural/whetstone = 3,
+		)
 
 /datum/crafting_recipe/roguetown/survival/woodclub
 	name = "wood club"

@@ -14,10 +14,6 @@
 		/datum/advclass/seneschal/chiefbutler,
 		/datum/advclass/elder,
 	)
-	eligible_regions = list(
-		THREAT_REGION_AZURE_GROVE,
-		THREAT_REGION_AZUREAN_COAST,
-	)
 	varieties = list(
 		"leathers" = list(
 			"label" = "Hides & Furs",

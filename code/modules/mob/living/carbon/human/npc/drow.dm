@@ -1,21 +1,34 @@
-GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.txt"))
-
 /mob/living/carbon/human/species/elf/dark/drowraider
+	MAP_LABEL("DROW - RAID")
 	ai_controller = /datum/ai_controller/human_npc
 	faction = list(FACTION_DROW)
 	ambushable = FALSE
-	dodgetime = 30
 	d_intent = INTENT_DODGE
 	blood_toll_bucket = STATS_KILLED_DROWS
-	npc_archetype = /datum/npc_archetype/drow/raider
-
+	npc_archetype = /datum/npc_archetype/drow/raider/mixed
 
 /mob/living/carbon/human/species/elf/dark/drowraider/ambush
+	MAP_LABEL("DROW - RAID")
+	npc_archetype = /datum/npc_archetype/drow/raider
 	threat_point = THREAT_DANGEROUS
+	ambush_faction = "underdark"
+
+/mob/living/carbon/human/species/elf/dark/drowraider/apprentice
+	MAP_LABEL("DROW - APP")
+	npc_archetype = /datum/npc_archetype/drow/raider/apprentice
+	threat_point = THREAT_HIGH
+	ambush_faction = "underdark"
+
+/mob/living/carbon/human/species/elf/dark/drowraider/journeyman
+	MAP_LABEL("DROW - JMAN")
+	npc_archetype = /datum/npc_archetype/drow/raider/journeyman
+	threat_point = THREAT_TOUGH
 	ambush_faction = "underdark"
 
 // Testing-only subtype: forced whip loadout to verify NPC reach handling on weapons with reach > 1.
 /mob/living/carbon/human/species/elf/dark/drowraider/whip_test
+	MAP_LABEL("DROW - T WHIP")
+	npc_archetype = /datum/npc_archetype/drow/raider
 
 /mob/living/carbon/human/species/elf/dark/drowraider/whip_test/after_creation()
 	..()
@@ -25,6 +38,8 @@ GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.tx
 
 // Testing-only subtype: forced spear loadout (reach 2) to verify polearm reach handling.
 /mob/living/carbon/human/species/elf/dark/drowraider/spear_test
+	MAP_LABEL("DROW - T SPEAR")
+	npc_archetype = /datum/npc_archetype/drow/raider
 	threat_point = THREAT_TOUGH
 
 /mob/living/carbon/human/species/elf/dark/drowraider/spear_test/after_creation()
@@ -35,6 +50,8 @@ GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.tx
 
 // Testing-only subtype: forced short sword loadout (reach 1) as a baseline control.
 /mob/living/carbon/human/species/elf/dark/drowraider/sword_test
+	MAP_LABEL("DROW - T SWORD")
+	npc_archetype = /datum/npc_archetype/drow/raider
 	threat_point = THREAT_TOUGH
 
 /mob/living/carbon/human/species/elf/dark/drowraider/sword_test/after_creation()
@@ -46,6 +63,8 @@ GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.tx
 // Testing-only subtype: empty-handed spawn. Use to verify find_weapon pickup behavior —
 // drop a rogueweapon nearby and watch them path to it.
 /mob/living/carbon/human/species/elf/dark/drowraider/disarmed_test
+	MAP_LABEL("DROW - T FIST")
+	npc_archetype = /datum/npc_archetype/drow/raider
 
 /mob/living/carbon/human/species/elf/dark/drowraider/disarmed_test/after_creation()
 	..()
@@ -57,6 +76,7 @@ GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.tx
 /mob/living/carbon/human/species/elf/dark/drowraider/Initialize(mapload)
 	. = ..()
 	set_species(/datum/species/elf/dark/raider)
+	gender = prob(40) ? MALE : FEMALE
 	if(!npc_archetype)
 		addtimer(CALLBACK(src, PROC_REF(after_creation)), 1 SECONDS)
 
@@ -64,7 +84,7 @@ GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.tx
 /mob/living/carbon/human/species/elf/dark/drowraider/after_creation()
 	..()
 	AddComponent(/datum/component/ai_aggro_system)
-	SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.drowraider_aggro, TRUE)
+	AddComponent(/datum/component/npc_barks, /datum/npc_voice/drow)
 	var/datum/npc_archetype/archetype = get_npc_part(npc_archetype)
 	job = archetype?.job || "Drow Raider"
 	ADD_TRAIT(src, TRAIT_NOMOOD, TRAIT_GENERIC)
@@ -72,14 +92,8 @@ GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.tx
 	ADD_TRAIT(src, TRAIT_LEECHIMMUNE, INNATE_TRAIT)
 	ADD_TRAIT(src, TRAIT_BREADY, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_DODGEEXPERT, TRAIT_GENERIC)
-	ADD_TRAIT(src, TRAIT_DUALWIELDER, TRAIT_GENERIC)
 	ADD_TRAIT(src, TRAIT_NPC_EXAMINE, TRAIT_GENERIC)
 	roll_drow_voice()
-	if(prob(40))
-		gender = MALE
-	else
-		gender = FEMALE
 	regenerate_icons()
 
 	var/obj/item/organ/eyes/organ_eyes = getorgan(/obj/item/organ/eyes)
@@ -139,7 +153,6 @@ GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.tx
 	else
 		real_name = pick(world.file2list("strings/rt/names/elf/elfdm.txt"))
 
-	update_hair()
 	update_body()
 
 
@@ -161,6 +174,7 @@ GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.tx
 			dna.species.soundpack_f = GLOB.voice_packs[/datum/voicepack/female/haughty]
 
 /mob/living/carbon/human/species/elf/dark/drowraider/archer
+	MAP_LABEL("DROW - ARC")
 	ai_controller = /datum/ai_controller/human_npc/archer
 	npc_archetype = /datum/npc_archetype/drow/archer
 
@@ -168,7 +182,20 @@ GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.tx
 	threat_point = THREAT_DANGEROUS
 	ambush_faction = "underdark"
 
+/mob/living/carbon/human/species/elf/dark/drowraider/archer/apprentice
+	MAP_LABEL("DROW - ARC APP")
+	npc_archetype = /datum/npc_archetype/drow/archer/apprentice
+	threat_point = THREAT_HIGH
+	ambush_faction = "underdark"
+
+/mob/living/carbon/human/species/elf/dark/drowraider/archer/journeyman
+	MAP_LABEL("DROW - ARC JMAN")
+	npc_archetype = /datum/npc_archetype/drow/archer/journeyman
+	threat_point = THREAT_TOUGH
+	ambush_faction = "underdark"
+
 /mob/living/carbon/human/species/elf/dark/drowraider/drider
+	MAP_LABEL("DROW - DRIDER")
 	npc_archetype = /datum/npc_archetype/drow/drider
 	resize = 1.3
 
@@ -182,17 +209,21 @@ GLOBAL_LIST_INIT(drowraider_aggro, world.file2list("strings/rt/drowaggrolines.tx
 
 
 /mob/living/carbon/human/species/elf/dark/drowraider/caster
+	MAP_LABEL("DROW - MAGE")
 	npc_archetype = /datum/npc_archetype/drow/caster/mixed
 	threat_point = THREAT_DANGEROUS + THREAT_CASTER_PREMIUM
 	ambush_faction = "underdark"
 
 /mob/living/carbon/human/species/elf/dark/drowraider/caster/telomancer
+	MAP_LABEL("DROW - TELO")
 	npc_archetype = /datum/npc_archetype/drow/caster/telomancer
 
 /mob/living/carbon/human/species/elf/dark/drowraider/caster/geomancer
+	MAP_LABEL("DROW - GEO")
 	npc_archetype = /datum/npc_archetype/drow/caster/geomancer
 
 /mob/living/carbon/human/species/elf/dark/drowraider/spellblade
+	MAP_LABEL("DROW - SPBLD")
 	npc_archetype = /datum/npc_archetype/drow/spellblade
 	threat_point = THREAT_DANGEROUS + THREAT_CASTER_PREMIUM + THREAT_SPELLBLADE_PREMIUM
 	ambush_faction = "underdark"

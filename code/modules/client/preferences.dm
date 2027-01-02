@@ -52,6 +52,8 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/titles_pref = TITLES_M
 	var/clothes_pref = CLOTHES_M
 	var/voice_pack = VOICE_PACK_DEFAULT
+	/// Custom voicepack, emote key -> name from GLOB.voice_line_sources. Not in the list = default pack.
+	var/list/custom_voice_lines = list()
 	var/estate_region = TRADE_REGION_KINGSFIELD
 	var/political_faction = POLITICAL_FACTION_NEUTRAL
 	var/voice_type = VOICE_TYPE_MASC	// LETHALSTONE EDIT: the type of soundpack the mob should use
@@ -71,6 +73,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/voice_color = "#a0a0a0"
 	var/voice_pitch = 1
 	var/datum/species/pref_species = new /datum/species/human/northern()	//Mutant race
+	var/race_title
 	var/static/datum/species/default_species = new /datum/species/human/northern()
 	var/datum/patron/selected_patron
 	var/static/datum/patron/default_patron = /datum/patron/divine/undivided
@@ -233,7 +236,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	familiar_prefs = new /datum/familiar_prefs(src)
 
 	if(istype(C))
-		if(!IsGuestKey(C.key))
+		if(!IsGuestKey(C.key) || C.testing_bypass(TESTING_BYPASS_GUEST_SAVES))
 			load_path(C.ckey)
 			if(C.IsByondMember())
 				max_save_slots = 100
@@ -261,6 +264,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 // Otherwise the preferences will be left in an invalid state!
 /datum/preferences/proc/set_new_race(datum/species/new_race, user, skip_random = FALSE)
 	pref_species = new_race
+	race_title = null
 	// new species can have job restrictions so merk job prefs
 	ResetJobs()
 	if(user)
@@ -273,6 +277,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	validate_customizer_entries()
 	// Descriptors depend on species, so we have to reset them
 	reset_descriptors()
+	validate_custom_voice_lines()
 
 	// actually randomize if allowed
 	if(!skip_random)

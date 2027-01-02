@@ -50,7 +50,6 @@ GLOBAL_LIST_EMPTY(stress_test_mobs)
 			if(H.dna)
 				H.dna.update_dna_identity()
 			H.update_body()
-			H.update_hair()
 
 			equip_stress_test_clothing(H)
 
@@ -176,8 +175,6 @@ GLOBAL_LIST_EMPTY(stress_test_mobs)
 		H.equip_to_slot_or_del(new /obj/item/clothing/cloak/raincloak/brown(H), SLOT_CLOAK)
 
 
-	H.update_body()
-	H.update_hair()
 	H.regenerate_icons()
 
 /client/proc/apply_random_damage_state(mob/living/carbon/human/H)

@@ -4,6 +4,9 @@ export const TAB_KEYBIND = 2;
 
 export const MAX_CLASS_TUTORIAL_LENGTH = 400;
 
+export const VOICE_PACK_DEFAULT = 'Default';
+export const VOICE_PACK_CUSTOM = 'Custom Voicepack';
+
 export const PRONOUN_TO_ICON: Record<string, string> = {
   'he/him': 'mars',
   'she/her': 'venus',
@@ -12,8 +15,8 @@ export const PRONOUN_TO_ICON: Record<string, string> = {
 };
 
 export const TITLEPREF_TO_ICON: Record<string, string> = {
-  'Lord / Ser': 'mars',
-  'Lady / Dame': 'venus',
+  'Lord / Ser / Brother / Father': 'mars',
+  'Lady / Dame / Sister / Mother': 'venus',
   // used downstream! Does no harm to keep in the code to avoid merge conflicts.
   'Non-Binary': 'transgender',
 };

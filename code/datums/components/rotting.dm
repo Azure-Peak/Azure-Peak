@@ -44,6 +44,11 @@
 	var/elapsed_time = last_process ? (current_time - last_process) : 0
 	last_process = current_time
 
+	if(HAS_TRAIT(parent, TRAIT_NO_ROT))
+		if(soundloop && !soundloop.stopped)
+			soundloop.stop()
+		return
+
 	// Add amount based on the time elapsed. This is used to calculate when to wake/decompose
 	amount += (elapsed_time / 10) * amt2add
 
@@ -75,15 +80,17 @@
 			qdel(src)
 			return
 
-	// Bodies that ever belonged to a player are exempt from auto-decay/dusting.
+	// Bodies that ever belonged to a player are exempt from auto-decay/dusting, unless contract spawned.
 	var/was_player = C.mind || C.last_mind || C.ckey
-	if(was_player && !is_zombie)
+	if(was_player && !is_zombie && !HAS_TRAIT(C, TRAIT_CONTRACT_SPAWNED))
 		return
 
 	var/area/A = get_area(C)
 	if (istype(A, /area/rogue/indoors/town))	//Stops rotting inside town buildings; will stop your zombification such as at church or appothocary.
 		return
 	if (istype(A, /area/rogue/indoors/deathsedge))	//Stops rotting inside Death's Edge (Death's Door spell area)
+		return
+	if(HAS_TRAIT(C, TRAIT_NO_ROT))
 		return
 
 	if(!(C.mob_biotypes & (MOB_ORGANIC|MOB_UNDEAD)))
@@ -177,6 +184,8 @@
 		return
 	// Player-controlled (or formerly player-controlled) creatures don't auto-decay.
 	if(L.mind || L.ckey)
+		return
+	if(HAS_TRAIT(L, TRAIT_NO_ROT))
 		return
 	if(amount > rot_start)
 		if(soundloop && soundloop.stopped)

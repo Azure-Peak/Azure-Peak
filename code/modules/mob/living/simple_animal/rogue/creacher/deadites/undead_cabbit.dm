@@ -4,6 +4,9 @@
 	ai_controller = /datum/ai_controller/undead/cabbit
 	move_base_delay = MOVEMENT_DELAY_SPD_23
 	faction = list(FACTION_UNDEAD)
+	becomes_livestock = FALSE
+	tame_chance = 0
+	bonus_tame_chance = 0
 
 	icon = 'icons/roguetown/mob/monster/deadites/cabbit_undead.dmi'
 	name = "deadite cabbit"

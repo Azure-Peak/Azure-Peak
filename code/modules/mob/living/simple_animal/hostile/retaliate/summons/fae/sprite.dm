@@ -1,4 +1,5 @@
 /mob/living/simple_animal/hostile/retaliate/rogue/fae/sprite
+	mob_size = MOB_SIZE_SMALL
 	anatomy_type = /datum/anatomy/winged/trash
 	icon = 'icons/mob/summonable/32x32.dmi'
 	name = "sprite"
@@ -30,7 +31,6 @@
 	simple_detect_bonus = 20
 	food_type = list()
 	movement_type = FLYING
-	pooptype = null
 	STAWIL = 6
 	STACON = 6
 	STASTR = 2
@@ -38,6 +38,7 @@
 	simple_detect_bonus = 20
 	deaggroprob = 0
 	candodge = TRUE
+	d_intent = INTENT_DODGE
 	food = 0
 	attack_sound = 'sound/combat/hits/bladed/smallslash (1).ogg'
 	attack_verb_continuous = "jabs"

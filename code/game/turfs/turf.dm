@@ -97,8 +97,6 @@
 	assemble_baseturfs()
 
 	levelupdate()
-	if(smooth)
-		queue_smooth(src)
 
 	for(var/atom/movable/AM in src)
 		Entered(AM)
@@ -129,7 +127,8 @@
 
 	if(smooth & USES_SMOOTHING)
 		QUEUE_SMOOTH(src)
-		QUEUE_SMOOTH_NEIGHBORS(src)
+		if(!mapload || SSicon_smooth.initialized)
+			QUEUE_SMOOTH_NEIGHBORS(src)
 
 	ComponentInitialize()
 
@@ -149,7 +148,6 @@
 	T = GET_TURF_BELOW(src)
 	if(T)
 		T.multiz_turf_del(src, UP)
-	STOP_PROCESSING(SSweather,src)
 	if(force)
 		..()
 		//this will completely wipe turf state
@@ -418,9 +416,9 @@
 		if(QDELETED(mover))
 			return FALSE		//We were deleted.
 
-/turf/Entered(atom/movable/entered_movable)
+/turf/Entered(atom/movable/entered_movable, atom/oldloc)
 	..()
-	SEND_SIGNAL(src, COMSIG_TURF_ENTERED, entered_movable)
+	SEND_SIGNAL(src, COMSIG_TURF_ENTERED, entered_movable, oldloc)
 	SEND_SIGNAL(entered_movable, COMSIG_MOVABLE_TURF_ENTERED, src)
 	if(explosion_level && entered_movable.ex_check(explosion_id))
 		entered_movable.ex_act(explosion_level)
@@ -481,7 +479,6 @@
 			O.make_unfrozen()
 	if(!AM.zfalling)
 		zFall(AM)
-	trigger_weather(AM)
 
 /turf/proc/is_plasteel_floor()
 	return FALSE

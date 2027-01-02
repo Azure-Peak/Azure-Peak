@@ -23,7 +23,6 @@
 	sewrepair = TRUE
 	r_sleeve_status = SLEEVE_NORMAL
 	l_sleeve_status = SLEEVE_NORMAL
-	allowed_sex = list(MALE, FEMALE)
 	grid_width = 64
 	grid_height = 64
 	attachment_component = null
@@ -37,6 +36,30 @@
 
 /obj/item/clothing/suit/roguetown/armor/leather/vest/black
 	color = "#3c3a38"
+
+/obj/item/clothing/suit/roguetown/armor/longcoat/snowcoat
+	name = "snowcoat"
+	desc = "Furred garments, fitted to the masculine form. Brought over to Azuria by Gronnic travelers and traders, the thick pelts do \
+	wonders for thwarting the winter's bite."
+	icon_state = "gronncoat"
+	color = null
+	icon = 'icons/roguetown/clothing/shirts.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
+	salvage_result = /obj/item/natural/fur
+	boobed = FALSE
+
+/obj/item/clothing/suit/roguetown/armor/longcoat/snowdress
+	name = "snowdress"
+	desc = "Furred garments, fitted to the feminine form. Brought over to Azuria by Gronnic travelers and traders, the thick pelts do \
+	wonders for thwarting the winter's bite."
+	icon_state = "gronndress"
+	color = null
+	icon = 'icons/roguetown/clothing/shirts.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/helpers/sleeves_shirts.dmi'
+	boobed = FALSE
+	salvage_result = /obj/item/natural/fur
 
 /obj/item/clothing/suit/roguetown/armor/workervest
 	name = "striped tunic"

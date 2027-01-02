@@ -1,18 +1,12 @@
-GLOBAL_LIST_EMPTY(npc_aggro_lines)
-
-/proc/get_npc_aggro_lines(file)
-	if(!file)
-		return null
-	. = GLOB.npc_aggro_lines[file]
-	if(!.)
-		. = world.file2list(file)
-		GLOB.npc_aggro_lines[file] = .
-
 /datum/npc_body
 	parent_type = /datum/npc_part
 	abstract_type = /datum/npc_body
 	var/species
 	var/list/species_pool
+	var/list/excluded_species
+	var/list/species_taurs
+	var/species_taur_chance = 100
+	var/list/species_taur_colors
 	var/body_gender
 	var/randomise_character = TRUE
 	var/random_hair = TRUE
@@ -21,10 +15,11 @@ GLOBAL_LIST_EMPTY(npc_aggro_lines)
 	var/random_voice = TRUE
 	var/male_name_file
 	var/female_name_file
+	var/male_epithet_file
+	var/female_epithet_file
 	var/aggro_system = TRUE
-	var/aggro_lines_file
-	var/death_line_chance = 0
-	var/list/death_lines
+	var/voice
+	var/list/languages
 	var/list/voicepacks
 	var/voicepack_chance = 0
 	var/list/traits = list(
@@ -43,23 +38,33 @@ GLOBAL_LIST_EMPTY(npc_aggro_lines)
 		return
 	var/chosen_species = species
 	if(!chosen_species && length(species_pool))
-		chosen_species = pick(species_pool)
+		var/list/choices = species_pool.Copy()
+		choices -= excluded_species
+		chosen_species = pickweight(choices)
 	if(chosen_species)
 		H.set_species(chosen_species)
-	H.gender = body_gender ? body_gender : pick(MALE, FEMALE)
+	apply_gender(H, body_gender ? body_gender : pick(MALE, FEMALE))
+
+/datum/npc_body/proc/apply_gender(mob/living/carbon/human/H, new_gender)
+	H.gender = new_gender
 	if(randomise_character)
 		H.dna.species.random_character(H)
+
+/datum/npc_body/proc/apply_taur(mob/living/carbon/human/H)
+	var/new_taur = species_taurs?[H.dna?.species?.type]
+	if(!new_taur || !prob(species_taur_chance))
+		return
+	H.Taurize(new_taur, length(species_taur_colors) ? pick(species_taur_colors) : "#ffffff")
 
 /datum/npc_body/proc/apply_setup(mob/living/carbon/human/H)
 	if(!H)
 		return
 	if(aggro_system)
 		H.AddComponent(/datum/component/ai_aggro_system)
-	var/list/lines = get_npc_aggro_lines(aggro_lines_file)
-	if(lines)
-		SEND_SIGNAL(H, COMSIG_MOB_MODIFY_AGGRO_LINES, lines, TRUE)
-	if(death_line_chance > 0)
-		H.AddComponent(/datum/component/npc_death_line, death_lines, death_line_chance)
+	if(voice)
+		H.AddComponent(/datum/component/npc_barks, voice)
+	for(var/language in languages)
+		H.grant_language(language)
 	for(var/trait in traits)
 		var/trait_source = traits[trait] || INNATE_TRAIT
 		ADD_TRAIT(H, trait, trait_source)
@@ -94,17 +99,20 @@ GLOBAL_LIST_EMPTY(npc_aggro_lines)
 	H.dna.species.soundpack_m = GLOB.voice_packs[chosen[1]]
 	H.dna.species.soundpack_f = GLOB.voice_packs[length(chosen) > 1 ? chosen[2] : chosen[1]]
 
-/datum/npc_body/proc/apply_name(mob/living/carbon/human/H)
+/datum/npc_body/proc/apply_name(mob/living/carbon/human/H, datum/name_culture/culture)
 	if(!H)
 		return
-	var/name_file = (H.gender == FEMALE) ? female_name_file : male_name_file
+	var/name_file = culture?.roll_name_file(H.gender)
+	if(!name_file)
+		name_file = (H.gender == FEMALE) ? female_name_file : male_name_file
 	if(!name_file)
 		return
 	H.real_name = pick(world.file2list(name_file))
+	var/epithet_file = (H.gender == FEMALE) ? female_epithet_file : male_epithet_file
+	if(epithet_file)
+		H.real_name = "[H.real_name] [pick(world.file2list(epithet_file))]"
 
 /datum/npc_body/proc/finish(mob/living/carbon/human/H)
 	if(!H)
 		return
-	H.update_hair()
-	H.update_body()
 	H.regenerate_icons()

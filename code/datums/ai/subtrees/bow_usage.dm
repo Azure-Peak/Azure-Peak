@@ -75,7 +75,7 @@
 		if(!_chamber_from_quiver(pawn, bow))
 			return FALSE
 		if(controller.blackboard[BB_ARCHER_NPC_NEXT_SHOT] < world.time) // a future stamp is a draw already in progress - replanning must not restart it
-			controller.set_blackboard_key(BB_ARCHER_NPC_NEXT_SHOT, world.time + bow.get_npc_chargetime(pawn))
+			_archer_start_draw(controller, pawn, bow)
 	return TRUE
 
 /datum/ai_behavior/ranged_attack_bow/perform(delta_time, datum/ai_controller/controller, target_key)
@@ -124,8 +124,11 @@
 	if(has_lane && bow.chambered && world.time >= controller.blackboard[BB_ARCHER_NPC_NEXT_SHOT] && has_los)
 		var/release_at = controller.blackboard[BB_ARCHER_NPC_AIM_RELEASE]
 		if(!release_at)
+			var/aim_window = pawn.get_ranged_aim_window()
 			controller.set_blackboard_key(BB_ARCHER_NPC_AIM_LOCK_TURF, get_turf(target))
-			controller.set_blackboard_key(BB_ARCHER_NPC_AIM_RELEASE, world.time + pawn.get_ranged_aim_window())
+			controller.set_blackboard_key(BB_ARCHER_NPC_AIM_RELEASE, world.time + aim_window)
+			if(is_crossbow)
+				pawn.notify_ranged_windup(aim_window, RANGED_EVADE_BOW_REACTION_MULT)
 		else if(world.time >= release_at)
 			_loose_arrow(pawn, target, bow, controller.blackboard[BB_ARCHER_NPC_AIM_LOCK_TURF])
 			controller.clear_blackboard_key(BB_ARCHER_NPC_AIM_LOCK_TURF)
@@ -133,7 +136,7 @@
 			if(is_crossbow)
 				controller.set_blackboard_key(BB_ARCHER_NPC_NEXT_SHOT, world.time)
 			else
-				controller.set_blackboard_key(BB_ARCHER_NPC_NEXT_SHOT, world.time + bow.get_npc_chargetime(pawn))
+				_archer_start_draw(controller, pawn, bow)
 			if(dist > ARCHER_NPC_JUKE_MIN_DIST)
 				var/turf/juke = _archer_reposition_turf(pawn, target)
 				if(juke)
@@ -318,6 +321,12 @@
 				return probe
 	return null
 
+/proc/_archer_start_draw(datum/ai_controller/controller, mob/living/carbon/human/pawn, obj/item/gun/ballistic/revolver/grenadelauncher/bow)
+	var/draw_time = bow.get_npc_chargetime(pawn)
+	controller.set_blackboard_key(BB_ARCHER_NPC_NEXT_SHOT, world.time + draw_time)
+	pawn.notify_ranged_windup(draw_time + pawn.get_ranged_aim_window(), RANGED_EVADE_BOW_REACTION_MULT)
+	SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_AIM, controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET])
+
 /proc/_bow_draw_slowdown(obj/item/gun/ballistic/revolver/grenadelauncher/bow)
 	for(var/datum/intent/intent_type as anything in bow.possible_item_intents)
 		if(!ispath(intent_type, /datum/intent))
@@ -348,6 +357,8 @@
 	return fallback
 
 /proc/_draw_into_hand(mob/living/carbon/human/pawn, obj/item/it, active = TRUE)
+	if(npc_click_locked(pawn))
+		return FALSE
 	var/was_worn = (it.loc == pawn)
 	if(was_worn)
 		pawn.temporarilyRemoveItemFromInventory(it, force = TRUE)
@@ -356,6 +367,8 @@
 		pawn.dropItemToGround(it, TRUE)
 
 /proc/_enter_bow_stance(datum/ai_controller/controller, mob/living/carbon/human/pawn, obj/item/gun/ballistic/revolver/grenadelauncher/bow)
+	if(npc_click_locked(pawn))
+		return
 	var/is_sling = istype(bow, /obj/item/gun/ballistic/revolver/grenadelauncher/sling)
 	var/obj/item/active = pawn.get_active_held_item()
 	if(active && active != bow && !istype(active, /obj/item/gun/ballistic/revolver/grenadelauncher))
@@ -382,6 +395,8 @@
 /proc/_restore_stashed_weapon(datum/ai_controller/controller, mob/living/carbon/human/pawn, draw_sidearm = FALSE)
 	pawn.remove_movespeed_modifier(MOVESPEED_ID_CHARGING)
 	controller.clear_blackboard_key(BB_ARCHER_NPC_REPOSITION_TURF)
+	if(npc_click_locked(pawn))
+		return
 	var/obj/item/held = pawn.get_active_held_item()
 	var/obj/item/stashed = controller.blackboard[BB_ARCHER_NPC_STASHED_WEAPON]
 	if(QDELETED(stashed))

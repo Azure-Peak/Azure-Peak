@@ -20,9 +20,11 @@
 
 /obj/projectile/magic/gravel_blast
 	name = "gravel shot"
+	collision_element = PROJECTILE_ELEMENT_EARTH
 	icon = 'icons/obj/magic_projectiles.dmi'
 	icon_state = "stone"
 	damage = SPELL_DMG(26)
+	def_zone = BODY_ZONE_CHEST
 	nodamage = FALSE
 	damage_type = BRUTE
 	woundclass = BCLASS_BLUNT
@@ -42,7 +44,7 @@
 	ricochet_incidence_leeway = 40
 	ricochet_decay_chance = 1
 	ricochet_decay_damage = 1
-	var/reduced_damage = SPELL_DMG(11)
+	reduced_damage = SPELL_DMG(8.25)
 
 /obj/projectile/magic/gravel_blast/arc
 	name = "arced gravel shot"
@@ -74,7 +76,7 @@
 #undef ROCKSHOT_DR_DURATION
 
 /obj/effect/temp_visual/telegraph/geomancy
-	light_color = GLOW_COLOR_EARTHEN
+	light_color = TELEGRAPH_COLOR_EARTHEN
 	duration = 4 SECONDS
 
 /obj/structure/earthen_pillar

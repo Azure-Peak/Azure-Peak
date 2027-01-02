@@ -294,14 +294,28 @@ have ways of interacting with a specific atom and control it. They posses a blac
 /datum/ai_controller/proc/check_target_max_distance()
 	if(get_dist_3d(pawn, current_movement_target) <= max_target_distance)
 		return
-	if(current_movement_target == blackboard[BB_TRAVEL_DESTINATION] || in_hot_pursuit(current_movement_target))
+	if(current_movement_target == blackboard[BB_TRAVEL_DESTINATION] || current_movement_target == blackboard[BB_GUARD_LEADER] || in_hot_pursuit(current_movement_target))
+		return
+	if(blackboard[BB_PURSUIT_TARGET] && current_movement_target == blackboard[BB_TARGET_SEARCH_TURF])
 		return
 	CancelActions()
 
 /datum/ai_controller/proc/in_hot_pursuit(atom/target)
-	if(!target || blackboard["bb_last_ranged_attacker"] != target)
+	if(!target)
+		return FALSE
+	if(blackboard[BB_PURSUIT_TARGET] == target)
+		return TRUE
+	if(blackboard["bb_last_ranged_attacker"] != target)
 		return FALSE
 	return world.time - (blackboard["bb_last_ranged_hit_time"] || 0) < AI_HOT_PURSUIT_GRACE
+
+/datum/ai_controller/proc/pursue_across_z(atom/target)
+	if(!target || blackboard[BB_PURSUIT_TARGET] != target || !isturf(target.loc) || target.z == pawn.z)
+		return FALSE
+	if(blackboard[BB_TARGET_LAST_SEEN] != target)
+		remember_target_at(target)
+	search_for_target(target)
+	return TRUE
 
 /datum/ai_controller/proc/remember_target_at(atom/target)
 	if(blackboard[BB_TARGET_LAST_SEEN] != target)
@@ -351,8 +365,11 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	AI_THINK(pawn, "SIGHT: lost sight of [target], searching [last_seen]")
 	clear_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET)
 	clear_blackboard_key(BB_BASIC_MOB_CURRENT_TARGET_HIDING_LOCATION)
+	SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, NPC_BARK_LOST_TARGET, target)
 
-/datum/ai_controller/proc/forget_target(atom/target)
+/datum/ai_controller/proc/forget_target(atom/target, bark_event = NPC_BARK_GAVE_UP)
+	if(bark_event && blackboard[BB_TARGET_LAST_SEEN] == target)
+		SEND_SIGNAL(pawn, COMSIG_LIVING_NPC_BARK, bark_event, target)
 	clear_blackboard_key(BB_TARGET_SEARCH_TURF)
 	if(blackboard[BB_TARGET_LAST_SEEN] == target)
 		clear_blackboard_key(BB_TARGET_LAST_SEEN)
@@ -385,7 +402,7 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	recalculate_idle()
 
 /datum/ai_controller/proc/should_idle()
-	if(!can_idle)
+	if(!can_idle || blackboard[BB_GUARD_LEADER])
 		return FALSE
 	var/alert_until = blackboard[BB_AI_ALERT_MODE_UNTIL] || 0
 	if(alert_until > world.time)
@@ -553,6 +570,8 @@ have ways of interacting with a specific atom and control it. They posses a blac
 /datum/ai_controller/proc/can_move()
 	if(QDELETED(pawn))
 		return
+	if(world.time < paused_until)
+		return FALSE
 	var/mob/living/living_pawn = pawn
 	if(living_pawn.client && !continue_processing_when_client)
 		return FALSE

@@ -427,13 +427,13 @@
 		is within [QUEST_KILL_HUNT_OVERTIME_RANGE] tiles of a living target. Otherwise
 		the scroll crumbles and any live wave mobs despawn. This
 		starts when the mobs in question spawn at the target location. Blockade Scrolls
-		use a longer timer for each wave. See <i>Defense and Blockades</i>.</p>
+		use their own timer. See <i>Defense, Blockades and the Vault</i>.</p>
 
 		<p>Recovery contracts have  a delivery timer of
 		[QUEST_RECOVERY_DELIVERY_TIMER / (1 MINUTES)] minutes once every guardian is
 		slain. If the parcel is not delivered in time, the scroll crumbles and the parcel is lost with the contract refunded.</p>
 
-		<p>Notorious Bounties are shorter, at [NOTORIOUS_BOUNTY_HUNT_TIMER / (1 MINUTES)] minutes. They also
+		<p>Notorious or Infamous Bounties are shorter, at [NOTORIOUS_BOUNTY_HUNT_TIMER / (1 MINUTES)] minutes. They also
 		end early if the whole hunting party is dead or down. When the timer runs out or the party falls,
 		fallen hunters near the outlaw's ground are revived.</p>
 		</div>
@@ -478,8 +478,7 @@
 		<p>A Mercenary spawns with a "Mercenary Contract", which can be set to 1 to [MERC_CONTRACT_MAX_DAYS] days. They can hand it over to someone who is a leader of a fellowship, and become hired that way. This forces the Mercenary to join their fellowship, forces the fellowship to split contracts proceeds, and make the Mercenary impossible to boot out. A Mercenary is bound by the signing alone limit of one contract every [QUEST_SOLO_SIGN_COOLDOWN / 600] minutes even when leading a fellowship. When a Mercenary leading a fellowship signs this way, every other Mercenary in it waits as well. For a Mercenary only towner postings do not count toward this. The limit is lifted during lowpop.</p>
 
 		<p>Contract provides two types of benefits. [MERC_CONTRACT_SHARE_BONUS_LINE] And if they are hired to certain roles (Inquisition, Outlaws, the University, and Burghers and Peasants except the Innkeeper, Tapster and Cook), they will receive a stipend that is deposited to their account or sent to mail by an off-map faction. The stipend is received daily. <b>[MERC_CONTRACT_OOC_NOTE_LINE]</b> A contract can be ended early by the hirer.
-		The hirer can only do so once the first day has passed. A Mercenary let go
-		early must wait a day before they can be hired again.</p>
+		The hirer can only do so once the first day has passed. A Mercenary let go early can be rehired immediately.</p>
 
 		<p>A mercenary can end their own contract with the "End Mercenary Contract"
 		verb once the first day has passed. They give up their rate and stipend for
@@ -633,10 +632,9 @@
 
 		<h3>Scrying (ATC and Bathhouse only)</h3> <p>The Merchant's Zadcote and the
 		Bathmaster's Zadcote may scry through the bonded zad on a Zadcage. Scrying
-		draws from a small <b>scrying fund</b> kept by the Zadcote itself. Feed coins
-		of any denomination directly into the Zadcote to add to the fund. Each scry
-		deducts [ZAD_VOYEUR_COST_MAMMON] mammon. The Zadcage holder is warned that the
-		zad is being used, and the cage glows blue while the scrying is active. The view
+		is free, but a Zadcote can only scry once every
+		[DisplayTimeText(ZAD_VOYEUR_COOLDOWN)]. The Zadcage holder is warned that the
+		zad is being used. The zadcage will caw and an outlined zad will appear above the holder of the cage. The cage will also glow blue while the scrying is active. The view
 		lasts [DisplayTimeText(ZAD_VOYEUR_DURATION)]. The Steward and Crown have no scrying
 		access through Zadcotes. They must rely on the Court Mage's scrying.</p>
 

@@ -35,6 +35,8 @@
 	var/able_to_progress = TRUE
 	/// Whether the prompt is active
 	var/path_choice_prompt = FALSE
+	/// Granted by a NPC - a reminder to recreate the HUD and button when a player take over
+	var/npc_granted = FALSE
 
 /datum/devotion/New(mob/living/carbon/human/holder, datum/patron/patron)
 	. = ..()
@@ -69,7 +71,12 @@
 	var/devotion_multiplier = 1
 	if(holder?.mind)
 		devotion_multiplier += (holder.get_skill_level(/datum/skill/magic/holy) / SKILL_LEVEL_LEGENDARY)
-	update_devotion((passive_devotion_gain * devotion_multiplier), (passive_progression_gain * devotion_multiplier), silent = TRUE)
+	var/devotion_gain = passive_devotion_gain
+	if(GLOB.tod == "day" && istype(patron, /datum/patron/divine) && GLOB.church_devotion.has_undivided_upgrade("sunlight_1"))
+		devotion_gain += 0.3
+	if(GLOB.church_devotion.has_fragmented_upgrade(holder?.patron, "faith_2"))
+		devotion_gain += 0.3
+	update_devotion((devotion_gain * devotion_multiplier), (passive_progression_gain * devotion_multiplier), silent = TRUE)
 
 /datum/devotion/proc/check_devotion(obj/effect/proc_holder/spell/spell)
 	if(devotion - spell.devotion_cost < 0)
@@ -319,6 +326,16 @@ GLOBAL_LIST_EMPTY(miracle_tiers)
 		ADD_TRAIT(src, TRAIT_LIGHT_STEP, TRAIT_VIRTUE)
 	update_move_intent_slowdown()
 	to_chat(src, "I [HAS_TRAIT_FROM(src, TRAIT_LIGHT_STEP, TRAIT_VIRTUE) ? "begin" : "stop"] stepping lightly.")
+
+/mob/living/carbon/human/proc/toggle_keenears()
+	set name = "Toggle Keen Ears"
+	set category = "RoleUnique.Virtue"
+
+	if(HAS_TRAIT(src, TRAIT_KEENEARS))
+		REMOVE_TRAIT(src, TRAIT_KEENEARS, TRAIT_VIRTUE)
+	else
+		ADD_TRAIT(src, TRAIT_KEENEARS, TRAIT_VIRTUE)
+	to_chat(src, span_info("I [HAS_TRAIT(src, TRAIT_KEENEARS) ? "focus in on" : "tune out"] quiet noises."))
 
 
 // Not actually a virtue, but kept in the category for convenience. Miner-role only. Component handles all of the messaging and logic, this is just a wrapper, basically.

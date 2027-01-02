@@ -10,6 +10,8 @@
 	// Only the stockpile can ever purchase these goods. The market will never supply them
 	var/market_never_supplies = FALSE
 	var/market_never_buys = FALSE
+	var/royal_buy_units = 0
+	var/royal_buy_price = 0
 	var/payout_price = 1
 	var/withdraw_price = 1
 	var/category = "Raw Materials"
@@ -31,7 +33,14 @@
 			compute_auto_prices(tg)
 	return
 
-/datum/roguestock/proc/get_quality_settlement(obj/item/I, baseline)
+/datum/roguestock/proc/dispense(atom/drop, price, stamped = TRUE)
+	var/obj/item/I = new item_type(drop)
+	I.stockpile_stamped = stamped
+	I.sellprice = max(1, round(price))
+	I.static_price = TRUE
+	return I
+
+/datum/roguestock/proc/get_quality_settlement(obj/item/I, baseline, units = 1)
 	var/list/out = list(
 		"seller_payout" = baseline,
 		"baseline" = baseline,
@@ -39,12 +48,13 @@
 	)
 	if(!istype(I))
 		return out
-	var/q_mult = I.get_stockpile_quality_mult()
+	var/q_mult = I.get_stockpile_quality_mult() / units
 	if(q_mult == 1.0)
 		return out
 	var/buy_price = baseline * q_mult
-	var/loss = baseline - buy_price
-	var/seller_payout = buy_price - (loss * STOCKPILE_QUALITY_LOSS_SELLER_SHARE)
+	var/seller_payout = buy_price
+	if(q_mult < 1)
+		seller_payout -= (baseline - buy_price) * STOCKPILE_QUALITY_LOSS_SELLER_SHARE
 	out["seller_payout"] = stockpile_price(seller_payout)
 	out["q_mult"] = q_mult
 	return out
@@ -117,7 +127,7 @@
 		var/still_glutted = FALSE
 		for(var/good_id in E.glut_goods)
 			var/datum/roguestock/D = SStreasury.stockpile_by_trade_good[good_id]
-			if(D && D.market_stock * 100 / D.market_target >= MARKET_RATIO_OVERSTOCKED)
+			if(D && D.market_stock * 100 / D.market_target >= MARKET_RATIO_ABUNDANT)
 				still_glutted = TRUE
 				break
 		if(!still_glutted)
@@ -233,6 +243,7 @@
 			"from" = step == MARKET_STEP_VERY_SCARCE ? market_out_of_stock_level() : market_step_min_stock(step),
 			"to" = step == MARKET_STEP_OVERSTOCKED ? null : market_step_min_stock(step - 1) - 1,
 			"price" = market_step_unit_ask(shown),
+			"bid" = stockpile_price(market_step_unit_ask(shown) * STOCKPILE_BID_RATIO),
 		))
 	market_segments_key = key
 	market_segments_cache = segments
@@ -259,6 +270,9 @@
 	for(var/i in 1 to units)
 		total += stockpile_price(market_unit_ask(market_stock + offset + i) * STOCKPILE_BID_RATIO)
 	return mammon_round(total)
+
+/datum/roguestock/proc/royal_buy_active()
+	return royal_buy_units > 0 && !market_never_buys && royal_buy_price >= market_bid(1) && !SStreasury.is_in_receivership()
 
 /datum/roguestock/proc/check_item(obj/item/I)
 	if(I.GetComponent(/datum/component/unsellable))
@@ -351,6 +365,9 @@
 		"market_label" = market_step_label(market_step(market_stock)),
 		"withdraw_price" = market_ask(1),
 		"deposit_price" = market_bid(1),
+		"royal_buy_units" = royal_buy_active() ? royal_buy_units : 0,
+		"royal_buy_price" = royal_buy_price,
+		"royal_buy_premium" = mammon_round(royal_buy_price - market_bid(1)),
 		"event_tag" = get_event_label(),
 		"shortage_progress" = shortage ? shortage["progress"] : 0,
 		"shortage_target" = shortage ? shortage["target"] : 0,

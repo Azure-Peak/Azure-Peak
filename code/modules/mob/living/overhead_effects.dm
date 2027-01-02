@@ -35,7 +35,7 @@
 					M.playsound_local(T, soundin, 100, FALSE)
 
 		if(ispath(private, /datum/patron))	//Patron signs.
-			var/icon_plane = WEATHER_EFFECT_PLANE	//Will show up through the cone.
+			var/icon_plane = GAME_PLANE_HIGHEST	//Will show up through the cone.
 			if(!ispath(private, /datum/patron/old_god))
 				for(var/mob/living/carbon/human/H in viewers(world.view, src))
 					var/pass = FALSE
@@ -95,7 +95,7 @@
 	var/offset = 20
 	if(custom_offset)
 		offset = custom_offset
-	var/icon_plane = WEATHER_EFFECT_PLANE	//Will show up through the cone.
+	var/icon_plane = GAME_PLANE_HIGHEST	//Will show up through the cone.
 	if(ishuman(src))
 		var/mob/living/carbon/human/H = src
 		if(H.is_bulky_offset())
@@ -114,7 +114,7 @@
 	var/offset = 20
 	if(custom_offset)
 		offset = custom_offset
-	var/icon_plane = WEATHER_EFFECT_PLANE	//Will show up through the cone.
+	var/icon_plane = GAME_PLANE_HIGHEST	//Will show up through the cone.
 	if(ishuman(src))
 		var/mob/living/carbon/human/H = src
 		if(H.is_bulky_offset())
@@ -131,7 +131,7 @@
 /obj/effect/temp_visual/stress_event/invisible
 	icon_state = null
 
-/obj/effect/temp_visual/stress_event/invisible/Initialize(mapload, mob/seer, path, iname, list/offsets, y_offset = 12, plane, custom_dur)
+/obj/effect/temp_visual/stress_event/invisible/Initialize(mapload, mob/seer, path, iname, list/offsets, y_offset = 12, plane, custom_dur, custom_layer)
 	if(custom_dur)
 		duration = custom_dur
 	. = ..()
@@ -139,6 +139,8 @@
 	I.alpha = 255
 	if(plane)
 		I.plane = plane
+	if(custom_layer)
+		I.layer = custom_layer
 	I.appearance_flags = RESET_ALPHA
 	if(offsets)
 		I.pixel_x += (offsets[1])

@@ -1,4 +1,8 @@
 //Misc
+/datum/loadout_item/tutorialbook
+	name = "A Tutorialeer's Handbook"
+	path = /obj/item/recipe_book/survival
+	sort_category = "Misc"
 
 /datum/loadout_item/card_deck
 	name = "Card Deck"
@@ -26,7 +30,7 @@
 	sort_category = "Misc"
 
 /datum/loadout_item/tarot_deck_majorarcana
-	name = "Tarot Deck (Major And Minor Arcana)"
+	name = "Tarot Deck (Major & Minor Arcana)"
 	path = /obj/item/deck/tarot/includes_minor_arcana
 	sort_category = "Misc"
 
@@ -59,7 +63,31 @@
 	sort_category = "Misc"
 	cost = 2
 
-/datum/loadout_item/tutorialbook
-	name = "A Tutorialeer's Handbook"
-	path = /obj/item/recipe_book/survival
+/datum/loadout_item/hankerchief
+	name = "Handkerchief"
+	path = /obj/item/tablecloth/hankerchief
 	sort_category = "Misc"
+
+/datum/loadout_item/hankerchieffancy
+	name = "Handkerchief, Fancy"
+	path = /obj/item/tablecloth/hankerchief/fancy
+	sort_category = "Misc"
+	cost = 2
+
+/datum/loadout_item/hankerchiefpsy
+	name = "Handkerchief, Psydonic"
+	path = /obj/item/tablecloth/hankerchief/psy
+	sort_category = "Misc"
+	cost = 2
+
+/datum/loadout_item/hankerchiefrosa
+	name = "Handkerchief, Rosa"
+	path = /obj/item/tablecloth/hankerchief/rosa
+	sort_category = "Misc"
+	cost = 2
+
+/datum/loadout_item/hankerchiefazurosa
+	name = "Handkerchief, Azurosa"
+	path = /obj/item/tablecloth/hankerchief/azurosa
+	sort_category = "Misc"
+	cost = 2

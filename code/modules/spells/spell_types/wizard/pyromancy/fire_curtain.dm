@@ -112,13 +112,16 @@
 				all_turfs |= deep
 				next_row += deep
 		row_turfs = next_row
+	for(var/turf/T in all_turfs)
+		if(T && T.GetComponent(/datum/component/active_evade))
+			all_turfs -= T
 	return all_turfs
 
 /datum/action/cooldown/spell/fire_curtain/proc/spawn_curtain(list/turfs, mob/living/caster, aim_zone)
 	if(QDELETED(src) || QDELETED(owner))
 		return
 	for(var/turf/T in turfs)
-		new /obj/effect/curtain_fire(T, curtain_life, caster, aim_zone)
+		new /obj/effect/curtain_fire(T, curtain_life, caster, aim_zone, 1)
 	playsound(turfs[1], pick('sound/misc/explode/incendiary (1).ogg', 'sound/misc/explode/incendiary (2).ogg'), 120, TRUE, 6)
 
 /obj/effect/temp_visual/telegraph/wall/fire
@@ -145,13 +148,17 @@
 	var/datum/weakref/caster_ref
 	var/aim_zone
 
-/obj/effect/curtain_fire/Initialize(mapload, life, mob/living/new_caster, aimed_zone)
+/obj/effect/curtain_fire/Initialize(mapload, life, mob/living/new_caster, aimed_zone, maxlevel)
 	. = ..()
 	if(life)
 		lifetime = life
 	if(new_caster)
 		caster_ref = WEAKREF(new_caster)
 	aim_zone = aimed_zone
+	var/turf/T = loc
+	T.fire_act(maxlevel = maxlevel)
+	if(new_caster)
+		T.active_hotspot?.arsonist ||= key_name(new_caster)
 	START_PROCESSING(SSobj, src)
 	QDEL_IN(src, lifetime)
 
@@ -196,7 +203,7 @@
 		L.mob_timers[CURTAIN_GRACE_KEY] = world.time + CURTAIN_THROWN_GRACE
 	var/hit_zone = aim_zone || BODY_ZONE_CHEST
 	if(istype(caster) && !QDELETED(caster))
-		if(arcyne_strike(caster, L, null, tick_damage, hit_zone, BCLASS_BURN, spell_name = "Fire Curtain", damage_type = BURN, skip_animation = TRUE, exact_zone = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+		if(arcyne_strike(caster, L, null, tick_damage, hit_zone, BCLASS_BURN, spell_name = "Fire Curtain", damage_type = BURN, skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 			return
 	else
 		var/fallback_zone = check_zone(hit_zone)

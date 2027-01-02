@@ -12,6 +12,8 @@
 
 /obj/item/reagent_containers/powder/spice
 	name = "spice"
+	sellprice = 5
+	illegal_drug = TRUE
 	desc = "A ubiquitous narcotic, usually taken in a powdered form."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "spice"
@@ -100,6 +102,12 @@
 				reagents.trans_to(C, 1, transfered_by = thrownthing.thrower, method = "swallow")
 	qdel(src)
 
+/obj/item/reagent_containers/powder/proc/npc_sniff(mob/living/user)
+	user.visible_message(span_notice("[user] sniffs [src]."))
+	playsound(user, 'sound/items/sniff.ogg', 100, FALSE)
+	reagents.trans_to(user, reagents.total_volume, transfered_by = user, method = "swallow")
+	qdel(src)
+
 /obj/item/reagent_containers/powder/attack(mob/M, mob/user, def_zone)
 	if(!canconsume(M, user))
 		return FALSE
@@ -169,17 +177,6 @@
 	icon_state = "rocknut"
 	volume = 1
 	sellprice = 0
-
-/obj/item/reagent_containers/powder/rocknut/Initialize(mapload)
-	. = ..()
-	var/static/list/slapcraft_recipe_list = list(
-		/datum/crafting_recipe/roguetown/cooking/rocknutdry,
-		)
-
-	AddElement(
-		/datum/element/slapcrafting,\
-		slapcraft_recipes = slapcraft_recipe_list,\
-		)
 
 /datum/reagent/floure
 	name = "flour"
@@ -296,11 +293,13 @@
 
 /datum/reagent/moondust/on_mob_metabolize(mob/living/M)
 	M.flash_fullscreen("whiteflash")
-	animate(M.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
-	animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
+	if(M.client)
+		animate(M.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
+		animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
 
 /datum/reagent/moondust/on_mob_end_metabolize(mob/living/M)
-	animate(M.client)
+	if(M.client)
+		animate(M.client)
 
 /datum/reagent/moondust/on_mob_life(mob/living/carbon/M)
 	narcolepsy_drug_up(M)
@@ -342,11 +341,13 @@
 /datum/reagent/moondust_purest/on_mob_metabolize(mob/living/M)
 	M.playsound_local(M, 'sound/ravein/small/hello_my_friend.ogg', 100, FALSE)
 	M.flash_fullscreen("whiteflash")
-	animate(M.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
-	animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
+	if(M.client)
+		animate(M.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
+		animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
 
 /datum/reagent/moondust_purest/on_mob_end_metabolize(mob/living/M)
-	animate(M.client)
+	if(M.client)
+		animate(M.client)
 
 /datum/reagent/moondust_purest/on_mob_life(mob/living/carbon/M)
 	narcolepsy_drug_up(M)
@@ -375,6 +376,8 @@
 
 /obj/item/reagent_containers/powder/starsugar
 	name = "starsugar"
+	sellprice = 15
+	illegal_drug = TRUE
 	desc = "A powerful stimulant. Brings you closer to feeling as She does. Taboo and illegal in many places."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "starsugar"
@@ -396,13 +399,15 @@
 	..()
 	L.playsound_local(L, 'sound/ravein/small/hello_my_friend.ogg', 100, FALSE)
 	L.flash_fullscreen("whiteflash")
-	animate(L.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
-	animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
+	if(L.client)
+		animate(L.client, pixel_y = 1, time = 1, loop = -1, flags = ANIMATION_RELATIVE)
+		animate(pixel_y = -1, time = 1, flags = ANIMATION_RELATIVE)
 
 /datum/reagent/starsugar/on_mob_end_metabolize(mob/living/L)
 	L.remove_status_effect(/datum/status_effect/buff/starsugar)
 	L.remove_movespeed_modifier(type)
-	animate(L.client)
+	if(L.client)
+		animate(L.client)
 	..()
 
 /datum/reagent/starsugar/on_mob_life(mob/living/carbon/M)
@@ -453,6 +458,7 @@
 
 /obj/item/reagent_containers/food/snacks/skysugarbase
 	name = "panacea of skysugar"
+	illegal_drug = TRUE
 	desc = "A combination of perplexingly diverse ingredients, that - when specifically boiled in fat - merges together to create an \
 	alchemically pure substance. South of Azuria's border, it's known as 'skysugar'; a Pestran heresy, rumored to've originally been \
 	brewed to cure that which even a quicksilver poultice couldn't mend. Despite its fruity aroma, it probably shouldn't be nibbled at."
@@ -470,6 +476,7 @@
 /obj/item/reagent_containers/food/snacks/skysugarslab
 	dish_type = DISH_MEAT
 	name = "skysugar slab"
+	illegal_drug = TRUE
 	desc = "A crystalline brick that radiates with an almost-ethereal hue, yet to be broken up at an alchemical lab. They call \
 	it 'luchtblauw' in Old Azurian; alchemically purified starsugar, to a ninth-of-a-hundreth dram. Born of a Pestran heresy, this \
 	mysterious substance is both ludicrously potent and condemned by the Church. Even so, it's worth its weight in gold; and in the \
@@ -488,6 +495,7 @@
 
 /obj/item/reagent_containers/powder/starsugar/skysugar
 	name = "skysugar"
+	illegal_drug = TRUE
 	desc = "A crystalline powder that radiates with an almost-ethereal hue, and feels deathly cold to the touch. They call \
 	it 'luchtblauw' in Old Azurian; alchemically purified starsugar, to a ninth-of-a-hundreth dram. Born of a Pestran heresy, this \
 	mysterious substance is both ludicrously potent and condemned by the Church. Even so, it's worth its weight in gold; and in the \
@@ -512,6 +520,8 @@
 
 /obj/item/reagent_containers/powder/herozium
 	name = "herozium"
+	sellprice = 15
+	illegal_drug = TRUE
 	desc = "Sweet unfeeling. Do you like to hurt other people? Outright banned and controlled in most regions."
 	icon = 'icons/roguetown/items/produce.dmi'
 	icon_state = "herozium"

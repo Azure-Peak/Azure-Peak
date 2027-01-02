@@ -34,5 +34,3 @@ Custom faction: <input type="text" name="faction_custom" value="" style="width:2
 	H.dna.blood_type = random_blood_type()
 
 	H.update_body()
-	H.update_hair()
-	H.update_body_parts()

@@ -17,6 +17,7 @@
 	character.dna.features = features.Copy()
 	character.gender = gender
 	character.set_species(chosen_species, icon_update = FALSE, pref_load = src)
+	character.dna.species.race_title = sanitize_inlist_no_pick(race_title, character.dna.species.race_titles, null)
 	var/datum/component/ooze_color_shift/color_shift = character.GetComponent(/datum/component/ooze_color_shift)
 	if(color_shift)
 		color_shift.apply_preferences(src)
@@ -139,11 +140,9 @@
 		character.ensure_not_taur()
 
 	if(icon_updates)
-		character.update_body()
-		character.update_hair()
 		// we have to force a redraw at the end because the way we apply underwear
 		// is completely unhinged and causes race conditions with displaying genitals
-		character.update_body_parts(redraw = TRUE)
+		character.update_body(TRUE)
 
 	// Customizers are already applied inside set_species() (both the species-change path via
 	// on_species_gain, and the same-species short-circuit). Re-applying here doubled the work.

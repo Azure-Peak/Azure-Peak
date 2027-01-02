@@ -51,7 +51,10 @@ export const EconomySection = (props: Props) => {
   const { e } = props;
   const netFlow = e.mammons_deposited - e.mammons_withdrawn;
   const earnings =
-    e.noble_income + e.bathmatron_vault + e.sold_to_stockpile + e.peddler;
+    Math.round(
+      (e.noble_income + e.bathmatron_vault + e.sold_to_stockpile + e.peddler) *
+        100,
+    ) / 100;
   return (
     <div style={compactCardStyle}>
       <SummarySegment

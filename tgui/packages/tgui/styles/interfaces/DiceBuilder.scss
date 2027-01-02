@@ -4,7 +4,6 @@
 
 @use '../base';
 
-// Every die the window offers, drawn in the colour of the text around it.
 .DiceIcon {
   display: block;
   overflow: visible;
@@ -28,7 +27,6 @@
 
 .DiceIcon__label {
   fill: currentColor;
-  // Knocks the die's lines out from behind its number.
   stroke: #000;
   stroke-width: 4px;
   paint-order: stroke;
@@ -50,7 +48,6 @@
   justify-content: center;
   padding: base.rem(4px) 0;
   margin: 0;
-  // Unselected dice sit back, so the chosen one is the one that is bright.
   color: #8a8a7e;
 
   &--selected {
@@ -81,7 +78,6 @@
   gap: base.rem(4px);
 }
 
-// Wide enough for a bonus of -99 or a difficulty of 999, and centred like the number it replaces.
 .DiceBuilder__Field {
   width: base.rem(52px);
   margin: 0;
@@ -98,7 +94,6 @@
   color: #bbbbad;
 }
 
-// Moves the help button to the left, at the close button's width, so the title stays centred.
 .DiceBuilder__Title {
   .TitleBar__buttons {
     order: -1;
@@ -123,8 +118,36 @@
   text-align: center;
 }
 
-// Stat buttons are filled with the god's colour (as in ContestResponse.scss). The picked one is
-// bright with a light border, the rest dimmed. The extra .Button beats the theme's colours.
+.DiceBuilder__Skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: base.rem(4px);
+  margin-top: base.rem(4px);
+
+  .Button {
+    margin: 0;
+  }
+}
+
+.Dropdown__control.DiceBuilder__Skill {
+  height: base.rem(28px);
+
+  .Dropdown__selected-text {
+    display: flex;
+    align-items: center;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+.DiceBuilder__Stats .Button.DiceBuilder__Stat {
+  &,
+  &:hover,
+  &.Button--selected {
+    border-color: transparent;
+  }
+}
+
 $stat-gods: (
   ravox: #7a1e30,
   dendor: #43622e,
@@ -137,21 +160,20 @@ $stat-gods: (
 );
 
 @each $god, $colour in $stat-gods {
-  .Button.DiceBuilder__Stat.ContestResponse__God--#{$god} {
+  .Button.DiceBuilder__Stat.DiceBuilder__God--#{$god} {
     background-color: $colour;
     color: #000;
     font-weight: bold;
-    opacity: 0.7;
+    opacity: 0.35;
 
     &:hover {
       background-color: $colour;
-      opacity: 0.9;
+      opacity: 0.6;
     }
 
     &.Button--selected {
       background-color: $colour;
       color: #000 !important;
-      border-color: #fff;
       opacity: 1;
     }
   }
@@ -162,13 +184,12 @@ $stat-gods: (
   align-items: center;
   justify-content: center;
   gap: base.rem(10px);
-  font-size: base.rem(18px);
+  padding: base.rem(6px) 0;
+  font-size: base.rem(15px);
   font-weight: bold;
   text-align: center;
 }
 
-// Flex-centred, since the theme's line height and padding push the text off the middle. The extra
-// .Button beats the theme.
 .Button.DiceBuilder__Roll,
 .Button.DiceBuilder__Cancel {
   display: flex;
@@ -193,7 +214,6 @@ $stat-gods: (
   font-weight: bold;
 }
 
-// Tooltips are capped at 250px, so the one holding the help is widened to fit the window.
 .Tooltip:has(.DiceBuilder__Help) {
   width: calc(100vw - 50px);
   max-width: calc(100vw - 50px);
@@ -221,7 +241,6 @@ $stat-gods: (
   color: #f9b362;
 }
 
-// Takes the room between the stats and the buttons and centres the roll in it.
 .DiceBuilder__PreviewSlot {
   display: flex;
   align-items: center;

@@ -12,6 +12,7 @@ import {
 import { type ReactNode, useEffect, useState } from 'react';
 import { resolveAsset } from 'tgui/assets';
 import { useBackendStrict, useSharedState } from 'tgui/backend';
+import { APMarkdownRichTextInput } from 'tgui/components';
 import { gameDataAtom } from 'tgui/events/store';
 import { LoadingScreen } from 'tgui/interfaces/common/LoadingScreen';
 import {
@@ -21,7 +22,6 @@ import {
   Image,
   Section,
   Stack,
-  TextArea,
 } from 'tgui-core/components';
 import type { AllPagesData, DescriptorData } from '../data';
 
@@ -136,9 +136,8 @@ const MechanicalDescriptions = () => {
         Custom descriptor rules:
       </Box>
       <Box inline mb={1}>
-        No proper nouns. No immersion breaking words. No overtly sexual
-        descriptors. Look at the pre-written descriptors for examples of what is
-        acceptable. Capitalization is handled automatically.
+        No immersion breaking words. No overtly sexual descriptors. Look at the
+        pre-written descriptors for examples of what is acceptable.
       </Box>
       <LabeledGridList>
         {descriptors_custom.map((desc) => (
@@ -527,9 +526,9 @@ const SECRET_TYPES = [
   },
   {
     value: 'gnoll',
-    displayText: 'Gnoll (Hunted)',
-    editorName: 'Hunted',
-    helpText: `Only Gnolls can see this information. Use it to provide a reason why your character is being hunted by the Chosen of the Sinistar.`,
+    displayText: 'Gnoll',
+    editorName: 'Gnoll',
+    helpText: `Only Gnolls can see this information. Use it to provide a reason why your character may be targeted by the Chosen of the Sinistar.`,
   },
   {
     value: 'hag',
@@ -571,7 +570,7 @@ const SECRET_TYPES = [
     value: 'wretch',
     displayText: 'Wretch',
     editorName: 'Wretch',
-    helpText: `Only Wretches can see this information. Use it to provide a shame, forbidden connection, desperate bargain, or dark deed that another outcast may recognize and use against your character.`,
+    helpText: `Only Wretches and Gnolls can see this information. Use it to provide a shame, forbidden connection, desperate bargain, or dark deed that another outcast may recognize and use against your character.`,
   },
 ] as const;
 
@@ -845,15 +844,13 @@ const TextEditor = (props: {
       {afterWarning ? <Stack.Item>{afterWarning}</Stack.Item> : null}
 
       <Stack.Item>
-        <TextArea
-          fluid
+        <APMarkdownRichTextInput
           maxLength={maxLength}
           height={EDITOR_HEIGHT * (expanded ? 3 : 1)}
           value={input}
           className={
             unsaved ? 'PreferencesMenu__TextEditor__Unsaved' : undefined
           }
-          userMarkup={{ t: '|', b: '**', i: '*', '6': '^' }}
           onChange={onType}
         />
       </Stack.Item>

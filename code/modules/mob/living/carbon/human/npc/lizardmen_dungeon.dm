@@ -1,7 +1,7 @@
-GLOBAL_LIST_INIT(psyvault_aggro, world.file2list("strings/rt/psyvaultaggrolines.txt"))
 //These guys are intended to be no joke, if they are getting stomped something is wrong
 //Intended difficulty [HARD]
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard
+	MAP_LABEL("ZARD - GUARD")
 	race = /datum/species/lizardfolk
 	faction = list(FACTION_PSY_VAULT_GUARD)
 	ambushable = FALSE
@@ -58,7 +58,7 @@ GLOBAL_LIST_INIT(psyvault_aggro, world.file2list("strings/rt/psyvaultaggrolines.
 	head.sellprice = HEAD_BOUNTY_LIZARDMAN
 	//are we beeg?
 	if(big_guy_lizard)
-		SEND_SIGNAL(src, COMSIG_MOB_MODIFY_AGGRO_LINES, GLOB.psyvault_aggro, TRUE) //by request the guardians they get to do lines, mages and archers keep silent
+		AddComponent(/datum/component/npc_barks, /datum/npc_voice/psyvault)
 		transform = transform.Scale(1.25, 1.25)
 		transform = transform.Translate(0, 0.25 * 16)
 		update_transform()
@@ -87,29 +87,36 @@ GLOBAL_LIST_INIT(psyvault_aggro, world.file2list("strings/rt/psyvaultaggrolines.
 				H.dna.species.soundpack_f = GLOB.voice_packs[/datum/voicepack/female/haughty]
 
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk
+	MAP_LABEL("ZARD - MONK")
 	npc_archetype = /datum/npc_archetype/psy_vault_guard/magemonk
 	big_guy_lizard = FALSE
 
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard/magemonk_entry
+	MAP_LABEL("ZARD - MONK EZ")
 	npc_archetype = /datum/npc_archetype/psy_vault_guard/magemonk_entry
 	big_guy_lizard = FALSE
 
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard/archer
+	MAP_LABEL("ZARD - ARC")
 	npc_archetype = /datum/npc_archetype/psy_vault_guard/archer
 	big_guy_lizard = FALSE
 
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard/caster
+	MAP_LABEL("ZARD - MAGE")
 	npc_archetype = /datum/npc_archetype/psy_vault_guard/caster/mixed
 	big_guy_lizard = FALSE
 
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard/caster/cryomancer
+	MAP_LABEL("ZARD - CRYO")
 	npc_archetype = /datum/npc_archetype/psy_vault_guard/caster/cryomancer
 	big_guy_lizard = FALSE
 
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard/caster/telomancer
+	MAP_LABEL("ZARD - TELO")
 	npc_archetype = /datum/npc_archetype/psy_vault_guard/caster/telomancer
 	big_guy_lizard = FALSE
 
 /mob/living/carbon/human/species/lizardfolk/psy_vault_guard/caster/fulgurmancer
+	MAP_LABEL("ZARD - FULG")
 	npc_archetype = /datum/npc_archetype/psy_vault_guard/caster/fulgurmancer
 	big_guy_lizard = FALSE

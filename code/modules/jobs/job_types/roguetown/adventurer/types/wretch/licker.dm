@@ -39,10 +39,7 @@
 			REMOVE_TRAIT(H, TRAIT_CRITICAL_RESISTANCE, null)
 		if(HAS_TRAIT(H, TRAIT_RAGE))
 			REMOVE_TRAIT(H, TRAIT_RAGE, null)
-		if(alert(H, "Were you outed with a price on your head?", "Bounty", "Yes", "No") == "Yes")
-			wretch_select_bounty(H)
-		else
-			to_chat(H, span_danger("You are playing an Antagonist role. By choosing to spawn as a Wretch, you are expected to actively create conflict with other players. Failing to play this role with the appropriate gravitas may result in punishment for Low Roleplay standards."))
+		wanted_bounty = new /datum/wanted_bounty/wretch/optional(H)
 
 		if(HAS_TRAIT(H, TRAIT_DNR))
 			ADD_TRAIT(H, TRAIT_DUSTABLE, TRAIT_GENERIC)//give DNR vampires the option to turn to dust

@@ -10,16 +10,22 @@
 	var/reagent_flags
 	var/list/list_reagents = null
 	var/disease_amount = 20
+	var/illegal_drug = FALSE
 	var/spillable = FALSE
 	var/list/fill_icon_thresholds = null
 	var/fill_icon_state = null // Optional custom name for reagent fill icon_state prefix
 	var/drinksounds = list('sound/items/drink_gen (1).ogg','sound/items/drink_gen (2).ogg','sound/items/drink_gen (3).ogg')
 	var/fillsounds
 	var/poursounds
-	grid_height = 64
+	grid_height = 32
 	grid_width = 32
 
 	COOLDOWN_DECLARE(fill_cooldown)
+
+/obj/item/reagent_containers/examine(mob/user)
+	. = ..()
+	if(illegal_drug)
+		. += span_warning("This drug is illegal.")
 
 /obj/item/reagent_containers/Initialize(mapload, vol)
 	. = ..()
@@ -33,7 +39,7 @@
 		GLOB.weather_act_upon_list |= src
 
 /obj/item/reagent_containers/weather_act_on(weather_trait, severity)
-	if(weather_trait != PARTICLEWEATHER_RAIN || !COOLDOWN_FINISHED(src, fill_cooldown))
+	if(weather_trait != WEATHER_RAIN || !COOLDOWN_FINISHED(src, fill_cooldown))
 		return
 
 	reagents.add_reagent(/datum/reagent/water, clamp(severity * 0.5, 1, 5))

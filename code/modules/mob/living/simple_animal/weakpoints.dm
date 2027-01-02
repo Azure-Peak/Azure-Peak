@@ -1,5 +1,6 @@
 /mob/living/simple_animal
 	var/combat_skill = null
+	var/natural_wdef = UNARMED_BASE_WDEF_BARE
 	var/anatomy_type
 	var/list/part_damage
 	var/list/broken_parts
@@ -11,15 +12,15 @@
 
 /proc/combat_skill_for_threat(threat)
 	switch(threat)
-		if(THREAT_ELITE to INFINITY)
+		if(THREAT_APEX to INFINITY)
 			return SKILL_LEVEL_MASTER
-		if(THREAT_DEADLY to THREAT_ELITE)
+		if(THREAT_ELITE to THREAT_APEX)
 			return SKILL_LEVEL_EXPERT
-		if(THREAT_TOUGH to THREAT_DEADLY)
+		if(THREAT_DANGEROUS_PLUS to THREAT_ELITE)
 			return SKILL_LEVEL_JOURNEYMAN
-		if(THREAT_MODERATE to THREAT_TOUGH)
+		if(THREAT_HIGH to THREAT_DANGEROUS_PLUS)
 			return SKILL_LEVEL_APPRENTICE
-		if(THREAT_LOW to THREAT_MODERATE)
+		if(THREAT_LOW to THREAT_HIGH)
 			return SKILL_LEVEL_NOVICE
 	return SKILL_LEVEL_NONE
 
@@ -33,6 +34,12 @@
 	if(level <= SKILL_LEVEL_NONE)
 		return
 	adjust_skillrank_up_to(/datum/skill/combat/unarmed, level, TRUE)
+
+/mob/living/proc/get_unarmed_base_wdef()
+	return UNARMED_BASE_WDEF_BARE
+
+/mob/living/simple_animal/get_unarmed_base_wdef()
+	return natural_wdef
 
 /mob/living/proc/register_part_damage(zone, damage, mob/living/user, obj/item/weapon, bclass, penfactor = PEN_NONE, part_mult = 1)
 	return
@@ -194,14 +201,45 @@
 	broken_parts = null
 	announced_exposed = null
 
+/mob/living/simple_animal/charge_size_points()
+	switch(mob_size)
+		if(MOB_SIZE_TINY, MOB_SIZE_SMALL)
+			return -2
+		if(MOB_SIZE_LARGE)
+			return 3
+		if(MOB_SIZE_MASSIVE to INFINITY)
+			return 99
+	return 0
+
+/mob/living/simple_animal/knocked_down_by_charge()
+	if(has_wound(/datum/wound/cripple/limb/topple))
+		return TRUE
+	if(stat == DEAD || world.time < charge_topple_ready || has_buckled_mobs())
+		return FALSE
+	charge_topple_ready = world.time + 15 SECONDS
+	Stun(mob_size >= MOB_SIZE_LARGE ? 1 SECONDS : 1.5 SECONDS)
+	topple(3 SECONDS)
+	return TRUE
+
 /mob/living/simple_animal/proc/topple(duration = 3 SECONDS)
+	if(has_wound(/datum/wound/cripple/limb/topple))
+		return
 	Knockdown(duration, ignore_canstun = TRUE)
+	set_resting(TRUE, TRUE)
+	if(!topple_upright && !sprite_drawn_prone())
+		topple_upright = matrix(transform)
+		animate(src, transform = turn(topple_upright, 90), time = 2)
 	addtimer(CALLBACK(src, PROC_REF(recover_footing)), duration, TIMER_UNIQUE|TIMER_OVERRIDE)
 
 /mob/living/simple_animal/proc/recover_footing()
-	if(QDELETED(src) || stat == DEAD)
+	if(QDELETED(src))
 		return
 	if(has_wound(/datum/wound/cripple/limb/topple))
+		return
+	if(topple_upright)
+		animate(src, transform = topple_upright, time = 2)
+		topple_upright = null
+	if(stat == DEAD)
 		return
 	SetKnockdown(0, ignore_canstun = TRUE)
 	set_resting(FALSE, TRUE)

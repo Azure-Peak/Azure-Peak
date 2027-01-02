@@ -49,7 +49,8 @@
 	var/obj/projectile/magic/ice_burst/burst = modes[current_mode]["proj"]
 	if(ispath(burst, /obj/projectile/magic/ice_burst))
 		for(var/turf/T in range(initial(burst.aoe_radius), epicenter))
-			. += T
+			if(!T.GetComponent(/datum/component/active_evade))
+				. += T
 		return
 	epicenter = get_turf_in_angle(Get_Angle(start, epicenter), start, cast_range) || epicenter
 	. = getline(start, epicenter)
@@ -62,6 +63,7 @@
 
 /obj/projectile/magic/ice_lance
 	name = "ice lance"
+	collision_element = PROJECTILE_ELEMENT_FROST
 	expose_caster_on_deflect = TRUE
 	icon_state = "u_laser"
 	damage = SPELL_DMG(90)
@@ -102,14 +104,12 @@
 			qdel(src)
 			return . || BULLET_ACT_HIT
 		return BULLET_ACT_FORCE_PIERCE
-	else if(isobj(target))
-		var/obj/O = target
-		O.extinguish()
+	else
+		if(isobj(target))
+			var/obj/O = target
+			O.extinguish()
 		var/turf/target_turf = get_turf(target)
-		var/obj/effect/hotspot/hotspot = (locate(/obj/effect/hotspot) in target_turf)
-		if(hotspot)
-			new /obj/effect/temp_visual/small_smoke(target_turf)
-			qdel(hotspot)
+		target_turf.quench()
 	qdel(src)
 	return . || BULLET_ACT_HIT
 
@@ -161,10 +161,7 @@
 			// Extinguish burning objects and hotspots in the blast radius
 			for(var/obj/O in T)
 				O.extinguish()
-			var/obj/effect/hotspot/hotspot = (locate(/obj/effect/hotspot) in T)
-			if(hotspot)
-				new /obj/effect/temp_visual/small_smoke(T)
-				qdel(hotspot)
+			T.quench()
 			for(var/mob/living/L in T)
 				if(L == direct_hit || L.stat == DEAD)
 					continue
@@ -172,10 +169,10 @@
 					continue
 				if(L.guard_deflect_spell("Ice Burst", TRUE, caster, punish_caster = FALSE))
 					continue
-				if(arcyne_strike(caster, L, null, aoe_damage, BODY_ZONE_CHEST, \
+				if(arcyne_strike(caster, L, null, aoe_damage, def_zone || BODY_ZONE_CHEST, \
 					BCLASS_BURN, spell_name = "Ice Burst (Shatter)", \
 					allow_shield_check = TRUE, damage_type = BURN, \
-					skip_animation = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
+					skip_animation = TRUE, spell_aim = TRUE, SPELL_STRIKE_SCALING) == ARCYNE_STRIKE_WARDED)
 					continue
 				apply_frost_stack(L, 1)
 				new /obj/effect/temp_visual/spell_impact(get_turf(L), GLOW_COLOR_ICE, SPELL_IMPACT_MEDIUM)

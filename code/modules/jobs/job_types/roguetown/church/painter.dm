@@ -59,6 +59,10 @@
 		/datum/skill/craft/cooking = SKILL_LEVEL_APPRENTICE // fish fillet drying
 	)
 	subclass_languages = list(/datum/language/abyssal)
+	subclass_choices = list(
+		/datum/class_choice/voice_weapon,
+		/datum/class_choice/voice_brush,
+	)
 
 /datum/outfit/job/roguetown/voice/pre_equip(mob/living/carbon/human/H)
 	..()
@@ -86,24 +90,30 @@
 	C.grant_miracles(H, cleric_tier = CLERIC_T4, passive_gain = CLERIC_REGEN_MINOR, devotion_limit = CLERIC_REQ_4)
 	if(H.mind)
 		SStreasury.give_money_account(ECONOMIC_LOWER_MIDDLE_CLASS, H, "Church Funding.", mint_new = TRUE, mint_label = "Church funding", income_acct = LEDGER_CITIZEN_ESTATE)
-	var/weapons = list("Discipline - Unarmed","Knuckledusters","Sylveric Trident")
-	var/weapon_choice = tgui_input_list(H,"Choose your weapon.", "TAKE UP ARMS", weapons)
-	switch(weapon_choice)
-		if("Discipline - Unarmed")
-			r_hand = /obj/item/clothing/gloves/roguetown/bandages/pugilist
-		if("Knuckledusters")
-			r_hand = /obj/item/clothing/gloves/roguetown/knuckles
-		if("Sylveric Trident")
-			r_hand = /obj/item/rogueweapon/spear/trident/dreamscape_trident
-			backr = /obj/item/rogueweapon/scabbard/gwstrap
-			H.adjust_skillrank_up_to(/datum/skill/combat/polearms, SKILL_LEVEL_JOURNEYMAN, TRUE)
-			if(H.mind)
-				// Basically bind weapon for dream items. Works on the trident.
-				H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/dream_bind)
-	var/brushes = list("Offensive Brush", "Healing Brush")
-	var/brush_choice = tgui_input_list(H,"Choose your ritualistic brush.", "TAKE UP FAITH", brushes)
-	switch(brush_choice)
-		if("Offensive Brush")
-			l_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint
-		if("Healing Brush")
-			l_hand = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint_heal
+
+/datum/class_choice/voice_weapon
+	name = "Weapon"
+	options = list(
+		"Discipline - Unarmed" = list(
+			"r_hand" = /obj/item/clothing/gloves/roguetown/bandages/pugilist,
+		),
+		"Knuckledusters" = list(
+			"r_hand" = /obj/item/clothing/gloves/roguetown/knuckles,
+		),
+		"Otherworldly Trident" = list(
+			"skills" = list(/datum/skill/combat/polearms = SKILL_LEVEL_JOURNEYMAN),
+			"r_hand" = /obj/item/rogueweapon/spear/trident/dreamscape_trident,
+			"backr" = /obj/item/rogueweapon/scabbard/gwstrap,
+			// Basically bind weapon for dream items. Works on the trident.
+			"spells" = list(/obj/effect/proc_holder/spell/invoked/dream_bind),
+		),
+	)
+
+/datum/class_choice/voice_brush
+	name = "Brush"
+	desc = "TAKE UP FAITH"
+	slot = "l_hand"
+	options = list(
+		"Offensive Brush" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint,
+		"Healing Brush" = /obj/item/rogueweapon/woodstaff/quarterstaff/steel/paint_heal,
+	)

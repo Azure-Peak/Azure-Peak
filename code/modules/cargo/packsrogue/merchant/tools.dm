@@ -33,6 +33,11 @@
 	cost = 10
 	contains = list(/obj/item/rogueweapon/pitchfork)
 
+/datum/supply_pack/rogue/tools/branding_iron
+	name = "Branding Iron"
+	cost = 10
+	contains = list(/obj/item/branding_iron)
+
 /datum/supply_pack/rogue/tools/scythe
 	name = "Scythe"
 	cost = 25

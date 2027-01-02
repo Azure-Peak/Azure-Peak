@@ -4,9 +4,9 @@
 	allowed_sexes = list(MALE, FEMALE)
 
 	outfit = /datum/outfit/job/roguetown/vagabond/goatherd
-	traits_applied = list(TRAIT_HOMESTEAD_EXPERT)
+	traits_applied = list(TRAIT_HOMESTEAD_EXPERT, TRAIT_HERDSMAN, TRAIT_SHEPHERD)
 	category_tags = list(CTAG_VAGABOND)
-	horse = /mob/living/simple_animal/hostile/retaliate/rogue/goatmale/tame
+	horse = /mob/living/simple_animal/hostile/retaliate/rogue/goat/tame
 	subclass_stats = list(
 		STATKEY_WIL = 2,
 		STATKEY_INT = -1,
@@ -14,6 +14,7 @@
 	)
 	subclass_skills = list(
 		/datum/skill/labor/farming = SKILL_LEVEL_JOURNEYMAN,
+		/datum/skill/labor/butchering = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/craft/cooking = SKILL_LEVEL_NOVICE,
 		/datum/skill/craft/carpentry = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/athletics = SKILL_LEVEL_APPRENTICE,
@@ -21,19 +22,10 @@
 
 /datum/outfit/job/roguetown/vagabond/goatherd/pre_equip(mob/living/carbon/human/H)
 	..()
-	if(should_wear_femme_clothes(H))
-		armor = /obj/item/clothing/suit/roguetown/shirt/rags
-	else if(should_wear_masc_clothes(H))
-		pants = /obj/item/clothing/under/roguetown/tights/vagrant
-		if(prob(50))
-			pants = /obj/item/clothing/under/roguetown/tights/vagrant/l
-		shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant
-		if(prob(50))
-			shirt = /obj/item/clothing/suit/roguetown/shirt/undershirt/vagrant/l
-
-	if(prob(33))
-		cloak = /obj/item/clothing/cloak/half/brown
-		gloves = /obj/item/clothing/gloves/roguetown/fingerless
+	beltl = /obj/item/halter
+	beltr = /obj/item/rogueweapon/huntingknife/scissors
+	l_hand = /obj/item/branding_iron
+	//inheret the other stuff, yes even the belt
 
 	if(prob(10))
 		r_hand = /obj/item/rogue/instrument/flute

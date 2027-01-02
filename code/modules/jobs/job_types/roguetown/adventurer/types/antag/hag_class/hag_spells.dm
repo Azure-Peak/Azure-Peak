@@ -496,8 +496,13 @@
 	to_chat(user, span_danger("Their name is now mine... I can hoard it for my own use, or bestow it upon another."))
 	return TRUE
 
-/// doesn't make any changes to the mob, just creates a hag_identity datum from them
+/// doesn't make any destructive changes to the mob, just creates a hag_identity datum from them. also initializes their custom_descriptors to avoid runtimes
 /mob/living/carbon/human/proc/make_hag_identity()
+	for(var/i in 1 to CUSTOM_DESCRIPTOR_AMOUNT) // we NEED to make sure this is initialized first: it isn't for some cases (necro skeletons) and it'll runtime otherwise
+		if(length(custom_descriptors) < i) // (this is copied from prefs validation code)
+			custom_descriptors += new /datum/custom_descriptor_entry()
+		else if(!istype(custom_descriptors[i], /datum/custom_descriptor_entry))
+			custom_descriptors[i] = new /datum/custom_descriptor_entry()
 	return new /datum/hag_identity( // yoink
 		real_name, voice_color,
 		get_descriptor_of_slot(MOB_DESCRIPTOR_SLOT_TRAIT, mob_descriptors),

@@ -117,8 +117,14 @@
 /obj/item/clothing/head/roguetown/roguehood/shalal/black
 	color = CLOTHING_BLACK
 
+/obj/item/clothing/head/roguetown/roguehood/shalal/naledi
+	color = CLOTHING_WOAD_BLUE
+
 /obj/item/clothing/head/roguetown/roguehood/shalal/purple
 	color = CLOTHING_PURPLE
+
+/obj/item/clothing/head/roguetown/roguehood/shalal/magenta
+	color = CLOTHING_MAGENTA
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab
 	name = "hijab"
@@ -131,6 +137,9 @@
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/white
 	color = CLOTHING_WHITE
+
+/obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen/naledi
+	color = CLOTHING_WOAD_BLUE
 
 /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/raneshen
 	name = "padded headscarf"
@@ -374,7 +383,7 @@
 	icon_state = "warlockhood"
 
 /obj/item/clothing/head/roguetown/roguehood/unholy/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_MISC) //So Lich/Necro aren't immedately fragged, but the robes are blatently not normal
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_SUSPICIOUS, HERESYDESC_ZIZO_MISC)) //So Lich/Necro aren't immedately fragged, but the robes are blatently not normal
 
 /obj/item/clothing/head/roguetown/roguehood/unholy/lich
 	name = "ominous hood"
@@ -535,6 +544,12 @@
 
 	color = CLOTHING_BROWN
 
+/obj/item/clothing/head/roguetown/roguehood/studded/purple
+	color = CLOTHING_PURPLE
+
+/obj/item/clothing/head/roguetown/roguehood/studded/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/head/roguetown/roguehood/studded/retinue //For skirmisher
 	desc = "A padded hood splinted across creating a cocoon for whoever wears it - won't protect your face however. This one bears the heraldry of the local lord."
 	detail_tag = "_detail"
@@ -550,7 +565,7 @@
 /obj/item/clothing/head/roguetown/roguehood/studded/retinue/update_icon()
 	cut_overlays()
 	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon(icon, "[icon_state][detail_tag]"))
+		var/mutable_appearance/pic = mutable_appearance(icon, "[icon_state][detail_tag]")
 		pic.appearance_flags = RESET_COLOR
 		if(get_detail_color())
 			pic.color = get_detail_color()

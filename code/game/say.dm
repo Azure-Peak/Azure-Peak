@@ -125,6 +125,8 @@ GLOBAL_LIST_INIT(freqtospan, list(
 				if(ishuman(speaker))
 					var/mob/living/carbon/human/human = speaker
 					namepart = human.get_alt_name(TRUE)
+				else if(isanimal(speaker))
+					namepart = capitalize(initial(speaker.name))
 				else if(isliving(speaker))
 					var/mob/living/L = speaker
 					namepart = "Unknown [(L.gender == FEMALE) ? "Woman" : "Man"]"

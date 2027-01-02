@@ -14,6 +14,7 @@ type Member = {
 type OutgoingInvite = {
   name: string;
   expires_at: number;
+  ref: string;
 };
 
 type IncomingInvite = {
@@ -236,7 +237,7 @@ const FellowshipView = () => {
                   <Button
                     icon="bug"
                     color="purple"
-                    disabled={members.length >= (data.max_members || 6)}
+                    disabled={members.length >= (data.max_members || 8)}
                     onClick={() => act('debug_invite')}
                   >
                     Force Invite
@@ -244,7 +245,7 @@ const FellowshipView = () => {
                 )}
                 <Button
                   icon="user-plus"
-                  disabled={members.length >= (data.max_members || 6)}
+                  disabled={members.length >= (data.max_members || 8)}
                   onClick={() => act('invite')}
                 >
                   Invite Nearby
@@ -257,7 +258,7 @@ const FellowshipView = () => {
             ) : (
               <Table>
                 {outgoing.map((inv) => (
-                  <Table.Row key={inv.name}>
+                  <Table.Row key={inv.ref}>
                     <Table.Cell>
                       {inv.name}
                       <span style={{ opacity: 0.6 }}>
@@ -269,7 +270,7 @@ const FellowshipView = () => {
                     <Table.Cell collapsing>
                       <Button
                         icon="times"
-                        onClick={() => act('rescind', { name: inv.name })}
+                        onClick={() => act('rescind', { ref: inv.ref })}
                       >
                         Rescind
                       </Button>

@@ -23,6 +23,8 @@
 	twirly = SKILL_LEVEL_EXPERT
 	twirl_sound = 'sound/combat/sidesweep_hit.ogg'
 	var/sweeping = FALSE
+	var/base_sweep_time = 4 SECONDS
+	var/min_sweep_time = 0.5 SECONDS
 
 /obj/item/broom/getonmobprop(tag)
 	. = ..()
@@ -48,9 +50,9 @@
 	return twirl_fumble_bonk(user)
 
 /obj/item/broom/proc/sweep_time(mob/living/user)
-	return max(40 - (user.get_wskill(src) * 15), 5)
+	return max(base_sweep_time - (user.get_wskill(src) * 15), min_sweep_time)
 /obj/item/broom/proc/sweep_move_time(mob/living/user)
-	return max(40 - (user.get_wskill(src) * 15), 5)
+	return max(base_sweep_time - (user.get_wskill(src) * 15), min_sweep_time)
 
 /obj/item/broom/proc/sweep_alive(mob/living/user)
 	return !QDELETED(user) && user.stat != DEAD

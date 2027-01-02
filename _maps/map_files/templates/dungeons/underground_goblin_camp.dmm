@@ -1,0 +1,3402 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"aa" = (
+/turf/closed/mineral/rogue/bedrock,
+/area/rogue/under/cave/underground_goblin_camp)
+"ab" = (
+/turf/closed/mineral/random/rogue,
+/area/rogue/under/cave/underground_goblin_camp)
+"ac" = (
+/turf/closed/mineral/random/rogue/high,
+/area/rogue/under/cave/underground_goblin_camp)
+"ad" = (
+/turf/closed/mineral/random/rogue/med,
+/area/rogue/under/cave/underground_goblin_camp)
+"ae" = (
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/underground_goblin_camp)
+"af" = (
+/turf/closed/wall/mineral/rogue/stone/moss,
+/area/rogue/under/cave/underground_goblin_camp)
+"ag" = (
+/turf/closed/wall/mineral/rogue/stone/window,
+/area/rogue/under/cave/underground_goblin_camp)
+"ah" = (
+/obj/structure/bed/rogue/shit,
+/obj/effect/decal/cleanable/blood,
+/obj/item/reagent_containers/food/snacks/smallrat,
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"ai" = (
+/obj/structure/bars,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"aj" = (
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"ak" = (
+/obj/structure/table/wood,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"al" = (
+/obj/structure/fluff/walldeco/chains,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"am" = (
+/obj/item/bodypart/r_arm/goblin,
+/obj/item/bodypart/r_arm,
+/obj/item/reagent_containers/food/snacks/zizo_bane,
+/obj/item/reagent_containers/food/snacks/zizo_bane,
+/obj/structure/closet/crate/roguecloset/inn/south,
+/obj/item/natural/cloth,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"an" = (
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"ao" = (
+/obj/structure/mineral_door/bars{
+	name = "Holding Cell"
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"ap" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"aq" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/rogueweapon/surgery/hemostat/improv,
+/obj/item/rogueweapon/surgery/hemostat/improv{
+	pixel_x = -8;
+	pixel_y = 8
+	},
+/obj/item/rogueweapon/huntingknife/stoneknife{
+	pixel_x = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"ar" = (
+/obj/structure/fluff/walldeco/chains,
+/turf/closed/wall/mineral/rogue/stone/moss,
+/area/rogue/under/cave/underground_goblin_camp)
+"as" = (
+/obj/structure/bars,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"at" = (
+/obj/effect/decal/cleanable/vomit/old,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"au" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"av" = (
+/obj/effect/decal/cleanable/blood,
+/obj/item/reagent_containers/food/snacks/smallrat,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"aw" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/rogueweapon/surgery/retractor/improv,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"ax" = (
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"ay" = (
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"az" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"aA" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/rogueweapon/surgery/saw/improv,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"aB" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 4
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"aC" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/rogueweapon/tongs,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"aD" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/rogueweapon/hammer/iron,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"aE" = (
+/obj/item/roguebin/water/gross,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"aF" = (
+/obj/structure/mineral_door/wood/donjon{
+	dir = 8;
+	name = "Bad Room"
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"aG" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"aH" = (
+/obj/item/grown/log/tree,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"aI" = (
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"aJ" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"aK" = (
+/obj/machinery/light/rogue/smelter,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"aL" = (
+/obj/structure/closet/crate/chest,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"aM" = (
+/obj/machinery/light/rogue/forge,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"aN" = (
+/obj/machinery/anvil,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"aO" = (
+/obj/machinery/light/rogue/torchholder{
+	pixel_y = 26
+	},
+/obj/machinery/light/rogue/smelter,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"aP" = (
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/underground_goblin_camp)
+"aQ" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/closed/wall/mineral/rogue/stone/moss,
+/area/rogue/under/cave/underground_goblin_camp)
+"aR" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/closed/wall/mineral/rogue/stone/window,
+/area/rogue/under/cave/underground_goblin_camp)
+"aS" = (
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"aT" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/underground_goblin_camp)
+"aU" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/closed/wall/mineral/rogue/stone/moss,
+/area/rogue/under/cave/underground_goblin_camp)
+"aV" = (
+/obj/structure/stairs{
+	dir = 1
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"aW" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/pick,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"aX" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"aY" = (
+/obj/structure/handcart,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"aZ" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/closed/wall/mineral/rogue/stone/moss,
+/area/rogue/under/cave/underground_goblin_camp)
+"ba" = (
+/obj/structure/fluff/nest,
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"bb" = (
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"bc" = (
+/obj/structure/mineral_door/wood/deadbolt{
+	dir = 1
+	},
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"bd" = (
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"be" = (
+/obj/structure/mineral_door/wood/deadbolt,
+/obj/structure/stairs/stone,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"bf" = (
+/obj/effect/decal/cleanable/blood,
+/obj/item/reagent_containers/food/snacks/smallrat,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"bg" = (
+/obj/structure/fluff/nest,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"bh" = (
+/obj/structure/fluff/railing/border,
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/underground_goblin_camp)
+"bi" = (
+/obj/structure/fluff/traveltile/dungeon/pocket_exit/small,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"bj" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/pick,
+/obj/item/ingot/iron,
+/obj/item/ingot/iron,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"bk" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"bl" = (
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/item/clothing/head/roguetown/helmet/heavy/bucket/iron,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"bm" = (
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/materials,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"bn" = (
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/underground_goblin_camp)
+"bo" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/closed/wall/mineral/rogue/stone/moss,
+/area/rogue/under/cave/underground_goblin_camp)
+"bp" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/closed/wall/mineral/rogue/stone/window,
+/area/rogue/under/cave/underground_goblin_camp)
+"bq" = (
+/obj/effect/decal/cleanable/blood,
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"br" = (
+/obj/machinery/light/rogue/torchholder{
+	pixel_y = 26
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"bs" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/closed/wall/mineral/rogue/stone/moss,
+/area/rogue/under/cave/underground_goblin_camp)
+"bt" = (
+/obj/item/grown/log/tree/stick,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"bu" = (
+/obj/item/grown/log/tree/stick,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"bv" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/underground_goblin_camp)
+"bw" = (
+/obj/structure/fluff/nest,
+/obj/effect/decal/cleanable/blood,
+/obj/effect/landmark/dungeon_guard,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"bx" = (
+/obj/effect/decal/cleanable/vomit/old,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"by" = (
+/obj/item/natural/poo/horse,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"bz" = (
+/obj/structure/fluff/nest,
+/obj/effect/landmark/dungeon_guard/elite,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"bA" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"bB" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry,
+/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry{
+	pixel_x = -4;
+	pixel_y = 4
+	},
+/obj/item/reagent_containers/food/snacks/grown/rogue/pipeweeddry{
+	pixel_x = -8
+	},
+/obj/item/reagent_containers/food/snacks/grown/berries/rogue/poison{
+	pixel_x = 8
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"bC" = (
+/obj/structure/lever/dungeon/lock,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"bD" = (
+/obj/machinery/light/rogue/torchholder{
+	pixel_y = 26
+	},
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"bE" = (
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/underground_goblin_camp)
+"bF" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/closed/wall/mineral/rogue/stone/window,
+/area/rogue/under/cave/underground_goblin_camp)
+"bG" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/closed/wall/mineral/rogue/stone/moss,
+/area/rogue/under/cave/underground_goblin_camp)
+"bH" = (
+/obj/effect/decal/cleanable/blood,
+/obj/item/reagent_containers/food/snacks/smallrat,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"bI" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/underground_goblin_camp)
+"bJ" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/underground_goblin_camp)
+"bK" = (
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"bL" = (
+/obj/structure/fluff/railing/border{
+	dir = 5;
+	pixel_x = 3
+	},
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 1
+	},
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"bM" = (
+/obj/structure/mirror,
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/clothing/mask/cigarette/pipe/crafted,
+/obj/structure/fluff/railing/border{
+	dir = 4;
+	layer = 2.05
+	},
+/obj/effect/spawner/lootdrop/potion_stats,
+/obj/effect/spawner/lootdrop/potion_stats,
+/obj/effect/spawner/lootdrop/potion_poisons,
+/obj/effect/spawner/lootdrop/potion_vitals,
+/obj/effect/spawner/lootdrop/potion_poisons,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"bN" = (
+/obj/item/natural/rock,
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"bO" = (
+/obj/item/reagent_containers/food/snacks/smallrat,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"bP" = (
+/obj/item/natural/rock,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"bR" = (
+/obj/structure/closet/crate/chest,
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"bS" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/obj/structure/flora/roguegrass/water,
+/turf/open/water/swamp/deep,
+/area/rogue/under/cave/underground_goblin_camp)
+"bT" = (
+/turf/open/water/swamp/deep,
+/area/rogue/under/cave/underground_goblin_camp)
+"bU" = (
+/obj/structure/flora/roguegrass/water,
+/turf/open/water/swamp/deep,
+/area/rogue/under/cave/underground_goblin_camp)
+"bV" = (
+/obj/structure/flora/rogueshroom,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"bW" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"bX" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"bY" = (
+/obj/machinery/light/rogue/hearth,
+/obj/machinery/light/rogue/cauldron{
+	pixel_y = 5
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"bZ" = (
+/obj/structure/fluff/grindwheel,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"ca" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cb" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/flashlight/flare/torch/lantern,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"cc" = (
+/obj/structure/rack/rogue,
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"ce" = (
+/obj/machinery/light/rogue/candle,
+/obj/structure/closet/crate/chest,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"cf" = (
+/obj/structure/mineral_door/wood/donjon/stone{
+	name = "Shaman's Room"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cg" = (
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/under/cave/underground_goblin_camp)
+"ch" = (
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"ci" = (
+/obj/structure/fluff/nest,
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"cj" = (
+/obj/structure/closet/crate/roguecloset/inn/chest,
+/obj/effect/spawner/lootdrop/potion_ingredient/herb,
+/obj/effect/spawner/lootdrop/potion_ingredient/herb,
+/obj/effect/spawner/lootdrop/potion_ingredient/herb,
+/obj/effect/spawner/lootdrop/potion_ingredient/herb,
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"ck" = (
+/obj/structure/bed/rogue/inn/wool,
+/obj/item/bedsheet/rogue/pelt,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"cl" = (
+/obj/structure/mineral_door/wood/donjon{
+	dir = 4;
+	name = "Smithery"
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"cm" = (
+/obj/structure/mineral_door/wood/donjon{
+	dir = 4;
+	name = "Storage"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cn" = (
+/turf/closed/wall/mineral/rogue/stone/window/moss,
+/area/rogue/under/cave/underground_goblin_camp)
+"co" = (
+/obj/structure/mineral_door/wood/donjon{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cp" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cq" = (
+/obj/effect/spawner/lootdrop/random_gem,
+/obj/structure/closet/crate/chest/dungeon,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"cr" = (
+/obj/item/roguecoin/copper/pile,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"cs" = (
+/obj/structure/closet/crate/chest,
+/obj/item/reagent_containers/food/snacks/grown/apple,
+/obj/item/reagent_containers/food/snacks/grown/apple,
+/obj/item/reagent_containers/food/snacks/grown/apple,
+/obj/item/reagent_containers/food/snacks/grown/apple,
+/obj/item/reagent_containers/food/snacks/rogue/meat/bacon,
+/obj/item/reagent_containers/food/snacks/butter,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/food,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"ct" = (
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"cu" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"cv" = (
+/obj/machinery/light/rogue/candle/l,
+/obj/item/trash/applecore,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"cw" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"cx" = (
+/obj/structure/fluff/statue/tdummy,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cy" = (
+/obj/structure/fluff/nest,
+/obj/effect/decal/cleanable/blood,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"cz" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/item/reagent_containers/glass/cup/wooden{
+	pixel_x = -5
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"cA" = (
+/obj/machinery/light/rogue/firebowl,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"cB" = (
+/obj/structure/fluff/statue/gargoyle,
+/turf/closed/wall/mineral/rogue/stone,
+/area/rogue/under/cave/underground_goblin_camp)
+"cC" = (
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/underground_goblin_camp)
+"cD" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/underground_goblin_camp)
+"cE" = (
+/obj/structure/lever/dungeon/boss,
+/obj/machinery/light/rogue/candle/blue{
+	pixel_x = -32;
+	pixel_y = 0
+	},
+/turf/open/floor/rogue/cobblerock,
+/area/rogue/under/cave/underground_goblin_camp)
+"cF" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/natural/feather,
+/obj/item/paper,
+/obj/item/paper,
+/obj/item/paper,
+/obj/item/paper,
+/obj/item/paper/scroll,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cG" = (
+/obj/structure/closet/crate/roguecloset/inn/south,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/under/cave/underground_goblin_camp)
+"cH" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"cI" = (
+/obj/item/roguecoin/copper/pile,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cJ" = (
+/obj/item/roguecoin/copper,
+/obj/item/roguecoin/gold,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cK" = (
+/obj/item/roguebin/water,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"cL" = (
+/obj/item/reagent_containers/glass/bucket,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"cM" = (
+/obj/effect/decal/cleanable/food/egg_smudge,
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"cN" = (
+/obj/machinery/light/rogue/oven/south,
+/obj/machinery/light/rogue/hearth,
+/obj/item/cooking/pan,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"cO" = (
+/obj/structure/fluff/nest,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"cP" = (
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"cQ" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"cR" = (
+/obj/structure/pillory/double,
+/turf/open/floor/rogue/metal,
+/area/rogue/under/cave/underground_goblin_camp)
+"cS" = (
+/obj/structure/roguetent,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cT" = (
+/obj/structure/bars/passage/steel/boss,
+/obj/item/restraints/legcuffs/beartrap/armed,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"cU" = (
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/underground_goblin_camp)
+"cV" = (
+/obj/structure/mineral_door/wood/donjon{
+	name = "Riches"
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"cW" = (
+/obj/item/roguecoin/copper,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"cX" = (
+/obj/machinery/light/rogue/candle/blue,
+/obj/item/roguestatue/iron,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"cY" = (
+/obj/structure/rack/rogue,
+/obj/item/reagent_containers/food/snacks/rogue/bread,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"cZ" = (
+/obj/effect/landmark/dungeon_stash,
+/obj/effect/decal/cleanable/vomit/old,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"da" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"db" = (
+/obj/machinery/light/rogue/oven/south,
+/obj/machinery/light/rogue/hearth,
+/obj/item/reagent_containers/glass/bucket/pot,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"dc" = (
+/obj/effect/decal/cleanable/food/egg_smudge,
+/obj/item/reagent_containers/food/snacks/smallrat,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"dd" = (
+/obj/structure/table/wood{
+	icon_state = "largetable"
+	},
+/obj/item/reagent_containers/glass/bowl,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"de" = (
+/obj/structure/table/wood{
+	dir = 1;
+	icon_state = "largetable"
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"df" = (
+/obj/structure/chair/wood/rogue/chair3,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dg" = (
+/obj/structure/pillory/double,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dh" = (
+/turf/open/floor/rogue/blocks{
+	icon_state = "paving"
+	},
+/area/rogue/under/cave/underground_goblin_camp)
+"di" = (
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/underground_goblin_camp)
+"dj" = (
+/obj/structure/fluff/statue/gargoyle,
+/turf/closed/wall/mineral/rogue/stone/moss,
+/area/rogue/under/cave/underground_goblin_camp)
+"dk" = (
+/obj/structure/bearpelt,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dn" = (
+/obj/structure/closet/crate/drawer,
+/obj/machinery/light/rogue/candle/blue,
+/obj/item/rogueweapon/whip,
+/obj/item/reagent_containers/powder/spice{
+	pixel_y = 14
+	},
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/underground_goblin_camp)
+"do" = (
+/obj/structure/closet/crate/chest,
+/obj/effect/spawner/lootdrop/random_gem,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"dp" = (
+/obj/effect/decal/cleanable/food/flour,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"dq" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/rogueweapon/huntingknife/cleaver,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dr" = (
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"ds" = (
+/obj/item/storage/roguebag,
+/obj/item/reagent_containers/powder/flour,
+/obj/item/reagent_containers/powder/flour,
+/obj/item/reagent_containers/powder/flour,
+/obj/item/reagent_containers/powder/flour,
+/obj/item/reagent_containers/powder/flour,
+/obj/item/reagent_containers/powder/flour,
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/obj/structure/closet/crate/chest{
+	pixel_x = 8;
+	pixel_y = 8
+	},
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"dt" = (
+/obj/structure/table/wood{
+	icon_state = "largetable"
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"du" = (
+/obj/structure/table/wood{
+	dir = 1;
+	icon_state = "largetable"
+	},
+/obj/item/reagent_containers/glass/bowl,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"dv" = (
+/obj/structure/chair/wood/rogue/chair3,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"dw" = (
+/obj/structure/stairs,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"dx" = (
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"dy" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"dz" = (
+/turf/open/floor/carpet/purple,
+/area/rogue/under/cave/underground_goblin_camp)
+"dA" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/reagent_containers/food/snacks/rogue/pie/cooked/apple,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"dB" = (
+/obj/structure/chair/wood/rogue/chair3,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"dC" = (
+/obj/structure/bed/rogue/inn/wooldouble,
+/obj/item/bedsheet/rogue/double_pelt,
+/obj/effect/spawner/lootdrop/valuable_clutter_spawner,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/underground_goblin_camp)
+"dD" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/reagent_containers/powder/flour,
+/obj/item/reagent_containers/food/snacks/rogue/meat/poultry,
+/obj/item/reagent_containers/food/snacks/rogue/dough,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"dE" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/reagent_containers/food/snacks/rogue/meat/mince/beef,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dF" = (
+/obj/structure/well,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"dG" = (
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 1
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"dH" = (
+/obj/structure/table/wood{
+	icon_state = "largetable"
+	},
+/obj/item/dice,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"dI" = (
+/obj/structure/table/wood{
+	dir = 1;
+	icon_state = "largetable"
+	},
+/obj/effect/decal/cleanable/food/egg_smudge,
+/obj/item/dice/d6{
+	pixel_x = 6;
+	pixel_y = -8
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"dJ" = (
+/obj/structure/fluff/nest,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dK" = (
+/obj/structure/stairs/stone{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dL" = (
+/obj/structure/chair/wood/rogue/throne,
+/turf/open/floor/carpet/royalblack,
+/area/rogue/under/cave/underground_goblin_camp)
+"dN" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/reagent_containers/powder/flour,
+/obj/item/reagent_containers/powder/flour,
+/obj/item/reagent_containers/food/snacks/rogue/meat/bacon,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dO" = (
+/obj/structure/chair/wood/rogue/chair3{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dP" = (
+/obj/structure/table/wood{
+	icon_state = "largetable"
+	},
+/obj/item/trash/candle,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dQ" = (
+/obj/structure/table/wood{
+	dir = 1;
+	icon_state = "largetable"
+	},
+/obj/item/reagent_containers/glass/cup/wooden{
+	pixel_x = -5
+	},
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"dR" = (
+/obj/structure/fluff/railing/border{
+	dir = 5;
+	pixel_x = 3
+	},
+/obj/effect/decal/cleanable/blood/splatter,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dS" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/shield/wood,
+/obj/item/rogueweapon/shield/wood,
+/obj/item/rogueweapon/shield/wood,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"dT" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 4
+	},
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/mace/goden,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"dU" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/spear,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"dW" = (
+/obj/structure/rack/rogue/shelf/big,
+/obj/item/storage/bag/tray,
+/obj/item/storage/bag/tray,
+/obj/item/reagent_containers/glass/cup/wooden,
+/obj/item/reagent_containers/glass/cup/wooden,
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"dX" = (
+/obj/machinery/light/rogue/candle/l{
+	pixel_x = 32
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dY" = (
+/obj/structure/mineral_door/wood/deadbolt,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"dZ" = (
+/obj/structure/table/wood{
+	dir = 6;
+	icon_state = "largetable"
+	},
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"ea" = (
+/obj/structure/table/wood{
+	dir = 5;
+	icon_state = "largetable"
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"eb" = (
+/obj/structure/pillory/double,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"ec" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"ed" = (
+/obj/item/rogue/instrument/drum,
+/turf/open/floor/carpet/red,
+/area/rogue/under/cave/underground_goblin_camp)
+"ee" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/mace/spiked,
+/obj/item/rogueweapon/stoneaxe,
+/obj/item/rogueweapon/stoneaxe,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"ef" = (
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/obj/item/rogueweapon/sword/stone,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eg" = (
+/obj/effect/decal/cleanable/vomit/old,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"eh" = (
+/obj/item/rogueweapon/mace/woodclub,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"ei" = (
+/obj/structure/pillory/double,
+/turf/open/floor/rogue/blocks{
+	icon_state = "paving"
+	},
+/area/rogue/under/cave/underground_goblin_camp)
+"ej" = (
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/clothing,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"ek" = (
+/obj/structure/closet/crate/chest,
+/obj/item/restraints/legcuffs/beartrap,
+/obj/item/restraints/legcuffs/beartrap,
+/obj/item/restraints/legcuffs/beartrap,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"el" = (
+/obj/structure/bed/rogue/inn/hay,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"em" = (
+/obj/machinery/light/rogue/candle/l,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"en" = (
+/obj/structure/bed/rogue/inn/hay,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"eo" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/reagent_containers/food/snacks/rogue/meat/poultry/baked,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"ep" = (
+/obj/item/trash/candle,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eq" = (
+/obj/machinery/light/rogue/candle/r,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"er" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"es" = (
+/obj/effect/decal/cleanable/blood/splatter,
+/obj/structure/fluff/statue/tdummy,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"et" = (
+/obj/structure/fluff/railing/border{
+	dir = 1
+	},
+/obj/structure/fluff/nest,
+/obj/item/trash/applecore,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eu" = (
+/obj/machinery/light/rogue/firebowl,
+/turf/open/floor/rogue/blocks{
+	icon_state = "paving"
+	},
+/area/rogue/under/cave/underground_goblin_camp)
+"ev" = (
+/obj/structure/rack/rogue,
+/obj/item/clothing/suit/roguetown/armor/leather/goblin,
+/obj/item/clothing/suit/roguetown/armor/leather/goblin,
+/obj/item/clothing/suit/roguetown/armor/leather/goblin,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"ew" = (
+/obj/structure/rack/rogue,
+/obj/item/clothing/head/roguetown/helmet/leather/goblin,
+/obj/item/clothing/head/roguetown/helmet/leather/goblin,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"ex" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/huntingknife/scissors{
+	pixel_x = 8;
+	pixel_y = -4
+	},
+/obj/item/clothing/suit/roguetown/armor/leather/hide/goblin,
+/obj/item/clothing/suit/roguetown/armor/leather/hide/goblin,
+/obj/item/clothing/suit/roguetown/armor/leather/hide/goblin,
+/obj/item/clothing/suit/roguetown/armor/leather/hide/goblin,
+/obj/item/clothing/suit/roguetown/armor/leather/hide/goblin,
+/obj/item/clothing/suit/roguetown/armor/leather/hide/goblin,
+/obj/item/clothing/suit/roguetown/armor/leather/hide/goblin,
+/obj/item/rogueweapon/stoneaxe,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"ey" = (
+/obj/item/rogueweapon/huntingknife/stoneknife,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"ez" = (
+/obj/structure/closet/crate/chest,
+/obj/item/rope/chain,
+/obj/item/rope/chain,
+/obj/item/rope/chain,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eA" = (
+/obj/structure/fluff/railing/border{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"eB" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"eC" = (
+/obj/effect/landmark/dungeon_stash,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"eD" = (
+/obj/structure/mineral_door/wood/donjon{
+	dir = 8;
+	name = "Barracks"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"eE" = (
+/obj/structure/mineral_door/wood/donjon{
+	dir = 8
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"eF" = (
+/obj/item/clothing/head/roguetown/helmet/leather/goblin,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"eG" = (
+/obj/item/rope/chain,
+/obj/item/rope/chain,
+/obj/item/rope/chain,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eH" = (
+/obj/machinery/light/rogue/hearth,
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"eI" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"eJ" = (
+/obj/structure/bed/rogue/inn/hay,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"eK" = (
+/obj/structure/fluff/railing/border{
+	dir = 5
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eL" = (
+/obj/structure/fluff/railing/border{
+	dir = 6
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eM" = (
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"eN" = (
+/obj/machinery/light/rogue/candle/l,
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"eO" = (
+/obj/structure/mineral_door/wood/donjon{
+	name = "Holding Pens"
+	},
+/turf/open/floor/rogue/greenstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"eP" = (
+/obj/structure/rack/rogue,
+/obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eQ" = (
+/obj/structure/fluff/railing/border{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eR" = (
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"eS" = (
+/obj/structure/mineral_door/wood/donjon{
+	name = "Guard's Quarters"
+	},
+/obj/structure/stairs/stone,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eT" = (
+/obj/machinery/light/rogue/campfire{
+	pixel_y = 5
+	},
+/turf/open/floor/rogue/dirt/road,
+/area/rogue/under/cave/underground_goblin_camp)
+"eU" = (
+/obj/structure/fluff/railing/border,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"eV" = (
+/obj/structure/mineral_door/wood/donjon{
+	name = "Barracks"
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"eW" = (
+/obj/structure/rack/rogue,
+/obj/item/clothing/head/roguetown/helmet/goblin,
+/obj/item/clothing/head/roguetown/helmet/goblin,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eX" = (
+/obj/structure/rack/rogue,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eY" = (
+/obj/structure/rack/rogue,
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"eZ" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/huntingknife/stoneknife,
+/obj/item/rogueweapon/huntingknife/stoneknife,
+/obj/item/rogueweapon/huntingknife/stoneknife,
+/obj/item/rogueweapon/huntingknife/stoneknife,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"fa" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 8
+	},
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/stoneaxe,
+/obj/item/rogueweapon/stoneaxe,
+/obj/item/rogueweapon/stoneaxe,
+/obj/item/rogueweapon/mace/woodclub,
+/obj/item/rogueweapon/mace/woodclub,
+/obj/item/rogueweapon/mace/woodclub,
+/obj/item/rogueweapon/mace/woodclub,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"fb" = (
+/obj/structure/lever/dungeon/lock,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"fc" = (
+/obj/structure/table/wood{
+	icon_state = "tablewood1"
+	},
+/obj/item/reagent_containers/glass/cup/wooden{
+	pixel_x = -5
+	},
+/obj/item/reagent_containers/glass/cup/wooden{
+	pixel_x = -6;
+	pixel_y = 5
+	},
+/obj/item/reagent_containers/glass/cup/wooden{
+	pixel_x = 6
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"fd" = (
+/obj/structure/fluff/statue/tdummy,
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"fe" = (
+/obj/structure/fluff/nest,
+/obj/item/reagent_containers/food/snacks/smallrat,
+/obj/structure/fluff/railing/border{
+	dir = 9
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"ff" = (
+/obj/structure/fluff/nest,
+/obj/structure/fluff/railing/border{
+	dir = 10
+	},
+/obj/item/rogueweapon/mace/woodclub,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"fg" = (
+/obj/machinery/light/rogue/candle,
+/obj/structure/toilet,
+/obj/item/natural/poo/horse,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"fh" = (
+/obj/structure/fluff/statue/tdummy,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"fi" = (
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 4
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"fj" = (
+/obj/machinery/light/rogue/candle/l{
+	pixel_x = 32
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"fk" = (
+/obj/item/restraints/legcuffs/beartrap/armed,
+/turf/open/floor/rogue/naturalstone,
+/area/rogue/under/cave/underground_goblin_camp)
+"fl" = (
+/obj/item/restraints/legcuffs/beartrap/armed,
+/turf/open/floor/rogue/blocks/green,
+/area/rogue/under/cave/underground_goblin_camp)
+"fm" = (
+/obj/structure/mineral_door/wood/deadbolt{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"fn" = (
+/obj/structure/toilet,
+/obj/item/natural/poo/horse,
+/obj/effect/landmark/dungeon_guard/mook,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"fo" = (
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 4
+	},
+/obj/structure/stairs/stone{
+	dir = 8
+	},
+/turf/open/floor/rogue/blocks,
+/area/rogue/under/cave/underground_goblin_camp)
+"fp" = (
+/obj/effect/decal/cleanable/blood,
+/obj/item/rogueweapon/shovel/small,
+/turf/open/floor/rogue/dirt,
+/area/rogue/under/cave/underground_goblin_camp)
+"fq" = (
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"fr" = (
+/obj/effect/decal/cleanable/blood/tracks{
+	dir = 5
+	},
+/turf/open/floor/rogue/cobble/mossy,
+/area/rogue/under/cave/underground_goblin_camp)
+"ii" = (
+/obj/structure/table/wood,
+/obj/item/reagent_containers/glass/bowl,
+/obj/item/reagent_containers/food/snacks/smallrat,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"kp" = (
+/obj/effect/decal/cleanable/blood/splatter,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"kz" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/stoneaxe,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"nE" = (
+/obj/machinery/light/rogue/torchholder{
+	dir = 4
+	},
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"oR" = (
+/obj/effect/decal/cleanable/blood/old,
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/under/cave/underground_goblin_camp)
+"qr" = (
+/obj/structure/table/wood,
+/obj/item/reagent_containers/glass/cup/wooden,
+/obj/item/reagent_containers/glass/cup/wooden,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"An" = (
+/obj/structure/bearpelt,
+/obj/effect/landmark/dungeon_boss,
+/turf/open/floor/rogue/blocks/stonered,
+/area/rogue/under/cave/underground_goblin_camp)
+"BZ" = (
+/obj/structure/rack/rogue,
+/obj/item/rogueweapon/mace/woodclub,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"Ne" = (
+/obj/machinery/light/rogue/firebowl,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+"ZM" = (
+/obj/effect/landmark/dungeon_guard/boss_fight,
+/turf/open/floor/rogue/cobble,
+/area/rogue/under/cave/underground_goblin_camp)
+
+(1,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(2,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ac
+ab
+ab
+ad
+ab
+ad
+ad
+ac
+ac
+ab
+ab
+ab
+ab
+ab
+aa
+"}
+(3,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ae
+af
+af
+ae
+ae
+ae
+ae
+aa
+aa
+aa
+aa
+aa
+ab
+ad
+ac
+ab
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+ab
+ab
+ab
+aa
+"}
+(4,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+am
+al
+ak
+aj
+ai
+ah
+ag
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+ab
+aa
+"}
+(5,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ar
+aq
+aj
+ap
+aj
+ao
+an
+af
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ad
+ad
+ad
+ad
+ab
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+ad
+aa
+"}
+(6,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+aw
+av
+au
+at
+as
+as
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ab
+ab
+ab
+ab
+ab
+ab
+ad
+ad
+ad
+ad
+ad
+ad
+ab
+ad
+aa
+"}
+(7,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+aA
+ax
+az
+ax
+ay
+ax
+ae
+aa
+aa
+aa
+ae
+ae
+ae
+ae
+ae
+ae
+ab
+ab
+ab
+ab
+ab
+an
+ab
+ad
+ad
+ad
+ad
+ab
+aa
+"}
+(8,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+af
+ae
+ae
+aF
+ae
+ae
+af
+aa
+aa
+ae
+ae
+aE
+aD
+aC
+aB
+ae
+ae
+ae
+an
+ab
+an
+ab
+ab
+ad
+ad
+ad
+ad
+ab
+aa
+"}
+(9,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+aL
+aj
+aj
+ae
+aa
+aa
+aa
+af
+aK
+aI
+ax
+aJ
+aI
+aH
+aG
+ae
+an
+an
+an
+ab
+ab
+ad
+ad
+ad
+ab
+ab
+aa
+"}
+(10,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aU
+aR
+aT
+aR
+ag
+ax
+aS
+aj
+ag
+aR
+aQ
+aQ
+aP
+aO
+ax
+aN
+aM
+ax
+ax
+ax
+aI
+an
+an
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+ab
+aa
+"}
+(11,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+bh
+bg
+bf
+bb
+be
+aj
+bd
+aj
+bc
+bb
+bb
+ba
+aZ
+aY
+aS
+ax
+aX
+ax
+aW
+ax
+aV
+an
+an
+an
+an
+an
+an
+ab
+ab
+ab
+ab
+aa
+"}
+(12,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+af
+ae
+bs
+bp
+bo
+bp
+ag
+br
+aS
+bq
+ag
+bp
+bo
+bo
+bn
+ax
+aS
+bm
+bl
+bk
+bj
+ax
+aV
+an
+an
+an
+ad
+ad
+an
+ad
+ad
+ad
+ab
+aa
+"}
+(13,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+af
+bB
+bA
+bh
+bz
+by
+aj
+be
+aj
+aS
+ax
+bc
+bx
+bb
+bw
+bv
+ax
+aJ
+aS
+aJ
+aS
+bu
+ax
+aV
+bt
+an
+ab
+ad
+ab
+an
+ab
+ab
+ad
+ad
+aa
+"}
+(14,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+bM
+bL
+bK
+bJ
+bI
+bI
+bI
+ae
+au
+bH
+ax
+ag
+bF
+bG
+bF
+bE
+bD
+ax
+aS
+bC
+aS
+ax
+ax
+aI
+ab
+ab
+ab
+ad
+an
+an
+an
+an
+ad
+ad
+aa
+"}
+(15,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+bY
+bX
+bW
+bV
+bU
+bT
+bS
+ae
+ax
+aS
+ax
+af
+bR
+bK
+bR
+af
+ae
+bP
+ax
+bO
+aS
+ax
+bN
+ae
+ab
+ab
+ab
+ad
+an
+an
+an
+an
+ad
+ab
+aa
+"}
+(16,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ci
+ch
+bK
+bK
+cg
+cg
+cg
+cf
+ax
+ax
+ax
+ae
+ce
+eM
+eM
+cc
+ag
+cb
+ax
+ax
+ca
+bZ
+ae
+ae
+ab
+ab
+ab
+ad
+an
+bi
+an
+an
+ab
+ab
+aa
+"}
+(17,1,1) = {"
+aa
+aa
+ae
+ae
+ae
+ae
+af
+af
+af
+ae
+ae
+ck
+cj
+bK
+bT
+bU
+cg
+ae
+aj
+aj
+aS
+af
+bR
+eM
+bK
+cc
+af
+aI
+aS
+aS
+ae
+ae
+ae
+ab
+ab
+ab
+ab
+ad
+an
+an
+an
+an
+ab
+ab
+aa
+"}
+(18,1,1) = {"
+aa
+aa
+ae
+aL
+cr
+cq
+cp
+af
+ax
+ax
+ae
+ae
+ae
+af
+af
+af
+cf
+af
+ag
+af
+co
+af
+cn
+af
+cm
+af
+ae
+ae
+cl
+ae
+ae
+ab
+af
+af
+af
+af
+ae
+ab
+ad
+ab
+ab
+ab
+ab
+ac
+aa
+"}
+(19,1,1) = {"
+aa
+aa
+ae
+cr
+cJ
+cI
+cH
+ae
+cG
+cg
+cg
+cB
+cF
+cE
+cD
+cD
+cC
+cB
+cA
+cz
+aj
+aj
+cy
+cx
+cw
+aj
+cv
+aj
+aj
+ae
+ae
+ab
+af
+cu
+ct
+cs
+af
+ae
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(20,1,1) = {"
+aa
+aa
+ae
+cX
+cI
+aS
+cW
+cV
+cU
+cU
+cg
+ae
+ae
+cT
+ae
+ae
+cS
+ae
+cR
+cQ
+ax
+ax
+aJ
+ax
+cw
+ax
+ax
+cP
+aS
+cO
+ae
+ab
+af
+cN
+cM
+ax
+cL
+cK
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(21,1,1) = {"
+aa
+aa
+ae
+do
+cW
+cW
+aS
+ae
+dn
+di
+cg
+dk
+ax
+ax
+dj
+di
+dh
+aI
+aI
+cQ
+dg
+ax
+bb
+ax
+cw
+df
+de
+dd
+aS
+dc
+ae
+ab
+af
+db
+da
+cZ
+bd
+cY
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(22,1,1) = {"
+aa
+aa
+ae
+ae
+ae
+ae
+ae
+af
+dC
+di
+cg
+ax
+dB
+dA
+af
+cU
+dz
+dh
+dy
+dx
+aS
+ax
+aS
+ax
+dw
+dv
+du
+dt
+bb
+aj
+ae
+ae
+af
+ds
+dr
+dq
+dp
+cY
+ag
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(23,1,1) = {"
+aa
+aa
+ae
+ax
+aS
+nE
+ax
+ax
+aS
+ax
+af
+af
+af
+ae
+af
+dL
+cU
+dh
+dK
+aJ
+ax
+ax
+ax
+dJ
+dw
+aS
+dI
+dH
+dG
+au
+dF
+ae
+aS
+ax
+aJ
+dE
+df
+dD
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(24,1,1) = {"
+aa
+aa
+ae
+BZ
+ax
+ax
+ax
+aS
+ax
+ax
+af
+dU
+dT
+dS
+ae
+cU
+di
+dh
+dK
+dR
+ax
+aS
+aS
+ax
+dw
+dv
+dQ
+dP
+dO
+aj
+af
+af
+ax
+ax
+aS
+aJ
+ax
+dN
+ag
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(25,1,1) = {"
+aa
+aa
+af
+kz
+ZM
+ax
+kp
+ax
+ZM
+ax
+af
+ef
+aS
+ee
+dj
+ed
+dh
+dh
+dh
+ec
+eb
+aS
+bd
+ax
+cQ
+aS
+ea
+dZ
+aj
+aj
+dY
+ax
+ax
+ax
+dX
+ax
+dW
+ae
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(26,1,1) = {"
+aa
+aa
+ae
+ax
+ax
+cg
+cg
+oR
+ax
+aS
+af
+ek
+aS
+ej
+ae
+af
+af
+af
+ei
+ec
+ax
+eh
+ax
+aS
+cQ
+eg
+ax
+bO
+aj
+ae
+ae
+af
+ae
+ae
+ae
+aa
+ag
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(27,1,1) = {"
+aa
+aa
+ae
+qr
+aS
+cg
+cg
+cg
+ax
+aG
+af
+ez
+bd
+ey
+ex
+ew
+ev
+dj
+eu
+et
+es
+er
+aS
+er
+cw
+aj
+eq
+ep
+at
+ae
+eo
+en
+em
+el
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(28,1,1) = {"
+aa
+aa
+af
+ii
+dO
+cg
+An
+cg
+ax
+dJ
+af
+eG
+ax
+eC
+eF
+aS
+aj
+ae
+ae
+af
+ae
+ae
+eE
+ae
+ae
+eD
+ae
+af
+af
+ae
+aS
+eC
+eB
+eA
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(29,1,1) = {"
+aa
+aa
+ae
+aS
+ZM
+cg
+cg
+cg
+ax
+dJ
+ae
+eP
+eh
+ax
+aJ
+ax
+ax
+eO
+eM
+bK
+eN
+eM
+bK
+ae
+dJ
+eL
+eA
+eK
+cO
+af
+ax
+eJ
+eI
+eH
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(30,1,1) = {"
+aa
+aa
+ae
+Ne
+ax
+cx
+aS
+cx
+ax
+Ne
+ae
+fb
+fa
+eZ
+eY
+eX
+eW
+ae
+eM
+eM
+eM
+eM
+eM
+eV
+ax
+eU
+eT
+cQ
+aj
+eS
+ax
+ax
+eR
+eQ
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(31,1,1) = {"
+aa
+aa
+af
+ae
+cB
+af
+ae
+ae
+dj
+ae
+af
+af
+af
+ae
+ae
+ae
+ae
+ae
+fg
+ae
+bK
+eM
+bK
+af
+fd
+ff
+eQ
+fe
+fd
+af
+ax
+fb
+aJ
+fc
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(32,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ae
+ae
+fl
+fk
+fk
+ae
+af
+af
+af
+af
+af
+af
+aj
+fj
+fi
+fh
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(33,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+ae
+ae
+af
+aa
+aa
+af
+ae
+aa
+aa
+aa
+aa
+aa
+aa
+af
+af
+fm
+af
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(34,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+fo
+af
+fn
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(35,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+fr
+fq
+fp
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(36,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+af
+af
+af
+af
+af
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(37,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}
+(38,1,1) = {"
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+aa
+"}

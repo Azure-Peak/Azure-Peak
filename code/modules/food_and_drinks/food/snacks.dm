@@ -165,6 +165,7 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 		if(!istype(src,/obj/item/reagent_containers/food/snacks/smallrat))
 			new /obj/item/reagent_containers/food/snacks/smallrat(loc)
 			qdel(src)
+			return TRUE
 	if(become_rot_type)
 		if(ismob(loc))
 			return FALSE
@@ -279,6 +280,13 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 
 /obj/item/reagent_containers/food/snacks/proc/On_Consume(mob/living/eater)
 	if(!eater)
+		return
+
+	if(HAS_TRAIT(eater, TRAIT_HEMOPHAGE))
+		eater.adjustToxLoss(4)
+		if(iscarbon(eater))
+			var/mob/living/carbon/carbon_eater = eater
+			carbon_eater.add_nausea(25)
 		return
 
 	var/apply_effect = TRUE
@@ -803,7 +811,7 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 
 /obj/item/reagent_containers/food/snacks/MouseDrop(atom/over)
 	var/turf/T = get_turf(src)
-	var/obj/structure/table/TB = has_table_surface(T)
+	var/obj/structure/table/TB = get_table_surface(T)
 	if(TB)
 		TB.MouseDrop(over)
 	else

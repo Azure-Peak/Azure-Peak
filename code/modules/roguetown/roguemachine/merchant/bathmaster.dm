@@ -74,18 +74,25 @@
 /// Single source of truth for displayed and billed prices. Display-time and buy-time
 /// both route through here so a mid-session edict rate change can never desync the
 /// quoted price from the charged price.
-/obj/structure/roguemachine/bathvend/proc/compute_pack_price(datum/supply_pack/PA)
-	var/cost = whole_mammon(PA.cost + PA.cost * extra_fee)
+/obj/structure/roguemachine/bathvend/proc/compute_pack_price(datum/supply_pack/PA, is_proprietor)
+	var/pack_cost = get_pack_cost(PA, is_proprietor)
+	var/cost = whole_mammon(pack_cost + pack_cost * extra_fee)
 	if(!(upgrade_flags & UPGRADE_NOTAX))
-		cost += compute_pack_tax(PA)
+		cost += compute_pack_tax(PA, is_proprietor)
 	return cost
 
-/obj/structure/roguemachine/bathvend/proc/compute_pack_tax(datum/supply_pack/PA)
-	return whole_mammon(SStreasury.get_tax_rate(TAX_CATEGORY_IMPORT_TARIFF) * PA.cost)
+/obj/structure/roguemachine/bathvend/proc/compute_pack_tax(datum/supply_pack/PA, is_proprietor)
+	return whole_mammon(SStreasury.get_tax_rate(TAX_CATEGORY_IMPORT_TARIFF) * get_pack_cost(PA, is_proprietor))
 
-/obj/structure/roguemachine/bathvend/proc/serialize_pack(datum/supply_pack/PA, tariff_active)
-	var/base = whole_mammon(PA.cost + PA.cost * extra_fee)
-	var/tariff = tariff_active ? compute_pack_tax(PA) : 0
+/obj/structure/roguemachine/bathvend/proc/get_pack_cost(datum/supply_pack/PA, is_proprietor)
+	if(is_proprietor && !is_public && PA.proprietor_cost)
+		return PA.proprietor_cost
+	return PA.cost
+
+/obj/structure/roguemachine/bathvend/proc/serialize_pack(datum/supply_pack/PA, tariff_active, is_proprietor)
+	var/pack_cost = get_pack_cost(PA, is_proprietor)
+	var/base = whole_mammon(pack_cost + pack_cost * extra_fee)
+	var/tariff = tariff_active ? compute_pack_tax(PA, is_proprietor) : 0
 	return list(
 		"ref" = "[PA.type]",
 		"name" = PA.name,
@@ -220,13 +227,13 @@
 				continue
 			total_matches++
 			if(total_matches <= search_result_cap)
-				packs_data += list(serialize_pack(PA, tariff_active))
+				packs_data += list(serialize_pack(PA, tariff_active, is_proprietor))
 	else if(current_cat)
 		for(var/datum/supply_pack/PA as anything in SSmerchant.supply_packs_by_group[current_cat])
 			if(!pack_visible_to(PA, can_see_contraband))
 				continue
 			total_matches++
-			packs_data += list(serialize_pack(PA, tariff_active))
+			packs_data += list(serialize_pack(PA, tariff_active, is_proprietor))
 	data["packs"] = packs_data
 	data["total_matches"] = total_matches
 
@@ -240,6 +247,15 @@
 			"who" = entry["who"],
 		))
 	data["hoard_log"] = hoard_entries
+	if(can_see_contraband)
+		data["smuggler_market"] = SSmerchant_trade.build_bm_market_data()
+		data["smuggling_orders"] = SSBMtreasury.build_smuggling_order_rows()
+		data["smuggling_deliveries"] = SSBMtreasury.get_smuggling_deliveries_today()
+		data["smuggling_quiet_orders"] = SMUGGLING_QUIET_ORDERS_PER_DAY
+		data["smuggling_bonus_after"] = SMUGGLING_BONUS_AFTER_ORDERS
+		data["smuggling_bonus_percent"] = SMUGGLING_BONUS_PERCENT
+		data["smuggling_share_min"] = SMUGGLING_BATHHOUSE_SHARE_MIN
+		data["smuggling_share_max"] = SMUGGLING_BATHHOUSE_SHARE_MAX
 	return data
 
 /obj/structure/roguemachine/bathvend/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
@@ -272,6 +288,10 @@
 			return TRUE
 		if("buy")
 			return handle_buy(H, params)
+		if("take_order")
+			if(!is_public && (H.job in profit_id))
+				SSBMtreasury.take_smuggling_order(params["id"], text2num(params["share"]), H)
+			return TRUE
 		if("secrets")
 			return handle_secrets(H, params)
 
@@ -287,8 +307,8 @@
 	var/can_see_contraband = is_proprietor && !is_public
 	if(!pack_visible_to(PA, can_see_contraband))
 		return TRUE
-	var/cost = compute_pack_price(PA)
-	var/tax_amt = compute_pack_tax(PA)
+	var/cost = compute_pack_price(PA, is_proprietor)
+	var/tax_amt = compute_pack_tax(PA, is_proprietor)
 	if(budget < cost)
 		say("Not enough!")
 		return TRUE
@@ -411,13 +431,14 @@ SUBSYSTEM_DEF(BMtreasury)
 	name = "BMtreasury"
 	wait = 60 SECONDS // this should not need to run very often.
 	priority = FIRE_PRIORITY_WATER_LEVEL
-	var/treasury_value = 0
-	var/multiple_item_penalty = 0.7
-	var/interest_rate = 0.15 // Bit more interest, since it's gonna be much harder for the BMaster to get valuables.
 	var/next_treasury_check = 0
-	var/list/vault_accounting = list()
 	/// Reverse-chronological ledger of hoard payouts and TREASURE SEEKER consignments.
 	var/list/hoard_log = list()
+	var/list/smuggling_orders = list()
+	var/smuggling_board_day = -1
+	var/smuggling_deliveries = 0
+	var/smuggling_delivery_day = 0
+	var/list/smuggling_letter_regions = list()
 
 /// Adds an entry to the hoard ledger. kind is "payout" or "deposit".
 /datum/controller/subsystem/BMtreasury/proc/add_hoard_log(kind, text, amount, who)
@@ -431,27 +452,15 @@ SUBSYSTEM_DEF(BMtreasury)
 	if(length(hoard_log) > BM_HOARD_LOG_MAX)
 		hoard_log.Cut(BM_HOARD_LOG_MAX + 1)
 
-/// TRUE if the item would earn the hoard interest while lying in the vault -
-/// worthless dross, loose coin and containers are all refused.
-/datum/controller/subsystem/BMtreasury/proc/generates_profit(obj/item/I)
-	if(I.get_real_price() <= 0 || istype(I, /obj/item/roguecoin) || istype(I, /obj/item/storage))
-		return FALSE
-	return TRUE
-
-/datum/controller/subsystem/BMtreasury/proc/add_to_vault(obj/item/I)
-	if(!generates_profit(I))
-		return
-	if(I.type in vault_accounting)
-		vault_accounting[I.type] *= multiple_item_penalty
-	else
-		vault_accounting[I.type] = I.get_real_price()
-	return (vault_accounting[I.type]*interest_rate)
+/datum/controller/subsystem/BMtreasury/proc/get_vault_income()
+	return BATHHOUSE_VAULT_BASE_PAY + get_vault_artifact_income("bathhouse")
 
 /datum/controller/subsystem/BMtreasury/fire()
+	tick_smuggling_orders()
 	if(!(world.time > next_treasury_check)) // Skip this fire if it's not time for another check.
 		return
 
-	next_treasury_check = world.time + 6 MINUTES
+	next_treasury_check = world.time + BATHHOUSE_VAULT_PAY_INTERVAL
 	tick_vault_income()
 
 /datum/controller/subsystem/BMtreasury/proc/tick_vault_income()
@@ -459,33 +468,21 @@ SUBSYSTEM_DEF(BMtreasury)
 	if(!jawbank)
 		return 0
 
-	vault_accounting = list()
-	var/amt_to_generate = 0
+	pay_vault_bonus("bathhouse")
+	return mint_vault_income(get_vault_income(), "Regular income", "Income from smuggling hoard")
 
-	// Still absolutely sucks; Effectively looking through absolutely everything in range to find a couple floors; then again on things on bricks to calculate their value.
-	// Alternatively could check the jawbank's area and iterate through the things within; in area == in world; so that'd be probably worse.
-	// Best way I think would be to add things to a list on area Entered and remove it on area Exit for the purposes of collection-- right now I'm just working on the world loops.
-	for(var/turf/open/floor/rogue/churchbrick/bathbrick in RANGE_TURFS(5, jawbank))
-		for(var/obj/item/item in bathbrick.contents)
-			if(!isturf(item.loc)) // This shouldn't pick up things that aren't on the turf anyway-- should always be false.
-				continue
-			amt_to_generate += add_to_vault(item)
-
-		for(var/obj/structure/closet/closet in bathbrick.contents)
-			for(var/obj/item/item in closet)
-				amt_to_generate += add_to_vault(item)
-
-	amt_to_generate = round(amt_to_generate, 1)
-	var/tithe = SStreasury.compute_bathhouse_tithe(amt_to_generate, BATHHOUSE_VAULT_TITHE_RATE)
+/datum/controller/subsystem/BMtreasury/proc/mint_vault_income(amount, note_label, log_text)
+	var/tithe = SStreasury.compute_bathhouse_tithe(amount, BATHHOUSE_VAULT_TITHE_RATE)
 	if(tithe > 0 && SStreasury.church_fund)
-		amt_to_generate -= tithe
+		amount -= tithe
 		SStreasury.mint(SStreasury.church_fund, tithe, "Bathhouse vault tithe", null, LEDGER_CHURCH_TITHE_IN)
-	if(SStreasury.bathhouse_fund && amt_to_generate > 0)
-		SStreasury.mint(SStreasury.bathhouse_fund, amt_to_generate, "Bathhouse vault income", null, LEDGER_BATHHOUSE_MARGIN_IN)
-	send_ooc_note("Regular income to the Bathhouse Fund: +[amt_to_generate][tithe > 0 ? " (after [tithe]m tithe to the Church)" : ""]", job = "Bathmaster")
-	if(amt_to_generate > 0)
-		add_hoard_log("payout", "Income from smuggling hoard", amt_to_generate)
-	record_round_statistic(STATS_BATHMATRON_VAULT_TOTAL_REVENUE, amt_to_generate)
-	return amt_to_generate
+		record_round_statistic(STATS_BATHHOUSE_VAULT_TITHE, tithe)
+	if(SStreasury.bathhouse_fund && amount > 0)
+		SStreasury.mint(SStreasury.bathhouse_fund, amount, "Bathhouse vault income", null, LEDGER_BATHHOUSE_MARGIN_IN)
+	send_ooc_note("[note_label] to the Bathhouse Fund: +[amount][tithe > 0 ? " (after [tithe]m tithe to the Church)" : ""]", job = "Bathmaster")
+	if(amount > 0)
+		add_hoard_log("payout", log_text, amount)
+	record_round_statistic(STATS_BATHMATRON_VAULT_TOTAL_REVENUE, amount)
+	return amount
 
 #undef BM_HOARD_LOG_MAX

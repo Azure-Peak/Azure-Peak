@@ -10,7 +10,7 @@
 	possible_item_intents = list(/datum/intent/dagger/thrust, /datum/intent/dagger/cut/heavy, /datum/intent/dagger/thrust/pick, /datum/intent/dagger/sucker_punch)
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/rotfang/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_PESTRA_WEAPON)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ALARMING, HERESYDESC_PESTRA_WEAPON))
 
 /obj/item/rogueweapon/huntingknife/idagger/steel/rotfang/Initialize(mapload)
 	. = ..()
@@ -23,7 +23,7 @@
 	icon_state = "ichor"
 
 /obj/item/reagent_containers/powder/black_ichor/get_examine_highlight_status()
-	return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_BLACK_ROT)
+	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_ODD, HERESYDESC_BLACK_ROT))
 
 /datum/component/ichor_stained
 	dupe_mode = COMPONENT_DUPE_UNIQUE
@@ -127,11 +127,11 @@
 		target.apply_status_effect(/datum/status_effect/black_rot, amount)
 
 /datum/component/ichor_stained/proc/update_visuals(mob/living/attacker)
-	parent_weapon.icon_state = "[initial(parent_weapon.icon_state)]_p"
+	parent_weapon.icon_state = "[parent_weapon.get_base_icon_state()]_p"
 	attacker.update_inv_hands()
 
 /datum/component/ichor_stained/proc/remove_visuals(mob/living/user)
-	parent_weapon.icon_state = initial(parent_weapon.icon_state)
+	parent_weapon.icon_state = parent_weapon.get_base_icon_state()
 	user.update_inv_hands()
 
 /obj/projectile/bullet/rot_bolt

@@ -29,13 +29,13 @@
 	ranged = FALSE
 	food_type = list()
 	movement_type = FLYING
-	pooptype = null
 	STACON = 7
 	STASTR = 9
 	STASPD = 13
 	simple_detect_bonus = 20
 	deaggroprob = 0
 	candodge = TRUE
+	d_intent = INTENT_DODGE
 	food = 0
 	attack_sound = 'sound/blank.ogg'
 	dodgetime = 40

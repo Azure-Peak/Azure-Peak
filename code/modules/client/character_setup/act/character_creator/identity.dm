@@ -2,6 +2,19 @@
 	var/mob/user = ui.user
 
 	switch(action)
+		if("race_title")
+			if(!length(pref_species.race_titles))
+				return CHARACTER_ACT_DATA_UPDATE
+			var/list/choices = list("None") + pref_species.race_titles
+			var/choice = tgui_input_list(user, "Choose a cosmetic race title:", "RACE TITLE", choices, race_title || "None")
+			if(choice == "None")
+				verbose_pref_log_change(user, "notice", "Race Title", race_title || "None", "None")
+				race_title = null
+			else if(choice && (choice in pref_species.race_titles))
+				verbose_pref_log_change(user, "notice", "Race Title", race_title || "None", choice)
+				race_title = choice
+			return CHARACTER_ACT_DATA_UPDATE
+
 		if("real_name")
 			var/new_name = tgui_input_text(user, "The name of this vessel?", "IDENTITY", real_name, encode = FALSE)
 			if(new_name)
@@ -86,7 +99,13 @@
 			var/pronouns_input = tgui_input_list(user, "Choose your character's pronouns", "PRONOUNS", GLOB.pronouns_list, pronouns)
 			if(pronouns_input)
 				verbose_pref_log_change(user, "notice", "Pronouns", pronouns, pronouns_input)
+				var/datum/descriptor_choice/stature_choice = DESCRIPTOR_CHOICE(/datum/descriptor_choice/stature)
+				var/datum/descriptor_entry/stature_entry = get_descriptor_entry_for_choice(/datum/descriptor_choice/stature)
+				var/stature_is_default = stature_entry?.descriptor_type == stature_choice.get_default_descriptor(src)
 				pronouns = pronouns_input
+				// Keep an untouched stature in line with the new pronouns
+				if(stature_is_default)
+					stature_entry.descriptor_type = stature_choice.get_default_descriptor(src)
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("titles")
@@ -176,7 +195,9 @@
 			verbose_pref_log_change(user, "notice", "Voice Pack", voice_pack, voicepack_input)
 			voice_pack = voicepack_input
 
-			if(voice_pack != "Default")
+			if(voice_pack == VOICE_PACK_CUSTOM)
+				to_chat(user, span_warning("Your character will now audibly emote with the lines chosen in the Voicepack Select menu.") + span_notice("<br>Lines you haven't replaced will follow your Voice Identity and any Racial / Class-specific voice packs."))
+			else if(voice_pack != "Default")
 				to_chat(user, span_warning("Your character will now audibly emote with a [LOWER_TEXT(voice_pack)] affect.") + span_notice("<br>This will override your Voice Identity and Class-specific voice packs."))
 			else
 				to_chat(user, span_warning("Your character will now audibly emote in accordance to their Voice Identity and any Racial / Class-specific voice packs."))
@@ -190,27 +211,14 @@
 
 		if("voicepack_preview")
 			var/datum/voicepack/VP = get_effective_voicepack()
-			var/modifier
-			if(age == AGE_OLD)
-				modifier = "old"
-			var/voiceline = VP.get_sound(pick(VP.preview), modifier)
-			if(islist(voiceline) && length(voiceline) > 1)
-				voiceline = pick(voiceline)
-			user.playsound_local(user, voiceline, 100, frequency = voice_pitch)
+			preview_voice_line(user, VP, pick(VP.preview))
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("voicepack_preview_emote")
 			var/datum/voicepack/VP = get_effective_voicepack()
-			var/modifier
-			if(age == AGE_OLD)
-				modifier = "old"
-
 			var/emote_picked = tgui_input_list(user, "Choose emote to preview", "Voicepack Preview", VP.preview)
 			if(emote_picked)
-				var/voiceline = VP.get_sound(emote_picked, modifier)
-				if(islist(voiceline) && length(voiceline) > 1)
-					voiceline = pick(voiceline)
-				user.playsound_local(user, voiceline, 100, frequency = voice_pitch)
+				preview_voice_line(user, VP, emote_picked)
 			return CHARACTER_ACT_DATA_UPDATE
 
 		if("subvirtue")

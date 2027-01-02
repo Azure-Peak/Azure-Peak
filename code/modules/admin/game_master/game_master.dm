@@ -134,6 +134,7 @@ GLOBAL_LIST_EMPTY(game_masters)
 		"category" = GLOB.gm_spawn_roster_factions[selected_mob_name],
 		"threat" = initial(selected_type.threat_point),
 		"path" = "[selected_type]",
+		"human" = ispath(selected_type, /mob/living/carbon/human),
 	)
 
 /datum/game_master/ui_state(mob/user)

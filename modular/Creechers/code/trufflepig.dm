@@ -21,22 +21,19 @@
 				hidden_toxicshrooms = FALSE
 			return
 
-/turf/open/floor/rogue/dirt/attackby(obj/item/W, mob/user, params)
+/turf/open/floor/rogue/dirt/shovel_act(mob/living/user, obj/item/I)
+	if(!hidden_truffles && !hidden_toxicshrooms)
+		return ..()
+	playsound(src, 'sound/items/dig_shovel.ogg', 70, TRUE)
+	if(!do_after(user, 3 SECONDS, target = src))
+		return TRUE
 	if(hidden_truffles)
-		if(istype(W, /obj/item/rogueweapon/shovel))
-			playsound(get_turf(src),'sound/items/dig_shovel.ogg', 70, TRUE)
-			if(user.used_intent.type == /datum/intent/shovelscoop)
-				if(do_after(user, 3 SECONDS, target = src))
-					new /obj/item/reagent_containers/food/snacks/rogue/truffles(get_turf(src))
-					hidden_truffles = FALSE
-	if(hidden_toxicshrooms)
-		if(istype(W, /obj/item/rogueweapon/shovel))
-			playsound(get_turf(src),'sound/items/dig_shovel.ogg', 70, TRUE)
-			if(user.used_intent.type == /datum/intent/shovelscoop)
-				if(do_after(user, 3 SECONDS, target = src))
-					new /obj/item/reagent_containers/food/snacks/rogue/toxicshrooms(get_turf(src))
-					hidden_toxicshrooms = FALSE
-	else ..()
+		new /obj/item/reagent_containers/food/snacks/rogue/truffles(src)
+		hidden_truffles = FALSE
+	else if(hidden_toxicshrooms)
+		new /obj/item/reagent_containers/food/snacks/rogue/toxicshrooms(src)
+		hidden_toxicshrooms = FALSE
+	return TRUE
 
 
 //	........	Truffles	................
@@ -95,14 +92,14 @@
 	botched_butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 2,
 		/obj/item/alch/sinew = 2,
-		/obj/item/natural/bone = 4,
+		/obj/item/natural/bone = 2,
 		/obj/item/alch/viscera = 1,
 	)
 	butcher_results = list(
 		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 4,
 		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly = 1,
 		/obj/item/reagent_containers/food/snacks/fat = 2,
-		/obj/item/natural/bundle/bone/full = 1,
+		/obj/item/natural/bone = 2,
 		/obj/item/alch/sinew = 3,
 		/obj/item/alch/bone = 1,
 		/obj/item/alch/viscera = 2,
@@ -112,7 +109,7 @@
 		/obj/item/reagent_containers/food/snacks/rogue/meat/fatty = 6,
 		/obj/item/reagent_containers/food/snacks/rogue/meat/pork_belly = 2,
 		/obj/item/reagent_containers/food/snacks/fat = 4,
-		/obj/item/natural/bundle/bone/full = 1,
+		/obj/item/natural/bone = 2,
 		/obj/item/alch/sinew = 4,
 		/obj/item/alch/bone = 1,
 		/obj/item/alch/viscera = 2,
@@ -123,7 +120,6 @@
 	maxHealth = 80
 	food_type = list(/obj/item/reagent_containers/food/snacks/rogue/truffles)
 	footstep_type = FOOTSTEP_MOB_SHOE
-	pooptype = /obj/item/natural/poo/horse
 	faction = list("pigs")
 	attack_verb_continuous = "bites"
 	attack_verb_simple = "bites"
@@ -147,7 +143,7 @@
 /obj/effect/decal/remains/pig
 	name = "remains"
 	gender = PLURAL
-	icon_state = "skele"
+	icon_state = "bones"
 	icon = 'icons/roguetown/mob/monster/cow.dmi'
 
 /mob/living/simple_animal/hostile/retaliate/rogue/trufflepig/Life()
