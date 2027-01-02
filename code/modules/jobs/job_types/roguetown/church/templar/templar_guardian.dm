@@ -145,6 +145,7 @@
 		if(/datum/patron/divine/noc)
 			weapons += "Moonlight Khopesh"
 			weapons += "Moonlight Kriegmesser"
+			weapons += "Moonlit Maul"
 		if(/datum/patron/divine/necra)
 			weapons += "Swift End"
 		if(/datum/patron/divine/pestra)
@@ -207,6 +208,10 @@
 		if("Moonlight Kriegmesser")
 			H.put_in_hands(new /obj/item/rogueweapon/sword/long/kriegmesser/noc(H))
 			H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
+			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
+		if("Umbra")
+			H.put_in_hands(new /obj/item/rogueweapon/mace/maul/grand/noc(H))
+			H.adjust_skillrank(/datum/skill/combat/maces, SKILL_LEVEL_NOVICE, TRUE)
 			H.equip_to_slot_or_del(new /obj/item/rogueweapon/scabbard/sword, SLOT_BELT_L, TRUE)
 		if("Swift End")
 			H.put_in_hands(new /obj/item/rogueweapon/flail/sflail/necraflail(H))

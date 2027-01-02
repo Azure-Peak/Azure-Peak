@@ -720,6 +720,7 @@
 	smelt_bar_num = 3 //Please don't...
 	max_integrity = 370
 
+
 /obj/item/rogueweapon/mace/maul/grand
 	name = "grand maul"
 	desc = "You could probably crack a man's spine just by tapping them with this. \
@@ -743,6 +744,15 @@
 	else
 		src.minstr = 18
 	..()
+
+/obj/item/rogueweapon/mace/maul/grand/noc //Maul option for Noccite Azurcaephan, sidegrade to Grand Mace
+	name = "Umbra"
+	desc = "A maul which takes origin in the deepest depths of Hammerhold, design modernized and modified to bear both lighter material and enchantment. \
+	The moonlit hue shall divine dark from lite and knowledge from ignorance with a single swoop of its might. <br><br> \
+	<font color='96758F'>'--For as surely as Nite is to turn into Dae, so too shall Dae turn into Nite'</font>"
+	icon_state = "nochammer"
+	gripped_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash, /datum/intent/effect/daze, /datum/intent/mace/bash/ranged) // Taken from Ravox's unique grand mace.
+	wdefense_wbonus = 5 // = 8 to account for Spellblade's fragility and how aggressive Macebearer is.
 
 /obj/item/rogueweapon/mace/maul/grand/psy
 	name = "psydonic maul"
