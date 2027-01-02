@@ -37,6 +37,8 @@
 
 	/// For ranged targeted emotes, range of 2 is for adjacents
 	var/targetrange = 2
+	/// Question shown in the target menu. Living emotes that have one also open it when typed with *.
+	var/target_prompt
 
 	/// Whether this emote will ONLY go through a few walls on the same z-level.
 	var/is_quiet = FALSE
@@ -64,6 +66,15 @@
 /datum/emote/proc/adjacentaction(mob/user, mob/target)
 	return
 
+/datum/emote/proc/get_emote_targets(mob/user)
+	. = list()
+	for(var/mob/living/L in view(targetrange, user))
+		if(L == user || L.rogue_sneaking || L.name == "Unknown")
+			continue
+		if(targetrange <= 2 && !user.Adjacent(L))
+			continue
+		. += L
+
 /datum/emote/proc/get_env(mob/user)
 	return null
 
@@ -74,26 +85,29 @@
 	if(only_forced_audio && intentional)
 		return FALSE
 	if(targetted)
-		var/list/mobsadjacent = list()
-		var/mob/chosenmob
-		for(var/mob/living/M in range(user, targetrange))
-			if(M != user && !M.rogue_sneaking && (M.name != "Unknown"))
-				mobsadjacent += M
-		if(mobsadjacent.len)
-			chosenmob = tgui_input_list(user, "[key] who?", "make your choice", null|mobsadjacent)
-			if(!chosenmob)
+		var/list/targets = get_emote_targets(user)
+		if(length(targets))
+			var/mob/living/target = tgui_input_list(user, target_prompt || "Who?", capitalize(key), targets, timeout = 15 SECONDS)
+			if(!target)
 				return FALSE
-		if(chosenmob)
-			if(user.Adjacent(chosenmob) || targetrange > 2)
-				params = chosenmob.name
-				adjacentaction(user, chosenmob)
+			// The menu takes time, so check everything again.
+			if(QDELETED(user) || world.time < user.next_emote || !can_run_emote(user, TRUE, intentional))
+				return FALSE
+			if(!(target in get_emote_targets(user)))
+				to_chat(user, span_warning("They're no longer close enough."))
+				return FALSE
+			params = target.name
+			adjacentaction(user, target) // before building the message, as it can change message_param
+		else if(!message)
+			to_chat(user, span_warning("There's no one within reach."))
+			return FALSE
 
 	var/raw_msg = select_message_type(user, intentional)
-	var/msg = raw_msg
+	var/msg
 	if(params && message_param)
 		msg = select_param(user, params)
-
-	msg = replace_pronoun(user, msg)
+	else
+		msg = replace_pronoun(user, raw_msg)
 
 	if(!msg && nomsg == FALSE)
 		return
@@ -207,12 +221,12 @@
 			if(H.voice_type)
 				switch (H.voice_type)
 					if (VOICE_TYPE_MASC)
-						possible_sounds = H.dna.species.soundpack_m.get_sound(key, modifier)
+						possible_sounds = H.dna.species.soundpack_m?.get_sound(key, modifier)
 					else
 						if (H.dna.species.soundpack_f)
 							possible_sounds = H.dna.species.soundpack_f.get_sound(key, modifier)
 						else
-							possible_sounds = H.dna.species.soundpack_m.get_sound(key, modifier)
+							possible_sounds = H.dna.species.soundpack_m?.get_sound(key, modifier)
 			// LETHALSTONE ADDITION END
 			if(possible_sounds)
 				if(islist(possible_sounds))
@@ -241,14 +255,14 @@
 	return
 
 /datum/emote/proc/replace_pronoun(mob/user, msg)
+	if(findtext(msg, "themselves"))
+		msg = replacetext(msg, "themselves", user.p_themselves())
 	if(findtext(msg, "their"))
 		msg = replacetext(msg, "their", user.p_their())
 	if(findtext(msg, "them"))
 		msg = replacetext(msg, "them", user.p_them())
 	if(findtext(msg, "%s"))
 		msg = replacetext(msg, "%s", user.p_s())
-	if(findtext(msg, "themselves"))
-		msg = replacetext(msg, "themselves", user.p_themselves())
 	return msg
 
 /datum/emote/proc/select_message_type(mob/user, intentional)
@@ -269,7 +283,7 @@
 		. = message_simple
 
 /datum/emote/proc/select_param(mob/user, params)
-	return replacetext(message_param, "%t", params)
+	return replacetext(replace_pronoun(user, message_param), "%t", params)
 
 /datum/emote/proc/can_run_emote(mob/user, status_check = TRUE, intentional = FALSE)
 	. = TRUE
