@@ -1699,6 +1699,8 @@ GLOBAL_VAR_INIT(rpg_loot_items, FALSE)
 		return
 	if(!can_wield_two_handed(user))
 		return
+	if(user.has_status_effect(/datum/status_effect/debuff/clickcd))
+		return
 	clear_grip_state()
 	wielded = TRUE
 	if(force_wielded)

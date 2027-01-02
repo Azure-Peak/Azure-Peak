@@ -1650,6 +1650,8 @@
 /datum/status_effect/buff/clash/on_apply()
 	. = ..()
 	dur = world.time
+	if(owner)
+		owner.apply_status_effect(/datum/status_effect/debuff/clickcd, 2 SECONDS)
 	if(sfx_on_apply)
 		playsound(owner, sfx_on_apply, 100, TRUE)
 
@@ -1664,6 +1666,7 @@
 /datum/status_effect/buff/clash/on_remove()
 	. = ..()
 	apply_cooldown()
+	owner.remove_status_effect(/datum/status_effect/debuff/clickcd)
 	// Optional balance lever -- stamina drain if we let Riposte expire without anything happening.
 	/*var/newdur = world.time - dur
 	var/mob/living/carbon/human/H = owner
