@@ -1,4 +1,4 @@
-import { PrefPopupGuard, VirtueDetails } from 'pm/components';
+import { KindTitle, PrefPopupGuard, VirtueDetails } from 'pm/components';
 import {
   type ConstantData,
   type ConstantVirtue,
@@ -50,7 +50,14 @@ const PopupVirtueSelector = () => {
 
   return (
     <PrefPopupGuard
-      title={`Selecting ${context && slot_names ? slot_names[context.id - 1] : '(name loading...)'}`}
+      title={
+        <KindTitle kind="virtue">
+          Selecting{' '}
+          {context && slot_names
+            ? slot_names[context.id - 1]
+            : '(name loading...)'}
+        </KindTitle>
+      }
       loadingScreenText="Virtues Loading..."
       width="80vw"
       height="80vh"

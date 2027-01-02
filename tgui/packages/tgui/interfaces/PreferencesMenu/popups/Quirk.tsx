@@ -1,4 +1,4 @@
-import { PrefPopupGuard, QuirkDetails } from 'pm/components';
+import { KindTitle, PrefPopupGuard, QuirkDetails } from 'pm/components';
 import {
   type ConstantData,
   type ConstantQuirk,
@@ -50,7 +50,14 @@ const PopupQuirkSelector = () => {
 
   return (
     <PrefPopupGuard
-      title={`Selecting ${context && slot_names ? slot_names[context.id - 1] : '(name loading...)'}`}
+      title={
+        <KindTitle kind="quirk">
+          Selecting{' '}
+          {context && slot_names
+            ? slot_names[context.id - 1]
+            : '(name loading...)'}
+        </KindTitle>
+      }
       loadingScreenText="Quirks Loading..."
       width="80vw"
       height="80vh"

@@ -43,6 +43,7 @@ export const isEdited = (draft: string, value: string) =>
 
 export type TextEditorProps = {
   name: string;
+  explicit?: boolean;
   warning: string;
   sharedStatePreview: string;
   onSave: (val: string) => void;

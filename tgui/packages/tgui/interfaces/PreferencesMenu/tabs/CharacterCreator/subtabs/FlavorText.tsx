@@ -1,4 +1,5 @@
 import { atom, useAtom } from 'jotai';
+import { KindTitle } from 'pm/components';
 import { useConstantPrefs } from 'pm/constant_data';
 import { SubtabDescriptorsTextDescriptionsDownstream } from 'pm/downstream/tabs/CharacterCreator/subtabs/Descriptors';
 import { NavButton, NavStrip } from 'pm/shell/NavButton';
@@ -50,6 +51,7 @@ const useTexts = (): TextEditorProps[] => {
     },
     {
       name: 'NSFW Flavor Text',
+      explicit: true,
       warning:
         'NSFW Flavortext can be used for setting things like body descriptions and other physical details that may be conisdered explicit.',
       sharedStatePreview: 'preview_nsfwflavortext',
@@ -60,6 +62,7 @@ const useTexts = (): TextEditorProps[] => {
     },
     {
       name: 'ERP Preferences',
+      explicit: true,
       warning:
         "Erotic Roleplay preferences. If you put 'anything goes' or 'no limits' here, do not be surprised if people take you up on it.",
       sharedStatePreview: 'preview_erpprefs',
@@ -122,7 +125,11 @@ export const SubtabFlavorText = () => {
               )}
               onClick={() => setSelected(text.name)}
             >
-              {text.name}
+              {text.explicit ? (
+                <KindTitle kind="explicit">{text.name}</KindTitle>
+              ) : (
+                text.name
+              )}
             </NavButton>
           ))}
           <NavButton

@@ -1,4 +1,5 @@
 import {
+  KindTitle,
   LabeledGridList,
   LabeledListLikeTooltip,
   PrefRow,
@@ -58,6 +59,7 @@ export const SubtabDescriptors = () => {
               />
               <Gallery
                 title="NSFW Gallery"
+                explicit
                 tooltip={
                   <>
                     <Box>
@@ -250,6 +252,7 @@ const GalleryHelp = () => (
 
 type GalleryProps = {
   title: string;
+  explicit?: boolean;
   tooltip: ReactNode;
   list: string[];
   onAdd: (value: string) => void;
@@ -258,13 +261,17 @@ type GalleryProps = {
 };
 
 const Gallery = (props: GalleryProps) => {
-  const { title, tooltip, list, onAdd, onClear, onSet } = props;
+  const { title, explicit, tooltip, list, onAdd, onClear, onSet } = props;
 
   return (
     <Section
       title={
         <LabeledListLikeTooltip tooltip={tooltip}>
-          {title}
+          {explicit ? (
+            <KindTitle kind="explicit">{title}</KindTitle>
+          ) : (
+            title
+          )}
         </LabeledListLikeTooltip>
       }
       buttons={
@@ -307,6 +314,7 @@ const ExtraImages = () => {
       />
       <ExtraImage
         label="NSFW OOC Extra Image"
+        explicit
         description="Add a link to an explicit image/gif that will be displayed beneath your NSFW flavortext."
         value={nsfw_ooc_extra_img}
         onCommit={(value) => act('nsfw_ooc_extra_img', { value })}
@@ -317,13 +325,14 @@ const ExtraImages = () => {
 
 type ExtraImageProps = {
   label: string;
+  explicit?: boolean;
   description: string;
   value: string | null;
   onCommit: (value: string) => void;
 };
 
 const ExtraImage = (props: ExtraImageProps) => {
-  const { label, description, value, onCommit } = props;
+  const { label, explicit, description, value, onCommit } = props;
 
   return (
     <Box className="PreferencesMenu__Descriptors__Extra">
@@ -346,7 +355,11 @@ const ExtraImage = (props: ExtraImageProps) => {
             </>
           }
         >
-          {label}
+          {explicit ? (
+            <KindTitle kind="explicit">{label}</KindTitle>
+          ) : (
+            label
+          )}
         </LabeledListLikeTooltip>
         <PrefRow.Field value={value} placeholder="Unset" onCommit={onCommit} />
       </Box>

@@ -18,7 +18,12 @@
 
   @include cs-skin-colors(
     (
+      'statpack': var(--p-seal-blue),
       'virtue': var(--p-seal-amber),
+      'quirk': oklch(
+          from #a872c4 clamp(var(--p-tint-min), l, var(--p-tint-max))
+            min(c, var(--p-tint-chroma, 0.15)) h
+        ),
       'vice': var(--p-seal-red),
       'faith': var(--p-seal-amber),
       'faith-ascendent': var(--p-seal-red),

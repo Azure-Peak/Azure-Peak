@@ -1,4 +1,9 @@
-import { PrefRow, QuirkDetails, VirtueDetails } from 'pm/components';
+import {
+  KindTitle,
+  PrefRow,
+  QuirkDetails,
+  VirtueDetails,
+} from 'pm/components';
 import { useConstantPrefs } from 'pm/constant_data';
 import { usePopupId } from 'pm/popups';
 import { useBackendStrict } from 'tgui/backend';
@@ -80,7 +85,10 @@ const StatpackCard = () => {
   );
 
   return (
-    <Section title="Statpack" className="PreferencesMenu__Section__Virtues">
+    <Section
+      title={<KindTitle kind="statpack">Statpack</KindTitle>}
+      className="PreferencesMenu__Section__Statpack"
+    >
       <PrefRow.Pick
         label="Selected"
         value={statpack_name}
@@ -108,7 +116,10 @@ export const VirtueEntry = (props: { entry: VirtueWithMetadata }) => {
   );
 
   return (
-    <Section title={slot_name} className="PreferencesMenu__Section__Virtues">
+    <Section
+      title={<KindTitle kind="virtue">{slot_name}</KindTitle>}
+      className="PreferencesMenu__Section__Virtues"
+    >
       <PrefRow.Pick
         label="Selected"
         value={virtue.name}
@@ -176,7 +187,10 @@ export const QuirkEntry = (props: { entry: QuirkWithMetadata }) => {
   );
 
   return (
-    <Section title={slot_name} className="PreferencesMenu__Section__Virtues">
+    <Section
+      title={<KindTitle kind="quirk">{slot_name}</KindTitle>}
+      className="PreferencesMenu__Section__Quirks"
+    >
       <PrefRow.Pick
         label="Selected"
         value={quirk.name}
@@ -202,7 +216,10 @@ export const SubtabVirtuesCardVices = () => {
   const [, setPopupId] = usePopupId();
 
   return (
-    <Section title="Vices" className="PreferencesMenu__Section__Vices">
+    <Section
+      title={<KindTitle kind="vice">Vices</KindTitle>}
+      className="PreferencesMenu__Section__Vices"
+    >
       {charflaws.map((flaw) => (
         <Box key={flaw.type}>
           <PrefRow.Entry

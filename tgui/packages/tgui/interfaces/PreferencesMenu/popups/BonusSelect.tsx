@@ -1,4 +1,4 @@
-import { PrefPopupGuard } from 'pm/components';
+import { KindTitle, PrefPopupGuard } from 'pm/components';
 import type { Path } from 'pm/data';
 import {
   type PopupData,
@@ -44,7 +44,11 @@ const PopupBonusSelect = () => {
 
   return (
     <PrefPopupGuard
-      title={`${source?.name ?? ''} ${isVirtue ? 'Bonuses' : 'Options'}`}
+      title={
+        <KindTitle kind={isVirtue ? 'virtue' : 'vice'}>
+          {source?.name ?? ''} {isVirtue ? 'Bonuses' : 'Options'}
+        </KindTitle>
+      }
       disableScroll
       loadingScreenText="Loading..."
       width="80vw"

@@ -1,4 +1,4 @@
-import { PrefPopupGuard } from 'pm/components';
+import { KindTitle, PrefPopupGuard } from 'pm/components';
 import { type ConstantData, useConstantPrefs } from 'pm/constant_data';
 import type { Path } from 'pm/data';
 import { type PopupData, registerPopup, usePopupBackend } from 'pm/popups';
@@ -18,7 +18,7 @@ const PopupStatpack = () => {
 
   return (
     <PrefPopupGuard
-      title="Selecting Statpack"
+      title={<KindTitle kind="statpack">Selecting Statpack</KindTitle>}
       disableScroll
       loadingScreenText="Statpacks Loading..."
       width="80vw"

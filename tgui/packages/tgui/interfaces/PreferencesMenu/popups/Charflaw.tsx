@@ -1,4 +1,4 @@
-import { PrefPopupGuard } from 'pm/components';
+import { KindTitle, PrefPopupGuard } from 'pm/components';
 import {
   type ConstantCharflaw,
   type ConstantData,
@@ -30,7 +30,9 @@ const PopupCharflawSelector = () => {
 
   return (
     <PrefPopupGuard
-      title="Selecting Character Vices"
+      title={
+        <KindTitle kind="vice">Selecting Character Vices</KindTitle>
+      }
       disableScroll
       loadingScreenText="Vices Loading..."
       width="80vw"
