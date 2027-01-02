@@ -132,6 +132,9 @@
 		/datum/class_choice/implement,
 		/datum/class_choice/wapprentice_specialty,
 	)
+	subclass_stashed_items = list(
+		"Alchemical Goblet" = /obj/item/reagent_containers/glass/cup/steel/apprentice
+	)
 
 // Here lies the grave of Azurcaephon Associate, removed because a good portion of mage players are using it as a validhunting class
 // And unlike adventurer, the University being technically keep aligned means they can jump in and gank antags and there's less admins can do about it.

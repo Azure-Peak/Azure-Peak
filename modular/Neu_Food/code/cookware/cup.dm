@@ -435,4 +435,10 @@
 	dropshrink = 1
 	icon_state = "fancycup_porcelain"
 
-
+/obj/item/reagent_containers/glass/cup/steel/apprentice
+	name = "apprentice goblet"
+	desc = "A goblet used by apprentices in the magical academy to learn about alchemy and procedures"
+	reagent_flags = OPENCONTAINER | IDENTIFIABLE
+	amount_per_transfer_from_this = 5
+	possible_transfer_amounts = list(5, 10)
+	volume = 60
