@@ -80,7 +80,7 @@
 		extra_blade_weapon = "Avantyne Arming Sword"
 	else if(istype(H.patron, /datum/patron/divine/noc))
 		chant_faction = "noccite"
-	var/spellblade_chant_selected = prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, chant_faction, extra_blade_weapon))
+	var/spellblade_chant_selected = prompt_spellblade_choice(H, chant_faction, list("blade" = extra_blade_weapon))
 	var/datum/spellblade_chant/chant = GLOB.spellblade_chants[spellblade_chant_selected]
 	chant.apply_chant(H)
 	given_class_answers = list("Chant" = spellblade_chant_selected)

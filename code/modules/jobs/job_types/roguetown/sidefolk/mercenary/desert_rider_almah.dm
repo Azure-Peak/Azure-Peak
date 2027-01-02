@@ -65,7 +65,7 @@
 		)
 
 	// Spellblade chant selection - almah faction, blade choice is locked to shamshirs
-	var/spellblade_chant_selected = prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, "almah"))
+	var/spellblade_chant_selected = prompt_spellblade_choice(H, "almah")
 	var/datum/spellblade_chant/chant = GLOB.spellblade_chants[spellblade_chant_selected]
 	chant.apply_chant(H)
 	given_class_answers = list("Chant" = spellblade_chant_selected)

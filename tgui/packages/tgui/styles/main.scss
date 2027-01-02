@@ -16,7 +16,6 @@
 @include meta.load-css('~tgui-core/styles/all-themes.scss');
 
 // Themes
-@include meta.load-css('./themes/grimoire.scss');
 @include meta.load-css('./themes/parchment.scss');
 @include meta.load-css('./themes/parchment_vellum.scss');
 @include meta.load-css('./themes/parchment_leatherbound.scss');

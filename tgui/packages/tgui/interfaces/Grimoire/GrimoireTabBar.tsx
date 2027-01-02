@@ -1,3 +1,4 @@
+import { tabFace } from '../common/parchment';
 import { cls } from './helpers';
 import type { Tab } from './types';
 
@@ -16,8 +17,10 @@ export const GrimoireTabBar = ({
       const label =
         t === 'major' ? 'Major' : t === 'minor' ? 'Minor' : 'Utilities';
       return (
-        <span
+        <button
           key={t}
+          type="button"
+          style={tabFace(tab === t)}
           className={cls(
             'AspectPicker__tab',
             tab === t && 'AspectPicker__tab--active',
@@ -26,7 +29,7 @@ export const GrimoireTabBar = ({
           onClick={() => switchTab(t)}
         >
           {label}
-        </span>
+        </button>
       );
     })}
   </div>

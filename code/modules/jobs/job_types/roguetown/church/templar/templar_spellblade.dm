@@ -78,7 +78,7 @@
 
 	to_chat(H, span_warning("You start with Bind Weapon. Remember to Bind your weapon so you can use your abilities and build up Arcyne Momentum."))
 
-	var/spellblade_chant_selected = prompt_spellblade_choice(H, get_spellblade_chant_html(src, H, "noccite", "Moonlight Khopesh"))
+	var/spellblade_chant_selected = prompt_spellblade_choice(H, "noccite", list("blade" = "Moonlight Khopesh"))
 	var/datum/spellblade_chant/chant = GLOB.spellblade_chants[spellblade_chant_selected]
 	chant.apply_chant(H)
 	given_class_answers = list("Chant" = spellblade_chant_selected)

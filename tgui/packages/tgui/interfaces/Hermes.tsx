@@ -18,6 +18,7 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
+  TITLE,
 } from './common/parchment';
 
 type Data = {
@@ -185,52 +186,21 @@ const LetterForm = (props: LetterFormProps) => {
   const [content, setContent] = useState('');
 
   return (
-    <div
-      className="Parchment__Sheet"
-      style={{
-        display: 'flex',
-        flex: 1,
-        flexDirection: 'column',
-        minHeight: 0,
-      }}
-    >
-      <div
-        className="Parchment__Header"
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          whiteSpace: 'nowrap',
-        }}
-      >
-        {title}
-        {!!status && (
-          <span
-            style={{
-              color: INK_SOFT,
-              fontSize: FONT_SMALL,
-              fontWeight: 'normal',
-            }}
-          >
-            {status}
-          </span>
-        )}
-      </div>
-      <div
-        style={{
-          display: 'flex',
-          flex: 1,
-          flexDirection: 'column',
-          gap: '6px',
-          minHeight: 0,
-          padding: '8px',
-        }}
-      >
+    <div className="Hermes__Form">
+      <div className="Parchment__Paper Hermes__Letter">
+        <div className="Hermes__Heading">
+          <span style={{ color: TITLE, fontWeight: 'bold' }}>{title}</span>
+          {!!status && (
+            <span style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
+              {status}
+            </span>
+          )}
+        </div>
         <div style={{ display: 'flex', gap: '6px' }}>
           <div style={{ flex: '1 1 0', minWidth: 0 }}>
             <Input
               fluid
-              height="24px"
+              height="28px"
               placeholder="To: Name or #number"
               value={recipient}
               onChange={setRecipient}
@@ -247,6 +217,7 @@ const LetterForm = (props: LetterFormProps) => {
         </div>
         <div style={{ flex: 1, minHeight: 0 }}>
           <TextArea
+            className="Hermes__Body"
             fluid
             height="100%"
             placeholder="Write your letter here..."
@@ -255,9 +226,9 @@ const LetterForm = (props: LetterFormProps) => {
             onChange={setContent}
           />
         </div>
-        <div style={{ display: 'flex', gap: '6px' }}>
-          {children({ recipient, signature, content })}
-        </div>
+      </div>
+      <div style={{ display: 'flex', gap: '6px' }}>
+        {children({ recipient, signature, content })}
       </div>
     </div>
   );

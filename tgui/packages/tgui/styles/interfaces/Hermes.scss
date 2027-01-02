@@ -1,3 +1,74 @@
+.Hermes__Form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.Hermes__Letter {
+  --paper-padding: 10px 14px 12px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.Hermes__Heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  white-space: nowrap;
+}
+
+[class*='theme-parchment'] .Hermes__Letter {
+  .Input,
+  .TextArea,
+  .Dropdown__control {
+    border: 1px solid transparent;
+    border-bottom-color: var(--p-edge);
+    border-radius: 0;
+    outline: none;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--p-ink) !important;
+    font-family: var(--p-font-family);
+    text-shadow: none;
+    box-sizing: border-box;
+    margin: 0;
+
+    &::placeholder {
+      color: var(--p-ink-faint);
+    }
+  }
+
+  .Input:focus,
+  .TextArea:focus,
+  .Dropdown__control:hover {
+    border-bottom-color: var(--p-ink-soft);
+  }
+
+  .Input {
+    height: 28px !important;
+    min-height: 0;
+  }
+
+  .TextArea {
+    height: 100% !important;
+  }
+
+  .Dropdown__icon {
+    border: 0 !important;
+    color: var(--p-ink);
+  }
+
+  .TextArea.Hermes__Body {
+    border-color: transparent;
+    line-height: 1.6;
+  }
+}
+
 .Dropdown__control.Hermes__From {
   height: 28px;
   font-size: var(--p-font-body);

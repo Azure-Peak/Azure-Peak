@@ -1,3 +1,4 @@
+import { SEAL_RED, tintedInk } from '../common/parchment';
 import { cls } from './helpers';
 import type { Aspect } from './types';
 
@@ -23,7 +24,8 @@ export const GrimoireChapterList = ({
       const isPendingUnbind = pendingUnbinds.includes(aspect.path);
       const viewing = selectedPath === aspect.path;
       return (
-        <div
+        <button
+          type="button"
           key={aspect.path}
           className={cls(
             'AspectPicker__chapter-entry',
@@ -38,9 +40,9 @@ export const GrimoireChapterList = ({
         >
           <span
             style={{
-              ...(aspect.school_color ? { color: aspect.school_color } : {}),
+              ...(aspect.school_color ? { color: tintedInk(aspect.school_color) } : {}),
               ...(isPendingUnbind
-                ? { textDecoration: 'line-through', opacity: 0.6 }
+                ? { textDecoration: 'line-through' }
                 : {}),
             }}
           >
@@ -57,7 +59,7 @@ export const GrimoireChapterList = ({
           {active && !isLocked && !isPendingUnbind && (
             <span
               className="AspectPicker__spell-desc"
-              style={{ marginLeft: '6px', opacity: 0.6 }}
+              style={{ marginLeft: '6px' }}
             >
               attuned
             </span>
@@ -65,12 +67,12 @@ export const GrimoireChapterList = ({
           {isPendingUnbind && (
             <span
               className="AspectPicker__spell-desc"
-              style={{ marginLeft: '6px', color: 'rgba(200,100,100,0.8)' }}
+              style={{ marginLeft: '6px', color: SEAL_RED }}
             >
               unbinding
             </span>
           )}
-        </div>
+        </button>
       );
     })}
   </>

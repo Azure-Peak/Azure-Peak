@@ -1,3 +1,4 @@
+import { SEAL_RED } from '../common/parchment';
 import { cls, stripHtml } from './helpers';
 import type { Spell } from './types';
 
@@ -61,12 +62,14 @@ export const GrimoireUtilityList = ({
           };
 
       return (
-        <div
+        <button
+          type="button"
+ aria-disabled={isDisabled}
           key={spell.path}
           className={cls(
             'AspectPicker__chapter-entry',
             (isSelected || (isKnown && !isPendingUnbind)) &&
-              'AspectPicker__chapter-entry--attuned',
+              'AspectPicker__chapter-entry--attuned AspectPicker__chapter-entry--chosen',
             isPendingUnbind && 'AspectPicker__chapter-entry--unbinding',
             isDisabled && 'AspectPicker__chapter-entry--blocked',
           )}
@@ -76,7 +79,7 @@ export const GrimoireUtilityList = ({
           <span
             style={
               isPendingUnbind
-                ? { textDecoration: 'line-through', opacity: 0.6 }
+                ? { textDecoration: 'line-through' }
                 : undefined
             }
           >
@@ -103,7 +106,7 @@ export const GrimoireUtilityList = ({
           {isPendingUnbind && (
             <span
               className="AspectPicker__spell-desc"
-              style={{ marginLeft: '4px', color: 'rgba(200,100,100,0.8)' }}
+              style={{ marginLeft: '4px', color: SEAL_RED }}
             >
               unbinding
             </span>
@@ -111,12 +114,12 @@ export const GrimoireUtilityList = ({
           {selectedElsewhere && (
             <span
               className="AspectPicker__spell-desc"
-              style={{ marginLeft: '4px', opacity: 0.6 }}
+              style={{ marginLeft: '4px' }}
             >
               chosen in aspect
             </span>
           )}
-        </div>
+        </button>
       );
     })}
   </>

@@ -46,6 +46,11 @@
   height: 0.5rem;
 }
 
+.Layout__content--scrollable
+  .Window__contentPadding:has(> .Parchment__Page):after {
+  height: 0;
+}
+
 .Window__dimmer {
   pointer-events: none;
   position: fixed;
