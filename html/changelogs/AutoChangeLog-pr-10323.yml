@@ -1,0 +1,5 @@
+author: "FreeStylaLT"
+delete-after: True
+changes:
+  - balance: "Adjusted integrity values for non-sharp weapons and shields."
+  - balance: "Adjusted a couple of defense values for blunt weapons."
