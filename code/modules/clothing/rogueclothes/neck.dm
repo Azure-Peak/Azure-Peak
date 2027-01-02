@@ -1811,7 +1811,6 @@
 	adjustable = FALSE
 	slot_flags = ITEM_SLOT_NECK
 	smeltresult = /obj/item/ingot/gold
-	sellprice = 65
 
 /obj/item/clothing/neck/roguetown/carved/silveramulet
 	name = "silver amulet"
@@ -1822,7 +1821,6 @@
 	smeltresult = /obj/item/ingot/silver
 	is_silver = TRUE
 	is_lesser_silver = TRUE
-	sellprice = 50
 	materia = list(/datum/materia_aspect/lunar)
 
 /obj/item/clothing/neck/roguetown/collar/prisoner

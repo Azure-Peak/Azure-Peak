@@ -508,7 +508,6 @@
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
 	body_parts_covered = null
 	smeltresult = /obj/item/ingot/gold
-	sellprice = 65
 
 /obj/item/clothing/mask/rogue/facemask/silvernosechain
 	name = "silver nosechain"
@@ -521,7 +520,6 @@
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
 	body_parts_covered = null
 	smeltresult = /obj/item/ingot/silver
-	sellprice = 50
 	is_silver = TRUE
 	is_lesser_silver = TRUE
 	materia = list(/datum/materia_aspect/lunar)
@@ -535,7 +533,6 @@
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
 	body_parts_covered = FACE
 	smeltresult = /obj/item/ingot/gold
-	sellprice = 65
 
 /obj/item/clothing/mask/rogue/facemask/silverveil
 	name = "silver face veil"
@@ -546,7 +543,6 @@
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD
 	body_parts_covered = FACE
 	smeltresult = /obj/item/ingot/silver
-	sellprice = 50
 	is_silver = TRUE
 	is_lesser_silver = TRUE
 	materia = list(/datum/materia_aspect/lunar)

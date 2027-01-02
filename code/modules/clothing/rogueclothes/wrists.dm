@@ -290,7 +290,6 @@
 	icon_state = "braceletg"
 	anvilrepair = /datum/skill/craft/armorsmithing
 	smeltresult = /obj/item/ingot/gold
-	sellprice = 65
 
 /obj/item/clothing/wrists/roguetown/silverbracelet
 	name = "silver bracelets"
@@ -303,7 +302,6 @@
 	is_silver = TRUE
 	is_lesser_silver = TRUE
 	materia = list(/datum/materia_aspect/lunar)
-	sellprice = 50
 
 /obj/item/clothing/wrists/roguetown/bracers/brigandine
 	name = "brigandine rerebraces"
