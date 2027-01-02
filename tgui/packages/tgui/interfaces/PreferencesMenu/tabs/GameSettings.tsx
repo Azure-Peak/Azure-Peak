@@ -143,7 +143,7 @@ const InterfaceSettings = () => {
       />
       <ToggleRow
         label="Menu Sounds"
-        tooltip="Play sounds when you click things in this menu. Follows your master volume."
+        tooltip="Play sounds when you click things in menus. Follows your master volume."
         action="menu_sounds"
         value={menu_sounds}
         off="Off"

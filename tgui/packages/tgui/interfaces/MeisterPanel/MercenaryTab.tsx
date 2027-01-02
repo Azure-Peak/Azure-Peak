@@ -24,13 +24,16 @@ const ContractCard = ({
           {line}
         </div>
       ))}
-      <div style={{ marginTop: 10, textAlign: 'right' }}>
+      <div style={{ marginTop: 10 }}>
         <div style={{ color: INK_SOFT, marginBottom: 6 }}>
           {waiting ? contract.end_wait : contract.end_note}
         </div>
         <button
           type="button"
-          style={inkButtonStyle({ color: SEAL_RED, disabled: waiting })}
+          style={{
+            ...inkButtonStyle({ color: SEAL_RED, disabled: waiting }),
+            width: '100%',
+          }}
           disabled={waiting}
           onClick={() => act('merc_end_contract', { ref: contract.ref })}
         >
@@ -41,7 +44,7 @@ const ContractCard = ({
         </div>
         <button
           type="button"
-          style={inkButtonStyle({ disabled: pending })}
+          style={{ ...inkButtonStyle({ disabled: pending }), width: '100%' }}
           disabled={pending}
           onClick={() => act('merc_propose_end', { ref: contract.ref })}
         >

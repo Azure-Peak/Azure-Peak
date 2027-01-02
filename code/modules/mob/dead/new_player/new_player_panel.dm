@@ -9,10 +9,6 @@
 		ui = new(user, src, "NewPlayerPanel", "Lobby Menu")
 		ui.open()
 
-/mob/dead/new_player/ui_assets(mob/user)
-	. = ..()
-	. += get_asset_datum(/datum/asset/simple/menu_sounds)
-
 /mob/dead/new_player/ui_state(mob/user)
 	return GLOB.new_player_state
 

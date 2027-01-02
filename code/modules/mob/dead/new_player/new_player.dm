@@ -538,10 +538,6 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 		ui.set_autoupdate(FALSE)
 		ui.open()
 
-/datum/late_choices/ui_assets(mob/user)
-	. = ..()
-	. += get_asset_datum(/datum/asset/simple/menu_sounds)
-
 /datum/late_choices/ui_state(mob/user)
 	return GLOB.new_player_state
 

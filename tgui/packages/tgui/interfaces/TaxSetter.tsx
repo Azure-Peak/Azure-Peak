@@ -180,6 +180,7 @@ const PollLevyPanel = (props: {
               disabled: !canSubmit,
               color: confirming ? SEAL_RED_SOFT : undefined,
             }),
+            width: '100%',
             padding: '5px 24px',
             fontSize: FONT_BODY,
           }}
@@ -270,6 +271,7 @@ export const TaxSetter = (props: any, context: any) => {
                   disabled={levyCooldown}
                   style={{
                     ...inkButtonStyle({ disabled: levyCooldown }),
+                    width: '100%',
                     padding: '5px 24px',
                     fontSize: FONT_BODY,
                   }}

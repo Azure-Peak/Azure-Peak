@@ -3,7 +3,6 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { useClickSounds } from './common/menuSounds';
 import {
   cardStyle,
   INK,
@@ -403,7 +402,6 @@ const PurchaseCard = (props: { wave: WaveInfo; now: number; act: ActFn }) => {
 type PurchaseTab = 'regular' | 'special';
 
 export const MigrantPanel = () => {
-  useClickSounds();
   const { act, data } = useBackend<Data>();
   const [now, setNow] = useState(data.server_time);
   const [tab, setTab] = useState<PurchaseTab>('regular');

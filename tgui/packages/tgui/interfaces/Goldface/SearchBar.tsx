@@ -54,20 +54,21 @@ export const SearchBar = (props: Props) => {
         value={draft}
         onChange={setDraft}
         placeholder="Type to search across categories..."
-        width="280px"
+        width="100%"
       />
-      {!!draft && (
-        <button
-          type="button"
-          style={inkButtonStyle()}
-          onClick={() => {
-            setDraft('');
-            act('clear_search');
-          }}
-        >
-          Clear
-        </button>
-      )}
+      <button
+        type="button"
+        style={{
+          ...inkButtonStyle(),
+          visibility: draft ? 'visible' : 'hidden',
+        }}
+        onClick={() => {
+          setDraft('');
+          act('clear_search');
+        }}
+      >
+        Clear
+      </button>
     </div>
   );
 };

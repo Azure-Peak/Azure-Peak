@@ -83,6 +83,7 @@ export const Dreams = () => {
               type="button"
               style={{
                 ...inkButtonStyle(),
+                width: '100%',
                 marginTop: '4px',
                 padding: '5px 28px',
               }}

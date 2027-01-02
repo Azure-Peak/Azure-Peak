@@ -8,6 +8,7 @@ import { useAtomValue } from 'jotai';
 import { KitchenSink } from './debug/KitchenSink';
 import { backendStateAtom } from './events/store';
 import { LoadingScreen } from './interfaces/common/LoadingScreen';
+import { useClickSounds } from './interfaces/common/menuSounds';
 import { Window } from './layouts';
 
 const requireInterface = require.context(
@@ -99,6 +100,7 @@ export function getRoutedComponent(name: string) {
 
 export function RoutedComponent() {
   const { suspended, config, debug } = useAtomValue(backendStateAtom);
+  useClickSounds(!!suspended);
 
   if (suspended) {
     return <SuspendedWindow />;

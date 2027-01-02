@@ -263,13 +263,16 @@ export const Bounty = () => {
                     onChange={setReason}
                     placeholder="Reason for the bounty"
                   />
-                  <div style={{ textAlign: 'right', marginTop: '8px' }}>
+                  <div style={{ marginTop: '8px' }}>
                     <button
                       type="button"
-                      style={inkButtonStyle({
-                        color: SEAL_GREEN,
-                        disabled: !canSubmit,
-                      })}
+                      style={{
+                        ...inkButtonStyle({
+                          color: SEAL_GREEN,
+                          disabled: !canSubmit,
+                        }),
+                        width: '100%',
+                      }}
                       disabled={!canSubmit}
                       onClick={() =>
                         act('set_bounty', {

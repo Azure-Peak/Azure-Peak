@@ -5,7 +5,6 @@ import { AnimatedNumber, Box, Tooltip } from 'tgui-core/components';
 import { round } from 'tgui-core/math';
 import { type BooleanLike, classes } from 'tgui-core/react';
 import { toTitleCase } from 'tgui-core/string';
-import { useClickSounds } from './common/menuSounds';
 import {
   INK_SOFT,
   InkButton,
@@ -47,7 +46,6 @@ type Job = {
 export const NewPlayerPanel = () => {
   const { data } = useBackend<Data>();
   const { ticker_state } = data;
-  useClickSounds();
 
   let calculatedHeight;
   switch (ticker_state) {

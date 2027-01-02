@@ -135,7 +135,6 @@ const PopupVirtueSelectorInner = (props: {
             <Input
               fluid
               mt={0.5}
-              ml={0.5}
               placeholder="Search..."
               style={{ border: 'none' }}
               onChange={setQuery}

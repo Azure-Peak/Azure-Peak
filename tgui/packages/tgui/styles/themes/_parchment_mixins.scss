@@ -25,7 +25,7 @@
 
 @mixin press-in {
   @include pressed;
-  filter: none;
+  filter: brightness(0.92);
   transform: translateY(1px);
 }
 

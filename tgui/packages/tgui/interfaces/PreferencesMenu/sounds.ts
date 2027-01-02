@@ -1,9 +1,9 @@
 import { usePopupId } from 'pm/popups';
 import { useEffect, useRef } from 'react';
-import { useClickSounds } from 'tgui/interfaces/common/menuSounds';
+import { useMenuCues } from 'tgui/interfaces/common/menuSounds';
 
 export const useMenuSounds = () => {
-  const { play, voice } = useClickSounds();
+  const { play, voice } = useMenuCues();
   const [popupId] = usePopupId();
 
   const lastPopup = useRef(popupId);

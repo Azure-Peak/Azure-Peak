@@ -608,6 +608,7 @@ const CopyPanel = (props: { canImport: boolean }) => {
                 color: confirming ? SEAL_RED : undefined,
                 disabled: !hasPaste,
               }),
+              width: '100%',
               marginTop: '4px',
             }}
             onClick={() => {

@@ -118,20 +118,21 @@ export const RenegadeBoons = () => {
               value={draft}
               onChange={setDraft}
               placeholder="Search every boon..."
-              width="280px"
+              width="100%"
             />
-            {!!draft && (
-              <button
-                type="button"
-                style={inkButtonStyle()}
-                onClick={() => {
-                  setDraft('');
-                  act('search', { search: '' });
-                }}
-              >
-                Clear
-              </button>
-            )}
+            <button
+              type="button"
+              style={{
+                ...inkButtonStyle(),
+                visibility: draft ? 'visible' : 'hidden',
+              }}
+              onClick={() => {
+                setDraft('');
+                act('search', { search: '' });
+              }}
+            >
+              Clear
+            </button>
           </div>
           {!browsing && (
             <div style={noticeStyle}>

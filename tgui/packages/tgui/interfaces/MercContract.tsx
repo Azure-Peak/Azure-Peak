@@ -56,7 +56,7 @@ const SignedView = () => {
     <>
       <Lines lines={data.status_lines} />
       {!!data.is_hirer && (
-        <div style={{ marginTop: 10, textAlign: 'right' }}>
+        <div style={{ marginTop: 10 }}>
           {waiting && (
             <div style={{ color: INK_SOFT, marginBottom: 6 }}>
               {data.end_early_wait}
@@ -64,7 +64,10 @@ const SignedView = () => {
           )}
           <button
             type="button"
-            style={inkButtonStyle({ color: SEAL_RED, disabled: waiting })}
+            style={{
+              ...inkButtonStyle({ color: SEAL_RED, disabled: waiting }),
+              width: '100%',
+            }}
             disabled={waiting}
             onClick={() => act('end_early')}
           >
@@ -77,7 +80,7 @@ const SignedView = () => {
           </div>
           <button
             type="button"
-            style={inkButtonStyle({ disabled: pending })}
+            style={{ ...inkButtonStyle({ disabled: pending }), width: '100%' }}
             disabled={pending}
             onClick={() => act('propose_end')}
           >
@@ -139,10 +142,10 @@ const HirerView = () => {
       {blocked && (
         <div style={{ color: SEAL_RED, marginTop: 8 }}>{data.hire_blocker}</div>
       )}
-      <div style={{ marginTop: 10, textAlign: 'right' }}>
+      <div style={{ marginTop: 10 }}>
         <button
           type="button"
-          style={inkButtonStyle({ disabled: blocked })}
+          style={{ ...inkButtonStyle({ disabled: blocked }), width: '100%' }}
           disabled={blocked}
           onClick={() => act('offer')}
         >

@@ -38,10 +38,6 @@
 	clear_queue(silent = TRUE)
 	hide_ui()
 
-/datum/migrant_pref/ui_assets(mob/user)
-	. = ..()
-	. += get_asset_datum(/datum/asset/simple/menu_sounds)
-
 /datum/migrant_pref/ui_state(mob/user)
 	return GLOB.always_state
 

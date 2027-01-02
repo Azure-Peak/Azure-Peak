@@ -91,6 +91,31 @@
   }
 }
 
+[class*='theme-parchment'] .Window button:not(.Button) {
+  transition:
+    transform 120ms ease-out,
+    filter 120ms ease-out !important;
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    transform: translateY(1px);
+    transition: none !important;
+  }
+
+  &[style*='--p-button-raised']:not(:disabled, [aria-disabled='true']) {
+    &:hover {
+      filter: brightness(1.1);
+    }
+
+    &:active {
+      @include press-in;
+    }
+  }
+
+  &[style*='--p-tab-pressed-shadow']:active:not(:disabled) {
+    filter: brightness(0.85);
+  }
+}
+
 [class*='theme-parchment'] .Window:where(:not(.Window--own-surface)) {
   --p-button-face:
     var(--p-grain), linear-gradient(var(--p-face-top), var(--p-face-bottom));
