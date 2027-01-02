@@ -65,6 +65,7 @@ const CRAFT_AMOUNTS: { label: string; params: Record<string, unknown> }[] = [
   { label: '2x', params: { amount: 2 } },
   { label: '3x', params: { amount: 3 } },
   { label: '5x', params: { amount: 5 } },
+  { label: '10x', params: { amount: 10 } },
   { label: '∞', params: { auto: true } },
 ];
 
