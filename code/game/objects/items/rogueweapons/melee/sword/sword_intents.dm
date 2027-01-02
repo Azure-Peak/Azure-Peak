@@ -394,7 +394,6 @@
 	damfactor = 0.75
 
 /datum/intent/sword/thrust/rapier
-	clickcd = 8
 	damfactor = 1.1
 	penfactor = PEN_MEDIUM
 
@@ -465,7 +464,6 @@
 	penfactor = PEN_MEDIUM
 
 /datum/intent/sword/cut/sabre
-	clickcd = 8		//Faster than sword by 4
 	damfactor = 1.25	//Better than rapier (Base is 1.1 for swords)
 	penfactor = PEN_NONE
 
