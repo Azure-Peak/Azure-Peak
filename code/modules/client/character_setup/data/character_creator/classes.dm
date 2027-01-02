@@ -1,6 +1,7 @@
 /datum/preferences/proc/ui_data_character_creator_classes(mob/user)
 	var/list/data = list(
 		"joblessrole" = joblessrole,
+		"joblessrole_options" = list(RETURNTOLOBBY, BERANDOMJOB),
 		"classes" = list()
 	)
 
@@ -9,7 +10,7 @@
 
 	var/list/classes_data = list()
 	for(var/datum/job/job as anything in SSjob.occupations)
-		if(!job.spawn_positions && !job.always_show_on_latechoices)
+		if(!job.shown_in_class_setup())
 			continue
 
 		UNTYPED_LIST_ADD(classes_data, ui_data_for_class(user, job))
@@ -24,6 +25,7 @@
 	data["unavailable"] = JOB_AVAILABLE
 	data["unavailable_details"] = ""
 	data["pref"] = job_preferences[job.title]
+	data["subprefs_set"] = has_set_subprefs(job)
 
 	if(is_banned_from(user.ckey, job.title))
 		data["unavailable"] = JOB_UNAVAILABLE_BANNED

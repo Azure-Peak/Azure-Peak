@@ -77,26 +77,30 @@ export const CarvingDisplay = () => {
     .sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <Section
-      title="Carvings"
-      fill
-      scrollable
-      buttons={<SearchBar search={search} setSearch={setSearch} />}
-    >
-      {availableCarvings.map((carving) => (
-        <Button
-          key={carving.ref}
-          fluid
-          onClick={() => act('choose_carving', { ref: carving.ref })}
-        >
-          <Stack align="center">
-            <Stack.Item>
-              <Box className={carving.icon} mr={2} inline />
-            </Stack.Item>
-            <Stack.Item>{carving.name}</Stack.Item>
-          </Stack>
-        </Button>
-      ))}
-    </Section>
+    <Stack vertical fill>
+      <Stack.Item>
+        <SearchBar search={search} setSearch={setSearch} />
+      </Stack.Item>
+      <Stack.Item grow>
+        <Section fill fitted scrollable>
+          <div className="Parchment__Pick">
+            {availableCarvings.map((carving) => (
+              <Button
+                key={carving.ref}
+                fluid
+                onClick={() => act('choose_carving', { ref: carving.ref })}
+              >
+                <Stack align="center">
+                  <Stack.Item>
+                    <Box className={carving.icon} mr={2} inline />
+                  </Stack.Item>
+                  <Stack.Item>{carving.name}</Stack.Item>
+                </Stack>
+              </Button>
+            ))}
+          </div>
+        </Section>
+      </Stack.Item>
+    </Stack>
   );
 };

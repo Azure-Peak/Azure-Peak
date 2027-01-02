@@ -1,0 +1,13 @@
+.PreferencesMenu {
+  &__Settings {
+    --pm-row-label: 210px;
+
+    .Section {
+      margin: 0;
+    }
+
+    .PreferencesMenu__Row__Value {
+      max-width: 482px;
+    }
+  }
+}

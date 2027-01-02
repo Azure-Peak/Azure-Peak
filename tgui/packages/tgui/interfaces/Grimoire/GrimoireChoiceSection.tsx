@@ -1,3 +1,4 @@
+import { FONT_SMALL, INK_FAINT, SEAL_AMBER, SEAL_GREEN } from '../common/parchment';
 import { cls, stripHtml } from './helpers';
 import type { Aspect, Spell } from './types';
 
@@ -55,10 +56,10 @@ export const GrimoireChoiceSection = ({
       {!hasChosen && (
         <div
           className="AspectPicker__section-label"
-          style={{ color: 'rgba(255,200,120,0.9)' }}
+          style={{ color: SEAL_AMBER }}
         >
           Choose One
-          <span style={{ fontSize: '10px', marginLeft: '6px', opacity: 0.7 }}>
+          <span style={{ fontSize: FONT_SMALL, marginLeft: '6px' }}>
             - click to select
           </span>
         </div>
@@ -66,7 +67,7 @@ export const GrimoireChoiceSection = ({
       {hasChosen && swapMode && (
         <div className="AspectPicker__section-label">
           Choice
-          <span style={{ fontSize: '10px', marginLeft: '6px', opacity: 0.7 }}>
+          <span style={{ fontSize: FONT_SMALL, marginLeft: '6px' }}>
             - swap the inscribed spell for {swapCost} reshaping
           </span>
         </div>
@@ -99,7 +100,9 @@ export const GrimoireChoiceSection = ({
           conflictsElsewhere ||
           cantAffordSwap;
         return (
-          <div
+          <button
+            type="button"
+ aria-disabled={disabled}
             key={spell.path}
             className={cls(
               'AspectPicker__pointbuy-entry',
@@ -126,10 +129,10 @@ export const GrimoireChoiceSection = ({
                   display: 'inline-block',
                   width: '12px',
                   flexShrink: 0,
-                  fontSize: '12px',
+                  fontSize: FONT_SMALL,
                   color: isSelected
-                    ? 'rgba(120,255,120,0.9)'
-                    : 'rgba(150,150,150,0.3)',
+                    ? SEAL_GREEN
+                    : INK_FAINT,
                 }}
               >
                 {isSelected ? '✓' : '–'}
@@ -138,8 +141,7 @@ export const GrimoireChoiceSection = ({
               {isSwapped && (
                 <span
                   style={{
-                    fontSize: '10px',
-                    opacity: 0.6,
+                    fontSize: FONT_SMALL,
                     fontStyle: 'italic',
                   }}
                 >
@@ -149,10 +151,9 @@ export const GrimoireChoiceSection = ({
               {spell.mastery_only && (
                 <span
                   style={{
-                    fontSize: '10px',
-                    opacity: 0.7,
+                    fontSize: FONT_SMALL,
                     fontStyle: 'italic',
-                    color: 'rgba(220,180,120,0.9)',
+                    color: SEAL_AMBER,
                   }}
                 >
                   - mastery
@@ -161,8 +162,7 @@ export const GrimoireChoiceSection = ({
               {isLiveChosen && (
                 <span
                   style={{
-                    fontSize: '10px',
-                    opacity: 0.7,
+                    fontSize: FONT_SMALL,
                     fontStyle: 'italic',
                   }}
                 >
@@ -172,9 +172,9 @@ export const GrimoireChoiceSection = ({
               {isSelected && stagedSwap && (
                 <span
                   style={{
-                    fontSize: '10px',
+                    fontSize: FONT_SMALL,
                     fontStyle: 'italic',
-                    color: 'rgba(255,200,120,0.9)',
+                    color: SEAL_AMBER,
                   }}
                 >
                   - swap staged: {swapCost} reshaping
@@ -183,8 +183,7 @@ export const GrimoireChoiceSection = ({
               {wouldCostSwap && !cantAffordSwap && (
                 <span
                   style={{
-                    fontSize: '10px',
-                    opacity: 0.6,
+                    fontSize: FONT_SMALL,
                     fontStyle: 'italic',
                   }}
                 >
@@ -232,7 +231,7 @@ export const GrimoireChoiceSection = ({
                 dangerouslySetInnerHTML={{ __html: display.fluff_desc }}
               />
             )}
-          </div>
+          </button>
         );
       })}
     </div>

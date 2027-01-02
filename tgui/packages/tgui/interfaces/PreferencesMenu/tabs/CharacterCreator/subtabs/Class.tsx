@@ -1,5 +1,5 @@
 import { LoadingScreen } from 'interfaces/common/LoadingScreen';
-import { SaveUndo } from 'pm/components';
+import { LabeledListLikeTooltip } from 'pm/components';
 import {
   DepartmentEnum,
   getClassDepartment,
@@ -8,6 +8,8 @@ import {
   useConstantPrefs,
 } from 'pm/constant_data';
 import { MAX_CLASS_TUTORIAL_LENGTH } from 'pm/constants';
+import { usePopupId } from 'pm/popups';
+import { NavButton, NavStrip } from 'pm/shell/NavButton';
 import { useBackendStrict } from 'tgui/backend';
 import {
   Box,
@@ -28,19 +30,33 @@ import {
   type IdentityData,
 } from '../data';
 
-const PRIORITY_BUTTON_SIZE = 18;
+const PRIORITIES = [
+  { level: null, name: 'Off' },
+  { level: ClassPreference.JP_LOW, name: 'Low' },
+  { level: ClassPreference.JP_MEDIUM, name: 'Medium' },
+  { level: ClassPreference.JP_HIGH, name: 'High' },
+];
 
 // INSTRUCTIONS FOR DOWNSTREAM: you may need to manage this list yourself
 const COLS = [
-  [DepartmentEnum.NOBLEMEN, DepartmentEnum.COURTIERS],
-  [DepartmentEnum.RETINUE, DepartmentEnum.GARRISON, DepartmentEnum.BURGHERS],
+  [
+    DepartmentEnum.NOBLEMEN,
+    DepartmentEnum.COURTIERS,
+    DepartmentEnum.RETINUE,
+    DepartmentEnum.GARRISON,
+  ],
   [
     DepartmentEnum.CHURCHMEN,
     DepartmentEnum.INQUISITION,
+    DepartmentEnum.BURGHERS,
+    DepartmentEnum.NONE,
+  ],
+  [
+    DepartmentEnum.PEASANTS,
     DepartmentEnum.SIDEFOLK,
     DepartmentEnum.WANDERERS,
+    DepartmentEnum.ANTAGONIST,
   ],
-  [DepartmentEnum.PEASANTS, DepartmentEnum.ANTAGONIST, DepartmentEnum.NONE],
 ];
 
 export const SubtabClass = () => {
@@ -60,193 +76,117 @@ export const SubtabClass = () => {
       scrollable
       className="PreferencesMenu__Section__NoChildPadding"
     >
-      <Box textAlign="center" italic color="label" py={0.5}>
-        You can preview a class and its subclasses by clicking on its name.
-      </Box>
-      <Stack align="space-between" justify="space-around">
-        {COLS.map((col, i) => (
-          // Math just calculates correct % of space based on how many columns we have with a 3px gap
-          <Stack.Item key={i} basis={`${100 * (1 / COLS.length) - 3}%`}>
-            <Stack vertical>
-              {col.map((dept, i) => (
-                <Stack.Item key={dept} mt={i > 0 ? 2 : 0}>
-                  <Department dept={dept} />
-                </Stack.Item>
-              ))}
-              {i === 0 ? (
-                <>
-                  <ExplainerKey />
-                  <Controls />
-                </>
-              ) : null}
-            </Stack>
-          </Stack.Item>
+      <ClassHeader />
+      <Box className="PreferencesMenu__Class__Columns">
+        {COLS.map((col) => (
+          <Box key={col[0]} className="PreferencesMenu__Class__Column">
+            {col.map((dept) => (
+              <Department key={dept} dept={dept} />
+            ))}
+          </Box>
         ))}
-      </Stack>
+      </Box>
     </Section>
   );
 };
 
-const Controls = () => {
+const ClassHeader = () => {
   const { act, data } = useBackendStrict<ClassData>();
-  const { joblessrole } = data;
+  const { classes, joblessrole, joblessrole_options } = data;
+  const [, setPopupId] = usePopupId();
+  const setCount = classes.filter((cls) => cls.subprefs_set).length;
 
   return (
-    <Stack.Item>
-      <Section title="Controls">
-        <Stack vertical>
-          <Stack.Item bold>If Role Unavailable?</Stack.Item>
-          <Stack.Item ml={2}>
-            <Button fluid onClick={() => act('select_joblessrole')}>
-              {joblessrole}
-            </Button>
-          </Stack.Item>
-          <SaveUndo />
-        </Stack>
-      </Section>
-    </Stack.Item>
-  );
-};
-
-const ExplainerKey = () => {
-  return (
-    <Stack.Item>
-      <Section
-        title="Key"
-        buttons={
-          <Button
-            color="transparent"
-            icon="circle-question-o"
-            tooltipPosition="right"
-            tooltip={
-              <Stack vertical>
-                <Stack.Item>
-                  This menu selects priority for random role assignment at the
-                  start of a new round.
-                </Stack.Item>
-                <Stack.Item>
-                  Select 1 highest priority class, and any number of medium and
-                  low priority classes.
-                </Stack.Item>
-                <Stack.Item>
-                  Upon the lobby timer ending, everyone who is marked ready will
-                  be spawned in, in order of priority.
-                </Stack.Item>
-                <Stack.Item>
-                  First, high priorities are spawned in, and conflicts (multiple
-                  people going for the same role over the amount of slots
-                  available) are resolved via weighted random chance depending
-                  on role.
-                </Stack.Item>
-                <Stack.Item>
-                  Then medium priorities undergo the same, then low priority.
-                </Stack.Item>
-                <Stack.Item>
-                  If after this you still have not been assigned a class, the
-                  fallback option you pick under &quot;If Role
-                  Unavailable?&quot; will be done.
-                </Stack.Item>
-              </Stack>
-            }
-          />
-        }
+    <Box className="PreferencesMenu__Class__Header">
+      <Box className="PreferencesMenu__Class__Setting">
+        <b>If no class is free</b>
+        <NavStrip>
+          {joblessrole_options.map((value) => (
+            <NavButton
+              key={value}
+              variant="tab"
+              selected={value === joblessrole}
+              onClick={() => {
+                if (value !== joblessrole) {
+                  act('select_joblessrole', { value });
+                }
+              }}
+            >
+              {value}
+            </NavButton>
+          ))}
+        </NavStrip>
+      </Box>
+      <Button
+        icon="gear"
+        onClick={() => setPopupId('ClassPreferences', { job: null })}
       >
-        <Stack vertical>
-          <Stack.Item>
-            <Stack>
-              <PriorityButton
-                enabled
-                color="light-grey"
-                modifier="off"
-                name="Off"
-              />
-              <Stack.Item>- Off</Stack.Item>
-            </Stack>
-          </Stack.Item>
-
-          <Stack.Item>
-            <Stack>
-              <PriorityButton enabled color="red" name="Low" />
-              <Stack.Item>- Low</Stack.Item>
-            </Stack>
-          </Stack.Item>
-
-          <Stack.Item>
-            <Stack>
-              <PriorityButton enabled color="yellow" name="Medium" />
-              <Stack.Item>- Medium</Stack.Item>
-            </Stack>
-          </Stack.Item>
-
-          <Stack.Item>
-            <Stack>
-              <PriorityButton enabled color="green" name="High" />
-              <Stack.Item>- High</Stack.Item>
-            </Stack>
-          </Stack.Item>
-        </Stack>
-      </Section>
-    </Stack.Item>
+        Class Preferences ({setCount} set)
+      </Button>
+      <LabeledListLikeTooltip tooltip={<PriorityExplanation />}>
+        How priorities work
+      </LabeledListLikeTooltip>
+    </Box>
   );
 };
 
-const DEPARTMENT_ENUM_TO_NAME = {
-  [DepartmentEnum.NOBLEMEN]: (
-    <Box inline textColor="#af3eb9">
-      Nobles
-    </Box>
-  ),
-  [DepartmentEnum.COURTIERS]: (
-    <Box inline textColor="#7c0072">
-      Courtiers
-    </Box>
-  ),
-  [DepartmentEnum.RETINUE]: (
-    <Box inline textColor="#0cb3e6">
-      Retinue
-    </Box>
-  ),
-  [DepartmentEnum.GARRISON]: (
-    <Box inline textColor="#123fd3">
-      Garrison
-    </Box>
-  ),
-  [DepartmentEnum.CHURCHMEN]: (
-    <Box inline textColor="#d1ce00">
-      Church
-    </Box>
-  ),
-  [DepartmentEnum.BURGHERS]: (
-    <Box inline textColor="#c88544">
-      Burghers
-    </Box>
-  ),
-  [DepartmentEnum.INQUISITION]: (
-    <Box inline textColor="#cecece">
-      Inquisition
-    </Box>
-  ),
-  [DepartmentEnum.PEASANTS]: (
-    <Box inline textColor="#5e4017">
-      Peasants
-    </Box>
-  ),
-  [DepartmentEnum.SIDEFOLK]: (
-    <Box inline textColor="#525252">
-      Sidefolk
-    </Box>
-  ),
-  [DepartmentEnum.WANDERERS]: (
-    <Box inline textColor="rgb(0, 119, 0)">
-      Wanderers
-    </Box>
-  ),
-  [DepartmentEnum.ANTAGONIST]: (
-    <Box inline textColor="rgb(207, 6, 6)">
-      Antags
-    </Box>
-  ),
-  [DepartmentEnum.NONE]: <Box inline>Other</Box>,
+const PriorityExplanation = () => (
+  <Stack vertical>
+    <Stack.Item>
+      This menu selects priority for random role assignment at the start of a
+      new round.
+    </Stack.Item>
+    <Stack.Item>
+      Select 1 highest priority class, and any number of medium and low priority
+      classes.
+    </Stack.Item>
+    <Stack.Item>
+      Upon the lobby timer ending, everyone who is marked ready will be spawned
+      in, in order of priority.
+    </Stack.Item>
+    <Stack.Item>
+      First, high priorities are spawned in, and conflicts (multiple people
+      going for the same role over the amount of slots available) are resolved
+      via weighted random chance depending on role.
+    </Stack.Item>
+    <Stack.Item>
+      Then medium priorities undergo the same, then low priority.
+    </Stack.Item>
+    <Stack.Item>
+      If after this you still have not been assigned a class, the fallback
+      option you pick under &quot;If no class is free&quot; will be done.
+    </Stack.Item>
+  </Stack>
+);
+
+const DEPARTMENTS: Record<DepartmentEnum, { name: string; color?: string }> = {
+  [DepartmentEnum.NOBLEMEN]: { name: 'Nobles', color: '#af3eb9' },
+  [DepartmentEnum.COURTIERS]: { name: 'Courtiers', color: '#7c0072' },
+  [DepartmentEnum.RETINUE]: { name: 'Retinue', color: '#0cb3e6' },
+  [DepartmentEnum.GARRISON]: { name: 'Garrison', color: '#123fd3' },
+  [DepartmentEnum.CHURCHMEN]: { name: 'Church', color: '#d1ce00' },
+  [DepartmentEnum.BURGHERS]: { name: 'Burghers', color: '#c88544' },
+  [DepartmentEnum.INQUISITION]: { name: 'Inquisition', color: '#cecece' },
+  [DepartmentEnum.PEASANTS]: { name: 'Peasants', color: '#5e4017' },
+  [DepartmentEnum.SIDEFOLK]: { name: 'Sidefolk', color: '#525252' },
+  [DepartmentEnum.WANDERERS]: { name: 'Wanderers', color: 'rgb(0, 119, 0)' },
+  [DepartmentEnum.ANTAGONIST]: { name: 'Antags', color: 'rgb(207, 6, 6)' },
+  [DepartmentEnum.NONE]: { name: 'Other' },
+};
+
+const DepartmentTitle = (props: { dept: DepartmentEnum }) => {
+  const { name, color } = DEPARTMENTS[props.dept];
+
+  return (
+    <>
+      <Box
+        as="span"
+        className="PreferencesMenu__Class__Pip"
+        style={{ backgroundColor: color }}
+      />
+      {name}
+    </>
+  );
 };
 
 export const Department = (props: { dept: DepartmentEnum }) => {
@@ -257,7 +197,7 @@ export const Department = (props: { dept: DepartmentEnum }) => {
 
   if (!constantData) {
     return (
-      <Section title={DEPARTMENT_ENUM_TO_NAME[dept]}>
+      <Section title={<DepartmentTitle dept={dept} />}>
         <LoadingScreen />
       </Section>
     );
@@ -277,12 +217,10 @@ export const Department = (props: { dept: DepartmentEnum }) => {
   }
 
   return (
-    <Section title={DEPARTMENT_ENUM_TO_NAME[dept]}>
-      <Stack vertical>
-        {classes_to_show.map((cls) => (
-          <ClassEntry key={cls.title} cls={cls} />
-        ))}
-      </Stack>
+    <Section title={<DepartmentTitle dept={dept} />}>
+      {classes_to_show.map((cls) => (
+        <ClassEntry key={cls.title} cls={cls} />
+      ))}
     </Section>
   );
 };
@@ -290,26 +228,48 @@ export const Department = (props: { dept: DepartmentEnum }) => {
 export const ClassEntry = (props: { cls: Class }) => {
   const { cls } = props;
 
-  const createSetPriority = createCreateSetPriorityFromName(cls.title);
+  return (
+    <Box className="PreferencesMenu__Class__Entry">
+      <ClassTitle cls={cls} />
+      <ClassPreferencesButton cls={cls} />
+      {cls.unavailable ? (
+        <UnavailableExplanation cls={cls} />
+      ) : (
+        <PriorityPicker cls={cls} />
+      )}
+    </Box>
+  );
+};
+
+const ClassPreferencesButton = (props: { cls: Class }) => {
+  const { cls } = props;
+  const [constantData] = useConstantPrefs();
+  const [, setPopupId] = usePopupId();
+
+  if (!constantData?.classes[cls.title].has_subprefs) {
+    return null;
+  }
 
   return (
-    <Stack.Item style={{ minHeight: PRIORITY_BUTTON_SIZE + 4 }}>
-      <Stack align="center">
-        <Stack.Item>
-          <ClassTitle cls={cls} />
-        </Stack.Item>
-        <Stack.Item grow textAlign="right">
-          {cls.unavailable ? (
-            <UnavailableExplanation cls={cls} />
-          ) : (
-            <PriorityButtons
-              createSetPriority={createSetPriority}
-              priority={cls.pref}
-            />
-          )}
-        </Stack.Item>
-      </Stack>
-    </Stack.Item>
+    <Tooltip
+      content={
+        cls.subprefs_set
+          ? 'Class preferences (set)'
+          : 'Class preferences (not set)'
+      }
+    >
+      <button
+        type="button"
+        aria-label={`${cls.title} preferences`}
+        className={classes([
+          'PreferencesMenu__Class__Gear',
+          cls.subprefs_set && 'PreferencesMenu__Class__Gear--set',
+        ])}
+        onClick={() => setPopupId('ClassPreferences', { job: cls.title })}
+      >
+        <Icon name="gear" />
+      </button>
+    </Tooltip>
   );
 };
 
@@ -319,28 +279,69 @@ export const UnavailableExplanation = (props: { cls: Class }) => {
   const { unavailable, unavailable_details } = cls;
 
   return (
-    <Tooltip content={unavailable_details}>
-      <Box
-        inline
-        textColor={CLASSAVAIL_COLOR[unavailable]}
-        style={
-          unavailable_details
-            ? { borderBottom: `1px solid ${CLASSAVAIL_COLOR[unavailable]}` }
-            : undefined
-        }
+    <Box
+      className="PreferencesMenu__Class__Locked"
+      textColor={CLASSAVAIL_COLOR[unavailable]}
+    >
+      <Tooltip content={unavailable_details}>
+        <span
+          className={
+            unavailable_details
+              ? 'PreferencesMenu__Class__Locked__Reason'
+              : undefined
+          }
+        >
+          {CLASSAVAIL_NAME[unavailable]}
+        </span>
+      </Tooltip>
+      {unavailable === ClassAvailability.UNAVAILABLE_BANNED ? (
+        <Button
+          color="bad"
+          onClick={() => act('bancheck', { bancheck: cls.title })}
+        >
+          Why?
+        </Button>
+      ) : null}
+    </Box>
+  );
+};
+
+const PriorityPicker = (props: { cls: Class }) => {
+  const { cls } = props;
+  const { act } = useBackendStrict();
+  const current = cls.pref || null;
+  const currentName = PRIORITIES[current ?? 0].name;
+
+  return (
+    <Box className="PreferencesMenu__Class__Priorities">
+      <span
+        className={classes([
+          'PreferencesMenu__Class__Level',
+          !current && 'PreferencesMenu__Class__Level--off',
+        ])}
       >
-        {CLASSAVAIL_NAME[unavailable]}
-        {unavailable === ClassAvailability.UNAVAILABLE_BANNED ? (
-          <Button
-            color="bad"
-            ml={1}
-            onClick={() => act('bancheck', { bancheck: cls.title })}
-          >
-            Why?
-          </Button>
-        ) : null}
-      </Box>
-    </Tooltip>
+        {currentName}
+      </span>
+      {PRIORITIES.map(({ level, name }) => (
+        <button
+          key={name}
+          type="button"
+          aria-label={`${cls.title} priority: ${name}`}
+          aria-pressed={level === current}
+          data-hint={name}
+          className={classes([
+            'PreferencesMenu__Class__Priority',
+            `PreferencesMenu__Class__Priority--${name.toLowerCase()}`,
+            level === current && 'PreferencesMenu__Class__Priority--selected',
+          ])}
+          onClick={() => {
+            if (level !== current) {
+              act('set_job_preference', { job: cls.title, level });
+            }
+          }}
+        />
+      ))}
+    </Box>
   );
 };
 
@@ -365,6 +366,7 @@ export const ClassTitle = (props: { cls: Class }) => {
   const [constantData] = useConstantPrefs();
   const { act, data } = useBackendStrict<ClassData & IdentityData>();
   const { titles_pref } = data;
+  const [, setPopupId] = usePopupId();
 
   if (!constantData) {
     return (
@@ -374,13 +376,15 @@ export const ClassTitle = (props: { cls: Class }) => {
     );
   }
 
-  const { classes } = constantData;
-  const constClass = classes[cls.title];
+  const constClass = constantData.classes[cls.title];
 
   return (
     <Tooltip
       content={
         <Stack vertical>
+          <Stack.Item bold>
+            {getClassDisplayTitle(constantData, cls.title, titles_pref)}
+          </Stack.Item>
           <Stack.Item italic fontSize={0.9}>
             Left-click to see subclass details!
           </Stack.Item>
@@ -416,136 +420,25 @@ export const ClassTitle = (props: { cls: Class }) => {
         </Stack>
       }
     >
-      <Box
-        inline
-        className={
+      <button
+        type="button"
+        className={classes([
+          'PreferencesMenu__Class__Name',
           // Review if this is obvious enough or if it should always be underlined
-          constClass.class_setup_examine
-            ? 'PreferencesMenu__Class__Name'
-            : undefined
-        }
+          constClass.class_setup_examine &&
+            'PreferencesMenu__Class__Name--examine',
+          cls.unavailable && 'PreferencesMenu__Class__Name--locked',
+        ])}
         onClick={() => act('explainjob', { job: cls.title })}
-        onContextMenu={() => act('subprefs', { job: cls.title })}
+        onContextMenu={(e) => {
+          e.preventDefault();
+          if (constClass.has_subprefs) {
+            setPopupId('ClassPreferences', { job: cls.title });
+          }
+        }}
       >
         {getClassDisplayTitle(constantData, cls.title, titles_pref)}
-      </Box>
+      </button>
     </Tooltip>
-  );
-};
-
-type PriorityButtonProps = {
-  name: string;
-  color: string;
-  modifier?: string;
-  enabled: boolean;
-  onClick?: () => void;
-};
-
-const PriorityButton = (props: PriorityButtonProps) => {
-  const { color, enabled, modifier, name, onClick } = props;
-  const className = `PreferencesMenu__Class__PriorityButton`;
-
-  return (
-    <Stack.Item>
-      <Button
-        circular
-        color={enabled ? color : 'white'}
-        onClick={onClick}
-        tooltip={name}
-        tooltipPosition="bottom"
-        className={classes([
-          className,
-          modifier && `${className}--${modifier}`,
-        ])}
-        style={{
-          height: PRIORITY_BUTTON_SIZE,
-          minHeight: PRIORITY_BUTTON_SIZE,
-          padding: '0',
-          width: PRIORITY_BUTTON_SIZE,
-        }}
-      />
-    </Stack.Item>
-  );
-};
-
-// Cursed nonsense to cache the onClick handlers for every priority button
-type CreateSetPriority = (priority: ClassPreference | null) => () => void;
-const createSetPriorityCache: Record<string, CreateSetPriority> = {};
-function createCreateSetPriorityFromName(jobName: string): CreateSetPriority {
-  if (createSetPriorityCache[jobName] !== undefined) {
-    return createSetPriorityCache[jobName];
-  }
-
-  const perPriorityCache: Map<ClassPreference | null, () => void> = new Map();
-
-  function createSetPriority(priority: ClassPreference | null) {
-    const existingCallback = perPriorityCache.get(priority);
-    if (existingCallback !== undefined) {
-      return existingCallback;
-    }
-
-    function setPriority() {
-      const { act } = useBackendStrict();
-
-      act('set_job_preference', {
-        job: jobName,
-        level: priority,
-      });
-    }
-
-    perPriorityCache.set(priority, setPriority);
-    return setPriority;
-  }
-
-  createSetPriorityCache[jobName] = createSetPriority;
-
-  return createSetPriority;
-}
-
-type PriorityButtonsProps = {
-  createSetPriority: CreateSetPriority;
-  priority: ClassPreference | null;
-};
-
-const PriorityButtons = (props: PriorityButtonsProps) => {
-  const { createSetPriority, priority } = props;
-
-  return (
-    <Stack
-      style={{
-        alignItems: 'center',
-        justifyContent: 'flex-end',
-        paddingLeft: '0.3em',
-      }}
-    >
-      <PriorityButton
-        color="light-grey"
-        modifier="off"
-        name="Off"
-        enabled={!priority}
-        onClick={createSetPriority(null)}
-      />
-
-      <PriorityButton
-        color="red"
-        name="Low"
-        enabled={priority === ClassPreference.JP_LOW}
-        onClick={createSetPriority(ClassPreference.JP_LOW)}
-      />
-
-      <PriorityButton
-        color="yellow"
-        name="Medium"
-        enabled={priority === ClassPreference.JP_MEDIUM}
-        onClick={createSetPriority(ClassPreference.JP_MEDIUM)}
-      />
-
-      <PriorityButton
-        color="green"
-        name="High"
-        enabled={priority === ClassPreference.JP_HIGH}
-        onClick={createSetPriority(ClassPreference.JP_HIGH)}
-      />
-    </Stack>
   );
 };

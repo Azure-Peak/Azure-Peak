@@ -66,9 +66,7 @@
 	var/extra_headers //For additional styling or other js features.
 
 	var/info		//What's actually written on the paper.
-	var/info_links	//A different version of the paper which includes html links at fields and EOF
 	var/stamps		//The (text for the) stamps on the paper.
-	var/fields = 0	//Amount of user created fields
 	var/list/stamped
 	var/rigged = 0
 	var/spam_flag = 0
@@ -77,6 +75,8 @@
 	dropshrink = 0.5
 	var/textper = 100
 	var/maxlen = 2000
+
+	var/list/writers
 
 	var/cached_mailer
 	var/cached_mailedto
@@ -130,7 +130,6 @@
 	pixel_y = rand(-8, 8)
 	pixel_x = rand(-9, 9)
 	update_icon_state()
-	updateinfolinks()
 
 /obj/item/paper/update_icon_state()
 	if(mailer)
@@ -169,42 +168,85 @@
 			return
 		if(mailer)
 			return
-	if(in_range(user, src) || ghost)
-//		var/obj/screen/read/R = user.hud_used.reads
-		user << browse_rsc('html/book.png')
-		var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
-			<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><style type=\"text/css\">
-			body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"}
-		dat += user.read_langs(info)
-		dat += "<br>"
-		dat += "<a href='?src=[REF(src)];close=1' style='position:absolute;right:50px'>Close</a>"
-		dat += "</body></html>"
-		user << browse(dat, "window=reading;size=500x400;can_close=1;can_minimize=0;can_maximize=0;can_resize=1;titlebar=0;border=0")
-		onclose(user, "reading", src)
-	else
+	if(!in_range(user, src) && !ghost)
 		return span_warning("I'm too far away to read it.")
+	ui_interact(user)
 
-/*
-	if(in_range(user, src) || isobserver(user))
-		if(user.is_literate())
-			user << browse("<HTML><HEAD><TITLE>[name]</TITLE><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">[extra_headers]</HEAD><BODY>[info]<HR></BODY></HTML>", "window=paper[md5(name)]")
-			onclose(user, "paper[md5(name)]")
-		else
-			user << browse("<HTML><HEAD><TITLE>[name]</TITLE><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">[extra_headers]</HEAD><BODY>[stars(info)]<HR></BODY></HTML>", "window=paper[md5(name)]")
-			onclose(user, "paper[md5(name)]")
+/obj/item/paper/proc/begin_writing(mob/user)
+	LAZYOR(writers, REF(user))
+	ui_interact(user)
+
+/obj/item/paper/proc/is_pen(obj/item/pen)
+	return istype(pen, /obj/item/natural/thorn) || istype(pen, /obj/item/natural/feather)
+
+/obj/item/paper/proc/get_ink_color(obj/item/pen)
+	return istype(pen, /obj/item/natural/thorn) ? "#862f20" : "#14103f"
+
+/obj/item/paper/proc/get_page(mob/user)
+	return user.read_langs(info)
+
+/obj/item/paper/ui_status(mob/user, datum/ui_state/state)
+	if(isobserver(user))
+		return UI_UPDATE
+	if(mailer || !in_range(src, user))
+		return UI_CLOSE
+	return user.shared_ui_interaction(src)
+
+/obj/item/paper/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "PaperSheet", name)
+		ui.open()
+
+/obj/item/paper/ui_static_data(mob/user)
+	return list(
+		"html" = get_page(user),
+		"used" = length(info),
+		"max_length" = maxlen,
+	)
+
+/obj/item/paper/ui_data(mob/user)
+	var/obj/item/pen = user.get_active_held_item()
+	return list(
+		"writing" = (REF(user) in writers) && is_pen(pen),
+		"ink" = get_ink_color(pen),
+		"ink_font" = FOUNTAIN_PEN_FONT,
+	)
+
+/obj/item/paper/ui_close(mob/user)
+	. = ..()
+	LAZYREMOVE(writers, REF(user))
+
+/obj/item/paper/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(action == "write")
+		return write_text(ui.user, params["text"], text2num(params["field"]))
+
+/obj/item/paper/proc/write_text(mob/user, text, field)
+	var/obj/item/pen = user.get_active_held_item()
+	if(!(REF(user) in writers) || !is_pen(pen) || !user.can_read(src))
+		return FALSE
+	if(!istext(text) || !length(trim(text)))
+		return FALSE
+	text = html_encode(text)
+	if(length(info) + length(text) > maxlen)
+		to_chat(user, span_warning("Too long. Try again."))
+		return FALSE
+	var/written = parsepencode(text, pen, user, FALSE)
+	if(length(info) + length(written) > maxlen)
+		to_chat(user, span_warning("Too long. Try again."))
+		return FALSE
+	log_paper("[key_name(user)] writing to paper [text]")
+	if(field)
+		addtofield(field, written)
 	else
-		return "<span class='warning'>You're too far away to read it.</span>"
-*/
-
-/obj/item/paper/proc/format_browse(t, mob/user)
-	user << browse_rsc('html/book.png')
-	var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
-			<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><style type=\"text/css\">
-			body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"}
-	dat += "[user.read_langs(t)]<br>"
-	dat += "<a href='?src=[REF(src)];close=1' style='position:absolute;right:50px'>Close</a>"
-	dat += "</body></html>"
-	user << browse(dat, "window=reading;size=500x400;can_close=1;can_minimize=0;can_maximize=0;can_resize=1;titlebar=1;border=0")
+		info += written
+	playsound(src, 'sound/items/write.ogg', 100, FALSE)
+	update_icon_state()
+	update_static_data_for_all_viewers()
+	return TRUE
 
 /obj/item/paper/verb/rename()
 	set name = "Rename paper"
@@ -250,57 +292,20 @@
 			playsound(loc, 'sound/blank.ogg', 50, TRUE)
 			addtimer(CALLBACK(src, PROC_REF(reset_spamflag)), 20)
 
-/obj/item/paper/proc/addtofield(id, text, links = 0)
-	var/locid = 0
-	var/laststart = 1
-	var/textindex = 1
-	while(locid < 15)	//hey whoever decided a while(1) was a good idea here, i hate you
-		var/istart = 0
-		if(links)
-			istart = findtext(info_links, "<span class=\"paper_field\">", laststart)
-		else
-			istart = findtext(info, "<span class=\"paper_field\">", laststart)
-
-		if(istart == 0)
-			return	//No field found with matching id
-
-		laststart = istart+1
-		locid++
-		if(locid == id)
-			var/iend = 1
-			if(links)
-				iend = findtext(info_links, "</span>", istart)
-			else
-				iend = findtext(info, "</span>", istart)
-
-			//textindex = istart+26
-			textindex = iend
-			break
-
-	if(links)
-		var/before = copytext(info_links, 1, textindex)
-		var/after = copytext(info_links, textindex)
-		info_links = before + text + after
-	else
-		var/before = copytext(info, 1, textindex)
-		var/after = copytext(info, textindex)
-		info = before + text + after
-		updateinfolinks()
-
-
-/obj/item/paper/proc/updateinfolinks()
-	info_links = info
-	for(var/i in 1 to min(fields, 15))
-		addtofield(i, "<A href='?src=[REF(src)];write=[i]'>write</A> (<A href='?src=[REF(src)];help=1'>\[?\]</A>)", 1)
-	info_links = info_links + "<A href='?src=[REF(src)];write=end'>write</A> <A href='?src=[REF(src)];help=1'>\[?\]</A>"
-
+/obj/item/paper/proc/addtofield(id, text)
+	var/field_start = 0
+	for(var/i in 1 to min(id, 15))
+		field_start = findtext(info, "<span class=\"paper_field\">", field_start + 1)
+		if(!field_start)
+			return
+	var/field_end = findtext(info, "</span>", field_start)
+	info = copytext(info, 1, field_end) + text + copytext(info, field_end)
 
 /obj/item/paper/proc/clearpaper()
 	info = null
 	stamps = null
 	LAZYCLEARLIST(stamped)
 	cut_overlays()
-	updateinfolinks()
 	update_icon_state()
 
 
@@ -310,33 +315,10 @@
 
 	t = write_langs(parsemarkdown(t, user, iscrayon), user)
 
-	if(istype(P, /obj/item/natural/thorn))
-		t = "<font face=\"[FOUNTAIN_PEN_FONT]\" color=#862f20>[t]</font>"
-	else if(istype(P, /obj/item/natural/feather))
-		t = "<font face=\"[FOUNTAIN_PEN_FONT]\" color=#14103f>[t]</font>"
-
-	// Count the fields
-	var/laststart = 1
-	while(fields < 15)
-		var/i = findtext(t, "<span class=\"paper_field\">", laststart)
-		if(i == 0)
-			break
-		laststart = i+1
-		fields++
+	if(is_pen(P))
+		t = "<font face=\"[FOUNTAIN_PEN_FONT]\" color=[get_ink_color(P)]>[t]</font>"
 
 	return t
-
-/obj/item/paper/proc/reload_fields() // Useful if you made the paper programicly and want to include fields. Also runs updateinfolinks() for you.
-	fields = 0
-	var/laststart = 1
-	while(fields < 15)
-		var/i = findtext(info, "<span class=\"paper_field\">", laststart)
-		if(i == 0)
-			break
-		laststart = i+1
-		fields++
-	updateinfolinks()
-
 
 /obj/item/paper/proc/openhelp(mob/user)
 	user << browse({"<HTML><HEAD><TITLE>Paper Help</TITLE><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"></HEAD>
@@ -365,13 +347,6 @@
 	if(!usr)
 		return
 
-	if(href_list["close"])
-		var/mob/user = usr
-		if(user?.client && user.hud_used)
-			if(user.hud_used.reads)
-				user.hud_used.reads.destroy_read()
-			user << browse(null, "window=reading")
-
 	var/literate = usr.is_literate()
 	var/ghost = isobserver(usr)
 	if(!ghost && !usr.canUseTopic(src, BE_CLOSE, literate))
@@ -391,35 +366,6 @@
 	if(href_list["help"])
 		openhelp(usr)
 		return
-
-	if(href_list["write"])
-		var/id = href_list["write"]
-		var/t =	stripped_multiline_input(usr, "Enter what you want to write:", "Write", no_trim=TRUE)
-		if(!t || !usr.canUseTopic(src, BE_CLOSE, literate))
-			return
-		var/obj/item/i = usr.get_active_held_item()	//Check to see if he still got that darn pen, also check if he's using a crayon or pen.
-		if(!istype(i, /obj/item/natural/thorn))
-			if(!istype(i, /obj/item/natural/feather))
-				return
-
-		if(!in_range(src, usr) && loc != usr && loc.loc != usr && usr.get_active_held_item() != i)	//Some check to see if he's allowed to write
-			return
-
-		log_paper("[key_name(usr)] writing to paper [t]")
-		t = parsepencode(t, i, usr, FALSE) // Encode everything from pencode to html
-
-		if(t != null)	//No input from the user means nothing needs to be added
-			if((length(info) + length(t)) > maxlen)
-				to_chat(usr, "<span class='warning'>Too long. Try again.</span>")
-				return
-			if(id!="end")
-				addtofield(text2num(id), t) // He wants to edit a field, let him.
-			else
-				info += t // Oh, he wants to edit to the end of the file, let him.
-				updateinfolinks()
-			playsound(src, 'sound/items/write.ogg', 100, FALSE)
-			format_browse(info_links, usr)
-			update_icon_state()
 
 /obj/item/paper/attackby(obj/item/P, mob/living/carbon/human/user, params)
 	if(resistance_flags & ON_FIRE)
@@ -443,8 +389,7 @@
 			to_chat(user, "<span class='warning'>[src] is full of verba.</span>")
 			return
 		if(user.can_read(src))
-			format_browse(info_links, user)
-			update_icon_state()
+			begin_writing(user)
 			return
 		else
 			to_chat(user, "<span class='warning'>I can't write.</span>")

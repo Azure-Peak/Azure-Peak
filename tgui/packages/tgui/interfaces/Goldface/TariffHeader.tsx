@@ -1,17 +1,18 @@
+import { FlankedTitle } from '../common/FlankedTitle';
 import {
-  FONT_BODY,
+  cardStyle,
   INK_FAINT,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
-  SERIF,
   subtitleStyle,
   titleStyle,
 } from '../common/parchment';
 import { starsIfIlliterate } from './util';
 
 type Props = {
+  figures: [string, string];
   motto: string;
   canRead: boolean;
   tariffRatePct: number;
@@ -25,6 +26,7 @@ type Props = {
 
 export const TariffHeader = (props: Props) => {
   const {
+    figures,
     motto,
     canRead,
     tariffRatePct,
@@ -37,27 +39,30 @@ export const TariffHeader = (props: Props) => {
   } = props;
   return (
     <>
-      <div style={titleStyle}>{starsIfIlliterate(motto, canRead)}</div>
-      <div style={subtitleStyle}>
-        Crown Import Tariff: <b>{tariffRatePct}%</b>
-        {isProprietor && dodging && (
-          <span style={{ color: SEAL_RED, marginLeft: '8px' }}>
-            <b>(TAX DODGING)</b>
-          </span>
-        )}
-        {publicMarginPct !== undefined && (
-          <span style={{ color: SEAL_AMBER, marginLeft: '8px' }}>
-            · {publicMarginLabel || 'Public Margin'}: <b>+{publicMarginPct}%</b>
-          </span>
-        )}
-      </div>
+      <FlankedTitle figures={figures}>
+        <div style={titleStyle}>{starsIfIlliterate(motto, canRead)}</div>
+        <div style={subtitleStyle}>
+          Crown Import Tariff: <b>{tariffRatePct}%</b>
+          {isProprietor && dodging && (
+            <span style={{ color: SEAL_RED, marginLeft: '8px' }}>
+              <b>(TAX DODGING)</b>
+            </span>
+          )}
+          {publicMarginPct !== undefined && (
+            <span style={{ color: SEAL_AMBER, marginLeft: '8px' }}>
+              · {publicMarginLabel || 'Public Margin'}:{' '}
+              <b>+{publicMarginPct}%</b>
+            </span>
+          )}
+        </div>
+      </FlankedTitle>
       {isProprietor && (
         <div
           style={{
+            ...cardStyle,
             textAlign: 'center',
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            marginBottom: '4px',
+            padding: '4px 12px',
+            marginBottom: 0,
           }}
         >
           <span style={{ color: SEAL_GREEN }}>Paid: {tariffPaid}m</span>

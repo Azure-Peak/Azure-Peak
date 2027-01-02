@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { INK_SOFT, tintedInk } from '../common/parchment';
-import { NAME_COLOR, panelStyle, PersonEntry } from './PersonEntry';
+import { NAME_COLOR, PersonEntry, panelStyle } from './PersonEntry';
 import { CenteredEmpty, TabHeading } from './shared';
 import type { VillainsSnapshot } from './types';
 
@@ -24,8 +24,8 @@ const VillainPanel = (props: { title: string; children: ReactNode }) => (
   <TitledPanel
     title={props.title}
     titleColor="#d4b4b4"
-    background="rgba(160, 40, 40, 0.12)"
-    border="rgba(150, 80, 80, 0.55)"
+    background="var(--p-banner-bg-soft)"
+    border="var(--p-seal-red-soft)"
   >
     {props.children}
   </TitledPanel>
@@ -66,14 +66,11 @@ export const VillainsTab = (props: { villains: VillainsSnapshot }) => {
         <TitledPanel
           title="Whispers and Rumours"
           titleColor="#cfcfa0"
-          background="rgba(150, 150, 50, 0.12)"
-          border="rgba(130, 130, 80, 0.55)"
+          background="color-mix(in srgb, var(--p-seal-amber) 12%, transparent)"
+          border="var(--p-seal-amber)"
         >
           {false_rumours.map((rumour, index) => (
-            <div
-              key={index}
-              style={{ color: INK_SOFT, fontStyle: 'italic' }}
-            >
+            <div key={index} style={{ color: INK_SOFT, fontStyle: 'italic' }}>
               The rumours about {rumour} were false.
             </div>
           ))}

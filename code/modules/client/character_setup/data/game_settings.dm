@@ -1,7 +1,5 @@
 /datum/preferences/proc/ui_data_game_settings(mob/user)
 	var/list/data = list(
-		"tgui_theme" = get_tgui_theme_display_name(),
-		"parchment_skin" = get_parchment_skin_display_name(),
 		"statbrowser_theme" = get_statbrowser_theme_display_name(),
 		"tgui_lock" = tgui_lock,
 		"ambientocclusion" = ambientocclusion,
@@ -31,12 +29,8 @@
 
 	return data
 
-// Get the display name of the current TGUI theme
-/datum/preferences/proc/get_tgui_theme_display_name()
-	return GLOB.tgui_themes[tgui_theme] || tgui_theme
-
 /datum/preferences/proc/get_parchment_skin_display_name()
-	return GLOB.parchment_skins[parchment_skin] || GLOB.parchment_skins["leatherbound"]
+	return GLOB.parchment_skins[parchment_skin] || GLOB.parchment_skins[initial(parchment_skin)]
 
 /datum/preferences/proc/get_statbrowser_theme_display_name()
 	return GLOB.statbrowser_themes[statbrowser_theme] || GLOB.statbrowser_themes["dark"]

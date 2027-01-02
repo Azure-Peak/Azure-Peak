@@ -1576,54 +1576,23 @@ GLOBAL_LIST_INIT(inquisition_used_ids, list())
 	return
 
 /obj/item/paper/inquisition_report/read(mob/user)
-	if(!report_html || !length(report_html))
+	if(!length(report_html))
 		to_chat(user, span_warning("The certificate appears to be... blank? Report this in an A-HELP or file a Bug Report, please!"))
 		return
+	ui_interact(user)
 
-	var/html = {"
-	<html>
-	<head>
-		<title>Haemological Report</title>
-	</head>
-	<body bgcolor='#E8DFC4'>
-		<div style='
-			font-family: Georgia, Times New Roman, serif;
-			padding: 16px;
-			max-width: 800px;
-			margin: auto;
-			color: black;
-		'>
-			[report_html]
-		</div>
-	</body>
-	</html>
-	"}
+/obj/item/paper/inquisition_report/begin_writing(mob/user)
+	read(user)
 
-	user << browse(html, "window=inquisition_report;size=750x850;can_resize=1")
+/obj/item/paper/inquisition_report/get_page(mob/user)
+	return report_html
+
+/obj/item/paper/inquisition_report/ui_static_data(mob/user)
+	. = ..()
+	.["large"] = TRUE
 
 /obj/item/paper/inquisition_report/attack_self(mob/user)
-	if(!report_html || !length(report_html))
-		to_chat(user, span_warning("The certificate appears to be... blank? Report this in an A-HELP or file a Bug Report, please!"))
-		return
-	var/html = {"
-	<html>
-	<head>
-		<title>Haemological Report</title>
-	</head>
-	<body bgcolor='#E8DFC4'>
-		<div style='
-			font-family: Georgia, Times New Roman, serif;
-			padding: 16px;
-			max-width: 800px;
-			margin: auto;
-			color: black;
-		'>
-			[report_html]
-		</div>
-	</body>
-	</html>
-	"}
-	user << browse(html, "window=inquisition_report;size=750x850;can_resize=1")
+	read(user)
 
 /obj/item/paper/inquisition_report/proc/fill_report(mob/living/carbon/human/H, mob/writer, mistake, patron_type, is_vamp)
 	if(!H)

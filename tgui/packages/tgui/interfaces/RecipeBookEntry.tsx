@@ -123,7 +123,7 @@ const StepRow = ({ step }: { step: RecipeStep }) => {
 const COOK_STYLES = `
   .recipe-detail h2 { border-bottom: 1px solid currentColor; padding-bottom: 4px; margin-bottom: 8px; }
   .recipe-detail h3 { border-bottom: 1px solid currentColor; padding-bottom: 4px; margin-top: 16px; margin-bottom: 8px; }
-  .recipe-detail .recipe-desc { border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 8px; margin-bottom: 12px; }
+  .recipe-detail .recipe-desc { border-bottom: 1px solid var(--p-rule); padding-bottom: 8px; margin-bottom: 12px; }
   .recipe-detail ul { padding-left: 20px; }
   .recipe-detail li { margin: 4px 0; }
   .recipe-detail .toc-link { background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; color: inherit; font: inherit; }
@@ -311,11 +311,12 @@ export const RecipeBookEntry = memo((props: Props) => {
 
   if (!html) {
     return (
-      <Section fill scrollable>
-        <Box color="label" textAlign="center" mt={4}>
+      <div className="Parchment__Empty">
+        <Box className="Parchment__Note" color="label">
           Select an entry from the list to view details.
         </Box>
-      </Section>
+        <div className="Parchment__Figure Parchment__Figure--griffin" />
+      </div>
     );
   }
 

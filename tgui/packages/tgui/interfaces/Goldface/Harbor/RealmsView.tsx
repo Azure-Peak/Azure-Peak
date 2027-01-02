@@ -1,11 +1,4 @@
-import {
-  cardStyle,
-  FONT_BODY,
-  INK_FAINT,
-  INK_SOFT,
-  SERIF,
-  sectionHeaderStyle,
-} from '../../common/parchment';
+import { cardStyle, FONT_BODY, INK_SOFT, SERIF } from '../../common/parchment';
 import type { HarborRealm } from '../types';
 import { REALM_GRID_COLUMNS, RealmRow } from './RealmRow';
 
@@ -16,8 +9,8 @@ const HeaderStrip = () => (
       gridTemplateColumns: REALM_GRID_COLUMNS,
       alignItems: 'baseline',
       columnGap: '8px',
-      padding: '4px 6px',
-      borderBottom: `1px solid ${INK_FAINT}`,
+      padding: '4px 12px',
+      borderBottom: '1px solid var(--p-edge)',
       fontFamily: SERIF,
       fontSize: FONT_BODY,
       color: INK_SOFT,
@@ -45,12 +38,14 @@ export const RealmsView = (props: { realms: HarborRealm[] }) => {
     );
   }
   return (
-    <>
-      <div style={sectionHeaderStyle}>Foreign Realms ({realms.length})</div>
+    <div className="Parchment__Sheet">
+      <div className="Parchment__Header">Foreign Realms ({realms.length})</div>
       <HeaderStrip />
-      {realms.map((r) => (
-        <RealmRow key={r.id} realm={r} />
-      ))}
-    </>
+      <div className="Parchment__Rows">
+        {realms.map((r) => (
+          <RealmRow key={r.id} realm={r} />
+        ))}
+      </div>
+    </div>
   );
 };

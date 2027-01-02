@@ -215,18 +215,21 @@ GLOBAL_LIST_INIT(attack_blip_pref_list, list(
 #define PREFERENCE_TAB_KEYBINDINGS 2
 
 #define PREFERENCE_SUBTAB_CLASS "\"class\""
+#define PREFERENCE_SUBTAB_LOADOUT "\"loadout\""
+#define PREFERENCE_SUBTAB_FAMILIAR "\"familiar\""
 
 // Different DM-side popups, these must match the keys of registerPopup's second argument
 // These have to be double quoted because of how setSharedState works
 // INSTRUCTIONS FOR DOWNSTREAM: Just use your own defines folder, all of your code that needs these should be in your modular folder anyways
 #define PREFERENCE_POPUP_CHARFLAW "\"charflaw\""
+#define PREFERENCE_POPUP_BONUS_SELECT "\"bonus_select\""
 #define PREFERENCE_POPUP_CHARACTER_SELECT "\"cs\""
 #define PREFERENCE_POPUP_ORIGIN "\"origin\""
 #define PREFERENCE_POPUP_VIRTUE "\"virtue\""
 #define PREFERENCE_POPUP_SPECIES "\"species\""
-#define PREFERENCE_POPUP_CUSTOMIZER_SELECT "\"customizer_select\""
 #define PREFERENCE_POPUP_STATPACK "\"statpack\""
 #define PREFERENCE_POPUP_TAUR_TYPE "\"taurtype\""
+#define PREFERENCE_POPUP_CLASS_PREFERENCES "\"class_preferences\""
 #define PREFERENCE_POPUP_COMBAT_MUSIC "\"combat_music\""
 #define PREFERENCE_POPUP_MARKING_SELECT "\"marking_select\""
 #define PREFERENCE_POPUP_VERBOSE_LOGS "\"verbose_logs\""

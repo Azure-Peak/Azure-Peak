@@ -15,10 +15,8 @@ import {
   pageStyle,
   SEAL_GREEN,
   SEAL_RED,
-  SERIF,
-  sectionHeaderStyle,
-  titleStyle,
 } from '../../common/parchment';
+import { KinshipBanner } from '../KinshipBanner';
 import type {
   ActFn,
   CatalogData,
@@ -60,7 +58,7 @@ const StockCard = (props: {
       ? `${entry.price_base}m + ${entry.price_tariff}m import tariff = ${entry.price}m (was ${entry.base_cost}m)`
       : `${entry.price}m (was ${entry.base_cost}m)`;
   return (
-    <div style={denseRowStyle}>
+    <div style={{ ...denseRowStyle, padding: '4px 10px' }}>
       <div
         style={{
           ...ellipsisCellStyle,
@@ -129,15 +127,14 @@ const ShipSection = (props: {
   const { shipName, entries, budget, act, defaultExpanded } = props;
   const [expanded, setExpanded] = useState(defaultExpanded);
   return (
-    <div style={{ marginBottom: '8px' }}>
+    <div className="Parchment__Sheet" style={{ marginBottom: '10px' }}>
       <div
+        className="Parchment__Header"
         style={{
-          ...sectionHeaderStyle,
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
           gap: '6px',
-          marginTop: '4px',
         }}
         onClick={() => setExpanded((e) => !e)}
       >
@@ -149,8 +146,6 @@ const ShipSection = (props: {
           style={{
             color: INK_SOFT,
             fontSize: FONT_BODY,
-            textTransform: 'none',
-            fontVariant: 'normal',
             fontWeight: 'normal',
             marginLeft: '6px',
           }}
@@ -160,11 +155,8 @@ const ShipSection = (props: {
       </div>
       {expanded && (
         <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-            gap: '0 12px',
-          }}
+          className="Parchment__Rows Parchment__Columns"
+          style={{ columnWidth: '260px' }}
         >
           {entries.map((entry) => (
             <StockCard
@@ -202,7 +194,7 @@ const CatalogStockCard = (props: {
       ? `${entry.price_base}m + ${entry.price_tariff}m import tariff = ${entry.price}m`
       : `${entry.price}m`;
   return (
-    <div style={denseRowStyle}>
+    <div style={{ ...denseRowStyle, padding: '4px 10px' }}>
       <div
         style={{ ...ellipsisCellStyle, color: INK, fontSize: FONT_TITLE }}
         title={entry.name}
@@ -263,15 +255,14 @@ const CatalogSection = (props: {
   const accessible = !!catalog.accessible;
   const [expanded, setExpanded] = useState(accessible);
   return (
-    <div style={{ marginBottom: '8px' }}>
+    <div className="Parchment__Sheet" style={{ marginBottom: '10px' }}>
       <div
+        className="Parchment__Header"
         style={{
-          ...sectionHeaderStyle,
           cursor: 'pointer',
           display: 'flex',
           alignItems: 'center',
           gap: '6px',
-          marginTop: '4px',
         }}
         onClick={() => setExpanded((e) => !e)}
       >
@@ -283,8 +274,6 @@ const CatalogSection = (props: {
           style={{
             color: accessible ? SEAL_GREEN : INK_SOFT,
             fontSize: FONT_BODY,
-            textTransform: 'none',
-            fontVariant: 'normal',
             fontWeight: 'normal',
             marginLeft: '6px',
           }}
@@ -301,7 +290,7 @@ const CatalogSection = (props: {
           <div
             style={{
               ...noteStyleItalic,
-              padding: '2px 0 6px',
+              padding: '6px 12px',
             }}
           >
             {catalog.desc}
@@ -311,7 +300,7 @@ const CatalogSection = (props: {
               style={{
                 ...noteStyleItalic,
                 fontStyle: 'normal',
-                padding: '0 0 6px',
+                padding: '0 12px 6px',
               }}
             >
               The caravan restocks to its full load each day.
@@ -319,11 +308,8 @@ const CatalogSection = (props: {
           )}
           {accessible ? (
             <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-                gap: '0 12px',
-              }}
+              className="Parchment__Rows Parchment__Columns"
+              style={{ columnWidth: '260px' }}
             >
               {catalog.entries.map((entry) => (
                 <CatalogStockCard
@@ -337,7 +323,13 @@ const CatalogSection = (props: {
             </div>
           ) : (
             // TODO: flavor
-            <div style={{ ...cardStyle, color: INK_SOFT, textAlign: 'center' }}>
+            <div
+              style={{
+                padding: '2px 12px 10px',
+                color: INK_SOFT,
+                textAlign: 'center',
+              }}
+            >
               This charter is sealed. Open it in Management for{' '}
               {catalog.favor_cost} favor.
             </div>
@@ -355,22 +347,6 @@ const noteStyleItalic = {
   lineHeight: 1.4,
 };
 
-const KinshipBanner = (props: { children: React.ReactNode }) => (
-  <div
-    style={{
-      margin: '6px 0 8px',
-      padding: '6px 10px',
-      border: `1px dashed ${SEAL_GREEN}`,
-      color: INK,
-      fontFamily: SERIF,
-      fontSize: FONT_BODY,
-      lineHeight: 1.4,
-    }}
-  >
-    {props.children}
-  </div>
-);
-
 export const CulturalStockTab = (props: Props) => {
   const { stock, catalogs = [], kinship, budget, isAgent, act } = props;
 
@@ -381,12 +357,7 @@ export const CulturalStockTab = (props: Props) => {
 
   const catalogSections = catalogs.length > 0 && (
     <>
-      <div
-        style={{
-          ...sectionHeaderStyle,
-          marginTop: '12px',
-        }}
-      >
+      <div className="Parchment__Header Parchment__Header--bar">
         Trade Agreements
       </div>
       {catalogs.map((catalog) => (
@@ -403,90 +374,39 @@ export const CulturalStockTab = (props: Props) => {
   const banners = (
     <>
       {!!isAgent && (
-        <KinshipBanner>
-          <span
-            style={{
-              color: SEAL_GREEN,
-              fontWeight: 'bold',
-              marginRight: '6px',
-            }}
-          >
-            Chartered Agent
-          </span>
-          <span style={{ color: INK_SOFT }}>
-            As an ATC Agent, you can buy the Cultural Stock of any docked ship
-            access, view, and purchase the Cultural Stock of any docked ships,
-            and hail ships for the Factor.
-          </span>
+        <KinshipBanner title="Chartered Agent">
+          As an ATC Agent, you can buy the Cultural Stock of any docked ship
+          access, view, and purchase the Cultural Stock of any docked ships, and
+          hail ships for the Factor.
         </KinshipBanner>
       )}
       {kinship?.realm_name && (
-        <KinshipBanner>
-          <span
-            style={{
-              color: SEAL_GREEN,
-              fontWeight: 'bold',
-              marginRight: '6px',
-            }}
-          >
-            Kinship: {kinship.realm_name}
-          </span>
-          <span style={{ color: INK_SOFT }}>
-            Cultural stock from {kinship.realm_name} ships costs{' '}
-            {kinship.buy_pct}% less.
-          </span>
+        <KinshipBanner title={<>Kinship: {kinship.realm_name}</>}>
+          Cultural stock from {kinship.realm_name} ships costs {kinship.buy_pct}
+          % less.
         </KinshipBanner>
       )}
       {kinship?.agent_realm_name && (
-        <KinshipBanner>
-          <span
-            style={{
-              color: SEAL_GREEN,
-              fontWeight: 'bold',
-              marginRight: '6px',
-            }}
-          >
-            Agent Kinship: {kinship.agent_realm_name}
-          </span>
-          <span style={{ color: INK_SOFT }}>
-            As an Agent, your buys from {kinship.agent_realm_name} ships cost{' '}
-            {kinship.buy_pct}% less.
-          </span>
+        <KinshipBanner title={<>Agent Kinship: {kinship.agent_realm_name}</>}>
+          As an Agent, your buys from {kinship.agent_realm_name} ships cost{' '}
+          {kinship.buy_pct}% less.
         </KinshipBanner>
       )}
       {companyKinCatalogs.map((c) => (
-        <KinshipBanner key={`mk-${c.id}`}>
-          <span
-            style={{
-              color: SEAL_GREEN,
-              fontVariant: 'small-caps',
-              fontWeight: 'bold',
-              marginRight: '6px',
-            }}
-          >
-            Merchant Kinship: {c.home_realm_name}
-          </span>
-          <span style={{ color: INK_SOFT }}>
-            The {c.name} is open to you. Its wares cost {c.discount_pct}% less.
-          </span>
+        <KinshipBanner
+          key={`mk-${c.id}`}
+          title={<>Merchant Kinship: {c.home_realm_name}</>}
+        >
+          The {c.name} is open to you. Its wares cost {c.discount_pct}% less.
         </KinshipBanner>
       ))}
       {agentKinCatalogs.map((c) => (
-        <KinshipBanner key={`ak-${c.id}`}>
-          <span
-            style={{
-              color: SEAL_GREEN,
-              fontVariant: 'small-caps',
-              fontWeight: 'bold',
-              marginRight: '6px',
-            }}
-          >
-            Agent Kinship: {c.home_realm_name}
-          </span>
-          <span style={{ color: INK_SOFT }}>
-            As kin, the {c.name} is open to you. Its wares cost{' '}
-            {c.discount_pct}% less.
-          </span>
+        <KinshipBanner
+          key={`ak-${c.id}`}
+          title={<>Agent Kinship: {c.home_realm_name}</>}
+        >
+          As kin, the {c.name} is open to you. Its wares cost {c.discount_pct}%
+          less.
         </KinshipBanner>
       ))}
     </>
@@ -495,14 +415,12 @@ export const CulturalStockTab = (props: Props) => {
   if (!stock.length) {
     return (
       <div style={pageStyle}>
-        <div style={titleStyle}>Cultural Stock</div>
         {banners}
         <div
           style={{
             ...cardStyle,
             textAlign: 'center',
             color: INK_SOFT,
-            marginTop: '12px',
           }}
         >
           No foreign vessel is at the pier. Hail one to access her cultural
@@ -532,16 +450,8 @@ export const CulturalStockTab = (props: Props) => {
 
   return (
     <div style={pageStyle}>
-      <div style={titleStyle}>Cultural Stock</div>
       {banners}
-      <div
-        style={{
-          textAlign: 'center',
-          color: INK_SOFT,
-          fontSize: FONT_BODY,
-          marginBottom: '8px',
-        }}
-      >
+      <div style={{ ...cardStyle, textAlign: 'center', color: INK_SOFT }}>
         Goods of distinction unloaded by docked vessels. They leave when their
         ship sails.
       </div>

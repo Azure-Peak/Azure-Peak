@@ -2,10 +2,8 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { formatRatioPct } from './common/format';
 import {
-  cardStyle,
   FONT_BODY,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK,
   INK_SOFT,
@@ -69,9 +67,9 @@ export const Navigator = () => {
   );
 
   return (
-    <Window title="Navigator" width={720} height={760} theme="parchment">
+    <Window title="Navigator" width={720} height={760}>
       <Window.Content scrollable>
-        <div style={{ ...pageStyle, position: 'relative' }}>
+        <div style={pageStyle}>
           <button
             type="button"
             title="Open the economy guidebook"
@@ -128,8 +126,8 @@ export const Navigator = () => {
                   },
                 ]}
               />
-              <div style={cardStyle}>
-                <div style={fieldRowStyle}>
+              <div className="Parchment__Sheet Parchment__Card">
+                <div className="Parchment__Field">
                   <div style={fieldLabelStyle}>Facilitator</div>
                   <div
                     style={{
@@ -172,8 +170,8 @@ export const Navigator = () => {
                 ]}
               />
               {isProprietor && (
-                <div style={cardStyle}>
-                  <div style={fieldRowStyle}>
+                <div className="Parchment__Sheet Parchment__Card">
+                  <div className="Parchment__Field">
                     <div style={fieldLabelStyle}>Crown export duty</div>
                     <div style={fieldValueStyle}>
                       <span
@@ -193,7 +191,7 @@ export const Navigator = () => {
                       </button>
                     </div>
                   </div>
-                  <div style={fieldRowStyle}>
+                  <div className="Parchment__Field">
                     <div style={fieldLabelStyle}>Merchant&apos;s levy</div>
                     <div style={fieldValueStyle}>
                       <span
@@ -215,7 +213,7 @@ export const Navigator = () => {
                       </button>
                     </div>
                   </div>
-                  <div style={fieldRowStyle}>
+                  <div className="Parchment__Field">
                     <div style={fieldLabelStyle}>Tally</div>
                     <div style={fieldValueStyle}>
                       <span style={{ color: SEAL_GREEN }}>
@@ -243,6 +241,7 @@ export const Navigator = () => {
                 marginBottom: 10,
                 padding: '8px 12px',
                 border: `1px dashed ${SEAL_AMBER}`,
+                background: 'var(--p-card-face)',
                 color: INK_SOFT,
                 fontSize: FONT_BODY,
                 fontStyle: 'italic',

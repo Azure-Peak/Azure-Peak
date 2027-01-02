@@ -4,7 +4,7 @@ import { ItemStatCard, type ItemStatCardData } from './common/ItemStatCard';
 import {
   cardStyle,
   INK_SOFT,
-  pageStyle,
+  ParchmentPage,
   subTabBarStyle,
   subTabStyle,
 } from './common/parchment';
@@ -24,9 +24,9 @@ export const ItemPreview = () => {
   const { data, act } = useBackend<ItemPreviewData>();
   const choices = data.choices || [];
   return (
-    <Window width={460} height={680} theme="parchment" title="Item Properties">
+    <Window width={460} height={680} title="Item Properties">
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <ParchmentPage>
           {choices.length > 1 && (
             <div style={subTabBarStyle}>
               {choices.map((choice) => (
@@ -48,7 +48,8 @@ export const ItemPreview = () => {
               Nothing to show.
             </div>
           )}
-        </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--archer" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

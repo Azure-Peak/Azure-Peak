@@ -1,8 +1,21 @@
-import { type ReactNode, useState } from 'react';
+import { useState } from 'react';
+import { Dropdown } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
-import { formatRatioPct } from './common/format';
+import {
+  buttonRowStyle,
+  CheckLine,
+  ChoiceButton,
+  emptyStyle,
+  FormRow,
+  listRowStyle,
+  noteStyle,
+  SealButton,
+  softStyle,
+} from './ContractLedger/shared';
 import { issueStatusSuffix, LedgerSubTabBar } from './ContractLedgerIssued';
+import { formatRatioPct } from './common/format';
+import { SEAL_AMBER } from './common/parchment';
 
 type DefenseLogEntry = {
   title: string;
@@ -76,59 +89,24 @@ const regionRewardFlavor = (
   return `${regionName} is a settled region. Contracts from it tend to pay ${formatRatioPct(1 - mult)} less.`;
 };
 
-const FormRow = (props: { label: string; children: ReactNode }) => (
-  <div className="ContractLedger__InnkeeperFormRow">
-    <label className="ContractLedger__InnkeeperLabel">{props.label}</label>
-    {props.children}
-  </div>
-);
-
-const BonusPayOption = (props: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-  sublabel: string;
-}) => (
-  <button
-    type="button"
-    onClick={props.onClick}
-    style={{
-      padding: '3px 10px',
-      border: `1px solid ${props.active ? '#7a5616' : '#8a7250'}`,
-      background: props.active ? 'rgba(200,170,100,0.25)' : 'transparent',
-      color: props.active ? '#3a2a14' : '#6b4e2a',
-      fontWeight: props.active ? 'bold' : 'normal',
-      cursor: 'pointer',
-      borderRadius: '2px',
-      fontSize: '12px',
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      minWidth: '60px',
-    }}
-  >
-    <span>{props.label}</span>
-    <span style={{ fontSize: '10px', color: '#8a7250' }}>{props.sublabel}</span>
-  </button>
-);
-
 const HistoryView = (props: { log: DefenseLogEntry[] }) => {
   if (!props.log.length) {
     return (
-      <div className="ContractLedger__InnkeeperEmpty">
+      <div style={emptyStyle}>
         No contracts have been paid from the Pledge this week.
       </div>
     );
   }
   const rows = [...props.log].reverse();
   return (
-    <div className="ContractLedger__InnkeeperHistory">
+    <div className="Parchment__Rows" style={{ margin: '0 -12px' }}>
       {rows.map((r, i) => (
-        <div key={i} className="ContractLedger__InnkeeperHistoryRow">
-          <span className="ContractLedger__InnkeeperHistoryTitle">
-            {r.title}
-          </span>
-          <span className="ContractLedger__InnkeeperHistoryMeta">
+        <div
+          key={i}
+          style={{ ...listRowStyle, justifyContent: 'space-between' }}
+        >
+          <b>{r.title}</b>
+          <span style={softStyle}>
             {r.type} &middot; {r.region} &middot; day {r.day} &middot;{' '}
             {coin(r.cost)}
             {issueStatusSuffix(r.status, r.refund)}
@@ -140,52 +118,6 @@ const HistoryView = (props: { log: DefenseLogEntry[] }) => {
 };
 
 type DispatchMode = 'board' | 'hands';
-
-const ModeRadio = (props: {
-  value: DispatchMode;
-  selected: DispatchMode;
-  onChange: (v: DispatchMode) => void;
-  label: string;
-}) => (
-  <label>
-    <input
-      type="radio"
-      name="defenseMode"
-      checked={props.selected === props.value}
-      onChange={() => props.onChange(props.value)}
-    />
-    &nbsp;{props.label}
-  </label>
-);
-
-const LevyStampRow = (props: {
-  restrictedAs: string | null;
-  levyExempt: boolean;
-  onChange: (v: boolean) => void;
-}) => (
-  <FormRow label="Levy Stamp">
-    <label
-      style={
-        props.restrictedAs
-          ? { textDecoration: 'line-through', color: '#8a7250' }
-          : undefined
-      }
-      title={
-        props.restrictedAs
-          ? `${props.restrictedAs}, you can't waive the levy.`
-          : undefined
-      }
-    >
-      <input
-        type="checkbox"
-        checked={props.levyExempt}
-        disabled={!!props.restrictedAs}
-        onChange={(e) => props.onChange(e.target.checked)}
-      />
-      &nbsp;Stamp as LEVY EXEMPT (waive Crown&apos;s Contract Levy)
-    </label>
-  </FormRow>
-);
 
 const ComposeView = () => {
   const { act, data } = useBackend<StewardData>();
@@ -214,8 +146,7 @@ const ComposeView = () => {
   const isHoardRecovery = type === HOARD_RECOVERY_TYPE;
   const isWrit = isBlockade || isHoardRecovery;
   const canProclaim =
-    funding !== 'directive' &&
-    (data.proclamation_types || []).includes(type);
+    funding !== 'directive' && (data.proclamation_types || []).includes(type);
   const useProclaimed = canProclaim && proclaimed;
   const regionHasActiveWrit =
     isWrit && !!region && (data.active_writ_regions || []).includes(region);
@@ -244,8 +175,9 @@ const ComposeView = () => {
     isWrit && region ? data.writ_base_pay?.[type]?.[region] : undefined;
   const writPay = (asProclaimed: boolean) =>
     Math.round(
-      Math.round((writBasePay ?? 0) * (asProclaimed ? data.proclamation_pay_mult : 1)) *
-        bonusMult,
+      Math.round(
+        (writBasePay ?? 0) * (asProclaimed ? data.proclamation_pay_mult : 1),
+      ) * bonusMult,
     );
   const costLabel = topupActive
     ? `${coin(scaledCost - pledgeShortfall)} Pledge + ${coin(pledgeShortfall)} Purse`
@@ -279,10 +211,10 @@ const ComposeView = () => {
       : topupActive && data.crown_purse_balance < pledgeShortfall
         ? `The Treasury can't cover the shortfall (need ${coin(pledgeShortfall)}, have ${coin(data.crown_purse_balance)}).`
         : funding === 'crown' && data.crown_purse_balance < scaledCost
-        ? `The Treasury can't afford this (need ${coin(scaledCost)}, have ${coin(data.crown_purse_balance)}).`
-        : funding === 'directive' && directivesRemaining <= 0
-          ? "You've used all of today's Requests."
-          : undefined;
+          ? `The Treasury can't afford this (need ${coin(scaledCost)}, have ${coin(data.crown_purse_balance)}).`
+          : funding === 'directive' && directivesRemaining <= 0
+            ? "You've used all of today's Requests."
+            : undefined;
 
   const disabledReason = inflight
     ? 'Drafting...'
@@ -298,10 +230,37 @@ const ComposeView = () => {
           ? 'A scroll is already in circulation for this region.'
           : fundingDisabledReason;
 
+  const isDirective = funding === 'directive';
+  const alwaysInHand = isWrit || isDirective;
+  const typeLabel = (t: string) =>
+    `${COMMISSION_LABELS[t] || t} (${coin(data.defense_costs[t])})`;
+  const regionPlaceholder =
+    regionsForType.length === 0
+      ? isBlockade
+        ? 'No blockades are active.'
+        : isHoardRecovery
+          ? 'No hoard is large enough.'
+          : 'No region will host this type'
+      : isBlockade
+        ? '- pick a blockade -'
+        : '- pick a region -';
+  const regionLabel = (r: string) => {
+    if (isBlockade) return data.blockade_region_labels?.[r] || r;
+    const mult = data.region_scales_by_type?.[type]?.[r];
+    // Only annotate non-writ regions - blockade rows route through economic
+    // regions, which don't carry a TP multiplier, and writ rewards are flat.
+    return !isWrit && typeof mult === 'number' && mult !== 1
+      ? `${r} (×${mult} reward)`
+      : r;
+  };
+  const flavor =
+    !isWrit && region
+      ? regionRewardFlavor(region, data.region_scales_by_type?.[type]?.[region])
+      : null;
+
   const dispatch = () => {
     if (disabledReason) return;
     setInflight(true);
-    const isDirective = funding === 'directive';
     act('commission_defense', {
       type,
       region,
@@ -320,305 +279,236 @@ const ComposeView = () => {
 
   return (
     <>
-      <div className="ContractLedger__InnkeeperFlavor">
+      <div style={{ ...noteStyle, marginTop: 0, marginBottom: '8px' }}>
         Commission adventurers against the Realm's enemies.
       </div>
       {restrictedAs && (
         <div
-          className="ContractLedger__InnkeeperFlavor"
-          style={{ color: '#7a5616', fontWeight: 'bold' }}
+          style={{ color: SEAL_AMBER, fontWeight: 'bold', marginBottom: '8px' }}
         >
           {restrictedAs}, you can only pay from the Burgher Pledge.
         </div>
       )}
 
       <FormRow label="Contract Type">
-        <select
-          className="ContractLedger__InnkeeperSelect"
-          value={type}
-          onChange={(e) => onTypeChange(e.target.value)}
-        >
-          {typeOptions.map((t) => (
-            <option key={t} value={t}>
-              {COMMISSION_LABELS[t] || t} ({coin(data.defense_costs[t])})
-            </option>
-          ))}
-        </select>
+        <Dropdown
+          fluid
+          selected={type}
+          displayText={type ? typeLabel(type) : undefined}
+          options={typeOptions.map((t) => ({
+            value: t,
+            displayText: typeLabel(t),
+          }))}
+          onSelected={onTypeChange}
+        />
       </FormRow>
 
       <FormRow
         label={
-          isBlockade ? 'Blockaded Region' : isHoardRecovery ? 'Hoard Region' : 'Region'
+          isBlockade
+            ? 'Blockaded Region'
+            : isHoardRecovery
+              ? 'Hoard Region'
+              : 'Region'
         }
       >
-        <select
-          className="ContractLedger__InnkeeperSelect"
-          value={region}
-          onChange={(e) => setRegion(e.target.value)}
+        <Dropdown
+          fluid
           disabled={regionsForType.length === 0}
-        >
-          <option value="">
-            {regionsForType.length === 0
-              ? isBlockade
-                ? 'No blockades are active.'
-                : isHoardRecovery
-                  ? 'No hoard is large enough.'
-                  : 'No region will host this type'
-              : isBlockade
-                ? '- pick a blockade -'
-                : '- pick a region -'}
-          </option>
-          {regionsForType.map((r) => {
-            const mult = data.region_scales_by_type?.[type]?.[r];
-            // Only annotate non-writ regions - blockade rows route through economic
-            // regions, which don't carry a TP multiplier, and writ rewards are flat.
-            const suffix =
-              !isWrit && typeof mult === 'number' && mult !== 1
-                ? ` (×${mult} reward)`
-                : '';
-            const label = isBlockade
-              ? data.blockade_region_labels?.[r] || r
-              : r;
-            return (
-              <option key={r} value={r}>
-                {label}
-                {suffix}
-              </option>
-            );
-          })}
-        </select>
+          selected={region}
+          displayText={region ? regionLabel(region) : regionPlaceholder}
+          options={[
+            { value: '', displayText: regionPlaceholder },
+            ...regionsForType.map((r) => ({
+              value: r,
+              displayText: regionLabel(r),
+            })),
+          ]}
+          onSelected={setRegion}
+        />
+        <div style={{ ...softStyle, minHeight: '1.5em' }}>{flavor}</div>
       </FormRow>
 
-      {!isWrit &&
-        region &&
-        (() => {
-          const flavor = regionRewardFlavor(
-            region,
-            data.region_scales_by_type?.[type]?.[region],
-          );
-          if (!flavor) return null;
-          return (
-            <div
-              style={{
-                fontSize: '12px',
-                color: '#6b4e2a',
-                padding: '2px 0 6px 0',
-                marginLeft: '6px',
-              }}
-            >
-              {flavor}
-            </div>
-          );
-        })()}
-
       <FormRow label="Fund">
-        <div className="ContractLedger__InnkeeperModeRow">
-          <label>
-            <input
-              type="radio"
-              name="fundingSource"
-              checked={funding === 'pledge'}
-              disabled={!pledgeAvailable}
-              onChange={() => setFunding('pledge')}
-            />
-            &nbsp;Burgher Pledge ({coin(data.pledge_balance)})
-          </label>
-          <label
-            style={
-              restrictedAs
-                ? { textDecoration: 'line-through', color: '#8a7250' }
-                : undefined
-            }
+        <div style={buttonRowStyle}>
+          <ChoiceButton
+            active={funding === 'pledge'}
+            disabled={!pledgeAvailable}
+            onClick={() => setFunding('pledge')}
+          >
+            Burgher Pledge ({coin(data.pledge_balance)})
+          </ChoiceButton>
+          <ChoiceButton
+            active={funding === 'crown'}
+            disabled={pledgeOnly}
+            struck={!!restrictedAs}
             title={
               restrictedAs
                 ? `${restrictedAs}, you can't pay from the Treasury.`
                 : undefined
             }
+            onClick={() => setFunding('crown')}
           >
-            <input
-              type="radio"
-              name="fundingSource"
-              checked={funding === 'crown'}
-              disabled={pledgeOnly}
-              onChange={() => setFunding('crown')}
-            />
-            &nbsp;Treasury ({coin(data.crown_purse_balance)})
-          </label>
-          <label
-            style={
-              restrictedAs
-                ? { textDecoration: 'line-through', color: '#8a7250' }
-                : undefined
-            }
+            Treasury ({coin(data.crown_purse_balance)})
+          </ChoiceButton>
+          <ChoiceButton
+            active={funding === 'directive'}
+            disabled={pledgeOnly || directivesRemaining <= 0}
+            struck={!!restrictedAs}
             title={
               restrictedAs
                 ? `${restrictedAs}, you can't issue Requests.`
                 : undefined
             }
+            onClick={() => setFunding('directive')}
           >
-            <input
-              type="radio"
-              name="fundingSource"
-              checked={funding === 'directive'}
-              disabled={pledgeOnly || directivesRemaining <= 0}
-              onChange={() => setFunding('directive')}
-            />
-            &nbsp;Request ({directivesRemaining}/{data.directives_per_day ?? 0}{' '}
-            left)
-          </label>
+            Request ({directivesRemaining}/{data.directives_per_day ?? 0} left)
+          </ChoiceButton>
         </div>
       </FormRow>
 
-      {pledgeShortfall > 0 && (
-        <FormRow label="Shortfall">
-          <label>
-            <input
-              type="checkbox"
-              checked={crownTopup}
-              onChange={(e) => setCrownTopup(e.target.checked)}
-            />
-            &nbsp;Cover the {coin(pledgeShortfall)} shortfall from the
-            Treasury ({coin(data.crown_purse_balance)})
-          </label>
-        </FormRow>
-      )}
+      <FormRow label="Shortfall">
+        <CheckLine
+          checked={topupActive}
+          disabled={pledgeShortfall <= 0}
+          onChange={setCrownTopup}
+        >
+          Cover the {pledgeShortfall > 0 ? `${coin(pledgeShortfall)} ` : ''}
+          shortfall from the Treasury ({coin(data.crown_purse_balance)})
+        </CheckLine>
+      </FormRow>
 
-      {funding === 'directive' && (
-        <div className="ContractLedger__InnkeeperFlavor">
-          A Request asks someone to do the work out of duty. No coin changes
-          hands. The scroll goes to your hand for you to give to whoever will take
-          it on.
+      <FormRow label="Bonus Pay">
+        <div style={buttonRowStyle}>
+          <ChoiceButton
+            active={effectiveLevel === 0}
+            disabled={!bonusPayEligible}
+            onClick={() => setBonusPayLevel(0)}
+          >
+            None x1.0
+          </ChoiceButton>
+          <ChoiceButton
+            active={effectiveLevel === 1}
+            disabled={!bonusPayEligible}
+            onClick={() => setBonusPayLevel(1)}
+          >
+            Light x{bonusLightMult}
+          </ChoiceButton>
+          <ChoiceButton
+            active={effectiveLevel === 2}
+            disabled={!bonusPayEligible}
+            onClick={() => setBonusPayLevel(2)}
+          >
+            Full x{bonusFullMult}
+          </ChoiceButton>
         </div>
-      )}
+      </FormRow>
 
-      {bonusPayEligible && (
-        <FormRow label="Bonus Pay">
-          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-            <BonusPayOption
-              active={bonusPayLevel === 0}
-              onClick={() => setBonusPayLevel(0)}
-              label="None"
-              sublabel="x1.0"
-            />
-            <BonusPayOption
-              active={bonusPayLevel === 1}
-              onClick={() => setBonusPayLevel(1)}
-              label="Light"
-              sublabel={`x${bonusLightMult}`}
-            />
-            <BonusPayOption
-              active={bonusPayLevel === 2}
-              onClick={() => setBonusPayLevel(2)}
-              label="Full"
-              sublabel={`x${bonusFullMult}`}
-            />
-          </div>
-        </FormRow>
-      )}
+      <FormRow label="Proclaim">
+        <CheckLine
+          checked={useProclaimed}
+          disabled={!canProclaim}
+          help={data.proclamation_help}
+          onChange={setProclaimed}
+        >
+          +{data.proclamation_threat_pct}% threat, up to +
+          {data.proclamation_pay_pct}% pay
+        </CheckLine>
+      </FormRow>
 
-      {canProclaim && (
-        <FormRow label="Proclaim">
-          <label>
-            <input
-              type="checkbox"
-              checked={proclaimed}
-              onChange={(e) => setProclaimed(e.target.checked)}
-            />
-            &nbsp;+{data.proclamation_threat_pct}% threat, up to +
-            {data.proclamation_pay_pct}% pay{' '}
-            <span
-              title={data.proclamation_help}
-              style={{ cursor: 'help', fontWeight: 'bold' }}
-            >
-              (?)
-            </span>
-          </label>
-        </FormRow>
-      )}
-
-      {typeof writBasePay === 'number' && funding !== 'directive' && (
-        <FormRow label="Reward">
-          <span>
+      <FormRow label="Reward">
+        {typeof writBasePay === 'number' && !isDirective ? (
+          <>
             {coin(writPay(useProclaimed))}
             {canProclaim && !useProclaimed
               ? ` (${coin(writPay(true))} if Proclaimed)`
               : ''}
-          </span>
-        </FormRow>
-      )}
+          </>
+        ) : (
+          <span style={softStyle}>-</span>
+        )}
+      </FormRow>
 
-      {!isWrit && funding !== 'directive' && (
-        <FormRow label="Deliver As">
-          <div className="ContractLedger__InnkeeperModeRow">
-            <ModeRadio
-              value="board"
-              selected={mode}
-              onChange={setMode}
-              label="Post on the Ledger"
-            />
-            <ModeRadio
-              value="hands"
-              selected={mode}
-              onChange={setMode}
-              label="Put in my hands"
-            />
-          </div>
-        </FormRow>
-      )}
+      <FormRow label="Deliver As">
+        <div style={buttonRowStyle}>
+          <ChoiceButton
+            active={!alwaysInHand && mode === 'board'}
+            disabled={alwaysInHand}
+            onClick={() => setMode('board')}
+          >
+            Post on the Ledger
+          </ChoiceButton>
+          <ChoiceButton
+            active={alwaysInHand || mode === 'hands'}
+            disabled={alwaysInHand}
+            onClick={() => setMode('hands')}
+          >
+            Put in my hands
+          </ChoiceButton>
+        </div>
+      </FormRow>
 
-      {funding !== 'directive' && (
-        <LevyStampRow
-          restrictedAs={restrictedAs}
-          levyExempt={levyExempt}
+      <FormRow label="Levy Stamp">
+        <CheckLine
+          checked={levyExempt && !isDirective}
+          disabled={!!restrictedAs || isDirective}
+          struck={!!restrictedAs}
+          title={
+            restrictedAs
+              ? `${restrictedAs}, you can't waive the levy.`
+              : undefined
+          }
           onChange={setLevyExempt}
-        />
+        >
+          Stamp as Levy Exempt (waive Crown&apos;s Contract Levy)
+        </CheckLine>
+      </FormRow>
+
+      <div style={{ display: 'flex', marginTop: '10px' }}>
+        <SealButton
+          disabled={!!disabledReason}
+          title={disabledReason}
+          onClick={dispatch}
+        >
+          {isDirective
+            ? 'Submit Request'
+            : isWrit
+              ? `Print Scroll (${costLabel})`
+              : `Commission (${costLabel})`}
+        </SealButton>
+      </div>
+
+      {isDirective && (
+        <div style={noteStyle}>
+          A Request asks someone to do the work out of duty. No coin changes
+          hands. The scroll goes to your hand for you to give to whoever will
+          take it on.
+        </div>
       )}
-      {isBlockade && funding !== 'directive' && (
-        <div className="ContractLedger__InnkeeperFlavor">
+      {isBlockade && !isDirective && (
+        <div style={noteStyle}>
           Blockade scrolls always go to your hand. Pin one to the Ledger and it
           needs a fellowship of {data.hoard_recovery_fellowship_min} to sign.
           You can also give it to a fellowship you trust.
         </div>
       )}
-      {isBlockade && (
-        <div className="ContractLedger__InnkeeperFlavor">
-          {data.blockade_triumph_note}
-        </div>
-      )}
-
-      {isHoardRecovery && funding !== 'directive' && (
-        <div className="ContractLedger__InnkeeperFlavor">
+      {isBlockade && <div style={noteStyle}>{data.blockade_triumph_note}</div>}
+      {isHoardRecovery && !isDirective && (
+        <div style={noteStyle}>
           Hoard recovery scrolls always go to your hand and work like blockade
           scrolls: pin one to the Ledger and it needs a fellowship of{' '}
           {data.hoard_recovery_fellowship_min} to sign. You can also give it to
           a fellowship you trust. On top of the usual blockade reward, the
-          fellowship splits the region&apos;s brigand hoard. The hoard is taxed as
-          Recovered Spoils. The scroll doesn&apos;t block any trade route.
+          fellowship splits the region&apos;s brigand hoard. The hoard is taxed
+          as Recovered Spoils. The scroll doesn&apos;t block any trade route.
         </div>
       )}
-
       {regionHasActiveWrit && (
-        <div className="ContractLedger__InnkeeperFlavor">
+        <div style={noteStyle}>
           A scroll is already in circulation for {region}. It can be withdrawn
           from Your Postings.
         </div>
       )}
-
-      <div className="ContractLedger__InnkeeperFormFooter">
-        <button
-          type="button"
-          className="ContractLedger__SignButton"
-          disabled={!!disabledReason}
-          title={disabledReason}
-          onClick={dispatch}
-        >
-          {funding === 'directive'
-            ? 'Submit Request'
-            : isWrit
-              ? `Print Scroll (${costLabel})`
-              : `Commission (${costLabel})`}
-        </button>
-      </div>
     </>
   );
 };
@@ -634,15 +524,27 @@ export const StewardDefensePanel = () => {
   const dailyRefill = baseDailyRefill + guildBonus;
 
   return (
-    <div className="ContractLedger__Innkeeper">
-      <div className="ContractLedger__InnkeeperHeader">
-        <div className="ContractLedger__InnkeeperTitle">
-          By the Pledge of the Burghers&hellip;
-        </div>
-        <div className="ContractLedger__InnkeeperBalance">
-          Burgher Pledge:&nbsp;<b>{coin(data.pledge_balance)}</b>
-          <span className="ContractLedger__InnkeeperBalanceFormula">
-            {' '}
+    <div
+      className="Parchment__Sheet Parchment__Card"
+      style={{ width: '720px', margin: '0 auto' }}
+    >
+      <div
+        className="Parchment__Header"
+        style={{ display: 'flex', justifyContent: 'space-between' }}
+      >
+        <span>By the Pledge of the Burghers&hellip;</span>
+        <span>Burgher Pledge: {coin(data.pledge_balance)}</span>
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '12px',
+          marginBottom: '8px',
+        }}
+      >
+        <div style={{ flex: 1 }}>
+          <div style={softStyle}>
             (+{coin(data.pledge_refill_base)} base, +
             {coin(data.pledge_refill_per_player)}/player &times;{' '}
             {data.pledge_active_players}
@@ -650,29 +552,25 @@ export const StewardDefensePanel = () => {
               ? `, +${coin(guildBonus)} Guild of Arms tribute`
               : ''}{' '}
             = {coin(dailyRefill)}/day, cap {coin(2 * dailyRefill)})
-          </span>
-        </div>
-        {!data.pledge_golden_active && (
-          <div
-            className="ContractLedger__InnkeeperBalanceFormula"
-            style={{ color: '#c84' }}
-          >
-            The Golden Bull is suspended. The Pledge won&apos;t refill.
           </div>
-        )}
+          {!data.pledge_golden_active && (
+            <div style={{ color: SEAL_AMBER }}>
+              The Golden Bull is suspended. The Pledge won&apos;t refill.
+            </div>
+          )}
+        </div>
+        <LedgerSubTabBar
+          tabs={[
+            { id: 'compose', label: 'Commission' },
+            {
+              id: 'history',
+              label: `History (${(data.defense_log || []).length})`,
+            },
+          ]}
+          active={subTab}
+          onSelect={setSubTab}
+        />
       </div>
-
-      <LedgerSubTabBar
-        tabs={[
-          { id: 'compose', label: 'Commission' },
-          {
-            id: 'history',
-            label: `History (${(data.defense_log || []).length})`,
-          },
-        ]}
-        active={subTab}
-        onSelect={setSubTab}
-      />
 
       {subTab === 'compose' && <ComposeView />}
       {subTab === 'history' && <HistoryView log={data.defense_log || []} />}

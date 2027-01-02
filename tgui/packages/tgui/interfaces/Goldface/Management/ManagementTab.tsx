@@ -2,9 +2,9 @@ import { type CSSProperties, useState } from 'react';
 
 import {
   cardStyle,
+  choiceButtonStyle,
   FONT_BODY,
   INK,
-  INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
   inkInputStyle,
@@ -14,7 +14,6 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
 } from '../../common/parchment';
 import type {
   ActFn,
@@ -52,12 +51,12 @@ const subLabelStyle = {
   marginBottom: '4px',
 };
 
-const gridCardStyle: CSSProperties = { ...cardStyle, marginBottom: 0 };
-
 const tileStyle = (active: boolean): CSSProperties => ({
   padding: '6px 10px',
-  border: `1px solid ${INK_FAINT}`,
-  background: active ? 'rgba(180,200,160,0.18)' : 'var(--p-card-bg)',
+  border: '1px solid var(--p-edge)',
+  background: active
+    ? `color-mix(in srgb, ${SEAL_GREEN} 14%, transparent)`
+    : 'var(--p-sheet-stripe)',
   borderRadius: '2px',
 });
 
@@ -100,13 +99,8 @@ const RateRow = (props: {
   };
   return (
     <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: '8px',
-        padding: '4px 0',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
-      }}
+      className="Parchment__Field"
+      style={{ alignItems: 'center', gap: '8px' }}
     >
       <span style={{ ...labelStyle, flex: 1 }}>{label}</span>
       <span
@@ -147,10 +141,11 @@ const RatesCard = (props: { harbor: HarborData; act: ActFn }) => {
   const { harbor, act } = props;
   const cap = harbor.merchant_levy_cap;
   return (
-    <div style={gridCardStyle}>
-      <div style={{ ...sectionHeaderStyle, marginTop: '4px' }}>
-        Merchant&apos;s Levy
-      </div>
+    <div
+      className="Parchment__Sheet Parchment__Card"
+      style={{ marginBottom: 0 }}
+    >
+      <div className="Parchment__Header">Merchant&apos;s Levy</div>
       <div style={{ ...noteStyle, marginBottom: '6px' }}>
         Your cut on every export sold through the public Navigator and the ship
         fulfillment crate. The Crown taxes your cut as income at the prevailing
@@ -170,9 +165,7 @@ const RatesCard = (props: { harbor: HarborData; act: ActFn }) => {
       />
       {!!harbor.favor.gnome_unlocked && (
         <>
-          <div style={{ ...sectionHeaderStyle, marginTop: '14px' }}>
-            Silverface Margin
-          </div>
+          <div className="Parchment__Header">Silverface Margin</div>
           <div style={{ ...noteStyle, marginBottom: '6px' }}>
             The Company Gnomes price every Silverface stall at base cost plus
             this margin. The margin flows to the Merchant Fund. Higher rates
@@ -247,7 +240,7 @@ const TriumphLever = (props: { favor: FavorData }) => {
               style={{
                 position: 'relative',
                 height: '12px',
-                background: 'var(--p-card-bg)',
+                background: 'var(--p-sheet)',
                 border: `1px solid ${earned ? SEAL_GREEN : PARCHMENT_SHADOW}`,
                 borderRadius: '2px',
                 overflow: 'hidden',
@@ -288,10 +281,26 @@ const TriumphLever = (props: { favor: FavorData }) => {
 const FavorSources = (props: { favor: FavorData }) => {
   const { favor } = props;
   const rows = [
-    { label: 'Ship send-offs', value: `+${favor.from_sendoffs}`, color: SEAL_GREEN },
-    { label: 'Navigator trade', value: `+${favor.from_navigator}`, color: SEAL_GREEN },
-    { label: 'Goldface imports', value: `+${favor.from_goldface}`, color: SEAL_GREEN },
-    { label: 'Silverface imports', value: `+${favor.from_silverface}`, color: SEAL_GREEN },
+    {
+      label: 'Ship send-offs',
+      value: `+${favor.from_sendoffs}`,
+      color: SEAL_GREEN,
+    },
+    {
+      label: 'Navigator trade',
+      value: `+${favor.from_navigator}`,
+      color: SEAL_GREEN,
+    },
+    {
+      label: 'Goldface imports',
+      value: `+${favor.from_goldface}`,
+      color: SEAL_GREEN,
+    },
+    {
+      label: 'Silverface imports',
+      value: `+${favor.from_silverface}`,
+      color: SEAL_GREEN,
+    },
   ];
   if (favor.penalties > 0) {
     rows.push({
@@ -332,11 +341,13 @@ const FavorSources = (props: { favor: FavorData }) => {
 const StandingCard = (props: { favor: FavorData }) => {
   const { favor } = props;
   return (
-    <div style={gridCardStyle}>
+    <div
+      className="Parchment__Sheet Parchment__Card"
+      style={{ marginBottom: 0 }}
+    >
       <div
+        className="Parchment__Header"
         style={{
-          ...sectionHeaderStyle,
-          marginTop: '4px',
           display: 'flex',
           alignItems: 'baseline',
           justifyContent: 'space-between',
@@ -373,12 +384,11 @@ const LedgerRow = (props: { entry: FavorLedgerEntry }) => {
     <div
       style={{
         display: 'grid',
-        gridTemplateColumns: '78px minmax(0, 1fr) 50px',
+        gridTemplateColumns: '92px minmax(0, 1fr) 50px',
         columnGap: '8px',
         alignItems: 'baseline',
-        padding: '2px 0',
+        padding: '4px 12px',
         fontSize: FONT_BODY,
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
       }}
     >
       <span style={{ color: style.color, fontWeight: 'bold' }}>
@@ -415,16 +425,21 @@ const LedgerRow = (props: { entry: FavorLedgerEntry }) => {
 const SendoffsCard = (props: { favor: FavorData }) => {
   const { favor } = props;
   return (
-    <div style={gridCardStyle}>
-      <div style={{ ...sectionHeaderStyle, marginTop: '4px' }}>
-        Recent sendoffs
-      </div>
+    <div
+      className="Parchment__Sheet Parchment__Card"
+      style={{ marginBottom: 0 }}
+    >
+      <div className="Parchment__Header">Recent sendoffs</div>
       {favor.ledger.length === 0 ? (
         <div style={{ ...noteStyle, padding: '2px 0' }}>
           No ships sent off yet this week.
         </div>
       ) : (
-        favor.ledger.map((entry, idx) => <LedgerRow key={idx} entry={entry} />)
+        <div className="Parchment__Rows" style={{ margin: '0 -12px' }}>
+          {favor.ledger.map((entry, idx) => (
+            <LedgerRow key={idx} entry={entry} />
+          ))}
+        </div>
       )}
     </div>
   );
@@ -521,10 +536,13 @@ const SendForShip = (props: { favor: FavorData; act: ActFn }) => {
               type="button"
               disabled={blocked}
               title={blocked ? 'A ship from here is already offshore.' : ''}
-              style={inkButtonStyle({
-                disabled: blocked,
-                color: selected ? SEAL_AMBER : undefined,
-              })}
+              style={{
+                ...(blocked
+                  ? inkButtonStyle({ disabled: true })
+                  : choiceButtonStyle(selected)),
+                fontWeight: 'normal',
+                marginRight: 0,
+              }}
               onClick={() => !blocked && setPicked(r.id)}
             >
               {r.name}
@@ -600,8 +618,11 @@ const SpendFavorCard = (props: {
 }) => {
   const { favor, catalogs, act } = props;
   return (
-    <div style={{ ...cardStyle, marginTop: '10px' }}>
-      <div style={{ ...sectionHeaderStyle, marginTop: '4px' }}>Spend favor</div>
+    <div
+      className="Parchment__Sheet Parchment__Card"
+      style={{ marginTop: '10px' }}
+    >
+      <div className="Parchment__Header">Spend favor</div>
       <SendForShip favor={favor} act={act} />
       <div
         style={{

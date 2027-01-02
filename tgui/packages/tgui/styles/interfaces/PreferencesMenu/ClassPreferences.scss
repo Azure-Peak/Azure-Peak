@@ -1,0 +1,90 @@
+@use './Mixins' as *;
+
+.PreferencesMenu {
+  &__ClassPreferences {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr);
+
+    &__List,
+    &__Form {
+      overflow: hidden auto;
+      min-height: 0;
+      padding: 8px 12px;
+    }
+
+    &__List {
+      @include sunken;
+      --pm-row-bleed: 12px;
+      background: var(--p-panel);
+
+      .PreferencesMenu__Nav {
+        display: flex;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: calc(100% + 2 * var(--pm-row-bleed));
+      }
+    }
+
+    &__Group {
+      margin: 6px 0 2px;
+      color: var(--color-label);
+      font-size: 12px;
+    }
+
+    &__Form {
+      --pm-row-label: 188px;
+
+      .PreferencesMenu__Row__Value .Button {
+        margin: 0;
+      }
+    }
+
+    &__Header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 18px;
+
+      .Button {
+        margin: 0;
+        font-size: 14px;
+      }
+    }
+
+    &__Note {
+      margin: 10px 0 4px;
+      color: var(--color-label);
+      font-style: italic;
+      line-height: 1.4;
+      white-space: pre-line;
+    }
+
+    &__Text {
+      margin: 6px 0;
+
+      .TextArea {
+        box-sizing: border-box;
+        height: 110px;
+        margin-top: 4px;
+      }
+
+      &__Label {
+        display: flex;
+        justify-content: space-between;
+        color: var(--color-label);
+      }
+    }
+
+    &__Preview {
+      margin-top: 6px;
+      @include sunken;
+      padding: 6px;
+      border-radius: 2px;
+      background: var(--p-panel);
+    }
+  }
+}

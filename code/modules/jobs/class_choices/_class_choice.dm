@@ -145,10 +145,3 @@
 		"desc" = desc,
 		"options" = option_data,
 	)
-
-/datum/class_choice/proc/get_preview_string()
-	var/list/parts = list()
-	for(var/option in options)
-		var/summary = get_option_summary(option)
-		parts += summary ? "[option] ([summary])" : option
-	return "<font color ='#7a4d0a'>[name]:</font> [desc ? "<i>[desc]</i> " : ""]<font color ='#d4b164'>[parts.Join(", ")]</font><br>"

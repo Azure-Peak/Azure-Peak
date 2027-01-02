@@ -5,20 +5,9 @@ import { Window } from '../layouts';
 import { DayDetail } from './Calendar/DayDetail';
 import { MonthGrid } from './Calendar/MonthGrid';
 import { Nav } from './Calendar/Nav';
-import {
-  type CalendarData,
-  eventsForDay,
-  IRL_MONTHS,
-} from './Calendar/shared';
+import { type CalendarData, eventsForDay, IRL_MONTHS } from './Calendar/shared';
 import { WeekdayHeader } from './Calendar/WeekdayHeader';
-import {
-  FONT_BODY,
-  INK_FAINT,
-  pageStyle,
-  rulerStyle,
-  subtitleStyle,
-  titleStyle,
-} from './common/parchment';
+import { FONT_BODY, INK_SOFT, pageStyle } from './common/parchment';
 
 const WRAP_NOTES = [
   'Huh. Could have sworn this was the same yil.',
@@ -35,10 +24,8 @@ const WRAP_NOTES = [
 const wrapNoteStyle = {
   textAlign: 'center' as const,
   fontStyle: 'italic' as const,
-  color: INK_FAINT,
+  color: INK_SOFT,
   fontSize: FONT_BODY,
-  marginTop: '-4px',
-  marginBottom: '8px',
 };
 
 export const Calendar = () => {
@@ -86,40 +73,42 @@ export const Calendar = () => {
   };
 
   return (
-    <Window width={620} height={680} title="Calendar" theme="parchment">
-      <Window.Content scrollable>
-        <div style={pageStyle}>
-          <div style={titleStyle}>The Azurian Calendar</div>
-          <div style={subtitleStyle}>Year {view_year} AP</div>
-          <hr style={rulerStyle} />
+    <Window width={640} height={720} title="The Azurian Calendar">
+      <Window.Content>
+        <div
+          style={{
+            ...pageStyle,
+            height: '100%',
+            padding: '8px 12px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+          }}
+        >
+          <div className="Parchment__Sheet" style={{ flexShrink: 0 }}>
+            <Nav
+              monthName={monthName}
+              year={view_year}
+              seasonLine={seasonLine}
+              showReturn={!viewingToday}
+              onPrev={goPrev}
+              onNext={goNext}
+              onReturn={goToday}
+            />
 
-          <Nav
-            monthName={monthName}
-            seasonLine={seasonLine}
-            showReturn={!viewingToday}
-            onPrev={goPrev}
-            onNext={goNext}
-            onReturn={goToday}
-          />
+            <WeekdayHeader names={weekday_names} />
 
-          {wrap_count > 0 && (
-            <div style={wrapNoteStyle}>
-              {WRAP_NOTES[Math.min(wrap_count - 1, WRAP_NOTES.length - 1)]}
-            </div>
-          )}
-
-          <WeekdayHeader names={weekday_names} />
-
-          <MonthGrid
-            events={events}
-            daysInMonth={days_in_month}
-            daysInWeek={days_in_week}
-            selectedDay={selectedDay}
-            todayDay={today_day}
-            todayWeek={today_week}
-            viewingToday={viewingToday}
-            onSelectDay={setSelectedDay}
-          />
+            <MonthGrid
+              events={events}
+              daysInMonth={days_in_month}
+              daysInWeek={days_in_week}
+              selectedDay={selectedDay}
+              todayDay={today_day}
+              todayWeek={today_week}
+              viewingToday={viewingToday}
+              onSelectDay={setSelectedDay}
+            />
+          </div>
 
           <DayDetail
             monthName={monthName}
@@ -127,6 +116,12 @@ export const Calendar = () => {
             selectedDay={detailDay}
             events={detailEvents}
           />
+
+          {wrap_count > 0 && (
+            <div className="Parchment__Note" style={wrapNoteStyle}>
+              {WRAP_NOTES[Math.min(wrap_count - 1, WRAP_NOTES.length - 1)]}
+            </div>
+          )}
         </div>
       </Window.Content>
     </Window>

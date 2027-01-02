@@ -1,0 +1,104 @@
+@use 'sass:list';
+
+$sprites: (
+  'dice': (
+    'die',
+    13px,
+    14px,
+  ),
+  'dice-d20': (
+    'die_d20',
+    15px,
+    17px,
+  ),
+  'gear': (
+    'gear',
+    14px,
+    14px,
+  ),
+  'floppy-disk': (
+    'quill',
+    24px,
+    22px,
+  ),
+  'volume-up': (
+    'horn',
+    19px,
+    13px,
+  ),
+  'volume-down': (
+    'horn',
+    19px,
+    13px,
+  ),
+  'book': (
+    'book',
+    13px,
+    16px,
+  ),
+  'print': (
+    'page',
+    22px,
+    20px,
+  ),
+);
+
+.PreferencesMenu {
+  .Icon {
+    text-shadow: none;
+  }
+
+  .Icon:not([style*='background-color'] *)::before {
+    background:
+      var(--p-grain),
+      linear-gradient(
+        color-mix(in srgb, currentColor 70%, white),
+        currentColor 55%,
+        color-mix(in srgb, currentColor 80%, black)
+      );
+    background-clip: text;
+    filter: drop-shadow(0 1px 0 var(--p-groove-dark));
+    -webkit-text-fill-color: transparent;
+  }
+
+  .Button:not(
+      .PreferencesMenu__LinkButton,
+      .PreferencesMenu__Row__Extra *,
+      [style*='background-color']
+    )
+    .Icon::before {
+    background:
+      var(--p-grain),
+      linear-gradient(
+        135deg,
+        var(--p-gilt-light),
+        var(--p-gilt) 40%,
+        var(--p-gilt-dark) 85%
+      );
+    background-clip: text;
+  }
+
+  @each $icon, $sprite in $sprites {
+    $file: list.nth($sprite, 1);
+    $height: list.nth($sprite, 3);
+
+    .Icon.fa-#{$icon}.fa-#{$icon}.fa-#{$icon}:not(
+        [style*='font-size'],
+        .ImageButton *
+      )::before {
+      content: '';
+      display: inline-block;
+      width: list.nth($sprite, 2);
+      height: $height;
+      margin: calc((14px - $height) / 2) 0;
+      background: url('~tgui/assets/character_setup/#{$file}.png') no-repeat;
+      background-clip: border-box;
+      image-rendering: pixelated;
+      vertical-align: middle;
+    }
+  }
+
+  .Icon.fa-gear {
+    filter: brightness(var(--p-sprite-light));
+  }
+}

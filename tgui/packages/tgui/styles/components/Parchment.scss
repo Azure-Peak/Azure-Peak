@@ -1,0 +1,586 @@
+@use '../themes/parchment_base' as *;
+@use '../themes/parchment_mixins' as *;
+
+.Parchment {
+  &__Page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__Card {
+    margin-bottom: 10px;
+    padding: 0 12px 10px;
+
+    &:not(:has(> .Parchment__Header:first-child)) {
+      padding-top: 10px;
+    }
+
+    .Parchment__Header {
+      margin: 10px -12px 6px;
+    }
+
+    > .Parchment__Header:first-child {
+      margin-top: 0;
+    }
+
+    &--writ {
+      padding: 0 18px 14px;
+
+      > .Parchment__Header:first-child {
+        margin: 0 -18px 14px;
+      }
+
+      > .Parchment__Strip {
+        margin: 0 -18px 14px;
+        padding: 6px 18px;
+        border-bottom: 1px solid var(--p-edge);
+        background: var(--p-sheet-stripe);
+      }
+
+      > .Parchment__Header + .Parchment__Strip {
+        margin-top: -14px;
+      }
+    }
+  }
+
+  &__Field {
+    display: flex;
+    align-items: baseline;
+    margin: 0 -12px;
+    padding: 5px 12px;
+    font-size: var(--p-font-body);
+
+    &:nth-child(odd of .Parchment__Field) {
+      background: var(--p-sheet-stripe);
+    }
+  }
+
+  &__Rows > :nth-child(odd) {
+    background: var(--p-sheet-stripe);
+  }
+
+  &__Columns {
+    column-gap: 0;
+    column-rule: 1px solid var(--p-edge);
+
+    > * {
+      break-inside: avoid;
+    }
+  }
+
+  &__Books {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__Sheet {
+    @include sunken;
+    box-sizing: border-box;
+    border: 1px solid var(--p-edge);
+    border-radius: 3px;
+    background: var(--p-sheet);
+
+    &--list {
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+      overflow: hidden;
+    }
+
+    &--fill {
+      height: 100%;
+    }
+  }
+
+  &__Scroll {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  &__Header {
+    @include face;
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border: solid var(--p-edge);
+    border-width: 1px 0;
+    box-shadow:
+      inset 0 1px 0 var(--p-groove-light),
+      inset 0 -1px 0 var(--p-groove-dark);
+    color: var(--p-title);
+    font-size: var(--p-font-title);
+    font-weight: bold;
+    line-height: 20px;
+
+    &:first-child {
+      border-top-width: 0;
+    }
+
+    &:only-child {
+      border-bottom-width: 0;
+    }
+
+    &--bar,
+    &--bar:first-child {
+      margin: 14px 0 10px;
+      border-width: 1px;
+      border-radius: 3px;
+    }
+  }
+
+  &__Table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead tr {
+      @include face;
+      border-bottom: 1px solid var(--p-edge);
+    }
+
+    th {
+      padding: 5px 12px;
+      color: var(--p-title);
+      line-height: 20px;
+      text-align: left;
+    }
+
+    td {
+      padding: 6px 12px;
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(odd) {
+      background: var(--p-sheet-stripe);
+    }
+
+    &--tight td {
+      padding: 4px 6px;
+    }
+  }
+
+  .Window__content &__Pick {
+    > :nth-child(odd) {
+      background: var(--p-sheet-stripe);
+    }
+
+    .Button:not(.Button--color--transparent) {
+      margin: 0;
+      border-color: transparent !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      text-shadow: inherit;
+    }
+
+    > .Button {
+      padding-left: 10px;
+    }
+
+    > .Button:nth-child(odd):not(
+        .Button--color--transparent,
+        .Button--selected
+      ) {
+      background: var(--p-sheet-stripe) !important;
+    }
+
+    > .Button--selected:not(.Button--color--transparent),
+    > :has(.Button--selected) {
+      @include pressed;
+      box-shadow: var(--p-toc-pressed-shadow) !important;
+    }
+
+    .Button--selected:not(.Button--color--transparent) {
+      color: var(--p-link-hover) !important;
+    }
+  }
+
+  &__Link:not([aria-disabled='true']) {
+    color: var(--p-link) !important;
+
+    &:hover {
+      color: var(--p-link-hover) !important;
+    }
+  }
+
+  &__Choice {
+    padding: 6px 12px;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--p-link-hover);
+    }
+
+    &--selected {
+      @include pressed;
+      box-shadow: var(--p-toc-pressed-shadow);
+    }
+  }
+
+  &__Row--odd {
+    --p-toc-face: var(--p-sheet-stripe);
+    background: var(--p-sheet-stripe);
+  }
+
+  &__Rail {
+    display: flex;
+    flex: 0 0 180px;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  &__Figure {
+    flex: 0 1000 170px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-top: auto;
+    container-type: size;
+    pointer-events: none;
+
+    &::before {
+      content: '';
+      flex: none;
+      height: 130px;
+      background: var(--p-loose-ink, var(--p-figure));
+      -webkit-mask: var(--figure) center bottom / contain no-repeat;
+      mask: var(--figure) center bottom / contain no-repeat;
+      opacity: 0.75;
+    }
+
+    &--carpenter {
+      --figure: url('~tgui/assets/parchment/art_carpenter.png');
+    }
+
+    &--griffin {
+      --figure: url('~tgui/assets/parchment/art_griffin.png');
+      flex: 0 1 330px;
+      margin-top: 90px;
+    }
+
+    &--phoenix {
+      --figure: url('~tgui/assets/parchment/art_phoenix.png');
+    }
+
+    &--dragons {
+      --figure: var(--p-art-dragons);
+    }
+
+    &--archer {
+      --figure: var(--p-art-archer);
+    }
+
+    &--cockatrice {
+      --figure: var(--p-art-cockatrice);
+    }
+
+    &--unicorn {
+      --figure: var(--p-art-unicorn);
+    }
+
+    &--ship {
+      --figure: url('~tgui/assets/parchment/art_ship.png');
+    }
+
+    &--merchants {
+      --figure: url('~tgui/assets/parchment/art_merchants.png');
+    }
+
+    &--kraken {
+      --figure: url('~tgui/assets/parchment/art_kraken.png');
+    }
+
+    &--sea-monster {
+      --figure: url('~tgui/assets/parchment/art_physeter.png');
+    }
+
+    &--serpent {
+      --figure: url('~tgui/assets/parchment/art_serpent.png');
+    }
+
+    &--octopus {
+      --figure: url('~tgui/assets/parchment/art_octopus.png');
+    }
+
+    &--caravan {
+      --figure: url('~tgui/assets/parchment/art_caravan.png');
+    }
+
+    &--rider {
+      --figure: url('~tgui/assets/parchment/art_rider.png');
+    }
+
+    &--fox {
+      --figure: url('~tgui/assets/parchment/art_fox_pulpit.png');
+    }
+
+    &--spearman {
+      --figure: url('~tgui/assets/parchment/art_spearman.png');
+    }
+
+    &--tigre {
+      --figure: url('~tgui/assets/parchment/art_tigre.png');
+    }
+
+    &--ale-drawer {
+      --figure: url('~tgui/assets/parchment/art_ale_drawer.png');
+    }
+
+    &--mint {
+      --figure: url('~tgui/assets/parchment/art_mint.png');
+    }
+
+    &--seal {
+      --figure: url('~tgui/assets/parchment/art_seal.png');
+    }
+
+    &--smith {
+      --figure: url('~tgui/assets/parchment/art_smith.png');
+    }
+
+    &--tailor {
+      --figure: url('~tgui/assets/parchment/art_tailor.png');
+    }
+
+    &--druggist {
+      --figure: url('~tgui/assets/parchment/art_druggist.png');
+    }
+
+    &--dice-maker {
+      --figure: url('~tgui/assets/parchment/art_dice_maker.png');
+    }
+
+    &--ploughmen {
+      --figure: url('~tgui/assets/parchment/art_ploughmen.png');
+    }
+
+    &--snail-hunt {
+      --figure: url('~tgui/assets/parchment/art_snail_hunt.png');
+    }
+
+    &--hare-hunter {
+      --figure: url('~tgui/assets/parchment/art_hare_hunter.png');
+    }
+
+    &--hare-tabor {
+      --figure: url('~tgui/assets/parchment/art_hare_tabor.png');
+    }
+
+    &--hare-messenger {
+      --figure: url('~tgui/assets/parchment/art_hare_messenger.png');
+    }
+
+    &--hare-joust {
+      --figure: url('~tgui/assets/parchment/art_hare_joust.png');
+    }
+
+    &--foot {
+      flex: 1 1 0;
+      margin-top: auto;
+      max-height: 230px;
+      padding-top: 14px;
+    }
+
+    &--side {
+      height: 110px;
+      margin: 0;
+
+      &::before {
+        height: 100%;
+      }
+    }
+  }
+
+  &__Flanked {
+    display: grid;
+    grid-template-columns: 120px 1fr 120px;
+    align-items: center;
+  }
+
+  &__Note {
+    @include sunken;
+    padding: 4px 14px;
+    border: 1px solid var(--p-edge);
+    border-radius: 3px;
+    background: var(--p-sheet);
+  }
+
+  &__Library {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 18px 28px 12px;
+    overflow-y: auto;
+
+    > :not(.Parchment__Figure) {
+      flex-shrink: 0;
+    }
+  }
+
+  &__Empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    height: 100%;
+    padding-top: 36px;
+
+    .Parchment__Figure {
+      width: 330px;
+    }
+  }
+}
+
+@container (max-height: 129.9px) {
+  .Parchment__Figure:not(.Parchment__Figure--side)::before {
+    display: none;
+  }
+}
+
+.drawings-off .Parchment__Figure::before {
+  display: none;
+}
+
+[class*='theme-parchment']
+  .Parchment__Inert
+  .Button.Button--selected.Button--disabled {
+  border-color: var(--p-edge);
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.6;
+  color: var(--p-ink-faint) !important;
+}
+
+.Parchment__Paper {
+  --p-tint-min: 0.4;
+  --p-tint-max: 0.4;
+  --p-ink: #2e1c0c;
+  --p-ink-soft: #53391c;
+  --p-ink-faint: #6d5430;
+  --p-row-text: #2e1c0c;
+  --p-loose-ink: #53391c;
+  --p-loose-title: #4a2410;
+  --p-title: #4a2410;
+  --p-link: #8f1c17;
+  --p-warning: #654200;
+  --p-figure: #53391c;
+  --p-seal-red: #8b2020;
+  --p-seal-red-soft: #802e27;
+  --p-seal-green: #2d5229;
+  --p-seal-blue: #2e4977;
+  --p-seal-amber: #604411;
+  --p-badge-text: #f7eccb;
+  --p-bg: #f0e8d0;
+  --p-bg-deep: #e2d4b0;
+  --p-bg-shadow: #a88a50;
+  --p-button-bg: rgba(255, 250, 232, 0.6);
+  --p-tab-active-bg: rgba(200, 170, 100, 0.25);
+  --p-card-bg: rgba(255, 250, 232, 0.45);
+  --p-face-top: #efe4c8;
+  --p-face-bottom: #dccba2;
+  --p-pressed: #ccb683;
+  --p-edge: #a08555;
+  --p-groove-dark: rgba(120, 85, 30, 0.38);
+  --p-groove-light: rgba(255, 250, 232, 0.65);
+  --p-sheet: rgba(255, 250, 232, 0.35);
+  --p-sheet-stripe: rgba(110, 70, 20, 0.1);
+  --color-text: #2e1c0c;
+  @include paper-materials;
+  --p-button-face:
+    var(--p-grain), linear-gradient(var(--p-face-top), var(--p-face-bottom));
+  --p-button-edge: var(--p-edge);
+  --p-button-raised: var(--p-raised);
+  --p-tab-ink: var(--p-ink);
+  --p-tab-pressed: var(--p-grain) var(--p-pressed);
+  --p-tab-pressed-shadow:
+    inset 0 -2px 0 var(--p-link), inset 1px 1px 3px var(--p-groove-dark);
+  --p-toc-pressed-shadow: inset 3px 0 0 var(--p-link);
+  --p-card-face: var(--p-sheet);
+  --p-row-stripe: var(--p-sheet-stripe);
+  --p-field-sunken:
+    inset 1px 1px 3px var(--p-groove-dark), 1px 1px 0 var(--p-groove-light);
+
+  box-sizing: border-box;
+  padding: var(--paper-padding, 16px 18px);
+  border: 1px solid #94784a;
+  background:
+    var(--p-grain),
+    radial-gradient(ellipse at 50% 0%, #f8f1dc 0%, #f0e8d0 40%, #ddcfac 100%);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.5),
+    inset 0 0 18px rgba(172, 121, 57, 0.18);
+  color: var(--p-ink);
+  text-shadow: none;
+
+  .textures-off & {
+    --p-grain: linear-gradient(transparent, transparent);
+  }
+
+  .Button.Button--color--transparent {
+    border-color: var(--p-edge) !important;
+    background: rgba(255, 250, 232, 0.6) !important;
+  }
+
+  .Button .Icon {
+    color: var(--p-ink);
+  }
+}
+
+.Parchment__Paper--pinned {
+  position: relative;
+  width: 86%;
+  margin: 20px auto 24px;
+  padding: 20px 26px;
+  transform: rotate(-0.25deg);
+}
+
+.Parchment__Pinned {
+  position: relative;
+  transition: transform 0.25s ease;
+
+  &:nth-child(3n + 1) {
+    transform: rotate(calc(var(--tilt, 1) * -1deg));
+  }
+
+  &:nth-child(3n + 2) {
+    transform: rotate(calc(var(--tilt, 1) * 0.7deg));
+  }
+
+  &:nth-child(3n) {
+    transform: rotate(calc(var(--tilt, 1) * -0.4deg));
+  }
+
+  &:hover {
+    transform: none;
+    z-index: 5;
+  }
+}
+
+.Parchment__Pin {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  background-color: var(--pin, #b92727);
+  background-image: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+
+  &--gold {
+    --pin: #e7af22;
+  }
+
+  &--left {
+    left: 22px;
+  }
+
+  &--right {
+    left: calc(100% - 22px);
+  }
+}

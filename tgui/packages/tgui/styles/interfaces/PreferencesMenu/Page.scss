@@ -1,0 +1,104 @@
+@use './Mixins' as *;
+
+.PreferencesMenu {
+  &__Page {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+
+    .Button--fluid {
+      overflow: hidden;
+    }
+
+    .Section {
+      border: 0 !important;
+      background: none !important;
+      box-shadow: none !important;
+    }
+
+    .Section__title {
+      display: flex;
+      align-items: flex-end;
+      box-sizing: border-box;
+      min-height: 26px;
+      padding: 0 0 3px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .Section__buttons {
+      right: 0;
+      bottom: 3px;
+      margin: 0;
+    }
+
+    .Section__content {
+      padding: 5px 0 8px;
+    }
+
+    > .Section > .Section__rest > .Section__content {
+      padding: 0;
+    }
+
+    .Section .Section,
+    .PreferencesMenu__Politics > .Section,
+    .PreferencesMenu__Panel {
+      @include sunken;
+      margin-right: 0;
+      margin-left: 0;
+      padding: 1px 1px 3px;
+      border-radius: 3px;
+      background: var(--p-panel) !important;
+
+      .Section__title {
+        @include plate;
+        align-items: center;
+        padding: 2px 7px;
+        border-bottom: 0;
+        border-radius: 2px 2px 0 0;
+      }
+
+      .Section__buttons {
+        right: 4px;
+        bottom: 2px;
+      }
+
+      .Section__titleText {
+        text-shadow: var(--p-engraved);
+      }
+
+      .Section__content {
+        padding: 4px 7px 0;
+      }
+
+      .PreferencesMenu__Row,
+      .PreferencesMenu__Class__Entry,
+      .PreferencesMenu__Markings__Item {
+        margin: 0 -7px;
+        padding: 0 7px;
+      }
+
+      .PreferencesMenu__Row--indented {
+        padding-left: 23px;
+      }
+
+      .PreferencesMenu__Markings__Item .PreferencesMenu__Row {
+        margin: 0;
+        padding: 0;
+      }
+
+      .PreferencesMenu__Row:nth-child(even of .PreferencesMenu__Row),
+      .PreferencesMenu__Class__Entry:nth-child(even),
+      .PreferencesMenu__Markings__Item:nth-child(even) {
+        background: var(--p-stripe);
+      }
+    }
+  }
+
+  .Section__titleText {
+    line-height: 1.25;
+  }
+
+  &__Page b {
+    font-synthesis: weight;
+  }
+}

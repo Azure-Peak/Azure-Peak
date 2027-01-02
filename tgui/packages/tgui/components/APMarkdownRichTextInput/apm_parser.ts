@@ -95,6 +95,8 @@ const apmbig: TokenizerAndRendererExtension = {
   },
 };
 
+const TEXT_START = 1;
+
 export const parseDecorations = (s: string): Decoration[] => {
   const marked = new Marked();
   marked.use({ extensions: [apmcolor, apmsmall, apmbig] });
@@ -119,40 +121,40 @@ export const parseDecorations = (s: string): Decoration[] => {
       const apmcolor = token as APMColorToken;
       decorations.push(
         Decoration.inline(
-          apmcolor.position.start.offset,
-          apmcolor.position.end.offset,
+          TEXT_START + apmcolor.position.start.offset,
+          TEXT_START + apmcolor.position.end.offset,
           { nodeName: 'span', style: `color: ${apmcolor.color};` },
         ),
       );
     } else if (token.type === 'apmsmall') {
       decorations.push(
         Decoration.inline(
-          token.position.start.offset,
-          token.position.end.offset,
+          TEXT_START + token.position.start.offset,
+          TEXT_START + token.position.end.offset,
           { nodeName: 'span', style: `font-size: 0.8rem;` },
         ),
       );
     } else if (token.type === 'apmbig') {
       decorations.push(
         Decoration.inline(
-          token.position.start.offset,
-          token.position.end.offset,
+          TEXT_START + token.position.start.offset,
+          TEXT_START + token.position.end.offset,
           { nodeName: 'span', style: `font-size: 1.2rem;` },
         ),
       );
     } else if (token.type === 'em') {
       decorations.push(
         Decoration.inline(
-          token.position.start.offset,
-          token.position.end.offset,
+          TEXT_START + token.position.start.offset,
+          TEXT_START + token.position.end.offset,
           { nodeName: 'i' },
         ),
       );
     } else if (token.type === 'strong') {
       decorations.push(
         Decoration.inline(
-          token.position.start.offset,
-          token.position.end.offset,
+          TEXT_START + token.position.start.offset,
+          TEXT_START + token.position.end.offset,
           { nodeName: 'b' },
         ),
       );

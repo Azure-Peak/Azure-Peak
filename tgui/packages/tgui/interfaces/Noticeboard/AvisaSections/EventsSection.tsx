@@ -22,9 +22,7 @@ const eventGridStyle: React.CSSProperties = {
 export const EventsSection = ({ data }: { data: NoticeboardData }) => {
   const events = data.economic_events ?? [];
   if (events.length === 0) {
-    return (
-      <EmptyMessage text="No events are affecting the markets." />
-    );
+    return <EmptyMessage text="No events are affecting the markets." />;
   }
   return (
     <div style={eventGridStyle}>
@@ -54,14 +52,13 @@ const EventCard = ({ event }: { event: EconomicEvent }) => {
           alignItems: 'center',
           flexWrap: 'wrap',
           gap: 8,
+          marginLeft: scarce.length > 0 || cheap.length > 0 ? -6 : 0,
         }}
       >
         {scarce.length > 0 && (
           <span style={badgeStyle(SEAL_RED)}>SHORTAGE</span>
         )}
-        {cheap.length > 0 && (
-          <span style={badgeStyle(SEAL_GREEN)}>GLUT</span>
-        )}
+        {cheap.length > 0 && <span style={badgeStyle(SEAL_GREEN)}>GLUT</span>}
         <span
           style={{
             fontSize: FONT_TITLE,
@@ -102,6 +99,7 @@ const EventCard = ({ event }: { event: EconomicEvent }) => {
 
 const EmptyMessage = ({ text }: { text: string }) => (
   <div
+    className="Parchment__Sheet"
     style={{
       color: INK_FAINT,
       textAlign: 'center',

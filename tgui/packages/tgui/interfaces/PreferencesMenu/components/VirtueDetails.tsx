@@ -89,7 +89,11 @@ export const VirtueDetails = (props: VirtueDetailsProps) => {
           <Box bold style={{ textDecoration: 'underline' }}>
             This {virtueTitle(virtue.is_origin)} has this special behaviour
           </Box>
-          {virtue.custom_text}
+          <Box
+            preserveWhitespace
+            // biome-ignore lint/security/noDangerouslySetInnerHtml: text from code
+            dangerouslySetInnerHTML={{ __html: virtue.custom_text }}
+          />
         </Stack.Item>
       ) : null}
       {virtue.stackable ? (

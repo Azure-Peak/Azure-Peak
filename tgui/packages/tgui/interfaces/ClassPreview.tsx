@@ -1,24 +1,19 @@
 import { type CSSProperties, type ReactNode, useState } from 'react';
+import { classes as classNames } from 'tgui-core/react';
 import { decodeHtmlEntities } from 'tgui-core/string';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { sanitizeText } from '../sanitize';
 import {
-  FONT_BODY,
   FONT_SMALL,
   INK_FAINT,
   INK_SOFT,
-  PARCHMENT_SHADOW,
   pageStyle,
-  rulerStyle,
   SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
   SEAL_RED,
-  TITLE,
-  TITLE_FONT,
-  titleStyle,
   tocLinkStyle,
 } from './common/parchment';
 
@@ -47,7 +42,7 @@ type AgeMod = {
   utilities: number;
 };
 
-type ClassEntry = {
+export type ClassEntry = {
   name: string;
   category: string | null;
   tutorial: string | null;
@@ -67,7 +62,7 @@ type ClassEntry = {
   extra_context: string | null;
 };
 
-type JobEntry = {
+export type JobEntry = {
   title: string;
   tutorial: string | null;
   stats: Stat[];
@@ -101,41 +96,29 @@ const noteStyle: CSSProperties = {
   fontStyle: 'italic',
 };
 
-const labelStyle: CSSProperties = {
-  color: SEAL_AMBER,
-  fontSize: FONT_SMALL,
-  fontWeight: 'bold',
-  textTransform: 'uppercase',
-  letterSpacing: '0.05em',
-  borderBottom: `1px solid ${PARCHMENT_SHADOW}`,
-  margin: '6px 0 2px 0',
-};
-
-const navHeaderStyle: CSSProperties = {
-  ...labelStyle,
-  borderBottom: 'none',
-  margin: 0,
-  padding: '6px 8px 0 8px',
-};
-
 const navLinkStyle = (active: boolean): CSSProperties => ({
   ...tocLinkStyle(active),
-  fontSize: FONT_BODY,
-  padding: '2px 8px',
+  padding: '3px 12px',
 });
-
-const nameStyle: CSSProperties = {
-  fontFamily: TITLE_FONT,
-  color: TITLE,
-  fontSize: '20px',
-  fontWeight: 'bold',
-};
 
 const rowStyle: CSSProperties = {
   display: 'flex',
   justifyContent: 'space-between',
   gap: '8px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  margin: '0 -12px',
+  padding: '2px 12px',
+};
+
+const expandStyle: CSSProperties = {
+  display: 'block',
+  width: '100%',
+  padding: 0,
+  border: 'none',
+  background: 'none',
+  color: 'inherit',
+  font: 'inherit',
+  textAlign: 'left',
+  cursor: 'pointer',
 };
 
 const LEVEL_STYLES: CSSProperties[] = [
@@ -165,17 +148,16 @@ const sortSkills = (skills: Skill[]) =>
 
 const Block = (props: { label: string; children: ReactNode }) => (
   <>
-    <div style={labelStyle}>{props.label}</div>
+    <div className="Parchment__Header">{props.label}</div>
     {props.children}
   </>
 );
 
-const StatLine = (props: { stats: Stat[]; limits?: boolean; end?: boolean }) => (
+const StatLine = (props: { stats: Stat[]; limits?: boolean }) => (
   <div
     style={{
       display: 'flex',
       flexWrap: 'wrap',
-      justifyContent: props.end ? 'flex-end' : 'flex-start',
       gap: '0 10px',
       ...(props.limits ? { color: INK_SOFT, fontSize: FONT_SMALL } : {}),
     }}
@@ -201,49 +183,38 @@ const StatLine = (props: { stats: Stat[]; limits?: boolean; end?: boolean }) => 
 );
 
 const Header = (props: {
-  name: string;
+  name?: string;
   meta?: string;
   stats: Stat[];
   limits: Stat[];
   tutorial: string | null;
 }) => (
-  <>
-    <div
-      style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'flex-start',
-        columnGap: '12px',
-      }}
-    >
-      <div>
-        <span style={nameStyle}>{props.name}</span>
+  <div className="Parchment__Sheet Parchment__Card">
+    {!!props.name && (
+      <div
+        className="Parchment__Header"
+        style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}
+      >
+        <span style={{ flex: 1 }}>{props.name}</span>
         {!!props.meta && (
-          <span style={{ ...noteStyle, marginLeft: '8px' }}>{props.meta}</span>
+          <span style={{ ...noteStyle, fontWeight: 'normal' }}>
+            {props.meta}
+          </span>
         )}
       </div>
-      <div style={{ marginLeft: 'auto', paddingTop: '4px' }}>
-        {props.stats.length > 0 && <StatLine stats={props.stats} end />}
-        {props.limits.length > 0 && <StatLine stats={props.limits} limits end />}
-      </div>
-    </div>
+    )}
+    {props.stats.length > 0 && <StatLine stats={props.stats} />}
+    {props.limits.length > 0 && <StatLine stats={props.limits} limits />}
     {!!props.tutorial && (
-      <div style={{ fontStyle: 'italic', marginTop: '2px' }}>
+      <div style={{ fontStyle: 'italic', marginTop: '4px' }}>
         {decodeHtmlEntities(props.tutorial)}
       </div>
     )}
-    <hr style={{ ...rulerStyle, margin: '6px 0 2px 0' }} />
-  </>
+  </div>
 );
 
-const SkillTable = (props: { skills: Skill[]; wide?: boolean }) => (
-  <div
-    style={{
-      display: 'grid',
-      gridTemplateColumns: props.wide ? '1fr 1fr' : '1fr',
-      columnGap: '16px',
-    }}
-  >
+const SkillTable = (props: { skills: Skill[] }) => (
+  <div className="Parchment__Rows">
     {sortSkills(props.skills).map((skill) => (
       <div key={skill.name} style={rowStyle}>
         <span>{skill.name}</span>
@@ -253,21 +224,18 @@ const SkillTable = (props: { skills: Skill[]; wide?: boolean }) => (
   </div>
 );
 
-const TraitRow = (props: { trait: Trait }) => {
-  const { trait } = props;
+const Expandable = (props: { name: string; children: ReactNode }) => {
   const [open, setOpen] = useState(false);
-  if (!trait.desc) {
-    return <div>{trait.name}</div>;
-  }
+
   return (
     <div>
-      <div style={{ cursor: 'pointer' }} onClick={() => setOpen(!open)}>
-        {trait.name}{' '}
+      <button type="button" style={expandStyle} onClick={() => setOpen(!open)}>
+        {props.name}{' '}
         <span style={{ color: INK_FAINT }}>{open ? '▾' : '▸'}</span>
-      </div>
+      </button>
       {open && (
         <div style={{ ...noteStyle, paddingLeft: '10px' }}>
-          {decodeHtmlEntities(trait.desc)}
+          {props.children}
         </div>
       )}
     </div>
@@ -276,32 +244,30 @@ const TraitRow = (props: { trait: Trait }) => {
 
 const TraitList = (props: { traits: Trait[] }) => (
   <>
-    {props.traits.map((trait) => (
-      <TraitRow key={trait.name} trait={trait} />
-    ))}
+    {props.traits.map((trait) =>
+      trait.desc ? (
+        <Expandable key={trait.name} name={trait.name}>
+          {decodeHtmlEntities(trait.desc)}
+        </Expandable>
+      ) : (
+        <div key={trait.name}>{trait.name}</div>
+      ),
+    )}
   </>
 );
 
 const SpellRow = (props: { spell: Spell }) => {
   const { spell } = props;
-  const [open, setOpen] = useState(false);
   if (!spell.desc) {
     return <div>{spell.name}</div>;
   }
   return (
-    <div>
-      <div style={{ cursor: 'pointer' }} onClick={() => setOpen(!open)}>
-        {spell.name}{' '}
-        <span style={{ color: INK_FAINT }}>{open ? '▾' : '▸'}</span>
-      </div>
-      {open && (
-        <div
-          style={{ ...noteStyle, paddingLeft: '10px' }}
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized
-          dangerouslySetInnerHTML={{ __html: sanitizeText(spell.desc) }}
-        />
-      )}
-    </div>
+    <Expandable name={spell.name}>
+      <div
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized
+        dangerouslySetInnerHTML={{ __html: sanitizeText(spell.desc) }}
+      />
+    </Expandable>
   );
 };
 
@@ -396,9 +362,9 @@ const mergeTraits = (...lists: Trait[][]) => {
   return merged;
 };
 
-const slotText = (entry: ClassEntry) => {
+export const slotText = (entry: ClassEntry) => {
   if (entry.slots < 0) {
-    return null;
+    return 'Unlimited Slots';
   }
   if (entry.slots_taken >= entry.slots) {
     return 'Full';
@@ -406,9 +372,17 @@ const slotText = (entry: ClassEntry) => {
   return `${entry.slots_taken}/${entry.slots} taken`;
 };
 
-const ClassPage = (props: { entry: ClassEntry; job: JobEntry | null }) => {
-  const { entry, job } = props;
-  const meta = [entry.category, slotText(entry)].filter(Boolean).join(' · ');
+export const ClassPage = (props: {
+  children?: ReactNode;
+  entry: ClassEntry;
+  hideSlots?: boolean;
+  job: JobEntry | null;
+  title: string;
+}) => {
+  const { children, entry, hideSlots, job, title } = props;
+  const meta = [entry.category, !hideSlots && slotText(entry)]
+    .filter(Boolean)
+    .join(' · ');
   const limits = entry.stat_ceilings.length
     ? entry.stat_ceilings
     : job?.stat_ceilings || [];
@@ -473,37 +447,32 @@ const ClassPage = (props: { entry: ClassEntry; job: JobEntry | null }) => {
     );
   }
   const hasSkills = entry.skills.length > 0;
-  const split = hasSkills && blocks.length > 0;
   return (
     <>
       <Header
-        name={entry.name}
+        name={entry.name === title && !meta ? undefined : entry.name}
         meta={meta}
         stats={entry.stats}
         limits={limits}
         tutorial={entry.tutorial}
       />
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: split ? '1fr 230px' : '1fr',
-          columnGap: '14px',
-        }}
-      >
-        {blocks.length > 0 && <div>{blocks}</div>}
+      {children}
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+        {blocks.length > 0 && (
+          <div
+            className="Parchment__Sheet Parchment__Card"
+            style={{ flex: 1, minWidth: 0 }}
+          >
+            {blocks}
+          </div>
+        )}
         {hasSkills && (
           <div
-            style={
-              split
-                ? {
-                    borderLeft: `1px solid ${PARCHMENT_SHADOW}`,
-                    paddingLeft: '12px',
-                  }
-                : undefined
-            }
+            className="Parchment__Sheet Parchment__Card"
+            style={{ flex: blocks.length > 0 ? '0 0 240px' : 1 }}
           >
             <Block label="Skills">
-              <SkillTable skills={entry.skills} wide={!split} />
+              <SkillTable skills={entry.skills} />
             </Block>
           </div>
         )}
@@ -517,32 +486,31 @@ const JobPage = (props: { job: JobEntry }) => {
   return (
     <>
       <Header
-        name={job.title}
         stats={job.stats}
         limits={job.stat_ceilings}
         tutorial={job.tutorial}
       />
       {job.traits.length > 0 && (
-        <Block label="Traits">
-          <TraitList traits={job.traits} />
-        </Block>
+        <div className="Parchment__Sheet Parchment__Card">
+          <Block label="Traits">
+            <TraitList traits={job.traits} />
+          </Block>
+        </div>
       )}
     </>
   );
 };
 
 const ObscuredPage = (props: { job: JobEntry }) => (
-  <>
-    <div style={titleStyle}>{props.job.title}</div>
-    <div
-      style={{ textAlign: 'center', whiteSpace: 'pre-line', margin: '16px 0' }}
-    >
+  <div
+    className="Parchment__Sheet Parchment__Card"
+    style={{ textAlign: 'center' }}
+  >
+    <div style={{ whiteSpace: 'pre-line', margin: '6px 0 16px' }}>
       {props.job.obscured}
     </div>
-    <div style={{ textAlign: 'center', fontWeight: 'bold' }}>
-      STR, WIL, CON, PER, INT, FOR: ???
-    </div>
-  </>
+    <div style={{ fontWeight: 'bold' }}>STR, WIL, CON, PER, INT, FOR: ???</div>
+  </div>
 );
 
 export const ClassPreview = () => {
@@ -565,58 +533,76 @@ export const ClassPreview = () => {
   }
 
   const current = classes.find((entry) => entry.name === page);
-  const showNav = classes.length > 1;
+  const showNav = classes.length > 1 && !job?.obscured;
 
   let body: ReactNode;
   if (job?.obscured) {
     body = <ObscuredPage job={job} />;
   } else if (current) {
-    body = <ClassPage key={current.name} entry={current} job={job} />;
+    body = <ClassPage entry={current} job={job} title={title} />;
   } else if (job) {
     body = <JobPage job={job} />;
   }
 
   return (
-    <Window title={title} width={780} height={640} theme="parchment">
+    <Window title={title} width={820} height={660}>
       <Window.Content>
-        <div style={{ display: 'flex', height: '100%' }}>
-          {showNav && !job?.obscured && (
-            <div
-              style={{
-                flex: '0 0 150px',
-                overflowY: 'auto',
-                borderRight: `1px solid ${INK_FAINT}`,
-              }}
-            >
-              {groups.map(([category, entries]) => (
-                <div key={category}>
-                  <div style={navHeaderStyle}>{category}</div>
-                  {entries.map((entry) => (
-                    <button
-                      key={entry.name}
-                      type="button"
-                      className="toc-link"
-                      style={navLinkStyle(page === entry.name)}
-                      onClick={() => setPage(entry.name)}
-                    >
-                      {entry.name}
-                    </button>
-                  ))}
-                </div>
-              ))}
+        <div
+          style={{
+            ...pageStyle,
+            height: '100%',
+            padding: '8px 12px',
+            display: 'flex',
+            gap: '10px',
+            lineHeight: 1.4,
+          }}
+        >
+          {showNav && (
+            <div className="Parchment__Rail">
+              <div className="Parchment__Sheet Parchment__Scroll">
+                {groups.map(([category, entries]) => (
+                  <div key={category}>
+                    <div className="Parchment__Header">{category}</div>
+                    {entries.map((entry, index) => (
+                      <button
+                        key={entry.name}
+                        type="button"
+                        className={classNames([
+                          'toc-link',
+                          index % 2 === 0 && 'Parchment__Row--odd',
+                        ])}
+                        style={navLinkStyle(page === entry.name)}
+                        onClick={() => setPage(entry.name)}
+                      >
+                        {entry.name}
+                      </button>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <div className="Parchment__Figure Parchment__Figure--archer" />
             </div>
           )}
-          <div style={{ flex: 1, overflowY: 'auto' }}>
-            <div
-              style={{ ...pageStyle, padding: '10px 16px', lineHeight: 1.4 }}
-            >
+          <div
+            key={page}
+            className="Parchment__Page"
+            style={{
+              flex: 1,
+              minWidth: 0,
+              overflowY: 'auto',
+              scrollbarGutter: showNav ? 'stable' : undefined,
+            }}
+          >
+            <div style={{ flexShrink: 0 }}>
               {body}
-              <hr style={{ ...rulerStyle, margin: '10px 0 4px 0' }} />
-              <div style={noteStyle}>
+              <div className="Parchment__Note" style={noteStyle}>
                 This information is not all-encompassing. Many classes have
                 other quirks and skills that define them.
               </div>
             </div>
+            {!showNav && (
+              <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--archer" />
+            )}
           </div>
         </div>
       </Window.Content>

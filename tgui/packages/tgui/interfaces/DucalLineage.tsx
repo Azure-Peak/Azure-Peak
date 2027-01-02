@@ -3,14 +3,11 @@ import { Tooltip } from 'tgui-core/components';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
+  cardStyle,
   inkButtonStyle,
-  pageStyle,
-  rulerStyle,
-  sectionHeaderStyle,
+  ParchmentPage,
   subTabBarStyle,
   subTabStyle,
-  subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type Data = {
@@ -65,12 +62,15 @@ export const DucalLineage = () => {
     (!consortEligible || data.affections.length > 0);
 
   return (
-    <Window width={580} height={500} theme="parchment" canClose={false}>
+    <Window
+      title="Your Story & Lineage"
+      width={580}
+      height={590}
+      canClose={false}
+    >
       <Window.Content scrollable>
-        <div style={pageStyle}>
-          <div style={titleStyle}>Your Story & Lineage</div>
-          <hr style={rulerStyle} />
-          <div style={subtitleStyle}>
+        <ParchmentPage>
+          <div style={cardStyle}>
             You are encouraged to write your own story as to how your character
             ascended to the throne. Perhaps your house has ruled for
             generations, passing the crown from one heir to the next, or perhaps
@@ -79,71 +79,77 @@ export const DucalLineage = () => {
             seat of your legacy, however distant or tenuous your familial ties
             may be.
           </div>
-          <div style={sectionHeaderStyle}>My relationship status is...</div>
-          <div style={subTabBarStyle}>
-            {relationships.map(([choice, description]) => (
-              <Tooltip key={choice} content={description}>
-                <button
-                  type="button"
-                  style={subTabStyle(data.relationship === choice)}
-                  onClick={() => act('relationship', { choice })}
-                >
-                  {choice}
-                </button>
-              </Tooltip>
-            ))}
-          </div>
-          <div style={sectionHeaderStyle}>My affections lay with...</div>
-          <div style={subTabBarStyle}>
-            {affections.map((choice) => {
-              const selected = data.affections.includes(choice);
-              return (
-                <button
-                  key={choice}
-                  type="button"
-                  aria-pressed={selected}
-                  disabled={!consortEligible}
-                  style={{
-                    ...subTabStyle(consortEligible && selected),
-                    opacity: consortEligible ? 1 : 0.4,
-                    cursor: consortEligible ? 'pointer' : 'default',
-                  }}
-                  onClick={() => act('affections', { choice })}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: '0.9em',
-                      height: '0.9em',
-                      border: '1px solid currentColor',
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginRight: '0.4em',
-                    }}
+          <div className="Parchment__Sheet Parchment__Card">
+            <div className="Parchment__Header">
+              My relationship status is...
+            </div>
+            <div style={subTabBarStyle}>
+              {relationships.map(([choice, description]) => (
+                <Tooltip key={choice} content={description}>
+                  <button
+                    type="button"
+                    style={subTabStyle(data.relationship === choice)}
+                    onClick={() => act('relationship', { choice })}
                   >
-                    {selected ? '✓' : ''}
-                  </span>
-                  {choice}
-                </button>
-              );
-            })}
+                    {choice}
+                  </button>
+                </Tooltip>
+              ))}
+            </div>
+            <div className="Parchment__Header">My affections lay with...</div>
+            <div style={subTabBarStyle}>
+              {affections.map((choice) => {
+                const selected = data.affections.includes(choice);
+                return (
+                  <button
+                    key={choice}
+                    type="button"
+                    aria-pressed={selected}
+                    disabled={!consortEligible}
+                    style={{
+                      ...subTabStyle(consortEligible && selected),
+                      opacity: consortEligible ? 1 : 0.4,
+                      cursor: consortEligible ? 'pointer' : 'default',
+                    }}
+                    onClick={() => act('affections', { choice })}
+                  >
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        width: '0.9em',
+                        height: '0.9em',
+                        border: '1px solid currentColor',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginRight: '0.4em',
+                      }}
+                    >
+                      {selected ? '✓' : ''}
+                    </span>
+                    {choice}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="Parchment__Header">
+              The heirs to the crown are my...
+            </div>
+            <div style={subTabBarStyle}>
+              {heirs.map(([choice, description]) => (
+                <Tooltip key={choice} content={description}>
+                  <button
+                    type="button"
+                    style={subTabStyle(data.heirs === choice)}
+                    onClick={() => act('heirs', { choice })}
+                  >
+                    {choice}
+                  </button>
+                </Tooltip>
+              ))}
+            </div>
           </div>
-          <div style={sectionHeaderStyle}>The heirs to the crown are my...</div>
-          <div style={subTabBarStyle}>
-            {heirs.map(([choice, description]) => (
-              <Tooltip key={choice} content={description}>
-                <button
-                  type="button"
-                  style={subTabStyle(data.heirs === choice)}
-                  onClick={() => act('heirs', { choice })}
-                >
-                  {choice}
-                </button>
-              </Tooltip>
-            ))}
-          </div>
-          <div style={{ marginTop: '22px', textAlign: 'center' }}>
+          <div style={{ marginTop: '8px', textAlign: 'center' }}>
             <button
               type="button"
               disabled={!canConfirm}
@@ -153,7 +159,8 @@ export const DucalLineage = () => {
               Confirm
             </button>
           </div>
-        </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--griffin" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

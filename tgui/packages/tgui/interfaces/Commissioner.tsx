@@ -11,14 +11,13 @@ import {
   FONT_BODY,
   INK,
   INK_SOFT,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SERIF,
   subtitleStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 
 type CommissionerTab = 'browse' | 'manifest' | 'orders' | 'config';
@@ -35,21 +34,22 @@ export const Commissioner = () => {
   if (activeTab === 'config' && !isGuildmaster) activeTab = 'browse';
 
   return (
-    <Window width={880} height={720} theme="parchment">
+    <Window width={880} height={720} title="The Commissioner">
       <Window.Content scrollable>
-        <div style={pageStyle}>
-          <div style={titleStyle}>The Commissioner</div>
+        <ParchmentPage>
           <div style={subtitleStyle}>
-            Commission goods from guild smiths and tailors. Orders are backed by your MEISTER account.
+            Commission goods from guild smiths and tailors. Orders are backed by
+            your MEISTER account.
           </div>
           <div style={rulerStyle} />
 
           <div
+            className="Parchment__Sheet"
             style={{
               display: 'flex',
               alignItems: 'baseline',
               gap: '24px',
-              marginBottom: '8px',
+              padding: '5px 12px',
               fontFamily: SERIF,
             }}
           >
@@ -115,7 +115,10 @@ export const Commissioner = () => {
           {activeTab === 'config' && isGuildmaster && (
             <ConfigPanel data={data} act={act} />
           )}
-        </div>
+          {activeTab !== 'browse' && (
+            <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--tailor" />
+          )}
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

@@ -40,6 +40,7 @@
 
   --tooltip-background: var(--color-base);
   --font-family: 'Lora', Georgia, serif;
+  --p-font-family: 'Lora', Georgia, serif;
 
   --p-font-tiny: 12px;
   --p-font-small: 12px;
@@ -69,10 +70,20 @@
   --p-banner-bg: #{map.get($t, 'banner-bg')};
   --p-banner-bg-soft: #{map.get($t, 'banner-bg-soft')};
   --p-badge-text: #{map.get($t, 'badge-text')};
+  --p-rule: #{$rule};
 
   --color-good: var(--p-seal-green);
   --color-bad: var(--p-seal-red);
   --color-average: var(--p-seal-amber);
+
+  --tabs-container-background: transparent;
+  --tab-color: #{map.get($t, 'ink-soft')};
+  --tab-color-selected: #{$selected-text};
+  --tab-background-hover: #{$hover-bg};
+  --tab-background-selected: #{$selected-bg};
+
+  --slider-cursor-color: #{$ink};
+  --modal-background: #{$bg};
 
   &,
   .Window,
@@ -90,26 +101,14 @@
     height: 100%;
   }
 
-  .TitleBar {
-    background-color: map.get($t, 'titlebar');
-    border-bottom: 1px solid $rule;
-    box-shadow: map.get($t, 'titlebar-shadow');
-  }
-
   .TitleBar__title {
     color: var(--p-title);
     font-size: 14px;
-    letter-spacing: 1px;
     font-weight: bold;
   }
 
-  .TitleBar__close {
-    color: map.get($t, 'close');
-
-    &:hover {
-      color: map.get($t, 'close-hover');
-      background-color: map.get($t, 'close-hover-bg');
-    }
+  .TitleBar__close:hover {
+    color: map.get($t, 'close-hover');
   }
 
   .Section {
@@ -120,7 +119,6 @@
 
   .Section__title {
     color: var(--p-title);
-    letter-spacing: 1px;
     font-weight: bold;
     border-bottom: 1px solid $rule;
   }
@@ -222,6 +220,49 @@
     }
   }
 
+  .Slider {
+    --progress-bar-fill: #{$selected-bg};
+    --progress-bar-background: #{$field-bg};
+    border-color: $line;
+    color: $ink;
+  }
+
+  .Modal {
+    border: 1px solid $line;
+  }
+
+  .Tooltip {
+    border: 1px solid $line;
+  }
+
+  .ImageButton.ImageButton__color--default {
+    background-color: $control-bg;
+    border-color: $line;
+
+    .ImageButton__content {
+      color: $ink;
+    }
+
+    &:not(.ImageButton--fluid) .ImageButton__content {
+      background-color: $field-bg;
+      border-top-color: $line;
+    }
+
+    &:not(.ImageButton--disabled, .ImageButton--noAction):hover {
+      background-color: $hover-bg;
+      border-color: $hover-border;
+    }
+
+    &.ImageButton--selected {
+      background-color: $selected-bg;
+      border-color: map.get($t, 'selected-border');
+
+      .ImageButton__content {
+        color: $selected-text;
+      }
+    }
+  }
+
   ::selection {
     background: map.get($t, 'selection-bg');
     color: $selected-text;
@@ -250,4 +291,20 @@
     background: $field-bg;
     color: $ink;
   }
+}
+
+@mixin paper-materials {
+  --p-grain: url('~tgui/assets/parchment/art_parchment_grain.png');
+  --p-raised:
+    inset 0 1px 0 var(--p-groove-light), inset 0 0 6px var(--p-groove-dark),
+    0 2px 2px var(--p-groove-dark);
+  --p-raised-text: none;
+  --p-page-shade: inset 0 0 46px rgba(90, 55, 15, 0.38);
+  --p-frame: var(--p-gilt-dark);
+  --p-sprite-light: 1;
+  --p-gilt-light: #c99a45;
+  --p-gilt: #8a5f1f;
+  --p-gilt-dark: #553609;
+  --p-link-hover: #120a02;
+  --p-engraved: 0 1px 0 var(--p-groove-light);
 }

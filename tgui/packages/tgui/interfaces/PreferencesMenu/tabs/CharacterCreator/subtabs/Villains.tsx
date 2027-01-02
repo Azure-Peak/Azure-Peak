@@ -1,12 +1,11 @@
-import {
-  ColorButton,
-  ensureColorHash,
-  HeadshotButton,
-  LabeledGridList,
-} from 'pm/components';
+import { Headshot, HeadshotLink, PrefRow } from 'pm/components';
+import { type FeatureOption, useConstantPrefs } from 'pm/constant_data';
+import type { Color } from 'pm/data';
 import { SubtabVillainDownstream } from 'pm/downstream/tabs/CharacterCreator/subtabs/Villains';
+import type { ReactNode } from 'react';
 import { useBackendStrict } from 'tgui/backend';
-import { Button, NoticeBox, Section, Stack } from 'tgui-core/components';
+import { Box, Button, NoticeBox, Section, Stack } from 'tgui-core/components';
+import { decodeHtmlEntities } from 'tgui-core/string';
 import type { VillainData } from '../data';
 
 export const SubtabVillain = () => {
@@ -22,12 +21,20 @@ export const SubtabVillain = () => {
       {antag_banned ? (
         <NoticeBox danger>I am banned from antagonist roles.</NoticeBox>
       ) : null}
-      <Stack vertical>
-        <Stack.Item grow>
-          <VillainSettings />
+      <Stack vertical className="PreferencesMenu__Villain">
+        <Stack.Item>
+          <Box className="PreferencesMenu__Villain__Columns">
+            <LichSettings />
+            <VampireSettings />
+          </Box>
         </Stack.Item>
-        <Stack.Item grow>
-          <BountySettings />
+        <Stack.Item>
+          <Section title="Other Settings">
+            <Box className="PreferencesMenu__Villain__Wide">
+              <GeneralSettings />
+              <BountySettings />
+            </Box>
+          </Section>
         </Stack.Item>
         <SubtabVillainDownstream />
       </Stack>
@@ -35,12 +42,86 @@ export const SubtabVillain = () => {
   );
 };
 
-const VillainSettings = () => {
-  const { act, data } = useBackendStrict<VillainData>();
+type VillainHeadshotProps = {
+  action: 'lich_headshot' | 'vampire_headshot';
+  name: string;
+  subtitle: string;
+  tooltip: string;
+  link: string | null;
+  artistCredit: string | null;
+  artistLink: string | null;
+};
+
+const VillainHeadshot = (props: VillainHeadshotProps) => {
+  const { action, name, subtitle, tooltip, link, artistCredit, artistLink } =
+    props;
+  const { act } = useBackendStrict();
+
+  return (
+    <>
+      <Box mb={1}>
+        <Headshot link={link} subtitle={subtitle} />
+      </Box>
+      <HeadshotLink action={action} link={link} description={tooltip} />
+      <PrefRow.Field
+        label="Artist"
+        tooltip={`Artist credit for your ${name} headshot; generally, a name or username.`}
+        value={decodeHtmlEntities(artistCredit || '')}
+        onCommit={(value) => act(`${action}_artist_credit`, { value })}
+      />
+      <PrefRow.Field
+        label="Artist link"
+        tooltip={`Artist link for your ${name} headshot: website, portfolio, donation page, etc.`}
+        value={artistLink}
+        onCommit={(value) => act(`${action}_artist_link`, { value })}
+      />
+    </>
+  );
+};
+
+const LichSettings = () => {
+  const { data } = useBackendStrict<VillainData>();
   const {
     lich_headshot_link,
     lich_headshot_artist_credit,
     lich_headshot_artist_link,
+  } = data;
+
+  return (
+    <Section title="Lich">
+      <VillainHeadshot
+        action="lich_headshot"
+        name="lich"
+        subtitle="Lich Headshot"
+        tooltip="Overrides your default headshot when you are a lich."
+        link={lich_headshot_link}
+        artistCredit={lich_headshot_artist_credit}
+        artistLink={lich_headshot_artist_link}
+      />
+    </Section>
+  );
+};
+
+const GeneralSettings = () => {
+  const { act, data } = useBackendStrict<VillainData>();
+
+  return (
+    <>
+      <Box className="PreferencesMenu__Villain__Subtitle">General</Box>
+      <PrefRow.Choice
+        label="Quicksilver Resistant"
+        tooltip="You're resistant to the effect of quicksilver, preventing poultice from working to cure lycanthropy or vampirism, or protecting you from being turned in the first place."
+        options={['No', 'Yes']}
+        selected={data.qsr_pref ? 'Yes' : 'No'}
+        onSelected={() => act('qsr_pref')}
+      />
+    </>
+  );
+};
+
+const VampireSettings = () => {
+  const { act, data } = useBackendStrict<VillainData>();
+  const {
     vampire_headshot_link,
     vampire_headshot_artist_credit,
     vampire_headshot_artist_link,
@@ -48,180 +129,46 @@ const VillainSettings = () => {
     vampire_eyes,
     vampire_hair,
     vampire_ears,
-    qsr_pref,
   } = data;
 
+  const color = (label: string, action: string, value: Color | null) => (
+    <PrefRow.Color
+      label={label}
+      color={value}
+      onClick={() => act(action)}
+      extra={
+        <Button
+          icon="times"
+          tooltip="Clear"
+          disabled={!value}
+          onClick={() => act(`${action}_clear`)}
+        />
+      }
+    />
+  );
+
   return (
-    <Section title="Villain Settings">
-      <Stack vertical>
-        <Stack.Item>
-          <Stack justify="space-around">
-            <Stack fill vertical>
-            <Stack.Item>
-              <HeadshotButton
-                action="lich_headshot"
-                link={lich_headshot_link}
-                subtitle="Lich Headshot"
-                tooltipPosition="bottom-start"
-                tooltip="Overrides your default headshot when you are a lich."
-              />
-            </Stack.Item>
-            <Stack.Item>
-              <p>Lich headshot artist credit: </p>
-              <Button
-                ellipsis
-                fluid
-                tooltip="Artist credit for your lich headshot; generally, a name or username."
-                onClick={() => act('lich_headshot_artist_credit')}
-              >
-                {lich_headshot_artist_credit || 'None'}
-              </Button>
-            </Stack.Item>
-            <Stack.Item>
-              <p>Lich headshot artist link: </p>
-              <Button
-                ellipsis
-                fluid
-                tooltip="Artist link for your lich headshot: website, portfolio, donation page, etc."
-                onClick={() => act('lich_headshot_artist_link')}
-              >
-                {lich_headshot_artist_link || 'None'}
-              </Button>
-            </Stack.Item>
-            </Stack>
-            <Stack fill vertical>
-            <Stack.Item>
-              <HeadshotButton
-                action="vampire_headshot"
-                link={vampire_headshot_link}
-                subtitle="Vampire Headshot"
-                tooltip="Overrides your default headshot when you are a vampire with your disguise turned off."
-              />
-            </Stack.Item>
-            <Stack.Item>
-              <p>Vampire headshot artist credit: </p>
-              <Button
-                ellipsis
-                fluid
-                tooltip="Artist credit for your vampire headshot; generally, a name or username."
-                onClick={() => act('vampire_headshot_artist_credit')}
-              >
-                {vampire_headshot_artist_credit || 'None'}
-              </Button>
-            </Stack.Item>
-            <Stack.Item>
-              <p>Vampire headshot artist link: </p>
-              <Button
-                ellipsis
-                fluid
-                tooltip="Artist link for your vampire headshot: website, portfolio, donation page, etc."
-                onClick={() => act('vampire_headshot_artist_link')}
-              >
-                {vampire_headshot_artist_link || 'None'}
-              </Button>
-            </Stack.Item>
-          </Stack>
-          </Stack>
-        </Stack.Item>
-        <Stack.Item>
-          <LabeledGridList>
-            <LabeledGridList.Item
-              label="Vampire Skin Color"
-              verticalAlign="middle"
-            >
-              <Stack align="center">
-                <Stack.Item grow>
-                  <ColorButton
-                    backgroundColor={vampire_skin || '#FFFFFF'}
-                    tooltip={
-                      vampire_skin ? ensureColorHash(vampire_skin) : 'Unset'
-                    }
-                    onClick={() => act('vampire_skin')}
-                  />
-                </Stack.Item>
-                <Stack.Item>
-                  <Button onClick={() => act('vampire_skin_clear')}>C</Button>
-                </Stack.Item>
-              </Stack>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item
-              label="Vampire Eye Color"
-              verticalAlign="middle"
-            >
-              <Stack align="center">
-                <Stack.Item grow>
-                  <ColorButton
-                    backgroundColor={vampire_eyes || '#FFFFFF'}
-                    tooltip={
-                      vampire_eyes ? ensureColorHash(vampire_eyes) : 'Unset'
-                    }
-                    onClick={() => act('vampire_eyes')}
-                  />
-                </Stack.Item>
-                <Stack.Item>
-                  <Button onClick={() => act('vampire_eyes_clear')}>C</Button>
-                </Stack.Item>
-              </Stack>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item
-              label="Vampire Hair Color"
-              verticalAlign="middle"
-            >
-              <Stack align="center">
-                <Stack.Item grow>
-                  <ColorButton
-                    backgroundColor={vampire_hair || '#FFFFFF'}
-                    tooltip={
-                      vampire_hair ? ensureColorHash(vampire_hair) : 'Unset'
-                    }
-                    onClick={() => act('vampire_hair')}
-                  />
-                </Stack.Item>
-                <Stack.Item>
-                  <Button onClick={() => act('vampire_hair_clear')}>C</Button>
-                </Stack.Item>
-              </Stack>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item
-              label="Vampire Ear Color"
-              verticalAlign="middle"
-            >
-              <Stack align="center">
-                <Stack.Item grow>
-                  <ColorButton
-                    backgroundColor={vampire_ears || '#FFFFFF'}
-                    tooltip={
-                      vampire_ears ? ensureColorHash(vampire_ears) : 'Unset'
-                    }
-                    onClick={() => act('vampire_ears')}
-                  />
-                </Stack.Item>
-                <Stack.Item>
-                  <Button onClick={() => act('vampire_ears_clear')}>C</Button>
-                </Stack.Item>
-              </Stack>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item
-              label="Quicksilver Resistant"
-              verticalAlign="middle"
-            >
-              <Button.Checkbox
-                checked={qsr_pref}
-                selected={qsr_pref}
-                onClick={() => act('qsr_pref')}
-              >
-                {qsr_pref ? 'Yes' : 'No'}
-              </Button.Checkbox>
-            </LabeledGridList.Item>
-          </LabeledGridList>
-        </Stack.Item>
-      </Stack>
+    <Section title="Vampire">
+      <VillainHeadshot
+        action="vampire_headshot"
+        name="vampire"
+        subtitle="Vampire Headshot"
+        tooltip="Overrides your default headshot when you are a vampire with your disguise turned off."
+        link={vampire_headshot_link}
+        artistCredit={vampire_headshot_artist_credit}
+        artistLink={vampire_headshot_artist_link}
+      />
+      {color('Skin Color', 'vampire_skin', vampire_skin)}
+      {color('Eye Color', 'vampire_eyes', vampire_eyes)}
+      {color('Hair Color', 'vampire_hair', vampire_hair)}
+      {color('Ear Color', 'vampire_ears', vampire_ears)}
     </Section>
   );
 };
 
 const BountySettings = () => {
   const { act, data } = useBackendStrict<VillainData>();
+  const [constantData] = useConstantPrefs();
   const {
     preset_bounty_enabled,
     bounty_posters,
@@ -231,74 +178,65 @@ const BountySettings = () => {
     preset_bounty_crime,
   } = data;
 
+  const dropdown = (
+    label: string,
+    action: string,
+    options: FeatureOption,
+    selected: string | null,
+  ): ReactNode => (
+    <PrefRow.Dropdown
+      label={label}
+      options={constantData?.feature_options[options] ?? []}
+      selected={selected}
+      placeholder="None"
+      onSelected={(value) => act(action, { value })}
+    />
+  );
+
   return (
-    <Section title="Bounty Settings">
-      <LabeledGridList>
-        <LabeledGridList.Item label="Use Preset Bounty">
-          <Button.Checkbox
-            fluid
-            selected={preset_bounty_enabled}
-            checked={preset_bounty_enabled}
-            onClick={() => act('preset_bounty_toggle')}
-          >
-            {preset_bounty_enabled ? 'Enabled' : 'Disabled'}
-          </Button.Checkbox>
-        </LabeledGridList.Item>
-        {preset_bounty_enabled ? (
-          <>
-            <LabeledGridList.Item label="Bounty Poster">
-              <Button
-                ellipsis
-                fluid
-                tooltip={bounty_posters || 'None'}
-                onClick={() => act('preset_bounty_poster_key')}
-              >
-                {bounty_posters || 'None'}
-              </Button>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item label="Crime Severity">
-              <Button
-                ellipsis
-                fluid
-                tooltip={wretch_severities || 'None'}
-                onClick={() => act('preset_bounty_severity_key')}
-              >
-                {wretch_severities || 'None'}
-              </Button>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item label="Crime Severity (Bandit)">
-              <Button
-                ellipsis
-                fluid
-                tooltip={bandit_severities || 'None'}
-                onClick={() => act('preset_bounty_severity_b_key')}
-              >
-                {bandit_severities || 'None'}
-              </Button>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item label="Crime Severity (Vagabond)">
-              <Button
-                ellipsis
-                fluid
-                tooltip={vagabond_severities || 'None'}
-                onClick={() => act('preset_bounty_severity_v_key')}
-              >
-                {vagabond_severities || 'None'}
-              </Button>
-            </LabeledGridList.Item>
-            <LabeledGridList.Item label="Crime">
-              <Button
-                ellipsis
-                fluid
-                tooltip={preset_bounty_crime || 'None'}
-                onClick={() => act('preset_bounty_crime')}
-              >
-                {preset_bounty_crime || 'None'}
-              </Button>
-            </LabeledGridList.Item>
-          </>
-        ) : null}
-      </LabeledGridList>
-    </Section>
+    <>
+      <Box className="PreferencesMenu__Villain__Subtitle">Bounty</Box>
+
+      <PrefRow.Choice
+        label="Use Preset Bounty"
+        options={['Disabled', 'Enabled']}
+        selected={preset_bounty_enabled ? 'Enabled' : 'Disabled'}
+        onSelected={() => act('preset_bounty_toggle')}
+      />
+      {preset_bounty_enabled ? (
+        <>
+          {dropdown(
+            'Bounty Poster',
+            'preset_bounty_poster_key',
+            'bounty_poster',
+            bounty_posters,
+          )}
+          {dropdown(
+            'Crime Severity',
+            'preset_bounty_severity_key',
+            'wretch_severity',
+            wretch_severities,
+          )}
+          {dropdown(
+            'Crime Severity (Bandit)',
+            'preset_bounty_severity_b_key',
+            'bandit_severity',
+            bandit_severities,
+          )}
+          {dropdown(
+            'Crime Severity (Vagabond)',
+            'preset_bounty_severity_v_key',
+            'vagabond_severity',
+            vagabond_severities,
+          )}
+          <PrefRow.Field
+            label="Crime"
+            value={decodeHtmlEntities(preset_bounty_crime || '')}
+            maxLength={constantData?.MAX_NOTE_SIZE}
+            onCommit={(value) => act('preset_bounty_crime', { value })}
+          />
+        </>
+      ) : null}
+    </>
   );
 };

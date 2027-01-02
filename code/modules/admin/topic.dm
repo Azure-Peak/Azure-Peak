@@ -1477,7 +1477,7 @@
 			return
 		var/mob/M = locate(href_list["mob"]) in GLOB.mob_list
 		var/client/mob_client = M.client
-		check_pq_menu(mob_client.key)
+		check_pq_menu(mob_client.ckey)
 
 	else if(href_list["edittriumphs"])
 		if(!check_rights(R_BAN))
@@ -1624,54 +1624,6 @@
 		var/datum/poll_option/option = locate(href_list["submitoption"]) in GLOB.poll_options
 		var/datum/poll_question/poll = locate(href_list["submitoptionpoll"]) in GLOB.polls
 		poll_option_parse_href(href_list, poll, option)
-
-	else if(href_list["readcommends"])
-		if(!check_rights(R_ADMIN))
-			return
-		var/the_key = ckey(href_list["readcommends"])
-		if(!the_key)
-			return
-		log_admin_view(GLOB.directory[the_key] || the_key, "had their commends viewed")
-		var/popup_window_data = "<center>[the_key]</center>"
-
-		var/json_file = file("data/player_saves/[copytext(the_key,1,2)]/[the_key]/commends.json")
-		if(!fexists(json_file))
-			WRITE_FILE(json_file, "{}")
-		var/list/json = json_decode(file2text(json_file))
-		for(var/giver in json)
-			popup_window_data += "[giver]: [json[giver]]<br>"
-
-		var/datum/browser/noclose/popup = new(usr, "commendscheck", "", 370, 220)
-		popup.set_content(popup_window_data)
-		popup.open()
-
-	else if(href_list["cursemenu"])
-		if(!check_rights(R_ADMIN))
-			return
-		var/the_key = ckey(href_list["cursemenu"])
-		if(!the_key)
-			return
-		log_admin_view(GLOB.directory[the_key] || the_key, "had their curses viewed")
-		var/popup_window_data = "<center>[the_key]</center>"
-
-		var/json_file = file("data/player_saves/[copytext(the_key,1,2)]/[the_key]/curses.json")
-		if(!fexists(json_file))
-			WRITE_FILE(json_file, "{}")
-		var/list/json = json_decode(file2text(json_file))
-		for(var/curse in CURSE_MASTER_LIST)
-			var/yes_cursed
-			for(var/X in json)
-				if(X == curse)
-					yes_cursed = TRUE
-					break
-			if(yes_cursed)
-				popup_window_data += "[curse] ENABLED<br>"
-			else
-				popup_window_data += "[curse] DISABLED<br>"
-
-		var/datum/browser/noclose/popup = new(usr, "cursecheck", "", 370, 220)
-		popup.set_content(popup_window_data)
-		popup.open()
 
 /datum/admins/proc/HandleCMode()
 	if(!check_rights(R_ADMIN))

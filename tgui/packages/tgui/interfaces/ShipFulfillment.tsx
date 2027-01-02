@@ -9,8 +9,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
-  pageStyle,
+  ParchmentPage,
   RateSeals,
   rulerStyle,
   SEAL_AMBER,
@@ -18,9 +17,7 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type DemandLine = {
@@ -107,7 +104,7 @@ const GroupDivider = (props: { label: string }) => (
       margin: '10px 0 4px',
     }}
   >
-    <div style={{ flex: 1, borderTop: `1px dashed ${PARCHMENT_SHADOW}` }} />
+    <div style={{ flex: 1, borderTop: '1px solid var(--p-edge)' }} />
     <span
       style={{
         color: SEAL_AMBER,
@@ -119,7 +116,7 @@ const GroupDivider = (props: { label: string }) => (
     >
       {props.label}
     </span>
-    <div style={{ flex: 1, borderTop: `1px dashed ${PARCHMENT_SHADOW}` }} />
+    <div style={{ flex: 1, borderTop: '1px solid var(--p-edge)' }} />
   </div>
 );
 
@@ -140,8 +137,7 @@ const LineRow = (props: { line: DemandLine; keepPercent: number }) => {
         display: 'flex',
         alignItems: 'baseline',
         gap: '12px',
-        padding: '4px 8px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        padding: '4px 12px',
         fontFamily: SERIF,
         fontSize: FONT_BODY,
         opacity: done ? 0.55 : 1,
@@ -226,18 +222,23 @@ const Subsection = (props: {
       >
         {SUBSECTION_HINT[tag] || ''}
       </div>
-      {lines.map((line) => (
-        <LineRow
-          key={`${tag}|${line.good}`}
-          line={line}
-          keepPercent={keepPercent}
-        />
-      ))}
+      <div className="Parchment__Rows" style={{ margin: '0 -12px' }}>
+        {lines.map((line) => (
+          <LineRow
+            key={`${tag}|${line.good}`}
+            line={line}
+            keepPercent={keepPercent}
+          />
+        ))}
+      </div>
     </div>
   );
 };
 
-const ManifestSection = (props: { manifest: Manifest; keepPercent: number }) => {
+const ManifestSection = (props: {
+  manifest: Manifest;
+  keepPercent: number;
+}) => {
   const { manifest, keepPercent } = props;
   const grouped: Record<string, DemandLine[]> = {};
   for (const line of manifest.lines) {
@@ -246,8 +247,8 @@ const ManifestSection = (props: { manifest: Manifest; keepPercent: number }) => 
     grouped[key].push(line);
   }
   return (
-    <div style={{ marginBottom: '14px' }}>
-      <div style={sectionHeaderStyle}>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div className="Parchment__Header">
         {manifest.ship_name}
         <span
           style={{
@@ -283,10 +284,7 @@ const ManifestSection = (props: { manifest: Manifest; keepPercent: number }) => 
             fontFamily: SERIF,
             fontSize: FONT_BODY,
             color: INK_SOFT,
-            marginTop: '2px',
             marginBottom: '6px',
-            paddingLeft: '4px',
-            borderLeft: `2px solid ${PARCHMENT_SHADOW}`,
           }}
         >
           Typical provisions: {manifest.typical_provisions}
@@ -326,8 +324,8 @@ const Underledger = () => {
     duty_evaded_here = 0,
   } = data;
   return (
-    <div style={{ ...cardStyle, marginTop: '14px', borderColor: SEAL_AMBER }}>
-      <div style={{ ...sectionHeaderStyle, color: SEAL_AMBER }}>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div className="Parchment__Header" style={{ color: SEAL_AMBER }}>
         Underledger
       </div>
       <div
@@ -345,7 +343,7 @@ const Underledger = () => {
       </div>
       <button
         type="button"
-        style={inkButtonStyle({ color: duty_suspended ? '#a00' : undefined })}
+        style={inkButtonStyle({ color: duty_suspended ? SEAL_RED : undefined })}
         onClick={() => act('toggle_duty')}
       >
         Crown Duty: {duty_suspended ? 'DODGING' : 'PAYING'}
@@ -380,9 +378,9 @@ export const ShipFulfillment = () => {
   );
 
   return (
-    <Window width={620} height={680} theme="parchment">
+    <Window title="Manifest of Bulk Demands" width={620} height={680}>
       <Window.Content scrollable>
-        <div style={{ ...pageStyle, position: 'relative' }}>
+        <ParchmentPage>
           <button
             type="button"
             title="Open the economy guidebook"
@@ -396,7 +394,6 @@ export const ShipFulfillment = () => {
           >
             ?
           </button>
-          <div style={titleStyle}>Manifest of Bulk Demands</div>
           <div style={subtitleStyle}>
             Drop matching goods at the crate to fulfill. The Merchant takes{' '}
             {middleman_cut_percent}% as middleman.
@@ -444,7 +441,8 @@ export const ShipFulfillment = () => {
             ))
           )}
           {!!can_manage && <Underledger />}
-        </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--ship" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

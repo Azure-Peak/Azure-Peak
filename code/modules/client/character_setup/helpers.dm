@@ -32,6 +32,21 @@
 
 	return VP
 
+/datum/preferences/proc/get_submitted_text(list/params, max_length, encode = FALSE)
+	var/value = params["value"]
+	if(!istext(value))
+		return null
+	if(encode)
+		value = html_encode(value)
+	return trim(value, PREVENT_CHARACTER_TRIM_LOSS(max_length))
+
+/datum/preferences/proc/pick_character_color(mob/user, message, title, default, include_crunch = TRUE)
+	var/slot_before = default_slot
+	var/picked = tgui_color_picker(user, message, title, default, include_crunch = include_crunch)
+	if(slot_before != default_slot)
+		return null
+	return picked
+
 /// Lets the user hear a line, nobody else does. One channel for all previews so they don't overlap.
 /datum/preferences/proc/preview_voice_line(mob/user, datum/voicepack/source, key)
 	var/modifier
@@ -74,18 +89,9 @@
 	if(!user?.client)
 		return
 
-	user << browse(null, "window=familiar_prefs")
-	user << browse(null, "window=playerquality")
-	user << browse(null, "window=triumph_leaderboard")
-	user << browse(null, "window=classhelp")
-	user << browse(null, "window=capturekeypress")
-
-	for(var/datum/tgui/ui in user.tgui_open_uis)
-		if(istype(ui.src_object, /datum/loadout_menu))
-			ui.close()
+	user.close_reference_windows()
 
 	migrant.hide_ui()
-	SStriumphs.remove_triumph_buy_menu(user.client)
 
 
 /// This proc is used in every single act() to notify the user what they have changed.

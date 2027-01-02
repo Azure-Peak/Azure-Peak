@@ -102,9 +102,8 @@ export const capitalize = (s: string) =>
 export const parchment: CSSProperties = {
   color: 'var(--p-ink)',
   fontFamily: SERIF,
-  padding: '24px 28px',
+  padding: '14px 16px',
   minHeight: '100%',
-  boxSizing: 'border-box',
   lineHeight: '1.55em',
 };
 
@@ -153,9 +152,9 @@ export const divider: CSSProperties = {
 };
 
 export const marginalia: CSSProperties = {
-  background: 'var(--p-card-bg)',
-  border: '1px solid var(--p-ink-faint)',
-  borderRadius: '2px',
+  background: 'var(--p-sheet-stripe)',
+  border: '1px solid var(--p-edge)',
+  borderRadius: '3px',
   padding: '8px 12px',
   marginTop: '12px',
   fontSize: '0.92em',
@@ -193,11 +192,8 @@ export const bountyHeader: CSSProperties = {
   alignItems: 'baseline',
   justifyContent: 'center',
   gap: '6px',
-  background: 'var(--p-card-bg)',
-  border: '1px solid var(--p-ink-faint)',
-  borderRadius: '2px',
-  padding: '6px 12px',
-  marginBottom: '16px',
+  textAlign: 'center',
+  color: 'var(--p-ink)',
   fontSize: '0.95em',
 };
 
@@ -212,8 +208,5 @@ export const netReward = (
 };
 
 export const titleHint: CSSProperties = {
-  fontSize: '0.78em',
   textAlign: 'center',
-  color: 'var(--p-ink-soft)',
-  marginBottom: '18px',
 };

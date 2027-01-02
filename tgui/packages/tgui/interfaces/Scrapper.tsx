@@ -11,16 +11,13 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type MaterialRow = {
@@ -110,8 +107,7 @@ const MaterialRowView = (props: {
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
-        padding: '6px 8px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        padding: '6px 12px',
         fontFamily: SERIF,
         opacity: enabled ? 1 : 0.5,
       }}
@@ -180,10 +176,9 @@ export const Scrapper = () => {
   const { act, data } = useBackend<Data>();
   const isKeyholder = !!data.is_keyholder;
   return (
-    <Window width={isKeyholder ? 780 : 480} height={620} theme="parchment">
+    <Window title="The Scrapper" width={isKeyholder ? 780 : 480} height={620}>
       <Window.Content scrollable>
-        <div style={pageStyle}>
-          <div style={titleStyle}>The Scrapper</div>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             Bring rag and broken stock. The scrapper weighs, pays, and melts
             down. The proprietor sets the rate.
@@ -253,28 +248,33 @@ export const Scrapper = () => {
             )}
           </div>
 
-          <div style={sectionHeaderStyle}>Materials Bought</div>
-          {data.materials.length === 0 ? (
-            <div
-              style={{
-                ...cardStyle,
-                textAlign: 'center',
-                color: INK_SOFT,
-              }}
-            >
-              No materials configured.
-            </div>
-          ) : (
-            data.materials.map((row) => (
-              <MaterialRowView
-                key={row.path}
-                row={row}
-                isKeyholder={isKeyholder}
-                act={act}
-              />
-            ))
-          )}
-        </div>
+          <div className="Parchment__Sheet">
+            <div className="Parchment__Header">Materials Bought</div>
+            {data.materials.length === 0 ? (
+              <div
+                style={{
+                  padding: '10px 12px',
+                  textAlign: 'center',
+                  color: INK_SOFT,
+                }}
+              >
+                No materials configured.
+              </div>
+            ) : (
+              <div className="Parchment__Rows">
+                {data.materials.map((row) => (
+                  <MaterialRowView
+                    key={row.path}
+                    row={row}
+                    isKeyholder={isKeyholder}
+                    act={act}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--carpenter" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

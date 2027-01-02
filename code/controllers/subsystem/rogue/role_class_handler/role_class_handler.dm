@@ -84,19 +84,20 @@ SUBSYSTEM_DEF(role_class_handler)
 	We will cache it per server session via an assc list with a ckey leading to the datum.
 */
 /datum/controller/subsystem/role_class_handler/proc/setup_class_handler(mob/living/carbon/human/H, advclass_rolls_override = null, register_id = null)
+	if(!H?.client)
+		return
 	if(!register_id)
 		if(H.job == "Towner")
 			register_id = "towner"
 	// insure they somehow aren't closing the datum they got and opening a new one w rolls
 	var/datum/class_select_handler/GOT_IT = class_select_handlers[H.client.ckey]
 	if(GOT_IT)
-		if(!GOT_IT.linked_client) // this ref will disappear if they disconnect neways probably, as its a client
-			GOT_IT.linked_client = H.client // Thus we just give it back to them
+		GOT_IT.link_to(H) // the client ref will disappear if they disconnect neways probably, as its a client. Thus we just give it back to them
 		GOT_IT.second_step() // And give them a second dose of something they already dosed on
 		return
 
 	var/datum/class_select_handler/XTRA_MEATY = new()
-	XTRA_MEATY.linked_client = H.client
+	XTRA_MEATY.link_to(H)
 
 		// Hack for Migrants
 	if(advclass_rolls_override)
@@ -104,9 +105,10 @@ SUBSYSTEM_DEF(role_class_handler)
 		//XTRA_MEATY.PQ_boost_divider = 10
 	else
 		var/datum/job/roguetown/RT_JOB = SSjob.GetJob(H.job)
-		if(LAZYLEN(RT_JOB.advclass_cat_rolls))
+		if(LAZYLEN(RT_JOB?.advclass_cat_rolls))
 			XTRA_MEATY.class_cat_alloc_attempts = RT_JOB.advclass_cat_rolls
 		else // no advclasses here sire
+			qdel(XTRA_MEATY)
 			H.queue_ducal_spawn_setup()
 			return
 
@@ -172,15 +174,13 @@ SUBSYSTEM_DEF(role_class_handler)
 		picked_class.boost_by_plus_power(plus_factor, H)
 
 	if(related_handler.register_id)
-		add_class_register_msg(related_handler.register_id, "[H.real_name] is the [picked_class.name]", related_handler.linked_client.mob)
+		add_class_register_msg(related_handler.register_id, "[H.real_name] is the [picked_class.name]", related_handler.linked_mob)
 
 
 	// In retrospect, If I don't just delete these Ill have to actually attempt to keep track of when a byond browser window is actually open lol
 	// soooo..... this will be the place where we take it out, as it means they finished class selection, and we can safely delete the handler.
 	related_handler.ForceCloseMenus() // force menus closed
 
-	// Remove the key from the list and with it the value too
-	class_select_handlers.Remove(related_handler.linked_client.ckey)
 	// Call qdel on it
 	qdel(related_handler)
 
@@ -197,6 +197,12 @@ SUBSYSTEM_DEF(role_class_handler)
 
 				if(target_datum in found_menu.rolled_classes) // We found the target datum in one of the classes they rolled aka in the list of options they got visible,
 					found_menu.rolled_class_is_full(target_datum) //	inform the datum of its error.
+			return
+
+		for(var/handler_ckey in class_select_handlers)
+			var/datum/class_select_handler/open_menu = class_select_handlers[handler_ckey]
+			if(open_menu.cur_picked_class == target_datum)
+				SStgui.update_uis(open_menu)
 
 /datum/controller/subsystem/role_class_handler/proc/get_advclass_by_name(advclass_name)
 	return classes_by_name[advclass_name]

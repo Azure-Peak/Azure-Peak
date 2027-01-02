@@ -4,12 +4,11 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   subtitleStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 import { AvisaTab } from './Noticeboard/AvisaTab';
 import { PostingsTab } from './Noticeboard/PostingsTab';
@@ -21,9 +20,15 @@ export const Noticeboard = () => {
   const [tab, setTab] = useState<TabKey>('postings');
 
   return (
-    <Window title="Noticeboard" width={1000} height={760} theme="parchment">
+    <Window
+      title={`The Notice Board of ${data.realm_name || 'the realm'}`}
+      width={1000}
+      height={760}
+      material="wood"
+      theme="skin_leatherbound:wood"
+    >
       <Window.Content scrollable>
-        <div style={{ ...pageStyle, position: 'relative' }}>
+        <ParchmentPage>
           <button
             type="button"
             title={`Refresh market data (${data.market_refresh_cooldown}s cooldown)`}
@@ -37,11 +42,7 @@ export const Noticeboard = () => {
           >
             ↻
           </button>
-          <div style={titleStyle}>The Notice Board</div>
-          <div style={subtitleStyle}>
-            of {data.realm_name || 'the realm'} &middot; postings of the realm
-            and her commons
-          </div>
+          <div style={subtitleStyle}>Postings of the realm and her commons</div>
           <hr style={rulerStyle} />
 
           <div style={tabBarStyle}>
@@ -68,7 +69,8 @@ export const Noticeboard = () => {
           {tab === 'postings' && <PostingsTab data={data} act={act} />}
           {tab === 'avisa' && <AvisaTab data={data} act={act} />}
           {tab === 'roster' && <RosterTab data={data} act={act} />}
-        </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--snail-hunt" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

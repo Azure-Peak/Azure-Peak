@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Input } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
+import { formatMammon } from '../common/format';
 import {
   denseRowStyle,
   ellipsisCellStyle,
@@ -14,7 +15,6 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
   subTabBarStyle,
   subTabStyle,
 } from '../common/parchment';
@@ -26,7 +26,6 @@ import {
   TrialBalancePanel,
 } from './LedgerReports';
 import type { Data, LedgerEntry, LedgerView as LedgerViewName } from './types';
-import { formatMammon } from '../common/format';
 
 const VIEWS: { id: LedgerViewName; label: string }[] = [
   { id: 'journal', label: 'Journal' },
@@ -69,8 +68,8 @@ const LedgerRow = (props: { entry: LedgerEntry }) => {
   const { color, prefix } = signFor(entry);
   const legs = entry.legs || [];
   return (
-    <div style={{ borderBottom: `1px dashed ${INK_FAINT}` }}>
-      <div style={{ ...denseRowStyle, borderBottom: 'none' }}>
+    <div style={{ padding: '1px 6px' }}>
+      <div style={denseRowStyle}>
         <div style={{ flexShrink: 0, width: '36px', color: INK_FAINT }}>
           {entry.no ? `#${entry.no}` : ''}
         </div>
@@ -118,7 +117,9 @@ const LedgerRow = (props: { entry: LedgerEntry }) => {
             color: INK_SOFT,
           }}
         >
-          <div style={{ ...ellipsisCellStyle, paddingLeft: leg.cr ? '18px' : 0 }}>
+          <div
+            style={{ ...ellipsisCellStyle, paddingLeft: leg.cr ? '18px' : 0 }}
+          >
             {leg.cr ? 'To ' : 'Dr '}
             {leg.account}
           </div>
@@ -156,7 +157,14 @@ export const LedgerView = (props: { data: Data }) => {
 
   if (!page) {
     return (
-      <div style={{ color: INK_SOFT, fontStyle: 'italic', padding: '12px 0' }}>
+      <div
+        className="Parchment__Sheet"
+        style={{
+          padding: '8px 12px',
+          color: INK_SOFT,
+          fontStyle: 'italic',
+        }}
+      >
         Opening the ledger...
       </div>
     );
@@ -165,7 +173,7 @@ export const LedgerView = (props: { data: Data }) => {
   const view = page.view || 'journal';
 
   const tabs = (
-    <div style={subTabBarStyle}>
+    <div style={{ ...subTabBarStyle, margin: '0 0 10px 0' }}>
       {VIEWS.map((v) => (
         <button
           key={v.id}
@@ -191,7 +199,10 @@ export const LedgerView = (props: { data: Data }) => {
       <div>
         {tabs}
         {view === 'ledger' && (
-          <GeneralLedgerPanel chart={page.chart} account={page.account_ledger} />
+          <GeneralLedgerPanel
+            chart={page.chart}
+            account={page.account_ledger}
+          />
         )}
         {view === 'trial' && (
           <TrialBalancePanel
@@ -216,83 +227,95 @@ export const LedgerView = (props: { data: Data }) => {
   return (
     <div>
       {tabs}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          margin: '8px 0',
-        }}
-      >
-        <span
-          style={{
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            color: INK_SOFT,
-          }}
+      <div className="Parchment__Sheet">
+        <div
+          className="Parchment__Header"
+          style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
         >
-          Search:
-        </span>
-        <Input
-          value={draft}
-          onChange={onSearch}
-          placeholder="Account name or reason..."
-          width="240px"
-        />
-        {!!draft && (
+          <span style={{ marginRight: 'auto' }}>General Journal</span>
+          <span
+            style={{
+              fontFamily: SERIF,
+              fontSize: FONT_BODY,
+              fontWeight: 'normal',
+            }}
+          >
+            Search:
+          </span>
+          <Input
+            value={draft}
+            onChange={onSearch}
+            placeholder="Account name or reason..."
+            width="240px"
+          />
           <button
             type="button"
-            style={inkButtonStyle()}
+            style={{
+              ...inkButtonStyle(),
+              visibility: draft ? 'visible' : 'hidden',
+            }}
             onClick={() => onSearch('')}
           >
             Clear
           </button>
-        )}
-      </div>
+        </div>
 
-      <div style={sectionHeaderStyle}>General Journal</div>
+        <div
+          className="Parchment__Rows"
+          style={{ height: '540px', overflowY: 'auto' }}
+        >
+          {entries.length === 0 ? (
+            <div
+              style={{
+                color: INK_SOFT,
+                fontStyle: 'italic',
+                padding: '8px 12px',
+              }}
+            >
+              {page.filtered
+                ? 'No ledger entries match that search.'
+                : 'The ledger is empty.'}
+            </div>
+          ) : (
+            entries.map((entry, i) => <LedgerRow key={i} entry={entry} />)
+          )}
+        </div>
 
-      <div style={{ height: '540px', overflowY: 'auto' }}>
-        {entries.length === 0 ? (
-          <div
-            style={{ color: INK_SOFT, fontStyle: 'italic', padding: '8px 0' }}
+        <div
+          className="Parchment__Header"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            borderBottomWidth: 0,
+          }}
+        >
+          <button
+            type="button"
+            style={inkButtonStyle({ disabled: !canPrev })}
+            disabled={!canPrev}
+            onClick={() => canPrev && act('ledger_page', { page: pageNum - 1 })}
           >
-            {page.filtered
-              ? 'No ledger entries match that search.'
-              : 'The ledger is empty.'}
-          </div>
-        ) : (
-          entries.map((entry, i) => <LedgerRow key={i} entry={entry} />)
-        )}
-      </div>
-
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginTop: '10px',
-        }}
-      >
-        <button
-          type="button"
-          style={inkButtonStyle({ disabled: !canPrev })}
-          disabled={!canPrev}
-          onClick={() => canPrev && act('ledger_page', { page: pageNum - 1 })}
-        >
-          &lsaquo; Newer
-        </button>
-        <span style={{ color: INK_FAINT, fontSize: FONT_BODY }}>
-          Page {pageNum} &middot; {page.shown} shown
-        </span>
-        <button
-          type="button"
-          style={inkButtonStyle({ disabled: !hasMore })}
-          disabled={!hasMore}
-          onClick={() => hasMore && act('ledger_page', { page: pageNum + 1 })}
-        >
-          Older &rsaquo;
-        </button>
+            &lsaquo; Newer
+          </button>
+          <span
+            style={{
+              color: INK,
+              fontSize: FONT_BODY,
+              fontWeight: 'normal',
+            }}
+          >
+            Page {pageNum} &middot; {page.shown} shown
+          </span>
+          <button
+            type="button"
+            style={inkButtonStyle({ disabled: !hasMore })}
+            disabled={!hasMore}
+            onClick={() => hasMore && act('ledger_page', { page: pageNum + 1 })}
+          >
+            Older &rsaquo;
+          </button>
+        </div>
       </div>
     </div>
   );

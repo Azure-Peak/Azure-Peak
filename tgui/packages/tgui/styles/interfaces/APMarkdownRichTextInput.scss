@@ -97,8 +97,10 @@
     margin: 0 !important;
   }
 
-  .ProseMirror-placeholder {
+  .ProseMirror[data-placeholder]::before {
+    content: attr(data-placeholder);
     color: var(--input-color-placeholder);
     position: absolute;
+    pointer-events: none;
   }
 }

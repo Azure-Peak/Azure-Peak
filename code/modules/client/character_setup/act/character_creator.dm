@@ -20,6 +20,10 @@
 	if(.)
 		return
 
+	. = ui_act_character_creator_familiar(action, params, ui, state)
+	if(.)
+		return
+
 	. = ui_act_character_creator_identity(action, params, ui, state)
 	if(.)
 		return
@@ -46,24 +50,6 @@ Add a new override in your modular folder that looks like this:
 	var/mob/user = ui.user
 
 	switch(action)
-		if("export_save")
-			user.client.export_savefile()
-			return CHARACTER_ACT_PREVIEW_UPDATE
-		if("playerquality")
-			check_pq_menu(user.ckey)
-			return CHARACTER_ACT_DATA_UPDATE
-		if("triumphs")
-			user.show_triumphs_list()
-			return CHARACTER_ACT_DATA_UPDATE
-		if("agevet")
-			if(!user.check_agevet())
-				to_chat(user, span_info("- You are a whitelisted player with full access to the server's features. If you'd also like to show others that you've been <b>AGE-VERIFIED</b> with a censored ID, you can open a ticket in Azure Peak's <b>#vet-here</b> channel. If you are already verified on Discord, but not in-game, ahelp. Note that this is a purely optional process, and - besides awarding a special header for your flavortext - doesn't affect you in any other way."))
-			else
-				to_chat(user, span_love("- You have been successfully <b>AGE-VERIFIED!</b>"))
-			return CHARACTER_ACT_DATA_UPDATE
-		if("changelog")
-			user.client.changelog()
-			return CHARACTER_ACT_DATA_UPDATE
 		if("save")
 			save_preferences()
 			save_character()
@@ -89,7 +75,10 @@ Add a new override in your modular folder that looks like this:
 			INVOKE_ASYNC(character_preview_view, TYPE_PROC_REF(/atom/movable/screen/map_view/char_preview, jiggle_map))
 			return CHARACTER_ACT_DATA_UPDATE
 		if("rotate_character_preview")
-			character_preview_view?.setDir(turn(character_preview_view.dir, -90))
+			character_preview_view?.rotate()
+			return CHARACTER_ACT_DATA_UPDATE
+		if("set_preview_four_facings")
+			character_preview_view?.set_four_facings(params["value"])
 			return CHARACTER_ACT_DATA_UPDATE
 		if("set_preview_background")
 			character_preview_view?.preview_background.set_background(params["bg"])
@@ -101,11 +90,8 @@ Add a new override in your modular folder that looks like this:
 			cycle_boner_preview()
 			return CHARACTER_ACT_PREVIEW_UPDATE
 		if("headshot")
-			to_chat(user, span_notice("Please use a relatively SFW image of the head and shoulder area to maintain immersion level. Lastly, [span_bold("do not use a real life photo or use any image that is less than serious.")]"))
-			to_chat(user, span_notice("If the photo doesn't show up properly in-game, ensure that it's a direct image link that opens properly in a browser."))
-			to_chat(user, span_notice("Keep in mind that the photo will be downsized to 325x325 pixels, so the more square the photo, the better it will look."))
-			var/new_headshot_link = tgui_input_text(user, "Input the headshot link (https, hosts: gyazo, lensdump, imgbox, catbox, file garden):", "Headshot", headshot_link, max_length = MAX_MESSAGE_LEN, encode = FALSE)
-			if(new_headshot_link == null)
+			var/new_headshot_link = get_submitted_text(params, MAX_MESSAGE_LEN)
+			if(isnull(new_headshot_link))
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_headshot_link == "")
 				verbose_pref_log_change(user, "notice", "Headshot", html_encode(headshot_link), "")
@@ -119,8 +105,7 @@ Add a new override in your modular folder that looks like this:
 			log_game("[user] has set their Headshot image to '[html_encode(headshot_link)]'.")
 			return CHARACTER_ACT_DATA_UPDATE
 		if("headshot_artist_credit")
-			to_chat(user, span_notice("This space is for the name of the artist who made this headshot; it'll be displayed underneath the headshot in the examine window."))
-			var/new_artist_credit = tgui_input_text(user, "Input the credit for the headshot's artist:", "Headshot", headshot_artist_credit, max_length = MAX_NAME_LEN, encode = TRUE)
+			var/new_artist_credit = get_submitted_text(params, MAX_NAME_LEN, encode = TRUE)
 			if(new_artist_credit == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_artist_credit == "")
@@ -132,8 +117,7 @@ Add a new override in your modular folder that looks like this:
 			to_chat(user, span_notice("Successfully updated headshot credit"))
 			return CHARACTER_ACT_DATA_UPDATE
 		if("headshot_artist_link")
-			to_chat(user, span_notice("If this is set alongside an artist credit, clicking the artist's name will open this link in a browser. It should be used for their website, donation page, or some other way to reach them."))
-			var/new_artist_link = tgui_input_text(user, "Input the link for the headshot's artist:", "Headshot", headshot_artist_link, max_length = MAX_MESSAGE_LEN, encode = FALSE)
+			var/new_artist_link = get_submitted_text(params, MAX_MESSAGE_LEN)
 			if(new_artist_link == null)
 				return CHARACTER_ACT_DATA_UPDATE
 			if(new_artist_link == "")

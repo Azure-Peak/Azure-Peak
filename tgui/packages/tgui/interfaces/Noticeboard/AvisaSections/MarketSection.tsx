@@ -15,6 +15,7 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   stickyLeftCellStyle,
+  tintedInk,
 } from '../../common/parchment';
 import type {
   MarketCategory,
@@ -58,10 +59,11 @@ const feedTitleStyle: React.CSSProperties = {
 const feedRowStyle: React.CSSProperties = {
   display: 'flex',
   justifyContent: 'space-between',
-  padding: '2px 0',
+  margin: '0 var(--p-row-bleed, 0)',
+  padding: '2px var(--p-row-pad, 0)',
   fontSize: FONT_BODY,
   color: INK,
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
 };
 
 const ledgerGridStyle: React.CSSProperties = {
@@ -88,10 +90,13 @@ const ledgerRowStyle: React.CSSProperties = {
   columnGap: 6,
   alignItems: 'center',
   padding: '3px 4px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
   fontSize: FONT_BODY,
   color: INK,
 };
+
+const stripe = (index: number) =>
+  index % 2 === 0 ? 'var(--p-row-stripe, none)' : undefined;
 
 const ledgerNameStyle: React.CSSProperties = {
   overflow: 'hidden',
@@ -102,13 +107,13 @@ const ledgerNameStyle: React.CSSProperties = {
 const fillColor = (fill: number, refused: boolean): string => {
   if (refused) return SEAL_RED;
   if (fill >= FILL_RED) return SEAL_RED;
-  if (fill >= FILL_YELLOW) return '#b8851c';
+  if (fill >= FILL_YELLOW) return SEAL_AMBER;
   return SEAL_GREEN;
 };
 
 const demandColor = (mult: number): string => {
   if (mult >= 1.35) return SEAL_RED;
-  if (mult >= 1.15) return '#b8501c';
+  if (mult >= 1.15) return tintedInk('#b8501c');
   if (mult > DEMAND_WARM) return SEAL_AMBER;
   if (mult < 1) return SEAL_BLUE;
   return INK_FAINT;
@@ -150,7 +155,7 @@ const matrixRealmHeaderStyle: React.CSSProperties = {
 const matrixBucketLabelStyle: React.CSSProperties = {
   ...stickyLeftCellStyle,
   padding: '2px 8px 2px 4px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
   fontWeight: 'bold',
   color: INK,
   whiteSpace: 'nowrap',
@@ -159,7 +164,7 @@ const matrixBucketLabelStyle: React.CSSProperties = {
 const matrixCellStyle: React.CSSProperties = {
   textAlign: 'center',
   padding: '2px 4px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
 };
 
 const RealmDemandMatrix = (props: {
@@ -198,7 +203,7 @@ const RealmDemandMatrix = (props: {
           marginBottom: 4,
         }}
       >
-        What each foreign realm wants. Hail a ship from a realm at the Goldface
+        Demands from each realm. Hail a ship from a realm at the Goldface
         to raise demand for its categories. With no ship in port, Valuables and
         Seafood keep their full price and every other category pays {noShipPct}%
         of its price.
@@ -219,8 +224,8 @@ const RealmDemandMatrix = (props: {
           </tr>
         </thead>
         <tbody>
-          {allBuckets.map((bucket) => (
-            <tr key={bucket}>
+          {allBuckets.map((bucket, i) => (
+            <tr key={bucket} style={{ background: stripe(i) }}>
               <td style={matrixBucketLabelStyle}>{bucket}</td>
               {realmDemandSets.map(({ realm, set }) => (
                 <td key={realm.realm_id} style={matrixCellStyle}>
@@ -280,6 +285,7 @@ export const MarketView = ({
   if (!market || categories.length === 0) {
     return (
       <div
+        className="Parchment__Sheet"
         style={{
           color: INK_FAINT,
           textAlign: 'center',
@@ -294,15 +300,17 @@ export const MarketView = ({
   return (
     <>
       <div style={headerStripStyle}>
-        <div
-          style={{
-            fontWeight: 'bold',
-            fontSize: FONT_TITLE,
-            color: INK,
-          }}
-        >
-          {headerLabel ?? 'State of the Markets'}
-        </div>
+        {headerLabel && (
+          <div
+            style={{
+              fontWeight: 'bold',
+              fontSize: FONT_TITLE,
+              color: INK,
+            }}
+          >
+            {headerLabel}
+          </div>
+        )}
         {market.theme_dispatch && (
           <div
             style={{
@@ -386,10 +394,11 @@ export const MarketView = ({
             </p>
             <p style={{ margin: 0 }}>
               A <b style={{ color: SEAL_AMBER }}>Black Market</b> runs in the
-              shadows. It holds {market.bm_pool_pct}% of the capacity of the legitimate warehouse,
-              takes no demand boost from foreign ships, and its prices are
-              independent of the regular market. Each day, smugglers and small
-              boats clear {market.bm_daily_clear_pct}% of its capacity.
+              shadows. It holds {market.bm_pool_pct}% of the capacity of the
+              legitimate warehouse, takes no demand boost from foreign ships,
+              and its prices are independent of the regular market. Each day,
+              smugglers and small boats clear {market.bm_daily_clear_pct}% of
+              its capacity.
             </p>
           </div>
         )}
@@ -413,8 +422,11 @@ export const MarketView = ({
               No category is in special demand right now.
             </div>
           ) : (
-            hot.map((c) => (
-              <div key={c.category} style={feedRowStyle}>
+            hot.map((c, i) => (
+              <div
+                key={c.category}
+                style={{ ...feedRowStyle, background: stripe(i) }}
+              >
                 <span title={c.category}>{c.category}</span>
                 <span
                   style={{
@@ -446,8 +458,11 @@ export const MarketView = ({
               No warehouse is near capacity.
             </div>
           ) : (
-            crashed.map((c) => (
-              <div key={c.category} style={feedRowStyle}>
+            crashed.map((c, i) => (
+              <div
+                key={c.category}
+                style={{ ...feedRowStyle, background: stripe(i) }}
+              >
                 <span title={c.category}>{c.category}</span>
                 <span
                   style={{
@@ -473,7 +488,7 @@ export const MarketView = ({
                 <span style={{ textAlign: 'right' }}>Warehouse</span>
                 <span style={{ textAlign: 'center' }}>Demand</span>
               </div>
-              {col.map((c) => {
+              {col.map((c, i) => {
                 const refused = c.refused;
                 const fillCol = fillColor(c.fill_ratio, refused);
                 const demCol = demandColor(c.demand_mult);
@@ -481,7 +496,10 @@ export const MarketView = ({
                   ? 'FULL'
                   : `${c.consumed}/${c.capacity}m`;
                 return (
-                  <div key={c.category} style={ledgerRowStyle}>
+                  <div
+                    key={c.category}
+                    style={{ ...ledgerRowStyle, background: stripe(i) }}
+                  >
                     <span style={ledgerNameStyle} title={c.category}>
                       {c.category}
                     </span>

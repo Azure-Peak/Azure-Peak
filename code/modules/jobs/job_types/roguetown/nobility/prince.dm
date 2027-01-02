@@ -30,18 +30,8 @@
 		/datum/advclass/heir/scamp
 	)
 
-/datum/job/roguetown/prince/Topic(href, list/href_list)
-	if(href_list["jobsubclassinfo"])
-		if(!usr)
-			return
-		var/message = get_ducal_heir_preview(GLOB.ducal_heir_relationship)
-		var/datum/browser/popup = new(usr, "subclassslots", "<div style='text-align: center'>Ducal Lineage</div>", nwidth = 425, nheight = 200)
-		popup.set_content(html_encode(message))
-		popup.open(FALSE)
-		if(winexists(usr, "subclassslots"))
-			winset(usr, "subclassslots", "focus=true")
-		return
-	return ..()
+/datum/job/roguetown/prince/open_subclass_slots(mob/user)
+	show_subclass_notes(user, "Ducal Lineage", message = get_ducal_heir_preview(GLOB.ducal_heir_relationship))
 
 /datum/advclass/heir
 	tempo_capable = FALSE

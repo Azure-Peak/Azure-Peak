@@ -11,6 +11,8 @@ import { addScrollableNode, removeScrollableNode } from 'tgui-core/events';
 import { classes } from 'tgui-core/react';
 import { computeBoxClassName, computeBoxProps } from 'tgui-core/ui';
 
+import { SKINS } from './skins';
+
 type BoxProps = React.ComponentProps<typeof Box>;
 
 type Props = Partial<{
@@ -18,24 +20,34 @@ type Props = Partial<{
 }> &
   BoxProps;
 
-const PARCHMENT_VARIANTS: Record<string, (cfg: any) => string> = {
-  parchment: (cfg) => {
-    const skin = cfg?.window?.parchment_skin;
-    if (skin === 'leatherbound') return 'parchment-leatherbound';
-    if (skin === 'classic_black') return 'parchment-classic-black';
-    if (skin === 'vellum') return 'parchment-vellum';
-    return 'parchment';
-  },
+const SKIN_PREFIX = 'skin_';
+
+const resolveTheme = (theme: string, config: any) => {
+  if (theme === 'parchment') {
+    return {
+      name: SKINS[config?.window?.parchment_skin]?.theme ?? 'parchment',
+      texture: config?.window?.texture,
+    };
+  }
+  if (theme.startsWith(SKIN_PREFIX)) {
+    const [skin, texture] = theme.slice(SKIN_PREFIX.length).split(':');
+    return { name: SKINS[skin]?.theme ?? 'parchment', texture };
+  }
+  return { name: theme };
 };
 
 export function Layout(props: Props) {
-  const { className, theme = 'azure_default', children, ...rest } = props;
+  const { className, theme = 'skin_classic_black', children, ...rest } = props;
   const { config } = useBackend();
 
-  const resolveVariant = PARCHMENT_VARIANTS[theme];
-  const resolvedTheme = resolveVariant ? resolveVariant(config) : theme;
-
-  const themeClass = `theme-${resolvedTheme}`;
+  const { name, texture } = resolveTheme(theme, config);
+  const themeClass = classes([
+    `theme-${name}`,
+    config?.window?.textures === 0
+      ? 'textures-off'
+      : texture && texture !== 'default' && `texture-${texture}`,
+    config?.window?.drawings === 0 && 'drawings-off',
+  ]);
 
   useEffect(() => {
     document.documentElement.className = themeClass;

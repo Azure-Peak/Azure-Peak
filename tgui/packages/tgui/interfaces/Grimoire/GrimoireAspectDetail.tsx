@@ -1,3 +1,4 @@
+import { FONT_SMALL, SEAL_RED, tintedInk } from '../common/parchment';
 import { GrimoireChoiceSection } from './GrimoireChoiceSection';
 import { GrimoirePointBuySection } from './GrimoirePointBuySection';
 import { GrimoireSpellEntry } from './GrimoireSpellEntry';
@@ -55,7 +56,7 @@ export const GrimoireAspectDetail = ({
         <div className="AspectPicker__heading">
           <span
             style={
-              aspect.school_color ? { color: aspect.school_color } : undefined
+              aspect.school_color ? { color: tintedInk(aspect.school_color) } : undefined
             }
           >
             {aspect.name}
@@ -63,9 +64,9 @@ export const GrimoireAspectDetail = ({
           {isPendingUnbind && (
             <span
               style={{
-                fontSize: '11px',
+                fontSize: FONT_SMALL,
                 marginLeft: '10px',
-                color: 'rgba(200,100,100,0.8)',
+                color: SEAL_RED,
               }}
             >
               - will be unbound
@@ -77,8 +78,7 @@ export const GrimoireAspectDetail = ({
           <div
             style={{
               fontStyle: 'italic',
-              fontSize: '11px',
-              opacity: 0.5,
+              fontSize: FONT_SMALL,
               marginTop: '-2px',
               marginBottom: '4px',
             }}
@@ -157,12 +157,13 @@ export const GrimoireAspectDetail = ({
       {!readOnly && (
         <div style={{ marginTop: '8px', flexShrink: 0 }}>
           {isPendingUnbind ? (
-            <div
+            <button
+              type="button"
               className="AspectPicker__action-btn AspectPicker__action-btn--caution"
               onClick={() => act('undo_unbind', { path: aspect.path })}
             >
               Cancel Unbind
-            </div>
+            </button>
           ) : isAttuned ? (
             isLocked ? (
               <div
@@ -172,19 +173,21 @@ export const GrimoireAspectDetail = ({
                 Innately bound.
               </div>
             ) : initialSetup ? (
-              <div
+              <button
+                type="button"
                 className="AspectPicker__action-btn AspectPicker__action-btn--remove"
                 onClick={() => act('remove', { path: aspect.path })}
               >
                 Unbind {aspect.name}
-              </div>
+              </button>
             ) : canUnbind ? (
-              <div
+              <button
+                type="button"
                 className="AspectPicker__action-btn AspectPicker__action-btn--remove"
                 onClick={() => act('remove', { path: aspect.path })}
               >
                 Unbind {aspect.name} (cost: {unbindCost})
-              </div>
+              </button>
             ) : (
               <div
                 className="AspectPicker__attunement"
@@ -203,12 +206,13 @@ export const GrimoireAspectDetail = ({
               No {tab} aspect slots remaining.
             </div>
           ) : (
-            <div
+            <button
+              type="button"
               className="AspectPicker__action-btn AspectPicker__action-btn--confirm"
               onClick={() => act('attune', { path: aspect.path })}
             >
               Bind {aspect.name}
-            </div>
+            </button>
           )}
         </div>
       )}

@@ -3,14 +3,12 @@ import { useState } from 'react';
 import {
   FONT_BODY,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_FAINT,
   inkButtonStyle,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
-  sectionHeaderStyle,
 } from '../../common/parchment';
 import type { TabProps } from '../types';
 
@@ -40,8 +38,8 @@ export const BathhouseOrdinanceSection = ({
 
   return (
     <>
-      <div style={sectionHeaderStyle}>Ordinance of the Baths</div>
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Header">Ordinance of the Baths</div>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Status</div>
         <div style={fieldValueStyle}>
           {active ? (
@@ -53,7 +51,7 @@ export const BathhouseOrdinanceSection = ({
           )}
         </div>
       </div>
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Tithe this week</div>
         <div style={fieldValueStyle}>
           <span style={{ color: SEAL_AMBER, fontWeight: 'bold' }}>
@@ -126,9 +124,7 @@ export const BathhouseOrdinanceSection = ({
               }
             </p>
             <p style={{ margin: 0, color: INK_FAINT }}>
-              {
-                `The Bishop and the Bathmaster each hold the seal. Either can break or restore the Ordinance. After that, it can't be changed again for ${data.bathhouse_ordinance_cooldown_minutes} minutes.`
-              }
+              {`The Bishop and the Bathmaster each hold the seal. Either can break or restore the Ordinance. After that, it can't be changed again for ${data.bathhouse_ordinance_cooldown_minutes} minutes.`}
             </p>
           </div>
         )}

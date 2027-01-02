@@ -1,19 +1,17 @@
+import { formatMammon } from '../../common/format';
 import {
   cardStyle,
   FONT_BODY,
   INK,
   INK_FAINT,
   INK_SOFT,
-  PARCHMENT_SHADOW,
   pageStyle,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
 } from '../../common/parchment';
 import type { FundLogEntry, HarborData } from '../types';
-import { formatMammon } from '../../common/format';
 
 const labelStyle = {
   fontFamily: SERIF,
@@ -40,8 +38,6 @@ const BalanceCard = (props: { balance: number }) => (
   <div
     style={{
       ...cardStyle,
-      marginTop: '4px',
-      marginBottom: '6px',
       padding: '4px 12px',
       display: 'grid',
       gridTemplateColumns: '1fr auto',
@@ -64,8 +60,8 @@ const BalanceCard = (props: { balance: number }) => (
 );
 
 const StatRow = (props: { label: string; value: string; tone?: string }) => (
-  <>
-    <span style={{ color: INK }}>{props.label}</span>
+  <div className="Parchment__Field">
+    <span style={{ flex: 1, color: INK }}>{props.label}</span>
     <span
       style={{
         ...valueStyle,
@@ -76,7 +72,7 @@ const StatRow = (props: { label: string; value: string; tone?: string }) => (
     >
       {props.value}
     </span>
-  </>
+  </div>
 );
 
 const FundLogRow = (props: { entry: FundLogEntry }) => {
@@ -89,8 +85,7 @@ const FundLogRow = (props: { entry: FundLogEntry }) => {
         display: 'grid',
         gridTemplateColumns: 'minmax(0, 1fr) 80px',
         columnGap: '8px',
-        padding: '3px 4px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        padding: '4px 12px',
         fontSize: FONT_BODY,
         color: INK,
       }}
@@ -128,28 +123,9 @@ export const LedgerTab = (props: { harbor?: HarborData }) => {
     <div style={pageStyle}>
       <BalanceCard balance={ledger.merchant_fund_balance} />
 
-      <div
-        style={{
-          ...cardStyle,
-          marginTop: '0',
-          marginBottom: '6px',
-          padding: '6px 12px',
-        }}
-      >
-        <div
-          style={{ ...sectionHeaderStyle, marginTop: 0, marginBottom: '4px' }}
-        >
-          Week Audit
-        </div>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: '1fr auto',
-            rowGap: '4px',
-            columnGap: '12px',
-            paddingTop: '4px',
-          }}
-        >
+      <div className="Parchment__Sheet Parchment__Card">
+        <div className="Parchment__Header">Week Audit</div>
+        <div>
           <StatRow
             label="Merchant's levy collected"
             value={`+${formatMammon(ledger.levy_collected)}m`}
@@ -173,27 +149,18 @@ export const LedgerTab = (props: { harbor?: HarborData }) => {
         </div>
       </div>
 
-      <div
-        style={{
-          ...cardStyle,
-          marginTop: '0',
-          marginBottom: '6px',
-          padding: '6px 12px',
-        }}
-      >
-        <div
-          style={{ ...sectionHeaderStyle, marginTop: 0, marginBottom: '4px' }}
-        >
-          Recent Fund Movements
-        </div>
+      <div className="Parchment__Sheet Parchment__Card">
+        <div className="Parchment__Header">Recent Fund Movements</div>
         {ledger.fund_log.length === 0 ? (
           <div style={{ ...noteStyle, padding: '4px 0' }}>
             No movements recorded yet this week.
           </div>
         ) : (
-          ledger.fund_log.map((entry, idx) => (
-            <FundLogRow key={idx} entry={entry} />
-          ))
+          <div className="Parchment__Rows" style={{ margin: '0 -12px' }}>
+            {ledger.fund_log.map((entry, idx) => (
+              <FundLogRow key={idx} entry={entry} />
+            ))}
+          </div>
         )}
         {ledger.fund_log.length > 0 && (
           <div style={{ ...noteStyle, marginTop: '6px' }}>
@@ -203,25 +170,14 @@ export const LedgerTab = (props: { harbor?: HarborData }) => {
         )}
       </div>
 
-      <div
-        style={{
-          ...cardStyle,
-          marginTop: '0',
-          marginBottom: '6px',
-          padding: '6px 12px',
-        }}
-      >
-        <div
-          style={{ ...sectionHeaderStyle, marginTop: 0, marginBottom: '4px' }}
-        >
-          Silverface Margin
-        </div>
+      <div className="Parchment__Sheet Parchment__Card">
+        <div className="Parchment__Header">Silverface Margin</div>
         {harbor.favor.gnome_unlocked ? (
           <>
             <div style={{ ...noteStyle, marginBottom: '4px' }}>
               By writ of the Azurian Guild of Porters and Stevedores, the public
               stalls now run under their hand. They take their cost in labour
-              and pay the margin of <b>+{ledger.silverface_margin_percent}%</b>
+              and pay the margin of <b>+{ledger.silverface_margin_percent}%</b>{' '}
               on every sale into the Merchant Fund. You can change the rate in
               the Management tab.
             </div>

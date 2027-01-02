@@ -3,13 +3,11 @@ import { useState } from 'react';
 import {
   FONT_BODY,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_FAINT,
   inkButtonStyle,
   inkInputStyle,
   SEAL_AMBER,
-  sectionHeaderStyle,
 } from '../../common/parchment';
 import type { FundEntry, TabProps } from '../types';
 
@@ -28,7 +26,7 @@ export const WithdrawSection = ({
 
   return (
     <>
-      <div style={sectionHeaderStyle}>Direct Withdrawal</div>
+      <div className="Parchment__Header">Direct Withdrawal</div>
       {!!fund.withdraw_rule && (
         <div
           style={{
@@ -40,7 +38,7 @@ export const WithdrawSection = ({
           {fund.withdraw_rule}
         </div>
       )}
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Amount</div>
         <div style={fieldValueStyle}>
           <input

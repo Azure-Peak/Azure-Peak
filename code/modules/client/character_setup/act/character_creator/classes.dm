@@ -3,11 +3,12 @@
 
 	switch(action)
 		if("select_joblessrole")
-			switch(joblessrole)
-				if(RETURNTOLOBBY)
-					joblessrole = BERANDOMJOB
-				if(BERANDOMJOB)
-					joblessrole = RETURNTOLOBBY
+			var/new_role = params["value"]
+			if(isnull(new_role))
+				new_role = joblessrole == RETURNTOLOBBY ? BERANDOMJOB : RETURNTOLOBBY
+			if(new_role == joblessrole || !(new_role in list(RETURNTOLOBBY, BERANDOMJOB)))
+				return CHARACTER_ACT_DATA_UPDATE
+			joblessrole = new_role
 			verbose_pref_log_change(user, "notice", "If Role Unavailable", joblessrole == RETURNTOLOBBY ? "Get Random Job" : "Return To Lobby", joblessrole == BERANDOMJOB ? "Get Random Job" : "Return To Lobby")
 			return CHARACTER_ACT_DATA_UPDATE
 		if("set_job_preference")
@@ -31,17 +32,6 @@
 			verbose_pref_log_notification(user, "notice", "[title] preference set to [level == JP_HIGH ? "High" : level == JP_MEDIUM ? "Medium" : level == JP_LOW ? "Low" : "Never"]")
 			SetJobPreferenceLevel(job, level)
 			return CHARACTER_ACT_DATA_UPDATE // note: change this if we ever readd job clothing preview
-		if("subprefs")
-			var/title = params["job"]
-			if(!istext(title))
-				return CHARACTER_ACT_DATA_UPDATE
-
-			var/datum/job/job = SSjob.GetJob(title)
-			if(!job || !job.has_subprefs)
-				return CHARACTER_ACT_DATA_UPDATE
-
-			job.update_subprefs_window(user)
-			return CHARACTER_ACT_DATA_UPDATE
 		if("explainjob")
 			var/title = params["job"]
 			if(!istext(title))

@@ -56,7 +56,7 @@
 	var/datum/customizer_entry/organ/eyes/eyes_entry = entry
 	switch(params["customizer_task"])
 		if("eye_color")
-			var/new_color = tgui_color_picker(user, "Choose your eyes color:", "Eye Color", eyes_entry.eye_color)
+			var/new_color = prefs.pick_character_color(user, "Choose your eyes color:", "Eye Color", eyes_entry.eye_color)
 			if(new_color)
 				prefs.verbose_pref_log_change(user, "notice", "\"[name]\" eye color", eyes_entry.eye_color, new_color)
 				eyes_entry.eye_color = new_color
@@ -72,7 +72,7 @@
 		if("second_eye_color")
 			if(!allows_heterochromia)
 				return TRUE
-			var/new_color = tgui_color_picker(user, "Choose your eyes' secondary color:", "Secondary Eye Color", eyes_entry.second_color)
+			var/new_color = prefs.pick_character_color(user, "Choose your eyes' secondary color:", "Secondary Eye Color", eyes_entry.second_color)
 			if(new_color)
 				prefs.verbose_pref_log_change(user, "notice", "\"[name]\" secondary eye color", eyes_entry.second_color, new_color)
 				eyes_entry.second_color = new_color

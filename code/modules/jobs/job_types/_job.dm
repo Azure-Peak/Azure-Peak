@@ -188,11 +188,24 @@
 	var/quest_claim_lowpop_allowed = FALSE
 	var/quest_claim_solo_allowed = FALSE
 
-	///Whether this class has additional preferences specific to it, like bounties for wretch. Make sure to also put handling for it in the job's /Topic! See wretch.dm for an example. Note that this is true-by-default because the default handler handles advclass selection
+	///Whether this class has additional preferences specific to it, like bounties for wretch. Note that this is true-by-default because most roles have a subclass to pick.
 	var/has_subprefs = TRUE
 
-	/// Default state of the subprefs; for most roles, this will just be the subclass selection.
-	var/list/default_subprefs = list("favorite_advclass" = null)
+	var/list/subpref_types = list(/datum/job_subpref/choice/subclass)
+	var/list/subprefs
+
+/datum/job/proc/uses_subprefs()
+	return has_subprefs && length(advclass_cat_rolls)
+
+/datum/job/proc/get_subprefs()
+	if(!subprefs)
+		subprefs = list()
+		for(var/subpref_type in subpref_types)
+			subprefs += new subpref_type()
+	return subprefs
+
+/datum/job/proc/shown_in_class_setup()
+	return spawn_positions || always_show_on_latechoices
 
 ///Returns the client's subprefs list for this job, initializing it if it does not exist. Will be null if the client or prefs are null.
 /datum/job/proc/get_roleprefs(client/C)
@@ -204,29 +217,8 @@
 	if(!prefs.job_subprefs || !islist(prefs.job_subprefs))
 		prefs.job_subprefs = list()
 	if(!prefs.job_subprefs[title])
-		prefs.job_subprefs[title] = default_subprefs.Copy()
+		prefs.job_subprefs[title] = list()
 	return prefs.job_subprefs[title]
-
-/datum/job/proc/update_subprefs_window(mob/user)
-	if(!advclass_cat_rolls)
-		return
-	var/client/C = usr.client
-	if(!C || !C.prefs)
-		return
-	var/list/roleprefs = get_roleprefs(C)
-	var/datum/advclass/favorite = roleprefs["favorite_advclass"]
-	var/favorite_name = favorite ? favorite::name : "Choose"
-	var/HTML = {"
-		<i>You can choose a favorite subclass here. You'll automatically select this subclass on roundstart if possible.</i><br/><br/>
-		<b>Selected class:</b> <a href="?src=[REF(src)];class=1">[favorite_name]</a>
-		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>
-	"}
-	// the fact that the window width/height will be different each time is the main reason this isn't all done in a parent proc on /datum/job
-	var/datum/browser/popup = new(user, "[JOB_SUBPREFS_WINDOW_ID]", "<div align='center'>[title] Preferences</div>", 500, 250)
-	popup.set_content(HTML)
-	popup.open(FALSE)
-	if(winexists(usr, "[JOB_SUBPREFS_WINDOW_ID]"))
-		winset(usr, "[JOB_SUBPREFS_WINDOW_ID]", "focus=true")
 
 /proc/is_quest_claim_barred(mob/user, towner_posting = FALSE)
 	if(!user?.mind)
@@ -736,252 +728,56 @@
 	var/datum/class_preview/preview = new(title, classes, src)
 	preview.open(user)
 
-/datum/job/proc/show_explain(mob/user)
-	if(!class_setup_examine)
-		to_chat(user, span_danger("[title] does not allow examining it!"))
-		return
-	var/list/dat = list()
-	var/show_job_traits = TRUE
-	var/sclass_count = 0
-	if(length(job_subclasses) && length(job_stats))
-		CRASH("[REF(src)] has definitions for both class and subclass stats. Likely not intended, and they will stack!")
-	if(length(job_subclasses))
-		dat += "This class has the following subclasses: "
-		for(var/sclass in job_subclasses)
-			sclass_count++
-			var/datum/advclass/adv = sclass
-			var/datum/advclass/adv_ref = SSrole_class_handler.get_advclass_by_name(initial(adv.name))
-			dat += "<details><summary><b><font color ='#ece9e9'>[adv_ref.name]</font></b></summary>"
-			dat += "<table align='center'; width='100%'; height='100%';border: 1px solid white;border-collapse: collapse>"
-			dat += "<tr style='vertical-align:top'>"
-			dat += "<td width = 70%><i><font color ='#ece9e9'>[adv_ref.tutorial]</font></i></td>"
-			dat += "<td width = 30%; style='text-align:right'>"
-			if(length(adv_ref.subclass_stats))
-				dat += "<font color ='#7a4d0a'>Stat Bonuses:</font><font color ='#d4b164'>"
-				for(var/stat in adv_ref.subclass_stats)
-					dat += "<br>[capitalize(stat)]: <b>[adv_ref.subclass_stats[stat] < 0 ? "<font color = '#cf2a2a'>" : "<font color = '#91cf68'>"]\Roman[adv_ref.subclass_stats[stat]]</font></b>"
-			dat += "<br></td></tr></table></font>"
-			if(length(adv_ref.adv_stat_ceiling))
-				dat += "["<font color = '#cf2a2a'><b>This subclass has the following stat limits: "]</b></font><br>"
-				dat += " | "
-				for(var/stat in adv_ref.adv_stat_ceiling)
-					dat += "["[capitalize(stat)]: <b>\Roman[adv_ref.adv_stat_ceiling[stat]]</b>"] | "
-				dat += "<i><br>Regardless of your statpacks or race choice, you will not be able to exceed these stats on spawn.</i></font>"
-			if(LAZYLEN(adv_ref.subclass_mage_aspects))
-				var/list/aspect_cfg = adv_ref.subclass_mage_aspects
-				dat += "<font color = '#a3a7e0'><b>Mage Aspects:</b><br>"
-				if(aspect_cfg["mastery"])
-					dat += "Mastery: <b>Unlocked</b><br>"
-				if(aspect_cfg["major"] > 0)
-					dat += "Major Aspects: <b>[aspect_cfg["major"]]</b><br>"
-				if(aspect_cfg["minor"] > 0)
-					dat += "Minor Aspects: <b>[aspect_cfg["minor"]]</b><br>"
-				if(aspect_cfg["utilities"] > 0)
-					dat += "Utility Slots: <b>[aspect_cfg["utilities"]]</b><br>"
-				if(LAZYLEN(aspect_cfg["locked_aspects"]))
-					dat += "Innate: "
-					var/list/locked = aspect_cfg["locked_aspects"]
-					for(var/aspect_path in locked)
-						var/datum/magic_aspect/A = aspect_path
-						dat += "<b>[initial(A.name)]</b> "
-					dat += "<br>"
-				if(LAZYLEN(aspect_cfg["unlocked_aspects"]))
-					dat += "Unlocked: "
-					var/list/unlocked = aspect_cfg["unlocked_aspects"]
-					for(var/aspect_path in unlocked)
-						var/datum/magic_aspect/A = aspect_path
-						dat += "<b>[initial(A.name)]</b> "
-					dat += "<br>"
-				if(islist(aspect_cfg["variants"]))
-					var/list/overrides = aspect_cfg["variants"]
-					for(var/aspect_path in overrides)
-						var/datum/magic_aspect/A = aspect_path
-						dat += "Tradition: <b>[capitalize(overrides[aspect_path])] [initial(A.name)]</b><br>"
-				dat += "</font>"
-			if(length(adv_ref.subclass_languages))
-				dat += "<details><summary><i>Known Languages</i></summary>"
-				for(var/i in 1 to length(adv_ref.subclass_languages))
-					var/datum/language/lang = adv_ref.subclass_languages[i]
-					dat += "<i>[initial(lang.name)][i == length(adv_ref.subclass_languages) ? "" : ", "]</i>"
-				dat += "</details>"
-			dat += "<table align='center'; width='100%'; height='100%';border: 1px solid white;border-collapse: collapse>"
-			dat += "<tr style='vertical-align:top'>"
-			dat += "<td width = 50%>"	//Table for SubClass Traits | Class Skills
-			if(length(adv_ref.traits_applied) || (!length(adv_ref.traits_applied) && length(job_traits)))
-				var/list/traitlist
-				if(length(adv_ref.traits_applied))
-					traitlist = adv_ref.traits_applied
-					dat += "<font color ='#7a4d0a'><b>Sub</b>class Traits:</font> "
-				else if(!length(adv_ref.traits_applied) && length(job_traits))
-					traitlist = job_traits
-					show_job_traits = FALSE
-					dat += "<font color ='#7a4d0a'><b>Class</b> Traits:</font> "
-				for(var/trait in traitlist)
-					dat += "<details><summary><i><font color ='#ccbb82'>[trait]</font></i></summary>"
-					dat += "<i><font color = '#a3ffe0'>[GLOB.roguetraits[trait]]</font></i></details>"
-				dat += "</font>"
-				dat += "<br>"
-			if(length(adv_ref.subclass_stashed_items))
-				dat += "<br><font color ='#7a4d0a'>Stashed Items:</font><font color ='#d4b164'>"
-				for(var/stashed_item in adv_ref.subclass_stashed_items)
-					dat += "<br> - <i>[stashed_item]</i>"
-				dat += "</font>"
-			if(length(adv_ref.subclass_virtues))
-				dat += "<br><font color ='#7a4d0a'>Subclass Virtues:</font><font color ='#d4b164'>"
-				for(var/virtue_type in adv_ref.subclass_virtues)
-					var/datum/virtue/virtue = virtue_type
-					dat += "<br> - <i>[initial(virtue.name)]</i>"
-				dat += "</font>"
-			dat += "</td>"	//Trait Table end
-			if(length(adv_ref.subclass_skills))
-				dat += "<td width = 50%; style='text-align:right'>"
-				var/list/notable_skills = list()
-				for(var/sk in adv_ref.subclass_skills)
-					if(adv_ref.subclass_skills[sk] >= SKILL_LEVEL_JOURNEYMAN)
-						notable_skills[sk] = adv_ref.subclass_skills[sk]
-					else if(ispath(sk, /datum/skill/combat))
-						notable_skills[sk] = adv_ref.subclass_skills[sk]
-				if(!length(notable_skills))	//Nothing above Jman AND no Combat skills.
-					dat += "<i>This subclass has no notable skills.</i>"
-				else
-					notable_skills = sortTim(notable_skills,/proc/cmp_numeric_dsc, TRUE)
-					var/max_skills = 5	//We don't want to print out /all/ of them, as it messes up the formatting.
-					dat += "<font color ='#7a4d0a'>Notable Skills: </font>"
-					for(var/sk in notable_skills)
-						if(max_skills > 0)
-							var/datum/skill/skill = sk
-							dat += "<font color ='#d4b164'><br>[initial(skill.name)] — [SSskills.level_names[notable_skills[sk]]]</font>"
-							max_skills--
-					LAZYCLEARLIST(notable_skills)
-			dat += "</td></tr></table>"//Skill table end
-			if(length(adv_ref.subclass_choices))
-				dat += "<details><summary><i>Choices</i></summary>"
-				for(var/datum/class_choice/choice as anything in adv_ref.subclass_choices)
-					dat += choice.get_preview_string()
-				dat += "</details>"
-			if(adv_ref.extra_context)
-				dat += "<font color ='#a06c1e'>[adv_ref.extra_context]"
-				dat += "<br></font>"
+/datum/job/proc/open_subclass_slots(mob/user)
+	var/list/entries = list()
+	for(var/datum/advclass/subclass_type as anything in job_subclasses)
+		var/datum/advclass/subclass = SSrole_class_handler.get_advclass_by_name(initial(subclass_type.name))
+		if(!subclass || subclass.maximum_possible_slots == -1)
+			continue
+		var/full = subclass.total_slots_occupied >= subclass.maximum_possible_slots
+		entries += list(list(
+			"name" = subclass.name,
+			"slots" = full ? "Full!" : "[subclass.total_slots_occupied] / [subclass.maximum_possible_slots]",
+			"full" = full,
+		))
+	show_subclass_notes(user, title, entries)
 
-			if(istype(adv_ref.age_mod))
-				dat += adv_ref.age_mod.get_preview_string()
-
-			dat += "</details>"
-	dat += "<hr>"
-	if(length(job_stats))
-		dat += "Starting Stats:<font color ='#d4b164'>"
-		for(var/stat in job_stats)
-			dat += "<br>[capitalize(stat)]: <b>[job_stats[stat] < 0 ? "<font color = '#cf2a2a'>" : "<font color = '#91cf68'>"]\Roman[job_stats[stat]]</font></b>"
-		dat += "</font>"	//Ends the stats colors
-		if(length(stat_ceilings))
-			dat += "["<br><font color = '#cf2a2a'><b>This class has the following stat limits:</b> "]<br>"
-			dat += " | "
-			for(var/stat in stat_ceilings)
-				dat += "["[capitalize(stat)]: <b>\Roman[stat_ceilings[stat]]</b>"] | "
-			dat += "<br><i>Regardless of your statpacks or race choice, you will not be able to exceed these stats on spawn.</i></font>"
-			dat += "</font>"	//Ends the stat limit colors
-	if(length(job_traits) && (show_job_traits || sclass_count > 1))
-		dat += "<b>Class</b></font> Traits: "
-		for(var/trait in job_traits)
-			dat += "<details><summary><i><font color ='#ccbb82'>[trait]</font></i></summary>"
-			dat += "<i><font color = '#a3ffe0'>[GLOB.roguetraits[trait]]</font></i></details>"
-		dat += "</font>"
-	dat += "<br><i>This information is not all-encompassing. Many classes have other quirks and skills that define them.</i>"
-	if(istype(src,/datum/job/roguetown/jester))
-		LAZYCLEARLIST(dat)
-		dat = list("<font color = '#d151ab'><center>Come one, come all, where Psydon Lies! <br>Let Xylix roll the dice, <br>unto our untimely demise! <br>Ahahaha!</center>")
-		dat += "<center><b><font size = 4>STR: ???</b><br>"
-		dat += "<b>WIL: ???</b><br>"
-		dat += "<b>CON: ???</b><br>"
-		dat += "<b>PER: ???</b><br>"
-		dat += "<b>INT: ???</b><br>"
-		dat += "<b>FOR: ???</b><br></center></font>"
-	var/height = 550
-	if(sclass_count >= 10)
-		height = 925
-	var/datum/browser/popup = new(user, "classhelp", "<div style='text-align: center'>[title]</div>", nwidth = 475, nheight = height)
-	popup.set_content(dat.Join())
-	popup.open(FALSE)
-	if(winexists(user, "classhelp"))
-		winset(user, "classhelp", "focus=true")
-
-/datum/job/Topic(href, list/href_list)
-	if(href_list["explainjob"])
-		show_explain(usr)
-	if(href_list["jobsubclassinfo"])
-		var/list/dat = list()
-		for(var/adv in job_subclasses)
-			var/datum/advclass/advpath = adv
-			var/datum/advclass/subclass = SSrole_class_handler.get_advclass_by_name(initial(advpath.name))
-			if(subclass.maximum_possible_slots != -1)
-				dat += "[subclass.name] — <b>"
-				if(subclass.total_slots_occupied >= subclass.maximum_possible_slots)
-					dat += "FULL!"
-				else
-					dat += "[subclass.total_slots_occupied] / [subclass.maximum_possible_slots]"
-				dat += "</b><br>"
-		var/datum/browser/popup = new(usr, "subclassslots", "<div style='text-align: center'>[title]</div>", nwidth = 200, nheight = 300)
-		popup.set_content(dat.Join())
-		popup.open(FALSE)
-		if(winexists(usr, "subclassslots"))
-			winset(usr, "subclassslots", "focus=true")
-	if(href_list["jobadvincomp"])
-		if(!usr)
-			return
-		if(!isdead(usr))
-			return
-		var/mob/dead/D = usr
-		var/client/player = D.client
-		var/list/dat = list()
-		for(var/adv in job_subclasses)
-			var/advdat = ""
-			var/datum/advclass/subclasspath = adv
-			var/datum/advclass/subclass = SSrole_class_handler.get_advclass_by_name(initial(subclasspath.name))
-			if(!subclass)
-				continue
-			var/list/restriction_names = subclass.get_prefs_restriction_names(player)
-			if(length(restriction_names))
-				for(var/restriction_name in restriction_names)
-					advdat += "[restriction_name]<br>"
-				dat += "<font color = '#e4e1e1'><b>[subclass::name]</b></font><br>"
-				dat += advdat
-		var/datum/browser/popup = new(usr, "subclassslots", "<div style='text-align: center'>Subclass Incompatibilities</div>", nwidth = 200, nheight = 300)
-		popup.set_content(dat.Join())
-		popup.open(FALSE)
-		if(winexists(usr, "subclassslots"))
-			winset(usr, "subclassslots", "focus=true")
-	if(href_list["subprefs"]) // display the html for the actual input box here
-		update_subprefs_window(usr)
-	if(href_list["subprefsexit"])
-		usr << browse(null, "window=[JOB_SUBPREFS_WINDOW_ID]") // close subprefs window
-	if(!advclass_cat_rolls)
+/datum/job/proc/open_subclass_incompatibilities(mob/user)
+	if(!isdead(user) || !user.client)
 		return
-	var/client/C = usr.client
-	if(!C)
-		return
-	var/datum/preferences/prefs = C.prefs
-	if(!prefs)
-		return
-	if(!prefs.job_subprefs || !islist(prefs.job_subprefs))
-		prefs.job_subprefs = list()
-	if(!prefs.job_subprefs[title])
-		prefs.job_subprefs[title] = default_subprefs.Copy()
-	var/list/roleprefs = prefs.job_subprefs[title]
+	var/list/entries = list()
+	for(var/datum/advclass/subclass_type as anything in job_subclasses)
+		var/datum/advclass/subclass = SSrole_class_handler.get_advclass_by_name(initial(subclass_type.name))
+		if(!subclass)
+			continue
+		var/list/restriction_names = subclass.get_prefs_restriction_names(user.client)
+		if(length(restriction_names))
+			entries += list(list("name" = subclass.name, "restrictions" = restriction_names))
+	show_subclass_notes(user, "Subclass Incompatibilities", entries)
 
-	if(href_list["class"])
-		var/list/class_sel = list()
-		for(var/ctag in advclass_cat_rolls)
-			var/list/subsystem_ctag_list = SSrole_class_handler.sorted_class_categories[ctag]
-			for(var/datum/advclass/advdatum in subsystem_ctag_list)
-				class_sel[advdatum.name] = advdatum.type
-		var/input = class_sel[tgui_input_list(usr, "What path do your talents follow?", "Subclass Select", class_sel)]
-		if(input)
-			roleprefs["favorite_advclass"] = input
-		update_subprefs_window(usr)
-	if(href_list["subprefsreset"])
-		prefs.job_subprefs[title] = default_subprefs.Copy()
-		update_subprefs_window(usr)
+/datum/job/proc/show_subclass_notes(mob/user, window_title, list/entries, message)
+	if(!user?.client)
+		return
+	user.close_reference_windows(/datum/reference_window/subclass_notes)
+	var/datum/reference_window/subclass_notes/notes = new(window_title, entries, message)
+	notes.ui_interact(user)
+
+/datum/reference_window/subclass_notes
+	interface = "SubclassNotes"
+	var/list/entries
+	var/message
+
+/datum/reference_window/subclass_notes/New(title, list/entries, message)
 	. = ..()
+	src.title = title
+	src.entries = entries
+	src.message = message
+
+/datum/reference_window/subclass_notes/ui_static_data(mob/user)
+	return list(
+		"entries" = entries || list(),
+		"message" = message,
+	)
 
 /datum/job/proc/has_limited_subclasses()
 	if(length(job_subclasses) <= 0)
@@ -1061,7 +857,7 @@
 		"class_setup_examine" = class_setup_examine,
 		"tutorial" = tutorial,
 		"round_contrib_points" = round_contrib_points,
-		"has_subprefs" = has_subprefs,
+		"has_subprefs" = !!uses_subprefs(),
 	)
 
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useBackend } from '../../backend';
 import { formatMammon } from '../common/format';
+import { MinutesLeft } from '../common/MinutesLeft';
 import {
   FONT_BODY,
   FONT_SMALL,
@@ -9,12 +10,9 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
   SEAL_AMBER,
-  sectionHeaderStyle,
   SERIF,
 } from '../common/parchment';
-import { MinutesLeft } from '../common/MinutesLeft';
 import type {
   CommissionCatalogEntry,
   CommissionOrder,
@@ -30,7 +28,6 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const CommissionLine = (props: {
   row: CommissionRow;
   entry?: CommissionCatalogEntry;
-  first: boolean;
   open: boolean;
   onToggle: () => void;
   onCommission: () => void;
@@ -45,8 +42,7 @@ const CommissionLine = (props: {
         gridTemplateColumns: ROW,
         gap: '8px',
         alignItems: 'center',
-        padding: '4px 0',
-        borderTop: `1px ${props.first ? 'solid' : 'dashed'} ${PARCHMENT_SHADOW}`,
+        padding: '4px 12px',
       }}
     >
       <button
@@ -71,7 +67,9 @@ const CommissionLine = (props: {
             {open ? '▴' : '▾'}
           </span>
         )}
-        <div style={{ fontSize: FONT_SMALL, color: INK_SOFT }}>{entry?.desc}</div>
+        <div style={{ fontSize: FONT_SMALL, color: INK_SOFT }}>
+          {entry?.desc}
+        </div>
       </button>
       <span style={{ textAlign: 'right', color: INK }}>
         {formatMammon(row.price)}m
@@ -122,9 +120,11 @@ const CommissionLine = (props: {
 
 const OrderLine = (props: { order: CommissionOrder }) => {
   return (
-    <div style={{ display: 'flex', gap: '8px', padding: '2px 0' }}>
+    <div style={{ display: 'flex', gap: '8px', padding: '4px 12px' }}>
       <span style={{ color: INK }}>{props.order.name}</span>
-      <span style={{ marginLeft: 'auto', fontSize: FONT_SMALL, color: INK_SOFT }}>
+      <span
+        style={{ marginLeft: 'auto', fontSize: FONT_SMALL, color: INK_SOFT }}
+      >
         arrives in <MinutesLeft seconds={props.order.seconds_left} />
       </span>
     </div>
@@ -141,49 +141,65 @@ export const CommissionsView = (props: { data: Data }) => {
 
   return (
     <div>
-      <div style={sectionHeaderStyle}>Special Commission</div>
-      <div style={{ color: INK_SOFT, marginBottom: '8px' }}>
-        Orders are delivered from the Royal Armoury {minutes(lead_minutes)}{' '}
-        after a commission.
-      </div>
-      {kits.map((kit, i) => (
-        <CommissionLine
-          key={kit.ref}
-          row={kit}
-          entry={catalog[kit.ref]}
-          first={i === 0}
-          open={!!open[kit.ref]}
-          onToggle={() => toggle(kit.ref)}
-          onCommission={() => act('place_commission', { ref: kit.ref })}
-        />
-      ))}
-
-      <div style={{ ...sectionHeaderStyle, marginTop: '16px' }}>
-        Local Commission
-      </div>
-      <div style={{ color: INK_SOFT, marginBottom: '8px' }}>
-        Delivered to the warehouse at once.
-      </div>
-      {(local || []).map((row, i) => (
-        <CommissionLine
-          key={row.ref}
-          row={row}
-          entry={catalog[row.ref]}
-          first={i === 0}
-          open={false}
-          onToggle={() => undefined}
-          onCommission={() => act('place_local_commission', { ref: row.ref })}
-        />
-      ))}
-
-      <div style={{ ...sectionHeaderStyle, marginTop: '16px' }}>On Order</div>
-      {orders.length ? (
-        orders.map((order, i) => <OrderLine key={i} order={order} />)
-      ) : (
-        <div style={{ color: INK_FAINT, fontStyle: 'italic' }}>
-          Nothing on order.
+      <div className="Parchment__Sheet" style={{ marginBottom: '10px' }}>
+        <div className="Parchment__Header">Special Commission</div>
+        <div style={{ color: INK_SOFT, padding: '6px 12px' }}>
+          Orders are delivered from the Royal Armoury {minutes(lead_minutes)}{' '}
+          after a commission.
         </div>
-      )}
+        <div className="Parchment__Rows">
+          {kits.map((kit) => (
+            <CommissionLine
+              key={kit.ref}
+              row={kit}
+              entry={catalog[kit.ref]}
+              open={!!open[kit.ref]}
+              onToggle={() => toggle(kit.ref)}
+              onCommission={() => act('place_commission', { ref: kit.ref })}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="Parchment__Sheet" style={{ marginBottom: '10px' }}>
+        <div className="Parchment__Header">Local Commission</div>
+        <div style={{ color: INK_SOFT, padding: '6px 12px' }}>
+          Delivered to the warehouse at once.
+        </div>
+        <div className="Parchment__Rows">
+          {(local || []).map((row) => (
+            <CommissionLine
+              key={row.ref}
+              row={row}
+              entry={catalog[row.ref]}
+              open={false}
+              onToggle={() => undefined}
+              onCommission={() =>
+                act('place_local_commission', { ref: row.ref })
+              }
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="Parchment__Sheet">
+        <div className="Parchment__Header">On Order</div>
+        <div className="Parchment__Rows">
+          {orders.length ? (
+            orders.map((order, i) => <OrderLine key={i} order={order} />)
+          ) : (
+            <div
+              style={{
+                padding: '6px 12px',
+                color: INK_SOFT,
+                fontStyle: 'italic',
+              }}
+            >
+              Nothing on order.
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 };

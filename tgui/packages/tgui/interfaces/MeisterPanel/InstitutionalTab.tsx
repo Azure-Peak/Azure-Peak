@@ -1,11 +1,6 @@
 import { useState } from 'react';
 
-import {
-  cardStyle,
-  INK_SOFT,
-  tabBarStyle,
-  tabStyle,
-} from '../common/parchment';
+import { INK_SOFT, tabBarStyle, tabStyle } from '../common/parchment';
 import { FundView } from './Institutional/FundView';
 import type { TabProps } from './types';
 
@@ -19,7 +14,7 @@ export const InstitutionalTab = ({ data, act }: TabProps) => {
 
   if (!accessibleFunds.length) {
     return (
-      <div style={cardStyle}>
+      <div className="Parchment__Sheet Parchment__Card">
         <div style={{ color: INK_SOFT }}>
           You hold no institutional authority.
         </div>
@@ -30,7 +25,7 @@ export const InstitutionalTab = ({ data, act }: TabProps) => {
   const selectedFund = accessibleFunds.find((f) => f.id === selectedFundId);
 
   return (
-    <div style={cardStyle}>
+    <div className="Parchment__Sheet Parchment__Card">
       <div style={tabBarStyle}>
         {accessibleFunds.map((f) => (
           <div

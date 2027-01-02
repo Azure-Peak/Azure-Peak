@@ -118,7 +118,10 @@
 	song_title = null
 	img_gallery = list()
 	nsfw_img_gallery = list()
-	examine_theme = null
+	examine_theme = initial(examine_theme)
+	examine_texture = initial(examine_texture)
+	textured_flavortext = FALSE
+	textured_ooc_notes = FALSE
 
 	// antag too
 	vampire_skin = null
@@ -143,8 +146,9 @@
 
 	// reset familiar prefs
 	QDEL_NULL(familiar_prefs)
-	familiar_prefs = new /datum/familiar_prefs(src)
+	familiar_prefs = new /datum/familiar_prefs()
 
 	// reset gameplay stuff
 	job_subprefs = list()
 	gear_list = list()
+	loadout_menu?.take_snapshot()

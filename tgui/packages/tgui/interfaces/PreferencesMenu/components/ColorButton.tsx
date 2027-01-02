@@ -15,51 +15,31 @@ export const ensureColorHash = (text: Color) => {
 export const ColorButton = (
   props: React.ComponentProps<typeof Button> & { backgroundColor: Color },
 ) => {
-  let { backgroundColor, color, fluid, height, icon, style, ...rest } = props;
-
-  backgroundColor = ensureColorHash(backgroundColor);
-
-  if (color === undefined) {
-    color = 'transparent';
-  }
-
-  if (fluid === undefined) {
-    fluid = true;
-  }
-
-  if (height === undefined) {
-    height = '100%';
-  }
-
-  // this forces it to be the right width
-  if (icon === undefined) {
-    icon = 'square';
-  }
-
-  if (style === undefined) {
-    style = {
-      border: '1px solid #fff',
-      outline: '1px solid var(--color-border)',
-      color: backgroundColor,
-    };
-  } else {
-    style = {
-      border: '1px solid #fff',
-      outline: '1px solid var(--color-border)',
-      color: backgroundColor,
-      ...style,
-    };
-  }
+  const {
+    color = 'transparent',
+    fluid = true,
+    height = '100%',
+    // this forces it to be the right width
+    icon = 'square',
+    style,
+    ...rest
+  } = props;
+  const backgroundColor = ensureColorHash(props.backgroundColor);
 
   return (
     <Button
+      {...rest}
       backgroundColor={backgroundColor}
       color={color}
       fluid={fluid}
       height={height}
       icon={icon}
-      style={style}
-      {...rest}
+      style={{
+        border: '1px solid var(--pm-swatch-border)',
+        outline: '1px solid var(--color-border)',
+        color: backgroundColor,
+        ...style,
+      }}
     />
   );
 };

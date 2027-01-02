@@ -7,42 +7,17 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
   SEAL_AMBER,
   SEAL_RED,
   SERIF,
+  tintedInk,
 } from '../../common/parchment';
 import type { NoticeboardData, ScoutBlockade, ScoutRegion } from '../types';
 
-const tableStyle: React.CSSProperties = {
-  width: '100%',
-  borderCollapse: 'collapse',
+const tableStyle = {
   fontFamily: SERIF,
   fontSize: FONT_BODY,
-};
-
-const headerCellStyle: React.CSSProperties = {
-  textAlign: 'left',
-  padding: '4px 8px 6px 8px',
-  color: SEAL_AMBER,
-  borderBottom: `1px solid ${INK_FAINT}`,
-};
-
-const headerCellWithDivider: React.CSSProperties = {
-  ...headerCellStyle,
-  borderLeft: `1px dashed ${PARCHMENT_SHADOW}`,
-};
-
-const cellStyle: React.CSSProperties = {
-  padding: '6px 8px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
-  verticalAlign: 'top',
   color: INK,
-};
-
-const cellWithDivider: React.CSSProperties = {
-  ...cellStyle,
-  borderLeft: `1px dashed ${PARCHMENT_SHADOW}`,
 };
 
 export const ScoutsSection = ({ data }: { data: NoticeboardData }) => {
@@ -69,21 +44,23 @@ export const ScoutsSection = ({ data }: { data: NoticeboardData }) => {
       {regions.length === 0 ? (
         <EmptyMessage text="No scout reports yet." />
       ) : (
-        <table style={tableStyle}>
-          <thead>
-            <tr>
-              <th style={headerCellStyle}>Region</th>
-              <th style={headerCellWithDivider}>Danger</th>
-              <th style={headerCellWithDivider}>Blockade</th>
-              <th style={headerCellWithDivider}>Wardens' Word</th>
-            </tr>
-          </thead>
-          <tbody>
-            {regions.map((r) => (
-              <RegionRow key={r.region_name} region={r} />
-            ))}
-          </tbody>
-        </table>
+        <div className="Parchment__Sheet">
+          <table className="Parchment__Table" style={tableStyle}>
+            <thead>
+              <tr>
+                <th>Region</th>
+                <th>Danger</th>
+                <th>Blockade</th>
+                <th>Wardens' Word</th>
+              </tr>
+            </thead>
+            <tbody>
+              {regions.map((r) => (
+                <RegionRow key={r.region_name} region={r} />
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </>
   );
@@ -92,20 +69,20 @@ export const ScoutsSection = ({ data }: { data: NoticeboardData }) => {
 const RegionRow = ({ region }: { region: ScoutRegion }) => {
   return (
     <tr>
-      <td style={cellStyle}>
+      <td>
         <div style={{ fontWeight: 'bold' }}>{region.region_name}</div>
       </td>
-      <td style={cellWithDivider}>
+      <td>
         <span
           style={{
-            color: region.danger_color,
+            color: tintedInk(region.danger_color),
             fontWeight: 'bold',
           }}
         >
           {region.danger_level}
         </span>
       </td>
-      <td style={cellWithDivider}>
+      <td>
         {region.blockaded ? (
           region.blockades.map((b, i) => (
             <BlockadeEntry key={i} blockade={b} first={i === 0} />
@@ -114,7 +91,7 @@ const RegionRow = ({ region }: { region: ScoutRegion }) => {
           <span style={{ color: INK_FAINT }}>-</span>
         )}
       </td>
-      <td style={{ ...cellWithDivider, fontStyle: 'italic', color: INK_SOFT }}>
+      <td style={{ fontStyle: 'italic', color: INK_SOFT }}>
         {region.ic_descriptions.length > 0
           ? region.ic_descriptions.join('; ')
           : '- the wardens have nothing to add -'}
@@ -165,11 +142,11 @@ const BlockadeEntry = ({
       </div>
     )}
     {blockade.gathering ? (
-      <div style={{ marginTop: 3 }}>
+      <div style={{ marginTop: 3, marginLeft: -6 }}>
         <span style={badgeStyle(SEAL_RED)}>STRIKES AT DAWN</span>
       </div>
     ) : blockade.writ_out ? (
-      <div style={{ marginTop: 3 }}>
+      <div style={{ marginTop: 3, marginLeft: -6 }}>
         <span style={badgeStyle(SEAL_AMBER)}>SCROLL OUT</span>
       </div>
     ) : (
@@ -188,6 +165,7 @@ const BlockadeEntry = ({
 
 const EmptyMessage = ({ text }: { text: string }) => (
   <div
+    className="Parchment__Sheet"
     style={{
       color: INK_FAINT,
       textAlign: 'center',
@@ -203,7 +181,7 @@ const HelpPanel = () => (
     style={{
       marginTop: 8,
       padding: '8px 12px',
-      background: 'var(--p-card-bg)',
+      background: 'var(--p-card-face)',
       border: `1px solid ${INK_FAINT}`,
       color: INK_SOFT,
       fontSize: FONT_BODY,

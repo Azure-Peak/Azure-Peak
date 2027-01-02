@@ -1,18 +1,8 @@
 import { type CSSProperties, useState } from 'react';
 
-import { INK_SOFT, tintedInk } from '../common/parchment';
-import {
-  CenteredEmpty,
-  frameStyle,
-  gridStyle,
-  subTabStyle,
-  TabHeading,
-} from './shared';
-import type {
-  ChurchSnapshot,
-  DevotionPurchase,
-  VicarElection,
-} from './types';
+import { INK_SOFT, subTabStyle, tintedInk } from '../common/parchment';
+import { CenteredEmpty, frameStyle, gridStyle, TabHeading } from './shared';
+import type { ChurchSnapshot, DevotionPurchase, VicarElection } from './types';
 
 const GOLD = '#d6b85f';
 const GOLD_INK = tintedInk(GOLD);
@@ -46,9 +36,7 @@ const BranchList = (props: { purchases: DevotionPurchase[] }) => {
             .map((entry) => (
               <div key={`${entry.name}-${entry.time}`} style={entryStyle}>
                 <div>{entry.name}</div>
-                <div style={{ color: INK_SOFT }}>
-                  Purchased at {entry.time}
-                </div>
+                <div style={{ color: INK_SOFT }}>Purchased at {entry.time}</div>
               </div>
             ))}
         </div>
@@ -91,7 +79,7 @@ const DevotionSection = (props: { church: ChurchSnapshot }) => {
           {groups.map((group) => (
             <div
               key={group}
-              style={subTabStyle(GOLD, group === selected)}
+              style={subTabStyle(group === selected)}
               onClick={() => setSelected(group)}
             >
               {group}

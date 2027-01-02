@@ -1,32 +1,37 @@
-import { memo, useEffect, useMemo, useState } from 'react';
 import {
-  Box,
-  Button,
-  DmIcon,
-  Dropdown,
-  Input,
-  Section,
-  Stack,
-} from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+  type CSSProperties,
+  memo,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+import { Box, DmIcon, Stack } from 'tgui-core/components';
+import { type BooleanLike, classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { IncrementalList } from './common/IncrementalList';
 import {
-  dashedFrameStyle,
+  compactButtonStyle,
+  FONT_BODY,
+  INK_SOFT,
+  inkButtonStyle,
+  inkInputStyle,
   ParchmentProgressBar,
+  pageStyle,
   SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
   SEAL_RED,
   TITLE_FONT,
+  tocLinkStyle,
 } from './common/parchment';
 import {
   buildGroupedRail,
   compareGroupedCategories,
   groupOf,
-  type RailNode,
+  RecipeRail,
   SMITHING_GROUP_ORDER,
   subcategoryOf,
 } from './common/RecipeRail';
@@ -96,6 +101,19 @@ const STATUS_NOTES = {
   waiting: 'Waiting for materials in the hopper.',
 };
 
+const STATUS_CONTROLS = [
+  { action: 'lever', label: 'Pull Lever' },
+  { action: 'button', label: 'Push Buttons' },
+  { action: 'dial', label: 'Fiddle Dials' },
+];
+
+const AMOUNT_STEPS = [
+  { label: '<<', delta: -5 },
+  { label: '<', delta: -1 },
+  { label: '>', delta: 1 },
+  { label: '>>', delta: 5 },
+];
+
 const NO_POWER_NOTE = 'No rotational power.';
 const LOCKED_NOTE = 'Stand next to the auto anvil to use its controls.';
 const POWERED_FLAVOR = 'MALUM AWAITS YOUR BLOOD, SWEAT AND DEVOTION';
@@ -117,6 +135,18 @@ const QUOTE_LINES = [
 ];
 
 const ALL_CATEGORIES = '__all__';
+
+const panelRowStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '6px',
+  padding: '4px 12px',
+};
+
+const panelNoteStyle: CSSProperties = {
+  padding: '10px 12px',
+  color: INK_SOFT,
+};
 
 const compareCategories = compareGroupedCategories(SMITHING_GROUP_ORDER);
 
@@ -148,7 +178,7 @@ export const Autosmither = () => {
   const { data } = useBackend<Data>();
 
   return (
-    <Window width={900} height={600} title="Auto Anvil" theme="parchment">
+    <Window width={960} height={600} title="Auto Anvil">
       <Window.Content>
         <AutosmitherContent data={data} />
       </Window.Content>
@@ -240,12 +270,15 @@ const AutosmitherContent = ({ data }: AutosmitherContentProps) => {
   }, [selectedRef]);
 
   return (
-    <Box
+    <div
       style={{
-        position: 'relative',
-        overflow: 'hidden',
-        width: '100%',
+        ...pageStyle,
         height: '100%',
+        padding: '8px 12px',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '10px',
       }}
     >
       <CovenantSigil
@@ -257,56 +290,122 @@ const AutosmitherContent = ({ data }: AutosmitherContentProps) => {
       />
       <CovenantSigil
         style={{
-          left: '40%',
+          right: '2%',
           bottom: '4%',
           opacity: 0.14,
         }}
       />
-      <Stack vertical fill>
-        <Stack.Item>
-          <StatusBar data={data} quote={quote} />
-        </Stack.Item>
-        <Stack.Item grow basis={0}>
-          <Stack fill>
-            <Stack.Item basis="42%">
-              <RecipePickerSection
-                recipes={filteredRecipes}
-                totalCount={recipes.length}
-                selectedRef={selectedRef}
-                onSelect={setSelectedRef}
-                searchText={searchText}
-                onSearch={setSearchText}
-                categoryNodes={categoryNodes}
-                category={category}
-                onCategory={setCategory}
-              />
-            </Stack.Item>
-            <Stack.Item grow basis={0}>
-              <Stack vertical fill>
-                <Stack.Item grow basis={0}>
-                  <RecipeDetailSection
-                    recipe={selectedRecipe}
-                    hopperCounts={data.hopper_counts}
-                    amount={amount}
-                    setAmount={setAmount}
-                  />
-                </Stack.Item>
-                <Stack.Item grow basis={0}>
-                  <QueueSection
-                    queue={current_recipes}
-                    recipeByRef={recipeByRef}
-                    hopperCounts={data.hopper_counts}
-                    onSelect={setSelectedRef}
-                    progress={data.progress}
-                    neededProgress={data.needed_progress}
-                  />
-                </Stack.Item>
-              </Stack>
-            </Stack.Item>
-          </Stack>
-        </Stack.Item>
-      </Stack>
-    </Box>
+      <StatusBar data={data} quote={quote} />
+      <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: '10px' }}>
+        <div className="Parchment__Rail">
+          <div className="Parchment__Sheet Parchment__Scroll">
+            <RecipeRail
+              nodes={[
+                {
+                  key: ALL_CATEGORIES,
+                  label: 'All recipes',
+                  count: recipes.length,
+                },
+                ...categoryNodes,
+              ]}
+              selected={category}
+              onSelect={setCategory}
+            />
+          </div>
+          <div className="Parchment__Figure Parchment__Figure--smith" />
+        </div>
+        <RecipePickerSection
+          recipes={filteredRecipes}
+          selectedRef={selectedRef}
+          onSelect={setSelectedRef}
+          searchText={searchText}
+          onSearch={setSearchText}
+          category={category}
+        />
+        <div
+          style={{
+            flex: '1 1 0',
+            minWidth: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+          }}
+        >
+          <RecipeDetailSection
+            recipe={selectedRecipe}
+            hopperCounts={data.hopper_counts}
+            amount={amount}
+            setAmount={setAmount}
+          />
+          <QueueSection
+            queue={current_recipes}
+            recipeByRef={recipeByRef}
+            hopperCounts={data.hopper_counts}
+            onSelect={setSelectedRef}
+            progress={data.progress}
+            neededProgress={data.needed_progress}
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Panel = (props: {
+  title: ReactNode;
+  extra?: ReactNode;
+  children: ReactNode;
+}) => (
+  <div
+    className="Parchment__Sheet"
+    style={{
+      flex: '1 1 0',
+      minHeight: 0,
+      display: 'flex',
+      flexDirection: 'column',
+    }}
+  >
+    <div className="Parchment__Header" style={{ display: 'flex' }}>
+      <span style={{ flex: 1 }}>{props.title}</span>
+      {props.extra}
+    </div>
+    <div style={{ flex: 1, minHeight: 0, overflowY: 'auto' }}>
+      {props.children}
+    </div>
+  </div>
+);
+
+const ConfirmButton = (props: {
+  style: CSSProperties;
+  confirmContent?: string;
+  title?: string;
+  onClick: () => void;
+  children: ReactNode;
+}) => {
+  const {
+    style,
+    confirmContent = 'Confirm?',
+    title,
+    onClick,
+    children,
+  } = props;
+  const [asking, setAsking] = useState(false);
+
+  return (
+    <button
+      type="button"
+      title={title}
+      style={{ ...style, ...(asking && { color: SEAL_RED }) }}
+      onBlur={() => setAsking(false)}
+      onClick={() => {
+        if (asking) {
+          onClick();
+        }
+        setAsking(!asking);
+      }}
+    >
+      {asking ? confirmContent : children}
+    </button>
   );
 };
 
@@ -358,49 +457,50 @@ const StatusBar = ({ data, quote }: StatusBarProps) => {
   }
 
   return (
-    <Section>
-      <Stack align="center">
-        <Stack.Item>
-          <Box
-            bold
-            fontSize={1.6}
-            style={{
-              color: STATUS_COLORS[status_state],
-              fontFamily: TITLE_FONT,
-            }}
-          >
-            {STATUS_LABELS[status_state]}
-          </Box>
-        </Stack.Item>
-        <Stack.Item grow ml={1.5}>
-          <Box bold>{note}</Box>
-          <Box italic color="label">
-            {flavor}
-          </Box>
-        </Stack.Item>
-        <Stack.Item color="label">
-          {machine_on ? 'Stop ' : 'Start '}
-          {Array.from({ length: data.steps_total || 0 }, (_, step) =>
-            step < data.steps_done ? '●' : '○',
-          ).join('')}
-        </Stack.Item>
-        <Stack.Item>
-          <Button disabled={isLocked} onClick={() => act('lever')}>
-            Pull Lever
-          </Button>
-        </Stack.Item>
-        <Stack.Item>
-          <Button disabled={isLocked} onClick={() => act('button')}>
-            Push Buttons
-          </Button>
-        </Stack.Item>
-        <Stack.Item>
-          <Button disabled={isLocked} onClick={() => act('dial')}>
-            Fiddle Dials
-          </Button>
-        </Stack.Item>
-      </Stack>
-    </Section>
+    <div
+      className="Parchment__Sheet"
+      style={{
+        flexShrink: 0,
+        display: 'flex',
+        alignItems: 'center',
+        gap: '10px',
+        padding: '6px 12px',
+      }}
+    >
+      <Box
+        bold
+        fontSize={1.6}
+        style={{
+          color: STATUS_COLORS[status_state],
+          fontFamily: TITLE_FONT,
+        }}
+      >
+        {STATUS_LABELS[status_state]}
+      </Box>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <Box bold>{note}</Box>
+        <Box italic color="label">
+          {flavor}
+        </Box>
+      </div>
+      <Box color="label">
+        {machine_on ? 'Stop ' : 'Start '}
+        {Array.from({ length: data.steps_total || 0 }, (_, step) =>
+          step < data.steps_done ? '●' : '○',
+        ).join('')}
+      </Box>
+      {STATUS_CONTROLS.map((control) => (
+        <button
+          type="button"
+          key={control.action}
+          disabled={isLocked}
+          style={inkButtonStyle({ disabled: isLocked })}
+          onClick={() => act(control.action)}
+        >
+          {control.label}
+        </button>
+      ))}
+    </div>
   );
 };
 
@@ -421,98 +521,88 @@ const RecipeDetailSection = ({
 
   if (!recipe) {
     return (
-      <Section title="No Recipe Selected" fill>
-        <Box style={dashedFrameStyle}>
+      <Panel title="No Recipe Selected">
+        <div style={panelNoteStyle}>
           Select a recipe from the list to preview its inputs.
-        </Box>
-      </Section>
+        </div>
+      </Panel>
     );
   }
 
+  const stepButton = (step: (typeof AMOUNT_STEPS)[number]) => (
+    <button
+      type="button"
+      key={step.label}
+      style={inkButtonStyle()}
+      onClick={() => setAmount(Math.min(25, Math.max(1, amount + step.delta)))}
+    >
+      {step.label}
+    </button>
+  );
+
   return (
-    <Section title={recipe.name} fill scrollable>
-      <Stack align="center" mb={1}>
-        <Stack.Item>
-          <DmIcon
-            icon={recipe.icon_file}
-            icon_state={recipe.icon_state}
-            width={2}
-            height={2}
-          />
-        </Stack.Item>
-        <Stack.Item grow color="label">
+    <Panel title={recipe.name}>
+      <div style={panelRowStyle}>
+        <DmIcon
+          icon={recipe.icon_file}
+          icon_state={recipe.icon_state}
+          width={2}
+          height={2}
+        />
+        <Box color="label">
           {recipe.category}
           {recipe.created_num > 1 ? ` x${recipe.created_num}` : ''}
-        </Stack.Item>
-      </Stack>
-      <Box bold mb={0.5}>
+        </Box>
+      </div>
+      <Box bold px="12px" mb={0.5}>
         Required Materials
       </Box>
-      {recipe.requirements.map((requirement) => {
-        const availableCount = hopperCounts[requirement.key] || 0;
-        const hasEnough = availableCount >= requirement.amount;
+      <div className="Parchment__Rows">
+        {recipe.requirements.map((requirement) => {
+          const availableCount = hopperCounts[requirement.key] || 0;
+          const hasEnough = availableCount >= requirement.amount;
 
-        return (
-          <Stack
-            key={`${requirement.key}-${requirement.amount}`}
-            align="center"
-            mb={0.5}
-          >
-            <Stack.Item>
-              <Box className={requirement.icon} mr={1} inline />
-            </Stack.Item>
-            <Stack.Item grow>
-              {requirement.amount}x {requirement.name}
-            </Stack.Item>
-            <Stack.Item style={{ color: hasEnough ? SEAL_GREEN : SEAL_RED }}>
-              {hasEnough ? '✓' : '✗'} {availableCount} in hopper
-            </Stack.Item>
-          </Stack>
-        );
-      })}
-      <Stack align="center" mt={1}>
-        <Stack.Item>
-          <Button onClick={() => setAmount(Math.max(1, amount - 5))}>
-            {'<<'}
-          </Button>
-        </Stack.Item>
-        <Stack.Item>
-          <Button onClick={() => setAmount(Math.max(1, amount - 1))}>
-            {'<'}
-          </Button>
-        </Stack.Item>
-        <Stack.Item>
-          <Box textAlign="center" bold fontSize={1.3} width="2.5em">
-            {amount}
-          </Box>
-        </Stack.Item>
-        <Stack.Item>
-          <Button onClick={() => setAmount(Math.min(25, amount + 1))}>
-            {'>'}
-          </Button>
-        </Stack.Item>
-        <Stack.Item>
-          <Button onClick={() => setAmount(Math.min(25, amount + 5))}>
-            {'>>'}
-          </Button>
-        </Stack.Item>
-        <Stack.Item grow>
-          <Button.Confirm
-            fluid
-            onClick={() => act('add_recipe', { ref: recipe.ref, amount })}
-          >
-            Add {amount} To Queue
-          </Button.Confirm>
-        </Stack.Item>
-      </Stack>
-    </Section>
+          return (
+            <div
+              key={`${requirement.key}-${requirement.amount}`}
+              style={panelRowStyle}
+            >
+              <Box className={requirement.icon} inline />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                {requirement.amount}x {requirement.name}
+              </div>
+              <div style={{ color: hasEnough ? SEAL_GREEN : SEAL_RED }}>
+                {hasEnough ? '✓' : '✗'} {availableCount} in hopper
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ ...panelRowStyle, padding: '10px 12px' }}>
+        {AMOUNT_STEPS.slice(0, 2).map(stepButton)}
+        <Box textAlign="center" bold fontSize={1.3} width="2.5em">
+          {amount}
+        </Box>
+        {AMOUNT_STEPS.slice(2).map(stepButton)}
+        <ConfirmButton
+          style={{ ...inkButtonStyle(), flex: 1 }}
+          onClick={() => act('add_recipe', { ref: recipe.ref, amount })}
+        >
+          Add {amount} To Queue
+        </ConfirmButton>
+      </div>
+    </Panel>
   );
 };
 
 const CraftProgress = (props: { percent: number }) => (
   <Stack align="center">
     <Stack.Item grow>
-      <ParchmentProgressBar value={props.percent} max={100} color={SEAL_AMBER} />
+      <ParchmentProgressBar
+        value={props.percent}
+        max={100}
+        color={SEAL_AMBER}
+      />
     </Stack.Item>
     <Stack.Item color="label">{props.percent}%</Stack.Item>
   </Stack>
@@ -574,221 +664,189 @@ const QueueSection = ({
   const needKeys = Object.keys(needs);
 
   return (
-    <Section
+    <Panel
       title="What Churns Inside"
-      fill
-      scrollable
-      buttons={<Box color="label">{queue.length}</Box>}
+      extra={<Box color="label">{queue.length}</Box>}
     >
       {!queue.length && (
-        <Box textAlign="center" style={dashedFrameStyle}>
+        <div style={{ ...panelNoteStyle, textAlign: 'center' }}>
           Malum holds you in His cradle. Do not kick Him in the guts.
-        </Box>
+        </div>
       )}
-      {groupQueue(queue).map((group) => {
-        const first = group.entries[0];
-        const last = group.entries[group.entries.length - 1];
-        const count = group.entries.length;
+      <div className="Parchment__Rows">
+        {groupQueue(queue).map((group) => {
+          const first = group.entries[0];
+          const last = group.entries[group.entries.length - 1];
+          const count = group.entries.length;
 
-        return (
-          <Stack key={first.id} align="center" mb={0.5}>
-            <Stack.Item>
-              <Box className={first.icon} mr={1} inline />
-            </Stack.Item>
-            <Stack.Item grow style={{ minWidth: 0 }}>
-              <Box
-                bold
-                className="toc-link"
-                style={{
-                  color: group.active ? SEAL_AMBER : undefined,
-                  cursor: 'pointer',
-                }}
-                onClick={() => onSelect(first.ref)}
-              >
-                {first.name}
-                {count > 1 ? ` x${count}` : ''}
-              </Box>
-              {group.active && <CraftProgress percent={progressPercent} />}
-            </Stack.Item>
-            <Stack.Item>
+          return (
+            <div key={first.id} style={panelRowStyle}>
+              <Box className={first.icon} inline />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <Box
+                  bold
+                  className="toc-link"
+                  style={{
+                    color: group.active ? SEAL_AMBER : undefined,
+                    cursor: 'pointer',
+                  }}
+                  onClick={() => onSelect(first.ref)}
+                >
+                  {first.name}
+                  {count > 1 ? ` x${count}` : ''}
+                </Box>
+                {group.active && <CraftProgress percent={progressPercent} />}
+              </div>
               {group.active ? (
-                <Button.Confirm
-                  icon="times"
-                  tooltip="Cancel"
+                <ConfirmButton
+                  style={compactButtonStyle()}
+                  title="Cancel"
                   confirmContent="Materials are lost. Cancel?"
                   onClick={() =>
                     act('remove_recipe', { id: first.id, cancel_active: true })
                   }
-                />
-              ) : (
-                <Button
-                  icon="times"
-                  tooltip="Remove one"
-                  onClick={() => act('remove_recipe', { id: last.id })}
-                />
-              )}
-            </Stack.Item>
-          </Stack>
-        );
-      })}
-      {needKeys.length > 0 && (
-        <Box mt={1} style={dashedFrameStyle}>
-          <Box bold mb={0.5}>
-            Queue needs
-          </Box>
-          {needKeys.map((key) => {
-            const need = needs[key];
-            const have = hopperCounts[key] || 0;
-            const hasEnough = have >= need.amount;
-            return (
-              <Stack key={key} align="center">
-                <Stack.Item>
-                  <Box className={need.icon} mr={1} inline />
-                </Stack.Item>
-                <Stack.Item grow>{need.name}</Stack.Item>
-                <Stack.Item
-                  style={{ color: hasEnough ? SEAL_GREEN : SEAL_RED }}
                 >
-                  {hasEnough ? '✓' : '✗'} {have}/{need.amount}
-                </Stack.Item>
-              </Stack>
-            );
-          })}
-        </Box>
+                  ×
+                </ConfirmButton>
+              ) : (
+                <button
+                  type="button"
+                  style={compactButtonStyle()}
+                  title="Remove one"
+                  onClick={() => act('remove_recipe', { id: last.id })}
+                >
+                  ×
+                </button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {needKeys.length > 0 && (
+        <>
+          <div
+            className="Parchment__Header"
+            style={{ marginTop: '10px', fontSize: FONT_BODY }}
+          >
+            Queue needs
+          </div>
+          <div className="Parchment__Rows">
+            {needKeys.map((key) => {
+              const need = needs[key];
+              const have = hopperCounts[key] || 0;
+              const hasEnough = have >= need.amount;
+              return (
+                <div key={key} style={panelRowStyle}>
+                  <Box className={need.icon} inline />
+                  <div style={{ flex: 1, minWidth: 0 }}>{need.name}</div>
+                  <div style={{ color: hasEnough ? SEAL_GREEN : SEAL_RED }}>
+                    {hasEnough ? '✓' : '✗'} {have}/{need.amount}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>
       )}
-    </Section>
+    </Panel>
   );
 };
 
 type RecipePickerSectionProps = {
   recipes: Recipe[];
-  totalCount: number;
   selectedRef: string | null;
   onSelect: (ref: string) => void;
   searchText: string;
   onSearch: (value: string) => void;
-  categoryNodes: RailNode[];
   category: string;
-  onCategory: (category: string) => void;
 };
-
-const CategoryOption = (props: {
-  label: string;
-  count: number;
-  indent?: boolean;
-}) => (
-  <Stack>
-    <Stack.Item grow pl={props.indent ? 2 : 0}>
-      {props.label}
-    </Stack.Item>
-    <Stack.Item color="label">{props.count}</Stack.Item>
-  </Stack>
-);
 
 const RecipePickerSection = ({
   recipes,
-  totalCount,
   selectedRef,
   onSelect,
   searchText,
   onSearch,
-  categoryNodes,
   category,
-  onCategory,
 }: RecipePickerSectionProps) => {
-  const categoryOptions = [
-    {
-      value: ALL_CATEGORIES,
-      displayText: <CategoryOption label="All recipes" count={totalCount} />,
-    },
-    ...categoryNodes.flatMap((node) => [
-      {
-        value: node.key,
-        displayText: <CategoryOption label={node.label} count={node.count} />,
-      },
-      ...(node.children || []).map((child) => ({
-        value: child.key,
-        displayText: (
-          <CategoryOption label={child.label} count={child.count} indent />
-        ),
-      })),
-    ]),
-  ];
   const showCategory = !recipes.some((recipe) => recipe.category === category);
 
   return (
-    <Stack vertical fill>
-      <Stack.Item>
-        <Dropdown
-          fluid
-          selected={category}
-          displayText={category === ALL_CATEGORIES ? 'All recipes' : category}
-          options={categoryOptions}
-          onSelected={onCategory}
-        />
-      </Stack.Item>
-      <Stack.Item>
-        <Input
-          fluid
-          placeholder="Search recipes..."
-          value={searchText}
-          onChange={onSearch}
-        />
-      </Stack.Item>
-      <Stack.Item grow basis={0}>
-        <Section key={category} title="What I Can Provide" fill scrollable>
-          {!recipes.length && (
-            <Box style={dashedFrameStyle}>No matching recipes.</Box>
-          )}
-          <IncrementalList>
-            {recipes.map((recipe) => (
-              <RecipePickerRow
-                key={recipe.ref}
-                recipe={recipe}
-                selected={recipe.ref === selectedRef}
-                showCategory={showCategory}
-                onSelect={onSelect}
-              />
-            ))}
-          </IncrementalList>
-        </Section>
-      </Stack.Item>
-    </Stack>
+    <div
+      style={{
+        flex: '0 0 320px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '8px',
+      }}
+    >
+      <input
+        style={inkInputStyle}
+        placeholder="Search recipes..."
+        value={searchText}
+        onChange={(e) => onSearch(e.target.value)}
+      />
+      <Panel key={category} title="What I Can Provide">
+        {!recipes.length && (
+          <div style={panelNoteStyle}>No matching recipes.</div>
+        )}
+        <IncrementalList>
+          {recipes.map((recipe, index) => (
+            <RecipePickerRow
+              key={recipe.ref}
+              recipe={recipe}
+              selected={recipe.ref === selectedRef}
+              odd={index % 2 === 0}
+              showCategory={showCategory}
+              onSelect={onSelect}
+            />
+          ))}
+        </IncrementalList>
+      </Panel>
+    </div>
   );
 };
 
 type RecipePickerRowProps = {
   recipe: Recipe;
   selected: boolean;
+  odd: boolean;
   showCategory: boolean;
   onSelect: (ref: string) => void;
 };
 
 const RecipePickerRow = memo(
-  ({ recipe, selected, showCategory, onSelect }: RecipePickerRowProps) => (
-    <Button fluid selected={selected} onClick={() => onSelect(recipe.ref)}>
-      <Stack align="center">
-        <Stack.Item>
-          <Box className={recipe.icon} inline />
-        </Stack.Item>
-        <Stack.Item
-          grow
-          style={{
-            minWidth: 0,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {recipe.name}
-          {recipe.created_num > 1 ? ` x${recipe.created_num}` : ''}
-        </Stack.Item>
-        {showCategory && (
-          <Stack.Item color="label">
-            {subcategoryOf(recipe.category)}
-          </Stack.Item>
-        )}
-      </Stack>
-    </Button>
+  ({ recipe, selected, odd, showCategory, onSelect }: RecipePickerRowProps) => (
+    <button
+      type="button"
+      className={classes(['toc-link', odd && 'Parchment__Row--odd'])}
+      style={{
+        ...tocLinkStyle(selected),
+        display: 'flex',
+        alignItems: 'center',
+        gap: '6px',
+        padding: '3px 12px',
+      }}
+      onClick={() => onSelect(recipe.ref)}
+    >
+      <Box className={recipe.icon} inline />
+      <span
+        style={{
+          flex: 1,
+          minWidth: 0,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {recipe.name}
+        {recipe.created_num > 1 ? ` x${recipe.created_num}` : ''}
+      </span>
+      {showCategory && (
+        <Box as="span" color="label">
+          {subcategoryOf(recipe.category)}
+        </Box>
+      )}
+    </button>
   ),
 );

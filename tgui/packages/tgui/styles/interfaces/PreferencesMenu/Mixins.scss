@@ -1,0 +1,34 @@
+@forward '../../themes/parchment_mixins';
+
+@mixin colored-section($color) {
+  color: var(#{$color});
+
+  .Section__title {
+    border-bottom-color: var(#{$color});
+  }
+
+  .Section__titleText {
+    color: var(#{$color}-light);
+  }
+
+  .Button {
+    background-color: var(#{$color}-fill, var(#{$color})) !important;
+    border-color: var(#{$color}-fill-border, var(#{$color}-light)) !important;
+    outline-color: var(#{$color}-dark) !important;
+  }
+}
+
+@mixin cs-skin-colors($colors) {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+    --color-#{$name}-light: #{$value};
+    --color-#{$name}-dark: color-mix(in srgb, #{$value} 35%, transparent);
+    --color-#{$name}-fill: color-mix(in srgb, #{$value} 16%, transparent);
+    --color-#{$name}-fill-hover: color-mix(in srgb, #{$value} 32%, transparent);
+    --color-#{$name}-fill-border: color-mix(
+      in srgb,
+      #{$value} 55%,
+      transparent
+    );
+  }
+}

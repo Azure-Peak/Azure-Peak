@@ -28,6 +28,7 @@
 		"markings_by_zone" = get_markings_by_zone(),
 		"patrons" = get_patrons(),
 		"political_factions" = get_political_factions(),
+		"familiar_planes" = get_familiar_planes(),
 		"estate_routes" = get_estate_routes(),
 		"estate_realms" = get_estate_realms(),
 		"preview_backgrounds" = get_preview_bgs(),
@@ -35,10 +36,15 @@
 		"sprite_accessories" = get_sprite_accessories(),
 		"statpacks" = get_statpacks(),
 		"taur_types" = get_taur_types(),
-		"tgui_themes" = GLOB.tgui_themes,
+		"menu_sound_sets" = GLOB.menu_sound_sets,
+		"statbrowser_themes" = GLOB.statbrowser_themes,
 		"virtues" = get_virtues(),
 		"quirks" = get_quirks(),
 		"voicepacks" = get_voicepacks(),
+		"voice_types" = GLOB.voice_types_list,
+		"pronouns" = GLOB.pronouns_list,
+		"averse_factions" = get_averse_factions(),
+		"feature_options" = get_feature_options(),
 		"voice_lines" = build_voice_line_catalog(),
 		// Other data
 		"lore_primer" = build_lore_primer_content(),
@@ -66,6 +72,22 @@
 			"has_wiki" = !!faction.wiki_url,
 			"psydonite_only" = faction.psydonite_only,
 			"forced_by" = forced_by,
+		))
+
+/datum/asset/json/preferences/proc/get_familiar_planes()
+	. = list()
+	for(var/plane in GLOB.planar_lists)
+		var/list/plane_types = GLOB.planar_lists[plane]
+		var/list/types = list()
+		for(var/type_name in plane_types)
+			types += list(list(
+				"name" = type_name,
+				"lore" = GLOB.familiar_lore_blurbs[plane_types[type_name]],
+			))
+		. += list(list(
+			"id" = plane,
+			"name" = capitalize(plane),
+			"types" = types,
 		))
 
 /datum/asset/json/preferences/proc/get_estate_routes()
@@ -117,6 +139,32 @@ Add a new override in your modular folder that looks like this:
 
 	return data
 */
+
+/datum/asset/json/preferences/proc/get_averse_factions()
+	. = list()
+	for(var/faction in GLOB.averse_factions)
+		. += faction
+
+/datum/asset/json/preferences/proc/get_feature_options()
+	var/list/sources = list(
+		"gradient" = hair_gradient_types(),
+		"penis_size" = PENIS_SIZES_BY_NAME,
+		"sheath_type" = SHEATH_TYPES_BY_NAME,
+		"ball_size" = TESTICLE_SIZES_BY_NAME,
+		"breast_size" = BREAST_SIZES_BY_NAME,
+		"descriptor_prefix" = CUSTOM_PREFIX_INPUT_LIST,
+		"descriptor_article" = CUSTOM_ARTICLE_INPUT_LIST,
+		"bounty_poster" = get_bounty_choices(GLOB.bounty_posters),
+		"wretch_severity" = get_bounty_choices(GLOB.wretch_severities),
+		"bandit_severity" = get_bounty_choices(GLOB.bandit_severities),
+		"vagabond_severity" = get_bounty_choices(GLOB.vagabond_severities),
+	)
+	. = list()
+	for(var/option in sources)
+		var/list/names = list()
+		for(var/name in sources[option])
+			names += name
+		.[option] = names
 
 /datum/asset/json/preferences/proc/get_barksounds()
 	. = list()

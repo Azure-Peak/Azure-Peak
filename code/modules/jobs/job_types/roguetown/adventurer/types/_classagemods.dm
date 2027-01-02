@@ -48,27 +48,6 @@
 		"utilities" = utility_mod,
 	)
 
-/datum/class_age_mod/proc/get_preview_string()
-	if(!target_age)
-		return null
-	var/str = ""
-	str += "<font color ='#7a4d0a'>If the Character is <font color ='#b3d6df'>[target_age]</font>, they will get these additional bonuses:</font>"
-	if(length(stat_mods))
-		for(var/stat in stat_mods)
-			str += "<br>[capitalize(stat)]: <b>[stat_mods[stat] < 0 ? "<font color = '#cf2a2a'>" : "<font color = '#91cf68'>"]\Roman[stat_mods[stat]]</font></b>"
-		str += "<font color ='#7a4d0a'><br>-----</font>"
-	if(length(skill_mods))
-		for(var/S in skill_mods)
-			var/datum/skill/skill = S
-			str += "<br><font color ='#ad9152'>[initial(skill.name)] — [SSskills.level_names[skill_mods[S]]]</font>"
-		str += "<br><font color ='#7a4d0a'>-----</font>"
-	if(minor_mod)
-		str += "<br><font color = '#a3a7e0'>Additional Minor Aspects: <b>[minor_mod]</b></font>"
-	if(utility_mod)
-		str += "<br><font color = '#a3a7e0'>Additional Utility Points: <b>[utility_mod]</b></font>"
-
-	return str
-
 /*
 ********* MODS BEGIN HERE **********
 */

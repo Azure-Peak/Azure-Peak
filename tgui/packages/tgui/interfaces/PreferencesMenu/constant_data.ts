@@ -1,6 +1,20 @@
 import { atom, type ExtractAtomValue, useAtom } from 'jotai';
+import type { LoadoutItem } from 'pm/tabs/CharacterCreator/data';
 import type { BooleanLike } from 'tgui-core/react';
 import type { Path } from './data';
+
+export type FeatureOption =
+  | 'gradient'
+  | 'penis_size'
+  | 'sheath_type'
+  | 'ball_size'
+  | 'breast_size'
+  | 'descriptor_prefix'
+  | 'descriptor_article'
+  | 'bounty_poster'
+  | 'wretch_severity'
+  | 'bandit_severity'
+  | 'vagabond_severity';
 
 export type ConstantData = {
   MAX_VICES: number;
@@ -25,6 +39,7 @@ export type ConstantData = {
   markings_by_zone: Record<string, ConstantMarking[]>;
   patrons: Record<Path, ConstantPatron>;
   political_factions: ConstantPoliticalFaction[];
+  familiar_planes: ConstantFamiliarPlane[];
   estate_routes: ConstantEstateRoute[];
   estate_realms: ConstantEstateRegion[];
   preview_backgrounds: string[];
@@ -32,10 +47,15 @@ export type ConstantData = {
   sprite_accessories: Record<Path, ConstantSpriteAccessory>;
   statpacks: Record<Path, ConstantStatpack>;
   taur_types: Record<Path, ConstantTaurType>;
-  tgui_themes: Record<string, string>;
+  menu_sound_sets: Record<string, string>;
+  statbrowser_themes: Record<string, string>;
   virtues: Record<Path, ConstantVirtue>;
   quirks: Record<Path, ConstantQuirk>;
   voicepacks: string[];
+  voice_types: string[];
+  pronouns: string[];
+  averse_factions: string[];
+  feature_options: Record<FeatureOption, string[]>;
   voice_lines: ConstantVoiceLine[];
   // other data
   lore_primer: TrustedHTML;
@@ -54,6 +74,13 @@ export type ConstantPoliticalFaction = {
   has_wiki: BooleanLike;
   psydonite_only: BooleanLike;
   forced_by: string[];
+};
+
+/** {@link ConstantData.familiar_planes} */
+export type ConstantFamiliarPlane = {
+  id: string;
+  name: string;
+  types: { name: string; lore: string | null }[];
 };
 
 /** {@link ConstantData.estate_routes} */
@@ -383,4 +410,10 @@ export function useConstantPrefs(): StateWithSetter<
   ExtractAtomValue<typeof constantDataAtom>
 > {
   return useAtom(constantDataAtom);
+}
+
+const loadoutItemsAtom = atom<LoadoutItem[] | undefined>(undefined);
+
+export function useLoadoutItems() {
+  return useAtom(loadoutItemsAtom);
 }

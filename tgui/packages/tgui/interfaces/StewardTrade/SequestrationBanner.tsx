@@ -12,18 +12,17 @@ export const SequestrationBanner = (props: {
     <div
       style={{
         ...bannerStyle(SEAL_RED),
+        background:
+          'linear-gradient(var(--p-banner-bg), var(--p-banner-bg)), var(--p-sheet)',
         display: 'flex',
         alignItems: 'baseline',
         gap: '10px',
         textAlign: 'left',
         fontSize: FONT_BODY,
-        margin: '8px 0 0 0',
+        margin: '0 0 10px 0',
       }}
     >
-      <span
-        title="Sealed under the ATC's mark"
-        style={{ flex: '0 0 auto', letterSpacing: '0.06em' }}
-      >
+      <span title="Sealed under the ATC's mark" style={{ flex: '0 0 auto' }}>
         SEQUESTRATION DECLARED
       </span>
       <span style={{ fontWeight: 'normal', color: INK }}>

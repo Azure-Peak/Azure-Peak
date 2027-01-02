@@ -18,68 +18,38 @@
 	townie_contract_gate_exempt = TRUE
 	class_setup_examine = FALSE
 	has_subprefs = TRUE
-	default_subprefs = list("codename" = null, "hand_file_notes" = null, "hand_file_notes_raw" = null)
+	subpref_types = list(
+		/datum/job_subpref/choice/subclass,
+		/datum/job_subpref/text/codename,
+		/datum/job_subpref/text/hand_file_notes,
+	)
 
-/datum/job/roguetown/adventurer/courtagent/Topic(href, list/href_list)
-	var/client/C = usr.client
-	if(!C || !C.prefs)
-		return
-	var/list/subprefs = get_roleprefs(C)
-	if(href_list["codename"])
-		subprefs["codename"] = tgui_input_text(usr, "By what are you addressed?", "CODENAME", subprefs["codename"], MAX_NAME_LEN)
-		update_subprefs_window(usr)
-	if(href_list["hand_file_notes"])
-		subprefs["hand_file_notes_raw"] = tgui_input_text(usr, "What does your file say?", "THY DEEDS ARE KNOWN", subprefs["hand_file_notes_raw"], multiline = TRUE, encode = FALSE)
-		subprefs["hand_file_notes"] = parsemarkdown(html_encode(subprefs["hand_file_notes_raw"]), usr)
-		update_subprefs_window(usr)
-	if(href_list["markdownhelp"])
-		var/list/dat = list()
-		dat +="You can use backslash (\\) to escape special characters.<br>"
-		dat += "<br>"
-		dat += "# text : Defines a header.<br>"
-		dat += "|text| : Centers the text.<br>"
-		dat += "**text** : Makes the text <b>bold</b>.<br>"
-		dat += "*text* : Makes the text <i>italic</i>.<br>"
-		dat += "^text^ : Increases the <font size = \"4\">size</font> of the text.<br>"
-		dat += "((text)) : Decreases the <font size = \"1\">size</font> of the text.<br>"
-		dat += "* item : An unordered list item.<br>"
-		dat += "--- : Adds a horizontal rule.<br>"
-		dat += "-=FFFFFFtext=- : Adds a specific <font color = '#FFFFFF'>colour</font> to text.<br><br>"
-		var/datum/browser/popup = new(usr, "Formatting Help", nwidth = 400, nheight = 350)
-		popup.set_content(dat.Join())
-		popup.open(FALSE)
+/datum/job_subpref/text/codename
+	key = "codename"
+	label = "Codename"
+	note = "You can define a codename and the contents of the Hand's file on you here. Keep codenames sensible, please.\nIn addition to what you write here, the Hand's file will contain your name, descriptors, species, and subclass."
+
+/datum/job_subpref/text/hand_file_notes
+	key = "hand_file_notes_raw"
+	label = "Hand Notes"
+	note = {"The Hand file is an IC document, but should be used like OOC notes to provide RP hooks specific to the Hand. Some suggestions:
+- How you ended up in the Hand's employ/what leverage they have over you. Are you a criminal serving an unorthodox sentence? A debtor? An old friend?
+- Your specialties, strengths, weaknesses; what kind of work you, OOC, want to do. Keep in mind they can already see your class.
+- Anything else the Hand would know about you, but nobody else. Do you have a habit of encoding your communiques with a pre-established method? Do you have a shared past? Be reasonable, as always."}
+	footnote = "You can use backslash (\\) to escape special characters.\n# text : Defines a header.\n|text| : Centers the text.\n**text** : Makes the text bold.\n*text* : Makes the text italic.\n^text^ : Increases the size of the text.\n((text)) : Decreases the size of the text.\n* item : An unordered list item.\n--- : Adds a horizontal rule.\n-=FFFFFFtext=- : Adds a specific colour to text."
+	max_length = MAX_TGUI_INPUT
+	multiline = TRUE
+	encode = FALSE
+
+/datum/job_subpref/text/hand_file_notes/get_preview(list/roleprefs)
+	return roleprefs["hand_file_notes"]
+
+/datum/job_subpref/text/hand_file_notes/set_value(datum/job/job, list/roleprefs, list/params, mob/user)
 	. = ..()
-
-/datum/job/roguetown/adventurer/courtagent/update_subprefs_window(mob/user)
-	var/client/C = usr.client
-	if(!C)
+	if(!.)
 		return
-	var/list/subprefs = get_roleprefs(C)
-	if(!subprefs)
-		return
-	var/datum/advclass/favorite = subprefs["favorite_advclass"]
-	var/favorite_name = favorite ? favorite::name : "Choose"
-	var/HTML = {"
-		You can define a codename and the contents of the Hand's file on you here. Keep codenames sensible, please.<br/>
-		In addition to what you write here, the Hand's file will contain your name, descriptors, species, and subclass.<br/><br/>
-		The Hand file is an IC document, but should be used like OOC notes to provide RP hooks specific to the Hand. Some suggestions:<br/>
-		<ul>
-			<li>- How you ended up in the Hand's employ/what leverage they have over you. Are you a criminal serving an unorthodox sentence? A debtor? An old friend?</li>
-			<li>- Your specialties, strengths, weaknesses; what kind of work you, OOC, want to do. Keep in mind they can already see your class.</li>
-			<li>- Anything else the Hand would know about you, but nobody else. Do you have a habit of encoding your communiques with a pre-established method? Do you have a shared past? Be reasonable, as always.</li>
-		</ul><br/>
-		<b>Codename:</b> <a href="?src=[REF(src)];codename=1">[subprefs["codename"]?subprefs["codename"]:"Unset"]</a><br/>
-		<b>Hand Notes:</b> <a href="?src=[REF(src)];hand_file_notes=1">Edit</a> <a href="?src=[REF(src)];markdownhelp=1">\[?\]</a><br/>
-		[subprefs["hand_file_notes_raw"]?parsemarkdown("---[html_encode(subprefs["hand_file_notes_raw"])]\n---",usr):""]
-		<i>You can choose a favorite subclass here. You'll automatically select this subclass on roundstart if possible.</i><br/>
-		<b>Selected class:</b> <a href="?src=[REF(src)];class=1">[favorite_name]</a>
-		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>
-	"}
-	var/datum/browser/popup = new(user, "[JOB_SUBPREFS_WINDOW_ID]", "<div align='center'>[title] Preferences</div>", 600, 900)
-	popup.set_content(HTML)
-	popup.open(FALSE)
-	if(winexists(usr, "[JOB_SUBPREFS_WINDOW_ID]"))
-		winset(usr, "[JOB_SUBPREFS_WINDOW_ID]", "focus=true")
+	var/raw_notes = roleprefs[key]
+	roleprefs["hand_file_notes"] = raw_notes ? parsemarkdown(html_encode(raw_notes), user) : null
 
 //Hooking in here does not mess with their equipment procs
 /datum/job/roguetown/adventurer/courtagent/after_spawn(mob/living/L, mob/M, latejoin = TRUE)

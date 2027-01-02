@@ -1,13 +1,10 @@
 import { formatMammon } from '../common/format';
 import {
-  cardStyle,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_FAINT,
   INK_SOFT,
   SEAL_RED,
-  sectionHeaderStyle,
 } from '../common/parchment';
 import { PaginatedLog } from './PaginatedLog';
 import type { TabProps } from './types';
@@ -17,15 +14,15 @@ export const LedgerTab = ({ data }: TabProps) => {
   const institutional = data.institutional_loans;
 
   return (
-    <div style={cardStyle}>
-      <div style={sectionHeaderStyle}>My Debts</div>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div className="Parchment__Header">My Debts</div>
       {!personal && <div style={{ color: INK_SOFT }}>You owe no debts.</div>}
       {!!personal && (
-        <div style={fieldRowStyle}>
+        <div className="Parchment__Field">
           <div style={fieldLabelStyle}>{personal.creditor}</div>
           <div style={fieldValueStyle}>
-            {formatMammon(personal.remaining)}m of {personal.principal}m
-            at {personal.interest_pct}%/day
+            {formatMammon(personal.remaining)}m of {personal.principal}m at{' '}
+            {personal.interest_pct}%/day
             {personal.defaulted ? (
               <span
                 style={{
@@ -45,14 +42,14 @@ export const LedgerTab = ({ data }: TabProps) => {
         </div>
       )}
 
-      <div style={sectionHeaderStyle}>Institutional Ledger</div>
+      <div className="Parchment__Header">Institutional Ledger</div>
       {!institutional.length && (
         <div style={{ color: INK_SOFT }}>
           No active loans on the institutions you hold authority over.
         </div>
       )}
       {institutional.map((loan, i) => (
-        <div key={i} style={fieldRowStyle}>
+        <div key={i} className="Parchment__Field">
           <div style={fieldLabelStyle}>{loan.creditor_label}</div>
           <div style={fieldValueStyle}>
             {loan.is_institutional ? (
@@ -85,7 +82,7 @@ export const LedgerTab = ({ data }: TabProps) => {
         </div>
       ))}
 
-      <div style={sectionHeaderStyle}>Tally</div>
+      <div className="Parchment__Header">Tally</div>
       <PaginatedLog entries={data.personal_log} />
     </div>
   );

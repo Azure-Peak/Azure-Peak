@@ -67,7 +67,7 @@
 	var/datum/customizer_entry/hair/hair_entry = entry
 	switch(params["customizer_task"])
 		if("hair_color")
-			var/new_color = tgui_color_picker(user, "Choose your hair color:", "Hair Color", hair_entry.hair_color)
+			var/new_color = prefs.pick_character_color(user, "Choose your hair color:", "Hair Color", hair_entry.hair_color)
 			if(!new_color)
 				return TRUE
 			prefs.verbose_pref_log_change(user, "notice", "\"[name]\" hair color", hair_entry.hair_color, new_color)
@@ -81,8 +81,8 @@
 				return TRUE
 			var/list/choice_list = hair_gradient_types()
 			var/datum/hair_gradient/current = HAIR_GRADIENT(hair_entry.natural_gradient)
-			var/chosen_input = tgui_input_list(user, "Choose your natural gradient:", "Natural Gradient", choice_list, current.name)
-			if(!chosen_input)
+			var/chosen_input = params["value"]
+			if(!(chosen_input in choice_list))
 				return TRUE
 			prefs.verbose_pref_log_change(user, "notice", "\"[name]\" natural gradient", current.name, chosen_input)
 			hair_entry.natural_gradient = choice_list[chosen_input]
@@ -91,7 +91,7 @@
 		if("natural_gradient_color")
 			if(!natgrad)
 				return TRUE
-			var/new_color = tgui_color_picker(user, "Choose your natural gradient color:", "Natural Color", hair_entry.natural_color)
+			var/new_color = prefs.pick_character_color(user, "Choose your natural gradient color:", "Natural Color", hair_entry.natural_color)
 			if(!new_color)
 				return TRUE
 			prefs.verbose_pref_log_change(user, "notice", "\"[name]\" natural color", hair_entry.natural_color, new_color)
@@ -103,8 +103,8 @@
 				return TRUE
 			var/list/choice_list = hair_gradient_types()
 			var/datum/hair_gradient/current = HAIR_GRADIENT(hair_entry.dye_gradient)
-			var/chosen_input = tgui_input_list(user, "Choose your dye gradient:", "Dye Gradient", choice_list, current.name)
-			if(!chosen_input)
+			var/chosen_input = params["value"]
+			if(!(chosen_input in choice_list))
 				return TRUE
 			prefs.verbose_pref_log_change(user, "notice", "\"[name]\" dye gradient", current.name, chosen_input)
 			hair_entry.dye_gradient = choice_list[chosen_input]
@@ -113,7 +113,7 @@
 		if("dye_gradient_color")
 			if(!dyegrad)
 				return TRUE
-			var/new_color = tgui_color_picker(user, "Choose your dye gradient color:", "Dye Color", hair_entry.dye_color)
+			var/new_color = prefs.pick_character_color(user, "Choose your dye gradient color:", "Dye Color", hair_entry.dye_color)
 			if(!new_color)
 				return TRUE
 			prefs.verbose_pref_log_change(user, "notice", "\"[name]\" dye color", hair_entry.dye_color, new_color)

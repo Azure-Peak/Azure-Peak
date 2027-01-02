@@ -215,11 +215,11 @@
 		playsound(loc, 'sound/misc/machinevomit.ogg', 100, TRUE, -1)
 		attack_hand(user)
 
-/obj/structure/roguemachine/potionseller/proc/dispense(mob/living/user, datum/reagent/R, quantity, price = 0)
+/obj/structure/roguemachine/potionseller/proc/dispense(mob/living/user, reagent_type, quantity, price = 0)
 	if(!user || !ismob(user) || !user.Adjacent(src))
 		return
 
-	if(!R)
+	if(!reagent_type)
 		to_chat(user, span_warning("No reagent selected."))
 		return
 
@@ -232,7 +232,7 @@
 		say("I AM ALL OUT OF VIALS, TRAVELER")
 		return
 
-	var/current_amount = reagents.get_reagent_amount(R.type)
+	var/current_amount = reagents.get_reagent_amount(reagent_type)
 	if(current_amount <= 0)
 		return
 
@@ -263,14 +263,14 @@
 	if(quantity > current_amount)
 		quantity = current_amount
 
-	B.reagents.add_reagent(R.type, quantity)
+	B.reagents.add_reagent(reagent_type, quantity)
 
 	playsound(loc, 'sound/misc/potionseller.ogg', 100, TRUE, -1)
 
-	reagents.remove_reagent(R.type, quantity, FALSE)
+	reagents.remove_reagent(reagent_type, quantity, FALSE)
 	if(current_amount - quantity <= 0)
-		reagents.del_reagent(R.type)
-		held_items -= R.type
+		reagents.del_reagent(reagent_type)
+		held_items -= reagent_type
 		update_icon()
 
 	user.put_in_hands(B)
@@ -282,193 +282,187 @@
 		wgain += capped_price
 		record_round_statistic(STATS_PEDDLER_REVENUE, capped_price)
 
-	return attack_hand(user)
+	return TRUE
 
-/obj/structure/roguemachine/potionseller/Topic(href, href_list)
-	. = ..()
-
-	// BUY: customer mode
-	if(href_list["buy"])
-		var/datum/reagent/R = locate(href_list["buy"]) in held_items
-		if(!R || !ishuman(usr) || !usr.canUseTopic(src, BE_CLOSE) || !locked)
-			return
-
-		var/price = held_items[R.type]["PRICE"]
-		var/volume = reagents.get_reagent_amount(R.type)
-		if(volume <= 0)
-			return
-
-		var/quantity
-		if(price > 0)
-			var/budget_vol = max(0, round(budget / price))
-			if(budget_vol <= 0)
-				say("MY POTIONS ARE TOO EXPENSIVE FOR YOU, TRAVELER")
-				return
-			quantity = input(usr,"How many drams to buy (can afford up to [budget_vol])?", "\The [held_items[R.type]["NAME"]]") as num|null
-		else
-			quantity = input(usr,
-				"How many drams to pour?", "\The [held_items[R.type]["NAME"]]") as num|null
-
-		if(isnull(quantity) || !usr.Adjacent(src))
-			return
-
-		// First price check to see if user can actually afford it
-		var/total_price = price * quantity
-		if(total_price > budget && price > 0)
-			say("MY POTIONS ARE TOO EXPENSIVE FOR YOU, TRAVELER")
-			return
-
-		dispense(usr, R, quantity, price)
-		return
-
-	// RETRIEVE: owner mode
-	if(href_list["retrieve"])
-		var/datum/reagent/R = locate(href_list["retrieve"]) in held_items
-		if(!R || !ishuman(usr) || !usr.canUseTopic(src, BE_CLOSE) || locked)
-			return
-
-		var/quantity = input(usr,"How many drams to pour?", "\The [held_items[R.type]["NAME"]]") as num|null
-
-		if(isnull(quantity) || !usr.Adjacent(src))
-			return
-
-		quantity = round(quantity)
-		if(quantity > 0)
-			dispense(usr, R, quantity)
-		return
-
-
-	if(href_list["change"])
-		if(!usr.canUseTopic(src, BE_CLOSE) || !locked)
-			return
-		if(ishuman(usr) && budget > 0)
-			budget = refund_pouch(budget, usr)
-
-	if(href_list["withdrawgain"])
-		if(!usr.canUseTopic(src, BE_CLOSE) || locked)
-			return
-		if(ishuman(usr) && wgain > 0)
-			budget2change(wgain, usr)
-			wgain = 0
-
-	if(href_list["remove_vial"])
-		if(!usr.canUseTopic(src, BE_CLOSE))
-			return
-		if(ishuman(usr))
-			if(vials_held <= 0)
-				to_chat(usr, span_warning("No vials left to remove."))
-				return
-			var/obj/item/reagent_containers/glass/bottle/alchemical/B = new /obj/item/reagent_containers/glass/bottle/alchemical(src.loc)
-			usr.put_in_hands(B)
-			vials_held--
-
-	if(href_list["remove_bottle"])
-		if(!usr.canUseTopic(src, BE_CLOSE))
-			return
-		if(ishuman(usr))
-			if(bottles_held <= 0)
-				to_chat(usr, span_warning("No bottles left to remove."))
-				return
-			var/obj/item/reagent_containers/glass/bottle/B = new /obj/item/reagent_containers/glass/bottle(src.loc)
-			usr.put_in_hands(B)
-			bottles_held--
-
-	if(href_list["switch_bottle_type"])
-		if(!usr.canUseTopic(src, BE_CLOSE))
-			return
-		if(ishuman(usr))
-			if(dispensing_bottle_type == POTION_VIAL)
-				dispensing_bottle_type = POTION_BOTTLE
-			else
-				dispensing_bottle_type = POTION_VIAL
-
-	if(href_list["setname"])
-		var/datum/reagent/R = locate(href_list["setname"]) in held_items
-		if(!R || !usr.canUseTopic(src, BE_CLOSE) || locked)
-			return
-		if(ishuman(usr))
-			var/prename = held_items[R.type]["NAME"]
-			var/newname = input(usr, "SET A NEW NAME FOR THIS POTION", src, prename)
-			if(newname)
-				held_items[R.type]["NAME"] = newname
-
-	if(href_list["setprice"])
-		var/datum/reagent/R = locate(href_list["setprice"]) in held_items
-		if(!R || !usr.canUseTopic(src, BE_CLOSE) || locked)
-			return
-		if(ishuman(usr))
-			var/preprice = held_items[R.type]["PRICE"]
-			var/newprice = input(usr,"SET A NEW PRICE FOR THIS POTION PER DRAM (0 IS FREE)", src, preprice) as null|num
-
-			if(isnull(newprice))
-				return
-
-			if(newprice <= 0)
-				held_items[R.type]["PRICE"] = 0
-			else if(newprice < 0.1)
-				return attack_hand(usr)
-			else
-				held_items[R.type]["PRICE"] = round(newprice, 0.1)
-
-	return attack_hand(usr)
+/obj/structure/roguemachine/potionseller/proc/press_button(mob/living/user)
+	user.changeNext_move(CLICK_CD_INTENTCAP)
+	playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
 
 /obj/structure/roguemachine/potionseller/attack_hand(mob/living/user)
 	. = ..()
 	if(.)
 		return
-	user.changeNext_move(CLICK_CD_INTENTCAP)
-	playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
+	press_button(user)
+
+/obj/structure/roguemachine/potionseller/ui_state(mob/user)
+	return GLOB.human_adjacent_state
+
+/obj/structure/roguemachine/potionseller/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "PotionSeller", "Potion Seller, First Iteration")
+		ui.open()
+
+/obj/structure/roguemachine/potionseller/ui_data(mob/user)
+	var/list/data = list()
 	var/canread = user.can_read(src, TRUE)
-	var/contents
+	data["can_read"] = canread ? TRUE : FALSE
+	data["locked"] = locked
+	data["money"] = locked ? budget : wgain
 	if(canread)
-		contents = "<center>POTION SELLER, FIRST ITERATION<BR>"
-		contents += "Currently dispensing: <a href='?src=[REF(src)];switch_bottle_type=1'>[dispensing_bottle_type]</a><BR>"
+		data["bottle_type"] = dispensing_bottle_type
+		data["vials"] = vials_held
+		data["bottles"] = bottles_held
 
-		if(locked)
-			contents += "<a href='?src=[REF(src)];change=1'>Stored Mammon:</a> [budget]<BR>"
-			contents += "Vials remaining: [vials_held] | Bottles remaining: [bottles_held]<BR>"
+	var/list/wares = list()
+	for(var/I in held_items)
+		var/price = held_items[I]["PRICE"] || 0
+		var/volume = reagents.get_reagent_amount(I)
+		if(volume < 1)
+			continue
+		if(!held_items[I]["NAME"])
+			held_items[I]["NAME"] = "thing"
+		var/namer = held_items[I]["NAME"]
+		var/list/ware = list("ref" = "[I]")
+		if(canread)
+			ware["name"] = UNLINT(html_decode(namer))
+			ware["volume"] = volume
+			ware["unit"] = UNIT_FORM_STRING(volume)
+			ware["price"] = price
 		else
-			contents += "<a href='?src=[REF(src)];withdrawgain=1'>Stored Profits:</a> [wgain]<BR>"
-			contents += "<a href='?src=[REF(src)];remove_vial=1'>Vials remaining:</a>[vials_held] | <a href='?src=[REF(src)];remove_bottle=1'>Bottles remaining:</a>[bottles_held]<BR>"
-	else
-		contents = "<center>[stars("POTION SELLER, FIRST ITERATION")]<BR>"
-
-		if(locked)
-			contents += "<a href='?src=[REF(src)];change=1'>[stars("Stored Mammon:")]</a> [budget]<BR>"
-		else
-			contents += "<a href='?src=[REF(src)];withdrawgain=1'>[stars("Stored Profits:")]</a> [wgain]<BR>"
-
-	contents += "</center>"
-
-	if(!held_items.len)
-		contents += "<center>NO REAGENTS INSERTED</center><BR>"
-	else
-		for(var/I in held_items)
-			var/price = held_items[I]["PRICE"]
-			var/namer = held_items[I]["NAME"]
-			var/volume = reagents.get_reagent_amount(I)
-			if(volume < 1) // do not sell reagents less than 1 dram
-				continue
-			if(!namer)
-				held_items[I]["NAME"] = "thing"
-				namer = "thing"
+			ware["name"] = starred_text(namer)
 			if(locked)
-				var/buy = !price ? "TAKE" : "BUY"
-				price = !price ? "FREE" : "[price] per dram"
-				if(canread)
-					contents += "[namer] ([volume] [UNIT_FORM_STRING(volume)]) - [price] <a href='?src=[REF(src)];buy=[REF(I)]'>[buy]</a>"
-				else
-					contents += "[stars(namer)] - [stars(price)] <a href='?src=[REF(src)];buy=[REF(I)]'>[stars("[buy]")]</a>"
+				ware["price_text"] = starred_text(price ? "[price] per dram" : "FREE")
+				ware["free"] = price ? FALSE : TRUE
 			else
-				if(canread)
-					contents += "<a href='?src=[REF(src)];setname=[REF(I)]'>[namer]</a> ([volume] [UNIT_FORM_STRING(volume)]) - <a href='?src=[REF(src)];setprice=[REF(I)]'>[price] per dram</a> <a href='?src=[REF(src)];retrieve=[REF(I)]'>TAKE</a>"
-				else
-					contents += "<a href='?src=[REF(src)];setname=[REF(I)]'>[stars(namer)]</a> - <a href='?src=[REF(src)];setprice=[REF(I)]'>[price] [stars("per dram")]</a> <a href='?src=[REF(src)];retrieve=[REF(I)]'>[stars("TAKE")]</a>"
-			contents += "<BR>"
+				ware["price"] = price
+		wares += list(ware)
+	data["wares"] = wares
+	data["empty"] = length(held_items) ? FALSE : TRUE
+	return data
 
-	var/datum/browser/popup = new(user, "VENDORTHING", "", 370, 300)
-	popup.set_content(contents)
-	popup.open()
+/obj/structure/roguemachine/potionseller/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	var/mob/living/carbon/human/user = usr
+	if(!istype(user) || !user.canUseTopic(src, BE_CLOSE))
+		return
+
+	var/reagent_type
+	if(action in list("buy", "retrieve", "setname", "setprice"))
+		reagent_type = text2path(params["ref"])
+		if(!reagent_type || !held_items[reagent_type])
+			return TRUE
+
+	switch(action)
+		if("buy")
+			if(!locked)
+				return TRUE
+			var/price = held_items[reagent_type]["PRICE"]
+			if(reagents.get_reagent_amount(reagent_type) <= 0)
+				return TRUE
+
+			var/title = UNLINT(html_decode("\The [held_items[reagent_type]["NAME"]]"))
+			var/quantity
+			if(price > 0)
+				var/budget_vol = max(0, round(budget / price))
+				if(budget_vol <= 0)
+					say("MY POTIONS ARE TOO EXPENSIVE FOR YOU, TRAVELER")
+					return TRUE
+				quantity = tgui_input_number(user, "How many drams to buy (can afford up to [budget_vol])?", title)
+			else
+				quantity = tgui_input_number(user, "How many drams to pour?", title)
+
+			if(!isnum(quantity) || QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE) || !locked)
+				return TRUE
+			if(!held_items[reagent_type] || held_items[reagent_type]["PRICE"] != price)
+				return TRUE
+
+			var/total_price = price * quantity
+			if(total_price > budget && price > 0)
+				say("MY POTIONS ARE TOO EXPENSIVE FOR YOU, TRAVELER")
+				return TRUE
+
+			if(!dispense(user, reagent_type, quantity, price))
+				return TRUE
+
+		if("retrieve")
+			if(locked)
+				return TRUE
+			var/quantity = tgui_input_number(user, "How many drams to pour?", UNLINT(html_decode("\The [held_items[reagent_type]["NAME"]]")))
+			if(!isnum(quantity) || QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE) || locked)
+				return TRUE
+			if(!held_items[reagent_type])
+				return TRUE
+
+			quantity = round(quantity)
+			if(quantity <= 0 || !dispense(user, reagent_type, quantity))
+				return TRUE
+
+		if("change")
+			if(!locked)
+				return TRUE
+			if(budget > 0)
+				budget = refund_pouch(budget, user)
+
+		if("withdrawgain")
+			if(locked)
+				return TRUE
+			if(wgain > 0)
+				budget2change(wgain, user)
+				wgain = 0
+
+		if("remove_vial")
+			if(locked)
+				return TRUE
+			if(vials_held <= 0)
+				to_chat(user, span_warning("No vials left to remove."))
+				return TRUE
+			var/obj/item/reagent_containers/glass/bottle/alchemical/B = new /obj/item/reagent_containers/glass/bottle/alchemical(src.loc)
+			user.put_in_hands(B)
+			vials_held--
+
+		if("remove_bottle")
+			if(locked)
+				return TRUE
+			if(bottles_held <= 0)
+				to_chat(user, span_warning("No bottles left to remove."))
+				return TRUE
+			var/obj/item/reagent_containers/glass/bottle/B = new /obj/item/reagent_containers/glass/bottle(src.loc)
+			user.put_in_hands(B)
+			bottles_held--
+
+		if("set_bottle_type")
+			if(params["type"] != POTION_VIAL && params["type"] != POTION_BOTTLE)
+				return TRUE
+			dispensing_bottle_type = params["type"]
+
+		if("setname")
+			if(locked)
+				return TRUE
+			var/newname = tgui_input_text(user, "Set a new name for this potion", name, UNLINT(html_decode(held_items[reagent_type]["NAME"])), encode = FALSE)
+			if(QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE) || locked || !held_items[reagent_type])
+				return TRUE
+			if(newname)
+				held_items[reagent_type]["NAME"] = sanitize(newname)
+
+		if("setprice")
+			if(locked)
+				return TRUE
+			var/newprice = tgui_input_number(user, "Set a new price for this potion per dram (0 is free)", name, held_items[reagent_type]["PRICE"], round_value = FALSE)
+			if(!isnum(newprice) || QDELETED(src) || QDELETED(user) || !user.canUseTopic(src, BE_CLOSE) || locked || !held_items[reagent_type])
+				return TRUE
+			if(newprice <= 0)
+				held_items[reagent_type]["PRICE"] = 0
+			else if(newprice >= 0.1)
+				held_items[reagent_type]["PRICE"] = round(newprice, 0.1)
+
+		else
+			return
+
+	press_button(user)
+	return TRUE
 
 /obj/structure/roguemachine/potionseller/obj_break(damage_flag)
 	..()

@@ -1,5 +1,6 @@
+import { formatMammon } from '../common/format';
 import {
-  fieldRowStyle,
+  cardStyle,
   fieldValueStyle,
   inkButtonStyle,
   SEAL_AMBER,
@@ -7,7 +8,6 @@ import {
 } from '../common/parchment';
 import type { ActFn } from './types';
 import { starsIfIlliterate } from './util';
-import { formatMammon } from '../common/format';
 
 type Props = {
   budget: number;
@@ -20,7 +20,14 @@ type Props = {
 export const MammonRow = (props: Props) => {
   const { budget, canRead, isProprietor, isPublic, act } = props;
   return (
-    <div style={fieldRowStyle}>
+    <div
+      style={{
+        ...cardStyle,
+        display: 'flex',
+        alignItems: 'center',
+        marginBottom: 0,
+      }}
+    >
       <div
         style={{
           flex: '0 0 auto',
@@ -31,7 +38,9 @@ export const MammonRow = (props: Props) => {
       >
         Mammon Loaded
       </div>
-      <div style={{ ...fieldValueStyle, fontWeight: 'bold' }}>{formatMammon(budget)}m</div>
+      <div style={{ ...fieldValueStyle, fontWeight: 'bold' }}>
+        {formatMammon(budget)}m
+      </div>
       <div style={{ display: 'flex', gap: '6px' }}>
         <button
           type="button"

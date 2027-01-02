@@ -2,10 +2,9 @@ import { type CSSProperties, useState } from 'react';
 import { Icon } from 'tgui-core/components';
 
 import {
-  BUTTON_BG,
-  INK,
   INK_FAINT,
   SEAL_RED,
+  subTabStyle,
   tintedInk,
 } from '../common/parchment';
 import { pairStyle, rowStyle, StatList, TabHeading } from './shared';
@@ -63,14 +62,10 @@ const columnsStyle: CSSProperties = {
   alignItems: 'start',
 };
 
-const groupHeaderStyle: CSSProperties = {
-  cursor: 'pointer',
-  color: INK,
-  background: BUTTON_BG,
-  border: `1px solid ${INK_FAINT}`,
-  borderRadius: '2px',
-  padding: '1px 6px',
-};
+const groupHeaderStyle = (open: boolean): CSSProperties => ({
+  ...subTabStyle(open),
+  padding: '2px 6px',
+});
 
 const CollapseMark = (props: { open: boolean }) => (
   <Icon
@@ -116,9 +111,7 @@ const Leaderboard = (props: { entries: FeaturedEntry[] }) => (
   <div>
     {props.entries.map((entry, index) => (
       <div key={entry.name} style={{ ...rowStyle, alignItems: 'baseline' }}>
-        <span style={{ color: INK_FAINT, width: '20px' }}>
-          {index + 1}.
-        </span>
+        <span style={{ color: INK_FAINT, width: '20px' }}>{index + 1}.</span>
         <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
           {entry.name}
         </span>
@@ -188,7 +181,7 @@ const FeaturedCard = (props: { categories: FeaturedCategory[] }) => {
         return (
           <div key={group.name} style={{ marginBottom: '3px' }}>
             <div
-              style={groupHeaderStyle}
+              style={groupHeaderStyle(open)}
               onClick={() => setOpenGroup(open ? null : group.name)}
             >
               <CollapseMark open={open} />
@@ -233,7 +226,9 @@ export const StatisticsTab = (props: { statistics: StatisticsSnapshot }) => {
         <div>
           <TabHeading color="#bd1717">Census</TabHeading>
           <div style={{ marginBottom: '4px' }}>
-            <span style={{ color: tintedInk('#8f1dc0') }}>Ruler&apos;s Patron:</span>{' '}
+            <span style={{ color: tintedInk('#8f1dc0') }}>
+              Ruler&apos;s Patron:
+            </span>{' '}
             {census.ruler_patron}
           </div>
           <div style={pairStyle}>

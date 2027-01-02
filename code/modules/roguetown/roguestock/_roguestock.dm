@@ -348,11 +348,14 @@
 		return market_row
 	var/list/shortage = get_shortage_progress()
 	var/list/dawn = dawn_forecast()
+	var/obj/item/display_path = item_type
 	market_row = list(
 		"ref" = "\ref[src]",
 		"name" = name,
 		"desc" = desc,
 		"category" = category,
+		"icon" = display_path ? "[initial(display_path.icon)]" : null,
+		"icon_state" = display_path ? initial(display_path.icon_state) : null,
 		"amount" = market_stock,
 		"limit" = market_target,
 		"royal_amount" = royal_stock,

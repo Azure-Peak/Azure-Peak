@@ -8,7 +8,11 @@
 	if(LAZYACCESS(tgui_shared_states, "charactercreatorsubtab") == PREFERENCE_SUBTAB_CLASS)
 		data += ui_data_character_creator_classes(user)
 	data += ui_data_character_creator_descriptors(user)
+	if(LAZYACCESS(tgui_shared_states, "charactercreatorsubtab") == PREFERENCE_SUBTAB_FAMILIAR)
+		data += ui_data_character_creator_familiar(user)
 	data += ui_data_character_creator_identity(user)
+	if(LAZYACCESS(tgui_shared_states, "charactercreatorsubtab") == PREFERENCE_SUBTAB_LOADOUT)
+		data += ui_data_character_creator_loadout(user)
 	data += ui_data_character_creator_politics(user)
 	data += ui_data_character_creator_villain(user)
 
@@ -26,6 +30,7 @@ Add a new override in your modular folder that looks like this:
 	return list(
 		"character_preview_view" = character_preview_view?.assigned_map,
 		"preview_background" = character_preview_view?.preview_background.icon_state,
+		"preview_four_facings" = character_preview_view?.four_facings,
 		"preview_boner_state" = find_key_by_value(ERECT_STATES_BY_NAME, preview_boner_state),
 
 		"loaded_slot" = loaded_slot,
@@ -33,12 +38,6 @@ Add a new override in your modular folder that looks like this:
 		"headshot_link" = headshot_link,
 		"headshot_artist_credit" = headshot_artist_credit,
 		"headshot_artist_link" = headshot_artist_link,
-
-		"pq" = get_playerquality(parent.ckey, text = TRUE),
-		"hide_pq" = should_hide_pq_for(user),
-		"triumphs" = user.get_triumphs(),
-
-		"agevet" = user.check_agevet(),
 	)
 
 // INSTRUCTIONS FOR DOWNSTREAM: Override in your modular folder!

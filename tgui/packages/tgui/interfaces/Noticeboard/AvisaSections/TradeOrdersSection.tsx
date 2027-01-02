@@ -8,6 +8,7 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
+  PETITION_PURPLE,
   SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
@@ -15,8 +16,6 @@ import {
   SERIF,
 } from '../../common/parchment';
 import type { NoticeboardData, TradeOrder } from '../types';
-
-const PETITION_PURPLE = '#7a3aa6';
 
 const orderGridStyle: React.CSSProperties = {
   display: 'grid',
@@ -80,7 +79,12 @@ const OrderCard = ({ order }: { order: TradeOrder }) => {
   return (
     <div style={{ ...cardStyle, marginBottom: 0, padding: '6px 10px' }}>
       <div
-        style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap' }}
+        style={{
+          display: 'flex',
+          alignItems: 'baseline',
+          flexWrap: 'wrap',
+          marginLeft: -6,
+        }}
       >
         {!!order.blockaded && (
           <span style={badgeStyle(SEAL_RED)}>BLOCKADED</span>
@@ -151,9 +155,9 @@ const OrderCard = ({ order }: { order: TradeOrder }) => {
   );
 };
 
-
 const EmptyMessage = ({ text }: { text: string }) => (
   <div
+    className="Parchment__Sheet"
     style={{
       color: INK_FAINT,
       textAlign: 'center',
@@ -169,7 +173,7 @@ const HelpPanel = () => (
     style={{
       marginTop: 8,
       padding: '8px 12px',
-      background: 'var(--p-card-bg)',
+      background: 'var(--p-card-face)',
       border: `1px solid ${INK_FAINT}`,
       color: INK_SOFT,
       fontSize: FONT_BODY,
@@ -186,8 +190,8 @@ const HelpPanel = () => (
       still be delivered to the stockpile.
     </p>
     <p style={{ margin: '0 0 6px 0' }}>
-      Orders can be delivered in parts. Each unit is paid in full, and the
-      rest stays open until the order expires.
+      Orders can be delivered in parts. Each unit is paid in full, and the rest
+      stays open until the order expires.
     </p>
     <p style={{ margin: 0 }}>
       <b>BLOCKADED</b> regions cannot be reached by trade caravans until the

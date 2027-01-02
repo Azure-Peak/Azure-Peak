@@ -1,0 +1,97 @@
+.PreferencesMenu {
+  &__SearchPicker {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--p-link);
+    font: inherit;
+    line-height: 20px;
+    text-align: left;
+    cursor: var(--cursor-pointer);
+
+    &:hover {
+      color: var(--p-link-hover);
+      text-decoration: underline;
+    }
+
+    > span {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &__Panel {
+      box-sizing: border-box;
+      padding: 6px;
+      border: 1px solid var(--p-edge);
+      box-shadow:
+        inset 1px 1px 0 var(--p-groove-light),
+        inset -1px -1px 0 var(--p-groove-dark),
+        0 3px 8px var(--p-groove-dark);
+      background: var(--color-base);
+      color: var(--color-text);
+    }
+
+    &__List {
+      overflow: hidden auto;
+      max-height: 400px;
+      margin-top: 6px;
+    }
+
+    &__Groups {
+      columns: 170px 2;
+      column-gap: 14px;
+    }
+
+    &__Group {
+      padding-bottom: 6px;
+
+      &--titled {
+        break-inside: avoid;
+      }
+    }
+
+    &__Title {
+      margin-bottom: 2px;
+      padding: 0 6px;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--section-title-color);
+      font-weight: bold;
+      line-height: 20px;
+    }
+
+    &__Option {
+      display: block;
+      overflow: hidden;
+      width: 100%;
+      margin: 0;
+      padding: 0 6px;
+      border: 0;
+      background: none;
+      color: var(--color-text);
+      font: inherit;
+      line-height: 20px;
+      text-align: left;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: var(--cursor-pointer);
+
+      &:hover {
+        background: var(--button-background-hover);
+      }
+
+      &--selected {
+        background: var(--pm-nav-selected);
+        color: var(--pm-nav-selected-text);
+      }
+    }
+  }
+}

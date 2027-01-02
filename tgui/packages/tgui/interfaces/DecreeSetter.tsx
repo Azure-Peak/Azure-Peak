@@ -5,14 +5,13 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   badgeStyle,
-  cardStyle,
   FONT_BODY,
   FONT_TITLE,
   INK,
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
@@ -21,7 +20,6 @@ import {
   subtitleStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 
 type DecreeCategory = 'ancient' | 'new';
@@ -187,7 +185,7 @@ const DecreeCard = (props: DecreeCardProps) => {
   };
 
   return (
-    <div style={cardStyle}>
+    <div className="Parchment__Sheet Parchment__Card">
       <div style={cardHeaderStyle}>
         <span style={cardTitleStyle}>{decree.name}</span>
         <span style={cardYearStyle}>of {decree.year}</span>
@@ -241,15 +239,9 @@ export const DecreeSetter = () => {
   const visible = tab === 'ancient' ? ancient : newer;
 
   return (
-    <Window
-      width={620}
-      height={720}
-      title="Charters of the Realm"
-      theme="parchment"
-    >
+    <Window width={620} height={720} title="Charters of the Realm">
       <Window.Content scrollable>
-        <div style={pageStyle}>
-          <div style={titleStyle}>Charters of the Realm</div>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             Speak by ancient writ, or proclaim a new charter.
           </div>
@@ -297,7 +289,8 @@ export const DecreeSetter = () => {
               />
             ))
           )}
-        </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--griffin" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

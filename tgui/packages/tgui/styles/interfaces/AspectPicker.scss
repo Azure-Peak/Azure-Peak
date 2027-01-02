@@ -1,155 +1,220 @@
-// Grimoire-styled Aspect Picker — structural styles only.
-// Colors are provided by the grimoire theme (themes/grimoire.scss).
+@use '../themes/parchment_mixins' as *;
+
 .AspectPicker {
+  font-family: var(--p-font-family);
+  font-size: var(--p-font-body);
+  color: var(--p-ink);
+
+  button {
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: left;
+    cursor: pointer;
+    user-select: none;
+  }
+
   &__page {
-    border: 1px solid transparent;
-    border-radius: 2px;
+    @include sunken;
+    box-sizing: border-box;
+    border: 1px solid var(--p-edge);
+    border-radius: 3px;
+    background: var(--p-sheet);
     height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
   }
 
-  &__spine {
-    width: 3px;
-    flex-shrink: 0;
-  }
-
-  &__tab {
-    display: inline-block;
-    padding: 6px 14px;
-    cursor: pointer;
-    font-style: italic;
-    letter-spacing: 1px;
-    border-bottom: 1px solid transparent;
-    transition: color 0.2s, border-color 0.2s;
-    user-select: none;
-  }
-
   &__tab-bar {
     display: flex;
     gap: 4px;
-    padding: 4px 8px;
     margin-bottom: 6px;
   }
 
-  &__chapter-entry {
+  button#{&}__tab {
+    flex: 1;
+    padding: 4px 6px;
+    border: 1px solid var(--p-edge);
+    border-radius: 2px;
+    color: var(--p-ink);
+    text-align: center;
+
+    &--locked {
+      color: var(--p-ink-faint);
+      text-decoration: line-through;
+    }
+  }
+
+  &__chapter-entry,
+  &__pointbuy-entry,
+  &__action-btn {
+    @include raised;
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
     padding: 5px 10px;
-    cursor: pointer;
-    transition: color 0.15s, background 0.15s;
-    user-select: none;
-    border-left: 2px solid transparent;
+    border: 1px solid;
+    border-radius: 2px;
+    color: var(--p-ink);
+    line-height: 1.4;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+
+    &:active {
+      @include press-in;
+    }
+  }
+
+  &__chapter-entry--active {
+    @include pressed;
+    box-shadow: var(--p-toc-pressed-shadow) !important;
+  }
+
+  &__chapter-entry--attuned,
+  &__pointbuy-entry--selected {
+    color: var(--p-seal-green);
+  }
+
+  &__pointbuy-entry--selected,
+  &__chapter-entry--chosen {
+    @include pressed;
+  }
+
+  &__chapter-entry--unbinding {
+    color: var(--p-seal-red);
+  }
+
+  &__chapter-entry--blocked,
+  &__pointbuy-entry--disabled,
+  &__action-btn--disabled {
+    color: var(--p-ink-faint);
+    cursor: default !important;
+    opacity: 0.7;
+
+    &:hover,
+    &:active {
+      filter: none;
+      transform: none !important;
+    }
+  }
+
+  &__action-btn {
+    margin-bottom: 0;
+    padding: 7px 10px;
+    font-weight: bold;
+    text-align: center !important;
+
+    &--confirm {
+      color: var(--p-seal-green);
+    }
+
+    &--caution {
+      color: var(--p-seal-amber);
+    }
+
+    &--remove {
+      color: var(--p-seal-red);
+    }
   }
 
   &__heading {
-    font-size: 15px;
-    letter-spacing: 2px;
-    padding-bottom: 6px;
     margin-bottom: 8px;
+    color: var(--p-title);
+    font-size: var(--p-font-head);
+    font-weight: bold;
   }
 
   &__fluff {
+    margin-bottom: 10px;
+    color: var(--p-ink-soft);
     font-style: italic;
     line-height: 1.5;
-    margin-bottom: 10px;
-    padding-left: 8px;
   }
 
   &__desc {
-    line-height: 1.5;
     margin-bottom: 10px;
+    line-height: 1.5;
   }
 
   &__divider {
     height: 1px;
     margin: 10px 0;
+    background: var(--p-edge);
+
+    & + div > &:first-child {
+      display: none;
+    }
   }
 
   &__section-label {
-    font-size: 11px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 6px;
+    margin: 10px 0 6px;
+    color: var(--p-title);
+    font-weight: bold;
   }
 
   &__spell-entry {
-    padding: 4px 0 4px 12px;
     margin-bottom: 4px;
+    padding: 4px 0;
   }
 
   &__spell-name {
+    color: inherit;
     font-weight: bold;
   }
 
   &__spell-desc {
-    font-size: 11px;
     margin-top: 2px;
+    color: var(--p-ink-soft);
     line-height: 1.4;
   }
 
-  &__pointbuy-entry {
-    padding: 5px 10px;
-    cursor: pointer;
-    transition: color 0.15s, background 0.15s;
-    user-select: none;
-  }
-
-  &__utility-entry {
-    display: inline-block;
-    padding: 3px 10px;
-    margin: 2px 4px;
-    cursor: pointer;
-    border: 1px solid transparent;
-    border-radius: 2px;
-    transition: color 0.15s, background 0.15s, border-color 0.15s;
-    user-select: none;
+  &__spell-fluff {
+    margin-top: 4px;
+    color: var(--p-ink-faint);
+    font-size: var(--p-font-small);
+    line-height: 1.5;
   }
 
   &__variant-block {
-    padding-left: 10px;
     margin-bottom: 6px;
+    padding-left: 10px;
   }
 
   &__variant-name {
-    font-style: italic;
-    font-size: 12px;
     margin-bottom: 3px;
+    color: var(--p-ink-soft);
+    font-style: italic;
+
+    &--active {
+      color: var(--p-seal-green);
+    }
   }
 
   &__attunement {
-    font-size: 11px;
-    font-style: italic;
     margin-bottom: 8px;
-  }
-
-  &__action-btn {
-    display: block;
-    width: 100%;
-    padding: 8px;
-    text-align: center;
-    cursor: pointer;
-    letter-spacing: 1px;
-    transition: background 0.15s, border-color 0.15s;
-    user-select: none;
+    color: var(--p-ink-soft);
+    font-style: italic;
   }
 
   &__empty {
+    padding: 40px 20px;
+    color: var(--p-ink-faint);
     font-style: italic;
     text-align: center;
-    padding: 40px 20px;
   }
 
   &__slot-display {
-    font-size: 10px;
-    letter-spacing: 1px;
+    margin-bottom: 6px;
+    color: var(--p-ink-soft);
     text-align: right;
-    padding-right: 10px;
   }
 
   &__reset-budget {
-    font-size: 10px;
-    letter-spacing: 1px;
-    padding: 8px 12px;
     flex-shrink: 0;
+    padding: 0 8px;
+    color: var(--p-seal-amber);
     white-space: nowrap;
   }
 }

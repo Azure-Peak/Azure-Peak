@@ -1,4 +1,6 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { Tooltip } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 
 export const FONT_TINY = 'var(--p-font-tiny)';
 export const FONT_SMALL = 'var(--p-font-small)';
@@ -10,8 +12,7 @@ export const FONT_HEAD = 'var(--p-font-head)';
 export const INK = 'var(--p-ink)';
 export const INK_SOFT = 'var(--p-ink-soft)';
 export const INK_FAINT = 'var(--p-ink-faint)';
-export const PARCHMENT = 'var(--p-bg)';
-export const PARCHMENT_DEEP = 'var(--p-bg-deep)';
+export const LOOSE_INK = 'var(--p-loose-ink, var(--p-ink-soft))';
 export const PARCHMENT_SHADOW = 'var(--p-bg-shadow)';
 export const SEAL_RED = 'var(--p-seal-red)';
 export const SEAL_RED_SOFT = 'var(--p-seal-red-soft)';
@@ -25,6 +26,11 @@ export const TITLE_FONT = 'var(--p-title-font)';
 export const tintedInk = (color: string) =>
   `oklch(from ${color} clamp(var(--p-tint-min), l, var(--p-tint-max)) min(c, var(--p-tint-chroma, 0.15)) h)`;
 
+export const PETITION_PURPLE = tintedInk('#a872c4');
+
+export const machineTitle = (name: string) =>
+  name.charAt(0).toUpperCase() + name.slice(1).toLowerCase();
+
 export const SERIF = 'var(--p-font-family, "Lora", Georgia, serif)';
 
 export const pageStyle: CSSProperties = {
@@ -37,18 +43,37 @@ export const pageStyle: CSSProperties = {
   lineHeight: 1.5,
 };
 
+type ParchmentPageProps = {
+  children: ReactNode;
+  className?: string;
+  style?: CSSProperties;
+};
+
+export const ParchmentPage = (props: ParchmentPageProps) => {
+  const { children, className, style } = props;
+
+  return (
+    <div
+      className={classes(['Parchment__Page', className])}
+      style={{ ...pageStyle, ...style }}
+    >
+      {children}
+    </div>
+  );
+};
+
 export const titleStyle: CSSProperties = {
   textAlign: 'center',
   fontSize: '22px',
   fontWeight: 'bold',
   fontFamily: TITLE_FONT,
-  color: TITLE,
+  color: 'var(--p-loose-title, var(--p-title))',
   margin: '0 0 4px 0',
 };
 
 export const subtitleStyle: CSSProperties = {
   textAlign: 'center',
-  color: INK_SOFT,
+  color: LOOSE_INK,
   fontStyle: 'italic',
   fontSize: FONT_BODY,
   marginBottom: '10px',
@@ -56,7 +81,7 @@ export const subtitleStyle: CSSProperties = {
 
 export const rulerStyle: CSSProperties = {
   height: '1px',
-  background: `linear-gradient(90deg, transparent 0%, ${INK_FAINT} 20%, ${INK_FAINT} 80%, transparent 100%)`,
+  background: `linear-gradient(90deg, transparent 0%, var(--p-loose-ink, ${INK_FAINT}) 20%, var(--p-loose-ink, ${INK_FAINT}) 80%, transparent 100%)`,
   border: 'none',
   margin: '8px 0 14px 0',
 };
@@ -78,16 +103,27 @@ export const tabBarStyle: CSSProperties = {
   margin: '10px 0 6px 0',
 };
 
+export const tabFace = (active: boolean): CSSProperties =>
+  active
+    ? {
+        background: 'var(--p-tab-pressed, var(--p-tab-active-bg))',
+        boxShadow: 'var(--p-tab-pressed-shadow, none)',
+      }
+    : {
+        background: 'var(--p-button-face, transparent)',
+        boxShadow: 'var(--p-button-raised, none)',
+      };
+
 export const tabStyle = (active: boolean): CSSProperties => ({
   fontFamily: SERIF,
   fontSize: FONT_BODY,
   padding: '4px 18px',
-  color: active ? INK : INK_FAINT,
-  background: active ? 'var(--p-tab-active-bg)' : 'transparent',
-  border: `1px solid ${active ? INK_SOFT : 'transparent'}`,
+  color: active ? INK : `var(--p-tab-ink, ${INK_FAINT})`,
+  ...tabFace(active),
+  border: `1px solid var(--p-button-edge, ${active ? INK_SOFT : 'transparent'})`,
   borderRadius: '2px',
   cursor: 'pointer',
-  fontWeight: active ? 'bold' : 'normal',
+  fontWeight: active ? 'var(--p-active-weight, bold)' : 'normal',
 });
 
 export const subTabBarStyle: CSSProperties = {
@@ -102,12 +138,12 @@ export const subTabStyle = (active: boolean): CSSProperties => ({
   fontFamily: SERIF,
   fontSize: FONT_BODY,
   padding: '3px 10px',
-  color: active ? INK : INK_FAINT,
-  background: active ? 'var(--p-tab-active-bg)' : 'transparent',
-  border: `1px solid ${active ? INK_SOFT : INK_FAINT}`,
+  color: active ? INK : `var(--p-tab-ink, ${INK_FAINT})`,
+  ...tabFace(active),
+  border: `1px solid var(--p-button-edge, ${active ? INK_SOFT : INK_FAINT})`,
   borderRadius: '2px',
   cursor: 'pointer',
-  fontWeight: active ? 'bold' : 'normal',
+  fontWeight: active ? 'var(--p-active-weight, bold)' : 'normal',
   whiteSpace: 'nowrap',
 });
 
@@ -119,26 +155,29 @@ export const tocLinkStyle = (active: boolean): CSSProperties => ({
   display: 'block',
   width: '100%',
   textAlign: 'left',
-  background: active ? 'var(--p-tab-active-bg)' : 'transparent',
+  background: active
+    ? 'var(--p-tab-pressed, var(--p-tab-active-bg))'
+    : 'var(--p-toc-face, transparent)',
+  boxShadow: active ? 'var(--p-toc-pressed-shadow, none)' : undefined,
   border: 'none',
-  borderBottom: `1px dashed ${INK_FAINT}`,
-  padding: '4px 8px',
+  borderBottom: `var(--p-toc-line, 1px dashed ${INK_FAINT})`,
+  padding: '4px 12px',
   fontFamily: SERIF,
-  fontSize: FONT_TITLE,
+  fontSize: FONT_BODY,
   color: active ? INK : INK_SOFT,
-  fontWeight: active ? 'bold' : 'normal',
+  fontWeight: active ? 'var(--p-active-weight, bold)' : 'normal',
   cursor: 'pointer',
   whiteSpace: 'normal',
   lineHeight: 1.3,
 });
 
 export const cardStyle: CSSProperties = {
-  background: 'var(--p-card-bg)',
-  border: `1px solid ${INK_FAINT}`,
+  background: 'var(--p-card-face, var(--p-card-bg))',
+  border: `1px solid var(--p-button-edge, ${INK_FAINT})`,
   borderRadius: '2px',
   padding: '8px 12px',
   marginBottom: '10px',
-  boxShadow: '1px 1px 4px var(--p-card-shadow)',
+  boxShadow: 'var(--p-field-sunken, 1px 1px 4px var(--p-card-shadow))',
 };
 
 export const dashedFrameStyle: CSSProperties = {
@@ -153,7 +192,7 @@ export const dashedFrameStyle: CSSProperties = {
 export const stickyLeftCellStyle: CSSProperties = {
   position: 'sticky',
   left: 0,
-  background: 'var(--p-card-bg)',
+  background: 'var(--p-card-face, var(--p-card-bg))',
 };
 
 export const badgeStyle = (color: string): CSSProperties => ({
@@ -163,10 +202,26 @@ export const badgeStyle = (color: string): CSSProperties => ({
   padding: '1px 7px',
   marginLeft: '6px',
   color: 'var(--p-badge-text)',
+  textShadow: 'none',
   background: color,
   border: `1px solid ${color}`,
   borderRadius: '2px',
   verticalAlign: 'middle',
+});
+
+export const swatchStyle = (
+  color: string | undefined,
+  size: number,
+  selected = false,
+): CSSProperties => ({
+  boxSizing: 'border-box',
+  flexShrink: 0,
+  width: `${size}px`,
+  height: `${size}px`,
+  border: color && '1px solid var(--p-edge)',
+  borderRadius: '2px',
+  outline: selected ? '2px solid var(--p-link)' : undefined,
+  background: color,
 });
 
 export const inkButtonStyle = (
@@ -179,14 +234,43 @@ export const inkButtonStyle = (
     fontWeight: 'bold',
     padding: '2px 10px',
     color: col,
-    background: opts.disabled ? 'transparent' : BUTTON_BG,
-    border: opts.disabled ? `1px dashed ${INK_FAINT}` : `1px solid ${col}`,
+    background: opts.disabled
+      ? 'transparent'
+      : `var(--p-button-face, ${BUTTON_BG})`,
+    border: opts.disabled
+      ? `1px dashed ${INK_FAINT}`
+      : `1px solid var(--p-button-edge, ${col})`,
+    boxShadow: opts.disabled ? undefined : 'var(--p-button-raised, none)',
     borderRadius: '2px',
     cursor: opts.disabled ? 'default' : 'pointer',
     opacity: opts.disabled ? 0.7 : 1,
     transition: 'background-color 80ms linear',
   };
 };
+
+export const choiceButtonStyle = (active: boolean): CSSProperties => ({
+  ...inkButtonStyle(),
+  background: active
+    ? 'var(--p-tab-pressed, var(--p-tab-active-bg))'
+    : `var(--p-button-face, ${BUTTON_BG})`,
+  boxShadow: active
+    ? 'var(--p-tab-pressed-shadow, none)'
+    : 'var(--p-button-raised, none)',
+  fontWeight: active ? 'var(--p-active-weight, bold)' : 'normal',
+  marginRight: '4px',
+});
+
+export const glyphButtonStyle = (color: string): CSSProperties => ({
+  ...inkButtonStyle({ color }),
+  flex: '0 0 40px',
+  width: '40px',
+  height: '24px',
+  boxSizing: 'border-box',
+  padding: 0,
+  lineHeight: 1,
+  textAlign: 'center',
+  overflow: 'hidden',
+});
 
 export const inkInputStyle: CSSProperties = {
   fontFamily: SERIF,
@@ -197,12 +281,13 @@ export const inkInputStyle: CSSProperties = {
   borderRadius: '2px',
   padding: '2px 6px',
   outline: 'none',
+  boxShadow: 'var(--p-field-sunken, none)',
 };
 
 export const fieldRowStyle: CSSProperties = {
   display: 'flex',
   padding: '5px 0',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
   fontSize: FONT_BODY,
 };
 
@@ -237,7 +322,7 @@ export const denseRowStyle: CSSProperties = {
   alignItems: 'center',
   gap: '6px',
   padding: '4px 6px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  borderBottom: `var(--p-row-line, 1px dashed ${PARCHMENT_SHADOW})`,
   fontFamily: SERIF,
   lineHeight: 1.3,
 };
@@ -257,6 +342,31 @@ export const compactButtonStyle = (
   padding: '1px 7px',
   fontSize: FONT_LEAD,
 });
+
+export type InkButtonProps = {
+  children: ReactNode;
+  className?: string;
+  disabled?: boolean;
+  style?: CSSProperties;
+  tooltip?: string | null;
+  onClick: () => void;
+};
+
+export const InkButton = (props: InkButtonProps) => {
+  const { children, className, disabled, style, tooltip, onClick } = props;
+  const button = (
+    <button
+      type="button"
+      className={className}
+      aria-disabled={disabled}
+      style={{ ...inkButtonStyle({ disabled }), ...style }}
+      onClick={disabled ? undefined : onClick}
+    >
+      {children}
+    </button>
+  );
+  return tooltip ? <Tooltip content={tooltip}>{button}</Tooltip> : button;
+};
 
 export const ParchmentProgressBar = (props: {
   value: number;
@@ -325,9 +435,7 @@ export const PriceTag = (props: {
           style={{ color: INK_SOFT, fontSize: FONT_SMALL, marginLeft: '3px' }}
         >
           (incl.
-          <span style={{ color: SEAL_AMBER, marginLeft: '2px' }}>
-            {tariff}
-          </span>
+          <span style={{ color: SEAL_AMBER, marginLeft: '2px' }}>{tariff}</span>
           )
         </span>
       )}
@@ -363,7 +471,7 @@ export const RateSeals = (props: { seals: RateSeal[] }) => {
           style={{
             border: `1px solid ${seal.color}`,
             borderRadius: '2px',
-            background: 'var(--p-card-bg)',
+            background: 'var(--p-card-face, var(--p-card-bg))',
             padding: '4px 8px',
             textAlign: 'center',
             fontFamily: SERIF,
@@ -373,8 +481,6 @@ export const RateSeals = (props: { seals: RateSeal[] }) => {
             style={{
               fontSize: FONT_SMALL,
               color: INK_SOFT,
-              letterSpacing: '0.06em',
-              textTransform: 'uppercase',
             }}
           >
             {seal.label}

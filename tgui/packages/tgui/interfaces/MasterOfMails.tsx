@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
+  cardStyle,
   compactButtonStyle,
   denseRowStyle,
   ellipsisCellStyle,
@@ -10,11 +11,9 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkInputStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
-  sectionHeaderStyle,
   subtitleStyle,
-  titleStyle,
 } from './common/parchment';
 
 type HeldMail = {
@@ -52,7 +51,7 @@ const MailRow = (props: { item: HeldMail; canTake: boolean }) => {
   const { act } = useBackend<Data>();
   const { item, canTake } = props;
   return (
-    <div style={denseRowStyle}>
+    <div style={{ ...denseRowStyle, padding: '6px 12px' }}>
       <span style={ellipsisCellStyle}>
         {item.name}
         {item.sender && (
@@ -87,10 +86,9 @@ export const MasterOfMails = () => {
     : recipients;
 
   return (
-    <Window width={480} height={600} title="Master of Mails" theme="parchment">
+    <Window width={480} height={600} title="Master of Mails">
       <Window.Content scrollable>
-        <div style={pageStyle}>
-          <div style={titleStyle}>Master of Mails</div>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             {mail.length} piece{mail.length === 1 ? '' : 's'} of mail for{' '}
             {recipients.length} recipient{recipients.length === 1 ? '' : 's'}
@@ -100,24 +98,33 @@ export const MasterOfMails = () => {
             type="text"
             value={search}
             placeholder="Search by name..."
-            style={{ ...inkInputStyle, width: '100%', boxSizing: 'border-box' }}
+            style={{
+              ...inkInputStyle,
+              width: '100%',
+              boxSizing: 'border-box',
+              marginBottom: '10px',
+            }}
             onChange={(e) => setSearch(e.target.value)}
           />
           {shown.length === 0 && (
             <div
               style={{
+                ...cardStyle,
                 color: INK_FAINT,
                 fontStyle: 'italic',
                 textAlign: 'center',
-                marginTop: '12px',
               }}
             >
               {mail.length === 0 ? 'No mail is held.' : 'No one by that name.'}
             </div>
           )}
           {shown.map((recipient) => (
-            <div key={recipient.name}>
-              <div style={sectionHeaderStyle}>
+            <div
+              key={recipient.name}
+              className="Parchment__Sheet"
+              style={{ marginBottom: '10px' }}
+            >
+              <div className="Parchment__Header">
                 {recipient.name}
                 <span
                   style={{
@@ -130,12 +137,15 @@ export const MasterOfMails = () => {
                   ({recipient.items.length})
                 </span>
               </div>
-              {recipient.items.map((item) => (
-                <MailRow key={item.ref} item={item} canTake={can_take} />
-              ))}
+              <div className="Parchment__Rows">
+                {recipient.items.map((item) => (
+                  <MailRow key={item.ref} item={item} canTake={can_take} />
+                ))}
+              </div>
             </div>
           ))}
-        </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--hare-messenger" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

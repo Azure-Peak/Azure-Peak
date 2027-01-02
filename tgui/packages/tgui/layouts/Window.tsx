@@ -39,7 +39,9 @@ type Props = Partial<{
   buttons: ReactNode;
   canClose: BooleanLike;
   chromeless: boolean;
+  className: string;
   height: number;
+  material: 'wood';
   theme: string;
   title: string;
   titleClassName: string;
@@ -51,6 +53,8 @@ export function Window(props: Props) {
   const {
     canClose = true,
     chromeless = false,
+    className,
+    material,
     theme,
     title,
     titleClassName,
@@ -118,7 +122,14 @@ export function Window(props: Props) {
       : config.status < UI_INTERACTIVE);
 
   return suspended ? null : (
-    <Layout className="Window" theme={theme || config.window?.theme}>
+    <Layout
+      className={classes([
+        'Window',
+        material && `Window--${material}`,
+        className,
+      ])}
+      theme={theme || config.window?.theme}
+    >
       {!chromeless && (
         <TitleBar
           className={titleClassName}

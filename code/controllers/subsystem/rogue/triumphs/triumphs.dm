@@ -21,27 +21,6 @@ SUBSYSTEM_DEF(triumphs)
 	// When the server session is about to end we will write it all in.
 	var/list/triumph_amount_cache = list()
 
-/*
-	TRIUMPH BUY MENU THINGS
-*/
-	// Whether triumph buys are enabled
-	var/triumph_buys_enabled = FALSE
-	//init list to hold triumph buy menus for the session (aka menu data)
-	// Assc list "ckey" = datum
-	var/list/active_triumph_menus = list()
-
-	// display limit per page in a category on the user menu
-	var/page_display_limit = 12
-
-	// This represents the triumph buy organization on the main SS for triumphs
-	// Each key is a category name
-	// And then the list will have a number in a string that leads to a list of datums
-	var/list/list/list/central_state_data = list(
-		TRIUMPH_CAT_ROUND_EFX = 0,
-		TRIUMPH_CAT_CHARACTER = 0,
-		TRIUMPH_CAT_MISC = 0,
-		TRIUMPH_CAT_ACTIVE_DATUMS = 0
-	)
 	var/list/legacy_triumphs = null
 
 
@@ -68,26 +47,6 @@ SUBSYSTEM_DEF(triumphs)
 	for(var/cur_path in subtypesof(/datum/triumph_buy))
 		var/datum/triumph_buy/cur_datum = new cur_path // We will do this
 		triumph_buy_datums += cur_datum
-		central_state_data[cur_datum.category] += 1 // Tally up the totals here to save on a total of one loop
-
-	// Make a local copy I guess?
-	var/list/copy_list = triumph_buy_datums.Copy()
-
-	//Figure out how many lists we are about to make to represent the pages
-	for(var/catty_key in central_state_data)
-		var/page_count = ceil(central_state_data[catty_key]/page_display_limit) // Get the page count total
-		central_state_data[catty_key] = list() // Now we swap the numbers out for lists on each cat as it will contain lists representing one page
-
-		// Now fill in the lists starting at index "1"
-		for(var/page_numba in 1 to page_count)
-			central_state_data[catty_key]["[page_numba]"] = list()
-			for(var/ii = copy_list.len, ii > 0, ii--)
-				var/datum/triumph_buy/current_triumph_buy_datum = copy_list[ii]
-				if(current_triumph_buy_datum.category == catty_key)
-					central_state_data[catty_key]["[page_numba]"] += current_triumph_buy_datum
-					copy_list -= current_triumph_buy_datum
-				if(central_state_data[catty_key]["[page_numba]"].len == page_display_limit)
-					break
 
 /*
 	This occurs when you try to buy a triumph condition and sets it up
@@ -122,7 +81,7 @@ SUBSYSTEM_DEF(triumphs)
 
 
 		stick_it_in.on_buy()
-		call_menu_refresh()
+
 /*
 	This occurs when you try to unbuy a triumph condition and removes it
 */
@@ -141,52 +100,6 @@ SUBSYSTEM_DEF(triumphs)
 		pull_it_out.on_removal()
 
 		active_triumph_buy_queue -= pull_it_out
-
-// Same deal as the role class stuff, we are only really just caching this to update displays as people buy stuff.
-// So we have to be careful to not leave it in when unneeded otherwise we will have to keep track of which menus are actually open.
-/datum/controller/subsystem/triumphs/proc/startup_triumphs_menu(client/C)
-	if(!triumph_buys_enabled)
-		return
-	if(C)
-		var/datum/triumph_buy_menu/check_this = active_triumph_menus[C.ckey]
-		if(check_this)
-			check_this.linked_client = C
-			check_this.triumph_menu_startup_slop()
-		else
-			var/datum/triumph_buy_menu/BIGBOY = new()
-			BIGBOY.linked_client = C
-			active_triumph_menus[C.ckey] = BIGBOY
-			BIGBOY.triumph_menu_startup_slop()
-
-/*
-	This tells all alive triumph datums to re_update their visuals, shitty but ya
-*/
-/datum/controller/subsystem/triumphs/proc/call_menu_refresh()
-	for(var/MENS in active_triumph_menus)
-		var/datum/triumph_buy_menu/current_view = active_triumph_menus[MENS]
-		if(!current_view) // Insure we actually have something yes?
-			active_triumph_menus.Remove(MENS)
-			continue
-
-		if(!current_view.linked_client) // We have something and it has no client
-			active_triumph_menus.Remove(MENS)
-			qdel(current_view)
-			continue
-
-		current_view.show_menu()
-
-
-// We cleanup the datum thats just holding the stuff for displaying the menu.
-/datum/controller/subsystem/triumphs/proc/remove_triumph_buy_menu(client/C)
-	if(C && active_triumph_menus[C.ckey])
-		var/datum/triumph_buy_menu/me_local = active_triumph_menus[C.ckey]
-		C << browse(null, "window=triumph_buy_window")
-		active_triumph_menus.Remove(C.ckey)
-		qdel(me_local)
-
-// Called from the place its slopped in in SSticker, this will occur right after the gamemode starts ideally, aka roundstart.
-/datum/controller/subsystem/triumphs/proc/fire_on_PostSetup()
-	call_menu_refresh()
 
 /datum/controller/subsystem/triumphs/proc/end_triumph_saving_time()
 	to_world(span_boldannounce(" Recording VICTORIES to the WORLD END MACHINE. "))
@@ -307,9 +220,18 @@ SUBSYSTEM_DEF(triumphs)
 /*
 	TRIUMPH LEADERBOARD STUFF
 */
-// Display leaderboard browser popup
 /datum/controller/subsystem/triumphs/proc/show_triumph_leaderboard(client/C)
+	if(!C?.mob)
+		return
+	C.mob.close_reference_windows(/datum/reference_window/triumph_leaderboard)
+	var/datum/reference_window/triumph_leaderboard/board = new
+	board.ui_interact(C.mob)
 
+/datum/reference_window/triumph_leaderboard
+	interface = "TriumphLeaderboard"
+	title = "Champions of Azure"
+
+/datum/reference_window/triumph_leaderboard/ui_static_data(mob/user)
 	// PQ rank colors
 	var/static/list/position_colors = list(
 		"#0080FF", "#0C86FF", "#198CFF", "#0C70FF", "#0055FF",
@@ -317,33 +239,26 @@ SUBSYSTEM_DEF(triumphs)
 		"#00D5FF", "#00DDF2", "#00E6E6", "#00E6D2", "#00E6BF",
 		"#00D9A3", "#00CC88", "#00BF70", "#00B359", "#00B33C",
 	)
-
-	var/webpagu = "<body style='background: black; color: red;'><B>CHAMPIONS OF AZURE</B><br>"
-	webpagu += "<hr>"
-
-	var/position_number = 0
-	for(var/key in triumph_leaderboard)
-		if(leaderboard_eligible_ckeys && !leaderboard_eligible_ckeys[ckey(key)])
+	var/list/eligible_ckeys = SStriumphs.leaderboard_eligible_ckeys
+	var/list/champions = list()
+	for(var/key in SStriumphs.triumph_leaderboard)
+		if(eligible_ckeys && !eligible_ckeys[ckey(key)])
 			continue
-		position_number++
-		webpagu += "<span style='color: [position_colors[position_number]];'>[position_number]. [key] - [triumph_leaderboard[key]]</span><br>"
-		if(position_number >= length(position_colors))
+		champions += list(list(
+			"key" = key,
+			"triumphs" = SStriumphs.triumph_leaderboard[key],
+			"color" = position_colors[length(champions) + 1],
+		))
+		if(length(champions) >= length(position_colors))
 			break
-	if(!position_number)
-		webpagu += "The hall of triumphs is quite empty, Yes?<br>"
-
-	webpagu += "<hr><div style='color: white;'>"
-	webpagu += "Triumph average: <font color='red'>[isnull(triumph_average) ? "N/A" : triumph_average]</font><br>"
-	webpagu += "PQ average: <font color='red'>[isnull(pq_average) ? "N/A" : pq_average]</font><br>"
-	webpagu += "Total player deaths: <font color='red'>[isnull(total_player_deaths) ? "N/A" : total_player_deaths]</font><br>"
-	webpagu += "Total hours lived: <font color='red'>[isnull(total_hours_lived) ? "N/A" : num2text(total_hours_lived, 10)]</font><br>"
-	webpagu += "Most played classes:[length(most_played_classes) ? "" : " <font color='red'>N/A</font>"]<br>"
-	for(var/i in 1 to length(most_played_classes))
-		webpagu += "[i]. <font color='red'>[most_played_classes[i]]</font><br>"
-	webpagu += "<hr>"
-	webpagu += "<small>Only players with at least 3 hours of living playtime are eligible.</small></div></body>"
-
-	C << browse(webpagu, "window=triumph_leaderboard;size=260x625")
+	return list(
+		"champions" = champions,
+		"triumph_average" = isnull(SStriumphs.triumph_average) ? null : "[SStriumphs.triumph_average]",
+		"pq_average" = isnull(SStriumphs.pq_average) ? null : "[SStriumphs.pq_average]",
+		"total_player_deaths" = isnull(SStriumphs.total_player_deaths) ? null : "[SStriumphs.total_player_deaths]",
+		"total_hours_lived" = isnull(SStriumphs.total_hours_lived) ? null : num2text(SStriumphs.total_hours_lived, 10),
+		"most_played_classes" = SStriumphs.most_played_classes,
+	)
 
 /// Reads every eligible player's save files, so it runs once per round in the background.
 /datum/controller/subsystem/triumphs/proc/load_leaderboard_stats()

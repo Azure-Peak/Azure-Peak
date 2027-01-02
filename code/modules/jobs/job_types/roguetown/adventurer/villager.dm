@@ -42,56 +42,28 @@
 		/datum/advclass/witch,
 		/datum/advclass/woodworker
 	)
-	default_subprefs = list("favorite_advclass" = null, "witch_type" = null, "witch_form" = null, "witch_skills" = null)
+	subpref_types = list(
+		/datum/job_subpref/choice/subclass,
+		/datum/job_subpref/choice/witch,
+		/datum/job_subpref/choice/witch/form,
+		/datum/job_subpref/choice/witch/skills,
+	)
 
-// towners are so many roles in a trenchcoat that we're going to _only_ render the prefs relevant to the selected advclass
-/datum/job/roguetown/villager/update_subprefs_window(mob/user)
-	if(!advclass_cat_rolls)
-		return
-	var/client/C = usr.client
-	if(!C || !C.prefs)
-		return
-	var/list/roleprefs = get_roleprefs(C)
-	var/datum/advclass/favorite = roleprefs["favorite_advclass"]
-	var/favorite_name = favorite ? favorite::name : "Choose"
-	var/HTML = {"
-		<i>You can choose a favorite subclass here. You'll automatically select this subclass on roundstart if possible.</i><br/><br/>
-		<b>Selected class:</b> <a href="?src=[REF(src)];class=1">[favorite_name]</a>"}
-	if(favorite == /datum/advclass/witch)
-		HTML += {"<br/><b>Witch Type:</b> <a href="?src=[REF(src)];witch_type=1">[roleprefs["witch_type"] || "Select"]</a>"}
-		HTML += {"<br/><b>Second Form:</b> <a href="?src=[REF(src)];witch_form=1">[roleprefs["witch_form"] || "Select"]</a>"}
-		HTML += {"<br/><b>Practical Skills:</b> <a href="?src=[REF(src)];witch_skills=1">[roleprefs["witch_skills"] || "Select"]</a>"}
-		HTML += {"<br/><small>Herbalist tends gardens, cooks and tends to focus on their own spaces; Forager fishes, butchers, and travels through the wilds instead of being dependant on a singular location.</small>"}
-	HTML += {"
-		<center><a href="?src=[REF(src)];subprefsexit=1">EXIT</a>\t\t<a href="?src=[REF(src)];subprefsreset=1">RESET</a></center>
-	"}
-	// the fact that the window width/height will be different each time is the main reason this isn't all done in a parent proc on /datum/job
-	var/datum/browser/popup = new(user, "[JOB_SUBPREFS_WINDOW_ID]", "<div align='center'>[title] Preferences</div>", 500, 400)
-	popup.set_content(HTML)
-	popup.open(FALSE)
-	if(winexists(usr, "[JOB_SUBPREFS_WINDOW_ID]"))
-		winset(usr, "[JOB_SUBPREFS_WINDOW_ID]", "focus=true")
+/datum/job_subpref/choice/witch
+	key = "witch_type"
+	label = "Witch Type"
+	choices = list("Old Magick", "Godsblood", "Mystagogue")
 
-/datum/job/roguetown/villager/Topic(href, list/href_list)
-	. = ..()
-	var/list/prefs = get_roleprefs(usr.client)
-	if(!prefs)
-		return
-	if(href_list["witch_type"])
-		var/list/choices = list("Old Magick", "Godsblood", "Mystagogue")
-		var/choice = tgui_input_list(usr, "How do your powers manifest?", "THE OLD WAYS", choices)
-		if(choice)
-			prefs["witch_type"] = choice
-		update_subprefs_window(usr)
-	if(href_list["witch_form"])
-		var/list/choices = list("Zad", "Cat", "Cat (Black)", "Bat", "Lesser Volf", "Cabbit", "Small Rous", "Lesser Venard")
-		var/choice = tgui_input_list(usr, "What form does your second skin take?", "THE OLD WAYS", choices)
-		if(choice)
-			prefs["witch_form"] = choice
-		update_subprefs_window(usr)
-	if(href_list["witch_skills"])
-		var/list/choices = list("Herbalist", "Forager")
-		var/choice = tgui_input_list(usr, "Which practical skills have you learned?", "THE OLD WAYS", choices)
-		if(choice)
-			prefs["witch_skills"] = choice
-		update_subprefs_window(usr)
+/datum/job_subpref/choice/witch/is_shown(list/roleprefs)
+	return roleprefs["favorite_advclass"] == /datum/advclass/witch
+
+/datum/job_subpref/choice/witch/form
+	key = "witch_form"
+	label = "Second Form"
+	choices = list("Zad", "Cat", "Cat (Black)", "Bat", "Lesser Volf", "Cabbit", "Small Rous", "Lesser Venard")
+
+/datum/job_subpref/choice/witch/skills
+	key = "witch_skills"
+	label = "Practical Skills"
+	footnote = "Herbalist tends gardens, cooks and tends to focus on their own spaces; Forager fishes, butchers, and travels through the wilds instead of being dependant on a singular location."
+	choices = list("Herbalist", "Forager")

@@ -1,8 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import { INK_SOFT } from '../common/parchment';
 import { DayCell } from './DayCell';
-import { AMBER_TINT_SOFT } from './parchment_calendar';
 import {
   assignBarSlots,
   buildWeekRows,
@@ -12,15 +10,9 @@ import {
 } from './shared';
 
 const weekRowStyle = (isCurrentWeek: boolean): CSSProperties => ({
-  position: 'relative',
   display: 'grid',
-  gridTemplateColumns: 'repeat(7, 1fr)',
-  gap: '2px',
-  marginBottom: '2px',
-  padding: '2px',
-  border: isCurrentWeek ? `1px solid ${INK_SOFT}` : '1px solid transparent',
-  borderRadius: '2px',
-  background: isCurrentWeek ? AMBER_TINT_SOFT : 'transparent',
+  gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
+  background: isCurrentWeek ? 'var(--p-sheet-stripe)' : undefined,
 });
 
 type MonthGridProps = {
@@ -56,7 +48,7 @@ export const MonthGrid = (props: MonthGridProps) => {
         const isCurrentWeek = viewingToday && weekNumber === todayWeek;
         return (
           <div key={weekIndex} style={weekRowStyle(isCurrentWeek)}>
-            {row.map((day) => {
+            {row.map((day, column) => {
               const dayEvents = eventsForDay(events, day);
               const slotted = dayEvents
                 .map((e) => ({ event: e, slot: slotByEventId.get(e.id) ?? 0 }))
@@ -67,6 +59,9 @@ export const MonthGrid = (props: MonthGridProps) => {
                 <DayCell
                   key={day}
                   day={day}
+                  lined={column > 0}
+                  ruled={weekIndex > 0}
+                  daysLeftInWeek={row.length - column}
                   isToday={viewingToday && day === todayDay}
                   isSelected={selectedDay === day}
                   events={dayEvents}

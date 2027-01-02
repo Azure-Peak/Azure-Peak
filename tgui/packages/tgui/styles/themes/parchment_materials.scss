@@ -1,0 +1,127 @@
+:root {
+  --p-grain: url('~tgui/assets/parchment/art_stone_grain.png');
+  --p-marginalia: linear-gradient(transparent, transparent);
+  --p-art-dragons: url('~tgui/assets/parchment/art_dragons.png');
+  --p-art-archer: url('~tgui/assets/parchment/art_archer.png');
+  --p-art-cockatrice: url('~tgui/assets/parchment/art_cockatrice.png');
+  --p-art-unicorn: url('~tgui/assets/parchment/art_unicorn.png');
+  --p-figure: var(--color-label);
+  --p-frame: var(--p-gilt);
+  --p-sprite-light: 1.5;
+  --p-gilt-light: #f6e3a6;
+  --p-gilt: #c0913e;
+  --p-gilt-dark: #8a6124;
+  --p-raised:
+    inset 1px 1px 0 var(--p-groove-light),
+    inset 2px 2px 0 var(--p-groove-light),
+    inset -1px -1px 0 var(--p-groove-dark),
+    inset -2px -2px 0 var(--p-groove-dark), 1px 2px 3px var(--p-groove-dark);
+  --p-raised-text: var(--p-engraved);
+  --p-page-shade: none;
+  --p-panel: rgba(0, 0, 0, 0.25);
+  --p-page: transparent;
+  --p-face-top: #3a3a3a;
+  --p-face-bottom: #2a2a2a;
+  --p-pressed: #1e1e1e;
+  --p-edge: #0c0c0c;
+  --p-groove-dark: rgba(0, 0, 0, 0.6);
+  --p-groove-light: rgba(255, 255, 255, 0.16);
+  --p-stripe: rgba(255, 255, 255, 0.04);
+  --p-engraved: 0 -1px 0 var(--p-groove-dark), 0 1px 0 var(--p-groove-light);
+  --p-row-text: var(--color-text);
+  --p-link: #eda04a;
+  --p-link-hover: var(--color-white);
+  --p-warning: var(--color-bad);
+  --p-sheet: var(--p-bg);
+  --p-sheet-stripe: rgba(110, 70, 20, 0.13);
+  --p-markup-filter: none;
+}
+
+@mixin wood-tone($top, $bottom, $edge, $light, $ink) {
+  --wood-top: #{$top};
+  --wood-bottom: #{$bottom};
+  --wood-edge: #{$edge};
+  --wood-light: #{$light};
+  --p-loose-ink: #{$ink};
+  --p-loose-title: #{$ink};
+}
+
+[class*='theme-parchment'] .Window.Window--wood {
+  --wood-grain: url('~tgui/assets/parchment/art_wood_grain.png');
+  @include wood-tone(
+    #6b4524,
+    #54341a,
+    #2a1708,
+    rgba(255, 214, 150, 0.32),
+    #f1d9a6
+  );
+
+  .TitleBar,
+  &::after {
+    --p-grain: var(--wood-grain);
+    --p-face-top: var(--wood-top);
+    --p-face-bottom: var(--wood-bottom);
+    --p-edge: var(--wood-edge);
+    --p-groove-dark: var(--wood-edge);
+    --p-groove-light: var(--wood-light);
+  }
+
+  .Window__rest {
+    background: var(--wood-grain) var(--wood-bottom) !important;
+  }
+
+  .TitleBar__title,
+  .TitleBar__close {
+    color: var(--p-loose-ink);
+    text-shadow: 0 1px 2px #000;
+  }
+
+  .Parchment__Sheet,
+  .Parchment__Card,
+  .Parchment__Note,
+  .Section {
+    --p-loose-ink: initial;
+    --p-loose-title: initial;
+  }
+}
+
+.theme-parchment-leatherbound,
+.theme-parchment-classic-black,
+.theme-parchment-azurite,
+.theme-parchment-oaken,
+.theme-parchment-raneshen,
+.theme-parchment-gilbranze,
+.theme-parchment-psydonic,
+.theme-parchment-lingyue {
+  &[class] .Window.Window--wood {
+    @include wood-tone(
+      #3a2616,
+      #2a1a0e,
+      #0c0603,
+      rgba(240, 200, 140, 0.2),
+      #d9b777
+    );
+  }
+}
+
+@each $texture,
+  $file
+    in (
+      'paper': 'parchment',
+      'leather': 'leather',
+      'stone': 'stone',
+      'wood': 'wood'
+    )
+{
+  .texture-#{$texture}:root,
+  .texture-#{$texture} .Window {
+    --p-grain: url('~tgui/assets/parchment/art_#{$file}_grain.png') !important;
+  }
+}
+
+.textures-off:root,
+.textures-off .Window {
+  --p-grain: linear-gradient(transparent, transparent) !important;
+  --wood-grain: linear-gradient(transparent, transparent) !important;
+  --p-page-shade: none !important;
+}

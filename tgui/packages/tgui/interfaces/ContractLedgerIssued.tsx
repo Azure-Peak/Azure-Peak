@@ -3,6 +3,8 @@ import { Button } from 'tgui-core/components';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
+import { listRowStyle, softStyle } from './ContractLedger/shared';
+import { subTabBarStyle, subTabStyle } from './common/parchment';
 
 export type IssuedContract = {
   ref: string;
@@ -34,16 +36,11 @@ export const LedgerSubTabBar = <T extends string>(props: {
   active: T;
   onSelect: (t: T) => void;
 }) => (
-  <div className="ContractLedger__InnkeeperSubTabBar">
+  <div style={{ ...subTabBarStyle, flexShrink: 0, margin: 0 }}>
     {props.tabs.map((t) => (
       <div
         key={t.id}
-        className={
-          'ContractLedger__InnkeeperSubTab' +
-          (t.id === props.active
-            ? ' ContractLedger__InnkeeperSubTab--active'
-            : '')
-        }
+        style={subTabStyle(t.id === props.active)}
         onClick={() => props.onSelect(t.id)}
       >
         {t.label}
@@ -72,49 +69,47 @@ export const IssuedContractsView = (props: {
 
   return (
     <>
-      <div className="ContractLedger__ActiveRow">
-        <span className="ContractLedger__ActiveRow__Meta">
-          You can withdraw a contract no one has taken at any time. Once someone
-          takes it, you must wait {windowMinutes} minutes. You can&apos;t
-          withdraw it once the work has begun. {notTakenPct}% of the cost is
-          refunded. If the contract fails, {failurePct}% is refunded
-          automatically. If its holder abandons it, you get {notTakenPct}% back
-          before the work begins and {failurePct}% after. A Request&apos;s daily
-          slot is not restored.
-        </span>
+      <div style={{ ...softStyle, padding: '4px 12px' }}>
+        You can withdraw a contract no one has taken at any time. Once someone
+        takes it, you must wait {windowMinutes} minutes. You can&apos;t withdraw
+        it once the work has begun. {notTakenPct}% of the cost is refunded. If
+        the contract fails, {failurePct}% is refunded automatically. If its
+        holder abandons it, you get {notTakenPct}% back before the work begins
+        and {failurePct}% after. A Request&apos;s daily slot is not restored.
       </div>
       {entries.length === 0 ? (
-        <div className="ContractLedger__ActiveRow">
-          <span className="ContractLedger__ActiveRow__Meta">
-            You have no postings in circulation.
-          </span>
+        <div style={{ ...softStyle, padding: '4px 12px' }}>
+          You have no postings in circulation.
         </div>
       ) : (
-        entries.map((c) => (
-          <div key={c.ref} className="ContractLedger__ActiveRow">
-            <span className="ContractLedger__ActiveRow__Title">{c.title}</span>
-            <span className="ContractLedger__ActiveRow__Meta">
-              {c.type} &middot; {c.region} &middot; by{' '}
-              {c.issued_by || 'unknown'} &middot; {c.minutes_elapsed}m elapsed
-              &middot; {c.is_directive ? 'Request' : `${c.reward}m reward`}{' '}
-              &middot; {c.status}
-              {c.cancel_blocker
-                ? ` · locked: ${c.cancel_blocker}`
-                : c.refund
-                  ? ` · refunds ${c.refund}`
-                  : ''}
-            </span>
-            <Button
-              icon="undo"
-              color="bad"
-              disabled={!!c.cancel_blocker || inflight === c.ref}
-              tooltip={c.cancel_blocker || undefined}
-              onClick={() => cancel(c.ref)}
-            >
-              Withdraw
-            </Button>
-          </div>
-        ))
+        <div className="Parchment__Rows">
+          {entries.map((c) => (
+            <div key={c.ref} style={listRowStyle}>
+              <b style={{ flexShrink: 0 }}>{c.title}</b>
+              <span style={{ ...softStyle, flex: 1 }}>
+                {c.type} &middot; {c.region} &middot; by{' '}
+                {c.issued_by || 'unknown'} &middot; {c.minutes_elapsed}m elapsed
+                &middot; {c.is_directive ? 'Request' : `${c.reward}m reward`}{' '}
+                &middot; {c.status}
+                {c.cancel_blocker
+                  ? ` · locked: ${c.cancel_blocker}`
+                  : c.refund
+                    ? ` · refunds ${c.refund}`
+                    : ''}
+              </span>
+              <Button
+                icon="undo"
+                color="bad"
+                m={0}
+                disabled={!!c.cancel_blocker || inflight === c.ref}
+                tooltip={c.cancel_blocker || undefined}
+                onClick={() => cancel(c.ref)}
+              >
+                Withdraw
+              </Button>
+            </div>
+          ))}
+        </div>
       )}
     </>
   );

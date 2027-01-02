@@ -25,6 +25,7 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 
 	//Used to make sure someone doesn't get spammed with messages if they're ineligible for roles
 	var/ineligible_for_roles = FALSE
+	var/datum/late_choices/late_choices
 
 /mob/dead/new_player/Initialize(mapload)
 //	if(client && SSticker.state == GAME_STATE_STARTUP)
@@ -44,6 +45,7 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 
 /mob/dead/new_player/Destroy()
 	GLOB.new_player_list -= src
+	QDEL_NULL(late_choices)
 	return ..()
 
 
@@ -74,14 +76,7 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	if(!client)
 		return 0
 
-	// Determine relevant population cap.
-	var/relevant_cap
-	var/hpc = CONFIG_GET(number/hard_popcap)
-	var/epc = CONFIG_GET(number/extreme_popcap)
-	if(hpc && epc)
-		relevant_cap = min(hpc, epc)
-	else
-		relevant_cap = max(hpc, epc)
+	var/relevant_cap = get_relevant_popcap()
 
 	if(href_list["ready"])
 		var/tready = text2num(href_list["ready"])
@@ -153,34 +148,7 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 				return
 		LateChoices()
 
-	if(href_list["SelectedJob"])
-		if(!SSticker?.IsRoundInProgress())
-			to_chat(usr, span_danger("The round is either not ready, or has already finished..."))
-			return
-
-		if(!GLOB.enter_allowed)
-			to_chat(usr, span_notice("There is a lock on entering the game!"))
-			return
-
-		if(SSticker.queued_players.len && !(ckey(key) in GLOB.admin_datums))
-			if((living_player_count() >= relevant_cap) || (src != SSticker.queued_players[1]))
-				to_chat(usr, span_warning("Server is full."))
-				return
-
-		if(client && client.prefs.is_active_migrant())
-			to_chat(usr, span_boldwarning("You are in the migrant queue."))
-			return
-
-		if(!check_description_minimums())
-			return
-
-		AttemptLateSpawn(href_list["SelectedJob"])
-		return
-
-	if(!ready && href_list["preference"])
-		if(client)
-			client.prefs.process_link(src, href_list)
-	else if(!href_list["late_join"])
+	if(!href_list["late_join"])
 		new_player_panel()
 
 	if(href_list["showpoll"])
@@ -194,6 +162,40 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	if(href_list["votepollref"])
 		var/datum/poll_question/poll = locate(href_list["votepollref"]) in GLOB.polls
 		vote_on_poll_handler(poll, href_list)
+
+/mob/dead/new_player/proc/get_relevant_popcap()
+	// Determine relevant population cap.
+	var/hpc = CONFIG_GET(number/hard_popcap)
+	var/epc = CONFIG_GET(number/extreme_popcap)
+	if(hpc && epc)
+		return min(hpc, epc)
+	return max(hpc, epc)
+
+/mob/dead/new_player/proc/try_late_join_as(rank)
+	if(!client)
+		return FALSE
+
+	if(!SSticker?.IsRoundInProgress())
+		to_chat(src, span_danger("The round is either not ready, or has already finished..."))
+		return FALSE
+
+	if(!GLOB.enter_allowed)
+		to_chat(src, span_notice("There is a lock on entering the game!"))
+		return FALSE
+
+	if(SSticker.queued_players.len && !(ckey(key) in GLOB.admin_datums))
+		if((living_player_count() >= get_relevant_popcap()) || (src != SSticker.queued_players[1]))
+			to_chat(src, span_warning("Server is full."))
+			return FALSE
+
+	if(client.prefs.is_active_migrant())
+		to_chat(src, span_boldwarning("You are in the migrant queue."))
+		return FALSE
+
+	if(!check_description_minimums())
+		return FALSE
+
+	return AttemptLateSpawn(rank)
 
 /mob/dead/new_player/verb/do_rp_prompt()
 	set name = "Lore Primer"
@@ -400,31 +402,50 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 		character.client.update_ooc_verb_visibility()
 
 /mob/dead/new_player/proc/LateChoices()
+	if(!client)
+		return
+	if(!late_choices)
+		late_choices = new(src)
+	late_choices.refresh()
+	late_choices.ui_interact(src)
+
+/datum/late_choices
+	var/mob/dead/new_player/player
+	var/round_duration
+	var/list/sieges = list()
+	var/list/departments = list()
+	var/list/offered_jobs = list()
+
+/datum/late_choices/New(mob/dead/new_player/player)
+	. = ..()
+	src.player = player
+
+/datum/late_choices/Destroy(force)
+	SStgui.close_uis(src)
+	player = null
+	return ..()
+
+/datum/late_choices/proc/refresh()
+	if(!player?.client)
+		return
 	if(SSticker?.HasRoundStarted() && SSgamemode?.current_storyteller)
 		gnollslot_update()
 		update_scaling_slots()
 		enforce_storyteller_soft_antag_slots()
-	var/list/dat = list("<div class='notice' style='font-style: normal; font-size: 14px; margin-bottom: 2px; padding-bottom: 0px'>Round Duration: [DisplayTimeText(world.time - SSticker.round_start_time, 1)]</div>")
+	round_duration = DisplayTimeText(world.time - SSticker.round_start_time, 1)
 	for(var/datum/job/prioritized_job in SSjob.prioritized_jobs)
 		if(prioritized_job.current_positions >= prioritized_job.total_positions)
 			SSjob.prioritized_jobs -= prioritized_job
-	dat += "<table><tr><td valign='top'>"
-	var/column_counter = 0
 
+	sieges = list()
+	departments = list()
+	offered_jobs = list()
 	if(has_world_trait(/datum/world_trait/skeleton_siege))
-		dat += "<fieldset style='width: 185px; border: 2px solid #df1919; display: inline'>"
-		dat += "<a class='job command' href='byond://?src=[REF(src)];SelectedJob=Siege Skeleton'>BECOME AN EVIL SKELETON</a>"
-		dat += "</fieldset><br>"
-		column_counter++
-		if(column_counter > 0 && (column_counter % 4 == 0))
-			dat += "</td><td valign='top'>"
+		sieges += list(list("rank" = "Siege Skeleton", "label" = "Become an evil skeleton"))
+		offered_jobs += "Siege Skeleton"
 	if(has_world_trait(/datum/world_trait/goblin_siege))
-		dat += "<fieldset style='width: 185px; border: 2px solid #df1919; display: inline'>"
-		dat += "<a class='job command' href='byond://?src=[REF(src)];SelectedJob=Goblin'>BECOME A GOBLIN</a>"
-		dat += "</fieldset><br>"
-		column_counter++
-		if(column_counter > 0 && (column_counter % 4 == 0))
-			dat += "</td><td valign='top'>"
+		sieges += list(list("rank" = "Goblin", "label" = "Become a goblin"))
+		offered_jobs += "Goblin"
 
 	var/list/omegalist = list()
 	omegalist += list(GLOB.noble_positions)
@@ -441,84 +462,124 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 	omegalist += list(GLOB.antagonist_positions)
 
 	for(var/list/category in omegalist)
-		if(!SSjob.name_occupations[category[1]])
-
+		var/datum/job/department_head = SSjob.name_occupations[category[1]]
+		if(!department_head)
 			continue
 
-		var/list/available_jobs = list()
+		var/list/job_entries = list()
 		for(var/job in category)
 			var/datum/job/job_datum = SSjob.name_occupations[job]
 			if(!job_datum)
 				continue
 			// Make sure hiv+ jobs always appear on list, even if unavailable
-			var/is_job_available = (IsJobUnavailable(job_datum.title) == JOB_AVAILABLE)
-			if(job_datum.always_show_on_latechoices)
-				is_job_available = TRUE
-			if(is_job_available)
-				available_jobs += job
+			if(!job_datum.always_show_on_latechoices && player.IsJobUnavailable(job_datum.title) != JOB_AVAILABLE)
+				continue
+			job_entries += list(get_job_entry(job_datum))
+			offered_jobs += job_datum.title
 
-		if (length(available_jobs))
-			var/cat_color = SSjob.name_occupations[category[1]].selection_color //use the color of the first job in the category (the department head) as the category color
-			var/cat_name = ""
-			switch (SSjob.name_occupations[category[1]].department_flag)
-				if (NOBLEMEN)
-					cat_name = "Ducal Family"
-				if (COURTIERS)
-					cat_name = "Courtiers"
-				if (RETINUE)
-					cat_name = "Retinue"
-				if (GARRISON)
-					cat_name = "Garrison"
-				if (CHURCHMEN)
-					cat_name = "Churchmen"
-				if (BURGHERS)
-					cat_name = "Burghers"
-				if (ATC)
-					cat_name = "Azurian Trading Company"
-				if (PEASANTS)
-					cat_name = "Peasants"
-				if (SIDEFOLK)
-					cat_name = "Sidefolk"
-				if (WANDERERS)
-					cat_name = "Wanderers"
-				if (INQUISITION)
-					cat_name = "Inquisition"
-				if (ANTAGONIST)
-					cat_name = "Antagonists"
+		if(!length(job_entries))
+			continue
 
-			dat += "<fieldset style='width: 185px; border: 2px solid [cat_color]; display: inline'>"
-			dat += "<legend align='center' style='font-weight: bold; color: [cat_color]'>[cat_name]</legend>"
+		var/cat_name = ""
+		switch (department_head.department_flag)
+			if (NOBLEMEN)
+				cat_name = "Ducal Family"
+			if (COURTIERS)
+				cat_name = "Courtiers"
+			if (RETINUE)
+				cat_name = "Retinue"
+			if (GARRISON)
+				cat_name = "Garrison"
+			if (CHURCHMEN)
+				cat_name = "Churchmen"
+			if (BURGHERS)
+				cat_name = "Burghers"
+			if (ATC)
+				cat_name = "Azurian Trading Company"
+			if (PEASANTS)
+				cat_name = "Peasants"
+			if (SIDEFOLK)
+				cat_name = "Sidefolk"
+			if (WANDERERS)
+				cat_name = "Wanderers"
+			if (INQUISITION)
+				cat_name = "Inquisition"
+			if (ANTAGONIST)
+				cat_name = "Antagonists"
 
-			for(var/job in available_jobs)
-				var/datum/job/job_datum = SSjob.name_occupations[job]
-				var/ducal_heir = istype(job_datum, /datum/job/roguetown/prince)
-				var/do_elaborate = ducal_heir || job_datum.has_limited_subclasses()
-				var/info_href = do_elaborate ? "<a href='?src=[REF(job_datum)];jobsubclassinfo=1'><b><font color = '#6b6743'>(!)</font></b></a>" : ""
-				var/incompatible_subclasses = job_datum.prefs_subclass_compatibility(client)
-				var/incompatible_href = incompatible_subclasses ? "<a href='?src=[REF(job_datum)];jobadvincomp=1'><b><font color = '#df1919'>(!!)</font></b></a>" : ""
-				if(job_datum)
-					var/command_bold = FALSE
-					if(job in GLOB.leadership_positions)
-						command_bold = TRUE
-					var/used_name = job_datum.display_title || job_datum.title
-					if(client.prefs.pronouns == SHE_HER && job_datum.f_title)
-						used_name = job_datum.f_title
-					if(job_datum in SSjob.prioritized_jobs)
-						dat += "[ducal_heir ? info_href : ""]<a class='job[command_bold]' href='byond://?src=[REF(src)];SelectedJob=[job_datum.title]'><span class='priority'>[used_name] ([job_datum.current_positions])</span></a>"
-					else
-						dat += "<font size = 3>[incompatible_href][info_href]<a href='byond://?src=[REF(src)];SelectedJob=[job_datum.title]'>[command_bold ? "<b>" : ""][used_name] ([job_datum.current_positions]/[job_datum.total_positions])[command_bold ? "</b>" : ""]</a></font>"
-						dat += "<br>"
+		departments += list(list(
+			"name" = cat_name,
+			"color" = department_head.selection_color, //use the color of the first job in the category (the department head) as the category color
+			"jobs" = job_entries,
+		))
 
-			dat += "</fieldset><br>"
-			column_counter++
-			if(column_counter > 0 && (column_counter % 4 == 0))
-				dat += "</td><td valign='top'>"
-	dat += "</td></tr></table></center>"
-	dat += "</div></div>"
-	var/datum/browser/popup = new(src, "latechoices", "Choose Class", 720, 580)
-	popup.add_stylesheet("playeroptions", 'html/browser/playeroptions.css')
-	popup.set_content(jointext(dat, ""))
-	popup.open(FALSE) // 0 is passed to open so that it doesn't use the onclose() proc
+/datum/late_choices/proc/get_job_entry(datum/job/job_datum)
+	var/used_name = job_datum.display_title || job_datum.title
+	if(player.client.prefs.pronouns == SHE_HER && job_datum.f_title)
+		used_name = job_datum.f_title
+	return list(
+		"rank" = job_datum.title,
+		"name" = used_name,
+		"filled" = job_datum.current_positions,
+		"total" = job_datum.total_positions,
+		"leader" = (job_datum.title in GLOB.leadership_positions),
+		"prioritized" = (job_datum in SSjob.prioritized_jobs),
+		"has_slots_info" = has_slots_info(job_datum),
+		"has_incompatibilities" = !!job_datum.prefs_subclass_compatibility(player.client),
+	)
+
+/datum/late_choices/proc/has_slots_info(datum/job/job_datum)
+	return istype(job_datum, /datum/job/roguetown/prince) || job_datum.has_limited_subclasses()
+
+/datum/late_choices/ui_interact(mob/user, datum/tgui/ui)
+	ui = SStgui.try_update_ui(user, src, ui)
+	if(!ui)
+		ui = new(user, src, "LateChoices", "Choose Class")
+		ui.set_autoupdate(FALSE)
+		ui.open()
+
+/datum/late_choices/ui_state(mob/user)
+	return GLOB.new_player_state
+
+/datum/late_choices/ui_status(mob/user, datum/ui_state/state)
+	if(user != player)
+		return UI_CLOSE
+	return ..()
+
+/datum/late_choices/ui_data(mob/user)
+	return list(
+		"round_duration" = round_duration,
+		"sieges" = sieges,
+		"departments" = departments,
+	)
+
+/datum/late_choices/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(!player?.client)
+		return
+	if(action == "refresh")
+		refresh()
+		return TRUE
+
+	var/rank = params["rank"]
+	if(!istext(rank) || !(rank in offered_jobs))
+		return
+	var/datum/job/job_datum = SSjob.GetJob(rank)
+	switch(action)
+		if("join")
+			if(!player.try_late_join_as(rank) && !QDELETED(src))
+				refresh()
+			return TRUE
+		if("subclass_slots")
+			if(job_datum && has_slots_info(job_datum))
+				job_datum.open_subclass_slots(player)
+			return
+		if("subclass_incompatibilities")
+			if(job_datum?.prefs_subclass_compatibility(player.client))
+				job_datum.open_subclass_incompatibilities(player)
+			return
 
 /mob/dead/new_player/proc/create_character(transfer_after)
 	spawning = 1
@@ -585,11 +646,11 @@ GLOBAL_LIST_INIT(roleplay_readme, world.file2list("strings/rt/rp_prompt.txt"))
 
 /mob/dead/new_player/proc/close_spawn_windows()
 	SStgui.close_uis(src)
+	SStgui.close_uis(late_choices)
 	if(client.prefs)
 		SStgui.close_uis(client.prefs)
 		client.prefs.close_subwindows(src)
 
-	src << browse(null, "window=latechoices")
 	src << browse(null, "window=actors")
 
 // Used to make sure that a player has a valid job preference setup, used to knock players out of eligibility for anything if their prefs don't make sense.

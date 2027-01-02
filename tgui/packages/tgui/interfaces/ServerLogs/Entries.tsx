@@ -174,13 +174,9 @@ const EntryRow = (props: {
     <div
       ref={ref}
       style={{
-        padding: '2px 4px',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-        background: focused
-          ? 'rgba(255, 200, 0, 0.15)'
-          : open
-            ? 'rgba(255, 255, 255, 0.05)'
-            : undefined,
+        padding: '2px 8px',
+        background: focused ? 'var(--p-tab-pressed)' : undefined,
+        boxShadow: focused || open ? 'var(--p-toc-pressed-shadow)' : undefined,
       }}
     >
       <Stack onClick={() => setOpen(!open)} style={{ cursor: 'pointer' }}>
@@ -227,9 +223,8 @@ const EntryRow = (props: {
             <Box
               as="pre"
               mt={0.5}
-              p={0.5}
+              className="Parchment__Note"
               style={{
-                background: 'rgba(0, 0, 0, 0.3)',
                 whiteSpace: 'pre-wrap',
                 wordBreak: 'break-word',
               }}
@@ -253,13 +248,20 @@ export const EntryList = () => {
   );
 
   return (
-    <Section fill scrollable>
-      {rows.map((row) => {
-        const id = `${row.src}:${row.i}`;
-        return (
-          <EntryRow key={id} row={row} marker={marker} focused={focus === id} />
-        );
-      })}
+    <Section fill fitted scrollable>
+      <Box className="Parchment__Rows">
+        {rows.map((row) => {
+          const id = `${row.src}:${row.i}`;
+          return (
+            <EntryRow
+              key={id}
+              row={row}
+              marker={marker}
+              focused={focus === id}
+            />
+          );
+        })}
+      </Box>
       {!total && !busy && (
         <Box color="label" textAlign="center" mt={4}>
           {ticked

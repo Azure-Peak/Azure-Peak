@@ -67,12 +67,12 @@ export const verticalDividerStyle: CSSProperties = {
 };
 
 export const compactCardStyle: CSSProperties = {
-  background: 'var(--p-card-bg)',
-  border: `1px solid ${INK_FAINT}`,
+  background: 'var(--p-card-face, var(--p-card-bg))',
+  border: `1px solid var(--p-button-edge, ${INK_FAINT})`,
   borderRadius: '2px',
   padding: '4px 8px',
   marginBottom: '5px',
-  boxShadow: '1px 1px 4px var(--p-card-shadow)',
+  boxShadow: 'var(--p-field-sunken, 1px 1px 4px var(--p-card-shadow))',
 };
 
 export const compactPageStyle: CSSProperties = {
@@ -84,7 +84,6 @@ export const compactPageStyle: CSSProperties = {
   fontSize: FONT_BODY,
   lineHeight: 1.3,
 };
-
 
 export const compactHeaderCell: CSSProperties = {
   padding: '2px 6px 2px 0',
@@ -162,6 +161,3 @@ export const Tally = (props: { items: TallyItem[] }) => {
     </table>
   );
 };
-
-
-

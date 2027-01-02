@@ -39,6 +39,10 @@
 	/// The preferences this refers to
 	var/datum/preferences/preferences
 	var/forced_grid_size = 0
+	var/grid_size = 1
+	var/facing = SOUTH
+	var/four_facings = TRUE
+	var/list/atom/movable/screen/char_preview_facing/extra_facings = list()
 
 	var/atom/movable/screen/background/char_preview/preview_background
 
@@ -50,14 +54,23 @@
 	. = ..()
 	preview_background = new(null, preferences)
 	preview_background.assigned_map = assigned_map
+	for(var/extra_dir in list(NORTH, WEST, EAST))
+		var/atom/movable/screen/char_preview_facing/extra = new(null, src)
+		extra.assigned_map = assigned_map
+		extra.facing = extra_dir
+		extra_facings += extra
+	update_layout()
 
 /atom/movable/screen/map_view/char_preview/display_to_client(client/show_to)
 	show_to.register_map_obj(preview_background)
 	. = ..()
+	for(var/atom/movable/screen/char_preview_facing/extra as anything in extra_facings)
+		show_to.register_map_obj(extra)
 	INVOKE_ASYNC(src, PROC_REF(jiggle_map))
 
 /atom/movable/screen/map_view/char_preview/Destroy()
 	QDEL_NULL(preview_background)
+	QDEL_LIST(extra_facings)
 	preferences?.character_preview_view = null
 	preferences = null
 	return ..()
@@ -71,10 +84,12 @@
 	var/mob/living/carbon/human/dummy/mannequin = generate_or_wait_for_human_dummy(DUMMY_HUMAN_SLOT_PREFERENCES)
 
 	appearance = preferences.render_new_preview_appearance(mannequin)
-	var/grid_size = forced_grid_size || ROUND_UP(mannequin.dna.current_body_size - 0.1) // arbitrarily chosen wiggle room
+	for(var/atom/movable/screen/char_preview_facing/extra as anything in extra_facings)
+		extra.appearance = appearance
+	grid_size = ROUND_UP(mannequin.dna.current_body_size - 0.1) // arbitrarily chosen wiggle room
 	// this calls wipe_state()
 	unset_busy_human_dummy(DUMMY_HUMAN_SLOT_PREFERENCES)
-	update_size(grid_size)
+	update_layout()
 
 /atom/movable/screen/map_view/char_preview/proc/cycle_forced_size(mob/user)
 	switch(forced_grid_size)
@@ -88,16 +103,35 @@
 			forced_grid_size = 0
 
 	to_chat(user, span_notice("Your character will now be displayed [forced_grid_size == 0 ? "according to their size" : "on a [forced_grid_size]x[forced_grid_size] grid"]"))
-	update_size(forced_grid_size || preferences.features["body_size"])
+	update_layout()
 
-/atom/movable/screen/map_view/char_preview/proc/update_size(grid_size)
+/atom/movable/screen/map_view/char_preview/proc/rotate()
+	if(four_facings)
+		return
+	facing = turn(facing, -90)
+	setDir(facing)
+
+/atom/movable/screen/map_view/char_preview/proc/set_four_facings(enabled)
+	four_facings = !!enabled
+	update_layout()
+
+/atom/movable/screen/map_view/char_preview/proc/update_layout()
+	var/size = forced_grid_size || grid_size
+	var/tiles = four_facings ? size * 2 : size
+	var/center = (size + 1) / 2
 	// this isn't required upstream but helps tremendously with sizes >110% downstream
-	preview_background.fill_rect(1, 1, grid_size, grid_size)
-	set_position((grid_size + 1) / 2, 1)
+	preview_background.fill_rect(1, 1, tiles, tiles)
+	setDir(four_facings ? SOUTH : facing)
+	set_position(center, four_facings ? size + 1 : 1)
+	for(var/atom/movable/screen/char_preview_facing/extra as anything in extra_facings)
+		if(!four_facings)
+			extra.screen_loc = null
+			continue
+		extra.setDir(extra.facing)
+		extra.set_position(extra.facing == WEST ? center : center + size, extra.facing == NORTH ? size + 1 : 1)
 
 /// This is an old-fashioned fix for the ByondUI Layout bug, changing the screen_loc slightly will force a re-layout
 /atom/movable/screen/map_view/char_preview/proc/jiggle_map()
-	var/old_pos = screen_loc
 	sleep(1 TICKS)
 	if(QDELETED(src))
 		return
@@ -105,8 +139,24 @@
 	sleep(1 TICKS)
 	if(QDELETED(src))
 		return
-	screen_loc = old_pos
+	update_layout()
 
+/atom/movable/screen/char_preview_facing
+	name = "character_preview"
+	del_on_map_removal = FALSE
+	var/facing = NORTH
+	var/atom/movable/screen/map_view/char_preview/main_view
+
+/atom/movable/screen/char_preview_facing/Initialize(mapload, atom/movable/screen/map_view/char_preview/main_view)
+	. = ..()
+	src.main_view = main_view
+
+/atom/movable/screen/char_preview_facing/Destroy()
+	main_view = null
+	return ..()
+
+/atom/movable/screen/char_preview_facing/Click(location, control, params)
+	main_view?.Click(location, control, params)
 
 // Cycling Background
 GLOBAL_LIST_INIT(char_preview_bgs, icon_states('icons/hud/pref_backgrounds.dmi'))

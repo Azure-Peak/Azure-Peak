@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
 
-import { Button } from 'tgui-core/components';
-
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { InkButton } from './common/parchment';
 import { BeastWrit } from './QuestScroll/BeastWrit';
 import { CarriageWrit } from './QuestScroll/CarriageWrit';
 import { DrowWrit } from './QuestScroll/DrowWrit';
@@ -35,7 +34,6 @@ import {
   FACTION_CAT_GRONN,
   FACTION_CAT_UNDEAD,
   failedStamp,
-  marginaliaLabel,
   marginaliaLine,
   netReward,
   parchment,
@@ -75,8 +73,8 @@ const BountyHeader = (props: {
   } = props;
   const net = netReward(reward, levyRate, levyExempt, guildCutRate);
   return (
-    <div style={bountyHeader}>
-      <span style={marginaliaLabel}>Bounty as it now stands:</span>
+    <div className="Parchment__Strip" style={bountyHeader}>
+      <span>Bounty as it now stands:</span>
       <b>{reward} mammon</b>
       {net !== reward && <span>({net} in hand after deductions)</span>}
       {(fellowshipSize > 1 || fellowshipMissing > 0) && (
@@ -139,7 +137,9 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {hasBlockadeTimer && !!data.blockade_can_call_wave && (
         <div style={marginaliaLine}>
-          <Button onClick={() => act('call_wave')}>Provoke the next group of enemies</Button>
+          <InkButton onClick={() => act('call_wave')}>
+            Provoke the next group of enemies
+          </InkButton>
         </div>
       )}
       {hasBlockadeTimer && !!data.blockade_final_offer && (
@@ -148,31 +148,30 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
             <b>Would you like to provoke the next attack as a challenge?</b>
           </div>
           <div style={marginaliaLine}>
-            Provoking the next attack will give you a single artifact on
-            defeat of the boss, and some additional mammon that is tax free. The
+            Provoking the next attack will give you a single artifact on defeat
+            of the boss, and some additional mammon that is tax free. The
             blockade will be cleared regardless.
           </div>
           <div style={marginaliaLine}>
-            <Button onClick={() => act('call_wave')}>
+            <InkButton onClick={() => act('call_wave')}>
               Provoke the next group of enemies
-            </Button>
+            </InkButton>
           </div>
           <div style={marginaliaLine}>
             {data.blockade_large_party
               ? 'A greater challenge will pull 1 to 2 ghosts to take over boss mobs, and will give you two artifacts on success.'
               : `A greater challenge will summon 1 ghost to take over the boss mob, and will yield you one artifact on success, with a ${data.blockade_second_artifact_chance ?? 0}% chance of a second.`}{' '}
-            If you die, any
-            lost limbs, organs and head are reattached but you will NOT receive an
-            artifact.
+            If you die, any lost limbs, organs and head are reattached but you
+            will NOT receive an artifact.
           </div>
           <div style={marginaliaLine}>
-            <Button
+            <InkButton
               disabled={!!data.blockade_greater_blocker}
               tooltip={data.blockade_greater_blocker}
               onClick={() => act('call_greater_challenge')}
             >
               Call a vote for a GREATER challenge (PVP)
-            </Button>
+            </InkButton>
           </div>
         </>
       )}
@@ -184,28 +183,32 @@ const MarginaliaSection = (props: MarginaliaSectionProps) => {
       )}
       {!!data.blockade_armed && !data.blockade_timer_label && (
         <div style={marginaliaLine}>
-          <i>Travel to the blockade. The first attack begins when you arrive.</i>
+          <i>
+            Travel to the blockade. The first attack begins when you arrive.
+          </i>
         </div>
       )}
       {(!!data.armed || !!data.blockade_armed) && !data.complete && (
         <div style={marginaliaLine}>
           <i>
-            Fellows who are not within two screens of you when the contract starts does not count toward its final scaling.
+            Fellows who are not within two screens of you when the contract
+            starts does not count toward its final scaling.
           </i>
         </div>
       )}
       {!!data.can_refresh_roster && (
         <div style={marginaliaLine}>
-          <Button onClick={() => act('refresh_roster')}>
+          <InkButton onClick={() => act('refresh_roster')}>
             Count my current fellowship
-          </Button>
+          </InkButton>
         </div>
       )}
       {!!data.is_towner && !data.complete && (
         <div style={marginaliaLine}>
           <i>
             Only {data.issued_by || 'the poster'} can open what you recover -
-            Carry it back to them or put it into the nearest HERMES to complete the contract.
+            Carry it back to them or put it into the nearest HERMES to complete
+            the contract.
           </i>
         </div>
       )}
@@ -387,17 +390,20 @@ export const QuestScroll = () => {
 
   if (data.empty) {
     return (
-      <Window
-        title="Contract Scroll"
-        width={520}
-        height={620}
-        theme="parchment"
-      >
+      <Window title="Contract Scroll" width={520} height={620}>
         <Window.Content scrollable>
-          <div style={parchment}>
-            <div style={{ textAlign: 'center', fontStyle: 'italic' }}>
+          <div className="Parchment__Page" style={parchment}>
+            <div
+              className="Parchment__Sheet"
+              style={{
+                padding: '18px 12px',
+                textAlign: 'center',
+                fontStyle: 'italic',
+              }}
+            >
               This scroll bears no active contract.
             </div>
+            <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--tigre" />
           </div>
         </Window.Content>
       </Window>
@@ -439,137 +445,144 @@ export const QuestScroll = () => {
   const hasRecoveryAddendum = isOutlawry && !!data.recovery_shipment;
 
   return (
-    <Window title="Contract Scroll" width={520} height={680} theme="parchment">
+    <Window title="Contract Scroll" width={520} height={680}>
       <Window.Content scrollable>
-        <div style={parchment}>
-          {data.title && <div style={titleHint}>{data.title}</div>}
+        <div className="Parchment__Page" style={parchment}>
+          <div className="Parchment__Sheet Parchment__Card Parchment__Card--writ">
+            {data.title && (
+              <div className="Parchment__Header" style={titleHint}>
+                {data.title}
+              </div>
+            )}
+            {!!bearer && (
+              <BountyHeader
+                reward={reward}
+                levyRate={levyRate}
+                levyExempt={levyExempt}
+                guildCutRate={guildCutRate}
+                fellowshipSize={data.fellowship_size ?? 0}
+                fellowshipExtras={data.fellowship_extras ?? 0}
+                fellowshipMissing={data.fellowship_missing ?? 0}
+                fellowshipSplit={!!data.fellowship_split}
+                fellowshipThreatPct={data.fellowship_threat_pct ?? 0}
+                fellowshipRewardPct={data.fellowship_reward_pct ?? 0}
+              />
+            )}
 
-          {!!bearer && (
-            <BountyHeader
-              reward={reward}
-              levyRate={levyRate}
-              levyExempt={levyExempt}
-              guildCutRate={guildCutRate}
-              fellowshipSize={data.fellowship_size ?? 0}
-              fellowshipExtras={data.fellowship_extras ?? 0}
-              fellowshipMissing={data.fellowship_missing ?? 0}
-              fellowshipSplit={!!data.fellowship_split}
-              fellowshipThreatPct={data.fellowship_threat_pct ?? 0}
-              fellowshipRewardPct={data.fellowship_reward_pct ?? 0}
-            />
-          )}
+            {!!data.proclaimed && (
+              <div style={{ textAlign: 'center', fontStyle: 'italic' }}>
+                Proclaimed contract: threat increased by{' '}
+                {data.proclamation_threat_pct}%.
+              </div>
+            )}
 
-          {!!data.proclaimed && (
-            <div style={{ textAlign: 'center', fontStyle: 'italic' }}>
-              Proclaimed contract: threat increased by{' '}
-              {data.proclamation_threat_pct}%.
+            <div style={writBody}>
+              <WritBody
+                data={data}
+                realm={realm}
+                rulerTitle={rulerTitle}
+                reward={reward}
+                levyRate={levyRate}
+                levyExempt={levyExempt}
+                guildCutRate={guildCutRate}
+                bearer={bearer}
+                issuedBy={issuedBy}
+                crimes={crimes}
+                hasRecoveryAddendum={hasRecoveryAddendum}
+              />
             </div>
-          )}
 
-          <div style={writBody}>
-            <WritBody
-              data={data}
-              realm={realm}
-              rulerTitle={rulerTitle}
-              reward={reward}
-              levyRate={levyRate}
-              levyExempt={levyExempt}
-              guildCutRate={guildCutRate}
-              bearer={bearer}
-              issuedBy={issuedBy}
-              crimes={crimes}
-              hasRecoveryAddendum={hasRecoveryAddendum}
-            />
-          </div>
+            {hasMarginalia && (
+              <MarginaliaSection
+                data={data}
+                showProgress={showProgress}
+                hasWhisper={hasWhisper}
+                hasBlockadeTimer={hasBlockadeTimer}
+                hasHuntTimer={hasHuntTimer}
+              />
+            )}
 
-          {hasMarginalia && (
-            <MarginaliaSection
-              data={data}
-              showProgress={showProgress}
-              hasWhisper={hasWhisper}
-              hasBlockadeTimer={hasBlockadeTimer}
-              hasHuntTimer={hasHuntTimer}
-            />
-          )}
+            {data.complete ? (
+              <>
+                <hr style={divider} />
+                <div style={completionStamp}>THIS WORK IS DONE</div>
+                <div style={{ textAlign: 'center', marginTop: '6px' }}>
+                  Return this scroll to the Contract Ledger to claim your
+                  reward.
+                </div>
+              </>
+            ) : data.blockade_failed ? (
+              <>
+                <hr style={divider} />
+                <div style={failedStamp}>
+                  THE BLOCKADE HELD. THIS WRIT HAS LAPSED
+                </div>
+              </>
+            ) : null}
 
-          {data.complete ? (
-            <>
-              <hr style={divider} />
-              <div style={completionStamp}>THIS WORK IS DONE</div>
-              <div style={{ textAlign: 'center', marginTop: '6px' }}>
-                Return this scroll to the Contract Ledger to claim your reward.
+            {!!data.levy_exempt && (
+              <>
+                <hr style={divider} />
+                <div
+                  style={{
+                    textAlign: 'center',
+                    fontStyle: 'italic',
+                    color: 'var(--p-seal-green)',
+                    fontSize: '0.92em',
+                  }}
+                >
+                  By seal of the {rulerTitle}, the holder of this writ is exempt
+                  from the Crown&apos;s Levy on its reward.
+                </div>
+              </>
+            )}
+
+            {hasSealBanners && (
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'flex-start',
+                  gap: '4px',
+                  marginTop: '18px',
+                }}
+              >
+                {!!data.shows_commission_seal && (
+                  <SealBannerView seal={COMMISSION_SEAL} />
+                )}
+                {!!data.levy_exempt && <SealBannerView seal={EXEMPT_SEAL} />}
               </div>
-            </>
-          ) : data.blockade_failed ? (
-            <>
-              <hr style={divider} />
-              <div style={failedStamp}>
-                THE BLOCKADE HELD. THIS WRIT HAS LAPSED
-              </div>
-            </>
-          ) : null}
+            )}
 
-          {!!data.levy_exempt && (
-            <>
-              <hr style={divider} />
+            {!!data.target_region && (
               <div
                 style={{
                   textAlign: 'center',
                   fontStyle: 'italic',
-                  color: 'hsl(130, 45%, 28%)',
-                  fontSize: '0.92em',
+                  fontSize: '0.88em',
+                  color: 'var(--p-ink-soft)',
+                  marginTop: '14px',
                 }}
               >
-                By seal of the {rulerTitle}, the holder of this writ is exempt
-                from the Crown&apos;s Levy on its reward.
+                The matter lies within {data.target_region}.
               </div>
-            </>
-          )}
+            )}
 
-          {hasSealBanners && (
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'flex-start',
-                gap: '4px',
-                marginTop: '18px',
-              }}
-            >
-              {!!data.shows_commission_seal && (
-                <SealBannerView seal={COMMISSION_SEAL} />
-              )}
-              {!!data.levy_exempt && <SealBannerView seal={EXEMPT_SEAL} />}
-            </div>
-          )}
-
-          {!!data.target_region && (
-            <div
-              style={{
-                textAlign: 'center',
-                fontStyle: 'italic',
-                fontSize: '0.88em',
-                color: 'hsl(30, 35%, 40%)',
-                marginTop: '14px',
-              }}
-            >
-              The matter lies within {data.target_region}.
-            </div>
-          )}
-
-          {!!data.blockade_triumph_note && (
-            <div
-              style={{
-                textAlign: 'center',
-                fontStyle: 'italic',
-                fontSize: '0.88em',
-                color: 'hsl(30, 35%, 40%)',
-                marginTop: '6px',
-              }}
-            >
-              {data.blockade_triumph_note}
-            </div>
-          )}
+            {!!data.blockade_triumph_note && (
+              <div
+                style={{
+                  textAlign: 'center',
+                  fontStyle: 'italic',
+                  fontSize: '0.88em',
+                  color: 'var(--p-ink-soft)',
+                  marginTop: '6px',
+                }}
+              >
+                {data.blockade_triumph_note}
+              </div>
+            )}
+          </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--tigre" />
         </div>
       </Window.Content>
     </Window>

@@ -4,7 +4,7 @@
 		"descriptors" = ui_data_descriptors(),
 		"descriptors_custom" = ui_data_descriptors_custom(),
 		// Examine Data
-		"examine_theme" = "None (Use Viewer's)",
+		"examine_theme" = GLOB.parchment_skins[examine_theme] || examine_theme,
 		"ooc_extra" = ooc_extra,
 		"song_artist" = song_artist,
 		"song_title" = song_title,
@@ -31,9 +31,6 @@
 		"secrets" = secrets,
 		"secrets_cached" = list(),
 	)
-
-	if(examine_theme)
-		data["examine_theme"] = GLOB.tgui_themes[examine_theme] || examine_theme
 
 	// clever way to reduce data: only send the markdown if they wanna see it
 	if(LAZYACCESS(tgui_shared_states, "preview_flavortext"))
@@ -106,6 +103,7 @@
 			"name" = descriptor.name,
 			"content" = custom_entry.content_text,
 			"prefix_display" = prefix_display,
+			"article_only" = (desc_type in article_only_types),
 		))
 
 	return descriptors_custom

@@ -1,20 +1,16 @@
+import { LabeledListLikeTooltip } from 'pm/components';
 import {
   type ConstantData,
+  type ConstantEstateRegion,
   type ConstantPoliticalFaction,
   useConstantPrefs,
 } from 'pm/constant_data';
-import { useState } from 'react';
+import { NavButton, NavStrip } from 'pm/shell/NavButton';
+import { type PropsWithChildren, type ReactNode, useState } from 'react';
 import { useBackendStrict } from 'tgui/backend';
 import { LoadingScreen } from 'tgui/interfaces/common/LoadingScreen';
-import {
-  Box,
-  Button,
-  Icon,
-  NoticeBox,
-  Section,
-  Stack,
-  Tabs,
-} from 'tgui-core/components';
+import { Box, Button, Icon, NoticeBox, Section } from 'tgui-core/components';
+import { classes } from 'tgui-core/react';
 import type { PoliticsData } from '../data';
 
 const factionLabel = (faction: ConstantPoliticalFaction) =>
@@ -33,31 +29,99 @@ const ESTATE_HELP =
 
 const LANDLESS = 'landless';
 
-const HelpButton = (props: { text: string }) => (
-  <Button
-    color="transparent"
-    icon="circle-question-o"
-    tooltipPosition="bottom-end"
-    tooltip={props.text}
-  />
-);
-
 export const SubtabPolitics = () => {
   const [constantData] = useConstantPrefs();
   if (!constantData) {
     return <LoadingScreen label="Loading Politics..." />;
   }
   return (
-    <Stack vertical fill>
-      <Stack.Item>
-        <FactionSection constantData={constantData} />
-      </Stack.Item>
-      <Stack.Item grow basis={0} style={{ minHeight: 0 }}>
-        <EstateSection constantData={constantData} />
-      </Stack.Item>
-    </Stack>
+    <Box className="PreferencesMenu__Politics">
+      <FactionSection constantData={constantData} />
+      <EstateSection constantData={constantData} />
+    </Box>
   );
 };
+
+type PoliticsCardProps = PropsWithChildren<{
+  title: string;
+  help: string;
+  buttons: ReactNode;
+  list: ReactNode;
+  horizontal?: boolean;
+}>;
+
+const PoliticsCard = (props: PoliticsCardProps) => {
+  const { title, help, buttons, list, horizontal, children } = props;
+
+  return (
+    <Section
+      fill
+      title={
+        <LabeledListLikeTooltip tooltip={help}>{title}</LabeledListLikeTooltip>
+      }
+      buttons={buttons}
+    >
+      <Box
+        className={classes([
+          'PreferencesMenu__Politics__Card',
+          horizontal && 'PreferencesMenu__Politics__Card--horizontal',
+        ])}
+      >
+        {horizontal ? (
+          <NavStrip>{list}</NavStrip>
+        ) : (
+          <Box className="PreferencesMenu__Politics__List">{list}</Box>
+        )}
+        <Box className="PreferencesMenu__Politics__Detail">{children}</Box>
+      </Box>
+    </Section>
+  );
+};
+
+type PoliticsOptionProps = {
+  name: string;
+  color?: string;
+  viewing: boolean;
+  held: boolean;
+  variant?: 'tab' | 'rail';
+  onView: () => void;
+};
+
+const PoliticsOption = (props: PoliticsOptionProps) => {
+  const { name, color, viewing, held, variant = 'rail', onView } = props;
+
+  return (
+    <NavButton
+      accent={color}
+      variant={variant}
+      selected={viewing}
+      onClick={onView}
+    >
+      {color ? (
+        <span
+          className="PreferencesMenu__Class__Pip"
+          style={{ backgroundColor: color }}
+        />
+      ) : null}
+      {name}
+      {held ? <Icon name="check" /> : null}
+    </NavButton>
+  );
+};
+
+const DetailTitle = (props: { name: ReactNode; subtitle?: string }) => (
+  <Box className="PreferencesMenu__Politics__Title">
+    <span>{props.name}</span>
+    {props.subtitle ? <small>{props.subtitle}</small> : null}
+  </Box>
+);
+
+const DetailFact = (props: PropsWithChildren<{ label: string }>) => (
+  <Box className="PreferencesMenu__Politics__Fact">
+    <b>{props.label}:</b>
+    <span>{props.children}</span>
+  </Box>
+);
 
 const FactionSection = (props: { constantData: ConstantData }) => {
   const { act, data } = useBackendStrict<PoliticsData>();
@@ -70,14 +134,23 @@ const FactionSection = (props: { constantData: ConstantData }) => {
   const heldBarred = !!held?.psydonite_only && !data.psydonite;
 
   return (
-    <Section
+    <PoliticsCard
+      horizontal
       title="Political Faction"
+      help={FACTION_HELP}
       buttons={
         <>
-          <HelpButton text={FACTION_HELP} />
+          <Button
+            icon="book"
+            style={faction.has_wiki ? undefined : { visibility: 'hidden' }}
+            onClick={() => act('open_faction_wiki', { faction_id: faction.id })}
+          >
+            Wiki
+          </Button>
           <Button
             disabled={selected || barred}
-            color="justNotTransparent"
+            width="150px"
+            textAlign="center"
             tooltip={barred ? 'Only Psydonites can join.' : undefined}
             onClick={() =>
               act('set_political_faction', { faction_id: faction.id })
@@ -87,99 +160,50 @@ const FactionSection = (props: { constantData: ConstantData }) => {
           </Button>
         </>
       }
+      list={factions.map((f) => (
+        <PoliticsOption
+          key={f.id}
+          variant="tab"
+          name={f.name}
+          color={f.color}
+          viewing={f.id === faction.id}
+          held={f.id === data.political_faction}
+          onView={() => setViewing(f.id)}
+        />
+      ))}
     >
       {heldBarred ? (
         <NoticeBox danger>
           {held?.name} only takes Psydonites. You will be Neutral.
         </NoticeBox>
       ) : null}
-      <Stack>
-        {factions.map((f) => (
-          <Stack.Item grow basis={0} key={f.id}>
-            <Button
-              fluid
-              textAlign="center"
-              selected={f.id === viewing}
-              onClick={() => setViewing(f.id)}
-            >
-              <Box
-                inline
-                mr={1}
-                style={{
-                  width: '0.7em',
-                  height: '0.7em',
-                  backgroundColor: f.color,
-                  border: '1px solid rgba(0, 0, 0, 0.6)',
-                }}
-              />
-              {f.name}
-              {f.id === data.political_faction ? (
-                <Icon name="check" ml={1} />
-              ) : null}
-            </Button>
-          </Stack.Item>
-        ))}
-      </Stack>
-      <Box mt={1}>
-        <Stack align="center">
-          <Stack.Item grow bold fontSize={1.1}>
-            {factionLabel(faction)}
-          </Stack.Item>
-          {faction.has_wiki ? (
-            <Stack.Item>
-              <Button
-                icon="book"
-                onClick={() =>
-                  act('open_faction_wiki', { faction_id: faction.id })
-                }
-              >
-                Wiki
-              </Button>
-            </Stack.Item>
-          ) : null}
-        </Stack>
-        {faction.motto ? (
-          <Box italic mt={0.5}>
-            &quot;{faction.motto}&quot;
-          </Box>
-        ) : null}
-        {faction.description ? (
-          <Box mt={0.5}>{faction.description}</Box>
-        ) : null}
+      <DetailTitle name={factionLabel(faction)} />
+      {faction.motto ? (
+        <Box italic mt={0.5}>
+          &quot;{faction.motto}&quot;
+        </Box>
+      ) : null}
+      {faction.description ? (
+        <Box className="PreferencesMenu__Politics__Block">
+          {faction.description}
+        </Box>
+      ) : null}
+      <Box>
         {faction.members ? (
-          <Box mt={0.5}>
-            <b>Members:</b> {faction.members}
-          </Box>
+          <DetailFact label="Members">{faction.members}</DetailFact>
         ) : null}
         {faction.goals ? (
-          <Box mt={0.5}>
-            <b>Goals:</b> {faction.goals}
-          </Box>
-        ) : null}
-        {faction.forced_by.length ? (
-          <Box mt={0.5} color="label">
-            Always held by the {englishList(faction.forced_by)}.
-          </Box>
+          <DetailFact label="Goals">{faction.goals}</DetailFact>
         ) : null}
       </Box>
-    </Section>
+      {faction.forced_by.length ? (
+        <Box mt={0.5} color="label">
+          Always held by the {englishList(faction.forced_by)}.
+        </Box>
+      ) : null}
+    </PoliticsCard>
   );
 };
-
-const EstateTab = (props: {
-  id: string;
-  name: string;
-  viewing: string;
-  held: string;
-  onView: (id: string) => void;
-}) => (
-  <Tabs.Tab
-    selected={props.viewing === props.id}
-    onClick={() => props.onView(props.id)}
-    leftSlot={props.name}
-    rightSlot={<Icon name={props.held === props.id ? 'check' : ''} />}
-  />
-);
 
 const EstateSection = (props: { constantData: ConstantData }) => {
   const { act, data } = useBackendStrict<PoliticsData>();
@@ -210,128 +234,112 @@ const EstateSection = (props: { constantData: ConstantData }) => {
   const viewingId = landless ? LANDLESS : found?.region.id;
   const selected = viewingId === data.estate_region;
 
+  const options = (regions: ConstantEstateRegion[]) =>
+    regions.map((region) => (
+      <PoliticsOption
+        key={region.id}
+        name={region.name}
+        viewing={region.id === viewingId}
+        held={region.id === data.estate_region}
+        onView={() => setViewing(region.id)}
+      />
+    ));
+
   return (
-    <Stack fill>
-      <Stack.Item width="16em">
-        <Section
-          fill
-          scrollable
-          title="Estate"
-          buttons={<HelpButton text={ESTATE_HELP} />}
+    <PoliticsCard
+      title="Estate"
+      help={ESTATE_HELP}
+      buttons={
+        <Button
+          disabled={selected || !viewingId}
+          width="150px"
+          textAlign="center"
+          onClick={() => act('set_estate_region', { region_id: viewingId })}
         >
-          <Tabs vertical mt={0} mb={1}>
-            <EstateTab
-              id={LANDLESS}
-              name="Landless"
-              viewing={viewing}
-              held={data.estate_region}
-              onView={setViewing}
-            />
-          </Tabs>
+          {selected ? 'Already Selected' : 'Select This Estate'}
+        </Button>
+      }
+      list={
+        <>
+          <PoliticsOption
+            name="Landless"
+            viewing={landless}
+            held={data.estate_region === LANDLESS}
+            onView={() => setViewing(LANDLESS)}
+          />
           {routes.map((route) => (
-            <Box key={route.name} mb={1}>
-              <Box bold>{route.name}</Box>
+            <Box key={route.name} mt={1}>
+              <Box className="PreferencesMenu__Politics__Group">
+                {route.name}
+              </Box>
               {route.subroutes.map((sub) => (
-                <Box key={sub.name} ml={1} mt={0.5}>
-                  <Box color="label">{sub.name}</Box>
-                  <Tabs vertical mt={0}>
-                    {sub.regions.map((region) => (
-                      <EstateTab
-                        key={region.id}
-                        id={region.id}
-                        name={region.name}
-                        viewing={viewing}
-                        held={data.estate_region}
-                        onView={setViewing}
-                      />
-                    ))}
-                  </Tabs>
+                <Box key={sub.name}>
+                  <Box className="PreferencesMenu__Politics__Subgroup">
+                    {sub.name}
+                  </Box>
+                  {options(sub.regions)}
                 </Box>
               ))}
             </Box>
           ))}
           {realms.length ? (
-            <Box mb={1}>
-              <Box bold>Foreign</Box>
-              <Tabs vertical mt={0.5} ml={1}>
-                {realms.map((region) => (
-                  <EstateTab
-                    key={region.id}
-                    id={region.id}
-                    name={region.name}
-                    viewing={viewing}
-                    held={data.estate_region}
-                    onView={setViewing}
-                  />
-                ))}
-              </Tabs>
+            <Box mt={1}>
+              <Box className="PreferencesMenu__Politics__Group">Foreign</Box>
+              {options(realms)}
             </Box>
           ) : null}
-        </Section>
-      </Stack.Item>
-      <Stack.Item grow basis={0}>
-        <Section
-          fill
-          scrollable
-          title={landless ? 'Landless' : found?.region.name}
-          buttons={
-            viewingId ? (
-              <Button
-                disabled={selected}
-                color="justNotTransparent"
-                onClick={() =>
-                  act('set_estate_region', { region_id: viewingId })
-                }
-              >
-                {selected ? 'Already Selected' : 'Select This Estate'}
-              </Button>
-            ) : null
-          }
-        >
-          {landless ? (
-            <Box>
-              Landless nobles only receive noble income and gain noble
-              privilege, but will not be affected by blockades.
+        </>
+      }
+    >
+      <DetailTitle
+        name={landless ? 'Landless' : found?.region.name}
+        subtitle={found?.label}
+      />
+      {landless ? (
+        <Box>
+          Landless nobles only receive noble income and gain noble privilege,
+          but will not be affected by blockades.
+        </Box>
+      ) : found ? (
+        <>
+          <Box>
+            {found.region.parcels.length ? (
+              <DetailFact label="Parcels">
+                {found.region.parcels.join(', ')}
+              </DetailFact>
+            ) : null}
+            {found.region.parcels.length && found.region.occasional.length ? (
+              <DetailFact label="Occasionally">
+                {found.region.occasional.join(', ')}
+              </DetailFact>
+            ) : null}
+            {found.region.gifts.length ? (
+              <DetailFact label="Gifts, every third dae">
+                {found.region.gifts.join(', ')}
+              </DetailFact>
+            ) : null}
+          </Box>
+          {found.region.description ? (
+            <Box className="PreferencesMenu__Politics__Block">
+              {found.region.description}
             </Box>
-          ) : found ? (
-            <>
-              <Box color="label">{found.label}</Box>
-              {found.region.parcels.length ? (
-                <>
-                  <Box mt={1}>
-                    <b>Parcels:</b> {found.region.parcels.join(', ')}
-                  </Box>
-                  {found.region.occasional.length ? (
-                    <Box mt={0.5}>
-                      <b>Occasionally:</b>{' '}
-                      {found.region.occasional.join(', ')}
-                    </Box>
-                  ) : null}
-                  <Box mt={0.5} color="label">
-                    {found.raid
-                      ? 'You get a random selection of goods mailed to you every dae through the HERMES from your estate.'
-                      : 'You get a random selection of goods mailed to you through the HERMES from your estate.'}
-                  </Box>
-                </>
-              ) : null}
-              {found.region.gifts.length ? (
-                <Box mt={0.5}>
-                  <b>Gifts, every third dae:</b>{' '}
-                  {found.region.gifts.join(', ')}
-                </Box>
-              ) : null}
-              <Box mt={0.5} color="average">
+          ) : null}
+          <Box className="PreferencesMenu__Politics__Notes">
+            {found.region.parcels.length ? (
+              <Box>
                 {found.raid
-                  ? `A raid on ${found.raid} will hold back estate income, and you will lose the parcel every dae it is not cleared.`
-                  : `Rent from foreign estates are handled by ${found.region.carrier} who remit it every other dae. Foreign Estates are immune to blockade, but the ATC will collect a third of the rent due to you as their fee for paying you by proxy. Each delivery carries the income, goods and gifts owed since the last.`}
+                  ? 'You get a random selection of goods mailed to you every dae through the HERMES from your estate.'
+                  : 'You get a random selection of goods mailed to you through the HERMES from your estate.'}
               </Box>
-              {found.region.description ? (
-                <Box mt={1}>{found.region.description}</Box>
-              ) : null}
-            </>
-          ) : null}
-        </Section>
-      </Stack.Item>
-    </Stack>
+            ) : null}
+            <Box color="average">
+              {found.raid
+                ? `A raid on ${found.raid} will hold back estate income, and you will lose the parcel every dae it is not cleared.`
+                : `Rent from foreign estates are handled by ${found.region.carrier} who remit it every other dae. Foreign Estates are immune to blockade, but the ATC will collect a third of the rent due to you as their fee for paying you by proxy. Each delivery carries the income, goods and gifts owed since the last.`}
+            </Box>
+          </Box>
+        </>
+      ) : null}
+    </PoliticsCard>
   );
 };

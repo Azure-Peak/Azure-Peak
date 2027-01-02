@@ -115,7 +115,7 @@ const PopupSpeciesSelectorInner = (props: { constantData: ConstantData }) => {
                     }
                   >
                     <Tabs.Tab
-                      ml={2}
+                      pl={2}
                       id={`PreferencesMenuPopupSpeciesSelectorTab_${s.sub_name}`}
                       icon={
                         current_subspecies === s.sub_name

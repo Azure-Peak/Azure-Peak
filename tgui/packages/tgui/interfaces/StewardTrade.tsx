@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import { formatMammon } from './common/format';
-import { pageStyle, SEAL_AMBER } from './common/parchment';
+import { ParchmentPage, SEAL_AMBER } from './common/parchment';
 import { StewardHeader } from './common/StewardHeader';
 import { ArrearsBanner } from './StewardTrade/ArrearsBanner';
 import { CaravansView } from './StewardTrade/CaravansView';
@@ -21,10 +21,10 @@ export const StewardTrade = () => {
   const [tab, setTab] = useState<TabKey>('caravans');
 
   return (
-    <Window title="Market Scroll" width={860} height={820} theme="parchment">
+    <Window title="Market & Stockpile" width={860} height={820}>
       <Window.Content scrollable>
-        <div style={{ ...pageStyle, padding: '12px 20px 16px 20px' }}>
-          <StewardHeader title="Market & Stockpile" current="trade">
+        <ParchmentPage style={{ padding: '12px 20px 16px 20px' }}>
+          <StewardHeader current="trade">
             <span>Day {data.day}</span>
             <span>
               Treasury:{' '}
@@ -51,7 +51,13 @@ export const StewardTrade = () => {
           )}
           {tab === 'regions' && <RegionsView data={data} />}
           {tab === 'petition' && <PetitionView data={data} />}
-        </div>
+          <div
+            className={`Parchment__Figure Parchment__Figure--foot Parchment__Figure--${
+              tab === 'caravans' ? 'caravan' : 'merchants'
+            }`}
+            style={{ minHeight: tab === 'caravans' ? '150px' : undefined }}
+          />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

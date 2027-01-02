@@ -143,16 +143,17 @@ export const GrimoireAspectPicker = () => {
   };
 
   return (
-    <Window width={860} height={580} title="Grimoire" theme="grimoire">
-      <Window.Content fitted>
+    <Window width={900} height={640}>
+      <Window.Content>
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
             height: '100%',
           }}
+          className="AspectPicker"
         >
-          <div style={{ flex: 1, display: 'flex', minHeight: 0 }}>
+          <div style={{ flex: 1, display: 'flex', gap: '8px', minHeight: 0 }}>
             {/* Left page */}
             <div
               className="AspectPicker__page"
@@ -213,9 +214,6 @@ export const GrimoireAspectPicker = () => {
                 />
               )}
             </div>
-
-            {/* Spine */}
-            <div className="AspectPicker__spine" />
 
             {/* Right page */}
             <div
@@ -310,7 +308,7 @@ export const GrimoireAspectPicker = () => {
           {!read_only && (
             <div
               style={{
-                padding: '4px 0 0 0',
+                padding: '8px 0 0 0',
                 display: 'flex',
                 gap: '8px',
                 alignItems: 'center',
@@ -321,7 +319,9 @@ export const GrimoireAspectPicker = () => {
                   Reshaping: {reset_budget} / {reset_budget_max}
                 </div>
               )}
-              <div
+              <button
+                type="button"
+ aria-disabled={!canSeal}
                 className={cls(
                   'AspectPicker__action-btn',
                   sealReady && 'AspectPicker__action-btn--confirm',
@@ -346,7 +346,7 @@ export const GrimoireAspectPicker = () => {
                     ? 'Skip remaining utility spells - are you sure?'
                     : 'Do a partial binding - Rebinding requires a Grimoire!'
                   : getSealLabel()}
-              </div>
+              </button>
             </div>
           )}
         </div>

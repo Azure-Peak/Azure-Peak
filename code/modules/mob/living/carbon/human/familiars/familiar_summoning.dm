@@ -23,7 +23,7 @@
 					// you have all the required fields set for a familiar of this type, congrats you can be summoned
 					preferred_candidates += candidate
 			else if(!client_ref.prefs.familiar_prefs.familiar_names[plane])
-				to_chat(candidate, span_warning("Set a name for your [plane] familiar in Familiar Preferences (Identity tab) to be summoned!"))
+				to_chat(candidate, span_warning("Set a name for your [plane] familiar in Familiar Preferences to be summoned!"))
 			else
 				to_chat(candidate, span_warning("Set your familiar prefs to be summoned as a [summontype]!"))
 		else

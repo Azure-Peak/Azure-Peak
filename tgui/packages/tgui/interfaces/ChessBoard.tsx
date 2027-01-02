@@ -6,13 +6,12 @@ import {
   useState,
 } from 'react';
 import { Button } from 'tgui-core/components';
-import type { BooleanLike } from 'tgui-core/react';
+import { type BooleanLike, classes } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   badgeStyle,
-  cardStyle,
   FONT_SMALL,
   FONT_TITLE,
   INK,
@@ -22,8 +21,6 @@ import {
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  TITLE,
-  TITLE_FONT,
 } from './common/parchment';
 
 type Side = 'w' | 'b';
@@ -232,25 +229,29 @@ const coordStyle: CSSProperties = {
   userSelect: 'none',
 };
 
-const capsStyle: CSSProperties = {
-  fontSize: FONT_SMALL,
-  color: INK_FAINT,
-  letterSpacing: '1px',
-  textTransform: 'uppercase',
+const requestStyle: CSSProperties = {
+  marginBottom: 0,
+  borderLeft: `4px solid ${SEAL_AMBER}`,
 };
 
-const panelCard: CSSProperties = { ...cardStyle, marginBottom: 0 };
+const barHeaderStyle: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  padding: '3px 5px 3px 12px',
+};
 
-const requestCard: CSSProperties = {
-  ...panelCard,
-  background: 'rgba(196, 140, 40, 0.18)',
-  borderColor: SEAL_AMBER,
+const noteStyle: CSSProperties = {
+  color: INK_SOFT,
+  fontSize: FONT_SMALL,
+  fontStyle: 'italic',
 };
 
 const rowStyle: CSSProperties = {
   display: 'flex',
   flexWrap: 'wrap',
   gap: '4px',
+  minHeight: '24px',
   marginTop: '6px',
 };
 
@@ -263,14 +264,15 @@ export const ChessBoard = () => {
   useEffect(() => setPicker(false), [data.mode, data.variant]);
 
   return (
-    <Window width={800} height={650} title="Chessboard" theme="parchment">
-      <Window.Content scrollable>
+    <Window width={800} height={650} title="Chessboard">
+      <Window.Content>
         <div
           style={{
             display: 'flex',
             gap: '14px',
             padding: '12px 14px',
             height: '100%',
+            overflowY: 'auto',
             boxSizing: 'border-box',
             fontFamily: SERIF,
             color: INK,
@@ -339,16 +341,16 @@ const SeatBar = (props: { side: Side }) => {
 
   return (
     <div
+      className="Parchment__Sheet"
       style={{
         display: 'flex',
         alignItems: 'center',
         gap: '8px',
-        height: '38px',
+        flexShrink: 0,
+        height: '40px',
         padding: '0 6px 0 8px',
-        background: active ? 'rgba(196, 140, 40, 0.22)' : 'var(--p-card-bg)',
-        border: `1px solid ${active ? SEAL_AMBER : INK_FAINT}`,
-        borderLeft: `4px solid ${active ? SEAL_AMBER : INK_FAINT}`,
-        borderRadius: '2px',
+        background: active ? 'var(--p-tab-pressed)' : undefined,
+        borderLeft: `4px solid ${active ? 'var(--p-link)' : 'var(--p-edge)'}`,
       }}
     >
       <span
@@ -369,7 +371,7 @@ const SeatBar = (props: { side: Side }) => {
             textOverflow: 'ellipsis',
             fontWeight: seat.name ? 'bold' : 'normal',
             fontStyle: seat.name ? 'normal' : 'italic',
-            color: seat.name ? INK : INK_FAINT,
+            color: seat.name ? INK : INK_SOFT,
           }}
         >
           {seat.name || 'Empty seat'}
@@ -544,15 +546,10 @@ const GridBoard = (props: { flip: boolean; myTurn: boolean }) => {
           }}
         >
           <div
-            style={{
-              ...panelCard,
-              background: 'var(--p-bg)',
-              textAlign: 'center',
-            }}
+            className="Parchment__Sheet Parchment__Card"
+            style={{ textAlign: 'center' }}
           >
-            <div style={{ fontWeight: 'bold', marginBottom: '6px' }}>
-              Promote the pawn
-            </div>
+            <div className="Parchment__Header">Promote the pawn</div>
             <div style={{ display: 'flex', gap: '6px' }}>
               {PROMOTIONS.map((kind) => {
                 const [w, h] = PIECE_SIZE[kind];
@@ -933,53 +930,31 @@ const SidePanel = (props: { myTurn: boolean; openPicker: () => void }) => {
         gap: '8px',
       }}
     >
-      <div style={panelCard}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={capsStyle}>Game</div>
-            <div
-              style={{ fontFamily: TITLE_FONT, color: TITLE, fontSize: '18px' }}
-            >
-              {data.label || 'None chosen'}
-            </div>
-          </div>
+      <div className="Parchment__Sheet">
+        <div className="Parchment__Header" style={barHeaderStyle}>
+          <span>{data.label || 'None chosen'}</span>
           <Button icon="chess-board" onClick={openPicker}>
             Change
           </Button>
         </div>
         {!!data.rules && (
-          <div
-            style={{
-              fontSize: FONT_SMALL,
-              color: INK_SOFT,
-              fontStyle: 'italic',
-              marginTop: '2px',
-            }}
-          >
-            {data.rules}
-          </div>
+          <div style={{ ...noteStyle, padding: '5px 12px' }}>{data.rules}</div>
         )}
       </div>
 
-      <div style={{ ...panelCard, borderLeft: `4px solid ${tone}` }}>
+      <div
+        className="Parchment__Sheet Parchment__Card"
+        style={{ marginBottom: 0, borderLeft: `4px solid ${tone}` }}
+      >
         <div style={{ fontWeight: 'bold', fontSize: FONT_TITLE, color: tone }}>
           {data.status}
         </div>
-        {!!data.message && data.message !== data.status && (
-          <div
-            style={{
-              fontSize: FONT_SMALL,
-              color: INK_SOFT,
-              fontStyle: 'italic',
-              marginTop: '2px',
-            }}
-          >
-            {data.message}
-          </div>
-        )}
-        {!!data.mode && !data.result && (
+        <div style={{ ...noteStyle, minHeight: '36px', marginTop: '2px' }}>
+          {data.message !== data.status && data.message}
+        </div>
+        {!!data.mode && (
           <div style={rowStyle}>
-            {!data.live && (
+            {!data.live && !data.result && (
               <Button
                 icon="play"
                 disabled={!data.can_start}
@@ -1008,7 +983,7 @@ const SidePanel = (props: { myTurn: boolean; openPicker: () => void }) => {
       </div>
 
       {!!data.pending_label && (
-        <div style={requestCard}>
+        <div className="Parchment__Sheet Parchment__Card" style={requestStyle}>
           <div>
             <b>{data.mode_name}</b> proposes switching to{' '}
             <b>{data.pending_label}</b>.
@@ -1037,7 +1012,7 @@ const SidePanel = (props: { myTurn: boolean; openPicker: () => void }) => {
       )}
 
       {!!data.reset_name && (
-        <div style={requestCard}>
+        <div className="Parchment__Sheet Parchment__Card" style={requestStyle}>
           <div>
             <b>{data.reset_name}</b>
             {data.reset_left
@@ -1060,25 +1035,21 @@ const SidePanel = (props: { myTurn: boolean; openPicker: () => void }) => {
       )}
 
       <div
+        className="Parchment__Sheet Parchment__Sheet--list"
         style={{
-          ...panelCard,
           flex: 1,
           minHeight: '80px',
-          padding: 0,
-          display: 'flex',
-          flexDirection: 'column',
         }}
       >
+        <div className="Parchment__Header">Moves</div>
         <div
-          style={{
-            ...capsStyle,
-            padding: '5px 10px',
-            borderBottom: `1px solid ${INK_FAINT}`,
-          }}
+          ref={log}
+          className={classes([
+            'Parchment__Scroll',
+            history.length > 0 && 'Parchment__Rows',
+          ])}
+          style={{ flex: 1, display: 'flex', flexDirection: 'column' }}
         >
-          Moves
-        </div>
-        <div ref={log} style={{ flex: 1, overflowY: 'auto', padding: '2px 0' }}>
           {history.length ? (
             history.map(([white, black], i) => (
               <div
@@ -1087,27 +1058,27 @@ const SidePanel = (props: { myTurn: boolean; openPicker: () => void }) => {
                   display: 'grid',
                   gridTemplateColumns: '30px 1fr 1fr',
                   gap: '4px',
-                  padding: '1px 10px',
+                  flexShrink: 0,
+                  padding: '2px 12px',
                   fontSize: FONT_SMALL,
-                  background: i % 2 ? 'transparent' : 'rgba(122, 86, 22, 0.08)',
                 }}
               >
-                <span style={{ color: INK_FAINT }}>{i + 1}.</span>
+                <span style={{ color: INK_SOFT }}>{i + 1}.</span>
                 <span>{white}</span>
                 <span>{black}</span>
               </div>
             ))
           ) : (
-            <div
-              style={{
-                padding: '6px 10px',
-                color: INK_FAINT,
-                fontStyle: 'italic',
-                fontSize: FONT_SMALL,
-              }}
-            >
-              No moves yet.
-            </div>
+            <>
+              <div style={{ ...noteStyle, padding: '6px 12px' }}>
+                No moves yet.
+              </div>
+              <div
+                className={`Parchment__Figure Parchment__Figure--foot Parchment__Figure--${
+                  data.mode === 'nards' ? 'dice-maker' : 'hare-joust'
+                }`}
+              />
+            </>
           )}
         </div>
       </div>
@@ -1164,86 +1135,65 @@ const ModePicker = (props: { onClose?: () => void }) => {
         color: INK,
       }}
     >
-      <div
-        style={{
-          ...panelCard,
-          width: '430px',
-          padding: '14px 18px',
-          background: 'var(--p-bg)',
-          boxShadow: '0 8px 28px rgba(30, 15, 0, 0.55)',
-        }}
-      >
+      <div className="Parchment__Sheet" style={{ width: '430px' }}>
         <div
-          style={{
-            fontFamily: TITLE_FONT,
-            color: TITLE,
-            fontSize: '20px',
-            textAlign: 'center',
-          }}
+          className="Parchment__Header"
+          style={{ ...barHeaderStyle, minHeight: '24px' }}
         >
           Set up the board
+          {!!onClose && (
+            <Button icon="times" onClick={onClose}>
+              Close
+            </Button>
+          )}
         </div>
-        <div
-          style={{
-            textAlign: 'center',
-            color: INK_SOFT,
-            fontStyle: 'italic',
-            fontSize: FONT_SMALL,
-            marginBottom: '8px',
-          }}
-        >
+        <div style={{ ...noteStyle, padding: '6px 12px' }}>
           {midgame
             ? 'A match is under way, so your opponent must agree to a change.'
             : 'Pick a game to lay out.'}
         </div>
-        {MODES.map((mode) => (
-          <div
-            key={mode.key}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '10px',
-              padding: '8px 0',
-              borderTop: `1px dashed ${INK_FAINT}`,
-            }}
-          >
-            <div style={{ flex: 1 }}>
-              <div style={{ fontWeight: 'bold' }}>{mode.name}</div>
-              <div style={{ fontSize: FONT_SMALL, color: INK_SOFT }}>
-                {mode.blurb}
+        <div className="Parchment__Rows">
+          {MODES.map((mode) => (
+            <div
+              key={mode.key}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                padding: '8px 12px',
+              }}
+            >
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 'bold' }}>{mode.name}</div>
+                <div style={{ fontSize: FONT_SMALL, color: INK_SOFT }}>
+                  {mode.blurb}
+                </div>
+              </div>
+              <div
+                style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}
+              >
+                {mode.variants.map((label, variant) => {
+                  const current =
+                    data.mode === mode.key && !!data.variant === !!variant;
+                  return (
+                    <Button
+                      key={label}
+                      fluid
+                      selected={current}
+                      disabled={current}
+                      onClick={() => {
+                        act('mode', { mode: mode.key, variant });
+                        onClose?.();
+                      }}
+                    >
+                      {label}
+                    </Button>
+                  );
+                })}
               </div>
             </div>
-            <div
-              style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}
-            >
-              {mode.variants.map((label, variant) => {
-                const current =
-                  data.mode === mode.key && !!data.variant === !!variant;
-                return (
-                  <Button
-                    key={label}
-                    fluid
-                    selected={current}
-                    disabled={current}
-                    onClick={() => {
-                      act('mode', { mode: mode.key, variant });
-                      onClose?.();
-                    }}
-                  >
-                    {label}
-                  </Button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-        {!!onClose && (
-          <div style={{ textAlign: 'center', marginTop: '6px' }}>
-            <Button icon="times" onClick={onClose}>
-              Close
-            </Button>
-          </div>
-        )}
+          ))}
+        </div>
       </div>
     </div>
   );

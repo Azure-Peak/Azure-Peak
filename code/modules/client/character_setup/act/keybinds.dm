@@ -10,64 +10,62 @@
 			CaptureKeybinding(user, kb, old_key)
 			return TRUE
 
-		if("keybindings_set")
-			KeybindingSet(
-				user,
-				params["keybinding"],
-				text2num(params["clear_key"]),
-				params["old_key"],
-				params["key"],
-				text2num(params["alt"]),
-				text2num(params["ctrl"]),
-				text2num(params["shift"]),
-				text2num(params["numpad"])
-			)
-			return TRUE
-
 		if("keybindings_reset")
-			var/choice = tgalert(user, "Do you really want to reset your keybindings?", "Setup keybindings", "Do It", "Cancel")
-			if(choice == "Cancel")
-				return TRUE
 			key_bindings = deepCopyList(GLOB.hotkey_keybinding_list_by_key)
 			user.client.update_movement_keys()
+			save_preferences()
 			return TRUE
 
 /datum/preferences/proc/CaptureKeybinding(mob/user, datum/keybinding/kb, old_key)
-	var/encoded_old_key = url_encode(old_key)
-	var/HTML = {"
-	<div id='focus' style="outline: 0;" tabindex=0>Keybinding: [kb.full_name]<br>[kb.description]<br><br><b>Press any key to change<br>Press ESC to clear</b></div>
-	<script>
-	var deedDone = false;
-	document.onkeyup = function(e) {
-		if(deedDone){ return; }
-		var alt = e.altKey ? 1 : 0;
-		var ctrl = e.ctrlKey ? 1 : 0;
-		var shift = e.shiftKey ? 1 : 0;
-		var numpad = (95 < e.keyCode && e.keyCode < 112) ? 1 : 0;
-		var escPressed = e.keyCode == 27 ? 1 : 0;
+	user.close_reference_windows(/datum/reference_window/key_capture)
+	var/datum/reference_window/key_capture/capture = new(src, kb, old_key)
+	capture.ui_interact(user)
 
-		var key = e.key
-		if(e.shiftKey && e.keyCode != 16)
-			key = String.fromCharCode(e.keyCode)
+/datum/reference_window/key_capture
+	interface = "KeyCapture"
+	title = "Keybindings"
+	var/datum/preferences/prefs
+	var/datum/keybinding/keybinding
+	var/old_key
 
-		var url = 'byond://?_src_=prefs;preference=keybindings_set;keybinding=[kb.name];old_key=[encoded_old_key];clear_key='+escPressed+';key='+encodeURIComponent(key)+';alt='+alt+';ctrl='+ctrl+';shift='+shift+';numpad='+numpad+';key_code='+e.keyCode;
-		window.location=url;
-		deedDone = true;
-	}
-	document.getElementById('focus').focus();
-	</script>
-	"}
-	winshow(user, "capturekeypress", TRUE)
-	var/datum/browser/noclose/popup = new(user, "capturekeypress", "<div align='center'>Keybindings</div>", 350, 300)
-	popup.set_content(HTML)
-	popup.open(FALSE)
-	onclose(user, "capturekeypress", src)
+/datum/reference_window/key_capture/New(datum/preferences/prefs, datum/keybinding/keybinding, old_key)
+	. = ..()
+	src.prefs = prefs
+	src.keybinding = keybinding
+	src.old_key = istext(old_key) ? old_key : ""
+
+/datum/reference_window/key_capture/Destroy(force)
+	. = ..()
+	prefs = null
+	keybinding = null
+
+/datum/reference_window/key_capture/ui_static_data(mob/user)
+	return list(
+		"name" = keybinding.full_name,
+		"description" = keybinding.description,
+	)
+
+/datum/reference_window/key_capture/ui_act(action, list/params, datum/tgui/ui, datum/ui_state/state)
+	. = ..()
+	if(.)
+		return
+	if(action != "capture" || !istext(params["key"]))
+		return
+	prefs.KeybindingSet(
+		ui.user,
+		keybinding.name,
+		!!params["clear_key"],
+		old_key,
+		params["key"],
+		!!params["alt"],
+		!!params["ctrl"],
+		!!params["shift"],
+		!!params["numpad"]
+	)
+	ui.close()
 
 /datum/preferences/proc/KeybindingSet(mob/user, kb_name, clear_key, old_key, new_key, alt_mod, ctrl_mod, shift_mod, numpad)
-	// no matter what we gotta kill the window because it only fires once ever
-	user << browse(null, "window=capturekeypress")
-
-	if(!kb_name)
+	if(!GLOB.keybindings_by_name[kb_name])
 		return
 
 	if(clear_key)
@@ -77,7 +75,6 @@
 				key_bindings -= old_key
 		parent.update_movement_keys()
 		save_preferences()
-		// the keybindings capture window is outside of the tgui flow
 		ShowChoices(user)
 		return
 
@@ -101,14 +98,23 @@
 		else
 			full_key = "[AltMod][CtrlMod][ShiftMod][NPad][new_key]"
 
-	if(key_bindings[old_key])
+	if(kb_name in key_bindings[full_key])
+		return
+
+	if(kb_name in key_bindings[old_key])
 		key_bindings[old_key] -= kb_name
 		if(!length(key_bindings[old_key]))
 			key_bindings -= old_key
+	else
+		var/bound_keys = 0
+		for(var/key in key_bindings)
+			if(kb_name in key_bindings[key])
+				bound_keys++
+		if(bound_keys >= MAX_KEYS_PER_KEYBIND)
+			return
 	key_bindings[full_key] += list(kb_name)
 	key_bindings[full_key] = sortList(key_bindings[full_key])
 
 	parent.update_movement_keys()
 	save_preferences()
-	// the keybindings capture window is outside of the tgui flow
 	ShowChoices(user)

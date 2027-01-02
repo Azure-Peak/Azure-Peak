@@ -48,6 +48,7 @@ const RealmsSection = (props: { foreignTrade: ForeignTrade; act: ActFn }) => {
   const { foreignTrade, act } = props;
   return (
     <Section
+      fitted
       title="Foreign Trade - Realms"
       buttons={
         <Button.Confirm color="bad" onClick={() => act('clear_trade_ships')}>
@@ -66,7 +67,7 @@ const RealmsSection = (props: { foreignTrade: ForeignTrade; act: ActFn }) => {
           <Table.Row key={r.id}>
             <Table.Cell>
               <b>{r.name}</b>
-              <Box italic color="gray" fontSize="11px">
+              <Box italic color="label" fontSize="11px">
                 {r.id}
               </Box>
             </Table.Cell>
@@ -93,6 +94,7 @@ const ShipsSection = (props: { foreignTrade: ForeignTrade; act: ActFn }) => {
   const ships = foreignTrade.ships ?? [];
   return (
     <Section
+      fitted
       title={`Foreign Trade - Ships (${ships.length})`}
       buttons={
         <>
@@ -107,7 +109,7 @@ const ShipsSection = (props: { foreignTrade: ForeignTrade; act: ActFn }) => {
       }
     >
       {ships.length === 0 ? (
-        <Box italic color="gray">
+        <Box italic color="label" p={1}>
           No ships generated. Use the Spawn Ship buttons above.
         </Box>
       ) : (

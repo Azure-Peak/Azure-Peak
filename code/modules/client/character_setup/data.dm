@@ -10,11 +10,18 @@
 	return data
 
 /datum/preferences/proc/ui_data_all_pages(mob/user)
-	var/list/data = list()
+	return list(
+		"current_tab" = current_tab,
+		"parchment_skin" = get_parchment_skin_display_name(),
+		"menu_sounds" = menu_sounds,
+		"menu_sound_set" = menu_sound_set,
 
-	data["current_tab"] = current_tab
+		"pq" = get_playerquality(parent.ckey, text = TRUE),
+		"hide_pq" = should_hide_pq_for(user),
+		"triumphs" = user.get_triumphs(),
 
-	return data
+		"agevet" = user.check_agevet(),
+	)
 
 /datum/preferences/proc/ui_data_for_tab(mob/user)
 	switch(current_tab)

@@ -1,22 +1,20 @@
 import { useState } from 'react';
 import { useBackend } from 'tgui/backend';
-import { Window } from 'tgui/layouts';
-import {
-  Box,
-  Button,
-  RestrictedInput,
-  Section,
-  Stack,
-} from 'tgui-core/components';
+import { Button, RestrictedInput, Stack } from 'tgui-core/components';
 import { isEscape, KEY } from 'tgui-core/keys';
 import type { BooleanLike } from 'tgui-core/react';
 
 import { InputButtons } from './common/InputButtons';
-import { Loader } from './common/Loader';
+import {
+  PROMPT_BUTTONS,
+  PROMPT_FRAME,
+  Prompt,
+  PromptMessage,
+  promptMessageHeight,
+} from './common/Prompt';
 
 type Data = {
   init_value: number;
-  large_buttons: BooleanLike;
   max_value: number;
   message: string;
   min_value: number;
@@ -25,11 +23,12 @@ type Data = {
   title: string;
 };
 
+const WINDOW_WIDTH = 320;
+
 export function NumberInputModal() {
   const { act, data } = useBackend<Data>();
   const {
     init_value,
-    large_buttons,
     max_value = 10000,
     message = '',
     min_value = 0,
@@ -41,11 +40,11 @@ export function NumberInputModal() {
   const [value, setValue] = useState(init_value);
   const [isValid, setIsValid] = useState(true);
 
-  // Dynamically changes the window height based on the message.
   const windowHeight =
-    190 +
-    (message.length > 30 ? Math.ceil(message.length / 3) : 0) +
-    (message.length && large_buttons ? 5 : 0);
+    PROMPT_FRAME +
+    promptMessageHeight(message, WINDOW_WIDTH) +
+    40 +
+    PROMPT_BUTTONS;
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
     if (event.key === KEY.Enter && isValid) {
@@ -57,83 +56,74 @@ export function NumberInputModal() {
   }
 
   return (
-    <Window title={title} width={320} height={windowHeight}>
-      {timeout && <Loader value={timeout} />}
-      <Window.Content onKeyDown={handleKeyDown}>
-        <Section fill>
-          <Stack fill vertical>
-            <Stack.Item grow>
-              <Box color="label">{message}</Box>
-            </Stack.Item>
-            <Stack.Item>
-              <Stack fill>
-                <Stack.Item>
-                  <Button
-                    disabled={value === min_value || min_value === -Infinity}
-                    icon={
-                      min_value === -Infinity ? 'infinity' : 'angle-double-left'
-                    }
-                    onClick={() => setValue(min_value ?? 0)}
-                    tooltip={min_value ? `Min (${min_value})` : 'Min'}
-                  />
-                </Stack.Item>
+    <Prompt
+      title={title}
+      width={WINDOW_WIDTH}
+      height={windowHeight}
+      timeout={timeout}
+      onKeyDown={handleKeyDown}
+    >
+      <PromptMessage>{message}</PromptMessage>
+      <Stack>
+        <Stack.Item>
+          <Button
+            disabled={value === min_value || min_value === -Infinity}
+            icon={min_value === -Infinity ? 'infinity' : 'angle-double-left'}
+            onClick={() => setValue(min_value ?? 0)}
+            tooltip={min_value ? `Min (${min_value})` : 'Min'}
+          />
+        </Stack.Item>
 
-                <Stack.Item>
-                  <Button
-                    icon="angle-down"
-                    disabled={value <= min_value}
-                    onClick={() => setValue((value) => value - 1)}
-                  />
-                </Stack.Item>
+        <Stack.Item>
+          <Button
+            icon="angle-down"
+            disabled={value <= min_value}
+            onClick={() => setValue((value) => value - 1)}
+          />
+        </Stack.Item>
 
-                <Stack.Item grow>
-                  <RestrictedInput
-                    autoFocus
-                    autoSelect
-                    fluid
-                    allowFloats={!round_value}
-                    minValue={min_value}
-                    maxValue={max_value}
-                    onChange={setValue}
-                    onValidationChange={setIsValid}
-                    value={value}
-                  />
-                </Stack.Item>
+        <Stack.Item grow>
+          <RestrictedInput
+            autoFocus
+            autoSelect
+            fluid
+            allowFloats={!round_value}
+            minValue={min_value}
+            maxValue={max_value}
+            onChange={setValue}
+            onValidationChange={setIsValid}
+            value={value}
+          />
+        </Stack.Item>
 
-                <Stack.Item>
-                  <Button
-                    icon="angle-up"
-                    disabled={value >= max_value}
-                    onClick={() => setValue((value) => value + 1)}
-                  />
-                </Stack.Item>
+        <Stack.Item>
+          <Button
+            icon="angle-up"
+            disabled={value >= max_value}
+            onClick={() => setValue((value) => value + 1)}
+          />
+        </Stack.Item>
 
-                <Stack.Item>
-                  <Button
-                    disabled={value === max_value || max_value === Infinity}
-                    icon={
-                      max_value === Infinity ? 'infinity' : 'angle-double-right'
-                    }
-                    onClick={() => setValue(max_value ?? 10000)}
-                    tooltip={max_value ? `Max (${max_value})` : 'Max'}
-                  />
-                </Stack.Item>
-                <Stack.Item>
-                  <Button
-                    disabled={value === init_value}
-                    icon="redo"
-                    onClick={() => setValue(init_value ?? 0)}
-                    tooltip={init_value ? `Reset (${init_value})` : 'Reset'}
-                  />
-                </Stack.Item>
-              </Stack>
-            </Stack.Item>
-            <Stack.Item>
-              <InputButtons input={value} disabled={!isValid} />
-            </Stack.Item>
-          </Stack>
-        </Section>
-      </Window.Content>
-    </Window>
+        <Stack.Item>
+          <Button
+            disabled={value === max_value || max_value === Infinity}
+            icon={max_value === Infinity ? 'infinity' : 'angle-double-right'}
+            onClick={() => setValue(max_value ?? 10000)}
+            tooltip={max_value ? `Max (${max_value})` : 'Max'}
+          />
+        </Stack.Item>
+        <Stack.Item>
+          <Button
+            disabled={value === init_value}
+            icon="redo"
+            onClick={() => setValue(init_value ?? 0)}
+            tooltip={init_value ? `Reset (${init_value})` : 'Reset'}
+          />
+        </Stack.Item>
+      </Stack>
+      <div className="Prompt__Foot">
+        <InputButtons input={value} disabled={!isValid} />
+      </div>
+    </Prompt>
   );
 }

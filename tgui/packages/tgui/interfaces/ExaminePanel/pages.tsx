@@ -17,6 +17,8 @@ export const FlavorTextPage = () => {
     is_naked,
     ooc_extra_image,
     nsfw_ooc_extra_image,
+    textured_flavortext,
+    textured_ooc_notes,
   } = data;
   const [oocNotesIndex, setOocNotesIndex] = useState('SFW');
   const [flavorTextIndex, setFlavorTextIndex] = useState('SFW');
@@ -60,18 +62,24 @@ export const FlavorTextPage = () => {
     <Stack fill>
       <Stack fill vertical>
         <Stack.Item align="center">
-          <img src={resolveAsset(headshot)} width="350px" height="350px" />
+          <img
+            src={resolveAsset(headshot)}
+            width="350px"
+            height="350px"
+            style={{ background: 'var(--p-sheet)' }}
+          />
         </Stack.Item>
         <Stack.Item align="center">
-          {artist_credit && (artist_link ?
-            <a href={artist_link}><Button tooltip={artist_link} width="350px">
-              Headshot by {artist_credit}
-            </Button></a>
-            :
-            <Button width="350px">
-              Headshot by {artist_credit}
-            </Button>
-          )}
+          {artist_credit &&
+            (artist_link ? (
+              <a href={artist_link}>
+                <Button tooltip={artist_link} width="350px">
+                  Headshot by {artist_credit}
+                </Button>
+              </a>
+            ) : (
+              <Button width="350px">Headshot by {artist_credit}</Button>
+            ))}
         </Stack.Item>
         <Stack.Item grow>
           <Stack fill>
@@ -79,6 +87,7 @@ export const FlavorTextPage = () => {
               <Section
                 scrollable
                 fill
+                className={textured_ooc_notes ? 'Section--textured' : undefined}
                 title="OOC Notes"
                 preserveWhitespace
                 buttons={
@@ -106,12 +115,18 @@ export const FlavorTextPage = () => {
                 }
               >
                 {oocNotesIndex === 'SFW' && (
-                  // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
-                  <Box dangerouslySetInnerHTML={oocHTML} />
+                  <Box
+                    className="ExaminePanel__Prose"
+                    // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
+                    dangerouslySetInnerHTML={oocHTML}
+                  />
                 )}
                 {oocNotesIndex === 'NSFW' && (
-                  // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
-                  <Box dangerouslySetInnerHTML={oocnsfwHTML} />
+                  <Box
+                    className="ExaminePanel__Prose"
+                    // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
+                    dangerouslySetInnerHTML={oocnsfwHTML}
+                  />
                 )}
               </Section>
             </Stack.Item>
@@ -122,6 +137,7 @@ export const FlavorTextPage = () => {
         <Section
           scrollable
           fill
+          className={textured_flavortext ? 'Section--textured' : undefined}
           preserveWhitespace
           title="Flavor Text"
           buttons={
@@ -150,8 +166,11 @@ export const FlavorTextPage = () => {
         >
           {flavorTextIndex === 'SFW' && (
             <>
-              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
-              <Box dangerouslySetInnerHTML={flavorHTML} />
+              <Box
+                className="ExaminePanel__Prose"
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
+                dangerouslySetInnerHTML={flavorHTML}
+              />
               {ooc_extra_image && (
                 <Box mt={1} textAlign="center">
                   <Image maxWidth="100%" src={resolveAsset(ooc_extra_image)} />
@@ -161,8 +180,11 @@ export const FlavorTextPage = () => {
           )}
           {flavorTextIndex === 'NSFW' && (
             <>
-              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM */}
-              <Box dangerouslySetInnerHTML={nsfwHTML} />
+              <Box
+                className="ExaminePanel__Prose"
+                // biome-ignore lint/security/noDangerouslySetInnerHtml: encoded in DM
+                dangerouslySetInnerHTML={nsfwHTML}
+              />
               {canViewNsfwFlavorText && nsfw_ooc_extra_image && (
                 <Box mt={1} textAlign="center">
                   <Image

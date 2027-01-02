@@ -38,7 +38,7 @@ export const PopupVerboseLogsInner = () => {
   const { logs } = data;
 
   return (
-    <Stack fill vertical m={2}>
+    <Stack vertical m={2}>
       <Stack.Item fontSize={1.2}>
         This shows the last 20 changes you've made, this round only.
       </Stack.Item>

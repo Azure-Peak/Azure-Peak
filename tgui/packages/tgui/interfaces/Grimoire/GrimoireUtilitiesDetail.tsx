@@ -1,3 +1,4 @@
+import { SEAL_RED } from '../common/parchment';
 import type { Spell } from './types';
 
 export const GrimoireUtilitiesDetail = ({
@@ -49,7 +50,7 @@ export const GrimoireUtilitiesDetail = ({
             className="AspectPicker__spell-name"
             style={
               isPendingUnbind
-                ? { textDecoration: 'line-through', opacity: 0.6 }
+                ? { textDecoration: 'line-through' }
                 : undefined
             }
           >
@@ -80,7 +81,7 @@ export const GrimoireUtilitiesDetail = ({
           {isPendingUnbind && (
             <span
               className="AspectPicker__spell-desc"
-              style={{ marginLeft: '6px', color: 'rgba(200,100,100,0.8)' }}
+              style={{ marginLeft: '6px', color: SEAL_RED }}
             >
               unbinding
             </span>

@@ -1,0 +1,395 @@
+@use './Mixins' as *;
+
+.PreferencesMenu {
+  &__Loadout {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: 136px minmax(0, 1fr) 232px;
+    gap: 8px;
+    height: 100%;
+    color: var(--p-row-text);
+
+    &__Header {
+      @include sunken;
+      display: flex;
+      grid-column: 1 / -1;
+      align-items: center;
+      gap: 20px;
+      padding: 4px 7px;
+      border-radius: 3px;
+      background: var(--p-panel);
+      font-synthesis-weight: auto;
+
+      .Button {
+        margin: 0;
+        text-align: center;
+
+        &:not(:last-child) {
+          min-width: 112px;
+          margin-right: -14px;
+        }
+      }
+    }
+
+    &__Categories {
+      @include sunken;
+      --pm-row-bleed: 6px;
+      overflow: hidden auto;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: var(--p-page);
+
+      .PreferencesMenu__Nav {
+        display: flex;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: calc(100% + 2 * var(--pm-row-bleed));
+        white-space: nowrap;
+
+        &:nth-child(even) {
+          background: var(--p-stripe);
+        }
+
+        b {
+          font-weight: normal;
+        }
+      }
+    }
+
+    &__List,
+    &__Panel {
+      @include sunken;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 1px;
+      border-radius: 3px;
+      background: var(--p-page);
+    }
+
+    &__Search,
+    &__Title {
+      @include plate;
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 6px;
+      box-sizing: border-box;
+      height: 30px;
+      padding: 0 4px 0 7px;
+      border-radius: 2px 2px 0 0;
+      color: var(--pm-strong);
+
+      .Button {
+        flex: none;
+        margin: 0;
+      }
+    }
+
+    &__Search .Input {
+      margin-left: -3px;
+    }
+
+    &__Title > span {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &__Items {
+      flex: 1;
+      overflow: hidden auto;
+      min-height: 0;
+    }
+
+    &__Empty {
+      padding: 12px;
+      color: var(--color-label);
+      text-align: center;
+    }
+
+    &__Item {
+      display: grid;
+      grid-template-rows: 18px 32px;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      align-content: center;
+      column-gap: 8px;
+      box-sizing: border-box;
+      width: 100%;
+      height: 58px;
+      margin: 0;
+      padding: 0 8px 0 10px;
+      border: 0;
+      background: none;
+      color: var(--color-text);
+      font: inherit;
+      text-align: left;
+      cursor: var(--cursor-pointer);
+
+      &:nth-of-type(even) {
+        background: var(--p-stripe);
+      }
+
+      &:hover .PreferencesMenu__Loadout__Name {
+        color: var(--p-link-hover);
+        text-decoration: underline;
+      }
+
+      &--unaffordable {
+        .PreferencesMenu__Loadout__Icon,
+        .PreferencesMenu__Loadout__Name {
+          opacity: 0.55;
+        }
+
+        .PreferencesMenu__Loadout__Cost {
+          color: var(--color-bad);
+        }
+      }
+
+      &--picked {
+        background: var(--p-grain) var(--p-pressed) !important;
+        box-shadow:
+          inset 4px 0 0 var(--p-link),
+          inset 0 1px 3px var(--p-groove-dark);
+
+        .PreferencesMenu__Loadout__Name {
+          color: var(--p-link-hover);
+        }
+      }
+    }
+
+    &__Icon {
+      position: relative;
+      grid-row: 1 / -1;
+      align-self: center;
+      width: 32px;
+      height: 32px;
+    }
+
+    &__Name {
+      overflow: hidden;
+      line-height: 18px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &__Cost {
+      color: var(--color-label);
+      line-height: 18px;
+      white-space: nowrap;
+
+      b {
+        margin-right: 8px;
+        color: var(--pm-strong);
+        font-weight: normal;
+      }
+    }
+
+    &__Desc {
+      display: -webkit-box;
+      overflow: hidden;
+      grid-column: 2 / -1;
+      max-height: 32px;
+      color: var(--color-label);
+      font-size: 12px;
+      line-height: 16px;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    &__Saved {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 60px 40px 48px 48px 62px;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      padding: 0 8px 0 10px;
+
+      &:nth-child(even) {
+        background: var(--p-stripe);
+      }
+
+      i {
+        color: var(--color-label);
+      }
+
+      .Button {
+        margin: 0;
+        padding: 0;
+        text-align: center;
+      }
+    }
+
+    &__Side {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+
+      @media (max-height: 800px) {
+        overflow: hidden auto;
+      }
+    }
+
+    &__Panel {
+      flex: none;
+
+      &--outfit {
+        flex: 1;
+        min-height: 80px;
+      }
+
+      &--editor {
+        flex: 0 1 290px;
+        min-height: 210px;
+
+        .PreferencesMenu__Loadout__Content {
+          display: flex;
+          flex-direction: column;
+          padding-bottom: 6px;
+        }
+
+        .APMRT {
+          flex: 1;
+          min-height: 0;
+          margin: 0;
+        }
+
+        .TextArea {
+          resize: none;
+        }
+      }
+
+      &--mass {
+        height: 158px;
+      }
+    }
+
+    &__Content {
+      --pm-row-label: 48px;
+      flex: 1;
+      overflow: hidden auto;
+      min-height: 0;
+      padding: 3px 7px;
+    }
+
+    &__Unavailable {
+      opacity: 0.5;
+    }
+
+    &__Label {
+      flex: none;
+      margin: 3px 0;
+      color: var(--color-label);
+      font-size: 12px;
+    }
+
+    &__Preview {
+      flex: 1;
+      overflow: hidden auto;
+      min-height: 0;
+      color: var(--color-text);
+      overflow-wrap: anywhere;
+    }
+
+    &__Pick {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+      margin: 0 -7px;
+      padding: 0 3px 0 10px;
+
+      &:nth-child(even) {
+        background: var(--p-stripe);
+      }
+
+      > button {
+        flex: 1;
+        overflow: hidden;
+        min-width: 0;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--color-text);
+        font: inherit;
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        cursor: var(--cursor-pointer);
+
+        &:hover {
+          color: var(--p-link-hover);
+          text-decoration: underline;
+        }
+      }
+
+      &--selected {
+        background: var(--p-grain) var(--p-pressed) !important;
+        box-shadow:
+          inset 4px 0 0 var(--p-link),
+          inset 0 1px 3px var(--p-groove-dark);
+
+        > button {
+          color: var(--p-link-hover);
+        }
+      }
+
+      .PreferencesMenu__Row__Swatch {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    &__Swatches {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: center;
+      gap: 5px;
+      overflow: hidden auto;
+      width: 100%;
+      height: 42px;
+      padding: 2px;
+    }
+
+    &__Swatch {
+      box-sizing: border-box;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--p-edge);
+      cursor: var(--cursor-pointer);
+
+      &:hover,
+      &--selected {
+        outline: 2px solid var(--p-link);
+        outline-offset: 0;
+      }
+    }
+
+    &__PaintAll {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      margin-top: 4px;
+
+      .Button {
+        margin: 0;
+        padding: 0;
+        text-align: center;
+      }
+    }
+
+    &__Notes {
+      grid-column: 1 / -1;
+      padding: 0 7px;
+      color: var(--color-label);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+  }
+}

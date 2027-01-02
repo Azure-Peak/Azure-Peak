@@ -114,13 +114,20 @@
 		view_directory(usr)
 
 /obj/structure/roguemachine/scomm/proc/view_directory(mob/user)
-	var/dat
-	for(var/obj/structure/roguemachine/scomm/X in SSroguemachine.scomm_machines)
-		dat += "#[X.scom_number] [X.scom_tag]<br>"
+	GLOB.scom_directory.ui_interact(user)
 
-	var/datum/browser/popup = new(user, "scom_directory", "<center>RAT REGISTER</center>", 387, 420)
-	popup.set_content(dat)
-	popup.open(FALSE)
+GLOBAL_DATUM_INIT(scom_directory, /datum/machine_directory/scom, new)
+
+/datum/machine_directory/scom
+	title = "Rat Register"
+
+/datum/machine_directory/scom/get_entries()
+	. = list()
+	for(var/obj/structure/roguemachine/scomm/X in SSroguemachine.scomm_machines)
+		. += list(list(
+			"number" = X.scom_number,
+			"name" = X.scom_tag,
+		))
 
 /obj/structure/roguemachine/scomm/process()
 	if(world.time <= next_decree)

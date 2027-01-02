@@ -1,0 +1,30 @@
+.PreferencesMenu {
+  &__Markings {
+    &__Header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 6px;
+    }
+
+    &__Zone {
+      min-height: 72px;
+      line-height: 24px;
+    }
+
+    &__Item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: grab;
+
+      > .Icon {
+        color: var(--color-label);
+      }
+
+      > .PreferencesMenu__Row {
+        flex: 1;
+        min-width: 0;
+      }
+    }
+  }
+}

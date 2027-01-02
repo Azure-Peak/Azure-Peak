@@ -5,27 +5,25 @@ import { decodeHtmlEntities } from 'tgui-core/string';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
-  BUTTON_BG,
-  cardStyle,
+  choiceButtonStyle,
   FONT_BODY,
   FONT_LEAD,
   FONT_SMALL,
   FONT_TITLE,
-  fieldRowStyle,
   INK,
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
-  pageStyle,
+  inkInputStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
   subtitleStyle,
-  titleStyle,
+  tabBarStyle,
+  tabStyle,
 } from './common/parchment';
 
 type FlightDirection = 'outbound' | 'return';
@@ -116,13 +114,12 @@ const captionStyle = {
 };
 
 const HeaderStat = (props: { label: string; value: React.ReactNode }) => (
-  <div style={{ flex: 1, minWidth: 0 }}>
+  <div style={{ minWidth: 0 }}>
     <div
       style={{
         fontFamily: SERIF,
         fontSize: FONT_SMALL,
         color: SEAL_AMBER,
-        letterSpacing: '0.04em',
       }}
     >
       {props.label}
@@ -133,37 +130,32 @@ const HeaderStat = (props: { label: string; value: React.ReactNode }) => (
   </div>
 );
 
-const ReserveHeader = (props: {
-  data: ZadcoteData;
-  onHelp: () => void;
-}) => {
+const ReserveHeader = (props: { data: ZadcoteData; onHelp: () => void }) => {
   const { data, onHelp } = props;
   const lowReserve =
     data.reserve <= Math.max(2, Math.floor(data.reserve_start * 0.2));
   const bombsReady = data.bomb_cooldown_remaining <= 0;
   const scryReady = data.voyeur_cooldown_remaining <= 0;
   return (
-    <div style={{ position: 'relative' }}>
-      <button
-        type="button"
-        title="Open the zadcote handbook"
-        style={{
-          ...inkButtonStyle({}),
-          position: 'absolute',
-          top: 8,
-          right: 8,
-        }}
-        onClick={onHelp}
-      >
-        ?
-      </button>
-      <div style={{ ...titleStyle, paddingRight: '40px' }}>
-        {data.motto || 'Zadcote'}
-      </div>
+    <>
       <div style={subtitleStyle}>A flock of trained zads at your call.</div>
-      <hr style={rulerStyle} />
-      <div style={cardStyle}>
-        <div style={fieldRowStyle}>
+      <hr style={{ ...rulerStyle, width: '100%' }} />
+      <div
+        className="Parchment__Sheet"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: '10px',
+          padding: '6px 12px',
+        }}
+      >
+        <div
+          style={{
+            flex: 1,
+            display: 'grid',
+            gridTemplateColumns: `repeat(${data.allows_voyeur ? 5 : 4}, minmax(0, 1fr))`,
+          }}
+        >
           <HeaderStat
             label="Reserve"
             value={
@@ -222,8 +214,16 @@ const ReserveHeader = (props: {
             />
           )}
         </div>
+        <button
+          type="button"
+          title="Open the zadcote handbook"
+          style={inkButtonStyle()}
+          onClick={onHelp}
+        >
+          ?
+        </button>
       </div>
-    </div>
+    </>
   );
 };
 
@@ -266,7 +266,7 @@ const StatusPill = (props: { slot: ZadcoteSlot }) => {
     return (
       <span
         style={{
-          color: INK_FAINT,
+          color: INK_SOFT,
           fontStyle: 'italic',
           fontSize: FONT_BODY,
         }}
@@ -305,12 +305,11 @@ const SegmentedPicker = (props: {
             type="button"
             disabled={disabled}
             style={{
-              ...inkButtonStyle({ disabled }),
+              ...choiceButtonStyle(active),
+              marginRight: 0,
               padding: '2px 12px',
-              background: active ? 'var(--p-tab-active-bg)' : BUTTON_BG,
-              borderColor: active ? INK : INK_FAINT,
-              fontWeight: active ? 'bold' : 'normal',
-              color: active ? INK : INK_SOFT,
+              cursor: disabled ? 'default' : 'pointer',
+              opacity: disabled ? 0.7 : 1,
             }}
             onClick={() => {
               if (disabled) return;
@@ -370,8 +369,8 @@ const SendPanel = (props: {
       style={{
         marginTop: '8px',
         padding: '8px 10px',
-        background: 'var(--p-card-bg)',
-        border: `1px dashed ${INK_FAINT}`,
+        background: 'var(--p-card-face)',
+        border: '1px solid var(--p-button-edge)',
         borderRadius: '2px',
       }}
     >
@@ -403,7 +402,7 @@ const SendPanel = (props: {
           <div style={{ ...captionStyle, flex: 1 }}>Message</div>
           <div
             style={{
-              color: overLimit ? SEAL_RED : INK_FAINT,
+              color: overLimit ? SEAL_RED : INK_SOFT,
               fontSize: FONT_BODY,
             }}
           >
@@ -415,12 +414,9 @@ const SendPanel = (props: {
           onChange={(e) => setMessage(e.target.value)}
           rows={4}
           style={{
+            ...inkInputStyle,
             width: '100%',
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            background: BUTTON_BG,
-            border: `1px solid ${INK_FAINT}`,
-            color: INK,
+            boxSizing: 'border-box',
             padding: '4px 6px',
             resize: 'vertical',
           }}
@@ -443,7 +439,7 @@ const SendPanel = (props: {
         ) : data.payload_in_hand.length === 0 ? (
           <div
             style={{
-              color: INK_FAINT,
+              color: INK_SOFT,
               fontSize: FONT_SMALL,
               fontStyle: 'italic',
               padding: '4px 0',
@@ -485,7 +481,7 @@ const SendPanel = (props: {
                 <span>{item.name}</span>
                 <span
                   style={{
-                    color: tooHeavy ? SEAL_RED : INK_FAINT,
+                    color: tooHeavy ? SEAL_RED : INK_SOFT,
                     fontSize: FONT_SMALL,
                     marginLeft: 'auto',
                   }}
@@ -501,7 +497,7 @@ const SendPanel = (props: {
       </div>
 
       <div style={{ display: 'flex', gap: '24px', marginBottom: '8px' }}>
-        <div>
+        <div style={{ flex: '0 0 360px' }}>
           <div style={captionStyle}>Zads</div>
           <SegmentedPicker
             options={[1, 2, 3]}
@@ -513,7 +509,7 @@ const SendPanel = (props: {
             disabled={bombs > 0}
           />
           <div
-            style={{ color: INK_FAINT, fontSize: FONT_SMALL, marginTop: '4px' }}
+            style={{ color: INK_SOFT, fontSize: FONT_SMALL, marginTop: '4px' }}
           >
             {effectiveZads === 1
               ? '1 zad: tiny or small parcel.'
@@ -621,7 +617,7 @@ const SlotNameField = (props: {
         onChange={setDraft}
         placeholder={`Slot ${slot.slot}`}
         maxLength={32}
-        width="220px"
+        width="100%"
       />
       <button
         type="button"
@@ -653,15 +649,14 @@ const SlotRow = (props: {
   return (
     <div
       style={{
-        padding: '6px 8px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        padding: '6px 12px',
         fontFamily: SERIF,
         fontSize: FONT_BODY,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         <SlotNameField slot={slot} act={act} />
-        <div style={{ flex: '0 0 auto', textAlign: 'right' }}>
+        <div style={{ flex: '0 0 150px', textAlign: 'right' }}>
           <StatusPill slot={slot} />
         </div>
         <div style={{ flexShrink: 0, display: 'flex', gap: '4px' }}>
@@ -745,28 +740,36 @@ export const Zadcote = () => {
   const [tab, setTab] = useState<'slots' | 'log'>('slots');
 
   return (
-    <Window title="Zadcote" width={720} height={760} theme="parchment">
+    <Window title={data.motto || 'Zadcote'} width={800} height={760}>
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <ParchmentPage>
           <ReserveHeader data={data} onHelp={() => act('help')} />
-          <div style={{ display: 'flex', gap: '6px', margin: '8px 0' }}>
-            <TabButton active={tab === 'slots'} onClick={() => setTab('slots')}>
+          <div style={tabBarStyle}>
+            <button
+              type="button"
+              style={tabStyle(tab === 'slots')}
+              onClick={() => setTab('slots')}
+            >
               Zadlinks
-            </TabButton>
-            <TabButton active={tab === 'log'} onClick={() => setTab('log')}>
+            </button>
+            <button
+              type="button"
+              style={tabStyle(tab === 'log')}
+              onClick={() => setTab('log')}
+            >
               Mail Ledger{' '}
               {data.mail_log.length > 0 ? `(${data.mail_log.length})` : ''}
-            </TabButton>
+            </button>
           </div>
           {tab === 'slots' && (
-            <div style={cardStyle}>
+            <div className="Parchment__Sheet Parchment__Rows">
               {data.slots.length === 0 ? (
                 <div
                   style={{
                     textAlign: 'center',
                     color: INK_SOFT,
                     fontStyle: 'italic',
-                    padding: '6px 0',
+                    padding: '10px 12px',
                   }}
                 >
                   No zadlinks. Strike a zadcage on the cote to bond one.
@@ -790,39 +793,21 @@ export const Zadcote = () => {
             </div>
           )}
           {tab === 'log' && <MailLog entries={data.mail_log} />}
-        </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--cockatrice" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );
 };
-
-const TabButton = (props: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) => (
-  <button
-    type="button"
-    onClick={props.onClick}
-    style={{
-      ...inkButtonStyle({}),
-      fontWeight: props.active ? 'bold' : 'normal',
-      background: props.active ? BUTTON_BG : 'transparent',
-      borderColor: props.active ? INK : INK_FAINT,
-    }}
-  >
-    {props.children}
-  </button>
-);
 
 const MailLog = (props: { entries: MailEntry[] }) => {
   const { entries } = props;
   const sent = entries.filter((e) => e.kind === 'sent');
   const received = entries.filter((e) => e.kind === 'returned');
   return (
-    <div style={{ display: 'flex', gap: '8px' }}>
-      <MailColumn title="SENT" entries={sent} accent={SEAL_AMBER} />
-      <MailColumn title="RECEIVED" entries={received} accent={SEAL_GREEN} />
+    <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+      <MailColumn title="Sent" entries={sent} accent={SEAL_AMBER} />
+      <MailColumn title="Received" entries={received} accent={SEAL_GREEN} />
     </div>
   );
 };
@@ -835,15 +820,8 @@ const MailColumn = (props: {
   const { title, entries, accent } = props;
   const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
   return (
-    <div style={{ ...cardStyle, flex: 1, minWidth: 0 }}>
-      <div
-        style={{
-          ...sectionHeaderStyle,
-          marginTop: 0,
-          color: accent,
-          borderBottomColor: accent,
-        }}
-      >
+    <div className="Parchment__Sheet" style={{ flex: 1, minWidth: 0 }}>
+      <div className="Parchment__Header" style={{ color: accent }}>
         {title} ({entries.length})
       </div>
       {entries.length === 0 ? (
@@ -852,73 +830,85 @@ const MailColumn = (props: {
             textAlign: 'center',
             color: INK_SOFT,
             fontStyle: 'italic',
-            padding: '6px 0',
+            padding: '10px 12px',
             fontSize: FONT_SMALL,
           }}
         >
           Nothing yet.
         </div>
       ) : (
-        entries.map((entry, idx) => {
-          const expanded = expandedIdx === idx;
-          const hasMessage = !!entry.message && entry.message.length > 0;
-          return (
-            <div
-              key={idx}
-              style={{
-                padding: '4px 0',
-                borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
-                fontSize: FONT_BODY,
-                cursor: hasMessage ? 'pointer' : 'default',
-              }}
-              onClick={() => {
-                if (hasMessage) setExpandedIdx(expanded ? null : idx);
-              }}
-            >
+        <div className="Parchment__Rows">
+          {entries.map((entry, idx) => {
+            const expanded = expandedIdx === idx;
+            const hasMessage = !!entry.message && entry.message.length > 0;
+            return (
               <div
+                key={idx}
                 style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'baseline',
-                  gap: '6px',
+                  padding: '5px 12px',
+                  fontSize: FONT_BODY,
+                  cursor: hasMessage ? 'pointer' : 'default',
+                }}
+                onClick={() => {
+                  if (hasMessage) setExpandedIdx(expanded ? null : idx);
                 }}
               >
-                <span
+                <div
                   style={{
-                    fontWeight: 'bold',
-                    color: INK,
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'baseline',
+                    gap: '6px',
                   }}
                 >
-                  #{entry.slot} {decodeHtmlEntities(entry.sender)}
-                  {hasMessage && (
-                    <span style={{ color: INK_FAINT, marginLeft: '4px' }}>
-                      {expanded ? '▾' : '▸'}
-                    </span>
-                  )}
-                </span>
-                <span
-                  style={{
-                    color: INK_FAINT,
-                    fontSize: FONT_SMALL,
-                    fontFamily: 'monospace',
-                    flexShrink: 0,
-                  }}
-                >
-                  {entry.stamp}
-                </span>
-              </div>
-              {(() => {
-                const zads = entry.zads_used ?? 0;
-                if (zads <= 0) return null;
-                const verb =
-                  entry.kind === 'returned'
-                    ? 'Returned'
-                    : entry.summoned
-                      ? 'Summoned'
-                      : 'Sent';
-                return (
+                  <span
+                    style={{
+                      fontWeight: 'bold',
+                      color: INK,
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
+                    #{entry.slot} {decodeHtmlEntities(entry.sender)}
+                    {hasMessage && (
+                      <span style={{ color: INK_FAINT, marginLeft: '4px' }}>
+                        {expanded ? '▾' : '▸'}
+                      </span>
+                    )}
+                  </span>
+                  <span
+                    style={{
+                      color: INK_SOFT,
+                      fontSize: FONT_SMALL,
+                      fontVariantNumeric: 'tabular-nums',
+                      flexShrink: 0,
+                    }}
+                  >
+                    {entry.stamp}
+                  </span>
+                </div>
+                {(() => {
+                  const zads = entry.zads_used ?? 0;
+                  if (zads <= 0) return null;
+                  const verb =
+                    entry.kind === 'returned'
+                      ? 'Returned'
+                      : entry.summoned
+                        ? 'Summoned'
+                        : 'Sent';
+                  return (
+                    <div
+                      style={{
+                        color: INK_SOFT,
+                        fontSize: FONT_SMALL,
+                        paddingLeft: '8px',
+                      }}
+                    >
+                      {verb}: {zads} zad{zads === 1 ? '' : 's'}
+                    </div>
+                  );
+                })()}
+                {entry.items && entry.items.length > 0 ? (
                   <div
                     style={{
                       color: INK_SOFT,
@@ -926,64 +916,52 @@ const MailColumn = (props: {
                       paddingLeft: '8px',
                     }}
                   >
-                    {verb}: {zads} zad{zads === 1 ? '' : 's'}
+                    {entry.kind === 'sent' ? 'Carried' : 'Brought'}:{' '}
+                    {entry.items.join(', ')}
                   </div>
-                );
-              })()}
-              {entry.items && entry.items.length > 0 ? (
-                <div
-                  style={{
-                    color: INK_SOFT,
-                    fontSize: FONT_SMALL,
-                    paddingLeft: '8px',
-                  }}
-                >
-                  {entry.kind === 'sent' ? 'Carried' : 'Brought'}:{' '}
-                  {entry.items.join(', ')}
-                </div>
-              ) : null}
-              {entry.kind === 'sent' && (entry.bombs ?? 0) > 0 ? (
-                <div
-                  style={{
-                    color: SEAL_RED,
-                    fontSize: FONT_SMALL,
-                    paddingLeft: '8px',
-                  }}
-                >
-                  {entry.bombs} bottlebomb{entry.bombs === 1 ? '' : 's'}{' '}
-                  attached
-                </div>
-              ) : null}
-              {entry.kind === 'returned' && (entry.lost ?? 0) > 0 ? (
-                <div
-                  style={{
-                    color: SEAL_RED,
-                    fontSize: FONT_SMALL,
-                    paddingLeft: '8px',
-                  }}
-                >
-                  {entry.lost} of {entry.zads_used} zad
-                  {entry.zads_used === 1 ? '' : 's'} lost to exhaustion
-                </div>
-              ) : null}
-              {hasMessage && expanded && (
-                <div
-                  style={{
-                    color: INK,
-                    fontStyle: 'italic',
-                    padding: '4px 8px',
-                    marginTop: '4px',
-                    background: 'rgba(0,0,0,0.04)',
-                    borderLeft: `2px solid ${INK_FAINT}`,
-                    fontSize: FONT_SMALL,
-                  }}
-                >
-                  &ldquo;{decodeHtmlEntities(entry.message)}&rdquo;
-                </div>
-              )}
-            </div>
-          );
-        })
+                ) : null}
+                {entry.kind === 'sent' && (entry.bombs ?? 0) > 0 ? (
+                  <div
+                    style={{
+                      color: SEAL_RED,
+                      fontSize: FONT_SMALL,
+                      paddingLeft: '8px',
+                    }}
+                  >
+                    {entry.bombs} bottlebomb{entry.bombs === 1 ? '' : 's'}{' '}
+                    attached
+                  </div>
+                ) : null}
+                {entry.kind === 'returned' && (entry.lost ?? 0) > 0 ? (
+                  <div
+                    style={{
+                      color: SEAL_RED,
+                      fontSize: FONT_SMALL,
+                      paddingLeft: '8px',
+                    }}
+                  >
+                    {entry.lost} of {entry.zads_used} zad
+                    {entry.zads_used === 1 ? '' : 's'} lost to exhaustion
+                  </div>
+                ) : null}
+                {hasMessage && expanded && (
+                  <div
+                    style={{
+                      color: INK,
+                      fontStyle: 'italic',
+                      padding: '4px 8px',
+                      marginTop: '4px',
+                      borderLeft: `2px solid ${INK_FAINT}`,
+                      fontSize: FONT_SMALL,
+                    }}
+                  >
+                    &ldquo;{decodeHtmlEntities(entry.message)}&rdquo;
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       )}
     </div>
   );

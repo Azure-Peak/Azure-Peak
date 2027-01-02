@@ -3,6 +3,10 @@
 	if(.)
 		return
 
+	. = ui_act_character_creator_loadout(action, params, ui, state)
+	if(.)
+		return
+
 	// This is where we decide to update the UI and call ShowChoices to update it if we took any action
 	. = ui_act_all_pages(action, params, ui, state)
 	if(.)
@@ -35,13 +39,49 @@
 				character_preview_view.display_to(ui.user)
 			// no need to do CHARACTER_ACT_PREVIEW_UPDATE because we won't have changed the body, just display status
 			return CHARACTER_ACT_DATA_UPDATE
+		if("export_save")
+			user.client.send_savefile_export()
+			return CHARACTER_ACT_DATA_UPDATE
+		if("playerquality")
+			if(!should_hide_pq_for(user))
+				check_pq_menu(user.ckey)
+			return CHARACTER_ACT_DATA_UPDATE
+		if("triumphs")
+			user.show_triumphs_list()
+			return CHARACTER_ACT_DATA_UPDATE
+		if("agevet")
+			if(!user.check_agevet())
+				to_chat(user, span_info("- You are a whitelisted player with full access to the server's features. If you'd also like to show others that you've been <b>AGE-VERIFIED</b> with a censored ID, you can open a ticket in Azure Peak's <b>#vet-here</b> channel. If you are already verified on Discord, but not in-game, ahelp. Note that this is a purely optional process, and - besides awarding a special header for your flavortext - doesn't affect you in any other way."))
+			else
+				to_chat(user, span_love("- You have been successfully <b>AGE-VERIFIED!</b>"))
+			return CHARACTER_ACT_DATA_UPDATE
+		if("changelog")
+			user.client.changelog()
+			return CHARACTER_ACT_DATA_UPDATE
+		if("themes")
+			if(!theme_picker)
+				theme_picker = new(src)
+			theme_picker.ui_interact(user)
+			return CHARACTER_ACT_DATA_UPDATE
+		if("menu_sounds")
+			menu_sounds = !menu_sounds
+			return CHARACTER_ACT_DATA_UPDATE
+		if("menu_sound_set")
+			var/new_set = params["value"]
+			if(new_set in GLOB.menu_sound_sets)
+				menu_sound_set = new_set
+			return CHARACTER_ACT_DATA_UPDATE
 		if("bancheck")
+			if(!COOLDOWN_FINISHED(src, bancheck_cooldown))
+				return CHARACTER_ACT_DATA_UPDATE
+			COOLDOWN_START(src, bancheck_cooldown, 1 SECONDS)
 			var/role_to_check = params["bancheck"]
-			var/list/ban_details = is_banned_from_with_details(parent.ckey, parent.address, parent.computer_id, role_to_check)
+			var/list/matching_bans = is_banned_from_with_details(parent.ckey, parent.address, parent.computer_id, role_to_check)
 			var/admin = FALSE
 			if(GLOB.admin_datums[parent.ckey] || GLOB.deadmins[parent.ckey])
 				admin = TRUE
-			for(var/i in ban_details)
+			var/list/ban_details
+			for(var/i in matching_bans)
 				if(admin && !text2num(i["applies_to_admins"]))
 					continue
 				ban_details = i

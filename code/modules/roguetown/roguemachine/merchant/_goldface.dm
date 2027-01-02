@@ -210,14 +210,8 @@
 		"price_base" = base,
 		"price_tariff" = tariff,
 		"price" = base + tariff,
-		"has_stats" = pack_has_stats(PA) ? TRUE : FALSE,
-	)
-
-/obj/structure/roguemachine/goldface/proc/pack_has_stats(datum/supply_pack/PA)
-	for(var/path in PA.contains)
-		if(item_has_stat_card(path))
-			return TRUE
-	return FALSE
+		"has_stats" = PA.has_stat_card(),
+	) + PA.get_display_icon()
 
 /obj/structure/roguemachine/goldface/update_icon()
 	cut_overlays()

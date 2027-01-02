@@ -1,0 +1,171 @@
+@use './Mixins' as *;
+
+.PreferencesMenu {
+  &__Politics {
+    display: grid;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    height: 100%;
+
+    .Section {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      margin: 0;
+    }
+
+    .Section__rest {
+      flex: 1;
+      height: auto;
+      min-height: 0;
+    }
+
+    .Section__content {
+      box-sizing: border-box;
+      height: 100%;
+    }
+
+    &__Card {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr);
+      gap: 12px;
+      height: 100%;
+    }
+
+    &__List,
+    &__Detail {
+      overflow: hidden auto;
+      min-height: 0;
+      line-height: 1.4;
+    }
+
+    &__Title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--p-link-hover);
+      font-size: 16px;
+      font-weight: bold;
+      font-synthesis: weight;
+
+      small {
+        color: var(--color-label);
+        font-size: 13px;
+        font-weight: normal;
+      }
+    }
+
+    &__Fact {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr);
+      gap: 8px;
+      padding: 1px 0;
+
+      b {
+        color: var(--color-label);
+        font-weight: normal;
+      }
+    }
+
+    &__Block {
+      margin: 6px 0;
+    }
+
+    &__Notes {
+      display: grid;
+      gap: 4px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--p-groove-dark);
+      box-shadow: inset 0 1px 0 var(--p-groove-light);
+      color: var(--color-label);
+      font-size: 13px;
+    }
+
+    &__Subgroup {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 1px;
+      color: var(--color-label);
+      font-size: 12px;
+      cursor: default;
+
+      &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--p-groove-dark);
+        box-shadow: 0 1px 0 var(--p-groove-light);
+      }
+    }
+
+    &__Card--horizontal &__Fact {
+      grid-template-columns: 70px minmax(0, 1fr);
+    }
+
+    &__Group {
+      margin-bottom: 3px;
+      border-bottom: 1px solid var(--color-border);
+      color: var(--p-link-hover);
+      font-weight: bold;
+      font-synthesis: weight;
+    }
+
+    &__List {
+      @include sunken;
+      --pm-row-bleed: 6px;
+      padding: 5px 6px;
+      border-radius: 3px;
+      background: var(--p-page);
+
+      .PreferencesMenu__Nav {
+        display: flex;
+        align-items: center;
+        box-sizing: border-box;
+        width: calc(100% + 2 * var(--pm-row-bleed));
+      }
+
+      .PreferencesMenu__Nav:nth-child(even of .PreferencesMenu__Nav) {
+        background: var(--p-stripe);
+      }
+
+      .Icon {
+        margin-left: auto;
+      }
+    }
+
+    &__Card:not(&__Card--horizontal) {
+      height: calc(100% + 6px);
+      margin: -4px 0 0 -7px;
+
+      .PreferencesMenu__Politics__List {
+        border-radius: 0;
+      }
+
+      .PreferencesMenu__Politics__Detail {
+        padding: 4px 0;
+      }
+    }
+
+    &__Card--horizontal {
+      grid-template-rows: auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+
+      .PreferencesMenu__Nav {
+        flex: 1 1 0;
+      }
+
+      .Icon {
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+      }
+    }
+  }
+}

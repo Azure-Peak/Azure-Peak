@@ -4,7 +4,6 @@ import {
   FONT_BODY,
   INK,
   INK_SOFT,
-  PARCHMENT_SHADOW,
   SEAL_AMBER,
   SEAL_GREEN,
   SERIF,
@@ -22,7 +21,6 @@ export const RealmRow = (props: { realm: HarborRealm }) => {
   return (
     <div
       style={{
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
         fontFamily: SERIF,
       }}
     >
@@ -32,7 +30,7 @@ export const RealmRow = (props: { realm: HarborRealm }) => {
           gridTemplateColumns: REALM_GRID_COLUMNS,
           alignItems: 'start',
           columnGap: '8px',
-          padding: '6px',
+          padding: '6px 12px',
           cursor: 'pointer',
           fontSize: FONT_BODY,
         }}
@@ -103,10 +101,9 @@ export const RealmRow = (props: { realm: HarborRealm }) => {
       {expanded && (
         <div
           style={{
-            padding: '6px 8px 10px 36px',
+            padding: '6px 12px 10px 34px',
             fontSize: FONT_BODY,
             color: INK,
-            background: 'var(--p-card-bg)',
           }}
         >
           {realm.cultural_pack_names.length > 0 && (

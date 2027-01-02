@@ -30,8 +30,12 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/list/key_bindings = list()
 
 	var/tgui_lock = TRUE
-	var/tgui_theme = "azure_default"
-	var/parchment_skin = "leatherbound"
+	var/parchment_skin = "classic_black"
+	var/menu_sounds = TRUE
+	var/menu_sound_set = "match"
+	var/ui_textures = TRUE
+	var/tgui_texture = "default"
+	var/ui_drawings = TRUE
 	var/statbrowser_theme = "dark"
 	var/vv_dark_mode = TRUE
 	var/windowflashing = TRUE
@@ -220,7 +224,11 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/attack_blip_frequency = ATTACK_BLIP_PREF_DEFAULT
 
 	/// Per-character theme override for examine panel viewers
-	var/examine_theme
+	var/examine_theme = "classic_black"
+	var/examine_texture = "default"
+	var/textured_flavortext = FALSE
+	var/textured_ooc_notes = FALSE
+	var/datum/theme_picker/theme_picker
 
 	// Vocal bark prefs
 	var/bark_id = "mutedc3"
@@ -233,7 +241,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 /datum/preferences/New(client/C)
 	parent = C
 	migrant = new /datum/migrant_pref(src)
-	familiar_prefs = new /datum/familiar_prefs(src)
+	familiar_prefs = new /datum/familiar_prefs()
 
 	if(istype(C))
 		if(!IsGuestKey(C.key) || C.testing_bypass(TESTING_BYPASS_GUEST_SAVES))
@@ -291,21 +299,6 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	if(!pref_species.check_roundstart_eligible())
 		return FALSE
 	return TRUE
-
-/datum/preferences/proc/process_link(mob/user, list/href_list)
-	if(href_list["preference"] == "keybindings_set")
-		KeybindingSet(
-			user,
-			href_list["keybinding"],
-			text2num(href_list["clear_key"]),
-			href_list["old_key"],
-			href_list["key"],
-			text2num(href_list["alt"]),
-			text2num(href_list["ctrl"]),
-			text2num(href_list["shift"]),
-			text2num(href_list["numpad"])
-		)
-		return TRUE
 
 /// Does the actual reset
 /datum/preferences/proc/force_reset_keybindings_direct()

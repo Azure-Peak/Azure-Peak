@@ -154,24 +154,9 @@ GLOBAL_LIST_EMPTY(playerquality_cache)
 		to_chat(usr, span_boldwarning("User does not exist."))
 		return
 	log_admin_view(GLOB.directory[ckey] || ckey, "had their PQ history viewed")
-	var/popup_window_data = "<center>[ckey]</center>"
-	popup_window_data += "<center>PQ: [get_playerquality(ckey, TRUE)] ([get_playerquality(ckey, FALSE)])</center>"
-	popup_window_data += "<center><a href='?_src_=holder;[HrefToken()];cursemenu=[ckey]'>CURSES</a></center>"
-	popup_window_data += "<table width=100%><tr><td width=33%><div style='text-align:left'>"
-	popup_window_data += "Commends: <a href='?_src_=holder;[HrefToken()];readcommends=[ckey]'>[get_commends(ckey)]</a></div></td>"
-	popup_window_data += "<td width=34%><center>Round Contributor Points: [get_roundpoints(ckey)]</center></td>"
-	popup_window_data += "<td width=33%><div style='text-align:right'>Rounds Survived: [get_roundsplayed(ckey)]</div></td></tr></table>"
-	var/list/listy = world.file2list("data/player_saves/[copytext(ckey,1,2)]/[ckey]/playerquality.txt")
-	if(!listy.len)
-		popup_window_data += span_info("No data on record. Create some.")
-	else
-		for(var/i = listy.len to 1 step -1)
-			var/ya = listy[i]
-			if(ya)
-				popup_window_data += "<span class='info'>[listy[i]]</span><br>"
-	var/datum/browser/noclose/popup = new(usr, "playerquality", "", 390, 320)
-	popup.set_content(popup_window_data)
-	popup.open()
+	usr.close_reference_windows(/datum/reference_window/player_quality)
+	var/datum/reference_window/player_quality/record = new(ckey)
+	record.ui_interact(usr)
 
 /client/proc/adjust_pq()
 	set category = "Admin.Special"

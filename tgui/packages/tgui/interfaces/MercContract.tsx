@@ -5,16 +5,15 @@ import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_RED,
   subTabStyle,
   subtitleStyle,
-  titleStyle,
+  SEAL_GREEN,
 } from './common/parchment';
 
 type Data = {
@@ -58,7 +57,7 @@ const SignedView = () => {
     <>
       <Lines lines={data.status_lines} />
       {!!data.is_hirer && (
-        <div style={{ marginTop: 10, textAlign: 'right' }}>
+        <div style={{ marginTop: 10 }}>
           {waiting && (
             <div style={{ color: INK_SOFT, marginBottom: 6 }}>
               {data.end_early_wait}
@@ -66,7 +65,10 @@ const SignedView = () => {
           )}
           <button
             type="button"
-            style={inkButtonStyle({ color: SEAL_RED, disabled: waiting })}
+            style={{
+              ...inkButtonStyle({ color: SEAL_RED, disabled: waiting }),
+              width: '100%',
+            }}
             disabled={waiting}
             onClick={() => act('end_early')}
           >
@@ -79,7 +81,7 @@ const SignedView = () => {
           </div>
           <button
             type="button"
-            style={inkButtonStyle({ disabled: pending })}
+            style={{ ...inkButtonStyle({ disabled: pending }), width: '100%' }}
             disabled={pending}
             onClick={() => act('propose_end')}
           >
@@ -132,21 +134,19 @@ const HirerView = () => {
   return (
     <>
       <Lines lines={data.offer_lines} />
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>MEISTER account</div>
         <div style={fieldValueStyle}>
           {hasAccount ? `${data.balance} mammon` : 'None'}
         </div>
       </div>
       {blocked && (
-        <div style={{ color: SEAL_RED, marginTop: 8 }}>
-          {data.hire_blocker}
-        </div>
+        <div style={{ color: SEAL_RED, marginTop: 8 }}>{data.hire_blocker}</div>
       )}
-      <div style={{ marginTop: 10, textAlign: 'right' }}>
+      <div style={{ marginTop: 10 }}>
         <button
           type="button"
-          style={inkButtonStyle({ disabled: blocked })}
+          style={{ ...inkButtonStyle({ color: SEAL_GREEN, disabled: blocked }), width: '100%' }}
           disabled={blocked}
           onClick={() => act('offer')}
         >
@@ -160,32 +160,31 @@ const HirerView = () => {
 export const MercContract = () => {
   const { data } = useBackend<Data>();
   return (
-    <Window
-      title="Mercenary Contract"
-      width={460}
-      height={600}
-      theme="parchment"
-    >
+    <Window title="Mercenary Contract" width={460} height={600}>
       <Window.Content scrollable>
-        <div style={pageStyle}>
-          <div style={titleStyle}>Mercenary Contract</div>
+        <ParchmentPage>
           <div style={subtitleStyle}>{data.merc_name}</div>
           <hr style={rulerStyle} />
           {data.signed ? (
-            <SignedView />
+            <div className="Parchment__Sheet Parchment__Card">
+              <SignedView />
+            </div>
           ) : (
             <>
-              <div style={{ fontWeight: 'bold', marginBottom: 10 }}>
-                {data.headline}
+              <div className="Parchment__Sheet Parchment__Card">
+                <div className="Parchment__Header">{data.headline}</div>
+                {data.is_merc ? <MercView /> : <HirerView />}
               </div>
-              {data.is_merc ? <MercView /> : <HirerView />}
-              <hr style={rulerStyle} />
-              <div style={{ color: INK_SOFT }}>
+              <div
+                className="Parchment__Sheet Parchment__Card"
+                style={{ color: INK_SOFT }}
+              >
                 <Lines lines={data.rules} />
               </div>
             </>
           )}
-        </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--spearman" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

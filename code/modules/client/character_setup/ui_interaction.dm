@@ -1,6 +1,7 @@
 /datum/preferences
 	var/current_tab = PREFERENCE_TAB_CHARACTER_CREATOR
 	var/list/history_log = list()
+	COOLDOWN_DECLARE(bancheck_cooldown)
 
 // kept for legacy reasons
 /datum/preferences/proc/ShowChoices(mob/user, tabchoice = null)
@@ -42,4 +43,5 @@
 /datum/preferences/ui_assets(mob/user)
 	. = ..()
 	. += get_asset_datum(/datum/asset/json/preferences)
+	. += get_asset_datum(/datum/asset/json/loadout)
 	. += get_asset_datum(/datum/asset/simple/webworkers)

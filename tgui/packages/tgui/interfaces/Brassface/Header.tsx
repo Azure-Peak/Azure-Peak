@@ -1,5 +1,6 @@
+import { FlankedTitle } from '../common/FlankedTitle';
 import {
-  FONT_BODY,
+  cardStyle,
   INK,
   INK_FAINT,
   INK_SOFT,
@@ -7,7 +8,6 @@ import {
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
-  SERIF,
   titleStyle,
 } from '../common/parchment';
 import { starsIfIlliterate } from './util';
@@ -41,17 +41,17 @@ export const Header = (props: Props) => {
 
   return (
     <>
-      <div style={titleStyle}>{starsIfIlliterate(motto, canRead)}</div>
+      <FlankedTitle figures={['octopus', 'serpent']}>
+        <div style={titleStyle}>{starsIfIlliterate(motto, canRead)}</div>
+      </FlankedTitle>
       <div style={rulerStyle} />
       <div
         style={{
+          ...cardStyle,
           display: 'flex',
           flexWrap: 'wrap',
           justifyContent: 'center',
-          gap: '8px 18px',
-          fontFamily: SERIF,
-          fontSize: FONT_BODY,
-          marginBottom: '8px',
+          gap: '4px 18px',
         }}
       >
         {ordinanceActive ? (
@@ -75,8 +75,7 @@ export const Header = (props: Props) => {
             </span>
             {(tariffEvaded > 0 || dodging) && (
               <span style={{ color: SEAL_RED }}>
-                <b>Duty dodged:</b> {tariffEvaded}m
-                {dodging && ' (dodging now)'}
+                <b>Duty dodged:</b> {tariffEvaded}m{dodging && ' (dodging now)'}
               </span>
             )}
           </>

@@ -13,14 +13,16 @@
 		return data
 
 	switch(popup_id)
+		if(PREFERENCE_POPUP_BONUS_SELECT)
+			data = ui_data_popup_bonus_select(user)
 		if(PREFERENCE_POPUP_CHARACTER_SELECT)
 			data = ui_data_popup_character_select(user)
 		if(PREFERENCE_POPUP_CHARFLAW)
 			data = ui_data_popup_charflaw(user)
+		if(PREFERENCE_POPUP_CLASS_PREFERENCES)
+			data = ui_data_popup_class_preferences(user)
 		if(PREFERENCE_POPUP_COMBAT_MUSIC)
 			data = ui_data_popup_combat_music(user)
-		if(PREFERENCE_POPUP_CUSTOMIZER_SELECT)
-			data = ui_data_popup_customizer_select(user)
 		if(PREFERENCE_POPUP_MARKING_SELECT)
 			data = ui_data_popup_marking_select(user)
 		if(PREFERENCE_POPUP_ORIGIN)

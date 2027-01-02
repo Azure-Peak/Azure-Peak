@@ -7,7 +7,7 @@
 //	where you would want the updater procs below to run
 
 //	This also works with decimals.
-#define SAVEFILE_VERSION_MAX	37
+#define SAVEFILE_VERSION_MAX	38
 
 /*
 SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Carn
@@ -53,6 +53,14 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		addtimer(CALLBACK(src, PROC_REF(force_reset_keybindings_direct)), 30)
 	if(current_version < 37 && islist(key_bindings) && !key_bindings["F10"]) // Add the AntagOOC default without resetting custom keybinds
 		key_bindings["F10"] = list("AntagOOC")
+	if(current_version < 38)
+		var/old_theme
+		S["tgui_theme"] >> old_theme
+		if(old_theme && old_theme != "azure_default")
+			old_theme = GLOB.retired_tgui_themes[old_theme] || old_theme
+			if(old_theme in GLOB.parchment_skins)
+				parchment_skin = old_theme
+		S.dir.Remove("tgui_theme")
 
 /datum/preferences/proc/update_character(current_version, savefile/S)
 	if(current_version < 30)
@@ -125,8 +133,12 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["showrolls"]			>> showrolls
 	S["chatheadshot"]		>> chatheadshot
 	S["tgui_lock"]			>> tgui_lock
-	S["tgui_theme"]			>> tgui_theme
 	S["parchment_skin"]		>> parchment_skin
+	S["menu_sounds"]		>> menu_sounds
+	S["menu_sound_set"]		>> menu_sound_set
+	S["ui_textures"]		>> ui_textures
+	S["tgui_texture"]		>> tgui_texture
+	S["ui_drawings"]		>> ui_drawings
 	S["statbrowser_theme"]	>> statbrowser_theme
 	S["vv_dark_mode"]		>> vv_dark_mode
 	S["preferred_ui_language"] >> preferred_ui_language
@@ -232,8 +244,12 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 
 	// lists
 	favorited_slots		= SANITIZE_LIST(favorited_slots)
-	tgui_theme			= sanitize_inlist(tgui_theme, GLOB.tgui_themes, initial(tgui_theme))
-	parchment_skin		= sanitize_inlist(parchment_skin, GLOB.parchment_skins, "leatherbound")
+	parchment_skin		= sanitize_inlist(parchment_skin, GLOB.parchment_skins, initial(parchment_skin))
+	menu_sounds			= sanitize_bool(menu_sounds, TRUE)
+	menu_sound_set		= sanitize_inlist(menu_sound_set, GLOB.menu_sound_sets, "match")
+	ui_textures			= sanitize_bool(ui_textures, TRUE)
+	tgui_texture		= sanitize_inlist(tgui_texture, GLOB.tgui_textures, "default")
+	ui_drawings			= sanitize_bool(ui_drawings, TRUE)
 	statbrowser_theme	= sanitize_inlist(statbrowser_theme, GLOB.statbrowser_themes, "dark")
 	exp					= SANITIZE_LIST(exp)
 	menuoptions			= SANITIZE_LIST(menuoptions)
@@ -271,6 +287,12 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		return
 
 	if(alert(src, "Are you sure you want to export your preferences? This will create a file on your computer that contains your preferences.", "Export Preferences", "Yes", "No") == "No")
+		return
+
+	send_savefile_export()
+
+/client/proc/send_savefile_export()
+	if(!prefs?.path)
 		return
 
 	if(!fexists(prefs.path))
@@ -319,8 +341,12 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["showrolls"], showrolls)
 	WRITE_FILE(S["chatheadshot"] , chatheadshot)
 	WRITE_FILE(S["tgui_lock"], tgui_lock)
-	WRITE_FILE(S["tgui_theme"], tgui_theme)
 	WRITE_FILE(S["parchment_skin"], parchment_skin)
+	WRITE_FILE(S["menu_sounds"], menu_sounds)
+	WRITE_FILE(S["menu_sound_set"], menu_sound_set)
+	WRITE_FILE(S["ui_textures"], ui_textures)
+	WRITE_FILE(S["tgui_texture"], tgui_texture)
+	WRITE_FILE(S["ui_drawings"], ui_drawings)
 	WRITE_FILE(S["statbrowser_theme"], statbrowser_theme)
 	WRITE_FILE(S["vv_dark_mode"], vv_dark_mode)
 	WRITE_FILE(S["preferred_ui_language"], preferred_ui_language)
@@ -494,6 +520,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	for(var/item_name in gear_list)
 		if(!(item_name in GLOB.loadout_items_by_name))
 			gear_list -= item_name
+	loadout_menu?.take_snapshot()
 
 /datum/preferences/proc/load_loadout_library()
 	var/list/library = new /list(LOADOUT_LIBRARY_SIZE)
@@ -593,6 +620,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["familiar_ooc_notes_display"]		>> familiar_prefs.familiar_ooc_notes_display
 	S["familiar_ooc_extra"]				>> familiar_prefs.familiar_ooc_extra
 	S["familiar_ooc_extra_link"]		>> familiar_prefs.familiar_ooc_extra_link
+	familiar_prefs.sanitize_loaded()
 
 /datum/preferences/proc/load_character(slot)
 	if(!path)
@@ -710,6 +738,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["nsfw_ooc_extra_img"]		>> nsfw_ooc_extra_img
 
 	S["examine_theme"]		>> examine_theme
+	S["examine_texture"]	>> examine_texture
+	S["textured_flavortext"]	>> textured_flavortext
+	S["textured_ooc_notes"]	>> textured_ooc_notes
 
 	S["body_size"] >> features["body_size"]
 	S["body_build"] >> features["body_build"]
@@ -795,7 +826,12 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 		estate_region	= TRADE_REGION_KINGSFIELD
 	political_faction	= sanitize_inlist(political_faction, GLOB.political_factions, POLITICAL_FACTION_NEUTRAL)
 	race_bonus		= sanitize_inlist_no_pick(race_bonus, pref_species.custom_selection, initial(race_bonus))
-	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.tgui_themes, initial(examine_theme))
+	if(examine_theme in GLOB.retired_tgui_themes)
+		examine_theme = GLOB.retired_tgui_themes[examine_theme]
+	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.parchment_skins, initial(examine_theme))
+	examine_texture	= sanitize_inlist_no_pick(examine_texture, GLOB.tgui_textures, "default")
+	textured_flavortext	= sanitize_bool(textured_flavortext, FALSE)
+	textured_ooc_notes	= sanitize_bool(textured_ooc_notes, FALSE)
 	taur_type		= sanitize_inlist_no_pick(taur_type, pref_species.get_taur_list(), null)
 	averse_chosen_faction = sanitize_inlist(averse_chosen_faction, GLOB.averse_factions, initial(averse_chosen_faction))
 	// these are fine: null isn't in list -> becomes null again
@@ -1000,6 +1036,9 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["song_artist"] , song_artist)
 	WRITE_FILE(S["song_title"] , song_title)
 	WRITE_FILE(S["examine_theme"] , examine_theme)
+	WRITE_FILE(S["examine_texture"] , examine_texture)
+	WRITE_FILE(S["textured_flavortext"] , textured_flavortext)
+	WRITE_FILE(S["textured_ooc_notes"] , textured_ooc_notes)
 	WRITE_FILE(S["voice_type"] , voice_type)
 	WRITE_FILE(S["voice_pack"] , voice_pack)
 	WRITE_FILE(S["custom_voice_lines"] , custom_voice_lines)
@@ -1029,6 +1068,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["nsfw_ooc_extra_img"], nsfw_ooc_extra_img)
 
 	WRITE_FILE(S["gear_list"], gear_list)
+	loadout_menu?.take_snapshot()
 
 	//Familiar Files
 	WRITE_FILE(S["familiar_names"] , familiar_prefs.familiar_names)

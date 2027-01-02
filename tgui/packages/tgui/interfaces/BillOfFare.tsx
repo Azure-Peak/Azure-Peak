@@ -15,13 +15,12 @@ import {
   compactButtonStyle,
   denseRowStyle,
   ellipsisCellStyle,
-  FONT_BODY,
   FONT_SMALL,
   INK_FAINT,
   INK_SOFT,
   inkInputStyle,
+  ParchmentPage,
   PriceTag,
-  pageStyle,
   rulerStyle,
   SEAL_RED,
   sectionHeaderStyle,
@@ -315,7 +314,6 @@ const PickRow = (props: {
       display: 'flex',
       alignItems: 'center',
       gap: '8px',
-      fontSize: FONT_BODY,
     }}
     onClick={props.onClick}
   >
@@ -355,8 +353,8 @@ const Picker = () => {
   };
 
   return (
-    <div>
-      <div style={sectionHeaderStyle}>Add to the menu</div>
+    <>
+      <div className="Parchment__Header">Add to the menu</div>
       <div style={tabBarStyle}>
         {data.columns.map((c) => (
           <div
@@ -369,7 +367,9 @@ const Picker = () => {
         ))}
       </div>
 
-      <SubLabel>Add a pre-existing item, or write your own custom item</SubLabel>
+      <SubLabel>
+        Add a pre-existing item, or write your own custom item
+      </SubLabel>
       <input
         type="text"
         value={query}
@@ -441,7 +441,7 @@ const Picker = () => {
           )}
         </div>
       )}
-    </div>
+    </>
   );
 };
 
@@ -480,8 +480,8 @@ const WriterList = (props: { info: ColumnInfo }) => {
   return (
     <div>
       <div
+        className="Parchment__Header"
         style={{
-          ...sectionHeaderStyle,
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
@@ -587,7 +587,8 @@ const CopyPanel = (props: { canImport: boolean }) => {
       {mode === 'in' && canImport && (
         <>
           <SubLabel>
-            Paste a copied menu. It will replace everything currently on the menu.
+            Paste a copied menu. It will replace everything currently on the
+            menu.
           </SubLabel>
           <textarea
             rows={8}
@@ -607,6 +608,7 @@ const CopyPanel = (props: { canImport: boolean }) => {
                 color: confirming ? SEAL_RED : undefined,
                 disabled: !hasPaste,
               }),
+              width: '100%',
               marginTop: '4px',
             }}
             onClick={() => {
@@ -618,7 +620,9 @@ const CopyPanel = (props: { canImport: boolean }) => {
               setConfirming(false);
             }}
           >
-            {confirming ? 'Click again to replace this menu' : 'Replace this menu'}
+            {confirming
+              ? 'Click again to replace this menu'
+              : 'Replace this menu'}
           </button>
         </>
       )}
@@ -691,9 +695,7 @@ const SignaturePanel = () => {
             maxLength={data.pen_name_len}
             placeholder="Name to sign with"
             style={{ width: '180px' }}
-            onCommit={(text) =>
-              act('set_signature', { mode: 'pen', text })
-            }
+            onCommit={(text) => act('set_signature', { mode: 'pen', text })}
           />
         )}
       </div>
@@ -724,8 +726,11 @@ const SignaturePanel = () => {
 const WriterView = () => {
   const { act, data } = useBackend<Data>();
   return (
-    <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start' }}>
-      <div style={{ flex: 1, minWidth: 0 }}>
+    <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+      <div
+        className="Parchment__Sheet Parchment__Card"
+        style={{ flex: 1, minWidth: 0 }}
+      >
         <SubLabel>Title</SubLabel>
         <CommitInput
           value={data.title}
@@ -738,7 +743,7 @@ const WriterView = () => {
         {data.columns.map((info) => (
           <WriterList key={info.key} info={info} />
         ))}
-        <div style={sectionHeaderStyle}>Notes</div>
+        <div className="Parchment__Header">Notes</div>
         <CommitTextArea
           value={data.notes}
           maxLength={data.notes_len}
@@ -748,8 +753,9 @@ const WriterView = () => {
         <CopyPanel canImport />
       </div>
       <div
+        className="Parchment__Sheet Parchment__Card"
         style={{
-          width: '360px',
+          width: '372px',
           flexShrink: 0,
           position: 'sticky',
           top: 0,
@@ -813,14 +819,20 @@ const ReaderView = () => {
     data.columns.every((info) => !rowsFor(data, info.key).length);
   if (blank) {
     return (
-      <div style={{ ...emptyNoteStyle, textAlign: 'center' }}>Nothing here.</div>
+      <div style={{ ...emptyNoteStyle, textAlign: 'center' }}>
+        Nothing here.
+      </div>
     );
   }
   return (
     <>
       {!!data.foreign_hand && (
         <div
-          style={{ ...emptyNoteStyle, textAlign: 'center', marginBottom: '6px' }}
+          style={{
+            ...emptyNoteStyle,
+            textAlign: 'center',
+            marginBottom: '6px',
+          }}
         >
           This is written by someone else.
         </div>
@@ -856,14 +868,18 @@ export const BillOfFare = () => {
   const { data } = useBackend<Data>();
   const editing = !!data.can_edit;
   return (
-    <Window
-      title="Bill of Fare"
-      width={editing ? 980 : 760}
-      height={700}
-      theme="parchment"
-    >
+    <Window title="Bill of Fare" width={editing ? 980 : 760} height={700}>
       <Window.Content scrollable>
-        <div style={pageStyle}>{editing ? <WriterView /> : <ReaderView />}</div>
+        <ParchmentPage style={{ padding: '14px' }}>
+          {editing ? (
+            <WriterView />
+          ) : (
+            <div className="Parchment__Sheet Parchment__Card">
+              <ReaderView />
+            </div>
+          )}
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--ale-drawer" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

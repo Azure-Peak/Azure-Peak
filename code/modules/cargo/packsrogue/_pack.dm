@@ -21,6 +21,7 @@
 	var/small_item = FALSE //Small items can be grouped into a single crate.
 	var/ship_qty_min = 1
 	var/ship_qty_max = 1
+	var/list/display_icon
 
 /datum/supply_pack/New()
 	..()
@@ -28,6 +29,25 @@
 	cost = rand(cost-lim, cost+lim)
 	if(cost < 1)
 		cost = 1
+
+/datum/supply_pack/proc/get_display_icon()
+	if(display_icon)
+		return display_icon
+	display_icon = list()
+	if(!length(contains))
+		return display_icon
+	var/atom/display_path = contains[1]
+	if(!ispath(display_path, /atom))
+		return display_icon
+	display_icon["icon"] = "[initial(display_path.icon)]"
+	display_icon["icon_state"] = initial(display_path.icon_state)
+	return display_icon
+
+/datum/supply_pack/proc/has_stat_card()
+	for(var/path in contains)
+		if(item_has_stat_card(path))
+			return TRUE
+	return FALSE
 
 /datum/supply_pack/proc/generate(atom/A, datum/fund/paying_account)
 	var/obj/structure/closet/crate/C

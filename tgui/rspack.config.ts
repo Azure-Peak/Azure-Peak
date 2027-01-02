@@ -28,6 +28,7 @@ export default defineConfig({
   entry: {
     tgui: './packages/tgui',
     'tgui-panel': './packages/tgui-panel',
+    'tgui-stat': './packages/tgui-stat',
   },
   mode: 'production',
   module: {
@@ -71,7 +72,19 @@ export default defineConfig({
       },
       {
         test: /\.(png|jpg)$/,
-        type: 'asset/resource',
+        oneOf: [
+          {
+            include: /assets[\\/]parchment[\\/]/,
+            type: 'asset/resource',
+          },
+          {
+            issuer: /\.(s)?css$/,
+            type: 'asset/inline',
+          },
+          {
+            type: 'asset/resource',
+          },
+        ],
         generator: {
           filename: '[name][ext]',
         },

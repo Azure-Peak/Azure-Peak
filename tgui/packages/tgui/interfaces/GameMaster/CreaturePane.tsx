@@ -75,6 +75,7 @@ export function CreaturePane(props: Props) {
         <Stack.Item
           grow
           mt={0.5}
+          className="Parchment__Pick"
           style={{ overflowY: 'auto', overflowX: 'hidden', minWidth: 0 }}
         >
           {shown.length === 0 ? (

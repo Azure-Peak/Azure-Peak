@@ -2,13 +2,7 @@ import { useState } from 'react';
 import { Button, NumberInput } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
-import {
-  FONT_BODY,
-  INK,
-  INK_FAINT,
-  SEAL_RED_SOFT,
-  sectionHeaderStyle,
-} from '../common/parchment';
+import { FONT_BODY, INK, INK_SOFT, SEAL_RED_SOFT } from '../common/parchment';
 import type { AtcLoanState, Data } from './types';
 
 export const ATCLoanSection = (props: { atc_loan: AtcLoanState }) => {
@@ -28,8 +22,11 @@ export const ATCLoanSection = (props: { atc_loan: AtcLoanState }) => {
   }
 
   return (
-    <div>
-      <div style={{ ...sectionHeaderStyle, marginTop: 0 }}>ATC Loan</div>
+    <div
+      className="Parchment__Card Parchment__Sheet"
+      style={{ marginBottom: 0 }}
+    >
+      <div className="Parchment__Header">ATC Loan</div>
       <div style={{ color: INK, marginBottom: '6px' }}>
         {atc_loan.available ? (
           <>
@@ -37,10 +34,9 @@ export const ATCLoanSection = (props: { atc_loan: AtcLoanState }) => {
             <b>
               {atc_loan.min}m to {atc_loan.max}m
             </b>
-            , at <b>{atc_loan.interest_pct}% interest</b>. While you owe the ATC,
-            the Burghers won&apos;t cover a missed payroll. Miss one and the
-            realm is sequestered. Loans close on Day{' '}
-            {atc_loan.closed_day}.
+            , at <b>{atc_loan.interest_pct}% interest</b>. While you owe the
+            ATC, the Burghers won&apos;t cover a missed payroll. Miss one and
+            the realm is sequestered. Loans close on Day {atc_loan.closed_day}.
           </>
         ) : (
           atc_loan.blocker || 'No loan available right now.'
@@ -61,7 +57,7 @@ export const ATCLoanSection = (props: { atc_loan: AtcLoanState }) => {
       )}
       {atc_loan.loans_drawn > 0 && (
         <div
-          style={{ color: INK_FAINT, fontSize: FONT_BODY, marginBottom: '6px' }}
+          style={{ color: INK_SOFT, fontSize: FONT_BODY, marginBottom: '6px' }}
         >
           Loans taken this week: {atc_loan.loans_drawn}.
         </div>
@@ -81,14 +77,22 @@ export const ATCLoanSection = (props: { atc_loan: AtcLoanState }) => {
             maxValue={atc_loan.max}
             step={50}
             stepPixelSize={4}
-            width="80px"
+            width="60px"
             onChange={(v: number) => setAmount(v)}
           />
           <span>m</span>
-          <span style={{ color: SEAL_RED_SOFT }}>
+          <span style={{ color: SEAL_RED_SOFT, whiteSpace: 'nowrap' }}>
             (owe {Math.round(amount * (1 + atc_loan.interest_pct / 100))}m)
           </span>
-          <Button.Confirm onClick={() => act('take_atc_loan', { amount })}>
+          <Button.Confirm
+            style={{
+              border: '1px solid var(--p-button-edge)',
+              boxShadow: 'var(--p-button-raised)',
+              fontSize: FONT_BODY,
+              lineHeight: '20px',
+            }}
+            onClick={() => act('take_atc_loan', { amount })}
+          >
             Take Loan
           </Button.Confirm>
         </div>

@@ -2,6 +2,7 @@ import { Box, LabeledList, NoticeBox, Section } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { tintedInk } from './common/parchment';
 
 type AspectData = {
   name: string;
@@ -35,7 +36,7 @@ export const HeartCanister = () => {
     name = 'N/A',
     desc = 'No description available',
     type = 'Unknown',
-    color = '#ffffff',
+    color,
     liked_concepts = [],
     preferred_approaches_summary = 'N/A',
     conflicting_traits = [],
@@ -55,8 +56,8 @@ export const HeartCanister = () => {
           <>
             <Section title="Aspect Details">
               <LabeledList>
-                <LabeledList.Item label="Aspect Name" color="yellow">
-                  <Box color={color}>{name}</Box>
+                <LabeledList.Item label="Aspect Name">
+                  <Box style={{ color: color && tintedInk(color) }}>{name}</Box>
                 </LabeledList.Item>
                 <LabeledList.Item label="Type">{type}</LabeledList.Item>
                 <LabeledList.Item label="Description">{desc}</LabeledList.Item>
@@ -89,7 +90,7 @@ export const HeartCanister = () => {
                                 width: '16px',
                                 height: '16px',
                                 backgroundColor: dischargeColor,
-                                border: '1px solid #000',
+                                border: '1px solid var(--p-edge)',
                                 margin: '2px',
                                 display: 'inline-block',
                                 verticalAlign: 'middle',

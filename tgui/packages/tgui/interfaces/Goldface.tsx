@@ -2,7 +2,12 @@ import { useState } from 'react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
-import { inkButtonStyle, tabBarStyle, tabStyle } from './common/parchment';
+import {
+  inkButtonStyle,
+  machineTitle,
+  tabBarStyle,
+  tabStyle,
+} from './common/parchment';
 import { CulturalStockTab } from './Goldface/CulturalStock/CulturalStockTab';
 import { HarborTab } from './Goldface/Harbor/HarborTab';
 import { LedgerTab } from './Goldface/Ledger/LedgerTab';
@@ -20,8 +25,10 @@ type GoldfaceTab =
   | 'management'
   | 'ledger';
 
+const shellStyle = { minHeight: '100%', paddingBottom: '18px' };
+
 export const Goldface = () => {
-  const { act, data } = useBackend<VendingData>();
+  const { act, data, config } = useBackend<VendingData>();
   const [tab, setTab] = useState<GoldfaceTab>('goods');
   const isCommand = !!data.is_command_center;
   const canRead = !!data.can_read;
@@ -54,19 +61,26 @@ export const Goldface = () => {
 
   if (!isCommand) {
     return (
-      <Window width={880} height={800} theme="parchment">
+      <Window title={machineTitle(config.title)} width={880} height={800}>
         <Window.Content scrollable>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'flex-end',
-              padding: '6px 28px 0 28px',
-            }}
-          >
-            {helpButton}
+          <div className="Parchment__Page" style={shellStyle}>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'flex-end',
+                padding: '6px 28px 0 28px',
+              }}
+            >
+              {helpButton}
+            </div>
+            {mammonBar}
+            <VendingPanel data={data} act={act} />
+            <div
+              className={`Parchment__Figure Parchment__Figure--foot Parchment__Figure--${
+                isPublic ? 'sea-monster' : 'kraken'
+              }`}
+            />
           </div>
-          {mammonBar}
-          <VendingPanel data={data} act={act} />
         </Window.Content>
       </Window>
     );
@@ -91,90 +105,99 @@ export const Goldface = () => {
   }
 
   return (
-    <Window width={880} height={800} theme="parchment">
+    <Window title={machineTitle(config.title)} width={880} height={800}>
       <Window.Content scrollable>
-        <div style={{ position: 'relative' }}>
-          <div style={tabBarStyle}>
-            <div
-              style={tabStyle(activeTab === 'goods')}
-              onClick={() => setTab('goods')}
-            >
-              Goods
+        <div className="Parchment__Page" style={shellStyle}>
+          <div style={{ position: 'relative' }}>
+            <div style={tabBarStyle}>
+              <div
+                style={tabStyle(activeTab === 'goods')}
+                onClick={() => setTab('goods')}
+              >
+                Goods
+              </div>
+              {canSeeHarborTabs && (
+                <div
+                  style={tabStyle(activeTab === 'cultural')}
+                  onClick={() => setTab('cultural')}
+                >
+                  Cultural Stock
+                </div>
+              )}
+              {canSeeHarborTabs && (
+                <div
+                  style={tabStyle(activeTab === 'harbor')}
+                  onClick={() => setTab('harbor')}
+                >
+                  Harbor
+                </div>
+              )}
+              {canSeeMerchantTabs && (
+                <div
+                  style={tabStyle(activeTab === 'market')}
+                  onClick={() => setTab('market')}
+                >
+                  Market
+                </div>
+              )}
+              {canSeeMerchantTabs && (
+                <div
+                  style={tabStyle(activeTab === 'management')}
+                  onClick={() => setTab('management')}
+                >
+                  Management
+                </div>
+              )}
+              {canSeeMerchantTabs && (
+                <div
+                  style={tabStyle(activeTab === 'ledger')}
+                  onClick={() => setTab('ledger')}
+                >
+                  Ledger
+                </div>
+              )}
             </div>
-            {canSeeHarborTabs && (
-              <div
-                style={tabStyle(activeTab === 'cultural')}
-                onClick={() => setTab('cultural')}
-              >
-                Cultural Stock
-              </div>
-            )}
-            {canSeeHarborTabs && (
-              <div
-                style={tabStyle(activeTab === 'harbor')}
-                onClick={() => setTab('harbor')}
-              >
-                Harbor
-              </div>
-            )}
-            {canSeeMerchantTabs && (
-              <div
-                style={tabStyle(activeTab === 'market')}
-                onClick={() => setTab('market')}
-              >
-                Market
-              </div>
-            )}
-            {canSeeMerchantTabs && (
-              <div
-                style={tabStyle(activeTab === 'management')}
-                onClick={() => setTab('management')}
-              >
-                Management
-              </div>
-            )}
-            {canSeeMerchantTabs && (
-              <div
-                style={tabStyle(activeTab === 'ledger')}
-                onClick={() => setTab('ledger')}
-              >
-                Ledger
-              </div>
-            )}
+            <div style={{ position: 'absolute', right: 0, top: '10px' }}>
+              {helpButton}
+            </div>
           </div>
-          <div style={{ position: 'absolute', right: 0, top: '10px' }}>
-            {helpButton}
-          </div>
+          {mammonBar}
+          {activeTab === 'goods' && <VendingPanel data={data} act={act} />}
+          {activeTab === 'cultural' && canSeeHarborTabs && (
+            <CulturalStockTab
+              stock={culturalStock}
+              catalogs={data.harbor?.catalogs}
+              kinship={data.harbor?.kinship}
+              budget={data.budget}
+              isAgent={isAgent}
+              act={act}
+            />
+          )}
+          {activeTab === 'harbor' && canSeeHarborTabs && (
+            <HarborTab
+              harbor={data.harbor}
+              budget={data.budget}
+              isAgent={isAgent}
+              act={act}
+            />
+          )}
+          {activeTab === 'market' && canSeeMerchantTabs && (
+            <MarketTab harbor={data.harbor} />
+          )}
+          {activeTab === 'management' && canSeeMerchantTabs && (
+            <ManagementTab harbor={data.harbor} act={act} />
+          )}
+          {activeTab === 'ledger' && canSeeMerchantTabs && (
+            <LedgerTab harbor={data.harbor} />
+          )}
+          <div
+            className={`Parchment__Figure Parchment__Figure--foot Parchment__Figure--${
+              activeTab === 'harbor' || activeTab === 'cultural'
+                ? 'ship'
+                : 'kraken'
+            }`}
+          />
         </div>
-        {mammonBar}
-        {activeTab === 'goods' && <VendingPanel data={data} act={act} />}
-        {activeTab === 'cultural' && canSeeHarborTabs && (
-          <CulturalStockTab
-            stock={culturalStock}
-            catalogs={data.harbor?.catalogs}
-            kinship={data.harbor?.kinship}
-            budget={data.budget}
-            isAgent={isAgent}
-            act={act}
-          />
-        )}
-        {activeTab === 'harbor' && canSeeHarborTabs && (
-          <HarborTab
-            harbor={data.harbor}
-            budget={data.budget}
-            isAgent={isAgent}
-            act={act}
-          />
-        )}
-        {activeTab === 'market' && canSeeMerchantTabs && (
-          <MarketTab harbor={data.harbor} />
-        )}
-        {activeTab === 'management' && canSeeMerchantTabs && (
-          <ManagementTab harbor={data.harbor} act={act} />
-        )}
-        {activeTab === 'ledger' && canSeeMerchantTabs && (
-          <LedgerTab harbor={data.harbor} />
-        )}
       </Window.Content>
     </Window>
   );

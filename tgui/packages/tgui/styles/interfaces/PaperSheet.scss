@@ -1,0 +1,170 @@
+.PaperSheet {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: var(--p-font-family);
+  font-size: var(--p-font-body);
+}
+
+.PaperSheet__Page {
+  --paper-padding: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.PaperSheet__Top {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  height: 30px;
+  user-select: none;
+}
+
+.PaperSheet__Close {
+  width: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--p-ink-soft);
+  cursor: var(--cursor-pointer);
+  font-family: var(--p-font-family);
+  font-size: 22px;
+  line-height: 30px;
+
+  &:hover {
+    color: var(--p-seal-red);
+  }
+}
+
+.PaperSheet__Scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-color: var(--p-edge) transparent;
+  min-height: 0;
+  padding: 0 24px 20px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.PaperSheet__Text {
+  user-select: text;
+
+  hr {
+    height: 0;
+    border: 0;
+    border-top: 1px solid var(--p-edge);
+  }
+}
+
+.PaperSheet__Scroll--writing .paper_field {
+  display: inline-block;
+  min-width: 90px;
+  min-height: 1.3em;
+  border-bottom: 1px solid var(--p-ink-soft);
+  vertical-align: bottom;
+  cursor: text;
+
+  &:hover {
+    background: var(--p-sheet-stripe);
+  }
+}
+
+.PaperSheet__Pen,
+.PaperSheet__End {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: left;
+}
+
+.PaperSheet__Pen {
+  min-height: 1.5em;
+  overflow: hidden;
+  resize: none;
+  field-sizing: content;
+
+  &::placeholder {
+    color: var(--p-ink-faint);
+  }
+
+  .paper_field & {
+    width: auto;
+    min-width: 140px;
+    max-width: 100%;
+  }
+}
+
+.PaperSheet__End {
+  color: var(--p-ink-faint);
+  font-family: inherit;
+  cursor: text;
+}
+
+.PaperSheet__Tools {
+  display: flex;
+  align-items: center;
+
+  .Window__content .Parchment__Paper & .Button.Button--color--transparent {
+    width: 26px;
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: center;
+
+    .Icon {
+      margin: 0;
+      color: var(--p-ink-soft);
+    }
+
+    &:hover .Icon {
+      color: var(--p-ink);
+    }
+  }
+
+  .Window__content .Parchment__Paper & .Button.Button--disabled .Icon {
+    color: var(--p-ink-faint);
+    opacity: 0.5;
+  }
+}
+
+.PaperSheet__Space {
+  margin-right: 6px;
+  color: var(--p-ink-faint);
+  font-size: var(--p-font-small);
+
+  &--over {
+    color: var(--p-seal-red);
+  }
+}
+
+.Window.PaperSheet__Window {
+  .Window__rest,
+  .Window__content {
+    inset: 0;
+    margin: 0;
+    border: 0 !important;
+    box-shadow: none !important;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  &::before,
+  &::after {
+    display: none;
+  }
+}

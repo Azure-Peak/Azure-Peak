@@ -1,0 +1,34 @@
+@use 'parchment_dark' as *;
+
+@include dark-skin(
+  'parchment-psydonic',
+  (
+    'bg': #121419,
+    'raised': #1e2129,
+    'shade': #3c424f,
+    'titlebar': #0c0d11,
+    'ink': #dcdfe6,
+    'ink-soft': #aeb3be,
+    'title': #d5dded,
+    'green': #93cf98,
+    'link': #a9c6ee,
+    'link-hover': #f2f6ff,
+    'tint': #6c7890,
+    'active': #8b9ab8,
+    'light': #d4dcec,
+    'trim': #b4bccb,
+    'field': #090a0d,
+    'disabled': #6b707b,
+    'row-text': #cbcfd8,
+    'panel': #0c0d11,
+    'page': #171a20,
+    'face-top': #3b414c,
+    'face-bottom': #2a2e37,
+    'pressed': #505a6e,
+    'edge': #050608,
+  )
+) {
+  --p-marginalia: url('~tgui/assets/parchment/art_angel.png');
+  --p-art-dragons: url('~tgui/assets/parchment/art_pelican.png');
+  --p-art-unicorn: url('~tgui/assets/parchment/art_angel.png');
+}

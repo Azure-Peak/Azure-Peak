@@ -28,20 +28,20 @@ export const RiteSelection = () => {
       <Window.Content>
         <Stack fill>
           <Stack.Item basis="40%" mr={1}>
-            <Section title="Available Rites" fill scrollable>
-              {rites.map((rite, index) => (
-                <Button
-                  key={rite.type_path}
-                  fluid
-                  selected={selectedIndex === index}
-                  color={!rite.eligible ? 'grey' : undefined}
-                  opacity={!rite.eligible ? 0.5 : 1}
-                  onClick={() => setSelectedIndex(index)}
-                  mb={1}
-                >
-                  {rite.name}
-                </Button>
-              ))}
+            <Section title="Available Rites" fill fitted scrollable>
+              <div className="Parchment__Pick">
+                {rites.map((rite, index) => (
+                  <Button
+                    key={rite.type_path}
+                    fluid
+                    selected={selectedIndex === index}
+                    opacity={!rite.eligible ? 0.5 : 1}
+                    onClick={() => setSelectedIndex(index)}
+                  >
+                    {rite.name}
+                  </Button>
+                ))}
+              </div>
             </Section>
           </Stack.Item>
           <Stack.Item grow basis={0}>

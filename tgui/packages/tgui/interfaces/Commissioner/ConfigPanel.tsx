@@ -3,15 +3,11 @@ import { NumberInput } from 'tgui-core/components';
 
 import {
   FONT_BODY,
-  fieldRowStyle,
   INK,
-  INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT_SHADOW,
   SEAL_AMBER,
   SERIF,
-  sectionHeaderStyle,
 } from '../common/parchment';
 import type { ActFn, CommissionerData, MaterialEntry } from './types';
 
@@ -27,7 +23,7 @@ const MarginRow = (props: {
   const { label, hint, current, minValue, maxValue, step, onSet } = props;
   const [draft, setDraft] = useState(current);
   return (
-    <div style={fieldRowStyle}>
+    <div className="Parchment__Field" style={{ alignItems: 'center' }}>
       <div
         style={{
           flex: '0 0 160px',
@@ -41,7 +37,7 @@ const MarginRow = (props: {
         <span style={{ fontWeight: 'bold' }}>Current: {current}</span>
         <span
           style={{
-            color: INK_FAINT,
+            color: INK_SOFT,
             fontSize: FONT_BODY,
             marginLeft: '8px',
           }}
@@ -72,20 +68,23 @@ const MarginRow = (props: {
   );
 };
 
-const MaterialRow = (props: { material: MaterialEntry; act: ActFn }) => {
-  const { material, act } = props;
+const MaterialRow = (props: {
+  material: MaterialEntry;
+  odd: boolean;
+  act: ActFn;
+}) => {
+  const { material, odd, act } = props;
   const [draft, setDraft] = useState(material.price);
   const enabled = !!material.enabled;
   return (
     <div
+      className={odd ? 'Parchment__Row--odd' : undefined}
       style={{
         display: 'flex',
         alignItems: 'center',
         gap: '6px',
-        padding: '3px 6px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        padding: '4px 12px',
         fontFamily: SERIF,
-        opacity: enabled ? 1 : 0.5,
       }}
     >
       <input
@@ -100,6 +99,7 @@ const MaterialRow = (props: { material: MaterialEntry; act: ActFn }) => {
           flex: 1,
           color: INK,
           fontSize: FONT_BODY,
+          opacity: enabled ? 1 : 0.5,
           textTransform: 'capitalize',
         }}
       >
@@ -110,6 +110,7 @@ const MaterialRow = (props: { material: MaterialEntry; act: ActFn }) => {
           flex: '0 0 auto',
           color: INK_SOFT,
           fontSize: FONT_BODY,
+          opacity: enabled ? 1 : 0.5,
         }}
       >
         {material.price}m
@@ -144,55 +145,70 @@ export const ConfigPanel = (props: { data: CommissionerData; act: ActFn }) => {
   const { data, act } = props;
   return (
     <>
-      <div style={sectionHeaderStyle}>Commission Limits</div>
-      <MarginRow
-        label="Items per Order"
-        hint="max items in a single commission (1 active order per person)"
-        current={data.item_cap_per_order}
-        minValue={1}
-        maxValue={10}
-        step={1}
-        onSet={(v) => act('set_item_cap', { value: v })}
-      />
-
-      <div style={{ ...sectionHeaderStyle, marginTop: '16px' }}>
-        Pricing Margins
-      </div>
-      <MarginRow
-        label="Percent Margin"
-        hint="% added to material cost"
-        current={data.percent_margin}
-        minValue={0}
-        maxValue={500}
-        step={5}
-        onSet={(v) => act('set_percent_margin', { value: v })}
-      />
-      <MarginRow
-        label="Flat Margin"
-        hint="m added to each piece"
-        current={data.flat_margin}
-        minValue={0}
-        maxValue={500}
-        step={1}
-        onSet={(v) => act('set_flat_margin', { value: v })}
-      />
-
-      <div style={{ ...sectionHeaderStyle, marginTop: '16px' }}>
-        Material Prices & Acceptance
-      </div>
       <div
-        style={{
-          marginTop: '4px',
-          fontSize: FONT_BODY,
-          color: INK_SOFT,
-          marginBottom: '6px',
-        }}
+        className="Parchment__Sheet Parchment__Card"
+        style={{ paddingBottom: 0 }}
       >
-        Per unit. Recipe price = (material cost) × (1 + percent margin / 100) +
-        flat margin. Disabling a material drops every recipe that uses it from
-        the catalog - whether it is a primary or secondary ingredient.
+        <div className="Parchment__Header" style={{ marginBottom: 0 }}>
+          Commission Limits
+        </div>
+        <MarginRow
+          label="Items per Order"
+          hint="max items in a single commission (1 active order per person)"
+          current={data.item_cap_per_order}
+          minValue={1}
+          maxValue={10}
+          step={1}
+          onSet={(v) => act('set_item_cap', { value: v })}
+        />
       </div>
-      <MaterialColumns materials={data.materials} act={act} />
+
+      <div
+        className="Parchment__Sheet Parchment__Card"
+        style={{ paddingBottom: 0 }}
+      >
+        <div className="Parchment__Header" style={{ marginBottom: 0 }}>
+          Pricing Margins
+        </div>
+        <MarginRow
+          label="Percent Margin"
+          hint="% added to material cost"
+          current={data.percent_margin}
+          minValue={0}
+          maxValue={500}
+          step={5}
+          onSet={(v) => act('set_percent_margin', { value: v })}
+        />
+        <MarginRow
+          label="Flat Margin"
+          hint="m added to each piece"
+          current={data.flat_margin}
+          minValue={0}
+          maxValue={500}
+          step={1}
+          onSet={(v) => act('set_flat_margin', { value: v })}
+        />
+      </div>
+
+      <div
+        className="Parchment__Sheet Parchment__Card"
+        style={{ paddingBottom: 0 }}
+      >
+        <div className="Parchment__Header">Material Prices & Acceptance</div>
+        <div
+          style={{
+            marginTop: '4px',
+            fontSize: FONT_BODY,
+            color: INK_SOFT,
+            marginBottom: '6px',
+          }}
+        >
+          Per unit. Recipe price = (material cost) × (1 + percent margin / 100)
+          + flat margin. Disabling a material drops every recipe that uses it
+          from the catalog - whether it is a primary or secondary ingredient.
+        </div>
+        <MaterialColumns materials={data.materials} act={act} />
+      </div>
     </>
   );
 };
@@ -220,11 +236,16 @@ const MaterialColumns = (props: { materials: MaterialEntry[]; act: ActFn }) => {
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-              columnGap: '12px',
+              margin: '0 -12px',
             }}
           >
-            {priority.map((m) => (
-              <MaterialRow key={m.path} material={m} act={act} />
+            {priority.map((m, i) => (
+              <MaterialRow
+                key={m.path}
+                material={m}
+                odd={i % 4 < 2}
+                act={act}
+              />
             ))}
           </div>
         </>
@@ -246,11 +267,16 @@ const MaterialColumns = (props: { materials: MaterialEntry[]; act: ActFn }) => {
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-              columnGap: '12px',
+              margin: '0 -12px',
             }}
           >
-            {other.map((m) => (
-              <MaterialRow key={m.path} material={m} act={act} />
+            {other.map((m, i) => (
+              <MaterialRow
+                key={m.path}
+                material={m}
+                odd={i % 4 < 2}
+                act={act}
+              />
             ))}
           </div>
         </>

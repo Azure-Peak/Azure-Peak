@@ -1,24 +1,17 @@
 import type { ReactNode } from 'react';
 
-const CATEGORY_COLORS = [
-  '#5baaff',
-  '#ffa64d',
-  '#ff6b6b',
-  '#7ee081',
-  '#c78bff',
-  '#ffd84d',
-  '#4dd4c4',
-  '#ff8fc8',
-  '#a0a0ff',
-  '#b5d96b',
-];
+import { SEAL_AMBER, tintedInk } from '../common/parchment';
+
+const CATEGORY_HUES = [251, 71, 23, 143, 311, 95, 191, 347, 281, 119];
 
 export const categoryColor = (cat: string) => {
   let hash = 0;
   for (let i = 0; i < cat.length; i++) {
     hash = (hash * 31 + cat.charCodeAt(i)) | 0;
   }
-  return CATEGORY_COLORS[Math.abs(hash) % CATEGORY_COLORS.length];
+  return tintedInk(
+    `oklch(0.7 0.15 ${CATEGORY_HUES[Math.abs(hash) % CATEGORY_HUES.length]})`,
+  );
 };
 
 export const formatBytes = (bytes: number) => {
@@ -74,7 +67,10 @@ export const highlight = (text: string, marker: RegExp | null): ReactNode => {
       out.push(
         <span
           key={match.index}
-          style={{ background: 'rgba(255, 200, 0, 0.35)', borderRadius: 2 }}
+          style={{
+            background: `color-mix(in srgb, ${SEAL_AMBER} 30%, transparent)`,
+            borderRadius: 2,
+          }}
         >
           {match[0]}
         </span>,

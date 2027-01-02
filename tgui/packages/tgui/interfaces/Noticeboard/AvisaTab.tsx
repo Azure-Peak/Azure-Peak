@@ -1,15 +1,12 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
 
 import {
   FONT_BODY,
   INK_FAINT,
-  INK_SOFT,
   inkButtonStyle,
-  rulerStyle,
+  LOOSE_INK,
   subTabBarStyle,
   subTabStyle,
-  subtitleStyle,
-  titleStyle,
 } from '../common/parchment';
 import { ChartersSection } from './AvisaSections/ChartersSection';
 import { EncampmentsSection } from './AvisaSections/EncampmentsSection';
@@ -18,6 +15,7 @@ import { HarborSection } from './AvisaSections/HarborSection';
 import { MarketSection } from './AvisaSections/MarketSection';
 import { ScoutsSection } from './AvisaSections/ScoutsSection';
 import { TradeOrdersSection } from './AvisaSections/TradeOrdersSection';
+import { PinnedSheet } from './PinnedSheet';
 import type { TabProps } from './types';
 
 type AvisaSection =
@@ -40,7 +38,7 @@ const SECTIONS: SectionMeta[] = [
   {
     key: 'trade_orders',
     label: 'Trade Orders',
-    blurb: "What the realm's merchants and stockpiles still need.",
+    blurb: 'The latest orders for this realm.',
   },
   {
     key: 'harbor',
@@ -51,8 +49,7 @@ const SECTIONS: SectionMeta[] = [
   {
     key: 'market',
     label: 'Market',
-    blurb:
-      "The criers' tally of what the realm's buyers hunger for and what they will no longer take.",
+    blurb: "The state of the realm's markets.",
   },
   {
     key: 'scouts',
@@ -81,25 +78,20 @@ const SECTIONS: SectionMeta[] = [
   },
 ];
 
+const blurbStyle: CSSProperties = {
+  marginBottom: 8,
+  color: LOOSE_INK,
+  fontStyle: 'italic',
+  fontSize: FONT_BODY,
+};
+
 export const AvisaTab = ({ data, act }: TabProps) => {
   const [section, setSection] = useState<AvisaSection>('trade_orders');
   const active = SECTIONS.find((s) => s.key === section) ?? SECTIONS[0];
 
   return (
     <>
-      <div
-        style={{
-          ...titleStyle,
-          fontSize: '20px',
-          marginTop: 6,
-        }}
-      >
-        The Azurian Avisa
-      </div>
-      <div style={subtitleStyle}>Tidings, edicts, and trade of the realm</div>
-      <hr style={rulerStyle} />
-
-      <div style={subTabBarStyle}>
+      <div style={{ ...subTabBarStyle, justifyContent: 'center' }}>
         {SECTIONS.map((s) => (
           <div
             key={s.key}
@@ -109,29 +101,10 @@ export const AvisaTab = ({ data, act }: TabProps) => {
             {s.label}
           </div>
         ))}
-        {section === 'market' && (
-          <button
-            type="button"
-            title="Open the economy guidebook"
-            style={{ ...inkButtonStyle({}), marginLeft: 'auto' }}
-            onClick={() => act('help_market')}
-          >
-            ?
-          </button>
-        )}
       </div>
 
-      <div
-        style={{
-          color: INK_SOFT,
-          fontStyle: 'italic',
-          fontSize: FONT_BODY,
-          marginTop: 8,
-          marginBottom: 8,
-        }}
-      >
-        {active.blurb}
-      </div>
+      <PinnedSheet>
+        <div style={blurbStyle}>{active.blurb}</div>
 
       {section === 'charters' && <ChartersSection data={data} />}
       {section === 'trade_orders' && <TradeOrdersSection data={data} />}
@@ -141,12 +114,16 @@ export const AvisaTab = ({ data, act }: TabProps) => {
       {section === 'encampments' && <EncampmentsSection data={data} />}
       {section === 'events' && <EventsSection data={data} />}
       {section === 'assembly' && <AssemblySection act={act} />}
+      </PinnedSheet>
     </>
   );
 };
 
 const AssemblySection = ({ act }: { act: TabProps['act'] }) => (
-  <div style={{ padding: '12px 0', textAlign: 'center' }}>
+  <div
+    className="Parchment__Sheet"
+    style={{ padding: '18px 12px', textAlign: 'center' }}
+  >
     <div
       style={{
         color: INK_FAINT,

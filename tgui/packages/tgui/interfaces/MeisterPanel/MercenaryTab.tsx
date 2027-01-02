@@ -1,12 +1,9 @@
 import {
-  cardStyle,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_SOFT,
   inkButtonStyle,
   SEAL_RED,
-  sectionHeaderStyle,
 } from '../common/parchment';
 import type { MercContractEntry, TabProps } from './types';
 
@@ -20,20 +17,23 @@ const ContractCard = ({
   const waiting = !!contract.end_wait;
   const pending = !!contract.agreed_end_pending;
   return (
-    <div style={cardStyle}>
-      <div style={sectionHeaderStyle}>{contract.title}</div>
+    <div className="Parchment__Sheet Parchment__Card">
+      <div className="Parchment__Header">{contract.title}</div>
       {contract.lines.map((line) => (
         <div key={line} style={{ marginBottom: 6 }}>
           {line}
         </div>
       ))}
-      <div style={{ marginTop: 10, textAlign: 'right' }}>
+      <div style={{ marginTop: 10 }}>
         <div style={{ color: INK_SOFT, marginBottom: 6 }}>
           {waiting ? contract.end_wait : contract.end_note}
         </div>
         <button
           type="button"
-          style={inkButtonStyle({ color: SEAL_RED, disabled: waiting })}
+          style={{
+            ...inkButtonStyle({ color: SEAL_RED, disabled: waiting }),
+            width: '100%',
+          }}
           disabled={waiting}
           onClick={() => act('merc_end_contract', { ref: contract.ref })}
         >
@@ -44,7 +44,7 @@ const ContractCard = ({
         </div>
         <button
           type="button"
-          style={inkButtonStyle({ disabled: pending })}
+          style={{ ...inkButtonStyle({ disabled: pending }), width: '100%' }}
           disabled={pending}
           onClick={() => act('merc_propose_end', { ref: contract.ref })}
         >
@@ -69,17 +69,17 @@ export const MercenaryTab = ({ data, act }: TabProps) => {
         <ContractCard key={contract.ref} contract={contract} act={act} />
       ))}
       {!!merc.is_merc && (
-        <div style={cardStyle}>
-          <div style={sectionHeaderStyle}>Mercenary Contracts</div>
-          <div style={fieldRowStyle}>
+        <div className="Parchment__Sheet Parchment__Card">
+          <div className="Parchment__Header">Mercenary Contracts</div>
+          <div className="Parchment__Field">
             <div style={fieldLabelStyle}>Status</div>
             <div style={fieldValueStyle}>
               {hired ? 'Under contract' : 'Not under contract'}
             </div>
           </div>
           <div style={{ marginTop: 6, color: INK_SOFT }}>
-            Print a new contract here once your last one has ended. Printing
-            one voids any unsigned contract you still have, wherever it is.
+            Print a new contract here once your last one has ended. Printing one
+            voids any unsigned contract you still have, wherever it is.
           </div>
           <div style={{ marginTop: 6, textAlign: 'right' }}>
             <button

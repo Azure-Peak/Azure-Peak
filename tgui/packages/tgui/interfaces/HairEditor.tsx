@@ -3,6 +3,8 @@ import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
 import { Box, Button, Section, Stack } from 'tgui-core/components';
 
+import { FONT_SMALL, INK_SOFT, swatchStyle } from './common/parchment';
+
 type DirButton = {
   dir: number;
   label: string;
@@ -52,6 +54,7 @@ type HairEditorData = {
 const CELL_COUNT = 32;
 const CANVAS_SIZE = 32;
 const BACKGROUND = '#241b18';
+const SWATCH_SIZE = 18;
 
 type BaseMode = 'none' | 'erase' | 'restore';
 
@@ -904,8 +907,8 @@ export const HairEditor = () => {
 
   if (!ready) {
     return (
-      <Window title="Custom Hair" width={420} height={180}>
-        <Window.Content>
+      <Window title="Custom Hair" width={440} height={180}>
+        <Window.Content style={{ padding: '6px' }}>
           <Section fill>
             Hair customisation is unavailable for the current selection.
           </Section>
@@ -915,54 +918,48 @@ export const HairEditor = () => {
   }
 
   return (
-    <Window title="Custom Hair" width={420} height={650}>
-      <Window.Content>
+    <Window title="Custom Hair" width={440} height={650}>
+      <Window.Content style={{ padding: '6px' }}>
         <Stack vertical fill>
           <Stack.Item>
-            <Stack justify="space-between" align="center">
-              <Stack.Item>
-                <Section title="Editor">
-                  SELECTED COLOUR:{' '}
-                  <Box inline textColor={localPaintColour}>
-                    {localPaintColour}
-                  </Box>
-                  {'  '}
-                </Section>
-              </Stack.Item>
-              <Stack.Item>
-                <Stack>
-                  <Stack.Item>
-                    <Button
-                      icon={baseUnlocked ? 'unlock' : 'lock'}
-                      color={baseUnlocked ? 'bad' : 'transparent'}
-                      selected={baseUnlocked}
-                      tooltip={
-                        baseUnlocked
-                          ? 'Base hair is unlocked: RMB cuts pixels out of the hairstyle, LMB brings them back. Painting is off.'
-                          : 'Base hair is locked: RMB only removes pixels you added. Unlock to cut pixels out of the hairstyle itself.'
-                      }
-                      onClick={() => setBaseUnlocked(!baseUnlocked)}
-                    >
-                      Base Hair
-                    </Button>
-                  </Stack.Item>
-                  <Stack.Item>
-                    <Button
-                      color="average"
-                      tooltip="Removes added pixels and restores cut out ones."
-                      onClick={() => act('clear')}
-                    >
-                      Reset Edits
-                    </Button>
-                  </Stack.Item>
-                  <Stack.Item>
-                    <Button color="good" onClick={() => act('close')}>
-                      Done
-                    </Button>
-                  </Stack.Item>
-                </Stack>
-              </Stack.Item>
-            </Stack>
+            <Section
+              title="Editor"
+              buttons={
+                <>
+                  <Button
+                    icon={baseUnlocked ? 'unlock' : 'lock'}
+                    color={baseUnlocked ? 'bad' : undefined}
+                    selected={baseUnlocked}
+                    tooltip={
+                      baseUnlocked
+                        ? 'Base hair is unlocked: RMB cuts pixels out of the hairstyle, LMB brings them back. Painting is off.'
+                        : 'Base hair is locked: RMB only removes pixels you added. Unlock to cut pixels out of the hairstyle itself.'
+                    }
+                    onClick={() => setBaseUnlocked(!baseUnlocked)}
+                  >
+                    Base Hair
+                  </Button>
+                  <Button
+                    color="average"
+                    tooltip="Removes added pixels and restores cut out ones."
+                    onClick={() => act('clear')}
+                  >
+                    Reset Edits
+                  </Button>
+                  <Button color="good" onClick={() => act('close')}>
+                    Done
+                  </Button>
+                </>
+              }
+            >
+              <Stack align="center">
+                <Stack.Item>Selected colour:</Stack.Item>
+                <Stack.Item>
+                  <Box style={swatchStyle(localPaintColour, SWATCH_SIZE)} />
+                </Stack.Item>
+                <Stack.Item>{localPaintColour}</Stack.Item>
+              </Stack>
+            </Section>
           </Stack.Item>
 
           <Stack.Item>
@@ -984,17 +981,12 @@ export const HairEditor = () => {
                             tooltip={entry.label}
                           >
                             <Box
-                              style={{
-                                backgroundColor: entry.color,
-                                border:
-                                  entry.color.toLowerCase() ===
-                                  localPaintColour.toLowerCase()
-                                    ? '2px solid #f4ede2'
-                                    : '1px solid rgba(0, 0, 0, 0.45)',
-                                borderRadius: '4px',
-                                height: '18px',
-                                width: '18px',
-                              }}
+                              style={swatchStyle(
+                                entry.color,
+                                SWATCH_SIZE,
+                                entry.color.toLowerCase() ===
+                                  localPaintColour.toLowerCase(),
+                              )}
                             />
                           </Button>
                         </Stack.Item>
@@ -1013,8 +1005,9 @@ export const HairEditor = () => {
                   <Stack.Item key={dir.dir} basis="0" grow>
                     <Button
                       fluid
+                      textAlign="center"
                       selected={dir.dir === activeDir}
-                      color={dir.edited ? 'average' : 'transparent'}
+                      color={dir.edited ? 'average' : undefined}
                       onClick={() => act('set_dir', { dir: dir.dir })}
                     >
                       {dir.label}
@@ -1032,7 +1025,7 @@ export const HairEditor = () => {
                   width: `${displayWidth}px`,
                   height: `${displayHeight}px`,
                   position: 'relative',
-                  border: '1px solid #4f3c31',
+                  outline: '1px solid var(--p-edge)',
                   background: BACKGROUND,
                   margin: '0 auto',
                 }}
@@ -1072,7 +1065,11 @@ export const HairEditor = () => {
                   }}
                 />
               </Box>
-              <Box mt={1} textAlign="center" fontSize={0.9} textColor="#c7b8a1">
+              <Box
+                mt={1}
+                textAlign="center"
+                style={{ color: INK_SOFT, fontSize: FONT_SMALL }}
+              >
                 LMB to add pixels, RMB to delete them (hold to drag). Alt+LMB to
                 pick colour. Unlocked Base Hair: RMB cuts the hairstyle, LMB
                 restores it.

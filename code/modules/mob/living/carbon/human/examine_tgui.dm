@@ -58,9 +58,6 @@
 	var/datum/preferences/prefs = holder.client?.prefs
 	var/datum/familiar_prefs/fam_pref = prefs?.familiar_prefs
 
-	if(!fam_pref.familiar_headshot_link) // prefs object from the dev period before we had examines; update that shit
-		fam_pref.instantiate_examine_prefs()
-
 	flavor_text += fam_pref.familiar_flavortext_display[fam.planar_origin]
 	ooc_notes += fam_pref.familiar_ooc_notes_display[fam.planar_origin]
 	headshot = fam_pref.familiar_headshot_link[fam.planar_origin]
@@ -204,21 +201,6 @@
 	if(song_url)
 		has_song = TRUE
 
-	// Examine theme override — use the viewed character's preference
-	var/char_examine_theme
-	if(ishuman(holder))
-		var/mob/living/carbon/human/holder_human = holder
-		char_examine_theme = holder_human.examine_theme
-	else if(istype(holder, /mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form))
-		var/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form/pure_ooze = holder
-		char_examine_theme = pure_ooze.examine_theme
-	else if(pref)
-		char_examine_theme = pref.examine_theme
-	// Validate — reject meme themes and unknown keys, fall back to default
-	if(char_examine_theme)
-		if(!(char_examine_theme in GLOB.tgui_themes) || char_examine_theme == "trey_liam")
-			char_examine_theme = "azure_default"
-
 	var/list/data = list(
 		// Identity
 		"character_name" = obscured ? "Unknown" : char_name,
@@ -240,14 +222,42 @@
 		"is_vet" = is_vet,
 		"is_donator" = shows_donator_badge(holder?.ckey),
 		"is_naked" = is_naked,
-		"examine_theme" = char_examine_theme,
 		"song_title" = has_song ? song_title : null
 	)
 	return data
 
 /datum/examine_panel/ui_data(mob/user)
+	// Examine theme override — use the viewed character's preference
+	var/char_examine_theme
+	var/char_examine_texture
+	var/textured_flavortext = FALSE
+	var/textured_ooc_notes = FALSE
+	if(ishuman(holder))
+		var/mob/living/carbon/human/holder_human = holder
+		char_examine_theme = holder_human.examine_theme
+		char_examine_texture = holder_human.examine_texture
+		textured_flavortext = holder_human.textured_flavortext
+		textured_ooc_notes = holder_human.textured_ooc_notes
+	else if(istype(holder, /mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form))
+		var/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form/pure_ooze = holder
+		char_examine_theme = pure_ooze.examine_theme
+		char_examine_texture = pure_ooze.examine_texture
+		textured_flavortext = pure_ooze.textured_flavortext
+		textured_ooc_notes = pure_ooze.textured_ooc_notes
+	else if(pref)
+		char_examine_theme = pref.examine_theme
+		char_examine_texture = pref.examine_texture
+		textured_flavortext = pref.textured_flavortext
+		textured_ooc_notes = pref.textured_ooc_notes
+	// Validate — reject unknown keys, fall back to default
+	if(char_examine_theme && !(char_examine_theme in GLOB.parchment_skins))
+		char_examine_theme = "classic_black"
+
 	var/list/data = list(
 		"is_playing" = is_playing,
+		"examine_theme" = get_tgui_theme_id(char_examine_theme, char_examine_texture),
+		"textured_flavortext" = textured_flavortext,
+		"textured_ooc_notes" = textured_ooc_notes,
 	)
 	return data
 

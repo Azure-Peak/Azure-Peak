@@ -157,7 +157,7 @@ const PopupPatronSelectInner = (props: { constantData: ConstantData }) => {
                 {patronsByFaith[faith.type].map((patron) => (
                   <Tabs.Tab
                     key={patron.name}
-                    ml={2}
+                    pl={2}
                     className={classes([
                       'PreferencesMenu__PatronSelection',
                       faith.name,

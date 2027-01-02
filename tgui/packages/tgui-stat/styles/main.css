@@ -1,0 +1,5 @@
+.stat-rows > div {
+	padding: 1px 0;
+	border-bottom: 1px solid var(--line-border);
+	line-height: 1.2;
+}

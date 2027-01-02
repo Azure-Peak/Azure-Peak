@@ -1,8 +1,8 @@
 import { type CSSProperties, Fragment, type ReactNode, useState } from 'react';
 
 import { DawnForecast, reachLabel } from '../common/DawnForecast';
-import { MarketBand } from '../common/MarketBand';
 import { formatMammon } from '../common/format';
+import { MarketBand } from '../common/MarketBand';
 import {
   badgeStyle,
   FONT_BODY,
@@ -14,7 +14,6 @@ import {
   PARCHMENT_SHADOW,
   SEAL_AMBER,
   SEAL_RED,
-  sectionHeaderStyle,
   SERIF,
   subTabStyle,
   TITLE,
@@ -55,19 +54,9 @@ const linkStyle: CSSProperties = {
   textAlign: 'left',
 };
 
-const subheadStyle: CSSProperties = {
-  ...sectionHeaderStyle,
-  marginTop: '12px',
-};
-
 const detailTitleStyle: CSSProperties = {
   fontFamily: TITLE_FONT,
   fontSize: '20px',
-  fontWeight: 'bold',
-  color: TITLE,
-};
-
-const groupHeadStyle: CSSProperties = {
   fontWeight: 'bold',
   color: TITLE,
 };
@@ -83,9 +72,17 @@ const smallSoftStyle: CSSProperties = {
 const tradeGridStyle = (columns: string): CSSProperties => ({
   display: 'grid',
   gridTemplateColumns: columns,
-  gap: '4px 12px',
-  alignItems: 'baseline',
+  columnGap: '12px',
+  margin: '0 -12px',
 });
+
+const tradeRowStyle: CSSProperties = {
+  display: 'grid',
+  gridTemplateColumns: 'subgrid',
+  gridColumn: '1 / -1',
+  alignItems: 'baseline',
+  padding: '3px 12px',
+};
 
 const raidBadge = (blockaded: unknown, escorted: unknown) =>
   blockaded ? (
@@ -94,10 +91,7 @@ const raidBadge = (blockaded: unknown, escorted: unknown) =>
     </span>
   ) : null;
 
-const links = (
-  map: Record<string, Record<string, TradeLink>>,
-  key: string,
-) => {
+const links = (map: Record<string, Record<string, TradeLink>>, key: string) => {
   if (!map[key]) {
     map[key] = {};
   }
@@ -194,9 +188,8 @@ export const RegionsView = (props: { data: Data }) => {
       style={{
         display: 'grid',
         gridTemplateColumns: '220px minmax(0, 1fr)',
-        gap: '16px',
+        gap: '10px',
         alignItems: 'start',
-        marginTop: '10px',
       }}
     >
       <div>
@@ -224,35 +217,39 @@ export const RegionsView = (props: { data: Data }) => {
             ...inkInputStyle,
             width: '100%',
             boxSizing: 'border-box',
-            marginBottom: '8px',
+            marginBottom: '6px',
           }}
         />
-        {list === 'regions' ? (
-          <RegionList
-            data={data}
-            sel={sel}
-            index={index}
-            query={query}
-            groupOpen={groupOpen}
-            onToggle={toggleGroup}
-            onPick={(id) => setSel({ kind: 'region', id })}
-          />
-        ) : (
-          <GoodList
-            data={data}
-            sel={sel}
-            index={index}
-            query={query}
-            groupOpen={groupOpen}
-            onToggle={toggleGroup}
-            onPick={(id) => setSel({ kind: 'good', id })}
-          />
-        )}
+        <div className="Parchment__Sheet">
+          {list === 'regions' ? (
+            <RegionList
+              data={data}
+              sel={sel}
+              index={index}
+              query={query}
+              groupOpen={groupOpen}
+              onToggle={toggleGroup}
+              onPick={(id) => setSel({ kind: 'region', id })}
+            />
+          ) : (
+            <GoodList
+              data={data}
+              sel={sel}
+              index={index}
+              query={query}
+              groupOpen={groupOpen}
+              onToggle={toggleGroup}
+              onPick={(id) => setSel({ kind: 'good', id })}
+            />
+          )}
+        </div>
       </div>
       <div
+        className="Parchment__Card Parchment__Sheet"
         style={{
           position: 'sticky',
           top: 0,
+          marginBottom: 0,
           maxHeight: 'calc(100vh - 60px)',
           overflowY: 'auto',
         }}
@@ -290,12 +287,12 @@ const ListRow = (props: {
         width: '100%',
         alignItems: 'baseline',
         gap: '6px',
-        padding: '1px 6px',
-        borderRadius: '2px',
-        border: `1px solid ${active ? INK_SOFT : 'transparent'}`,
-        background: active ? 'var(--p-tab-active-bg)' : 'transparent',
+        padding: '2px 12px',
+        ...(active && {
+          background: 'var(--p-tab-pressed)',
+          boxShadow: 'var(--p-toc-pressed-shadow)',
+        }),
         color: dim ? INK_FAINT : INK,
-        fontWeight: active ? 'bold' : 'normal',
       }}
     >
       <span style={{ flex: '1 1 auto', minWidth: 0 }}>{label}</span>
@@ -312,10 +309,13 @@ const GroupHead = (props: {
 }) => (
   <button
     type="button"
+    className="Parchment__Header"
     onClick={props.onToggle}
     style={{
-      ...linkStyle,
-      ...groupHeadStyle,
+      fontFamily: SERIF,
+      fontSize: FONT_BODY,
+      textAlign: 'left',
+      cursor: 'pointer',
       display: 'flex',
       width: '100%',
       alignItems: 'baseline',
@@ -326,7 +326,9 @@ const GroupHead = (props: {
       {props.open ? '▾' : '▸'}
     </span>
     <span style={{ flex: '1 1 auto', minWidth: 0 }}>{props.label}</span>
-    <span style={{ color: INK_FAINT, fontSize: FONT_SMALL, fontWeight: 'normal' }}>
+    <span
+      style={{ color: INK_FAINT, fontSize: FONT_SMALL, fontWeight: 'normal' }}
+    >
       {props.count}
     </span>
   </button>
@@ -360,7 +362,9 @@ const TradeMarks = (props: {
   </>
 );
 
-const EmptyList = () => <div style={{ color: INK_FAINT }}>No matches.</div>;
+const EmptyList = () => (
+  <div style={{ padding: '6px 12px', color: INK_SOFT }}>No matches.</div>
+);
 
 const RegionList = (props: {
   data: Data;
@@ -413,7 +417,7 @@ const RegionList = (props: {
     return <EmptyList />;
   }
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <div>
       {routes.map(({ route, subroutes }) => (
         <div key={route.id}>
           <GroupHead
@@ -424,12 +428,19 @@ const RegionList = (props: {
           />
           {groupOpen(`route:${route.id}`) &&
             subroutes.map(({ sub, ids }) => (
-              <div key={sub.id} style={{ paddingLeft: '8px', marginTop: '2px' }}>
-                <div style={smallSoftStyle}>
+              <div key={sub.id}>
+                <div
+                  className="Parchment__Row--odd"
+                  style={{ ...smallSoftStyle, padding: '3px 12px' }}
+                >
                   {sub.name}
                   {raidBadge(
-                    sub.region_ids.some((id) => data.region_caravan[id]?.blockaded),
-                    sub.region_ids.some((id) => data.region_caravan[id]?.escorted),
+                    sub.region_ids.some(
+                      (id) => data.region_caravan[id]?.blockaded,
+                    ),
+                    sub.region_ids.some(
+                      (id) => data.region_caravan[id]?.escorted,
+                    ),
                   )}
                 </div>
                 {ids.map(row)}
@@ -468,7 +479,7 @@ const GoodList = (props: {
     return <EmptyList />;
   }
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+    <div>
       {groups.map((group) => (
         <div key={group.category}>
           <GroupHead
@@ -478,7 +489,7 @@ const GoodList = (props: {
             onToggle={() => onToggle(`cat:${group.category}`)}
           />
           {groupOpen(`cat:${group.category}`) && (
-            <div style={{ paddingLeft: '8px', marginTop: '2px' }}>
+            <div>
               {group.rows.map(({ good_id: id }) => {
                 const share =
                   sel.kind === 'region'
@@ -528,9 +539,12 @@ const TypeTable = (props: {
     return <div style={{ color: INK_FAINT }}>Nothing.</div>;
   }
   return (
-    <div style={tradeGridStyle('auto auto minmax(0, 1fr)')}>
+    <div
+      className="Parchment__Rows"
+      style={tradeGridStyle('auto auto minmax(0, 1fr)')}
+    >
       {rows.map((row) => (
-        <Fragment key={row.type}>
+        <div key={row.type} style={tradeRowStyle}>
           <span style={{ color: INK }}>{row.type}</span>
           <span style={{ color: INK_FAINT, fontSize: FONT_SMALL }}>
             {row.size}
@@ -562,7 +576,7 @@ const TypeTable = (props: {
               </Fragment>
             ))}
           </span>
-        </Fragment>
+        </div>
       ))}
     </div>
   );
@@ -586,8 +600,11 @@ const RegionDetail = (props: {
   const sub = route?.subroutes.find((s) => s.id === r.subroute);
 
   return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+    <>
+      <div
+        className="Parchment__Header"
+        style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}
+      >
         <span style={detailTitleStyle}>{r.name}</span>
         {raidBadge(state?.blockaded, state?.escorted)}
       </div>
@@ -600,7 +617,11 @@ const RegionDetail = (props: {
           {r.tribute.map((gid, i) => (
             <Fragment key={gid}>
               {i > 0 && ', '}
-              <button type="button" style={linkStyle} onClick={() => onGood(gid)}>
+              <button
+                type="button"
+                style={linkStyle}
+                onClick={() => onGood(gid)}
+              >
                 {goodName(gid)}
               </button>
             </Fragment>
@@ -613,7 +634,7 @@ const RegionDetail = (props: {
         </div>
       )}
 
-      <div style={subheadStyle}>Supply</div>
+      <div className="Parchment__Header">Supply</div>
       <TypeTable
         rows={r.supply.map((row) => ({
           type: row.type,
@@ -628,7 +649,7 @@ const RegionDetail = (props: {
         onGood={onGood}
       />
 
-      <div style={subheadStyle}>Demand</div>
+      <div className="Parchment__Header">Demand</div>
       <TypeTable
         rows={r.demand.map((row) => ({
           type: row.type,
@@ -646,16 +667,16 @@ const RegionDetail = (props: {
       {!!r.description && (
         <div
           style={{
-            marginTop: '12px',
-            paddingTop: '8px',
-            borderTop: `1px dashed ${PARCHMENT_SHADOW}`,
+            margin: '0 -12px',
+            padding: '8px 12px 0',
+            borderTop: '1px solid var(--p-button-edge)',
             color: INK_SOFT,
           }}
         >
           {r.description}
         </div>
       )}
-    </div>
+    </>
   );
 };
 
@@ -749,8 +770,9 @@ const GoodDetail = (props: {
   };
   const byName = (a: string, b: string) =>
     regionName(a).localeCompare(regionName(b));
-  const byShare = (links: Record<string, TradeLink>) => (a: string, b: string) =>
-    (links[b].share ?? 0) - (links[a].share ?? 0);
+  const byShare =
+    (links: Record<string, TradeLink>) => (a: string, b: string) =>
+      (links[b].share ?? 0) - (links[a].share ?? 0);
   const supplyIds = Object.keys(suppliers).sort(byShare(suppliers));
   const demandIds = Object.keys(demanders).sort(byShare(demanders));
 
@@ -775,11 +797,21 @@ const GoodDetail = (props: {
   };
 
   return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}>
+    <>
+      <div
+        className="Parchment__Header"
+        style={{ display: 'flex', alignItems: 'baseline', gap: '8px' }}
+      >
         <span style={detailTitleStyle}>{good?.name ?? id}</span>
         {!!good?.category && (
-          <span style={{ fontStyle: 'italic', color: INK_SOFT }}>
+          <span
+            style={{
+              fontSize: FONT_BODY,
+              fontStyle: 'italic',
+              fontWeight: 'normal',
+              color: INK_SOFT,
+            }}
+          >
             {CATEGORY_LABEL[good.category] ?? good.category}
           </span>
         )}
@@ -828,7 +860,7 @@ const GoodDetail = (props: {
         typeCell={typeCell}
         routeCell={routeCell}
       />
-    </div>
+    </>
   );
 };
 
@@ -845,13 +877,14 @@ const TradeSection = (props: {
   typeCell: (link: TradeLink) => ReactNode;
   routeCell: (rid: string) => ReactNode;
 }) => {
-  const { title, help, raidedHelp, links, ids, shareTitle, empty, data } = props;
+  const { title, help, raidedHelp, links, ids, shareTitle, empty, data } =
+    props;
   const raided = raidedPct(data, links);
   return (
     <>
       <div
+        className="Parchment__Header"
         style={{
-          ...subheadStyle,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'baseline',
@@ -876,12 +909,15 @@ const TradeSection = (props: {
         )}
       </div>
       {ids.length ? (
-        <div style={tradeGridStyle('auto auto auto minmax(0, 1fr)')}>
+        <div
+          className="Parchment__Rows"
+          style={tradeGridStyle('auto auto auto minmax(0, 1fr)')}
+        >
           {ids.map((rid) => {
             const state = data.region_caravan[rid];
             const share = links[rid].share ?? 0;
             return (
-              <Fragment key={rid}>
+              <div key={rid} style={tradeRowStyle}>
                 {props.regionLink(rid)}
                 <span title={shareTitle(rid, share)} style={{ cursor: 'help' }}>
                   <ShareBar
@@ -891,7 +927,7 @@ const TradeSection = (props: {
                 </span>
                 {props.typeCell(links[rid])}
                 {props.routeCell(rid)}
-              </Fragment>
+              </div>
             );
           })}
         </div>

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Stack, Tabs } from 'tgui-core/components';
+import { Stack } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
+import { tabStyle } from '../common/parchment';
 import { QuestActiveList } from './QuestActiveList';
 import { QuestDraft } from './QuestDraft';
 import type { GameMasterData } from './types';
@@ -15,24 +16,30 @@ export function QuestColumn() {
   return (
     <Stack fill vertical>
       <Stack.Item>
-        <Tabs fluid>
-          <Tabs.Tab
-            selected={!showActive}
-            onClick={() => {
-              setShowActive(false);
-            }}
-          >
-            Draft
-          </Tabs.Tab>
-          <Tabs.Tab
-            selected={showActive}
-            onClick={() => {
-              setShowActive(true);
-            }}
-          >
-            Active ({activeCount})
-          </Tabs.Tab>
-        </Tabs>
+        <Stack>
+          <Stack.Item grow basis={0}>
+            <button
+              type="button"
+              style={{ ...tabStyle(!showActive), width: '100%' }}
+              onClick={() => {
+                setShowActive(false);
+              }}
+            >
+              Draft
+            </button>
+          </Stack.Item>
+          <Stack.Item grow basis={0}>
+            <button
+              type="button"
+              style={{ ...tabStyle(showActive), width: '100%' }}
+              onClick={() => {
+                setShowActive(true);
+              }}
+            >
+              Active ({activeCount})
+            </button>
+          </Stack.Item>
+        </Stack>
       </Stack.Item>
       <Stack.Item grow>
         {showActive ? <QuestActiveList /> : <QuestDraft />}

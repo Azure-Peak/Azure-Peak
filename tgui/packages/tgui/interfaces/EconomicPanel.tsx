@@ -51,6 +51,7 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { INK_SOFT, SEAL_AMBER, SEAL_GREEN, SEAL_RED } from './common/parchment';
 import { type DebugCounts, DebugView } from './EconomicPanel/DebugView';
 import {
   type ForeignTrade,
@@ -371,18 +372,18 @@ export const EconomicPanel = () => {
 
   const stateColor =
     bankruptcy.state === 2
-      ? '#c0392b'
+      ? SEAL_RED
       : bankruptcy.state === 1
-        ? '#e07b39'
-        : '#5cb85c';
+        ? SEAL_AMBER
+        : SEAL_GREEN;
   const [atcLoanAmount, setAtcLoanAmount] = useState(bankruptcy.atc_loan_min);
 
   return (
-    <Window width={1080} height={780}>
+    <Window title="Economic Panel" width={1080} height={780}>
       <Window.Content scrollable>
         <Stack vertical>
           <Stack.Item>
-            <Tabs>
+            <Tabs mt={0.5}>
               {TAB_ORDER.map((t) => (
                 <Tabs.Tab
                   key={t}
@@ -423,7 +424,7 @@ export const EconomicPanel = () => {
                       </LabeledList.Item>
                       {bankruptcy.concession_picks > 0 && (
                         <LabeledList.Item label="Concession Picks Remaining">
-                          <b style={{ color: '#5cb85c' }}>
+                          <b style={{ color: SEAL_GREEN }}>
                             {bankruptcy.concession_picks}
                           </b>
                         </LabeledList.Item>
@@ -444,7 +445,9 @@ export const EconomicPanel = () => {
                       <LabeledList.Item label="ATC Loans This Round">
                         {bankruptcy.atc_loans_drawn}
                         {!!bankruptcy.atc_loan_arrears_consumed && (
-                          <span style={{ color: '#e07b39', marginLeft: '6px' }}>
+                          <span
+                            style={{ color: SEAL_AMBER, marginLeft: '6px' }}
+                          >
                             - arrears grace forfeit
                           </span>
                         )}
@@ -483,7 +486,7 @@ export const EconomicPanel = () => {
                         Draw Loan
                       </Button.Confirm>
                     </Stack.Item>
-                    <Stack.Item color="gray" italic>
+                    <Stack.Item color="label" italic>
                       {bankruptcy.atc_loan_min}-{bankruptcy.atc_loan_max}m.
                       Closes on Day {bankruptcy.atc_loan_closed_day}.
                     </Stack.Item>
@@ -520,11 +523,11 @@ export const EconomicPanel = () => {
                     <Box mb={1}>
                       <b>Daily Payroll</b> -{' '}
                       {bankruptcy.state === 2 ? (
-                        <span style={{ color: '#c0392b', fontWeight: 'bold' }}>
-                          SUSPENDED (sequestration)
+                        <span style={{ color: SEAL_RED, fontWeight: 'bold' }}>
+                          Suspended (sequestration)
                         </span>
                       ) : (
-                        <span style={{ color: '#888' }}>
+                        <span style={{ color: INK_SOFT }}>
                           {bankruptcy.daily_payroll_total}m total / dawn
                         </span>
                       )}
@@ -558,7 +561,7 @@ export const EconomicPanel = () => {
                             <Table.Cell collapsing>{row.headcount}</Table.Cell>
                             <Table.Cell collapsing>
                               {row.suspended_count > 0 && (
-                                <span style={{ color: '#e07b39' }}>
+                                <span style={{ color: SEAL_AMBER }}>
                                   {row.suspended_count}
                                 </span>
                               )}
@@ -567,7 +570,7 @@ export const EconomicPanel = () => {
                               {sequestered ? (
                                 <span
                                   style={{
-                                    color: '#c0392b',
+                                    color: SEAL_RED,
                                     fontWeight: 'bold',
                                   }}
                                 >
@@ -585,7 +588,7 @@ export const EconomicPanel = () => {
                 )}
                 {bankruptcy.suspended_charters.length > 0 && (
                   <Box mt={1}>
-                    <Box italic color="gray" mb={1}>
+                    <Box italic color="label" mb={1}>
                       Suspended by Sequestration ({bankruptcy.concession_picks}{' '}
                       concession pick
                       {bankruptcy.concession_picks === 1 ? '' : 's'} remaining):
@@ -679,12 +682,12 @@ export const EconomicPanel = () => {
                   <Stack.Item grow>
                     <LabeledList>
                       <LabeledList.Item label="Round Inflow (mint)">
-                        <b style={{ color: '#5cb85c' }}>
+                        <b style={{ color: SEAL_GREEN }}>
                           {ledger_full_minted}m
                         </b>
                       </LabeledList.Item>
                       <LabeledList.Item label="Round Outflow (burn)">
-                        <b style={{ color: '#e07b39' }}>
+                        <b style={{ color: SEAL_AMBER }}>
                           {ledger_full_burned}m
                         </b>
                       </LabeledList.Item>
@@ -696,12 +699,12 @@ export const EconomicPanel = () => {
                   <Stack.Item grow>
                     <LabeledList>
                       <LabeledList.Item label="Filtered Inflow">
-                        <b style={{ color: '#5cb85c' }}>
+                        <b style={{ color: SEAL_GREEN }}>
                           {ledgerWindowTotals.minted}m
                         </b>
                       </LabeledList.Item>
                       <LabeledList.Item label="Filtered Outflow">
-                        <b style={{ color: '#e07b39' }}>
+                        <b style={{ color: SEAL_AMBER }}>
                           {ledgerWindowTotals.burned}m
                         </b>
                       </LabeledList.Item>
@@ -730,6 +733,7 @@ export const EconomicPanel = () => {
                   <Stack.Item ml={2}>Fund:</Stack.Item>
                   <Stack.Item>
                     <Input
+                      width="14em"
                       value={ledgerFund}
                       onChange={(v: string) => setLedgerFundAndReset(v)}
                       placeholder="e.g. Crown's Purse"
@@ -758,14 +762,14 @@ export const EconomicPanel = () => {
                   </Stack.Item>
                 </Stack>
                 {ledger_total > ledger_cap && (
-                  <Box italic color="gray" mb={1}>
+                  <Box italic color="label" mb={1}>
                     Showing the most recent {ledger_cap} of {ledger_total}{' '}
                     entries. Aggregations above cover the full round.
                   </Box>
                 )}
                 <Box height="540px" mb={1} style={{ overflowY: 'auto' }}>
                   {pageRows.length === 0 ? (
-                    <Box italic color="gray">
+                    <Box italic color="label">
                       No entries match the current filter.
                     </Box>
                   ) : (
@@ -787,9 +791,9 @@ export const EconomicPanel = () => {
                               style={{
                                 color:
                                   e.kind === 'mint'
-                                    ? '#5cb85c'
+                                    ? SEAL_GREEN
                                     : e.kind === 'burn'
-                                      ? '#e07b39'
+                                      ? SEAL_AMBER
                                       : undefined,
                               }}
                             >
@@ -816,7 +820,7 @@ export const EconomicPanel = () => {
                 {pageRows.length > 0 && (
                   <Stack align="center" mt={1}>
                     <Stack.Item grow>
-                      <Box italic color="gray">
+                      <Box italic color="label">
                         Page {safePage + 1} / {totalPages} -{' '}
                         {displayRows.length} {ledgerGroup ? 'groups' : 'rows'}
                         {ledgerGroup
@@ -1054,7 +1058,7 @@ export const EconomicPanel = () => {
                   </Box>
                 )}
                 {blockades.length === 0 ? (
-                  <Box italic color="gray">
+                  <Box italic color="label">
                     No blockades active. Trade roads run clear.
                   </Box>
                 ) : (
@@ -1190,7 +1194,7 @@ export const EconomicPanel = () => {
                     </Button>
                   </Stack.Item>
                 </Stack>
-                <Box italic color="gray" mt={1}>
+                <Box italic color="label" mt={1}>
                   To promote or censure a specific player, select them in the
                   player list below and use the Alderman buttons in the detail
                   pane.
@@ -1298,7 +1302,7 @@ export const EconomicPanel = () => {
                           act('toggle_charter', { decree_id: c.id })
                         }
                       >
-                        {c.name}: {c.active ? 'ACTIVE' : 'SUSPENDED'}
+                        {c.name}: {c.active ? 'Active' : 'Suspended'}
                       </Button.Confirm>
                     </Stack.Item>
                   ))}
@@ -1374,9 +1378,12 @@ export const EconomicPanel = () => {
 
           {tab === 'players' && (
             <Stack.Item>
-              <Section title={`Players (${players.length} matching filter)`}>
+              <Section
+                fitted
+                title={`Players (${players.length} matching filter)`}
+              >
                 {players.length === 0 ? (
-                  <Box italic color="gray">
+                  <Box italic color="label" p={1}>
                     No players match the current filter. Widen the filter or
                     select a category/status above.
                   </Box>
@@ -1395,17 +1402,18 @@ export const EconomicPanel = () => {
                       {players.map((p) => {
                         const isSelected = selected && selected.ref === p.ref;
                         return (
-                          <Table.Row key={p.ref}>
-                            <Table.Cell>
-                              {isSelected ? (
-                                <b>
-                                  {'> '}
-                                  {p.name}
-                                </b>
-                              ) : (
-                                p.name
-                              )}
-                            </Table.Cell>
+                          <Table.Row
+                            key={p.ref}
+                            style={
+                              isSelected
+                                ? {
+                                    background: 'var(--p-tab-pressed)',
+                                    boxShadow: 'var(--p-toc-pressed-shadow)',
+                                  }
+                                : undefined
+                            }
+                          >
+                            <Table.Cell>{p.name}</Table.Cell>
                             <Table.Cell>{p.job}</Table.Cell>
                             <Table.Cell>{p.category_name}</Table.Cell>
                             <Table.Cell>{p.balance}m</Table.Cell>
@@ -1417,6 +1425,7 @@ export const EconomicPanel = () => {
                             </Table.Cell>
                             <Table.Cell>
                               <Button
+                                selected={!!isSelected}
                                 onClick={() => act('select', { ref: p.ref })}
                               >
                                 Select
@@ -1427,7 +1436,7 @@ export const EconomicPanel = () => {
                       })}
                     </Table>
 
-                    <Stack mt={1} wrap>
+                    <Stack p={1} wrap>
                       <Stack.Item>
                         <Button.Confirm
                           color="bad"
@@ -1468,7 +1477,7 @@ export const EconomicPanel = () => {
                     {selected.owed}m
                   </LabeledList.Item>
                   <LabeledList.Item label="Debtor Flag">
-                    {selected.is_debtor ? 'YES' : 'no'}
+                    {selected.is_debtor ? 'Yes' : 'No'}
                   </LabeledList.Item>
                   <LabeledList.Item label="Active Loan">
                     {selected.has_loan ? 'Yes' : 'No'}

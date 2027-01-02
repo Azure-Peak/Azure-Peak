@@ -1,8 +1,8 @@
 import { useState } from 'react';
+import { classes } from 'tgui-core/react';
 
 import {
   badgeStyle,
-  cardStyle,
   FONT_BODY,
   INK,
   INK_FAINT,
@@ -21,30 +21,23 @@ export const ChartersSection = ({ data }: { data: NoticeboardData }) => {
     return a.name.localeCompare(b.name);
   });
   if (charters.length === 0) {
-    return (
-      <EmptyMessage text="No Charters have been sealed yet." />
-    );
+    return <EmptyMessage text="No Charters have been sealed yet." />;
   }
   return (
-    <>
+    <div className="Parchment__Sheet">
       {charters.map((c, i) => (
-        <CharterRow key={i} charter={c} />
+        <CharterRow key={i} charter={c} odd={i % 2 === 0} />
       ))}
-    </>
+    </div>
   );
 };
 
-const CharterRow = ({ charter }: { charter: Charter }) => {
+const CharterRow = ({ charter, odd }: { charter: Charter; odd: boolean }) => {
   const [open, setOpen] = useState(false);
   return (
     <div
-      style={{
-        ...cardStyle,
-        paddingTop: 4,
-        paddingBottom: 4,
-        marginBottom: 4,
-        cursor: 'pointer',
-      }}
+      className={classes([odd && 'Parchment__Row--odd'])}
+      style={{ padding: '6px 12px', cursor: 'pointer' }}
       onClick={() => setOpen((v) => !v)}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -103,6 +96,7 @@ const CharterRow = ({ charter }: { charter: Charter }) => {
 
 const EmptyMessage = ({ text }: { text: string }) => (
   <div
+    className="Parchment__Sheet"
     style={{
       color: INK_FAINT,
       textAlign: 'center',

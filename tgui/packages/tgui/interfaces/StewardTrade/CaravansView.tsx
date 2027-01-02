@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { useBackend } from '../../backend';
 import { formatMammon } from '../common/format';
+import { MinutesLeft } from '../common/MinutesLeft';
 import {
   ellipsisCellStyle,
   FONT_BODY,
@@ -11,16 +12,13 @@ import {
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  PARCHMENT,
-  PARCHMENT_SHADOW,
+  PETITION_PURPLE,
   SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
   SEAL_RED,
   SERIF,
-  TITLE,
 } from '../common/parchment';
-import { MinutesLeft } from '../common/MinutesLeft';
 import type {
   ActiveOffer,
   CaravanRoute,
@@ -34,7 +32,6 @@ import type {
 type Namer = (id: string) => string;
 
 const GRID = '104px minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 0.95fr)';
-const PETITION_PURPLE = '#a872c4';
 
 const mammon = (n: number) => `${formatMammon(n)}m`;
 const signed = (n: number) =>
@@ -76,8 +73,6 @@ const tributeShort = (state: RegionCaravanState | undefined) => {
 const labelStyle: CSSProperties = {
   flex: '0 0 auto',
   fontSize: FONT_SMALL,
-  letterSpacing: '0.08em',
-  textTransform: 'uppercase',
   color: INK_SOFT,
 };
 
@@ -96,8 +91,13 @@ const cellStyle = (selected: boolean, disabled: boolean): CSSProperties => ({
   cursor: disabled ? 'default' : 'pointer',
   color: INK,
   fontWeight: 'normal',
-  background: selected ? 'var(--p-tab-active-bg)' : 'var(--p-card-bg)',
-  border: `1px solid ${selected ? SEAL_AMBER : PARCHMENT_SHADOW}`,
+  background: selected
+    ? 'var(--p-pressed)'
+    : 'linear-gradient(var(--p-face-top), var(--p-face-bottom))',
+  boxShadow: selected
+    ? 'var(--p-tab-pressed-shadow)'
+    : 'var(--p-button-raised)',
+  border: '1px solid var(--p-button-edge)',
   opacity: disabled ? 0.5 : 1,
 });
 
@@ -127,7 +127,6 @@ const tagStyle = (color: string): CSSProperties => ({
   flex: '0 0 auto',
   fontSize: FONT_SMALL,
   fontWeight: 'normal',
-  letterSpacing: '0.04em',
   color,
 });
 
@@ -148,14 +147,8 @@ export const CaravansView = (props: { data: Data }) => {
     });
   }, [requestRef, offerRef, tributeId]);
 
-  const {
-    fleet,
-    home,
-    rented,
-    trips,
-    remembered_left,
-    remembered_minutes,
-  } = data.caravans;
+  const { fleet, home, rented, trips, remembered_left, remembered_minutes } =
+    data.caravans;
   const goodName: Namer = (id) => data.good_catalog[id]?.name ?? id;
   const regionName: Namer = (id) => data.region_catalog[id]?.name ?? id;
   const sequestered = !!data.sequestration?.active;
@@ -181,14 +174,17 @@ export const CaravansView = (props: { data: Data }) => {
   const selectedRequest = data.active_orders.find((o) => o.ref === requestRef);
   const selectedOffer = data.active_offers.find((o) => o.ref === offerRef);
   const tributeState = tributeId ? data.region_caravan[tributeId] : undefined;
-  const selectedTribute = tributeState && !tributeState.tribute_blocker ? tributeId : null;
+  const selectedTribute =
+    tributeState && !tributeState.tribute_blocker ? tributeId : null;
 
   const pickedRegions = [
     selectedRequest?.region_id,
     selectedOffer?.region_id,
     selectedTribute,
   ].filter(Boolean) as string[];
-  const lockRoute = pickedRegions.length ? routeOfRegion[pickedRegions[0]] : null;
+  const lockRoute = pickedRegions.length
+    ? routeOfRegion[pickedRegions[0]]
+    : null;
   const lockRouteName = routes.find((r) => r.id === lockRoute)?.name ?? '';
 
   const requestQuote =
@@ -209,7 +205,8 @@ export const CaravansView = (props: { data: Data }) => {
       : -selectedOffer.total_price
     : 0;
   const tributeQuote =
-    selectedTribute && data.caravan_quote?.tribute?.region_id === selectedTribute
+    selectedTribute &&
+    data.caravan_quote?.tribute?.region_id === selectedTribute
       ? data.caravan_quote.tribute
       : null;
   const tributeResale =
@@ -249,111 +246,110 @@ export const CaravansView = (props: { data: Data }) => {
 
   return (
     <div>
-      <div
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          gap: '2px 10px',
-          padding: '8px 0 6px',
-          color: INK_SOFT,
-        }}
-      >
-        <span style={{ display: 'inline-flex', gap: '3px' }}>
-          {Array.from({ length: fleet }, (_, i) => (
-            <span
-              key={i}
-              style={{
-                display: 'block',
-                width: '9px',
-                height: '9px',
-                borderRadius: '50%',
-                border: `1px solid ${i >= home && i < home + rented ? INK_FAINT : SEAL_AMBER}`,
-                background:
-                  i < home
-                    ? SEAL_AMBER
-                    : i < home + rented
-                      ? INK_FAINT
-                      : 'transparent',
-              }}
-            />
+      <div className="Parchment__Sheet">
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: '2px 10px',
+            padding: '8px 12px 6px',
+            color: INK_SOFT,
+          }}
+        >
+          <span style={{ display: 'inline-flex', gap: '3px' }}>
+            {Array.from({ length: fleet }, (_, i) => (
+              <span
+                key={i}
+                style={{
+                  display: 'block',
+                  width: '9px',
+                  height: '9px',
+                  borderRadius: '50%',
+                  border: `1px solid ${i >= home && i < home + rented ? INK_FAINT : SEAL_AMBER}`,
+                  background:
+                    i < home
+                      ? SEAL_AMBER
+                      : i < home + rented
+                        ? INK_FAINT
+                        : 'transparent',
+                }}
+              />
+            ))}
+          </span>
+          <span>
+            {home} of {fleet} home &middot;{' '}
+            {rented > 0 && <>{rented} rented &middot; </>}
+            {trips.length} en route
+          </span>
+          {trips.map((trip, i) => (
+            <span key={i} style={{ fontSize: FONT_SMALL }}>
+              &middot; <span style={{ color: INK }}>{trip.route}:</span>{' '}
+              {[
+                trip.request,
+                trip.offer &&
+                  `${trip.offer}${trip.sell_offer ? ' to Market' : ''}`,
+                trip.tribute &&
+                  `${trip.tribute} tribute${trip.sell_tribute ? ' to Market' : ''}`,
+              ]
+                .filter(Boolean)
+                .join(' · ')}
+              , back in <MinutesLeft seconds={trip.return_seconds} />
+            </span>
           ))}
-        </span>
-        <span>
-          {home} of {fleet} home &middot;{' '}
-          {rented > 0 && <>{rented} rented &middot; </>}
-          {trips.length} en route
-        </span>
-        {trips.map((trip, i) => (
-          <span key={i} style={{ fontSize: FONT_SMALL }}>
-            &middot; <span style={{ color: INK }}>{trip.route}:</span>{' '}
-            {[
-              trip.request,
-              trip.offer && `${trip.offer}${trip.sell_offer ? ' to Market' : ''}`,
-              trip.tribute &&
-                `${trip.tribute} tribute${trip.sell_tribute ? ' to Market' : ''}`,
-            ]
-              .filter(Boolean)
-              .join(' · ')}
-            , back in <MinutesLeft seconds={trip.return_seconds} />
-          </span>
+          {remembered_left > 0 && (
+            <span style={{ flexBasis: '100%' }}>
+              <b>Remembered Caravans:</b> Your foresight means you have sent
+              caravans out before the start of the week. {remembered_left} of
+              them {remembered_left === 1 ? 'remains' : 'remain'} (they will
+              return in {remembered_minutes} minutes).
+            </span>
+          )}
+        </div>
+
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: GRID,
+            gap: '6px',
+            padding: '0 12px 3px',
+            ...labelStyle,
+          }}
+        >
+          <span>Region</span>
+          <span>Request</span>
+          <span>Offer</span>
+          <span>Tribute</span>
+        </div>
+
+        {routes.map((route) => (
+          <RouteBlock
+            key={route.id}
+            route={route}
+            data={data}
+            locked={!!lockRoute && lockRoute !== route.id}
+            loading={lockRoute === route.id}
+            goodName={goodName}
+            regionName={regionName}
+            shortageGoods={shortageGoods}
+            requestRef={requestRef}
+            offerRef={offerRef}
+            tributeId={selectedTribute}
+            onRequest={(ref) => setRequestRef(requestRef === ref ? null : ref)}
+            onOffer={(ref) => setOfferRef(offerRef === ref ? null : ref)}
+            onTribute={(id) => setTributeId(selectedTribute === id ? null : id)}
+          />
         ))}
-        {remembered_left > 0 && (
-          <span style={{ flexBasis: '100%' }}>
-            <b>Remembered Caravans:</b> Your foresight means you have sent
-            caravans out before the start of the week. {remembered_left} of them{' '}
-            {remembered_left === 1 ? 'remains' : 'remain'} (they will return in{' '}
-            {remembered_minutes} minutes).
-          </span>
-        )}
       </div>
 
       <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: GRID,
-          gap: '6px',
-          paddingBottom: '3px',
-          borderBottom: `1px solid ${INK_FAINT}`,
-          ...labelStyle,
-        }}
-      >
-        <span>Region</span>
-        <span>Request</span>
-        <span>Offer</span>
-        <span>Tribute</span>
-      </div>
-
-      {routes.map((route) => (
-        <RouteBlock
-          key={route.id}
-          route={route}
-          data={data}
-          locked={!!lockRoute && lockRoute !== route.id}
-          loading={lockRoute === route.id}
-          goodName={goodName}
-          regionName={regionName}
-          shortageGoods={shortageGoods}
-          requestRef={requestRef}
-          offerRef={offerRef}
-          tributeId={selectedTribute}
-          onRequest={(ref) => setRequestRef(requestRef === ref ? null : ref)}
-          onOffer={(ref) => setOfferRef(offerRef === ref ? null : ref)}
-          onTribute={(id) => setTributeId(selectedTribute === id ? null : id)}
-        />
-      ))}
-      <div style={{ height: '10px' }} />
-
-      <div
+        className="Parchment__Sheet"
         style={{
           position: 'sticky',
           bottom: 0,
           zIndex: 1,
-          margin: '0 -20px',
-          padding: '8px 20px',
-          background: PARCHMENT,
-          borderTop: `1px solid ${INK_FAINT}`,
-          boxShadow: '0 -4px 10px var(--p-card-shadow)',
+          marginTop: '10px',
+          padding: '8px 12px',
           display: 'flex',
           flexDirection: 'column',
           gap: '8px',
@@ -381,7 +377,8 @@ export const CaravansView = (props: { data: Data }) => {
               })
             }
             onExtend={() =>
-              selectedRequest && act('extend_order', { ref: selectedRequest.ref })
+              selectedRequest &&
+              act('extend_order', { ref: selectedRequest.ref })
             }
           />
           <OfferPanel
@@ -396,7 +393,12 @@ export const CaravansView = (props: { data: Data }) => {
           />
         </div>
         <div
-          style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            minWidth: 0,
+          }}
         >
           <div
             style={{
@@ -408,7 +410,12 @@ export const CaravansView = (props: { data: Data }) => {
             }}
           >
             <div
-              style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                minWidth: 0,
+              }}
             >
               <span style={labelStyle}>Tribute</span>
               <span
@@ -418,7 +425,10 @@ export const CaravansView = (props: { data: Data }) => {
                 }}
                 title={
                   selectedTribute
-                    ? tributeText(data.region_caravan[selectedTribute], goodName)
+                    ? tributeText(
+                        data.region_caravan[selectedTribute],
+                        goodName,
+                      )
                     : undefined
                 }
               >
@@ -432,7 +442,9 @@ export const CaravansView = (props: { data: Data }) => {
                   disabled={sequestered}
                   note={sequesteredNote}
                   label="Sell on arrival"
-                  onToggle={() => act('caravan_sell_toggle', { kind: 'tribute' })}
+                  onToggle={() =>
+                    act('caravan_sell_toggle', { kind: 'tribute' })
+                  }
                 />
               )}
             </div>
@@ -493,7 +505,11 @@ export const CaravansView = (props: { data: Data }) => {
           >
             <span>Send caravan</span>
             <span
-              style={{ fontSize: FONT_SMALL, fontWeight: 'normal', color: INK_SOFT }}
+              style={{
+                fontSize: FONT_SMALL,
+                fontWeight: 'normal',
+                color: INK_SOFT,
+              }}
             >
               {sendNote}
             </span>
@@ -577,7 +593,8 @@ const RouteBlock = (props: {
   );
   const blockadedCount = route.subroutes.reduce(
     (n, sub) =>
-      n + sub.region_ids.filter((id) => data.region_caravan[id]?.blockaded).length,
+      n +
+      sub.region_ids.filter((id) => data.region_caravan[id]?.blockaded).length,
     0,
   );
   const payouts = data.quality_payouts || [];
@@ -589,14 +606,16 @@ const RouteBlock = (props: {
   return (
     <div style={{ opacity: locked ? 0.5 : 1 }}>
       <div
+        className="Parchment__Header"
         style={{
           display: 'flex',
           alignItems: 'baseline',
           gap: '8px',
-          padding: '7px 0 2px',
+          borderTopWidth: '1px',
+          fontWeight: 'normal',
         }}
       >
-        <b style={{ color: TITLE }}>{route.name}</b>
+        <b>{route.name}</b>
         <span style={{ fontSize: FONT_SMALL, color: INK_SOFT }}>
           {route.subroutes.map((s) => s.name).join(' · ')}
         </span>
@@ -622,7 +641,7 @@ const RouteBlock = (props: {
             flexWrap: 'wrap',
             alignItems: 'center',
             gap: '6px',
-            padding: '0 0 4px',
+            padding: '4px 12px',
           }}
         >
           {raidedSubroutes.map((sub) => {
@@ -652,26 +671,34 @@ const RouteBlock = (props: {
           })}
         </div>
       )}
-      {route.subroutes.map((sub) =>
+      {route.subroutes.map((sub, subIndex) =>
         sub.region_ids.map((regionId, i) => {
           const state = data.region_caravan[regionId];
           const blockaded = !!state?.blockaded;
           const orders = data.active_orders.filter(
             (o) => o.region_id === regionId,
           );
-          const offer = data.active_offers.find((o) => o.region_id === regionId);
+          const offer = data.active_offers.find(
+            (o) => o.region_id === regionId,
+          );
           const tributeBlocker = state?.tribute_blocker ?? '';
           const cellDisabled = (blockaded && !state?.escorted) || locked;
           return (
             <div
               key={regionId}
+              className={
+                route.subroutes
+                  .slice(0, subIndex)
+                  .reduce((n, s) => n + s.region_ids.length, i) % 2
+                  ? undefined
+                  : 'Parchment__Row--odd'
+              }
               style={{
                 display: 'grid',
                 gridTemplateColumns: GRID,
                 gap: '6px',
                 alignItems: 'start',
-                padding: '2px 0',
-                borderTop: `1px ${i === 0 ? 'solid' : 'dashed'} ${PARCHMENT_SHADOW}`,
+                padding: '4px 12px',
               }}
             >
               <span
@@ -703,9 +730,9 @@ const RouteBlock = (props: {
                     style={cellStyle(props.requestRef === o.ref, cellDisabled)}
                   >
                     <Phrases parts={requestParts(o, goodName)} />
-                    {o.items.some((it) => props.shortageGoods.has(it.good_id)) && (
-                      <span style={tagStyle(SEAL_RED)}>SHORTAGE</span>
-                    )}
+                    {o.items.some((it) =>
+                      props.shortageGoods.has(it.good_id),
+                    ) && <span style={tagStyle(SEAL_RED)}>SHORTAGE</span>}
                     {!!o.has_warehouse && (
                       <span style={tagStyle(SEAL_BLUE)}>WAREHOUSE</span>
                     )}
@@ -728,7 +755,10 @@ const RouteBlock = (props: {
                     type="button"
                     disabled={cellDisabled}
                     onClick={() => props.onOffer(offer.ref)}
-                    style={cellStyle(props.offerRef === offer.ref, cellDisabled)}
+                    style={cellStyle(
+                      props.offerRef === offer.ref,
+                      cellDisabled,
+                    )}
                   >
                     <Phrases parts={[offerLabel(offer, goodName)]} />
                     {!!offer.halved && (
@@ -766,7 +796,6 @@ const RouteBlock = (props: {
                   </button>
                 )}
               </div>
-
             </div>
           );
         }),
@@ -786,8 +815,8 @@ const panelStyle = (active: boolean): CSSProperties => ({
   minHeight: '96px',
   boxSizing: 'border-box',
   padding: '6px 10px',
-  border: `1px solid ${active ? SEAL_AMBER : PARCHMENT_SHADOW}`,
-  background: active ? 'var(--p-card-bg)' : 'transparent',
+  border: `1px solid ${active ? SEAL_AMBER : 'var(--p-button-edge)'}`,
+  background: active ? 'var(--p-sheet-stripe)' : 'transparent',
   display: 'flex',
   flexDirection: 'column',
   gap: '3px',
@@ -814,7 +843,9 @@ const PanelHead = (props: {
   terms?: string;
   tag?: ReactNode;
 }) => (
-  <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', minWidth: 0 }}>
+  <div
+    style={{ display: 'flex', alignItems: 'baseline', gap: '8px', minWidth: 0 }}
+  >
     <span style={labelStyle}>{props.label}</span>
     {props.title && (
       <b style={ellipsisCellStyle} title={props.title}>
@@ -855,7 +886,9 @@ const Projection = (props: {
       <span key={p.label} style={{ whiteSpace: 'nowrap' }}>
         {i > 0 && <span style={{ color: INK_FAINT }}>&middot; </span>}
         <span style={{ color: INK_SOFT }}>{p.label}</span>{' '}
-        <span style={{ color: p.color, fontWeight: p.bold ? 'bold' : 'normal' }}>
+        <span
+          style={{ color: p.color, fontWeight: p.bold ? 'bold' : 'normal' }}
+        >
           {p.amount}
         </span>
       </span>
@@ -1046,7 +1079,9 @@ const FillToggle = (props: {
         width: '28px',
         height: '14px',
         borderRadius: '7px',
-        background: props.on ? 'rgba(106,149,96,0.35)' : 'transparent',
+        background: props.on
+          ? `color-mix(in srgb, ${SEAL_GREEN} 30%, transparent)`
+          : 'transparent',
         border: `1px solid ${props.on ? SEAL_GREEN : INK_FAINT}`,
       }}
     >

@@ -32,6 +32,7 @@ export const PrefPopup = (props: PropsWithChildren<PopupProps>) => {
         buttons={
           <Button
             fluid
+            data-sfx="none"
             icon="times"
             className="PreferencesMenu__Popup__Close"
             onClick={onClose}

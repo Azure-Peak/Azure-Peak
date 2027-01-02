@@ -1,19 +1,20 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
+import { classes } from 'tgui-core/react';
 
 import {
-  BUTTON_BG,
-  cardStyle,
+  choiceButtonStyle,
   FONT_BODY,
   FONT_TITLE,
   INK,
   INK_FAINT,
   INK_SOFT,
   inkButtonStyle,
-  rulerStyle,
+  inkInputStyle,
   SEAL_AMBER,
   SEAL_RED,
   SERIF,
-  sectionHeaderStyle,
+  titleStyle,
+  SEAL_GREEN,
 } from '../common/parchment';
 import {
   POSTING_TIER_LISTING,
@@ -28,10 +29,10 @@ const ROLE_MAX = 50;
 const TITLE_MAX = 50;
 const BODY_MAX = 500;
 
-const postingGridStyle: React.CSSProperties = {
+const postingGridStyle: CSSProperties = {
   display: 'grid',
   gridTemplateColumns: '1fr 1fr',
-  gap: 10,
+  gap: '18px 16px',
   alignItems: 'start',
 };
 
@@ -67,44 +68,51 @@ export const PostingsTab = ({ data, act }: TabProps) => {
         <PostingForm data={data} act={act} onClose={() => setShowForm(false)} />
       )}
 
-      <div style={sectionHeaderStyle}>Standing Listings</div>
-      {listings.length === 0 ? (
-        <EmptyMessage text="No standing listings have been pinned." />
-      ) : (
-        <div style={postingGridStyle}>
-          {listings.map((p) => (
-            <PostingCard key={p.posting_id} posting={p} act={act} />
-          ))}
-        </div>
-      )}
+      <PostingGroup
+        title="Standing Listings"
+        empty="No standing listings have been pinned."
+        postings={listings}
+        act={act}
+      />
 
-      <hr style={rulerStyle} />
-
-      <div style={sectionHeaderStyle}>Notices</div>
-      {notices.length === 0 ? (
-        <EmptyMessage text="No notices on the board." />
-      ) : (
-        <div style={postingGridStyle}>
-          {notices.map((p) => (
-            <PostingCard key={p.posting_id} posting={p} act={act} />
-          ))}
-        </div>
-      )}
+      <PostingGroup
+        title="Notices"
+        empty="No notices on the board."
+        postings={notices}
+        act={act}
+      />
     </>
   );
 };
 
-const EmptyMessage = ({ text }: { text: string }) => (
-  <div
-    style={{
-      color: INK_FAINT,
-      textAlign: 'center',
-      padding: '12px 0',
-    }}
-  >
-    {text}
-  </div>
-);
+const PostingGroup = ({
+  title,
+  empty,
+  postings,
+  act,
+}: {
+  title: string;
+  empty: string;
+  postings: Posting[];
+  act: TabProps['act'];
+}) =>
+  postings.length === 0 ? (
+    <div className="Parchment__Sheet" style={{ margin: '14px 0 0' }}>
+      <div className="Parchment__Header">{title}</div>
+      <div style={{ color: INK_FAINT, textAlign: 'center', padding: '12px 0' }}>
+        {empty}
+      </div>
+    </div>
+  ) : (
+    <>
+      <div className="Parchment__Header Parchment__Header--bar">{title}</div>
+      <div style={postingGridStyle}>
+        {postings.map((p) => (
+          <PostingCard key={p.posting_id} posting={p} act={act} />
+        ))}
+      </div>
+    </>
+  );
 
 const PostingCard = ({
   posting,
@@ -116,13 +124,15 @@ const PostingCard = ({
   const isListing = posting.tier === POSTING_TIER_LISTING;
   return (
     <div
-      style={{
-        ...cardStyle,
-        marginBottom: 0,
-        background: isListing ? 'rgba(200,170,100,0.18)' : 'var(--p-card-bg)',
-        borderColor: isListing ? INK_SOFT : INK_FAINT,
-      }}
+      className="Parchment__Paper Parchment__Pinned"
+      style={{ '--tilt': 0.5, padding: '14px 16px 10px' } as CSSProperties}
     >
+      <div
+        className={classes([
+          'Parchment__Pin',
+          isListing && 'Parchment__Pin--gold',
+        ])}
+      />
       <div style={{ display: 'flex', alignItems: 'baseline' }}>
         <div
           style={{
@@ -201,7 +211,7 @@ const PostingCard = ({
         {!!posting.is_own && (
           <button
             type="button"
-            style={inkButtonStyle({})}
+            style={inkButtonStyle({ color: SEAL_RED })}
             onClick={() =>
               act('remove_post', { posting_id: posting.posting_id })
             }
@@ -212,7 +222,7 @@ const PostingCard = ({
         {!posting.is_own && !!posting.can_authority_remove && (
           <button
             type="button"
-            style={inkButtonStyle({})}
+            style={inkButtonStyle({ color: SEAL_RED })}
             onClick={() =>
               act('authority_remove_post', { posting_id: posting.posting_id })
             }
@@ -270,43 +280,23 @@ const PostingForm = ({
   };
 
   return (
-    <div
-      style={{
-        ...cardStyle,
-        background: BUTTON_BG,
-        borderColor: INK_SOFT,
-      }}
-    >
-      <div style={sectionHeaderStyle}>Pin a Posting</div>
+    <div className="Parchment__Paper">
+      <div style={{ ...titleStyle, marginBottom: '8px' }}>Pin a Posting</div>
 
       {!!data.can_post_listing && (
         <div style={{ marginBottom: 10 }}>
           <div style={fieldLabel}>Kind of posting</div>
-          <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+          <div style={{ display: 'flex', gap: 4, marginTop: 4 }}>
             <button
               type="button"
-              style={{
-                ...inkButtonStyle({}),
-                fontWeight: tier === POSTING_TIER_NOTICE ? 'bold' : 'normal',
-                background:
-                  tier === POSTING_TIER_NOTICE
-                    ? 'var(--p-tab-active-bg)'
-                    : BUTTON_BG,
-              }}
+              style={choiceButtonStyle(tier === POSTING_TIER_NOTICE)}
               onClick={() => setTier(POSTING_TIER_NOTICE)}
             >
               Notice (expires in 30m)
             </button>
             <button
               type="button"
-              style={{
-                ...inkButtonStyle({}),
-                fontWeight: tier === POSTING_TIER_LISTING ? 'bold' : 'normal',
-                background:
-                  tier === POSTING_TIER_LISTING
-                    ? 'var(--p-tab-active-bg)'
-                    : BUTTON_BG,
-              }}
+              style={choiceButtonStyle(tier === POSTING_TIER_LISTING)}
               onClick={() => setTier(POSTING_TIER_LISTING)}
             >
               Standing Listing (no expiry)
@@ -379,7 +369,7 @@ const PostingForm = ({
         </button>
         <button
           type="button"
-          style={inkButtonStyle({ disabled: !valid })}
+          style={inkButtonStyle({ color: SEAL_GREEN, disabled: !valid })}
           disabled={!valid}
           onClick={onPost}
         >
@@ -435,13 +425,9 @@ const FormField = ({
           onChange={(e) => onChange(e.target.value)}
           rows={5}
           style={{
+            ...inkInputStyle,
             width: '100%',
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            background: BUTTON_BG,
-            border: `1px solid ${INK_FAINT}`,
-            color: INK,
-            padding: '4px 6px',
+            boxSizing: 'border-box',
             resize: 'vertical',
           }}
         />
@@ -451,13 +437,9 @@ const FormField = ({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           style={{
+            ...inkInputStyle,
             width: '100%',
-            fontFamily: SERIF,
-            fontSize: FONT_BODY,
-            background: BUTTON_BG,
-            border: `1px solid ${INK_FAINT}`,
-            color: INK,
-            padding: '3px 6px',
+            boxSizing: 'border-box',
           }}
         />
       )}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { INK_SOFT } from '../common/parchment';
+import { INK_SOFT, subTabStyle } from '../common/parchment';
 import { BucketsSection } from '../EconomicChronicle/BucketsSection';
 import { ContractsSection } from '../EconomicChronicle/ContractsSection';
 import { CrownExpensesSection } from '../EconomicChronicle/CrownExpensesSection';
@@ -14,7 +14,7 @@ import type {
   EconomicsPage,
 } from '../EconomicChronicle/types';
 import { VenturesSection } from '../EconomicChronicle/VenturesSection';
-import { subTabStyle, TabHeading } from './shared';
+import { TabHeading } from './shared';
 
 const GOLD = '#f0c759';
 
@@ -53,7 +53,7 @@ export const EconomicsTab = (props: { economics: EconomicChronicleData }) => {
         {PAGES.map((entry) => (
           <div
             key={entry.key}
-            style={subTabStyle(GOLD, entry.key === page)}
+            style={subTabStyle(entry.key === page)}
             onClick={() => setPage(entry.key)}
           >
             {entry.name}

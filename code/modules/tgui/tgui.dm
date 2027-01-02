@@ -105,6 +105,7 @@
 			strict_mode = TRUE,
 			assets = list(
 				get_asset_datum(/datum/asset/simple/tgui),
+				get_asset_datum(/datum/asset/simple/namespaced/fontawesome),
 			))
 	else
 		initialization_deadline = world.time + TGUI_PING_TIMEOUT
@@ -126,6 +127,10 @@
 		/datum/asset/simple/namespaced/tgfont))
 	flush_queue |= window.send_asset(get_asset_datum(
 		/datum/asset/simple/roguefonts))
+	flush_queue |= window.send_asset(get_asset_datum(
+		/datum/asset/simple/parchment_art))
+	flush_queue |= window.send_asset(get_asset_datum(
+		/datum/asset/simple/menu_sounds))
 	flush_queue |= window.send_asset(get_asset_datum(
 		/datum/asset/json/icon_ref_map))
 	for(var/datum/asset/asset in src_object.ui_assets(user))
@@ -280,9 +285,17 @@
 			"key" = window_key,
 			"size" = window_size,
 			"locked" = user.client.prefs.tgui_lock,
-			"theme" = user.client.prefs.tgui_theme,
+			"theme" = "parchment",
 			"parchment_skin" = user.client.prefs.parchment_skin,
+			"textures" = user.client.prefs.ui_textures,
+			"texture" = user.client.prefs.tgui_texture,
+			"drawings" = user.client.prefs.ui_drawings,
 			"scale" = TRUE,
+		),
+		"menu_sounds" = list(
+			"enabled" = user.client.prefs.menu_sounds,
+			"set" = user.client.prefs.menu_sound_set,
+			"volume" = user.client.prefs.mastervol,
 		),
 		"client" = list(
 			"ckey" = user.client.ckey,

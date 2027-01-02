@@ -5,22 +5,16 @@ import type { BooleanLike } from 'tgui-core/react';
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
 import {
-  bannerStyle,
   compactButtonStyle,
-  FONT_BODY,
   FONT_SMALL,
   INK,
   INK_FAINT,
-  INK_SOFT,
-  PARCHMENT_SHADOW,
   ParchmentProgressBar,
   pageStyle,
   SEAL_AMBER,
   SEAL_BLUE,
   SEAL_GREEN,
   SEAL_RED,
-  sectionHeaderStyle,
-  titleStyle,
 } from './common/parchment';
 
 type Bodypart = {
@@ -88,31 +82,17 @@ const BLOOD_STEPS = [-100, -50, 50, 100];
 
 const compactPageStyle: CSSProperties = {
   ...pageStyle,
-  padding: '6px 12px 10px 12px',
+  padding: '10px',
 };
 
 const headerStyle: CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'space-between',
-  gap: '8px',
-  borderBottom: `1px solid ${INK_FAINT}`,
-  paddingBottom: '4px',
-  marginBottom: '4px',
 };
 
-const nameStyle: CSSProperties = {
-  ...titleStyle,
-  fontSize: '17px',
-  margin: 0,
-  textAlign: 'left',
-};
-
-const headingStyle: CSSProperties = {
-  ...sectionHeaderStyle,
-  fontSize: FONT_BODY,
-  marginTop: '8px',
-  marginBottom: '2px',
+const sheetStyle: CSSProperties = {
+  marginBottom: '10px',
 };
 
 const stripStyle: CSSProperties = {
@@ -121,8 +101,7 @@ const stripStyle: CSSProperties = {
   alignItems: 'center',
   columnGap: '16px',
   rowGap: '2px',
-  padding: '3px 0',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  padding: '5px 12px',
 };
 
 const statLabelStyle: CSSProperties = {
@@ -137,23 +116,8 @@ const inlineBarStyle: CSSProperties = {
   marginLeft: '6px',
 };
 
-const tableStyle: CSSProperties = {
-  width: '100%',
-  borderCollapse: 'collapse',
-};
-
-const headCellStyle: CSSProperties = {
-  textAlign: 'left',
-  fontSize: FONT_SMALL,
-  fontWeight: 'bold',
-  color: INK_SOFT,
-  padding: '0 4px',
-  borderBottom: `1px solid ${INK_FAINT}`,
-};
-
 const cellStyle: CSSProperties = {
-  padding: '1px 4px',
-  borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+  padding: '3px 12px',
   verticalAlign: 'middle',
 };
 
@@ -161,6 +125,11 @@ const actionCellStyle: CSSProperties = {
   ...cellStyle,
   whiteSpace: 'nowrap',
   textAlign: 'right',
+};
+
+const deadStyle: CSSProperties = {
+  color: SEAL_RED,
+  marginLeft: '12px',
 };
 
 const noteStyle: CSSProperties = {
@@ -230,35 +199,29 @@ export const HealPanel = () => {
   const { name, is_human, dead } = data;
 
   return (
-    <Window
-      title={`Heal: ${name}`}
-      width={640}
-      height={560}
-      theme="parchment"
-    >
+    <Window title={`Heal: ${name}`} width={680} height={560}>
       <Window.Content scrollable>
         <div style={compactPageStyle}>
-          <div style={headerStyle}>
-            <div style={nameStyle}>{name}</div>
-            <div>
-              <InkButton color={SEAL_GREEN} onClick={() => act('full_heal')}>
-                Full Heal
-              </InkButton>
-              <InkButton onClick={() => act('revive')}>Revive</InkButton>
-              {!!is_human && (
-                <InkButton onClick={() => act('modify_organs')}>
-                  Organs
+          <div className="Parchment__Sheet" style={sheetStyle}>
+            <div className="Parchment__Header" style={headerStyle}>
+              <div>Vitals{!!dead && <span style={deadStyle}>Dead</span>}</div>
+              <div>
+                <InkButton color={SEAL_GREEN} onClick={() => act('full_heal')}>
+                  Full Heal
                 </InkButton>
-              )}
+                <InkButton onClick={() => act('revive')}>Revive</InkButton>
+                {!!is_human && (
+                  <InkButton onClick={() => act('modify_organs')}>
+                    Organs
+                  </InkButton>
+                )}
+              </div>
+            </div>
+            <div className="Parchment__Rows">
+              <Vitals />
+              {!!is_human && <Blood />}
             </div>
           </div>
-          {!!dead && (
-            <div style={{ ...bannerStyle(SEAL_RED), padding: '2px 8px' }}>
-              Dead
-            </div>
-          )}
-          <Vitals />
-          {!!is_human && <Blood />}
           {!!is_human && <Limbs />}
           <Wounds />
         </div>
@@ -371,16 +334,16 @@ const Limbs = () => {
   const { bodyparts = [] } = data;
 
   return (
-    <>
-      <div style={headingStyle}>Limbs</div>
-      <table style={tableStyle}>
+    <div className="Parchment__Sheet" style={sheetStyle}>
+      <div className="Parchment__Header">Limbs</div>
+      <table className="Parchment__Table">
         <thead>
           <tr>
-            <th style={headCellStyle}>Limb</th>
-            <th style={headCellStyle}>Brute</th>
-            <th style={headCellStyle}>Burn</th>
-            <th style={headCellStyle}>Bleed</th>
-            <th style={headCellStyle} />
+            <th>Limb</th>
+            <th>Brute</th>
+            <th>Burn</th>
+            <th>Bleed</th>
+            <th />
           </tr>
         </thead>
         <tbody>
@@ -440,7 +403,7 @@ const Limbs = () => {
           ))}
         </tbody>
       </table>
-    </>
+    </div>
   );
 };
 
@@ -449,23 +412,25 @@ const Wounds = () => {
   const { wounds } = data;
 
   return (
-    <>
-      <div style={headingStyle}>Wounds</div>
+    <div className="Parchment__Sheet">
+      <div className="Parchment__Header">Wounds</div>
       {wounds.length === 0 ? (
-        <div style={{ color: INK_FAINT, fontStyle: 'italic' }}>
+        <div
+          style={{ color: INK_FAINT, fontStyle: 'italic', padding: '6px 12px' }}
+        >
           No wounds.
         </div>
       ) : (
-        <table style={tableStyle}>
+        <table className="Parchment__Table">
           <thead>
             <tr>
-              <th style={headCellStyle}>Limb</th>
-              <th style={headCellStyle}>Wound</th>
-              <th style={headCellStyle}>WHP</th>
-              <th style={headCellStyle}>Bleed</th>
-              <th style={headCellStyle}>Severity</th>
-              <th style={headCellStyle}>Pain</th>
-              <th style={headCellStyle} />
+              <th>Limb</th>
+              <th>Wound</th>
+              <th>WHP</th>
+              <th>Bleed</th>
+              <th>Severity</th>
+              <th>Pain</th>
+              <th />
             </tr>
           </thead>
           <tbody>
@@ -504,6 +469,6 @@ const Wounds = () => {
           </tbody>
         </table>
       )}
-    </>
+    </div>
   );
 };

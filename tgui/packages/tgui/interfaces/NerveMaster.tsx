@@ -3,9 +3,8 @@ import { Window } from '../layouts';
 import { formatMammon } from './common/format';
 import {
   compactButtonStyle,
-  pageStyle,
+  ParchmentPage,
   SEAL_AMBER,
-  sectionHeaderStyle,
 } from './common/parchment';
 import { StewardHeader } from './common/StewardHeader';
 import { DispatchesView } from './NerveMaster/DispatchesView';
@@ -19,10 +18,10 @@ export const NerveMaster = () => {
   const net = data.expected_rural_revenue - data.expected_wage_outlay;
 
   return (
-    <Window title="Nerve Master" width={860} height={640} theme="parchment">
+    <Window title="Nerve Master" width={860} height={640}>
       <Window.Content scrollable>
-        <div style={{ ...pageStyle, padding: '12px 20px 16px 20px' }}>
-          <StewardHeader title="Nerve Master" current="front">
+        <ParchmentPage style={{ padding: '12px 20px 16px 20px' }}>
+          <StewardHeader current="front">
             <span>Day {data.day}</span>
             <span>
               Treasury:{' '}
@@ -58,28 +57,30 @@ export const NerveMaster = () => {
 
           <DispatchesView data={data} />
 
-          <div style={sectionHeaderStyle}>Letter of Citizenry</div>
-          <div
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'baseline',
-              gap: '12px',
-            }}
-          >
-            <span>
-              Print a Letter of Citizenry, giving someone Resident status.
-              Useful as a reward.
-            </span>
-            <button
-              type="button"
-              style={compactButtonStyle()}
-              onClick={() => act('print_residency')}
+          <div className="Parchment__Card Parchment__Sheet">
+            <div className="Parchment__Header">Letter of Citizenry</div>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'baseline',
+                gap: '12px',
+              }}
             >
-              Print
-            </button>
+              <span>
+                Print a Letter of Citizenry, giving someone Resident status.
+                Useful as a reward.
+              </span>
+              <button
+                type="button"
+                style={compactButtonStyle()}
+                onClick={() => act('print_residency')}
+              >
+                Print
+              </button>
+            </div>
           </div>
-        </div>
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

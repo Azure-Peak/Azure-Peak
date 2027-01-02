@@ -48,7 +48,9 @@ export const GrimoirePointBuySection = ({
           (!isSelected &&
             (wouldExceed || selectedElsewhere || conflictsElsewhere));
         return (
-          <div
+          <button
+            type="button"
+ aria-disabled={isDisabled}
             key={spell.path}
             className={cls(
               'AspectPicker__pointbuy-entry',
@@ -95,7 +97,7 @@ export const GrimoirePointBuySection = ({
                 dangerouslySetInnerHTML={{ __html: spell.fluff_desc }}
               />
             )}
-          </div>
+          </button>
         );
       })}
     </div>

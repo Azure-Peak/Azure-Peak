@@ -8,7 +8,7 @@ import { baseKeymap } from 'prosemirror-commands';
 import { history } from 'prosemirror-history';
 import { keymap } from 'prosemirror-keymap';
 import { EditorState } from 'prosemirror-state';
-import { useEffect, useState } from 'react';
+import { type SyntheticEvent, useEffect, useState } from 'react';
 import { Box, Button, TextArea } from 'tgui-core/components';
 import { classes } from 'tgui-core/react';
 import {
@@ -16,8 +16,10 @@ import {
   markdownDecoratorPlugin,
   placeholderPlugin,
 } from './commands';
-import { schema } from './schema';
+import { createDoc, schema } from './schema';
 import { SelectionWidget } from './Toolbar';
+
+const stopPropagation = (event: SyntheticEvent) => event.stopPropagation();
 
 export type APMarkdownRichTextInputProps = {
   value: string;
@@ -78,6 +80,8 @@ export const APMarkdownRichTextInput = (
       className={classes(['APMRT', className])}
       height={height}
       width={width}
+      onKeyDown={stopPropagation}
+      onKeyUp={stopPropagation}
     >
       <Button.Checkbox
         className="APMRT__UseLegacyButton"
@@ -103,7 +107,7 @@ const APMRTInner = (props: APMRTInnerProps) => {
 
   const [editorState, setEditorState] = useState(
     EditorState.create({
-      doc: schema.nodes.doc.create(null, value ? schema.text(value) : null),
+      doc: createDoc(value),
       schema,
       plugins: [
         reactKeys(),
@@ -122,7 +126,7 @@ const APMRTInner = (props: APMRTInnerProps) => {
     }
 
     const tr = editorState.tr;
-    tr.replaceWith(0, tr.doc.content.size, value ? schema.text(value) : []);
+    tr.replaceWith(0, tr.doc.content.size, createDoc(value).content);
     setEditorState((s) => s.apply(tr));
   }, [value]);
 

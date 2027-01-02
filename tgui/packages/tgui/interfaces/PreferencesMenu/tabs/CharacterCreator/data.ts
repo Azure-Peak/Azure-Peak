@@ -5,6 +5,7 @@ import type { BooleanLike } from 'tgui-core/react';
 export type AllPagesData = {
   character_preview_view: string | null; // null indicates error
   preview_background: string | null; // null indicates error
+  preview_four_facings: BooleanLike;
   preview_boner_state: string;
 
   loaded_slot: number;
@@ -12,12 +13,71 @@ export type AllPagesData = {
   headshot_link: string | null; // null indicates unset
   headshot_artist_credit: string | null;
   headshot_artist_link: string | null;
+};
 
-  pq: TrustedHTML;
-  hide_pq: BooleanLike;
-  triumphs: number;
+export type FamiliarData = {
+  familiar?: FamiliarState;
+};
 
-  agevet: BooleanLike;
+export type FamiliarState = {
+  plane: string;
+  named: Record<string, BooleanLike>;
+  name: string | null;
+  pronouns: string;
+  voice_color: Color;
+  type: string | null;
+  headshot_link: string | null;
+  ooc_extra_link: string | null;
+  flavortext: string | null;
+  ooc_notes: string | null;
+  flavortext_cached: TrustedHTML | null;
+  ooc_notes_cached: TrustedHTML | null;
+};
+
+export type LoadoutData = {
+  loadout?: LoadoutState;
+};
+
+export type LoadoutChannel = 'primary' | 'detail' | 'altdetail';
+
+export type LoadoutItem = {
+  name: string;
+  desc: string;
+  category: string;
+  cost: number;
+  triumph_cost: number | null;
+  color_channels: LoadoutChannel[];
+  preview_layers:
+    | { icon: string; icon_state: string; color: string | null }[]
+    | null;
+  restricted: BooleanLike;
+};
+
+export type LoadoutPick = {
+  name: string;
+  color: Color | null;
+  detail_color: Color | null;
+  altdetail_color: Color | null;
+  custom_name: string | null;
+  custom_name_parsed: string | null;
+  custom_desc: string | null;
+  custom_desc_parsed: string | null;
+};
+
+export type LoadoutState = {
+  usable_restricted: string[];
+  max_points: number;
+  is_donator: BooleanLike;
+  triumph_discount: number;
+  donator_bonus: number;
+  can_revert: BooleanLike;
+  selected: LoadoutPick[];
+  total_cost: number;
+  total_triumph_cost: number;
+  effective_triumph_cost: number;
+  brush_color: Color | null;
+  can_undo: BooleanLike;
+  saved_loadouts: ({ name: string; count: number; cost: number } | null)[];
 };
 
 // --------------- AppearanceData ---------------
@@ -35,6 +95,8 @@ export type BodyData = {
   available_skin_tones: Record<string, string>;
   skin_tone: string; // VALUE of available_skin_tones
   body_size: number;
+  min_body_size: number;
+  max_body_size: number;
 
   update_mutant_colors: BooleanLike;
   use_mutcolor: BooleanLike;
@@ -66,11 +128,14 @@ export type Customizer = {
 export interface CustomizerChoice {
   template: string;
   name: string;
+  type: Path;
   accessory: Accessory | null; // null indicates no accessory
+  has_custom_hair?: BooleanLike;
 }
 
 export type Accessory = {
   name: string;
+  type: Path;
   colors: AccessoryColor[] | null; // null indicates accessory colors are not allowed
 };
 
@@ -102,6 +167,7 @@ export type Marking = {
 // --------------- ClassData ---------------
 export type ClassData = {
   joblessrole: string;
+  joblessrole_options: string[];
   classes: Class[];
 };
 
@@ -111,6 +177,7 @@ export type Class = {
   unavailable_details: string;
   spawn_positions: number;
   pref: ClassPreference | null; // null means "NEVER"
+  subprefs_set: BooleanLike;
 };
 
 export enum ClassAvailability {
@@ -151,20 +218,20 @@ export const CLASSAVAIL_NAME = {
 
 export const CLASSAVAIL_COLOR = {
   [ClassAvailability.AVAILABLE]: '',
-  [ClassAvailability.UNAVAILABLE_GENERIC]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_BANNED]: '#a70202',
-  [ClassAvailability.UNAVAILABLE_PLAYTIME]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_ACCOUNTAGE]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_PATRON]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_RACE]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_SEX]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_AGE]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_WTEAM]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_LASTCLASS]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_JOB_COOLDOWN]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_SLOTFULL]: '#6d6d6c',
-  [ClassAvailability.UNAVAILABLE_VIRTUESVICE]: '#a59461',
-  [ClassAvailability.UNAVAILABLE_PQ]: '#a59461',
+  [ClassAvailability.UNAVAILABLE_GENERIC]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_BANNED]: 'var(--pm-class-banned)',
+  [ClassAvailability.UNAVAILABLE_PLAYTIME]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_ACCOUNTAGE]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_PATRON]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_RACE]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_SEX]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_AGE]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_WTEAM]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_LASTCLASS]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_JOB_COOLDOWN]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_SLOTFULL]: 'var(--pm-class-full)',
+  [ClassAvailability.UNAVAILABLE_VIRTUESVICE]: 'var(--pm-class-locked)',
+  [ClassAvailability.UNAVAILABLE_PQ]: 'var(--pm-class-locked)',
 };
 
 export enum ClassPreference {
@@ -190,10 +257,11 @@ export type CustomDescriptor = {
   name: string;
   content: string | null; // null means unset
   prefix_display: string | null; // null indicates it is not prefixed
+  article_only: BooleanLike;
 };
 
 export type ExamineData = {
-  examine_theme: string | null; // null indicates unset
+  examine_theme: string;
   ooc_extra: string | null; // null indicates unset
   song_artist: string | null; // null indicates unset
   song_title: string | null; // null indicates unset
@@ -236,12 +304,15 @@ export type IdentityData = {
   species_sub_name: string;
   species_check: BooleanLike;
   race_title: string | null;
+  race_title_options: string[];
   race_bonus: string | null; // null indicates no race bonus
+  race_bonus_options: string[];
 
   nickname: string;
   pen_name: string | null; // null indicates unset
   highlight_color: Color;
   age: string;
+  possible_ages: string[];
 
   pronouns: string;
   titles_pref: string;
@@ -255,11 +326,9 @@ export type IdentityData = {
   favorite_dish: number; // bitflag
   favorite_drink: number; // bitflag
 
-  loadout_cost: number;
-  loadout_tri_cost: number;
-
   virtue_origin: string;
   free_language: string;
+  free_language_options: string[];
 
   selected_faith: string;
   selected_patron: string;
@@ -327,6 +396,7 @@ export type Quirk = {
 export type CharFlaw = {
   name: string;
   type: Path;
+  removable: BooleanLike;
   warning: BooleanLike;
   max_choices: number;
   picked_choices: { index: number; choice: string }[];

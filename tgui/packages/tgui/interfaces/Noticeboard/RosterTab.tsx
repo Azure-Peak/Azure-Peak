@@ -1,10 +1,11 @@
+import { classes } from 'tgui-core/react';
+
 import {
-  badgeStyle,
-  cardStyle,
   FONT_BODY,
   INK,
   INK_FAINT,
   INK_SOFT,
+  LOOSE_INK,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
@@ -13,6 +14,7 @@ import {
   subtitleStyle,
   titleStyle,
 } from '../common/parchment';
+import { PinnedSheet } from './PinnedSheet';
 import type { MercenaryEntry, TabProps } from './types';
 
 export const RosterTab = ({ data }: TabProps) => {
@@ -23,14 +25,8 @@ export const RosterTab = ({ data }: TabProps) => {
     (roster?.dnd_count ?? 0);
 
   return (
-    <>
-      <div
-        style={{
-          ...titleStyle,
-          fontSize: '20px',
-          marginTop: 6,
-        }}
-      >
+    <PinnedSheet>
+      <div style={{ ...titleStyle, fontSize: '20px', marginTop: 6 }}>
         Mercenary Roster
       </div>
       <div style={subtitleStyle}>
@@ -69,15 +65,15 @@ export const RosterTab = ({ data }: TabProps) => {
 
       <div
         style={{
-          color: INK_FAINT,
+          color: LOOSE_INK,
           textAlign: 'center',
-          padding: '12px 0 4px 0',
+          padding: '4px 0',
           fontSize: FONT_BODY,
         }}
       >
         Visit the Mercenary Statue for further contact.
       </div>
-    </>
+    </PinnedSheet>
   );
 };
 
@@ -89,11 +85,13 @@ const SummaryLine = ({
   total: number;
 }) => (
   <div
+    className="Parchment__Sheet"
     style={{
       textAlign: 'center',
       fontSize: FONT_BODY,
       color: INK,
-      padding: '4px 0 12px 0',
+      padding: '6px 12px',
+      marginBottom: 12,
     }}
   >
     Total: <b>{total}</b>
@@ -119,19 +117,15 @@ const RosterGroup = ({
   color: string;
   entries: MercenaryEntry[];
 }) => (
-  <div style={{ marginBottom: 12 }}>
-    <div style={{ marginBottom: 6 }}>
-      <span style={badgeStyle(color)}>{label}</span>
+  <div className="Parchment__Sheet" style={{ marginBottom: 12 }}>
+    <div className="Parchment__Header" style={{ color }}>
+      {label}
     </div>
     {entries.map((m, i) => (
       <div
         key={i}
-        style={{
-          ...cardStyle,
-          paddingTop: 4,
-          paddingBottom: 4,
-          marginBottom: 4,
-        }}
+        className={classes([i % 2 === 0 && 'Parchment__Row--odd'])}
+        style={{ padding: '6px 12px' }}
       >
         <div style={{ fontFamily: SERIF, fontSize: FONT_BODY, color: INK }}>
           <b>{m.name}</b>
@@ -164,6 +158,7 @@ const RosterGroup = ({
 
 const EmptyMessage = ({ text }: { text: string }) => (
   <div
+    className="Parchment__Sheet"
     style={{
       color: INK_FAINT,
       textAlign: 'center',

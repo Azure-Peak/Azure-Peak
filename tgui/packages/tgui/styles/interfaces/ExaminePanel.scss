@@ -1,0 +1,72 @@
+$pterra-skins: azurite, oaken, raneshen, gilbranze, psydonic, lingyue;
+
+.ExaminePanel__Prose {
+  padding: 0 9px;
+  font-synthesis-weight: auto;
+}
+
+@each $skin in $pterra-skins {
+  .theme-parchment-#{$skin} .ExaminePanel__Prose {
+    font-family: 'Pterra', Georgia, serif;
+  }
+}
+
+[class*='theme-parchment'] .Window.ExaminePanel {
+  .Window__rest {
+    background: var(--p-sheet) !important;
+  }
+
+  .Section {
+    border-color: transparent;
+    box-shadow: none !important;
+  }
+
+  .Section__title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 9px;
+    padding: 3px 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--p-title) 35%, transparent);
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .Section__titleText {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .Section__buttons {
+    position: static;
+    display: flex;
+    gap: 4px;
+    margin: 0;
+
+    .Button {
+      width: auto !important;
+      min-width: 48px !important;
+      height: 20px;
+      margin: 0;
+      padding: 0 8px;
+      border: 0;
+      border-bottom: 2px solid transparent !important;
+      border-radius: 0;
+      background: none !important;
+      box-shadow: none !important;
+      color: var(--p-ink-soft) !important;
+      font-size: 12px;
+      line-height: 18px;
+      text-shadow: none;
+    }
+
+    .Button:hover:not(.Button--disabled) {
+      color: var(--p-link-hover) !important;
+    }
+
+    .Button--selected {
+      border-bottom-color: var(--p-link) !important;
+      color: var(--p-link) !important;
+    }
+  }
+}

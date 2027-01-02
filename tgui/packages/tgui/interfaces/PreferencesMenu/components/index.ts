@@ -1,13 +1,16 @@
+export { AccessoryImage } from './AccessoryImage';
 export { CollapsibleShared } from './CollapsibleShared';
 export { ColorButton, ensureColorHash } from './ColorButton';
 export { CustomImageButton } from './CustomImageButton';
-export { HeadshotButton } from './HeadshotButton';
+export { Headshot, HeadshotLink } from './Headshot';
+export { KindTitle } from './KindTitle';
 export { LabeledGridList } from './LabeledGridList';
 export { LabeledListLikeTooltip } from './LabeledListLikeTooltip';
 export { MarkingImageButton } from './MarkingImageButton';
 export { PrefPopup, PrefPopupGuard } from './PrefPopup';
+export { ColorSwatch, PrefRow } from './PrefRow';
 export { QuirkDetails } from './QuirkDetails';
 export { SaveUndo } from './SaveUndo';
-export { SpriteAccessoryImageButton } from './SpriteAccessoryImageButton';
+export { SearchPicker } from './SearchPicker';
 export { TabCollapsible } from './TabCollapsible';
 export { VirtueDetails } from './VirtueDetails';

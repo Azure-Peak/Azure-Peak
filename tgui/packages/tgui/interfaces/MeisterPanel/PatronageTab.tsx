@@ -1,16 +1,14 @@
 import { useState } from 'react';
 
 import {
-  cardStyle,
   fieldLabelStyle,
-  fieldRowStyle,
   fieldValueStyle,
   INK_SOFT,
   inkButtonStyle,
   SEAL_AMBER,
-  sectionHeaderStyle,
   tabBarStyle,
   tabStyle,
+  SEAL_RED,
 } from '../common/parchment';
 import type { PatronRoster, PatronRosterStatic, TabProps } from './types';
 
@@ -24,7 +22,7 @@ export const PatronageTab = ({ data, act }: TabProps) => {
 
   if (!fundsWithPatronage.length) {
     return (
-      <div style={cardStyle}>
+      <div className="Parchment__Sheet Parchment__Card">
         <div style={{ color: INK_SOFT }}>You hold no patronage authority.</div>
       </div>
     );
@@ -34,7 +32,7 @@ export const PatronageTab = ({ data, act }: TabProps) => {
   const rosterStatic = data.patron_rosters_static[selectedFundId];
 
   return (
-    <div style={cardStyle}>
+    <div className="Parchment__Sheet Parchment__Card">
       {fundsWithPatronage.length > 1 && (
         <div style={tabBarStyle}>
           {fundsWithPatronage.map((f) => (
@@ -76,7 +74,7 @@ const RosterView = ({
 
   return (
     <>
-      <div style={sectionHeaderStyle}>{rosterStatic.label}</div>
+      <div className="Parchment__Header">{rosterStatic.label}</div>
       {!!rosterStatic.explanation &&
         (() => {
           const sigSplit = rosterStatic.explanation.lastIndexOf(' - ');
@@ -112,7 +110,7 @@ const RosterView = ({
             </div>
           );
         })()}
-      <div style={fieldRowStyle}>
+      <div className="Parchment__Field">
         <div style={fieldLabelStyle}>Roster</div>
         <div style={fieldValueStyle}>
           {enrolled} / {rosterStatic.cap} enrolled
@@ -125,14 +123,14 @@ const RosterView = ({
         </div>
       )}
       {roster.patrons.map((p) => (
-        <div key={p.ref} style={fieldRowStyle}>
+        <div key={p.ref} className="Parchment__Field">
           <div style={fieldValueStyle}>
             {p.name}
             {p.job ? `, the ${p.job}` : ''}
           </div>
           <button
             type="button"
-            style={inkButtonStyle({})}
+            style={inkButtonStyle({ color: SEAL_RED })}
             onClick={() =>
               act('revoke_patronage', {
                 fund_id: fundId,

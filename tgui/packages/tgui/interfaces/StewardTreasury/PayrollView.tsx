@@ -7,19 +7,28 @@ import {
   compactButtonStyle,
   FONT_SMALL,
   INK,
-  INK_FAINT,
   INK_SOFT,
   SEAL_AMBER,
-  sectionHeaderStyle,
+  SEAL_RED,
 } from '../common/parchment';
-import { bodyCell, buttonCell, headCell, rowStyle, tableStyle } from './table';
+import {
+  bodyCell,
+  buttonCell,
+  emptyStyle,
+  headCell,
+  headerStyle,
+  rowClass,
+  rowStyle,
+  tableStyle,
+} from './table';
 import { type Data, employedFor, type PayrollRow } from './types';
 
 const COLUMNS = 'minmax(0, 1fr) auto auto auto auto';
 
 const factionHeadingStyle: CSSProperties = {
   gridColumn: '1 / -1',
-  padding: '10px 6px 2px 6px',
+  padding: '6px 12px 3px 12px',
+  borderTop: '1px solid var(--p-button-edge)',
   fontSize: FONT_SMALL,
   fontWeight: 'bold',
   color: SEAL_AMBER,
@@ -40,7 +49,11 @@ const WageInput = (props: { row: PayrollRow }) => {
       {floor > 0 && (
         <span
           title="Charter minimum"
-          style={{ fontSize: FONT_SMALL, color: SEAL_AMBER, whiteSpace: 'nowrap' }}
+          style={{
+            fontSize: FONT_SMALL,
+            color: SEAL_AMBER,
+            whiteSpace: 'nowrap',
+          }}
         >
           min {formatMammon(floor)}m
         </span>
@@ -55,15 +68,8 @@ export const PayrollView = (props: { data: Data }) => {
   const { payroll } = data;
 
   return (
-    <div>
-      <div
-        style={{
-          ...sectionHeaderStyle,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'baseline',
-        }}
-      >
+    <div className="Parchment__Sheet">
+      <div className="Parchment__Header" style={headerStyle}>
         <span>Payroll</span>
         <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
           <button
@@ -84,36 +90,40 @@ export const PayrollView = (props: { data: Data }) => {
       </div>
       {payroll.length ? (
         <div style={tableStyle(COLUMNS)}>
-          <span style={headCell()}>Job</span>
-          <span style={headCell()}>Wage/dae</span>
-          <span style={headCell('right')}>Employed</span>
-          <span style={headCell('right')}>Total</span>
-          <span style={headCell()} />
+          <div style={rowStyle}>
+            <span style={headCell()}>Job</span>
+            <span style={headCell()}>Wage/dae</span>
+            <span style={headCell('right')}>Employed</span>
+            <span style={headCell('right')}>Total</span>
+            <span style={headCell()} />
+          </div>
           {payroll.map((row, i) => {
             const first = i === 0 || payroll[i - 1].faction !== row.faction;
             const employed = employedFor(data, row.job);
             return (
               <Fragment key={row.job}>
                 {first && (
-                  <div style={factionHeadingStyle}>{row.faction ?? 'Other'}</div>
+                  <div style={factionHeadingStyle}>
+                    {row.faction ?? 'Other'}
+                  </div>
                 )}
-                <div style={rowStyle}>
-                  <span style={{ ...bodyCell(first), color: INK }}>
+                <div className={rowClass(i)} style={rowStyle}>
+                  <span style={{ ...bodyCell(), color: INK }}>
                     <span style={{ overflowWrap: 'anywhere' }}>{row.job}</span>
                   </span>
-                  <div style={bodyCell(first)}>
+                  <div style={bodyCell()}>
                     <WageInput row={row} />
                   </div>
-                  <span style={{ ...bodyCell(first, 'right'), color: INK_SOFT }}>
+                  <span style={{ ...bodyCell('right'), color: INK_SOFT }}>
                     {employed}
                   </span>
-                  <span style={{ ...bodyCell(first, 'right'), color: INK }}>
+                  <span style={{ ...bodyCell('right'), color: INK }}>
                     {formatMammon(row.wage * employed)}m
                   </span>
-                  <div style={buttonCell(first)}>
+                  <div style={buttonCell}>
                     <button
                       type="button"
-                      style={compactButtonStyle()}
+                      style={compactButtonStyle({ color: SEAL_RED })}
                       onClick={() => act('remove_daily_pay', { job: row.job })}
                     >
                       Remove
@@ -125,9 +135,7 @@ export const PayrollView = (props: { data: Data }) => {
           })}
         </div>
       ) : (
-        <div style={{ color: INK_FAINT, fontStyle: 'italic' }}>
-          No daily payments set.
-        </div>
+        <div style={emptyStyle}>No daily payments set.</div>
       )}
     </div>
   );

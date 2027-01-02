@@ -15,12 +15,11 @@ import {
   INK,
   INK_FAINT,
   INK_SOFT,
-  pageStyle,
-  PARCHMENT_SHADOW,
+  machineTitle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   SEAL_GREEN,
-  sectionHeaderStyle,
   SERIF,
   subTabBarStyle,
   subTabStyle,
@@ -36,11 +35,7 @@ const HoardRow = (props: { entry: HoardEntry }) => {
   const isPayout = entry.kind === 'payout';
   const isPolicy = entry.kind === 'policy';
   const color = isPolicy ? INK_FAINT : isPayout ? SEAL_GREEN : SEAL_AMBER;
-  const whoLabel = isPolicy
-    ? 'by'
-    : isPayout
-      ? 'by'
-      : 'by';
+  const whoLabel = isPolicy ? 'by' : isPayout ? 'by' : 'by';
 
   return (
     <div
@@ -48,8 +43,7 @@ const HoardRow = (props: { entry: HoardEntry }) => {
         display: 'grid',
         gridTemplateColumns: '52px minmax(0, 1fr) 72px',
         columnGap: '8px',
-        padding: '3px 4px',
-        borderBottom: `1px dashed ${PARCHMENT_SHADOW}`,
+        padding: '4px 12px',
         fontFamily: SERIF,
         fontSize: FONT_BODY,
         color: INK,
@@ -76,23 +70,33 @@ const HoardTab = (props: { entries: HoardEntry[]; canRead: boolean }) => {
   const { entries, canRead } = props;
 
   return (
-    <div style={{ marginTop: '8px' }}>
-      <div style={{ ...sectionHeaderStyle, marginTop: '4px' }}>
+    <div className="Parchment__Sheet" style={{ marginTop: '8px' }}>
+      <div className="Parchment__Header">
         {starsIfIlliterate(`Hoard Ledger (${entries.length})`, canRead)}
       </div>
       {entries.length === 0 ? (
-        <div style={{ ...cardStyle, textAlign: 'center', color: INK_SOFT }}>
+        <div
+          style={{
+            padding: '10px 12px',
+            textAlign: 'center',
+            color: INK_SOFT,
+          }}
+        >
           {starsIfIlliterate('The hoard keeps no records yet.', canRead)}
         </div>
       ) : (
-        entries.map((entry, i) => <HoardRow key={i} entry={entry} />)
+        <div className="Parchment__Rows">
+          {entries.map((entry, i) => (
+            <HoardRow key={i} entry={entry} />
+          ))}
+        </div>
       )}
     </div>
   );
 };
 
 const LockedView = (props: { motto: string; canRead: boolean }) => (
-  <div style={pageStyle}>
+  <ParchmentPage>
     <div style={titleStyle}>
       {starsIfIlliterate(props.motto, props.canRead)}
     </div>
@@ -107,12 +111,15 @@ const LockedView = (props: { motto: string; canRead: boolean }) => (
     >
       It is locked.
     </div>
-  </div>
+    <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--octopus" />
+  </ParchmentPage>
 );
 
 export const Brassface = () => {
-  const { act, data } = useBackend<BrassfaceData>();
-  const [tab, setTab] = useState<'shop' | 'hoard' | 'orders' | 'market'>('shop');
+  const { act, data, config } = useBackend<BrassfaceData>();
+  const [tab, setTab] = useState<'shop' | 'hoard' | 'orders' | 'market'>(
+    'shop',
+  );
   const canRead = !!data.can_read;
   const isPublic = !!data.is_public;
   const locked = !!data.locked;
@@ -122,7 +129,7 @@ export const Brassface = () => {
 
   if (locked && !isPublic) {
     return (
-      <Window width={720} height={760} theme="parchment">
+      <Window title={machineTitle(config.title)} width={720} height={760}>
         <Window.Content scrollable>
           <LockedView motto={data.motto} canRead={canRead} />
         </Window.Content>
@@ -131,9 +138,9 @@ export const Brassface = () => {
   }
 
   return (
-    <Window width={720} height={760} theme="parchment">
+    <Window title={machineTitle(config.title)} width={720} height={760}>
       <Window.Content scrollable>
-        <div style={pageStyle}>
+        <ParchmentPage>
           <Header
             motto={data.motto}
             canRead={canRead}
@@ -256,7 +263,8 @@ export const Brassface = () => {
           {tab === 'hoard' && canAccessSecrets && (
             <HoardTab entries={data.hoard_log} canRead={canRead} />
           )}
-        </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--octopus" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

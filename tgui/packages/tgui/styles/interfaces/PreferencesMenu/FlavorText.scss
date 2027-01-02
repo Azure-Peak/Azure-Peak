@@ -1,0 +1,101 @@
+@use './Mixins' as *;
+
+.PreferencesMenu {
+  &__FlavorText {
+    &__Main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      height: 100%;
+      min-height: 480px;
+    }
+
+    &__Footer {
+      display: flex;
+      gap: 4px;
+
+      .Button {
+        margin: 0;
+
+        &:first-child {
+          margin-right: auto;
+        }
+      }
+    }
+  }
+
+  &__TextEditor {
+    display: flex;
+    @include sunken;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 300px;
+    padding: 1px 1px 6px;
+    border-radius: 3px;
+    background: var(--p-panel);
+
+    > * {
+      margin: 0 7px;
+    }
+
+    &__Header {
+      @include plate;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 30px;
+      margin: 0;
+      padding: 0 4px 0 7px;
+      border-radius: 2px 2px 0 0;
+
+      .Button,
+      .Dropdown {
+        margin: 0;
+      }
+    }
+
+    &__Title {
+      flex: 1;
+      overflow: hidden;
+      min-width: 0;
+      color: var(--section-title-color);
+      font-weight: bold;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .APMRT,
+    &__Preview {
+      flex: 1 1 0;
+      box-sizing: border-box;
+      min-height: 0;
+      font-synthesis-weight: auto;
+    }
+
+    &__Preview {
+      overflow-y: auto;
+      @include sunken;
+      padding: 6px;
+      border-radius: 2px;
+      background: var(--p-panel);
+    }
+
+    .APMRT {
+      width: auto;
+      margin: 0 7px;
+    }
+
+    .TextArea::placeholder,
+    .ProseMirror[data-placeholder]::before {
+      color: var(--color-label);
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    &__Unsaved .TextArea,
+    &__Unsaved .ProseMirror {
+      border-color: var(--color-bad) !important;
+    }
+  }
+}

@@ -401,6 +401,7 @@ const OrbitTargetButton = memo((props: OrbitTargetButtonProps) => {
         backgroundColor: appliedColor,
         color: textColor,
         border: `1px solid ${appliedColor}`,
+        outline: selected ? '2px solid var(--p-link)' : undefined,
       }
     : undefined;
 
@@ -414,7 +415,7 @@ const OrbitTargetButton = memo((props: OrbitTargetButtonProps) => {
         tooltip={item.tooltip}
         tooltipPosition="bottom-start"
       >
-        <Stack>
+        <Stack style={{ color: textColor }}>
           <Stack.Item>
             {item.displayName}
             {showRole &&
@@ -587,6 +588,7 @@ export const Orbit = () => {
                 // Collapsible only reads `open` on mount and our onClick replaces
                 // its toggle, so remount it whenever the stored state changes.
                 <Collapsible
+                  className="Button--icon Orbit__Heading"
                   key={`${section.key}-${!!openSections[section.key]}`}
                   open={!!openSections[section.key]}
                   onClick={() =>

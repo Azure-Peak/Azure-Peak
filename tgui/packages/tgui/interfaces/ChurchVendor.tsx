@@ -7,13 +7,12 @@ import {
   INK,
   INK_SOFT,
   inkButtonStyle,
-  pageStyle,
+  ParchmentPage,
   rulerStyle,
   SEAL_AMBER,
   subtitleStyle,
   tabBarStyle,
   tabStyle,
-  titleStyle,
 } from './common/parchment';
 
 type Requisition = {
@@ -60,10 +59,9 @@ export const ChurchVendor = () => {
     categories.find((category) => category.id === tab) ?? categories[0];
 
   return (
-    <Window width={600} height={540} theme="parchment">
+    <Window title="Holy See Requisitions" width={600} height={540}>
       <Window.Content scrollable>
-        <div style={pageStyle}>
-          <div style={titleStyle}>HOLY SEE REQUISITIONS</div>
+        <ParchmentPage>
           <div style={subtitleStyle}>
             Divine Favor:{' '}
             <b style={{ color: SEAL_AMBER }}>{data.divine_favor}</b>
@@ -107,7 +105,10 @@ export const ChurchVendor = () => {
               {showHistory ? (
                 data.purchase_history.length ? (
                   data.purchase_history.map((purchase) => (
-                    <div key={purchase.id} style={cardStyle}>
+                    <div
+                      key={purchase.id}
+                      className="Parchment__Sheet Parchment__Card"
+                    >
                       <div style={{ color: INK, fontWeight: 'bold' }}>
                         {purchase.item}
                       </div>
@@ -181,7 +182,8 @@ export const ChurchVendor = () => {
               )}
             </>
           )}
-        </div>
+          <div className="Parchment__Figure Parchment__Figure--foot Parchment__Figure--phoenix" />
+        </ParchmentPage>
       </Window.Content>
     </Window>
   );

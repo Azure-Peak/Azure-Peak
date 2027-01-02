@@ -1,0 +1,145 @@
+@use '../themes/parchment_mixins' as *;
+
+@mixin main-choice {
+  outline: 1px solid var(--p-link);
+  outline-offset: 1px;
+  color: var(--p-link) !important;
+}
+
+.Prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 8px;
+  color: var(--p-ink);
+  font-family: var(--p-font-family);
+  font-size: var(--p-font-body);
+
+  &__Message {
+    display: flex;
+    flex: 0 1 auto;
+    gap: 8px;
+    justify-content: space-between;
+    min-height: 34px;
+    padding: 6px 12px;
+    overflow-y: auto;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+
+    > :first-child {
+      flex: 1;
+      min-width: 0;
+    }
+
+    > .Button {
+      flex: none;
+      align-self: flex-start;
+      margin: 0;
+      border-color: transparent !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: var(--p-ink-soft);
+    }
+  }
+
+  &__Fill {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  &__Foot {
+    flex: none;
+    margin-top: auto;
+  }
+
+  &__Choices {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    justify-content: space-around;
+    margin-top: auto;
+
+    &--column {
+      flex-direction: column;
+    }
+
+    .Button {
+      margin: 0;
+    }
+
+    .Button--selected:not(.Button--color--transparent) {
+      @include raised;
+      @include main-choice;
+    }
+  }
+
+  .Input,
+  .TextArea {
+    background: var(--p-sheet) !important;
+  }
+
+  &__Search {
+    flex: none;
+  }
+
+  .ColorPicker {
+    padding: 6px 12px 10px;
+
+    .Section {
+      border: 0;
+      box-shadow: none !important;
+    }
+
+    .NumberInput {
+      background: var(--p-sheet);
+    }
+  }
+
+  &__List .Section__content {
+    padding: 0;
+  }
+
+  &__List .Button {
+    line-height: 24px;
+    transition: none;
+    animation: none;
+  }
+
+  &__List .Button,
+  &__List .Button__content {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .input-button__submit,
+  .input-button__cancel {
+    @include raised;
+    min-width: 104px;
+    color: var(--p-ink) !important;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+  }
+
+  .input-button__submit:not(.Button--disabled) {
+    @include main-choice;
+  }
+
+  .input-button__submit,
+  .input-button__cancel {
+    &:active:not(.Button--disabled) {
+      @include press-in;
+    }
+  }
+}
+
+.Window.Prompt__Window .Window__rest {
+  background: var(--p-face-bottom) !important;
+}
+
+.Prompt__Window .AlertModal__LoaderProgress {
+  background-color: var(--p-link);
+}

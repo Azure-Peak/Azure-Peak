@@ -3,13 +3,16 @@
 		"species_base_name" = pref_species.base_name,
 		"species_sub_name" = pref_species.sub_name,
 		"race_title" = length(pref_species.race_titles) ? (race_title || "None") : null,
+		"race_title_options" = list("None"),
 		"species_check" = spec_check(user),
 		"race_bonus" = null,
+		"race_bonus_options" = list(),
 
 		"nickname" = nickname,
 		"pen_name" = pen_name,
 		"highlight_color" = highlight_color,
 		"age" = age,
+		"possible_ages" = pref_species.possible_ages,
 
 		"pronouns" = pronouns,
 		"titles_pref" = titles_pref,
@@ -23,14 +26,13 @@
 		"favorite_dish" = favorite_dish,
 		"favorite_drink" = favorite_drink,
 
-		"loadout_cost" = 0,
-		"loadout_tri_cost" = 0,
 
 		"selected_faith" = null,
 		"selected_patron" = null,
 
 		"virtue_origin" = "[virtue_origin]",
 		"free_language" = "None",
+		"free_language_options" = list(),
 
 		"voice_type" = voice_type,
 		"voice_color" = voice_color,
@@ -59,6 +61,9 @@
 	data += ui_data_character_creator_identity_charflaws(user)
 
 	// Inline data
+	if(length(pref_species.race_titles))
+		data["race_title_options"] += pref_species.race_titles
+
 	if(LAZYLEN(pref_species.custom_selection))
 		var/race_bonus_display
 		if(race_bonus)
@@ -67,23 +72,15 @@
 					race_bonus_display = bonus
 					break
 		data["race_bonus"] = "[race_bonus_display]"
+		for(var/bonus in pref_species.custom_selection)
+			data["race_bonus_options"] += bonus
+
+	for(var/language_name in get_extra_language_choices())
+		data["free_language_options"] += language_name
 
 	if(ispath(extra_language, /datum/language))
 		var/datum/language/selected_lang = extra_language
 		data["free_language"] = selected_lang::name
-
-	var/loadout_cost = 0
-	var/loadout_tri_cost = 0
-	for(var/item_name in gear_list)
-		var/datum/loadout_item/LI = GLOB.loadout_items_by_name[item_name]
-		if(!LI)
-			continue
-		loadout_cost += LI.cost
-		if(LI.triumph_cost)
-			loadout_tri_cost += LI.triumph_cost
-
-	data["loadout_cost"] = loadout_cost
-	data["loadout_tri_cost"] = loadout_tri_cost
 
 	var/datum/faith/selected_faith = GLOB.faithlist[selected_patron.associated_faith]
 	data["selected_faith"] = selected_faith.name
@@ -139,6 +136,7 @@
 		UNTYPED_LIST_ADD(charflaws_data, list(
 			"name" = "[cf]",
 			"type" = "[cf.type]",
+			"removable" = cf.type != /datum/charflaw/noflaw,
 			"warning" = cf.needs_extra_vice && !has_extra_vice,
 			"max_choices" = cf.max_choices,
 			"picked_choices" = picked_data,

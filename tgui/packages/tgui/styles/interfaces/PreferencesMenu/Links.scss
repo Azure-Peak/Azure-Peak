@@ -1,0 +1,46 @@
+.PreferencesMenu {
+  .PreferencesMenu__LinkButton.Button {
+    display: block;
+    width: fit-content;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none !important;
+    box-shadow: none;
+    color: var(--p-link);
+    line-height: 24px;
+
+    &:hover {
+      color: var(--p-link-hover);
+      text-decoration: underline;
+    }
+
+    &.Button--color--bad {
+      color: var(--color-bad);
+    }
+  }
+
+  &__Hint {
+    border-bottom: 2px dotted var(--pm-hint-underline);
+  }
+
+  .Section__title .PreferencesMenu__Hint,
+  &__TextEditor__Title .PreferencesMenu__Hint,
+  &__Row .PreferencesMenu__Hint {
+    border-bottom: 0;
+    cursor: help;
+
+    &::after {
+      content: '\a0(?)';
+      color: var(--color-label);
+      font-size: 11px;
+      font-weight: normal;
+      letter-spacing: 0;
+    }
+
+    &:hover::after {
+      color: var(--p-link-hover);
+    }
+  }
+}
