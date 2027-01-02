@@ -21,6 +21,12 @@
 	grid_width = 32
 	grid_height = 32
 	var/fakename
+	var/obj/item/fake_type
+
+/obj/item/mattcoin/get_examine_icon(mob/user)
+	if(name == fakename)
+		return getTypeExamineIcon(fake_type)
+	return ..()
 
 /obj/item/mattcoin/get_mechanics_examine(mob/user)
 	. = ..()
@@ -32,7 +38,8 @@
 	become_hearing_sensitive()
 	update_icon()
 	SSroguemachine.scomm_machines += src
-	fakename = pick("gold ring", "rontz ring")
+	fake_type = pick(/obj/item/clothing/ring/gold, /obj/item/clothing/ring/ruby)
+	fakename = initial(fake_type.name)
 
 /obj/item/mattcoin/pickup(mob/living/user)
 	if(!HAS_TRAIT(user, TRAIT_FREEMAN))

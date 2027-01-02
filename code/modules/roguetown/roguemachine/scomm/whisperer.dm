@@ -28,6 +28,11 @@
 	else
 		return list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, HERESYDESC_INQUIS_WHISPERER)
 
+/obj/item/speakerinq/get_examine_icon(mob/user)
+	if(active_equipped)
+		return getTypeExamineIcon(/obj/item/clothing/ring/signet/psy)
+	return ..()
+
 /obj/item/speakerinq/get_mechanics_examine(mob/user)
 	. = ..()
 	. += span_info("A special enchantment conceals this object from the gazes of the masses-whom-need-not-know your work. While worn as a ring, this will look like a regular Psydonian signet ring.")
