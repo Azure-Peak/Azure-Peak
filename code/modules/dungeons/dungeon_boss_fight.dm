@@ -5,6 +5,7 @@
 		ADD_TRAIT(boss, TRAIT_ZOMBIE_IMMUNE, TRAIT_GENERIC)
 	living_bosses += WEAKREF(boss)
 	all_boss_refs += WEAKREF(boss)
+	fight_refs += WEAKREF(boss)
 	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
 	RegisterSignal(boss, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_boss_attacked))
 	RegisterSignal(boss, COMSIG_LIVING_HEALTH_UPDATE, PROC_REF(on_boss_health_update))
@@ -57,6 +58,8 @@
 		return
 	var/list/shell = list()
 	for(var/turf/tile as anything in room)
+		for(var/obj/item/mapped in tile)
+			boss_room_clutter[WEAKREF(mapped)] = TRUE
 		for(var/turf/neighbor in range(1, tile))
 			shell[neighbor] = TRUE
 	for(var/turf/tile as anything in shell)
@@ -205,12 +208,9 @@
 	return min(length(fighters), FELLOWSHIP_MAX_MEMBERS)
 
 /datum/dungeon/proc/scale_boss_fight()
-	if(!length(boss_guards) && !length(extra_bosses))
+	if(!length(boss_fight_spawns) && !length(extra_bosses))
 		return
 	fight_scale = count_fighters()
-	var/rung = get_fight_rung(fight_scale) + 1
-	var/mob/living/main_boss = boss_ref?.resolve()
-	var/list/guard_counts = (main_boss?.key && length(ghost_boss_guards)) ? ghost_boss_guards : boss_guards
 	var/list/guard_spots = list()
 	var/list/boss_spots = list()
 	for(var/obj/effect/landmark/dungeon_guard/boss_fight/spot as anything in shuffle(boss_fight_spawns))
@@ -218,39 +218,88 @@
 			boss_spots += spot
 		else
 			guard_spots += spot
-	var/extra_count = get_extra_boss_count(fight_scale)
-	var/guard_count = length(guard_counts) ? guard_counts[rung] : 0
-	if(extra_count)
-		spawn_boss_fighters(boss_spots, extra_count, TRUE)
-		guard_count = max(guard_count - extra_count, 0)
-		if(!horde_boss_fight)
-			guard_count = min(guard_count, max(fight_scale - length(living_bosses), 0))
-	if(challenge)
-		var/ghost_extras = challenge.fill_extra_bosses(get_other_bosses())
-		guard_count = max(guard_count - ghost_extras * DUNGEON_GHOST_EXTRA_BOSS_GUARDS + min(ghost_extras, extra_count), 0)
-	spawn_boss_fighters(guard_spots, guard_count)
+	spawn_extra_bosses(boss_spots, get_extra_boss_count(fight_scale))
+	var/ghost_extras = challenge ? challenge.fill_extra_bosses(get_other_bosses()) : 0
+	var/budget = get_guard_budget(ghost_extras)
+	var/list/standing = get_standing_guards()
+	budget -= trim_standing_guards(standing, budget)
+	spawn_boss_guards(guard_spots, budget, get_guard_cap() - length(standing))
 
-/datum/dungeon/proc/spawn_boss_fighters(list/spots, count, are_bosses = FALSE)
-	if(!length(spots) && !are_bosses)
-		return
+/datum/dungeon/proc/get_guard_budget(ghost_extras = 0)
+	. = max(fight_scale, 1) * (horde_boss_fight ? DUNGEON_HORDE_TP_PER_FIGHTER : DUNGEON_FIGHT_TP_PER_FIGHTER)
+	var/mob/living/main_boss = boss_ref?.resolve()
+	if(main_boss?.key)
+		. *= DUNGEON_FIGHT_GHOST_MULT
+	. -= (length(get_other_bosses()) + ghost_extras * 2) * DUNGEON_FIGHT_EXTRA_BOSS_TP
+	return max(., 0)
+
+/datum/dungeon/proc/get_guard_cap()
+	return max(fight_scale, 1) + (horde_boss_fight ? DUNGEON_HORDE_SPARE_GUARDS : DUNGEON_FIGHT_SPARE_GUARDS) - length(living_bosses)
+
+/datum/dungeon/proc/get_standing_guards()
+	. = list()
+	var/list/room = find_boss_room()
+	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
+		var/mob/living/guard = spawned_ref.resolve()
+		if(!guard || guard.stat == DEAD || guard.key || is_boss(guard) || !(FACTION_DUNGEON in guard.faction))
+			continue
+		if(get_turf(guard) in room)
+			. += guard
+
+/datum/dungeon/proc/trim_standing_guards(list/standing, budget)
+	. = 0
+	for(var/mob/living/guard as anything in standing)
+		. += initial_threat_point(guard.type)
+	var/list/players = get_players()
+	for(var/mob/living/guard as anything in shuffle(standing))
+		if(. <= budget)
+			return
+		if(length(players & viewers(world.view, guard)))
+			continue
+		. -= initial_threat_point(guard.type)
+		standing -= guard
+		qdel(guard)
+
+/datum/dungeon/proc/spawn_extra_bosses(list/spots, count)
 	for(var/i in 1 to count)
 		if(state != DUNGEON_STATE_OCCUPIED)
 			return
 		var/obj/effect/landmark/dungeon_guard/boss_fight/spot = length(spots) ? spots[(i - 1) % length(spots) + 1] : null
 		var/on_side2 = spot?.faction2 && occupier2
 		var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
-		var/mob_type = are_bosses ? holder.pick_extra_boss_type() : holder.pick_boss_guard_type(spot.ranged)
+		var/mob_type = holder.pick_extra_boss_type()
 		if(!mob_type)
 			return
-		var/atom/spawn_point = spot
-		if(!spot)
-			spawn_point = get_boss_side_turf()
-		else if(i > length(spots))
-			spawn_point = pick(get_group_turfs(spot))
-		var/mob/living/spawned = spawn_dungeon_mob(mob_type, spawn_point, on_side2)
-		if(are_bosses)
-			register_boss(spawned)
+		var/mob/living/spawned = spawn_dungeon_mob(mob_type, get_fighter_spawn_point(spots, i), on_side2)
+		register_boss(spawned)
 		challenge?.hold_fighter(spawned)
+
+/datum/dungeon/proc/spawn_boss_guards(list/spots, budget, cap)
+	if(!length(spots))
+		return
+	var/first = TRUE
+	for(var/i in 1 to cap)
+		if(state != DUNGEON_STATE_OCCUPIED)
+			return
+		var/obj/effect/landmark/dungeon_guard/boss_fight/spot = spots[(i - 1) % length(spots) + 1]
+		var/on_side2 = spot.faction2 && occupier2
+		var/datum/dungeon_faction/holder = on_side2 ? occupier2 : occupier
+		var/mob_type = holder.pick_boss_guard_type(spot.ranged, budget)
+		if(!mob_type && first)
+			mob_type = holder.pick_boss_guard_type(spot.ranged, budget * DUNGEON_FIGHT_MAX_OVERSHOOT)
+		if(!mob_type)
+			continue
+		first = FALSE
+		budget -= initial_threat_point(mob_type)
+		var/mob/living/spawned = spawn_dungeon_mob(mob_type, get_fighter_spawn_point(spots, i), on_side2)
+		fight_refs += WEAKREF(spawned)
+		challenge?.hold_fighter(spawned)
+
+/datum/dungeon/proc/get_fighter_spawn_point(list/spots, index)
+	if(!length(spots))
+		return get_boss_side_turf()
+	var/atom/spot = spots[(index - 1) % length(spots) + 1]
+	return index > length(spots) ? pick(get_group_turfs(spot)) : spot
 
 /datum/dungeon/proc/get_boss_side_turf()
 	var/list/turfs = get_group_turfs(boss_spawn)

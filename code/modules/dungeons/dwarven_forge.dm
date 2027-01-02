@@ -5,7 +5,6 @@
 	threat_bands_cleared = DWARVEN_FORGE_THREAT_BANDS
 	recommended_size = DWARVEN_FORGE_FELLOWSHIP_SIZE
 	clear_value = DWARVEN_FORGE_CLEAR_VALUE
-	boss_guards = DWARVEN_FORGE_BOSS_GUARDS
 	stash_rooms = DWARVEN_FORGE_STASH_ROOMS
 	stash_room_loot = DWARVEN_FORGE_STASH_ROOM_LOOT
 	stash_room_guards = DWARVEN_FORGE_STASH_ROOM_GUARDS

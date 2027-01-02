@@ -5,7 +5,6 @@
 	recommended_size = DESERT_PYRAMID_FELLOWSHIP_SIZE
 	clear_value = DESERT_PYRAMID_CLEAR_VALUE_MIN
 	clear_value_max = DESERT_PYRAMID_CLEAR_VALUE_MAX
-	boss_guards = DESERT_PYRAMID_BOSS_GUARDS
 	extra_bosses = list()
 	guard_spot_share = DESERT_PYRAMID_GUARD_SPOT_SHARE
 	lever_rooms = DESERT_PYRAMID_LEVER_ROOMS

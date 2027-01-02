@@ -35,7 +35,7 @@
 	H.dna.update_ui_block(DNA_HAIR_COLOR_BLOCK)
 	return ..()
 
-/datum/npc_body/mountain_dwarf/baroness/apply_name(mob/living/carbon/human/H, datum/name_culture/culture)
+/datum/npc_body/mountain_dwarf/baroness/apply_name(mob/living/carbon/human/H, datum/name_culture/culture, datum/name_culture/heritage)
 	if(!H)
 		return
 	H.real_name = "The Baroness"

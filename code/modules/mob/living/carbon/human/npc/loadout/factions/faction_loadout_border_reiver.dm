@@ -4,6 +4,7 @@
 	abstract_type = /datum/npc_archetype/border_reiver
 	job = "Border Reiver"
 	category = FACTION_REIVER
+	origin = /datum/virtue/origin/azuria
 	body = /datum/npc_body/border_reiver
 	armor_training = ARMOR_CLASS_MEDIUM
 	traits = list(TRAIT_STEELHEARTED)

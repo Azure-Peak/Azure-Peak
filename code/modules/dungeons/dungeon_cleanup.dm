@@ -112,7 +112,7 @@
 	if(layout)
 		end_run()
 	else if(boss_fight_active)
-		restock()
+		reset_boss_fight()
 
 /datum/dungeon/proc/on_empty_due()
 	empty_timer = null
@@ -120,7 +120,7 @@
 		return
 	if(!layout)
 		if(boss_fight_active)
-			restock()
+			reset_boss_fight()
 		return
 	if(has_fallen_players(count_living = TRUE))
 		end_run()
@@ -142,6 +142,102 @@
 		if(!mapped || mapped.stat == DEAD)
 			return TRUE
 	return FALSE
+
+/datum/dungeon/proc/reset_boss_fight()
+	var/boss_type = pick_boss_type(occupier)
+	if(!boss_type)
+		return
+	challenge?.end()
+	clear_boss_room()
+	unregister_bosses()
+	boss_ref = null
+	delete_mobs(fight_refs)
+	spawned_refs -= fight_refs
+	fight_refs.Cut()
+	return_survivors()
+	spawn_bosses(boss_type)
+	reset_levers(boss_levers)
+	ready_boss_fight()
+
+/datum/dungeon/proc/clear_boss_room()
+	var/list/room = find_boss_room()
+	var/list/spots = find_boss_room_exit(room)
+	if(!length(spots))
+		return
+	for(var/mob/living/fallen as anything in GLOB.mob_living_list.Copy())
+		if(isbrain(fallen) || is_boss(fallen) || !(get_turf(fallen) in room))
+			continue
+		if(!fallen.client && !fallen.mind && !had_player(fallen) && !is_tame(fallen))
+			continue
+		fallen.buckled?.unbuckle_mob(fallen, TRUE)
+		fallen.forceMove(pick(spots))
+	for(var/turf/tile as anything in room)
+		for(var/obj/item/dropped in tile)
+			if(can_clear_item(dropped))
+				dropped.forceMove(pick(spots))
+
+/datum/dungeon/proc/can_clear_item(obj/item/dropped)
+	if(dropped.anchored || (dropped.item_flags & ABSTRACT) || dropped.GetComponent(/datum/component/dungeon_gear))
+		return FALSE
+	if(istype(dropped, /obj/item/bodypart))
+		var/obj/item/bodypart/limb = dropped
+		if(limb.original_owner && !limb.original_owner.mind && !had_player(limb.original_owner))
+			return FALSE
+	var/datum/weakref/item_ref = WEAKREF(dropped)
+	return !boss_room_clutter[item_ref] && !(item_ref in loot_refs) && !(item_ref in reward_refs)
+
+/datum/dungeon/proc/find_boss_room_exit(list/room)
+	var/list/gate_tiles = get_boss_gate_tiles()
+	var/list/exits = list()
+	for(var/turf/tile as anything in room)
+		for(var/direction in GLOB.cardinals)
+			var/turf/outside = get_step(tile, direction)
+			if(!is_boss_room_exit(outside, gate_tiles))
+				continue
+			for(var/i in 1 to DUNGEON_BOSS_EXIT_DEPTH)
+				outside = get_step(outside, direction)
+				if(!is_boss_room_exit(outside, gate_tiles))
+					break
+			if(is_outside_boss_room(outside, room, gate_tiles))
+				exits |= outside
+	if(!length(exits))
+		return list()
+	var/turf/chosen = exits[1]
+	var/obj/trigger = get_boss_trigger()
+	if(trigger)
+		for(var/turf/outside as anything in exits)
+			if(get_dist(outside, trigger) < get_dist(chosen, trigger))
+				chosen = outside
+	. = list(chosen)
+	for(var/direction in GLOB.cardinals)
+		var/turf/neighbor = get_step(chosen, direction)
+		if(is_outside_boss_room(neighbor, room, gate_tiles))
+			. += neighbor
+
+/datum/dungeon/proc/get_boss_gate_tiles()
+	. = list()
+	for(var/obj/structure/boss_gate as anything in boss_gates)
+		if(istype(boss_gate, /obj/structure/gate))
+			var/obj/structure/gate/wide_gate = boss_gate
+			. |= wide_gate.turfsy
+		else
+			. |= get_turf(boss_gate)
+
+/datum/dungeon/proc/get_boss_trigger()
+	for(var/obj/structure/lever/dungeon/lever as anything in boss_levers)
+		if(lever.z == boss_spawn.z)
+			return lever
+	for(var/obj/structure/winch/winch as anything in SSdungeons.boss_winches)
+		if(winch.dungeon == src && winch.z == boss_spawn.z)
+			return winch
+
+/datum/dungeon/proc/is_boss_room_exit(turf/tile, list/gate_tiles)
+	if(!tile)
+		return FALSE
+	return (tile in gate_tiles) || (locate(/obj/effect/oneway/dungeon_fog) in tile) || (locate(/obj/effect/dungeon_fight_trigger) in tile)
+
+/datum/dungeon/proc/is_outside_boss_room(turf/tile, list/room, list/gate_tiles)
+	return tile && !(tile in room) && !(tile in gate_tiles) && !is_boss_room_edge(tile) && !tile.is_blocked_turf(TRUE)
 
 /datum/dungeon/proc/restock()
 	var/boss_type = pick_boss_type(occupier)

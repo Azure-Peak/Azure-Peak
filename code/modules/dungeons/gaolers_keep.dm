@@ -5,7 +5,6 @@
 	recommended_size = GAOLERS_KEEP_FELLOWSHIP_SIZE
 	clear_value = GAOLERS_KEEP_CLEAR_VALUE_MIN
 	clear_value_max = GAOLERS_KEEP_CLEAR_VALUE_MAX
-	boss_guards = GAOLERS_KEEP_BOSS_GUARDS
 	lever_rooms = GAOLERS_KEEP_LEVER_ROOMS
 	lever_room_loot = GAOLERS_KEEP_LEVER_ROOM_LOOT
 	lever_room_guards = GAOLERS_KEEP_LEVER_ROOM_GUARDS

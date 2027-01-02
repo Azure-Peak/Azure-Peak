@@ -58,6 +58,7 @@
 /datum/npc_archetype/infamous/wretch/deserter
 	name = "Deserter"
 	job = "Deserter"
+	origin = /datum/virtue/origin/azuria
 	body = /datum/npc_body/northern_commoner/outlaw/battlemaster
 	stat_modifiers = list("strength" = 2, "willpower" = 2, "intelligence" = 1, "constitution" = 1, "perception" = 1)
 	armor_training = ARMOR_CLASS_MEDIUM
@@ -84,6 +85,7 @@
 /datum/npc_archetype/infamous/wretch/disgraced_knight
 	name = "Disgraced Knight"
 	job = "Disgraced Knight"
+	origin = /datum/virtue/origin/azuria
 	body = /datum/npc_body/northern_commoner/outlaw/tank
 	stat_modifiers = list("willpower" = 3, "constitution" = 2, "strength" = 2, "perception" = 2)
 	armor_training = ARMOR_CLASS_HEAVY
@@ -140,6 +142,10 @@
 	abstract_type = /datum/npc_archetype/infamous/wretch/mistwalker
 	name = "Mistwalker"
 	job = "Mistwalker"
+	origin = list(
+		/datum/virtue/origin/kazengun,
+		/datum/virtue/origin/lingyue,
+	)
 	body = /datum/npc_body/northern_commoner/outlaw/ruma
 	brawl = SKILL_LEVEL_JOURNEYMAN
 	survival = SKILL_LEVEL_EXPERT
@@ -223,6 +229,7 @@
 /datum/npc_archetype/infamous/wretch/poacher
 	name = "Poacher"
 	job = "Poacher"
+	origin = /datum/virtue/origin/azuria
 	patron = NPC_MARTIAL_PATRONS
 	body = /datum/npc_body/northern_commoner/outlaw/ranger
 	stat_modifiers = list("perception" = 3, "speed" = 2, "willpower" = 2, "constitution" = 1)
@@ -354,6 +361,7 @@
 	abstract_type = /datum/npc_archetype/infamous/wretch/heretic_azurcaephan
 	name = "Heretic Azurcaephan"
 	job = "Heretic Azurcaephan"
+	origin = /datum/virtue/origin/azuria
 	body = /datum/npc_body/northern_commoner/outlaw/paladin
 	stat_modifiers = list("willpower" = 2, "strength" = 1, "intelligence" = 1, "perception" = 1, "constitution" = 1)
 	player_statpack = /datum/statpack/physical/tactician

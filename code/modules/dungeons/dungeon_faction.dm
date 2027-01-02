@@ -77,13 +77,16 @@
 	for(var/path in .)
 		.[path] *= max(initial_threat_point(path), 1)
 
-/datum/dungeon_faction/proc/pick_boss_guard_type(ranged = FALSE)
+/datum/dungeon_faction/proc/pick_boss_guard_type(ranged = FALSE, budget = INFINITY)
 	var/list/candidates
 	if(length(boss_guard_types))
 		candidates = boss_guard_types.Copy()
 	else
 		candidates = get_guard_types()
 		candidates -= quest_faction?.boss_mob_types
+	for(var/path in candidates.Copy())
+		if(initial_threat_point(path) > budget)
+			candidates -= path
 	if(!length(candidates))
 		return null
 	return pickweight(ranged ? prefer_ranged(candidates) : candidates)

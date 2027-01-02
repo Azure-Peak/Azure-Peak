@@ -9,9 +9,6 @@
 	threat_bands_cleared = BOG_MAN_FORT_THREAT_BANDS
 	recommended_size = BOG_MAN_FORT_FELLOWSHIP_SIZE
 	clear_value = BOG_MAN_FORT_CLEAR_VALUE
-	boss_guards = BOG_MAN_FORT_BOSS_GUARDS
-	ghost_boss_guards = BOG_MAN_FORT_GHOST_BOSS_GUARDS
-	extra_bosses = BOG_MAN_FORT_EXTRA_BOSSES
 	lever_rooms = BOG_MAN_FORT_LEVER_ROOMS
 	lever_room_loot = BOG_MAN_FORT_LEVER_ROOM_LOOT
 	lever_room_guards = BOG_MAN_FORT_LEVER_ROOM_GUARDS

@@ -134,6 +134,9 @@
 	id = NPC_PATRON_AMULET
 
 /datum/npc_loadout/armor/light/rogue_routier_shieldman
+	scavenged_from = list(
+		/obj/item/clothing/suit/roguetown/armor/plate/cuirass/fencer = /obj/item/clothing/suit/roguetown/armor/plate/cuirass/iron,
+	)
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/knight/skettle/iron
 	head_aesthetic = /obj/item/clothing/head/roguetown/decoration/featherplume/otavan
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
@@ -169,22 +172,37 @@
 	)
 
 /datum/npc_loadout/weapon/rogue_routier_vougier
+	scavenged_from = list(
+		/obj/item/rogueweapon/halberd/glaive = /obj/item/rogueweapon/eaglebeak/lucerne,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	r_hand = /obj/item/rogueweapon/halberd/glaive
 
 /datum/npc_loadout/weapon/rogue_routier_guisarmier
+	scavenged_from = list(
+		/obj/item/rogueweapon/spear/billhook = /obj/item/rogueweapon/spear/improvisedbillhook,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	r_hand = /obj/item/rogueweapon/spear/billhook
 
 /datum/npc_loadout/weapon/rogue_routier_sergeant
+	scavenged_from = list(
+		/obj/item/rogueweapon/mace/warhammer/steel = /obj/item/rogueweapon/mace/warhammer,
+	)
 	r_hand = /obj/item/rogueweapon/mace/warhammer/steel
 	l_hand = /obj/item/rogueweapon/shield/heater
 
 /datum/npc_loadout/weapon/rogue_routier_shield
+	scavenged_from = list(
+		/obj/item/rogueweapon/sword/short/falchion = /obj/item/rogueweapon/sword/short/messer/iron,
+	)
 	r_hand = /obj/item/rogueweapon/sword/short/falchion
 	l_hand = /obj/item/rogueweapon/shield/tower
 
 /datum/npc_loadout/weapon/rogue_routier_crossbow
+	scavenged_from = list(
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/iron,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 	beltr = /obj/item/quiver/bolt/standard

@@ -6,9 +6,7 @@
 	threat_bands_cleared = GETHSMANE_THREAT_BANDS
 	recommended_size = GETHSMANE_FELLOWSHIP_SIZE
 	clear_value = GETHSMANE_CLEAR_VALUE
-	boss_guards = GETHSMANE_BOSS_GUARDS
 	horde_boss_fight = TRUE
-	ghost_boss_guards = GETHSMANE_GHOST_BOSS_GUARDS
 	lever_rooms = GETHSMANE_LEVER_ROOMS
 	lever_room_loot = GETHSMANE_LEVER_ROOM_LOOT
 	lever_room_guards = GETHSMANE_LEVER_ROOM_GUARDS

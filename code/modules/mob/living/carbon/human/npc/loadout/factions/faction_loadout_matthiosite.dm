@@ -5,6 +5,7 @@
 	job = "Matthiosite"
 	category = FACTION_DUNDEAD
 	faction_tag = FACTION_DUNDEAD
+	origin = /datum/virtue/origin/azuria
 	threat_point = THREAT_HIGH
 	body = /datum/npc_body/northern_commoner/soldier/matthiosite
 	patron = /datum/patron/inhumen/matthios
@@ -173,6 +174,9 @@
 	r_hand = /obj/item/rogueweapon/huntingknife/idagger/steel
 
 /datum/npc_loadout/weapon/matthiosite_crossbow
+	scavenged_from = list(
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/iron,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 	beltr = /obj/item/quiver/bolt/standard

@@ -7,9 +7,7 @@
 	threat_bands_cleared = TARICHEA_MANOR_THREAT_BANDS
 	recommended_size = TARICHEA_MANOR_FELLOWSHIP_SIZE
 	clear_value = TARICHEA_MANOR_CLEAR_VALUE
-	boss_guards = TARICHEA_MANOR_BOSS_GUARDS
 	horde_boss_fight = TRUE
-	ghost_boss_guards = TARICHEA_MANOR_GHOST_BOSS_GUARDS
 	lever_rooms = TARICHEA_MANOR_LEVER_ROOMS
 	lever_room_loot = TARICHEA_MANOR_LEVER_ROOM_LOOT
 	lever_room_guards = TARICHEA_MANOR_LEVER_ROOM_GUARDS

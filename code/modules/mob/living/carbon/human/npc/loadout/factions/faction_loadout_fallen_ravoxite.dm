@@ -2,6 +2,7 @@
 
 /datum/npc_archetype/fallen_ravoxite
 	abstract_type = /datum/npc_archetype/fallen_ravoxite
+	origin = /datum/virtue/origin/azuria
 	tactics = NPC_TACTICS_BASIC
 	job = "Fallen Ravoxite"
 	category = FACTION_BANDITS

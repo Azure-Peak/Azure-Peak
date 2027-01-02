@@ -122,6 +122,9 @@
 	)
 
 /datum/npc_loadout/weapon/rogue_dwarf_crossbow
+	scavenged_from = list(
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/iron,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 	beltr = /obj/item/quiver/bolt/standard

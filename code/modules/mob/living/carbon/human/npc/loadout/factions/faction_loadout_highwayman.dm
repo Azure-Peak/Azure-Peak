@@ -1,6 +1,7 @@
 //** ARCHETYPES **//
 
 /datum/npc_archetype/highwayman
+	origin = /datum/virtue/origin/azuria
 	tactics = NPC_TACTICS_BASIC
 	name = "Highwayman"
 	job = "Highwayman"

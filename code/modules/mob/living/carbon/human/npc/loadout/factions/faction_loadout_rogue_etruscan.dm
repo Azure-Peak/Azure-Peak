@@ -136,6 +136,10 @@
 	id = NPC_PATRON_AMULET
 
 /datum/npc_loadout/armor/light/rogue_etruscan_shieldman
+	scavenged_from = list(
+		/obj/item/clothing/head/roguetown/helmet/heavy/barbute = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/iron,
+		/obj/item/clothing/suit/roguetown/armor/brigandine/light/etruscan = /obj/item/clothing/suit/roguetown/armor/chainmail/light/iron,
+	)
 	head = /obj/item/clothing/head/roguetown/helmet/heavy/barbute
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/iron
 	armor = /obj/item/clothing/suit/roguetown/armor/brigandine/light/etruscan
@@ -211,18 +215,31 @@
 	)
 
 /datum/npc_loadout/weapon/rogue_etruscan_pike
+	scavenged_from = list(
+		/obj/item/rogueweapon/spear/boar = /obj/item/rogueweapon/spear,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	r_hand = /obj/item/rogueweapon/spear/boar
 
 /datum/npc_loadout/weapon/rogue_etruscan_shield
+	scavenged_from = list(
+		/obj/item/rogueweapon/sword = /obj/item/rogueweapon/sword/iron,
+	)
 	r_hand = /obj/item/rogueweapon/sword
 	l_hand = /obj/item/rogueweapon/shield/buckler
 
 /datum/npc_loadout/weapon/rogue_etruscan_duelist
+	scavenged_from = list(
+		/obj/item/rogueweapon/sword/rapier = /obj/item/rogueweapon/sword/iron,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/parrying = /obj/item/rogueweapon/huntingknife/idagger,
+	)
 	r_hand = /obj/item/rogueweapon/sword/rapier
 	l_hand = /obj/item/rogueweapon/huntingknife/idagger/steel/parrying
 
 /datum/npc_loadout/weapon/rogue_etruscan_crossbow
+	scavenged_from = list(
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/iron,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 	beltr = /obj/item/quiver/bolt/standard
