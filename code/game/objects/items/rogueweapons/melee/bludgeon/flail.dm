@@ -197,7 +197,7 @@
 	associated_skill = /datum/skill/combat/whipsflails
 	anvilrepair = /datum/skill/craft/carpentry
 	dropshrink = 0.9
-	wdefense = 4
+	wdefense = 2
 	resistance_flags = FLAMMABLE
 
 /obj/item/rogueweapon/flail/peasantwarflail/getonmobprop(tag)
