@@ -885,7 +885,7 @@
 		else if(HAS_TRAIT_FROM(user, TRAIT_BADTRAINER, REF(src)))
 			. += span_nicegreen("This is my mentor.")
 
-		// only bath-house workers and other bath-house agents can recognize bath-house agents
+		// only bathhouse workers and other bathhouse agents can recognize bathhouse agents
 		if(HAS_TRAIT(src, TRAIT_AGENT_BATHHOUSE) && ishuman(user))
 			var/mob/living/carbon/human/bath_viewer = user
 			if((bath_viewer.job in GLOB.bathhouse_positions) || HAS_TRAIT(bath_viewer, TRAIT_AGENT_BATHHOUSE))

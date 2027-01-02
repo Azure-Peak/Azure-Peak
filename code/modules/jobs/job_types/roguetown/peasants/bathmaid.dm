@@ -31,6 +31,16 @@
 		/datum/advclass/bathworker/harlot,
 		/datum/advclass/bathworker/courtesan
 	)
+	has_subprefs = TRUE
+	default_subprefs = list("favorite_advclass" = null, "rosewall_ad" = null)
+
+/datum/job/roguetown/bathworker/Topic(href, list/href_list)
+	if(href_list["rosewall_ad"])
+		edit_rosewall_preset(usr)
+	. = ..()
+
+/datum/job/roguetown/bathworker/update_subprefs_window(mob/user)
+	show_rosewall_subprefs(user)
 
 /datum/outfit/job/roguetown/bathworker
 	name = "Bathhouse Attendant"
@@ -62,6 +72,11 @@
 		/datum/skill/craft/crafting = SKILL_LEVEL_JOURNEYMAN,
 		/datum/skill/misc/lockpicking = SKILL_LEVEL_NOVICE,
 	)
+
+// Harlot and Courtesan are subtypes, so they inherit this too
+/datum/advclass/bathworker/post_equip(mob/living/carbon/human/H)
+	. = ..()
+	apply_rosewall_preset(H)
 
 /datum/outfit/job/roguetown/bathworker/attendant/pre_equip(mob/living/carbon/human/H)
 	..()

@@ -1,3 +1,7 @@
+#define PEDDLER_ACCESS_MATRON "Bathmatron only"
+#define PEDDLER_ACCESS_ATTENDANT "Bath Attendants"
+#define PEDDLER_ACCESS_ANYONE "Anyone"
+
 /obj/structure/roguemachine/vendor
 	name = "PEDDLER"
 	desc = "A half-alive magitech vending machine. The stomach of this thing can be stuffed with fun things to buy. Be mindful, however; for while its favorite snack is coinage, the limits of \
@@ -23,6 +27,14 @@
 	. = ..()
 	. += span_info("Owners of the storefront's PEDDLER can unlock it. They can then restock wares and vend whatever coinage might've been earned from completed sales.")
 	. += span_info("Left-clicking a PEDDLER with an open hand allows you to browse and purchase its wares. Click on the 'Stored Mammon' option to retrieve any coinage or change left behind.")
+
+/// Whether this user may draw the stored profits of an unlocked PEDDLER.
+/obj/structure/roguemachine/vendor/proc/can_withdraw_gain(mob/living/carbon/human/user)
+	return TRUE
+
+/// Extra lines shown only while the PEDDLER is unlocked.
+/obj/structure/roguemachine/vendor/proc/unlocked_options(mob/user)
+	return ""
 
 /obj/structure/roguemachine/vendor/proc/get_group_items(param)
 	// Accepts either:
@@ -174,6 +186,8 @@
 	if(href_list["withdrawgain"])
 		if(!usr.canUseTopic(src, BE_CLOSE) || locked)
 			return
+		if(!can_withdraw_gain(usr))
+			return
 		if(ishuman(usr) && wgain > 0)
 			budget2change(wgain, usr)
 			wgain = 0
@@ -241,6 +255,9 @@
 			contents += "<a href='?src=[REF(src)];change=1'>[stars("Stored Mammon:")]</a> [budget]<BR>"
 		else
 			contents += "<a href='?src=[REF(src)];withdrawgain=1'>[stars("Stored Profits:")]</a> [wgain]<BR>"
+
+	if(!locked)
+		contents += unlocked_options(user)
 
 	contents += "</center>"
 
@@ -380,7 +397,41 @@
 	will_hawk = FALSE
 
 /obj/structure/roguemachine/vendor/bathhouse
+	name = "DEALER"
 	keycontrol = "nightmaiden"
+	var/withdraw_access = PEDDLER_ACCESS_ATTENDANT 	// Who may draw the profits, the Bathmaster/Bathmatron always can.
+
+/obj/structure/roguemachine/vendor/bathhouse/can_withdraw_gain(mob/living/carbon/human/user)
+	if(withdraw_access == PEDDLER_ACCESS_ANYONE || user.job == "Bathmaster")
+		return TRUE
+	if(withdraw_access == PEDDLER_ACCESS_ATTENDANT && user.job == "Bathhouse Attendant")
+		return TRUE
+	user << browse(null, "window=VENDORTHING")
+	var/def_zone = (user.active_hand_index == 2) ? BODY_ZONE_PRECISE_R_HAND : BODY_ZONE_PRECISE_L_HAND
+	arcyne_strike(user, user, null, 10, def_zone, BCLASS_STAB, spell_name = "PEDDLER bite", skip_animation = TRUE, skip_message = TRUE, exact_zone = TRUE, no_crit = TRUE)
+	playsound(src, 'sound/items/beartrap.ogg', 100, TRUE)
+	to_chat(user, span_danger("The [src] bites my hand!"))
+	user.visible_message(span_warning("[src] snaps at [user]'s hand!"), ignored_mobs = list(user))
+	return FALSE
+
+/obj/structure/roguemachine/vendor/bathhouse/unlocked_options(mob/living/carbon/human/user)
+	if(ishuman(user) && user.job == "Bathmaster")
+		return "Profit access: <a href='?src=[REF(src)];cycleaccess=1'>[withdraw_access]</a><BR>"
+	return "Profit access: [withdraw_access]<BR>"
+
+/obj/structure/roguemachine/vendor/bathhouse/Topic(href, href_list)
+	if(href_list["cycleaccess"] && ishuman(usr) && !locked && usr.canUseTopic(src, BE_CLOSE))
+		var/mob/living/carbon/human/H = usr
+		if(H.job == "Bathmaster") // Only the Bathmaster/Bathmatron may change this
+			switch(withdraw_access)
+				if(PEDDLER_ACCESS_ATTENDANT)
+					withdraw_access = PEDDLER_ACCESS_ANYONE
+				if(PEDDLER_ACCESS_ANYONE)
+					withdraw_access = PEDDLER_ACCESS_MATRON
+				else
+					withdraw_access = PEDDLER_ACCESS_ATTENDANT
+			playsound(loc, 'sound/misc/beep.ogg', 100, FALSE, -1)
+	. = ..() // the parent redraws the window
 
 /obj/structure/roguemachine/vendor/inn/Initialize(mapload)
 	. = ..()
@@ -746,3 +797,7 @@
 		held_items[P]["NAME"] = P.name
 		held_items[P]["PRICE"] = 0
 //PILGRIM END
+
+#undef PEDDLER_ACCESS_MATRON
+#undef PEDDLER_ACCESS_ATTENDANT
+#undef PEDDLER_ACCESS_ANYONE

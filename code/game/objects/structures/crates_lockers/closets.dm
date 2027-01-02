@@ -305,7 +305,7 @@
 			if(user.cmode)
 				if(!do_after(user, 10, TRUE, src))
 					break
-			if(K.lockhash == lockhash)
+			if(K.fits_lock(lockhash))
 				togglelock(user)
 				break
 			else
@@ -314,7 +314,7 @@
 		return
 	else
 		var/obj/item/roguekey/K = I
-		if(K.lockhash == lockhash || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton))
+		if(K.fits_lock(lockhash) || istype(K, /obj/item/roguekey/lord) || istype(K, /obj/item/roguekey/skeleton))
 			togglelock(user)
 			return
 		else

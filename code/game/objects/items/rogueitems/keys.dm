@@ -43,6 +43,10 @@
 /obj/item/roguekey/proc/on_use()
 	return TRUE // We return FALSE elsewhere if something changes.
 
+/// Whether this key works on a lock with the given hash. Override for keys that open several locks.
+/obj/item/roguekey/proc/fits_lock(target_hash)
+	return lockhash == target_hash
+
 /obj/item/lockpick
 	name = "lockpick"
 	desc = "A small, sharp piece of metal to aid opening locks in the absence of a key."
@@ -773,15 +777,38 @@
 	icon_state = "brownkey"
 	lockid = "bath"
 
+/obj/item/roguekey/bathmaster_master
+	name = "bathmaster's master key"
+	desc = "This regal (and perhaps illegal) key opens every door and locker in the bathhouse. Don't forget to knock first."
+	icon_state = "hornkey"
+	lockid = "nightman"
+	/// every other bathhouse lockid this key also opens, so MAPPERS, add new bathhouse locks here, pretty pls
+	var/static/list/bathhouse_lockids = list(
+		"nightmaiden",
+		"bath", "bath1", "bath2", "bath3",
+		"lux1", "lux2", "lux3", "lux4",
+		"locker1", "locker2", "locker3", "locker4", "locker5", "locker6",
+	)
+
+/obj/item/roguekey/bathmaster_master/fits_lock(target_hash)
+	if(..())
+		return TRUE
+	if(!target_hash)
+		return FALSE
+	for(var/bathhouse_id in bathhouse_lockids)
+		if(GLOB.lockids[bathhouse_id] == target_hash)
+			return TRUE
+	return FALSE
+
 /obj/item/roguekey/bathmaster
 	name = "bathmaster's key"
-	desc = "This regal key opens the bathmaster's office - and his vault."
+	desc = "This regal key opens the bathmaster's office, and maybe a little more."
 	icon_state = "greenkey"
 	lockid = "nightman"
 
 /obj/item/roguekey/bathworker
 	name = "bathhouse key"
-	desc = "This regal key opens doors inside the bath-house."
+	desc = "This regal key opens doors inside the bathhouse."
 	icon_state = "bathkey"
 	lockid = "nightmaiden"
 

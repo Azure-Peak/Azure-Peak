@@ -44,7 +44,7 @@
 
 /datum/supply_pack/rogue/medical_utility_wretch/castificopick
 	name = "Key of Liberation"
-	cost =	100 //Significantly cheaper than the bath-house because wretches have access to the LIBERTAS.
+	cost =	100 //Significantly cheaper than the bathhouse because wretches have access to the LIBERTAS.
 	contains = list(/obj/item/castifico_key/liberation)
 
 /datum/supply_pack/rogue/medical_utility_wretch/grapplinghook
