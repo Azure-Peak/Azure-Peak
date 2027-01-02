@@ -272,6 +272,13 @@
 	desc = "A ring of opulent gold, embodying the Naledian belief in Psydon's eternity. Its face is cut to seal writs of religious importance, a bead of tallow nested in the underside."
 	is_silver = FALSE
 
+/obj/item/clothing/ring/signet/psy/copper
+	name = "psydonian copper signet ring"
+	icon_state = "psysignet"
+	desc = "A ring of humble copper, bearing the Archbishop's symbol. Its face is cut to seal writs of religious importance, a bead of tallow nested in the underside."
+	is_silver = FALSE
+	color = "#775c46"
+
 ///
 
 /obj/item/clothing/ring/emeralds
