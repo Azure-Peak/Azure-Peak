@@ -38,7 +38,7 @@
 
 /obj/item/hag_blessing_item/Initialize(mapload)
 	. = ..()
-	addtimer(CALLBACK(src, PROC_REF(expire_boon)), 10 SECONDS)
+	addtimer(CALLBACK(src, PROC_REF(expire_boon)), 15 SECONDS)
 
 /obj/item/hag_blessing_item/proc/expire_boon()
 	src.visible_message(span_notice("The boon fizzles out into nothing, it wasn't accepted fast enough."))

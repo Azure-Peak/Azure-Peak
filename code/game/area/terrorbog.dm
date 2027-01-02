@@ -48,7 +48,10 @@
 
 	recent_intruders[L] = world.time + 1 MINUTES
 	for(var/mob/living/H in GLOB.active_hags)
-		to_chat(H, span_boldwarning("The roots of your sanctum shiver... a soul named [L.name] has stepped within [src.name]."))
+		if(HAS_TRAIT(L, TRAIT_FEYBOUND) || HAS_TRAIT(L, TRAIT_FEYTOUCHED))
+			to_chat(H, span_boldwarning("The roots of your sanctum shiver... we remember this one... [L.real_name] has stepped within [src.name]."))
+		else
+			to_chat(H, span_boldwarning("The roots of your sanctum shiver... a soul named [L.name] has stepped within [src.name]."))
 
 /area/rogue/outdoors/bog/Exited(atom/movable/AM)
 	. = ..()

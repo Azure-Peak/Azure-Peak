@@ -82,6 +82,7 @@
 		. += boon_html
 
 /obj/effect/proc_holder/spell/invoked/transmutation_rite/get_spell_statistics(mob/living/user)
+	var/datum/component/hag_curio_tracker/H = user.GetComponent(/datum/component/hag_curio_tracker)
 	. = ..()
 	. += "THE ART OF GIVING AND TAKING"
 	. += "═══════════════════════════"
@@ -91,8 +92,8 @@
 	. += "	• Tier 3: Up to 110 points of boons"
 	. += ""
 	. += "PROGRESSION:"
-	. += "	• Curse 1 person → Tier 2 (Requires 20 points)"
-	. += "	• Curse 2 people → Tier 3 (Requires 60 points total)"
+	. += "	• Curse 1 person → Tier 2 (One person with 20 points total of curses)"
+	. += "	• Curse 2 people → Tier 3 (Two people with 60 points total of curses)"
 	. += ""
 	. += "NOTE: Curses granted to feybound do not count towards this!"
 	. += ""
@@ -101,6 +102,10 @@
 	. += ""
 	. += "Use this rite to view the boons that you have granted to allies,"
 	. += "or twist your gifts into curses against your enemies."
+	if(H && H.hag_tier)
+		. += "═══════════════════════════"
+		. += "Current Tier: [H.hag_tier]"
+	. += "═══════════════════════════"
 	. += "<span class='notice'>Alt-click to reskin it.</span>"
 
 /obj/effect/proc_holder/spell/invoked/transmutation_rite
