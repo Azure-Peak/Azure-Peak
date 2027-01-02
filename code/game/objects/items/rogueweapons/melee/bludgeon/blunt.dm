@@ -590,8 +590,8 @@
 	force_wielded = 35
 	smeltresult = /obj/item/ingot/steel
 	smelt_bar_num = 2
-	wdefense_wbonus = 5
-	max_integrity = 300
+	wdefense_wbonus = 4
+	max_integrity = 225
 
 /obj/item/rogueweapon/mace/goden/steel/kanabo
 	name = "kanabo"
@@ -605,7 +605,7 @@
 	desc = "The tenets of Ravoxian duels are enscribed upon the head of this maul."
 	icon_state = "ravoxhammer"
 	gripped_intents = list(/datum/intent/mace/strike, /datum/intent/mace/smash, /datum/intent/effect/daze, /datum/intent/mace/bash/ranged) // It loses the Goden stab so I give it daze
-	max_integrity = 400 // I am reluctant to give a steel goden more force as it breaks weapon so durability it is.
+	max_integrity = 275 // I am reluctant to give a steel goden more force as it breaks weapon so durability it is.
 
 /obj/item/rogueweapon/mace/goden/steel/paalloy
 	name = "ancient grand mace"
@@ -637,7 +637,7 @@
 	is_silver = TRUE
 	smeltresult = /obj/item/ingot/silverblessed
 	wdefense_wbonus = 5
-	max_integrity = 300
+	max_integrity = 240
 
 /obj/item/rogueweapon/mace/goden/psy/ComponentInitialize()
 	AddComponent(\
