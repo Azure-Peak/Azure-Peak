@@ -18,10 +18,8 @@
 	preset_pool = GAMEMODE_POOL_EXTENDED
 	block_hard = TRUE
 	block_soft = TRUE
-	allow_dreamwalker = FALSE
 	preferred_gnoll_mode = GNOLL_SCALING_NONE
 	wretch_slot_cap = 0
-	roundstart_prob = 0
 	starting_point_multipliers = list(
 		EVENT_TRACK_MUNDANE = 1,
 		EVENT_TRACK_PERSONAL = 1,
@@ -51,9 +49,6 @@
 	desc = "Admin sandbox. Soft antags default to the standard No-Antag baseline; admins open hard antags and adjust slots directly."
 	welcome_text = "The threads of fate bend to an unseen hand.."
 	color_theme = "#c8a13a"
-	preset_pool = null
-	block_hard = FALSE
-	block_soft = FALSE
 	allow_dreamwalker = TRUE
 	roundstart_prob = 0
 	preferred_gnoll_mode = GNOLL_SCALING_DYNAMIC	// max 3
@@ -84,16 +79,24 @@
 /datum/storyteller/gamemode/guaranteed_antag
 	name = "High Intensity"
 	vote_desc = "Guaranteed hard antagonist. Some soft antagonists remain."
-	desc = "Guaranteed roundstart hard antag. Wretches up to 9. Gnolls max 2. Hag present. Dreamwalker may roll."
+	desc = "Guaranteed Bandits, Lich, Vampire Lord or Peasant Rebellion, plus maybe one of Renegades, a Masquerade or a Dreamwalker. Wretches up to 9. Gnolls max 2. Hag present."
 	welcome_text = "A cold dread settles over the town.."
 	color_theme = "#a43c3c"
 	preset_pool = GAMEMODE_POOL_GUARANTEED
 	guaranteed_hard = TRUE
-	roundstart_prob = 100
-	block_hard = FALSE
-	block_soft = FALSE
 	allow_dreamwalker = TRUE
-	midround_renegades = RENEGADE_MIDROUND_COUNT
+	main_villains = list(
+		/datum/round_event_control/antagonist/solo/bandits,
+		/datum/round_event_control/antagonist/solo/lich,
+		/datum/round_event_control/antagonist/solo/vampires,
+		/datum/round_event_control/antagonist/solo/rebel,
+	)
+	side_villains = list(
+		/datum/round_event_control/antagonist/solo/renegade,
+		/datum/round_event_control/antagonist/solo/masquerade,
+		/datum/round_event_control/antagonist/solo/dreamwalker,
+	)
+	midround_renegades = 1
 	preferred_gnoll_mode = GNOLL_SCALING_FLAT	// max 2
 	wretch_slot_cap = 9
 
@@ -108,11 +111,9 @@
 	color_theme = "#2b8c87"
 	preset_pool = GAMEMODE_POOL_NOANTAG
 	block_hard = TRUE
-	block_soft = FALSE
-	allow_dreamwalker = FALSE
-	lite_antags = list(
-		/datum/round_event_control/antagonist/solo/masqueradelite = 6,
-		/datum/round_event_control/antagonist/solo/renegade/lite = 1,
+	main_villains = list(
+		/datum/round_event_control/antagonist/solo/masqueradelite,
+		/datum/round_event_control/antagonist/solo/renegade/lite,
 	)
 	midround_renegades = 1
 	preferred_gnoll_mode = GNOLL_SCALING_DYNAMIC	// max 3
@@ -124,8 +125,7 @@
 	vote_desc = "No hard antagonists. A moderate spread of soft antagonists."
 	desc = "No hard antags. Wretches up to 6. Gnolls max 2. Hag present. No dreamwalker."
 	color_theme = "#37b3a6"
-	allow_dreamwalker = FALSE
-	lite_antags = null
+	main_villains = null
 	midround_renegades = 0
 	preferred_gnoll_mode = GNOLL_SCALING_FLAT	// max 2
 	wretch_slot_cap = 6
@@ -137,12 +137,10 @@
 	desc = "No hard antags. Wretches fixed at 4. No gnolls. Hag present. No dreamwalker."
 	color_theme = "#1f6b67"
 	preset_pool = GAMEMODE_POOL_EXTENDED
-	allow_dreamwalker = FALSE
-	lite_antags = null
+	main_villains = null
 	midround_renegades = 0
 	preferred_gnoll_mode = GNOLL_SCALING_NONE
 	wretch_slot_cap = 4
-	roundstart_prob = 0
 
 	starting_point_multipliers = list(
 		EVENT_TRACK_MUNDANE = 1,
