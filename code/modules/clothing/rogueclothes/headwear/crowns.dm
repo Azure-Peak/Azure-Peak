@@ -49,7 +49,6 @@
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
 	icon_state = "circlet"
 	item_state = "circlet"
-	sellprice = 50
 	anvilrepair = /datum/skill/craft/armorsmithing
 	no_loot_taint = TRUE
 
