@@ -1,3 +1,5 @@
+@use '../themes/parchment_base' as *;
+
 // Difficulty-colored pin
 .ContractLedger__Pin {
   position: absolute;
@@ -36,4 +38,145 @@
 
 .ContractLedger__Pin--incursion {
   background-color: hsl(25, 90%, 30%);
+}
+
+.ContractLedger__Notice {
+  --p-ink: #2e1c0c;
+  --p-ink-soft: #53391c;
+  --p-ink-faint: #6d5430;
+  --p-row-text: #2e1c0c;
+  --p-title: #4a2410;
+  --p-seal-red: #8b2020;
+  --p-seal-green: #2d5229;
+  --p-seal-amber: #604411;
+  --p-face-top: #efe4c8;
+  --p-face-bottom: #dccba2;
+  --p-pressed: #ccb683;
+  --p-edge: #a08555;
+  --p-groove-dark: rgba(120, 85, 30, 0.38);
+  --p-groove-light: rgba(255, 250, 232, 0.65);
+  --color-text: #2e1c0c;
+  @include paper-materials;
+  --p-button-face:
+    var(--p-grain), linear-gradient(var(--p-face-top), var(--p-face-bottom));
+  --p-button-edge: var(--p-edge);
+  --p-button-raised: var(--p-raised);
+
+  position: relative;
+  padding: 16px 12px 12px;
+  border: 1px solid #94784a;
+  background:
+    var(--p-grain),
+    radial-gradient(ellipse at 50% 0%, #f8f1dc 0%, #f0e8d0 40%, #ddcfac 100%);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.5),
+    inset 0 0 18px rgba(172, 121, 57, 0.18);
+  color: var(--p-ink);
+  text-shadow: none;
+  transition: transform 0.25s ease;
+
+  &:nth-child(3n + 1) {
+    transform: rotate(-1deg);
+  }
+
+  &:nth-child(3n + 2) {
+    transform: rotate(0.7deg);
+  }
+
+  &:nth-child(3n) {
+    transform: rotate(-0.4deg);
+  }
+
+  &:hover {
+    transform: none;
+    z-index: 5;
+  }
+
+  .Button.Button--color--transparent {
+    border-color: var(--p-edge) !important;
+    background: rgba(255, 250, 232, 0.6) !important;
+  }
+
+  .Button .Icon {
+    color: var(--p-ink);
+  }
+}
+
+.textures-off .ContractLedger__Notice {
+  --p-grain: linear-gradient(transparent, transparent);
+}
+
+.ContractLedger__Title {
+  margin-bottom: 4px;
+  padding-bottom: 5px;
+  border-bottom: 1px dashed rgba(116, 89, 62, 0.55);
+  color: var(--p-title);
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.ContractLedger__Row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(82, 52, 18, 0.13);
+}
+
+.ContractLedger__Label {
+  flex-shrink: 0;
+  color: var(--p-ink-soft);
+  font-style: italic;
+}
+
+.ContractLedger__Stamps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  margin: -6px -18px 8px 0;
+}
+
+.ContractLedger__Stamp {
+  padding: 0 8px;
+  border: 1px solid;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  color: #faf0d6;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 17px;
+  transform: rotate(3deg);
+
+  &--rumor {
+    border-color: #391645;
+    background: #5a2768;
+  }
+
+  &--commissioned {
+    border-color: #583c0e;
+    background: #7c5415;
+  }
+
+  &--exempt {
+    border-color: #164622;
+    background: #27683a;
+  }
+}
+
+.ContractLedger__Seal:not(:disabled) {
+  border-color: #541c1c !important;
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 55%
+    ),
+    #962c2c !important;
+  color: #faf0d6 !important;
+
+  &:hover {
+    filter: brightness(1.15);
+  }
 }

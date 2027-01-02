@@ -24,13 +24,11 @@ import { StewardDefensePanel } from './ContractLedgerSteward';
 import { TownerPostingPanel } from './ContractLedgerTowner';
 import { formatMammon, formatRatioPct } from './common/format';
 import {
-  badgeStyle,
   FONT_BODY,
   INK,
   INK_SOFT,
   inkButtonStyle,
   ParchmentPage,
-  PETITION_PURPLE,
   SEAL_AMBER,
   SEAL_GREEN,
   SEAL_RED,
@@ -323,7 +321,8 @@ const difficultyPinClass = (difficulty: string) => {
 const contractGridStyle: CSSProperties = {
   display: 'grid',
   gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-  gap: '12px 10px',
+  alignItems: 'start',
+  gap: '18px 14px',
 };
 
 const CardRow = (props: {
@@ -333,8 +332,8 @@ const CardRow = (props: {
   bold?: boolean;
   children: ReactNode;
 }) => (
-  <div className="Parchment__Field" style={{ gap: '8px', padding: '2px 12px' }}>
-    <span style={{ flexShrink: 0, color: SEAL_AMBER }}>
+  <div className="ContractLedger__Row">
+    <span className="ContractLedger__Label">
       {props.label}
       {!!props.help && <HelpIcon content={props.help} />}
     </span>
@@ -522,9 +521,10 @@ export const ContractLedger = () => {
             style={{
               flex: 1,
               minHeight: 0,
+              overflowX: 'hidden',
               overflowY: 'auto',
               scrollbarGutter: 'stable',
-              padding: '8px 4px 4px 0',
+              padding: '8px 6px 10px',
             }}
           >
             {mode.kind === 'scouts' ? (
@@ -881,11 +881,11 @@ const ContractCard = (props: {
                     : notLeader
                       ? 'Only the fellowship leader can sign this contract.'
                       : undefined;
-  const stamps: { label: string; color: string }[] = [];
-  if (c.is_rumor) stamps.push({ label: 'Rumored!', color: PETITION_PURPLE });
+  const stamps: { label: string; modifier: string }[] = [];
+  if (c.is_rumor) stamps.push({ label: 'Rumored!', modifier: 'rumor' });
   if (c.shows_commission_seal)
-    stamps.push({ label: 'Commissioned', color: SEAL_AMBER });
-  if (c.levy_exempt) stamps.push({ label: 'Levy Exempt', color: SEAL_GREEN });
+    stamps.push({ label: 'Commissioned', modifier: 'commissioned' });
+  if (c.levy_exempt) stamps.push({ label: 'Levy Exempt', modifier: 'exempt' });
   const levyRate = c.levy_exempt ? 0 : data.tax_rate;
   const guildRate = c.guild_cut_rate || 0;
   const levy = Math.round(payout * levyRate);
@@ -905,43 +905,26 @@ const ContractCard = (props: {
     sizeRows?.length || 1,
   );
   return (
-    <div
-      className="Parchment__Sheet Parchment__Card"
-      style={{
-        position: 'relative',
-        display: 'flex',
-        flexDirection: 'column',
-        marginBottom: 0,
-      }}
-    >
-      <div
-        className="Parchment__Header"
-        style={{ marginBottom: 0, textAlign: 'center' }}
-      >
-        <div className={difficultyPinClass(c.difficulty)} />
-        <Stacked
-          items={foeChoices.map((o) => o?.title || c.title)}
-          active={pickedFoes?.title || c.title}
-        />
-      </div>
+    <div className="ContractLedger__Notice">
+      <div className={difficultyPinClass(c.difficulty)} />
       {stamps.length > 0 && (
-        <div
-          style={{
-            ...buttonRowStyle,
-            justifyContent: 'center',
-            padding: '6px 0',
-          }}
-        >
+        <div className="ContractLedger__Stamps">
           {stamps.map((s) => (
             <span
-              key={s.label}
-              style={{ ...badgeStyle(s.color), marginLeft: 0 }}
+              key={s.modifier}
+              className={`ContractLedger__Stamp ContractLedger__Stamp--${s.modifier}`}
             >
               {s.label}
             </span>
           ))}
         </div>
       )}
+      <div className="ContractLedger__Title">
+        <Stacked
+          items={foeChoices.map((o) => o?.title || c.title)}
+          active={pickedFoes?.title || c.title}
+        />
+      </div>
       <CardRow label="Locale">{c.area || c.region || 'Unknown'}</CardRow>
       <CardRow label="Type">{c.type}</CardRow>
       <CardRow label="Difficulty">{c.difficulty}</CardRow>
@@ -1106,6 +1089,7 @@ const ContractCard = (props: {
           </button>
         )}
         <SealButton
+          className="ContractLedger__Seal"
           disabled={disabled}
           title={title}
           onClick={() =>

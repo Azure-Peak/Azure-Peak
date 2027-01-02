@@ -144,6 +144,7 @@ export const CheckLine = (props: {
 );
 
 export const SealButton = (props: {
+  className?: string;
   disabled: boolean;
   title?: string;
   onClick: () => void;
@@ -151,6 +152,7 @@ export const SealButton = (props: {
 }) => (
   <button
     type="button"
+    className={props.className}
     disabled={props.disabled}
     title={props.title}
     onClick={props.onClick}
