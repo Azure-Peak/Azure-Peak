@@ -79,6 +79,7 @@ All foods are distributed among various categories. Use common sense.
 
 	var/ingredient_size = 1
 	var/eat_effect
+	var/allspiced = FALSE
 	var/extra_eat_effect //ideally the eat_effect should just be able to work with lists, but for now, this'll do
 	var/rotprocess = FALSE
 	var/rot_paused = FALSE
@@ -586,6 +587,10 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 		..() // -> item/attackby()
 		return 0
 
+	if(istype(W, /obj/item/reagent_containers/food/snacks/allspice))
+		season_with_allspice(W, user)
+		return TRUE
+
 /*	if(istype(W, /obj/item/reagent_containers/food/snacks))
 		var/obj/item/reagent_containers/food/snacks/S = W
 		if(custom_food_type && ispath(custom_food_type))
@@ -614,6 +619,31 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 		else if(slice(W, user))
 			return 1*/
 	..()
+
+/obj/item/reagent_containers/food/snacks/proc/season_with_allspice(obj/item/reagent_containers/food/snacks/allspice/spice, mob/user)
+	if(eat_effect == /datum/status_effect/buff/greatmealbuff)
+		to_chat(user, span_warning("[src] is already a great meal."))
+		return FALSE
+	if(eat_effect != /datum/status_effect/buff/mealbuff)
+		to_chat(user, span_warning("Allspice only improves a good meal."))
+		return FALSE
+	if(!do_after(user, 2 SECONDS, target = src))
+		return FALSE
+	if(QDELETED(spice) || eat_effect != /datum/status_effect/buff/mealbuff)
+		return FALSE
+	eat_effect = /datum/status_effect/buff/greatmealbuff
+	allspiced = TRUE
+	spice.reagents?.trans_to(src, spice.reagents.total_volume / spice.uses, transfered_by = user)
+	user.visible_message(span_notice("[user] seasons [src] with allspice."), span_notice("I season [src] with allspice."))
+	name = "allspiced [name]"
+	spice.spend_use()
+	return TRUE
+
+/obj/item/reagent_containers/food/snacks/get_examine_name(mob/user)
+	. = ..()
+	if(allspiced && eat_effect == /datum/status_effect/buff/greatmealbuff)
+		return replacetext(., name, "<font color='#CE8C33'>[name]</font>")
+
 //Called when you finish tablecrafting a snack.
 /obj/item/reagent_containers/food/snacks/CheckParts(list/parts_list, datum/crafting_recipe/food/R)
 	..()
@@ -639,6 +669,10 @@ GLOBAL_LIST_INIT(food_preserving_locs, typecacheof(list(
 
 /obj/item/reagent_containers/food/snacks/proc/slice(obj/item/W, mob/user)
 	if((slices_num <= 0 || !slices_num) || !slice_path) //is the food sliceable?
+		return FALSE
+
+	if(allspiced)
+		to_chat(user, span_warning("The dish is too well-seasoned to cut up!"))
 		return FALSE
 
 	if ( \

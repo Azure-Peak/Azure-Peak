@@ -68,7 +68,7 @@
 	if(smoked_type)
 		var/obj/item/SMT = smoked_type
 		. += "Ready to be <b>smoked</b> into [initial(SMT.name)]."
-	if(slice_path)
+	if(slice_path && !allspiced)
 		var/obj/item/ST = slice_path
 		. += span_smallnotice("Ready to be <b>sliced</b> into [initial(ST.name)].")
 

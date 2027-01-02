@@ -144,10 +144,6 @@
 	nutriment_factor = 2
 	quality = 2
 
-/datum/reagent/consumable/tea/compot/on_mob_life(mob/living/carbon/M)
-	M.apply_status_effect(/atom/movable/screen/alert/status_effect/buff/sweet)
-	..()
-
 /datum/reagent/consumable/tea/sbiten
 	cuisine = CUISINE_NORTHERN
 	name = "sbiten" //not a typo
@@ -162,7 +158,3 @@
 	hydration_factor = 2
 	quality = 4
 	alpha = 153
-
-/datum/reagent/consumable/tea/sbiten/on_mob_life(mob/living/carbon/M)
-	M.apply_status_effect(/atom/movable/screen/alert/status_effect/buff/sweet)
-	..()
