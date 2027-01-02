@@ -439,6 +439,9 @@
 	color_keys = 2
 	color_key_names = list("Tail", "Tip")
 
+/datum/sprite_accessory/tail/lynx/docked
+	name = "Docked"
+
 /datum/sprite_accessory/tail/owl
 	name = "Owl"
 	icon_state = "owl"
