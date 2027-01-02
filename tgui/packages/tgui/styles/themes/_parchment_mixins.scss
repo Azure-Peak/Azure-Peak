@@ -23,6 +23,12 @@
   box-shadow: inset 1px 1px 3px var(--p-groove-dark) !important;
 }
 
+@mixin press-in {
+  @include pressed;
+  filter: none;
+  transform: translateY(1px);
+}
+
 @mixin plate {
   @include face;
   box-shadow:

@@ -28,6 +28,10 @@
     &:hover {
       filter: brightness(1.2);
     }
+
+    &:active:not(.Button--disabled) {
+      @include press-in;
+    }
   }
 
   .TitleBar__close {
@@ -146,6 +150,20 @@
     &.Button--selected {
       @include pressed;
     }
+
+    &:active:not(.Button--disabled) {
+      @include press-in;
+    }
+  }
+
+  .Button[style*='background-color'] {
+    box-shadow: var(--p-raised) !important;
+
+    &:active:not(.Button--disabled) {
+      box-shadow: inset 1px 1px 4px rgba(0, 0, 0, 0.7) !important;
+      filter: brightness(0.85);
+      transform: translateY(1px);
+    }
   }
 
   .Button--color--bad:not(.Button--disabled) {
@@ -204,6 +222,10 @@
       &:hover {
         filter: brightness(1.1);
       }
+
+      &:active:not(.Tab--selected) {
+        @include press-in;
+      }
     }
 
     .Tab--selected {
@@ -241,6 +263,14 @@
 
   .Table__cell {
     padding: 3px 8px;
+  }
+
+  .Table > .Table__cell {
+    padding: 0;
+
+    & + .Table__cell {
+      padding-left: 4px;
+    }
   }
 
   .Table__row--header {

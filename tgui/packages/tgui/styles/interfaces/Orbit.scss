@@ -17,3 +17,8 @@
   border-top: 5px solid white;
   transform: translateX(-50%);
 }
+
+.Orbit__Heading {
+  width: calc(100% + 2 * var(--space-m)) !important;
+  margin: 0 calc(-1 * var(--space-m));
+}

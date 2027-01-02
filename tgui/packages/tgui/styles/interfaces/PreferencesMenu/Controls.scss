@@ -15,10 +15,13 @@
       filter: brightness(1.1);
     }
 
-    &:active,
     &.Button--selected,
     &.ImageButton--selected {
       @include pressed;
+    }
+
+    &:active:not(.Button--disabled, .ImageButton--disabled) {
+      @include press-in;
     }
   }
 

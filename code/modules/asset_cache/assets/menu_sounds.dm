@@ -10,5 +10,6 @@
 		"menu_page_2.ogg" = 'tgui/packages/tgui/assets/menu_sounds/menu_page_2.ogg',
 		"menu_paper.ogg" = 'tgui/packages/tgui/assets/menu_sounds/menu_paper.ogg',
 		"menu_save.ogg" = 'tgui/packages/tgui/assets/menu_sounds/menu_save.ogg',
+		"menu_slab.ogg" = 'tgui/packages/tgui/assets/menu_sounds/menu_slab.ogg',
 		"menu_stone.ogg" = 'tgui/packages/tgui/assets/menu_sounds/menu_stone.ogg',
 	)

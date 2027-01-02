@@ -26,6 +26,10 @@ const PRESS_FILES: Record<string, string[]> = {
   paper: ['menu_paper.ogg'],
 };
 
+const SET_CUE_FILES: Record<string, Partial<typeof CUE_FILES>> = {
+  stone: { page: ['menu_slab.ogg'] },
+};
+
 const CUE_GAIN: Record<Cue, number> = {
   press: 0.75,
   page: 0.7,
@@ -37,6 +41,7 @@ const CUE_GAIN: Record<Cue, number> = {
 const ALL_FILES = [
   ...Object.values(CUE_FILES),
   ...Object.values(PRESS_FILES),
+  ...Object.values(SET_CUE_FILES).flatMap((cues) => Object.values(cues)),
 ].flat();
 
 const CLICKABLE =
@@ -93,7 +98,9 @@ class MenuSoundPlayer {
 
     const rapidClickGain = this.rapidClickGain();
     const files =
-      cue === 'press' ? (PRESS_FILES[set] ?? PRESS_FILES.book) : CUE_FILES[cue];
+      cue === 'press'
+        ? (PRESS_FILES[set] ?? PRESS_FILES.book)
+        : (SET_CUE_FILES[set]?.[cue] ?? CUE_FILES[cue]);
     const fresh = files.filter((file) => file !== this.lastFile[cue]);
     const pool = fresh.length ? fresh : files;
     const file = pool[Math.floor(Math.random() * pool.length)];

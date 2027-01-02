@@ -296,7 +296,8 @@
 @mixin paper-materials {
   --p-grain: url('~tgui/assets/parchment/art_parchment_grain.png');
   --p-raised:
-    inset 0 0 6px var(--p-groove-dark), 0 1px 1px var(--p-groove-dark);
+    inset 0 1px 0 var(--p-groove-light), inset 0 0 6px var(--p-groove-dark),
+    0 2px 2px var(--p-groove-dark);
   --p-raised-text: none;
   --p-page-shade: inset 0 0 46px rgba(90, 55, 15, 0.38);
   --p-frame: var(--p-gilt-dark);

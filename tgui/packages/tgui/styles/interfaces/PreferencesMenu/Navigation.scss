@@ -109,6 +109,10 @@
           color: var(--p-link-hover);
           filter: brightness(1.08);
         }
+
+        &:active {
+          @include press-in;
+        }
       }
     }
 
@@ -155,6 +159,10 @@
     font-size: 16px;
     white-space: nowrap;
     cursor: var(--cursor-pointer);
+
+    &:active {
+      @include press-in;
+    }
 
     .Icon {
       margin-right: 8px;

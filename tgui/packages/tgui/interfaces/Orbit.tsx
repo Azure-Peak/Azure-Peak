@@ -588,6 +588,7 @@ export const Orbit = () => {
                 // Collapsible only reads `open` on mount and our onClick replaces
                 // its toggle, so remount it whenever the stored state changes.
                 <Collapsible
+                  className="Button--icon Orbit__Heading"
                   key={`${section.key}-${!!openSections[section.key]}`}
                   open={!!openSections[section.key]}
                   onClick={() =>

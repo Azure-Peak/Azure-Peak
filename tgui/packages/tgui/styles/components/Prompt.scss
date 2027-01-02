@@ -127,6 +127,13 @@
   .input-button__submit:not(.Button--disabled) {
     @include main-choice;
   }
+
+  .input-button__submit,
+  .input-button__cancel {
+    &:active:not(.Button--disabled) {
+      @include press-in;
+    }
+  }
 }
 
 .Window.Prompt__Window .Window__rest {

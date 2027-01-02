@@ -41,6 +41,10 @@
         color: var(--p-link-hover);
       }
 
+      &:active:not(:disabled) {
+        @include press-in;
+      }
+
       &:disabled {
         opacity: 0.45;
         cursor: var(--cursor-disabled);
