@@ -644,7 +644,7 @@
 	return ..()
 
 /mob/living/carbon/human/proc/check_for_injuries(mob/user = src, advanced = FALSE, silent = FALSE)
-	var/list/examination = list("<span class='info'>ø ------------ ø")
+	var/list/examination = list("<span class='info'>[EXAMINE_SEPARATOR]")
 	var/m1
 	var/deep_examination = advanced
 	if(user == src)
@@ -704,7 +704,7 @@
 			continue
 		examination += bodypart.check_for_injuries(user, deep_examination)
 
-	examination += "ø ------------ ø</span>"
+	examination += "[EXAMINE_SEPARATOR]</span>"
 	if(has_status_effect(/datum/status_effect/zombie_infection) || infected)
 		examination += span_boldwarning("[m1] slowly rotting away.")
 
@@ -714,7 +714,7 @@
 
 /mob/living/carbon/human/proc/check_limb_for_injuries(mob/user = src, choice = BODY_ZONE_CHEST, advanced = FALSE, silent = FALSE)
 	choice = check_zone(choice)
-	var/list/examination = list("<span class='info'>ø ------------ ø")
+	var/list/examination = list("<span class='info'>[EXAMINE_SEPARATOR]")
 	var/deep_examination = advanced
 	if(user == src)
 		if(!deep_examination)
@@ -734,7 +734,7 @@
 		examination += examined_part.check_for_injuries(user, advanced)
 	else
 		examination += span_info("☼ [capitalize(parse_zone(choice))]: <span class='deadsay'><B>MISSING</B></span>")
-	examination += "ø ------------ ø</span>"
+	examination += "[EXAMINE_SEPARATOR]</span>"
 	if(!silent)
 		to_chat(user, examination.Join("\n"))
 	return examination

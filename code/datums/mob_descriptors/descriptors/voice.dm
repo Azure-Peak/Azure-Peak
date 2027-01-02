@@ -105,6 +105,7 @@
 
 /datum/mob_descriptor/voice/acerbic
 	name = "Acerbic"
+	prefix = "an"
 
 /datum/mob_descriptor/voice/caustic
 	name = "Caustic"

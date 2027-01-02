@@ -4,7 +4,7 @@
 	var/t_has = p_have()
 	var/t_is = p_are()
 
-	. = list("<span class='info'>✠ ------------ ✠\nThis is \a <EM>[src]</EM>!")
+	. = list("<span class='info'>This is \a <EM>[src]</EM>!")
 	var/list/obscured = check_obscured_slots()
 
 	var/m1 = "[t_He] [t_is]"
@@ -106,6 +106,6 @@
 			else
 				. += span_warning("<B>[t_He] look[p_s()] stronger than I.</B>")
 
-	. += "✠ ------------ ✠</span>"
+	.[length(.)] += "</span>"
 
 	SEND_SIGNAL(src, COMSIG_PARENT_EXAMINE, user, .)

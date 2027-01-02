@@ -61,7 +61,11 @@
 #define to_world(msg) to_chat(world, msg)
 
 /// Adds a generic box around whatever message you're sending in chat. Really makes things stand out.
-#define examine_block(str) ("<div class='examine_block'>" + str + "</div>")
+#define examine_block(str) ("<div class='examine_block boxed_message'>" + str + "</div>")
+/// Divides sections of an examine. Styled inline so that newlines beside it don't show as blank lines in chat.
+#define EXAMINE_SEPARATOR "<hr class='examine_separator'>"
+/// Formats examine text for this client: boxed by default, or between two separators if they turned examine blocks off.
+#define examine_output(viewer, str) (viewer?.prefs?.no_examine_blocks ? (EXAMINE_SEPARATOR + str + EXAMINE_SEPARATOR) : examine_block(str))
 
 /// Allows the chat headshot image to zoom in when moused over
 #define chat_headshot(str) ("<div class='chat_headshot'><img src=\"" + html_encode(str) + "\"/></div>")
