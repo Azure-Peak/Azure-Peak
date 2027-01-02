@@ -20,6 +20,17 @@
 		)
 	reqs = list(/obj/item/grown/log/tree/small = 1)
 
+/datum/crafting_recipe/roguetown/survival/chopsticks
+	name = "chopsticks (x3)"
+	display_category = ITEM_CAT_DECORATION
+	category = "Houseware"
+	result = list(
+		/obj/item/kitchen/fork/chopsticks,
+		/obj/item/kitchen/fork/chopsticks,
+		/obj/item/kitchen/fork/chopsticks,
+		)
+	reqs = list(/obj/item/grown/log/tree/small = 1)
+
 /datum/crafting_recipe/roguetown/survival/platter
 	name = "platter (x2)"
 	display_category = ITEM_CAT_DECORATION
