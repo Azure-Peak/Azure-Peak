@@ -67,11 +67,22 @@ const SignaturePicker = (props: SignaturePickerProps) => {
 };
 
 const HELP_BUTTON = (
-  <FormattingHelp>
+<div
+    style={{
+      position: 'fixed',
+      top: '2px',
+      right: '48px',
+      height: '32px',
+      display: 'flex',
+      alignItems: 'center',
+    }}
+  >
+    <FormattingHelp>
     The From field signs the letter (or a package's wrapping note) with your
     real name or your pen name. Anonymous letters go out unsigned. A pen name
     is set in character setup and cannot be changed during the round.
   </FormattingHelp>
+  </div>
 );
 
 const PAGE_STYLE: CSSProperties = {

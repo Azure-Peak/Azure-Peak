@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Button, Floating } from 'tgui-core/components';
 
 import { FONT_SMALL, INK, INK_SOFT, SERIF } from './parchment';
@@ -25,11 +25,12 @@ const FORMATTING_ROWS: FormattingRow[] = [
 
 type FormattingHelpProps = {
   extraRows?: FormattingRow[];
+  placement?: ComponentProps<typeof Floating>['placement'];
   children?: ReactNode;
 };
 
 export const FormattingHelp = (props: FormattingHelpProps) => {
-  const { extraRows = [], children } = props;
+  const { extraRows = [], placement = 'bottom-end', children } = props;
   const content = (
     <div
       className="Parchment__Sheet"
@@ -65,25 +66,14 @@ export const FormattingHelp = (props: FormattingHelpProps) => {
   );
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        top: '2px',
-        right: '48px',
-        height: '32px',
-        display: 'flex',
-        alignItems: 'center',
-      }}
-    >
       <Floating
         hoverOpen
         contentOffset={10}
-        placement="bottom-end"
+        placement={placement}
         content={content}
         contentStyles={{ width: '364px' }}
       >
         <Button compact icon="question-circle" color="transparent" />
       </Floating>
-    </div>
   );
 };

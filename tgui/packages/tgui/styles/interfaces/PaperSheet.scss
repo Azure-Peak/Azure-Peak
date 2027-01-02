@@ -1,10 +1,7 @@
 .PaperSheet {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  box-sizing: border-box;
   height: 100%;
-  padding: 6px;
   font-family: var(--p-font-family);
   font-size: var(--p-font-body);
 }
@@ -13,14 +10,41 @@
   --paper-padding: 0;
   display: flex;
   flex: 1;
+  flex-direction: column;
   min-height: 0;
+}
+
+.PaperSheet__Top {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  height: 30px;
+  user-select: none;
+}
+
+.PaperSheet__Close {
+  width: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--p-ink-soft);
+  cursor: var(--cursor-pointer);
+  font-family: var(--p-font-family);
+  font-size: 22px;
+  line-height: 30px;
+
+  &:hover {
+    color: var(--p-seal-red);
+  }
 }
 
 .PaperSheet__Scroll {
   flex: 1;
   min-width: 0;
   overflow-y: auto;
-  padding: 18px 22px;
+  scrollbar-color: var(--p-edge) transparent;
+  min-height: 0;
+  padding: 0 24px 20px;
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
@@ -86,8 +110,61 @@
   cursor: text;
 }
 
-.PaperSheet__Controls {
+.PaperSheet__Tools {
   display: flex;
   align-items: center;
-  gap: 10px;
+
+  .Window__content .Parchment__Paper & .Button.Button--color--transparent {
+    width: 26px;
+    margin: 0;
+    padding: 0;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: center;
+
+    .Icon {
+      margin: 0;
+      color: var(--p-ink-soft);
+    }
+
+    &:hover .Icon {
+      color: var(--p-ink);
+    }
+  }
+
+  .Window__content .Parchment__Paper & .Button.Button--disabled .Icon {
+    color: var(--p-ink-faint);
+    opacity: 0.5;
+  }
+}
+
+.PaperSheet__Space {
+  margin-right: 6px;
+  color: var(--p-ink-faint);
+  font-size: var(--p-font-small);
+
+  &--over {
+    color: var(--p-seal-red);
+  }
+}
+
+.Window.PaperSheet__Window {
+  .Window__rest,
+  .Window__content {
+    inset: 0;
+    margin: 0;
+    border: 0 !important;
+    box-shadow: none !important;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  &::before,
+  &::after {
+    display: none;
+  }
 }

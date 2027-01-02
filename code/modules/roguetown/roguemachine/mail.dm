@@ -459,7 +459,6 @@
 	P.info += "<font face=\"[FOUNTAIN_PEN_FONT]\" color=#14103f>[parsed_content]</font>"
 	P.mailer = sanitize_mail_sender(sender)
 	P.mailedto = sanitize_mail_destination(recipient)
-	P.reload_fields()
 	P.update_icon()
 	return P
 

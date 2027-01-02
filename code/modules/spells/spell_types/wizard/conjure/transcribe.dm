@@ -61,30 +61,6 @@
 	name = "Transcription"
 	desc = "A magical piece of paper that has been transcribed upon."
 
-/obj/item/paper/transcript/read(mob/user)
-	if(!user.client || !user.hud_used)
-		return
-	if(!user.hud_used.reads)
-		return
-	if(!user.can_read(src))
-		if(info)
-			add_sleep_experience(user, /datum/skill/misc/reading, 2)
-		return
-	if(in_range(user, src) || isobserver(user))
-//		var/obj/screen/read/R = user.hud_used.reads
-		user << browse_rsc('html/book.png')
-		var/dat = {"<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01 Transitional//EN\" \"http://www.w3.org/TR/html4/loose.dtd\">
-			<html><head><style type=\"text/css\">
-			body { background-image:url('book.png');background-repeat: repeat; }</style></head><body scroll=yes>"}
-		dat += info
-		dat += "<br>"
-		dat += "<a href='?src=[REF(src)];close=1' style='position:absolute;right:50px'>Close</a>"
-		dat += "</body></html>"
-		user << browse(dat, "window=reading;size=500x400;can_close=1;can_minimize=0;can_maximize=0;can_resize=1;titlebar=0;border=0")
-		onclose(user, "reading", src)
-	else
-		return span_warning("I'm too far away to read it.")
-
 /obj/item/paper/magictranscription
 	name = "Magical Transcription" //this is essentially just modern TG's tape recorder clumped together with our parchment code c:
 	desc = "A mystical parchment that records spoken words when activated, and can transcribe them when deactivated."
@@ -194,7 +170,6 @@
 			transcript.name = paper_name
 		transcript.info = page_text
 		transcript.update_icon()
-		transcript.updateinfolinks()
 		if(page_index == 1)
 			first_page = transcript
 		page_index++
