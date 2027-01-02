@@ -152,6 +152,9 @@
 	r_hand = /obj/item/rogueweapon/spear/militia
 
 /datum/npc_loadout/weapon/rogue_kazengunese_spear
+	scavenged_from = list(
+		/obj/item/rogueweapon/spear/naginata = /obj/item/rogueweapon/spear,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	r_hand = /obj/item/rogueweapon/spear/naginata
 

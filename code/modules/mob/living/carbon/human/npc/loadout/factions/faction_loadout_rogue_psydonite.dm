@@ -192,6 +192,9 @@
 	id = /obj/item/clothing/neck/roguetown/psicross
 
 /datum/npc_loadout/armor/light/rogue_psydonite_disciple
+	scavenged_from = list(
+		/obj/item/clothing/gloves/roguetown/knuckles/silver/psy/old = /obj/item/clothing/gloves/roguetown/knuckles/iron,
+	)
 	head = /obj/item/clothing/head/roguetown/roguehood/psydon
 	neck = /obj/item/clothing/neck/roguetown/leather
 	cloak = /obj/item/clothing/cloak/tabard/psydontabard/alt
@@ -204,6 +207,9 @@
 	id = /obj/item/clothing/neck/roguetown/psicross
 
 /datum/npc_loadout/armor/light/rogue_psydonite_confessor
+	scavenged_from = list(
+		/obj/item/clothing/mask/rogue/facemask/steel/confessor = /obj/item/clothing/mask/rogue/facemask,
+	)
 	head = /obj/item/clothing/head/roguetown/roguehood/psydon/confessor
 	mask = /obj/item/clothing/mask/rogue/facemask/steel/confessor
 	neck = /obj/item/clothing/neck/roguetown/gorget
@@ -323,6 +329,11 @@
 	)
 
 /datum/npc_loadout/weapon/rogue_psydonite_confessor
+	scavenged_from = list(
+		/obj/item/rogueweapon/sword/rapier = /obj/item/rogueweapon/sword/iron,
+		/obj/item/rogueweapon/sword/short = /obj/item/rogueweapon/sword/short/iron,
+		/obj/item/rogueweapon/mace/cudgel/psy/old = /obj/item/rogueweapon/mace,
+	)
 	weapons = list(
 		list(/obj/item/rogueweapon/sword/rapier),
 		list(/obj/item/rogueweapon/sword/short),
@@ -331,6 +342,10 @@
 	)
 
 /datum/npc_loadout/weapon/rogue_psydonite_shield
+	scavenged_from = list(
+		/obj/item/rogueweapon/sword/long/oldpsysword = /obj/item/rogueweapon/sword/long/iron,
+		/obj/item/rogueweapon/spear/silver/psy/old = /obj/item/rogueweapon/spear,
+	)
 	weapons = list(
 		list(/obj/item/rogueweapon/sword/long/oldpsysword, /obj/item/rogueweapon/shield/heater),
 		list(/obj/item/rogueweapon/mace/cudgel/flanged/silver/psy/old, /obj/item/rogueweapon/shield/heater),
@@ -338,11 +353,18 @@
 	)
 
 /datum/npc_loadout/weapon/rogue_psydonite_crossbow
+	scavenged_from = list(
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/iron,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 	beltr = /obj/item/quiver/bolt/standard
 
 /datum/npc_loadout/weapon/rogue_psydonite_psyaltrist
+	scavenged_from = list(
+		/obj/item/rogueweapon/sword/short = /obj/item/rogueweapon/sword/short/iron,
+		/obj/item/rogueweapon/mace/cudgel/psy/old = /obj/item/rogueweapon/mace,
+	)
 	bard_tier = BARD_T1
 	spells = list(
 		/datum/action/cooldown/spell/projectile/vicious_mockery,

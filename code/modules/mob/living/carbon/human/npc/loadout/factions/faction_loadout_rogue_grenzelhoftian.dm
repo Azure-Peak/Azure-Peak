@@ -135,6 +135,10 @@
 	r_hand = /obj/item/rogueweapon/spear
 
 /datum/npc_loadout/weapon/rogue_grenzelhoftian_polearm
+	scavenged_from = list(
+		/obj/item/rogueweapon/halberd = /obj/item/rogueweapon/eaglebeak/lucerne,
+		/obj/item/rogueweapon/spear/partizan = /obj/item/rogueweapon/spear,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	weapons = list(
 		list(/obj/item/rogueweapon/halberd),
@@ -142,10 +146,16 @@
 	)
 
 /datum/npc_loadout/weapon/rogue_grenzelhoftian_sword
+	scavenged_from = list(
+		/obj/item/rogueweapon/sword/long/kriegmesser = /obj/item/rogueweapon/sword/long/iron,
+	)
 	r_hand = /obj/item/rogueweapon/sword/long/kriegmesser
 	l_hand = /obj/item/rogueweapon/shield/buckler
 
 /datum/npc_loadout/weapon/rogue_grenzelhoftian_crossbow
+	scavenged_from = list(
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/iron,
+	)
 	beltl = /obj/item/rogueweapon/huntingknife
 	r_hand = /obj/item/gun/ballistic/revolver/grenadelauncher/crossbow
 	beltr = /obj/item/quiver/bolt/standard
