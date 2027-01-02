@@ -1058,30 +1058,15 @@ const ContractCard = (props: {
         </CardRow>
       )}
       {objective && (
-        <div
-          style={{
-            ...softStyle,
-            marginTop: '6px',
-            fontStyle: 'italic',
-            lineHeight: 1.35,
-            textAlign: 'center',
-          }}
-        >
+        <div className="ContractLedger__Objective">
           <Stacked items={objectives.filter(Boolean)} active={objective} />
         </div>
       )}
-      <div
-        style={{
-          display: 'flex',
-          gap: '6px',
-          marginTop: 'auto',
-          paddingTop: '8px',
-        }}
-      >
+      <div className="ContractLedger__Actions">
         {!!c.explanation?.length && (
           <button
             type="button"
-            style={{ ...inkButtonStyle(), flex: 1, padding: '4px 10px' }}
+            style={inkButtonStyle()}
             onClick={() => props.onShowDetails(c)}
           >
             <Icon name="book-open" mr={0.5} />

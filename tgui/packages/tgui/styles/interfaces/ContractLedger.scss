@@ -21,15 +21,23 @@
 }
 
 .ContractLedger__Notice {
-  --paper-padding: 16px 12px 12px;
+  --paper-padding: 12px 10px 9px;
+  font-size: 12.5px;
+  line-height: 1.25;
+
+  .Button {
+    min-height: 0;
+    height: 18px;
+    line-height: 16px;
+  }
 }
 
 .ContractLedger__Title {
-  margin-bottom: 4px;
-  padding-bottom: 5px;
+  margin-bottom: 2px;
+  padding-bottom: 4px;
   border-bottom: 1px dashed rgba(116, 89, 62, 0.55);
   color: var(--p-title);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
   line-height: 1.25;
   text-align: center;
@@ -38,8 +46,8 @@
 .ContractLedger__Row {
   display: flex;
   align-items: baseline;
-  gap: 8px;
-  padding: 2px 0;
+  gap: 6px;
+  padding: 1px 0;
   border-bottom: 1px solid rgba(82, 52, 18, 0.13);
 }
 
@@ -53,8 +61,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
-  margin: -6px -18px 8px 0;
+  gap: 3px;
+  margin: -4px -16px 5px 0;
 }
 
 .ContractLedger__Stamp {
@@ -64,7 +72,7 @@
   color: #faf0d6;
   font-size: 12px;
   font-weight: bold;
-  line-height: 17px;
+  line-height: 15px;
   transform: rotate(3deg);
 
   &--rumor {
@@ -80,6 +88,27 @@
   &--exempt {
     border-color: #164622;
     background: #27683a;
+  }
+}
+
+.ContractLedger__Objective {
+  margin-top: 5px;
+  color: var(--p-ink-soft);
+  font-style: italic;
+  text-align: center;
+}
+
+.ContractLedger__Actions {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 7px;
+
+  button {
+    flex: none !important;
+    padding: 2px 12px !important;
+    font-size: 12px !important;
+    line-height: 1.3;
   }
 }
 
