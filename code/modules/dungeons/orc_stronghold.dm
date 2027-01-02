@@ -6,10 +6,7 @@
 	recommended_size = ORC_STRONGHOLD_FELLOWSHIP_SIZE
 	clear_value = ORC_STRONGHOLD_CLEAR_VALUE
 	artifact_rolls = ORC_STRONGHOLD_ARTIFACT_ROLLS
-	boss_guards = ORC_STRONGHOLD_BOSS_GUARDS
 	horde_boss_fight = TRUE
-	ghost_boss_guards = ORC_STRONGHOLD_GHOST_BOSS_GUARDS
-	extra_bosses = ORC_STRONGHOLD_EXTRA_BOSSES
 	guard_spot_share = ORC_STRONGHOLD_GUARD_SPOT_SHARE
 	lever_rooms = ORC_STRONGHOLD_LEVER_ROOMS
 	lever_room_loot = ORC_STRONGHOLD_LEVER_ROOM_LOOT

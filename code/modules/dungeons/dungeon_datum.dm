@@ -30,8 +30,6 @@
 	var/list/all_boss_refs = list()
 	var/list/guard_spawns = list()
 	var/list/boss_fight_spawns = list()
-	var/list/boss_guards = list()
-	var/list/ghost_boss_guards = list()
 	var/list/extra_bosses = DUNGEON_EXTRA_BOSSES
 	var/list/ghost_extra_bosses = DUNGEON_GHOST_EXTRA_BOSSES
 	var/horde_boss_fight = FALSE

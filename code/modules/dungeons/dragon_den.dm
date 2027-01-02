@@ -5,8 +5,6 @@
 	threat_bands_cleared = DRAGON_DEN_THREAT_BANDS
 	recommended_size = DRAGON_DEN_FELLOWSHIP_SIZE
 	clear_value = DRAGON_DEN_CLEAR_VALUE
-	boss_guards = DRAGON_DEN_BOSS_GUARDS
-	ghost_boss_guards = DRAGON_DEN_GHOST_BOSS_GUARDS
 	lever_rooms = DRAGON_DEN_LEVER_ROOMS
 	lever_room_loot = DRAGON_DEN_LEVER_ROOM_LOOT
 	lever_room_guards = DRAGON_DEN_LEVER_ROOM_GUARDS

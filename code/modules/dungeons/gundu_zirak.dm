@@ -6,7 +6,6 @@
 	recommended_size = GUNDU_ZIRAK_FELLOWSHIP_SIZE
 	clear_value = GUNDU_ZIRAK_CLEAR_VALUE
 	artifact_rolls = GUNDU_ZIRAK_ARTIFACT_ROLLS
-	boss_guards = GUNDU_ZIRAK_BOSS_GUARDS
 	stash_rooms = GUNDU_ZIRAK_STASH_ROOMS
 	stash_room_loot = GUNDU_ZIRAK_STASH_ROOM_LOOT
 	stash_room_guards = GUNDU_ZIRAK_STASH_ROOM_GUARDS

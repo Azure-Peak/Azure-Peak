@@ -6,7 +6,6 @@
 	recommended_size = OLD_TEMPLE_FELLOWSHIP_SIZE
 	clear_value = OLD_TEMPLE_CLEAR_VALUE_MIN
 	clear_value_max = OLD_TEMPLE_CLEAR_VALUE_MAX
-	boss_guards = OLD_TEMPLE_BOSS_GUARDS
 	stash_rooms = OLD_TEMPLE_STASH_ROOMS
 	stash_room_loot = OLD_TEMPLE_STASH_ROOM_LOOT
 	stash_room_guards = OLD_TEMPLE_STASH_ROOM_GUARDS

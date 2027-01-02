@@ -6,7 +6,6 @@
 	threat_bands_cleared = MANOR_THREAT_BANDS
 	recommended_size = MANOR_FELLOWSHIP_SIZE
 	clear_value = MANOR_CLEAR_VALUE
-	boss_guards = MANOR_BOSS_GUARDS
 	stash_rooms = MANOR_STASH_ROOMS
 	stash_room_loot = MANOR_STASH_ROOM_LOOT
 	stash_room_guards = MANOR_STASH_ROOM_GUARDS

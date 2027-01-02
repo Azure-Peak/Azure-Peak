@@ -9,7 +9,6 @@
 	threat_bands_cleared = BANDIT_CAMP_THREAT_BANDS
 	recommended_size = BANDIT_CAMP_FELLOWSHIP_SIZE
 	clear_value = BANDIT_CAMP_CLEAR_VALUE
-	boss_guards = BANDIT_CAMP_BOSS_GUARDS
 	stash_rooms = BANDIT_CAMP_STASH_ROOMS
 	stash_room_loot = BANDIT_CAMP_STASH_ROOM_LOOT
 	stash_room_guards = BANDIT_CAMP_STASH_ROOM_GUARDS

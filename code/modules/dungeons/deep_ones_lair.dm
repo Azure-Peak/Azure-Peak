@@ -7,7 +7,6 @@
 	recommended_size = DEEP_ONES_LAIR_FELLOWSHIP_SIZE
 	clear_value = DEEP_ONES_LAIR_CLEAR_VALUE_MIN
 	clear_value_max = DEEP_ONES_LAIR_CLEAR_VALUE_MAX
-	boss_guards = DEEP_ONES_LAIR_BOSS_GUARDS
 	lever_rooms = DEEP_ONES_LAIR_LEVER_ROOMS
 	lever_room_loot = DEEP_ONES_LAIR_LEVER_ROOM_LOOT
 	lever_room_guards = DEEP_ONES_LAIR_LEVER_ROOM_GUARDS
