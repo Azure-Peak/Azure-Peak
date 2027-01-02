@@ -779,6 +779,10 @@ If you want to expand on poisons theres tons of fun effects TG chemistry has tha
 	addmsg = "I feel a sense of restlessness. I doubt I'll get much out of sleep, now."
 	delmsg = "The restless feeling fades."
 
+/datum/reagent/medicine/trait/evilcaffiene/on_mob_metabolize(mob/living/L)
+	. = ..()
+	narcolepsy_drug_up(L)
+
 /datum/reagent/medicine/trait/negative/funnyvoice
 	name = "Xylix's Bane"
 	description = "Alters the vocal cords, inflicting a silly voice on the imbiber."

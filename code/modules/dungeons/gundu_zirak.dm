@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/outdoors/mountains/decap/gunduzirak)
 	threat_bands_cleared = GUNDU_ZIRAK_THREAT_BANDS
+	recommended_size = GUNDU_ZIRAK_FELLOWSHIP_SIZE
 	clear_value = GUNDU_ZIRAK_CLEAR_VALUE
 	artifact_rolls = GUNDU_ZIRAK_ARTIFACT_ROLLS
 	boss_guards = GUNDU_ZIRAK_BOSS_GUARDS
@@ -20,7 +21,7 @@
 /datum/dungeon_faction/gundu_zirak/baroness
 	name = "the Baroness"
 	boss_types = list(
-		/mob/living/simple_animal/hostile/boss/baroness = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/baroness = 1,
 	)
 	extra_boss_types = list(
 		/mob/living/carbon/human/species/dwarfskeleton/ambush/knight = 1,
@@ -42,4 +43,10 @@
 		/obj/item/rogueweapon/shield/tower/metal/dwarf/artifact = 1,
 		/obj/item/rogueweapon/stoneaxe/battle/hornwulf/artifact = 1,
 		/obj/item/dmusicbox = 1,
+	)
+	utility_pool = list(
+		/obj/item/rogueweapon/hammer/steel/artifact = 1,
+		/obj/machinery/anvil/artifact = 1,
+		/obj/item/rogueweapon/pick/steel/artifact = 1,
+		/obj/item/dmusicbox/artifact = 1,
 	)

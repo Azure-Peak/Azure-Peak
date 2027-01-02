@@ -1734,20 +1734,11 @@
 	dir = 8
 	},
 /area/rogue/under/cave/gaolers_keep)
-"eM" = (
-/obj/structure/mineral_door/wood,
-/turf/open/floor/rogue/greenstone{
-	dir = 8
-	},
-/area/rogue/under/cave/gaolers_keep)
 "eN" = (
-/obj/structure/winch/boss,
 /obj/structure/fluff/walldeco/med{
 	pixel_y = 32
 	},
-/turf/open/floor/rogue/blocks/green{
-	dir = 8
-	},
+/turf/open/floor/rogue/grassred,
 /area/rogue/under/cave/gaolers_keep)
 "eO" = (
 /obj/structure/fluff/walldeco/customflag{
@@ -1785,20 +1776,9 @@
 /obj/effect/spawner/lootdrop/valuable_jewelry_spawner,
 /turf/open/floor/rogue/grassred,
 /area/rogue/under/cave/gaolers_keep)
-"eT" = (
-/obj/item/reagent_containers/glass/bucket,
-/obj/structure/closet/crate/drawer,
-/turf/open/floor/rogue/blocks/green{
-	dir = 8
-	},
-/area/rogue/under/cave/gaolers_keep)
 "eU" = (
-/obj/structure/table/wood,
 /obj/structure/fireaxecabinet/south,
-/obj/effect/spawner/lootdrop/roguetown/dungeon/tools,
-/turf/open/floor/rogue/blocks/green{
-	dir = 8
-	},
+/turf/open/floor/rogue/grassred,
 /area/rogue/under/cave/gaolers_keep)
 "eV" = (
 /obj/machinery/light/rogue/hearth,
@@ -1843,29 +1823,10 @@
 	},
 /turf/open/floor/rogue/grassred,
 /area/rogue/under/cave/gaolers_keep)
-"fe" = (
-/obj/structure/bed/rogue/inn/wool,
-/turf/open/floor/rogue/blocks/green{
-	dir = 8
-	},
-/area/rogue/under/cave/gaolers_keep)
-"ff" = (
-/obj/structure/fluff/walldeco/med{
-	pixel_x = 32
-	},
-/turf/open/floor/rogue/blocks/green{
-	dir = 8
-	},
-/area/rogue/under/cave/gaolers_keep)
 "fg" = (
-/obj/structure/closet/crate/chest/old_crate,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/weapons,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
-/obj/effect/spawner/lootdrop/valuable_tableware_spawner,
-/obj/machinery/light/rogue/candle/r,
-/turf/open/floor/rogue/blocks/green{
-	dir = 8
-	},
+/turf/open/floor/rogue/grassred,
 /area/rogue/under/cave/gaolers_keep)
 "fh" = (
 /obj/structure/mineral_door/wood/violet,
@@ -1874,9 +1835,6 @@
 	},
 /area/rogue/under/cave/gaolers_keep)
 "fi" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 1
-	},
 /obj/structure/bars/passage/steel/boss{
 	name = "Ravox's Justice"
 	},
@@ -1923,11 +1881,6 @@
 /obj/machinery/light/rogue/candle/weak,
 /turf/open/floor/rogue/grassred,
 /area/rogue/under/cave/gaolers_keep)
-"fq" = (
-/turf/closed/wall/mineral/rogue/roofwall/innercorner{
-	dir = 4
-	},
-/area/rogue/under/cave/gaolers_keep)
 "fr" = (
 /turf/closed/wall/mineral/rogue/roofwall/middle{
 	dir = 4
@@ -1965,6 +1918,7 @@
 /obj/effect/decal/cobbleedge{
 	dir = 10
 	},
+/obj/structure/winch/boss,
 /turf/open/floor/rogue/blocks/green{
 	dir = 8
 	},
@@ -1975,11 +1929,6 @@
 	},
 /obj/structure/flora/roguegrass/bush,
 /turf/open/floor/rogue/grassred,
-/area/rogue/under/cave/gaolers_keep)
-"fz" = (
-/turf/closed/wall/mineral/rogue/roofwall/middle{
-	dir = 1
-	},
 /area/rogue/under/cave/gaolers_keep)
 "fA" = (
 /obj/structure/stone_tile/surrounding_tile{
@@ -2005,11 +1954,6 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/money,
 /obj/effect/spawner/lootdrop/roguetown/dungeon/armor,
 /turf/open/floor/rogue/grassred,
-/area/rogue/under/cave/gaolers_keep)
-"fD" = (
-/turf/closed/wall/mineral/rogue/roofwall/outercorner{
-	dir = 1
-	},
 /area/rogue/under/cave/gaolers_keep)
 
 (1,1,1) = {"
@@ -3700,10 +3644,10 @@ aa
 aa
 ab
 eN
-ej
-ej
-eM
-ej
+fc
+fc
+ab
+ab
 ab
 ab
 ab
@@ -3733,11 +3677,11 @@ aa
 aa
 ab
 eU
-ej
-eT
-ab
-ab
-ab
+fc
+fc
+fc
+fc
+fc
 eS
 eR
 eQ
@@ -3766,9 +3710,9 @@ aa
 aa
 ab
 fg
-ff
-fe
-ab
+fc
+fc
+fc
 fd
 fc
 fb
@@ -3798,10 +3742,10 @@ aa
 (24,1,2) = {"
 aa
 ab
-ab
-ab
-ab
-ab
+fc
+fc
+fc
+fc
 fj
 fk
 fk
@@ -3830,12 +3774,12 @@ aa
 "}
 (25,1,2) = {"
 aa
-aa
-aa
-fr
-fq
 ab
-fp
+fb
+fc
+fc
+fc
+fc
 fk
 fo
 fn
@@ -3863,10 +3807,10 @@ aa
 "}
 (26,1,2) = {"
 aa
-aa
-aa
-aa
-aa
+ab
+fp
+fc
+fk
 fv
 fu
 fk
@@ -3896,12 +3840,12 @@ aa
 "}
 (27,1,2) = {"
 aa
-aa
-aa
-aa
-fz
 ab
-ab
+fc
+fb
+fc
+fc
+fc
 fy
 fc
 fb
@@ -3929,13 +3873,13 @@ aa
 "}
 (28,1,2) = {"
 aa
-aa
-aa
-aa
-fD
-fq
 ab
-ab
+fc
+fc
+fc
+fk
+fc
+fc
 fC
 fc
 fB
@@ -3962,12 +3906,12 @@ aa
 "}
 (29,1,2) = {"
 aa
-aa
-aa
-aa
-aa
-fD
-fq
+ab
+fk
+fc
+fb
+fc
+ab
 ab
 ab
 fv
@@ -3995,12 +3939,12 @@ aa
 "}
 (30,1,2) = {"
 aa
-aa
-aa
-aa
-aa
-aa
-fD
+ab
+ab
+ab
+ab
+ab
+ab
 fr
 fr
 aa

@@ -9,8 +9,8 @@
 	pickprob = 100
 	category_tags = list(CTAG_HFT_RETINUE)
 	class_select_category = CLASS_CAT_HFT_WORKER
-	traits_applied = list(TRAIT_CICERONE, TRAIT_KEENEARS, TRAIT_HOMESTEAD_EXPERT, TRAIT_SEWING_EXPERT, TRAIT_HEARTFELT)
-
+	traits_applied = list(TRAIT_CICERONE, TRAIT_HOMESTEAD_EXPERT, TRAIT_SEWING_EXPERT, TRAIT_HEARTFELT)
+	subclass_virtues = list(/datum/virtue/utility/keenears)
 	subclass_stats = list(
 		STATKEY_INT = 2,
 		STATKEY_SPD = 2,

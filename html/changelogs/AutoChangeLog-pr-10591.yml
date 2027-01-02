@@ -1,0 +1,4 @@
+author: "WeNeedMorePhoron"
+delete-after: True
+changes:
+  - rscadd: "INT above 15 will now scales spell cost down (But not cooldown)"

@@ -9,6 +9,7 @@
 	mook_spot_budget = SKELETON_FORT_MOOK_SPOT_BUDGET
 	guard_spot_share = SKELETON_FORT_GUARD_SPOT_SHARE
 	threat_bands_cleared = SKELETON_FORT_THREAT_BANDS
+	recommended_size = SKELETON_FORT_FELLOWSHIP_SIZE
 	clear_value = SKELETON_FORT_CLEAR_VALUE
 	stash_rooms = SKELETON_FORT_STASH_ROOMS
 	stash_room_loot = SKELETON_FORT_STASH_ROOM_LOOT
@@ -17,7 +18,8 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/skeleton_fort/bog_deadites = 40,
 		/datum/dungeon_faction/bog_man_fort/bogmen = 30,
-		/datum/dungeon_faction/zizites = 30,
+		/datum/dungeon_faction/zizites = 15,
+		/datum/dungeon_faction/peasant_rebels = 15,
 	)
 
 /datum/dungeon_faction/skeleton_fort/bog_deadites

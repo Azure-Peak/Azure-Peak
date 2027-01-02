@@ -14,6 +14,13 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/item/endless_bandages = 1,
 	/obj/item/reagent_containers/food/snacks/artifact/squyres_delight = 1,
 	/obj/item/reagent_containers/food/snacks/artifact/second_cake = 1,
+	/obj/item/reagent_containers/food/snacks/artifact/onigiri_kai = 1,
+	/obj/item/reagent_containers/food/snacks/artifact/great_ham = 1,
+	/obj/item/reagent_containers/food/snacks/artifact/cheese_wheel = 1,
+	/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+	/obj/item/reagent_containers/food/snacks/artifact/frybird_bucket = 1,
+	/obj/item/reagent_containers/food/snacks/artifact/dragees = 1,
+	/obj/item/reagent_containers/food/snacks/artifact/chocolate = 1,
 	/obj/item/flashlight/flare/torch/lantern/artifact = 1,
 	/obj/item/bedroll/artifact = 1,
 	/obj/item/reagent_containers/glass/souppe_pot = 1,
@@ -32,10 +39,12 @@ GLOBAL_LIST_INIT(dungeon_global_utilities, list(
 	/obj/item/storage/backpack/rogue/satchel/artifact = 1,
 	/obj/item/storage/backpack/rogue/satchel/beltpack/artifact = 1,
 	/obj/item/clothing/cloak/wickercloak/artifact = 1,
-	/obj/item/clothing/ring/glow/artifact/red = 1,
-	/obj/item/clothing/ring/glow/artifact/blue = 1,
-	/obj/item/clothing/ring/glow/artifact/green = 1,
-	/obj/item/clothing/ring/glow/artifact/psy = 1,
+	/obj/item/rogueweapon/huntingknife/chefknife/artifact = 1,
+	/obj/structure/handcart/artifact = 1,
+	/obj/item/soap/artifact = 1,
+	/obj/item/broom/artifact = 1,
+	/obj/item/lockpick/artifact = 1,
+	/obj/item/rogueweapon/halberd/bardiche/scythe/artifact = 1,
 	/datum/dungeon_loot_batch/ringing_stones = 1,
 	/datum/dungeon_loot_batch/tinctures = 1,
 	/datum/dungeon_loot_batch/dendor_tinctures = 1,
@@ -120,12 +129,6 @@ GLOBAL_LIST_INIT(dungeon_global_gear, list(
 
 GLOBAL_LIST_INIT(dungeon_bonus_loot, list(
 	/obj/item/rogueweapon/sword/long/kriegmesser/artifact/fake = 1,
-))
-
-GLOBAL_LIST_INIT(dungeon_replicas, list(
-	/obj/item/clothing/ring/glow/replica/red = 1,
-	/obj/item/clothing/ring/glow/replica/blue = 1,
-	/obj/item/clothing/ring/glow/replica/green = 1,
 ))
 
 // Each tincture is worth less than a single unique item so they'll come in a batch
@@ -262,6 +265,12 @@ GLOBAL_LIST_INIT(dungeon_replicas, list(
 	spawned.paired_with = second
 	second.paired_with = spawned
 
+/datum/dungeon_loot_batch/shuangdie
+	loot = list(/obj/item/rogueweapon/sword/sabre/hook/artifact = 1)
+
+/datum/dungeon_loot_batch/shuangdie/prepare_loot(obj/item/spawned)
+	new spawned.type(spawned.loc)
+
 /datum/dungeon_loot_batch/decablessed
 	avoids_dropped_loot = TRUE
 	loot = list(
@@ -361,6 +370,13 @@ GLOBAL_LIST_INIT(dungeon_replicas, list(
 		/obj/item/endless_bandages = 1,
 		/obj/item/reagent_containers/food/snacks/artifact/squyres_delight = 1,
 		/obj/item/reagent_containers/food/snacks/artifact/second_cake = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/onigiri_kai = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/great_ham = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/cheese_wheel = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/frybird_bucket = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/dragees = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/chocolate = 1,
 		/obj/item/flashlight/flare/torch/lantern/artifact = 1,
 		/obj/item/bedroll/artifact = 1,
 		/obj/item/reagent_containers/glass/souppe_pot = 1,
@@ -377,6 +393,10 @@ GLOBAL_LIST_INIT(dungeon_replicas, list(
 		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
 		/obj/item/storage/backpack/rogue/backpack/artifact = 1,
 		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/chefknife/artifact = 1,
+		/obj/item/soap/artifact = 1,
+		/obj/item/broom/artifact = 1,
+		/obj/item/lockpick/artifact = 1,
 	)
 
 /obj/effect/spawner/lootdrop/artifact/weapon

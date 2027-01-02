@@ -1,9 +1,15 @@
 /// Get the currently used voicepack accounting for species and prefs
 /datum/preferences/proc/get_effective_voicepack()
+	if(voice_pack == VOICE_PACK_CUSTOM)
+		return new /datum/voicepack/custom(custom_voice_lines, get_default_voicepack())
 	if(voice_pack != "Default")
 		var/datum/voicepack/VP = GLOB.voice_packs[GLOB.voice_packs_list[voice_pack]]
 		return VP
 
+	return get_default_voicepack()
+
+/// Default voicepack for this species and voice type, used if the player didn't pick one
+/datum/preferences/proc/get_default_voicepack()
 	var/datum/voicepack/VP
 	if(gender == FEMALE && pref_species.soundpack_f)
 		VP = pref_species.soundpack_f
@@ -25,6 +31,43 @@
 		VP = GLOB.voice_packs[/datum/voicepack/male]
 
 	return VP
+
+/// Lets the user hear a line, nobody else does. One channel for all previews so they don't overlap.
+/datum/preferences/proc/preview_voice_line(mob/user, datum/voicepack/source, key)
+	var/modifier
+	if(age == AGE_OLD)
+		modifier = "old"
+
+	var/voiceline = source.get_sound(key, modifier)
+	if(islist(voiceline))
+		voiceline = pick(voiceline)
+	if(!voiceline)
+		return
+
+	user.playsound_local(user, voiceline, 100, frequency = voice_pitch, channel = CHANNEL_VOICE_PREVIEW)
+
+/// Pack names our current species is allowed to take lines from
+/datum/preferences/proc/get_available_voice_line_sources()
+	. = list()
+	var/list/species_packs = list(initial(pref_species.soundpack_m), initial(pref_species.soundpack_f))
+	for(var/source_name in GLOB.voice_line_sources)
+		var/is_racial = (source_name in GLOB.racial_voice_line_sources)
+		var/is_own_pack = (GLOB.voice_line_sources[source_name] in species_packs)
+		if(is_racial && !is_own_pack && !(source_name in pref_species.extra_voice_line_sources))
+			continue
+		. += source_name
+
+/datum/preferences/proc/can_use_voice_line(key, source_name)
+	if(!(source_name in get_available_voice_line_sources()))
+		return FALSE
+	return is_valid_voice_line(key, source_name)
+
+/// Throws out saved lines that don't exist anymore or that our current species can't use
+/datum/preferences/proc/validate_custom_voice_lines()
+	custom_voice_lines = SANITIZE_LIST(custom_voice_lines)
+	for(var/key in custom_voice_lines.Copy())
+		if(!istext(key) || !can_use_voice_line(key, custom_voice_lines[key]))
+			custom_voice_lines -= key
 
 /// This closes all of the possible subwindows we might have opened
 /datum/preferences/proc/close_subwindows(mob/user)

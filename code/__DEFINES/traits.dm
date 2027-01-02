@@ -640,7 +640,7 @@ GLOBAL_LIST_INIT(roguetraits, list(
 	TRAIT_ORGAN_EATER = span_bloody("I can eat organs and raw flesh."),
 	TRAIT_KNEESTINGER_IMMUNITY = "I am immune to the shock of kneestingers and vines.",
 	TRAIT_SOUL_EXAMINE = span_deadsay("I know when someone's soul has departed."),
-	TRAIT_CRACKHEAD = span_love("I can use drugs as much as I want!"),
+	TRAIT_CRACKHEAD = span_love("I can use drugs as much as I want with no consequences! Additionally, I know the secrets of 'Ruina', a method of using Lover's Ruin for drug production."),
 	TRAIT_FREEMAN = span_bloody("I can recognize other free men, and they can recognize me too."),
 	TRAIT_KNOWNCRIMINAL = span_bloody("I am a branded criminal. Nothing can change this."),
 	TRAIT_NORUN = span_warning("My body has atrophied in my state of decay; my leg joints just don't have the strength or durability for running anymore"),
@@ -959,6 +959,7 @@ Remember to update _globalvars/traits.dm if you're adding/removing/renaming trai
 #define TRAIT_CONTRACT_SPAWNED "contract_spawned"
 #define TRAIT_FORCED_ORBITABLE "forced_orbitable"
 #define TRAIT_NPC_STEEL_KIT "npc_steel_kit"
+#define TRAIT_NPC_PREFERS_UNARMED "npc_prefers_unarmed"
 #define TRAIT_RELAYING_ATTACKER "relaying_attacker"
 #define TRAIT_MANEATER_IMMUNE "maneater_immune"
 #define TRAIT_FAKEDEATH			"Fake Death" //Makes the owner appear as dead to most forms of medical examination

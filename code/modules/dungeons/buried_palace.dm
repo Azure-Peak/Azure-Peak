@@ -2,6 +2,7 @@
 	name = "Buried Palace"
 	area_types = list(/area/rogue/under/cave/buried_palace)
 	threat_bands_cleared = BURIED_PALACE_THREAT_BANDS
+	recommended_size = BURIED_PALACE_FELLOWSHIP_SIZE
 	clear_value = BURIED_PALACE_CLEAR_VALUE_MIN
 	clear_value_max = BURIED_PALACE_CLEAR_VALUE_MAX
 	boss_guards = BURIED_PALACE_BOSS_GUARDS
@@ -19,10 +20,11 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/ranesheni_raiders = 40,
 		/datum/dungeon_faction/besieged_castle/undead = 15,
-		/datum/dungeon_faction/zizites = 15,
+		/datum/dungeon_faction/rogue_naledi = 15,
+		/datum/dungeon_faction/rogue_grenzelhoftian = 5,
 		/datum/dungeon_faction/rogue_mages = 10,
-		/datum/dungeon_faction/drow = 10,
-		/datum/dungeon_faction/madmen = 10,
+		/datum/dungeon_faction/freebooters = 5,
+		/datum/dungeon_faction/matthiosites = 10,
 	)
 
 /datum/map_template/dungeon_layout/buried_palace

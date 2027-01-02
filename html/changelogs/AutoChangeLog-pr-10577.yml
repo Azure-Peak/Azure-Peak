@@ -1,0 +1,4 @@
+author: "radarseas"
+delete-after: True
+changes:
+  - rscadd: "Added the GOLDLEECH to bandit inventories on spawn + for 15 favor off the HOARDMASTER"

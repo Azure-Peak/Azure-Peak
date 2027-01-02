@@ -3627,6 +3627,12 @@
 /obj/effect/landmark/dungeon_guard/ranged,
 /turf/open/floor/rogue/cobblerock,
 /area/rogue/under/cave/besieged_castle)
+"OZ" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/center,
+/area/rogue/under/cave/besieged_castle)
 "Pz" = (
 /obj/structure/chair/wood/rogue/chair3{
 	dir = 4
@@ -3647,6 +3653,12 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/misc,
 /obj/structure/table/wood/crafted,
 /turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"Qz" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/left,
 /area/rogue/under/cave/besieged_castle)
 "RZ" = (
 /obj/effect/landmark/dungeon_guard/boss_fight,
@@ -3669,6 +3681,12 @@
 /obj/effect/spawner/lootdrop/roguetown/dungeon/food,
 /obj/structure/table/wood/crafted,
 /turf/open/floor/rogue/tile/masonic/inverted,
+/area/rogue/under/cave/besieged_castle)
+"Uy" = (
+/obj/effect/oneway/dungeon_fog{
+	dir = 1
+	},
+/turf/open/floor/rogue/carpet/lord/right,
 /area/rogue/under/cave/besieged_castle)
 "Wv" = (
 /obj/structure/trap/shock,
@@ -5518,7 +5536,7 @@ dZ
 dZ
 dZ
 dZ
-dZ
+Qz
 eb
 af
 aI
@@ -5590,7 +5608,7 @@ ev
 ev
 ev
 ev
-ev
+OZ
 ae
 Mo
 ae
@@ -5662,7 +5680,7 @@ eH
 eH
 eH
 eH
-eH
+Uy
 ae
 ae
 Kr

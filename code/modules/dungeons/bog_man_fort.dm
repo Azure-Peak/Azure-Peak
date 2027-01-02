@@ -7,6 +7,7 @@
 	)
 	guard_spot_budget = BOG_MAN_FORT_GUARD_SPOT_BUDGET
 	threat_bands_cleared = BOG_MAN_FORT_THREAT_BANDS
+	recommended_size = BOG_MAN_FORT_FELLOWSHIP_SIZE
 	clear_value = BOG_MAN_FORT_CLEAR_VALUE
 	boss_guards = BOG_MAN_FORT_BOSS_GUARDS
 	ghost_boss_guards = BOG_MAN_FORT_GHOST_BOSS_GUARDS
@@ -21,9 +22,10 @@
 	occupying_factions = list(
 		/datum/dungeon_faction/bog_man_fort/bogmen = 40,
 		/datum/dungeon_faction/skeleton_fort/bog_deadites = 20,
-		/datum/dungeon_faction/highwaymen = 15,
+		/datum/dungeon_faction/highwaymen = 10,
+		/datum/dungeon_faction/rogue_routiers = 10,
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
-		/datum/dungeon_faction/orc_stronghold/orcs = 15,
+		/datum/dungeon_faction/poachers = 10,
 	)
 
 /datum/dungeon_faction/bog_man_fort/bogmen
@@ -53,4 +55,10 @@
 		/obj/item/rogueweapon/stoneaxe/hurlbat/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
 		/obj/item/clothing/shoes/roguetown/boots/armor/artifact/bog_guard = 1,
+	)
+	utility_pool = list(
+		/obj/item/fishing/bait/artifact = 1,
+		/obj/item/fishingrod/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden = 1,
+		/obj/item/bedroll/artifact = 1,
 	)

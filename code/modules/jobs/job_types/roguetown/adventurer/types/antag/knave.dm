@@ -66,6 +66,7 @@
 		/obj/item/needle/thorn = 1,
 		/obj/item/natural/cloth = 1,
 		/obj/item/flashlight/flare/torch = 1,
+		/obj/item/goldleech = 1,
 	)
 	H.adjust_blindness(-3)
 	H.set_blindness(0)

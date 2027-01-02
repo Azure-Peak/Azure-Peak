@@ -339,3 +339,64 @@
 /obj/item/rogueweapon/sword/long/lord/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/greatsword/zhanmadao/artifact
+	name = "Great Saigachopper"
+	desc = "For why target the rider when you can chop their saiga in half, and then slay the knights with your friends?"
+	force = 12 + ARTIFACT_1H_FORCE
+	force_wielded = 30 + ARTIFACT_2H_FORCE
+	max_blade_int = 300 + ARTIFACT_SHARPNESS
+	wdefense = 5 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_RED
+
+/obj/item/rogueweapon/greatsword/zhanmadao/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/greatsword/nodachi/artifact
+	name = "Hi o Miyo"
+	desc = "An exceptionally wicked, sharp nodachi. Its name means \"Look toward the Sun.\" For Astrata's order must be enforced with cold steel upon the wicked."
+	force = 14 + ARTIFACT_1H_FORCE
+	force_wielded = 35 + ARTIFACT_2H_FORCE
+	max_blade_int = 240 + ARTIFACT_SHARPNESS
+	wdefense = 4 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_YELLOW
+
+/obj/item/rogueweapon/greatsword/nodachi/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/mace/goden/steel/kanabo/artifact
+	name = "Onigiri"
+	desc = "A massive, glowing kanabo able to crush a kouken's skull."
+	force = 15 + ARTIFACT_1H_FORCE
+	force_wielded = 35 + ARTIFACT_2H_FORCE
+	max_integrity = 300 + ONIGIRI_INTEGRITY
+	wdefense = 3 + ARTIFACT_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_ORANGE
+
+/obj/item/rogueweapon/mace/goden/steel/kanabo/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+
+/obj/item/rogueweapon/spear/naginata/artifact
+	name = "Hashimori"
+	desc = "Said to be a replica of the naginata used by a legendary warrior-kouken, who held off ten Lingyuese rebels at a bridge to cover his lord's tactical withdrawal."
+	force = 16 + ARTIFACT_1H_FORCE
+	force_wielded = 30 + ARTIFACT_2H_FORCE
+	max_blade_int = 220 + ARTIFACT_SHARPNESS
+	max_integrity = 250 + ARTIFACT_2H_INTEGRITY
+	wdefense = 5 + HASHIMORI_WDEF
+	smeltresult = null
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_BLUE
+
+/obj/item/rogueweapon/spear/naginata/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)

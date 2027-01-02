@@ -70,10 +70,10 @@
 	detail_text = DETAIL_TEXT_ORC_STRONGHOLD
 
 /area/rogue/under/cave/orc_arena
-	name = "Arena of the Sinistar"
+	name = "Arena of the Dark Star"
 	loot_budget = ORC_ARENA_LOOSE_LOOT
 	icon_state = "under"
-	first_time_text = "ARENA OF THE SINISTAR"
+	first_time_text = "ARENA OF THE DARK STAR"
 	deathsight_message = "a roaring applause, the scent of blood in the air"
 	droning_sound = 'sound/music/area/dungeon2.ogg'
 	droning_sound_dusk = null

@@ -4,6 +4,9 @@
 	var/species
 	var/list/species_pool
 	var/list/excluded_species
+	var/list/species_taurs
+	var/species_taur_chance = 100
+	var/list/species_taur_colors
 	var/body_gender
 	var/randomise_character = TRUE
 	var/random_hair = TRUE
@@ -16,6 +19,7 @@
 	var/female_epithet_file
 	var/aggro_system = TRUE
 	var/voice
+	var/list/languages
 	var/list/voicepacks
 	var/voicepack_chance = 0
 	var/list/traits = list(
@@ -34,7 +38,9 @@
 		return
 	var/chosen_species = species
 	if(!chosen_species && length(species_pool))
-		chosen_species = pick(species_pool - excluded_species)
+		var/list/choices = species_pool.Copy()
+		choices -= excluded_species
+		chosen_species = pickweight(choices)
 	if(chosen_species)
 		H.set_species(chosen_species)
 	apply_gender(H, body_gender ? body_gender : pick(MALE, FEMALE))
@@ -44,6 +50,12 @@
 	if(randomise_character)
 		H.dna.species.random_character(H)
 
+/datum/npc_body/proc/apply_taur(mob/living/carbon/human/H)
+	var/new_taur = species_taurs?[H.dna?.species?.type]
+	if(!new_taur || !prob(species_taur_chance))
+		return
+	H.Taurize(new_taur, length(species_taur_colors) ? pick(species_taur_colors) : "#ffffff")
+
 /datum/npc_body/proc/apply_setup(mob/living/carbon/human/H)
 	if(!H)
 		return
@@ -51,6 +63,8 @@
 		H.AddComponent(/datum/component/ai_aggro_system)
 	if(voice)
 		H.AddComponent(/datum/component/npc_barks, voice)
+	for(var/language in languages)
+		H.grant_language(language)
 	for(var/trait in traits)
 		var/trait_source = traits[trait] || INNATE_TRAIT
 		ADD_TRAIT(H, trait, trait_source)
@@ -88,10 +102,7 @@
 /datum/npc_body/proc/apply_name(mob/living/carbon/human/H, datum/name_culture/culture)
 	if(!H)
 		return
-	var/name_file = culture?.roll_poser_file(H.gender)
-	if(!name_file)
-		culture = culture?.resolve_mix()
-		name_file = culture?.get_name_file(H.gender)
+	var/name_file = culture?.roll_name_file(H.gender)
 	if(!name_file)
 		name_file = (H.gender == FEMALE) ? female_name_file : male_name_file
 	if(!name_file)

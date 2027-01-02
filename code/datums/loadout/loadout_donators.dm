@@ -1571,3 +1571,12 @@
 	name = "Donator Kit - Sureiyā"
 	path = /obj/item/enchantingkit/limekatana
 	ckeywhitelist = list("limetease", "koruu")
+
+/datum/loadout_item/donator/universal/regional/eastdobodecorated/limerobes
+	name = "Donator Clothing - Yukata"
+	path = /obj/item/clothing/suit/roguetown/armor/basiceast/crafteast/loadout/limerobes
+	ckeywhitelist = list("limetease", "koruu")
+
+/datum/loadout_item/donator/universal/regional/eastdobodecorated/unirobes
+	name = "Donator Clothing - Dyeable Yukata"
+	path = /obj/item/clothing/suit/roguetown/armor/basiceast/crafteast/loadout/unirobes
