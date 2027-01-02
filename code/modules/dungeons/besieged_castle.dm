@@ -15,6 +15,7 @@
 	stash_room_loot = BESIEGED_CASTLE_STASH_ROOM_LOOT
 	stash_room_guards = BESIEGED_CASTLE_STASH_ROOM_GUARDS
 	threat_bands_cleared = BESIEGED_CASTLE_THREAT_BANDS
+	recommended_size = BESIEGED_CASTLE_FELLOWSHIP_SIZE
 	reoccupy_delay = DUNGEON_POCKET_REOCCUPY_DELAY
 	portal_regions = DUNGEON_PORTAL_REGIONS_LARGE
 	layouts = list(
@@ -22,9 +23,10 @@
 	)
 	occupying_factions = list(
 		list(/datum/dungeon_faction/besieged_castle/undead, /datum/dungeon_faction/orc_stronghold/orcs) = 40,
-		list(/datum/dungeon_faction/zizites, /datum/dungeon_faction/deserters) = 20,
-		list(/datum/dungeon_faction/besieged_castle/undead, /datum/dungeon_faction/orc_stronghold/gronn) = 20,
-		list(/datum/dungeon_faction/rogue_mages, /datum/dungeon_faction/orc_stronghold/orcs) = 20,
+		list(/datum/dungeon_faction/zizites, /datum/dungeon_faction/deserters) = 15,
+		list(/datum/dungeon_faction/besieged_castle/undead, /datum/dungeon_faction/orc_stronghold/gronn) = 15,
+		list(/datum/dungeon_faction/rogue_kazengunese, /datum/dungeon_faction/rogue_ruma) = 15,
+		list(/datum/dungeon_faction/rogue_routiers, /datum/dungeon_faction/rogue_grenzelhoftian) = 15,
 	)
 
 /datum/dungeon_faction/besieged_castle/undead

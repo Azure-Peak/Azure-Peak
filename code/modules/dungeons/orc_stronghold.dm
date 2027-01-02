@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_AZUREAN_COAST
 	area_types = list(/area/rogue/under/cave/orc_stronghold)
 	threat_bands_cleared = ORC_STRONGHOLD_THREAT_BANDS
+	recommended_size = ORC_STRONGHOLD_FELLOWSHIP_SIZE
 	clear_value = ORC_STRONGHOLD_CLEAR_VALUE
 	artifact_rolls = ORC_STRONGHOLD_ARTIFACT_ROLLS
 	boss_guards = ORC_STRONGHOLD_BOSS_GUARDS
@@ -21,7 +22,7 @@
 		/datum/dungeon_faction/orc_stronghold/orcs = 40,
 		/datum/dungeon_faction/orc_stronghold/gronn = 30,
 		/datum/dungeon_faction/graggarites = 15,
-		/datum/dungeon_faction/highwaymen = 15,
+		/datum/dungeon_faction/rogue_aavnic = 15,
 	)
 
 /datum/dungeon_faction/orc_stronghold/orcs
@@ -61,6 +62,9 @@
 		/obj/item/clothing/head/roguetown/helmet/bascinet/atgervi/gronn/artifact = 1,
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/quiver/sling/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/structure/handcart/artifact = 1,
 	)
 
 /datum/dungeon_faction/orc_stronghold/gronn

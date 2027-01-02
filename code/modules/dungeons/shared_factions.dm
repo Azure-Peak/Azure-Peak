@@ -52,6 +52,10 @@
 		/datum/dungeon_loot_batch/global_gear = 3,
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
 	)
+	utility_pool = list(
+		/datum/dungeon_loot_batch/tinctures = 1,
+		/obj/item/flashlight/flare/torch/lantern/artifact = 1,
+	)
 
 /datum/dungeon_faction/rogue_azurcaephans
 	name = "rogue Azurcaephans"
@@ -218,6 +222,11 @@
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 	)
+	utility_pool = list(
+		/datum/dungeon_loot_batch/dendor_tinctures = 1,
+		/obj/item/flashlight/flare/torch/lantern/artifact = 1,
+		/obj/item/rogueweapon/halberd/bardiche/scythe/artifact = 1,
+	)
 
 /datum/dungeon_faction/desert_beasts
 	name = "desert beasts"
@@ -246,6 +255,10 @@
 		/obj/item/rogueweapon/greatsword/grenz/flamberge/paalloy/artifact = 1,
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/artifact = 1,
+		/obj/item/bedroll/artifact = 1,
 	)
 
 /datum/dungeon_faction/ranesheni_raiders
@@ -284,6 +297,10 @@
 		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
 		/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/artifact = 1,
+		/obj/item/bedroll/artifact = 1,
+	)
 
 /datum/dungeon_faction/deep_ones
 	family = "deep_ones"
@@ -319,6 +336,11 @@
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/fishingrod/artifact = 1,
+		/obj/item/fishing/bait/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/artifact = 1,
+	)
 
 /datum/dungeon_faction/graggarites
 	family = "orcs"
@@ -352,6 +374,9 @@
 		/obj/item/rogueweapon/greataxe/steel/doublehead/artifact = 1,
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/rogueweapon/huntingknife/chefknife/artifact = 1,
 	)
 
 /datum/dungeon_faction/graggarites/orc_led
@@ -404,6 +429,9 @@
 		/obj/item/rogueweapon/mace/goden/steel/artifact = 1,
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
 	)
+	utility_pool = list(
+		/obj/item/rogueweapon/huntingknife/chefknife/artifact = 1,
+	)
 
 /datum/dungeon_faction/deserters
 	name = "deserters"
@@ -444,6 +472,13 @@
 		/obj/item/rogueweapon/sword/long/artifact = 1,
 		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+		/obj/item/natural/restoring_whetstone = 1,
+		/obj/item/endless_bandages = 1,
+		/obj/item/bedroll/artifact = 1,
+		/obj/structure/handcart/artifact = 1,
 	)
 
 /datum/dungeon_faction/rogue_blackoaks
@@ -486,12 +521,12 @@
 /datum/dungeon_faction/rogue_dwarves
 	name = "rogue dwarves"
 	boss_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier = 1,
-		/mob/living/carbon/human/species/dwarf/mountain/trollslayer = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/isenban_dreng = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/hornwulf = 1,
 	)
 	extra_boss_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier/rogue = 1,
-		/mob/living/carbon/human/species/dwarf/mountain/trollslayer/rogue = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/isenban_dreng/rogue = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/hornwulf/rogue = 1,
 	)
 	boss_guard_types = list(
 		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf = 2,
@@ -513,14 +548,573 @@
 		/mob/living/carbon/human/species/dwarf/mountain/rogue_dwarf/crossbowman = 2,
 	)
 	elite_types = list(
-		/mob/living/carbon/human/species/dwarf/mountain/grudgebearer_soldier/rogue = 1,
-		/mob/living/carbon/human/species/dwarf/mountain/trollslayer/rogue = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/isenban_dreng/rogue = 1,
+		/mob/living/carbon/human/species/dwarf/mountain/hornwulf/rogue = 1,
 	)
 	completion_pool = list(
 		/obj/item/rogueweapon/stoneaxe/battle/hornwulf/artifact = 1,
 		/obj/item/rogueweapon/pick/militia/steel/warpick/artifact = 1,
 		/obj/item/rogueweapon/shield/tower/metal/dwarf/artifact = 1,
 		/obj/item/rogueweapon/mace/maul/grand/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/rogueweapon/hammer/steel/artifact = 1,
+		/obj/machinery/anvil/artifact = 1,
+		/obj/item/rogueweapon/pick/steel/artifact = 1,
+		/obj/item/dmusicbox/artifact = 1,
+	)
+
+/datum/dungeon_faction/rogue_kazengunese
+	name = "rogue Kazengunese"
+	faction_id = QUEST_FACTION_ROGUE_KAZENGUNESE
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/hangyaku_kouken = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/hangyaku_kouken/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/swordsman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/archer = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/levy = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/swordsman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/archer = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/elite = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_kazengunese/assassin = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/greatsword/nodachi/artifact = 1,
+		/obj/item/rogueweapon/mace/goden/steel/kanabo/artifact = 1,
+		/obj/item/rogueweapon/spear/naginata/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/throwingknife/kazengun/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/brigandine/haraate/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/food/snacks/artifact/onigiri_kai = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/frybird_bucket = 1,
+	)
+
+/datum/dungeon_faction/rogue_ruma
+	name = "rogue Ruma"
+	faction_id = QUEST_FACTION_ROGUE_RUMA
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/ruma_gunin = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/ruma_sasu/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_ruma = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/polearm = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/thrower = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/exile = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_ruma = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/polearm = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/thrower = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_ruma/elite = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/sabre/mulyeog/rumacaptain/artifact = 1,
+		/obj/item/rogueweapon/sword/sabre/mulyeog/rumahench/artifact = 1,
+		/datum/dungeon_loot_batch/shuangdie = 1,
+		/obj/item/rogueweapon/sword/falx/dadao/artifact = 1,
+		/obj/item/rogueweapon/greatsword/zhanmadao/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact/sheri = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/food/snacks/artifact/onigiri_kai = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/tea_master = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/frybird_bucket = 1,
+	)
+
+/datum/dungeon_faction/rogue_aavnic
+	name = "rogue Aavnic raiders"
+	faction_id = QUEST_FACTION_ROGUE_AAVNIC
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/steppesman_szabrista = 1,
+		/mob/living/carbon/human/species/human/northern/steppesman_arkasz = 1,
+		/mob/living/carbon/human/species/human/northern/steppesman_kozak = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/steppesman_druzhina/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/archer = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/outrider = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/archer = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_aavnic/elite = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/sabre/artifact = 1,
+		/obj/item/rogueweapon/stoneaxe/battle/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/structure/handcart/artifact = 1,
+	)
+
+/datum/dungeon_faction/rogue_grenzelhoftian
+	name = "rogue Grenzelhoftians"
+	faction_id = QUEST_FACTION_ROGUE_GRENZELHOFTIAN
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_doppelsoldner = 1,
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_halberdier = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/grenzelhoft_gefechtsgelehrter/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/recruit = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/crossbowman = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_grenzelhoftian/elite = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
+		/obj/item/rogueweapon/halberd/artifact = 1,
+		/obj/item/rogueweapon/spear/partizan/artifact = 1,
+		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
+		/obj/item/rogueweapon/mace/steel/holyseemace/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+		/obj/item/natural/restoring_whetstone = 1,
+		/obj/item/endless_bandages = 1,
+		/obj/item/bedroll/artifact = 1,
+	)
+
+/datum/dungeon_faction/rogue_routiers
+	name = "rogue Routiers"
+	faction_id = QUEST_FACTION_ROGUE_ROUTIER
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/routier = 1,
+		/mob/living/carbon/human/species/human/northern/routier/mace = 1,
+		/mob/living/carbon/human/species/human/northern/routier/flail = 1,
+		/mob/living/carbon/human/species/human/northern/routier/lancer = 1,
+		/mob/living/carbon/human/species/human/northern/routier/longsword = 1,
+		/mob/living/carbon/human/species/human/northern/routier/stretcher = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/routier/longsword/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_routier = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/guisarmier = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/sergeant = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_routier/levy = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_routier/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_routier = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/guisarmier = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/sergeant = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_routier/crossbowman = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_routier/elite = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/estoc/artifact = 1,
+		/obj/item/rogueweapon/sword/long/artifact = 1,
+		/obj/item/rogueweapon/flail/sflail/artifact = 1,
+		/obj/item/rogueweapon/halberd/artifact = 1,
+		/obj/item/rogueweapon/shield/tower/metal/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+		/obj/item/natural/restoring_whetstone = 1,
+		/obj/item/endless_bandages = 1,
+		/obj/item/bedroll/artifact = 1,
+	)
+
+/datum/dungeon_faction/rogue_etruscans
+	name = "rogue Etruscans"
+	faction_id = QUEST_FACTION_ROGUE_ETRUSCAN
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/condottiero = 1,
+		/mob/living/carbon/human/species/human/northern/vaquero = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/condottiero/rogue = 1,
+		/mob/living/carbon/human/species/human/northern/vaquero/rogue = 1,
+		/mob/living/carbon/human/species/human/northern/balestriero/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/duelist = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/levy = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/shieldman = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/duelist = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/crossbowman = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/elite = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_etruscan/vaquero = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/rapier/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
+		/obj/item/rogueweapon/spear/partizan/artifact = 1,
+		/obj/item/rogueweapon/sword/long/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
+		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+	)
+
+/datum/dungeon_faction/rogue_naledi
+	name = "rogue Naledi"
+	faction_id = QUEST_FACTION_ROGUE_NALEDI
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/naledi_hierophant = 1,
+		/mob/living/carbon/human/species/human/northern/naledi_pontifex = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/naledi_hierophant/rogue = 1,
+		/mob/living/carbon/human/species/human/northern/naledi_pontifex/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_naledi = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/archer = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/caster = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/levy = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_naledi = 4,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/archer = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/caster = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/elite = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_naledi/pontifex = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/sabre/artifact = 1,
+		/obj/item/rogueweapon/spear/artifact = 1,
+		/obj/item/rogueweapon/woodstaff/implement/grand/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/recurve/artifact/janissary = 1,
+		/obj/item/clothing/gloves/roguetown/knuckles/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/reagent_containers/glass/bottle/waterskin/artifact = 1,
+		/obj/item/bedroll/artifact = 1,
+	)
+
+/datum/dungeon_faction/rogue_psydonites
+	name = "rogue Psydonites"
+	faction_id = QUEST_FACTION_ROGUE_PSYDONITE
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_inquisitor = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_ordinator = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_inquisitor/rogue = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_ordinator/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/confessor = 1,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/levy = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/confessor = 3,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/crossbowman = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/psyaltrist = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/elite = 2,
+		/mob/living/carbon/human/species/human/northern/rogue_psydonite/sojourner = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/rapier/artifact = 1,
+		/obj/item/rogueweapon/sword/long/artifact = 1,
+		/obj/item/rogueweapon/mace/cudgel/flanged/artifact = 1,
+		/obj/item/gun/ballistic/revolver/grenadelauncher/crossbow/artifact = 1,
+		/obj/item/clothing/gloves/roguetown/knuckles/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/storage/backpack/rogue/satchel/beltpack/artifact = 1,
+		/obj/item/endless_bandages = 1,
+	)
+
+/datum/dungeon_faction/poachers
+	name = "Azurian poachers"
+	faction_id = QUEST_FACTION_POACHER
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_poacher = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_poacher/rogue = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/wolf = 3,
+		/mob/living/carbon/human/species/human/northern/azurian_poacher = 1,
+		/mob/living/carbon/human/species/human/northern/azurian_poacher/bowman = 1,
+	)
+	mook_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/wolf = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/bobcat = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/badger = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/azurian_poacher = 2,
+		/mob/living/carbon/human/species/human/northern/azurian_poacher/bowman = 2,
+		/mob/living/simple_animal/hostile/retaliate/rogue/wolf = 3,
+		/mob/living/simple_animal/hostile/retaliate/rogue/bobcat = 2,
+	)
+	elite_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/direbear = 1,
+		/mob/living/simple_animal/hostile/retaliate/rogue/wolf/dire = 1,
+	)
+	completion_pool = list(
+		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+		/obj/item/quiver/mechanized/bow/artifact/plenty = 1,
+		/obj/item/clothing/suit/roguetown/armor/leather/heavy/coat/artifact = 1,
+		/obj/item/clothing/cloak/wickercloak/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/fishing/bait/artifact = 1,
+		/obj/item/fishingrod/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/first_warden = 1,
+		/obj/item/bedroll/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/chefknife/artifact = 1,
+	)
+
+/datum/dungeon_faction/peasant_rebels
+	name = "Azurian peasant rebels"
+	faction_id = QUEST_FACTION_PEASANT_REBEL
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/sword = 1,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/mace = 1,
+		/mob/living/carbon/human/species/human/northern/outlaw_battlemaster/spear = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/peasant_rebel = 2,
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/bowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/peasant = 1,
+	)
+	bomber_types = list(
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/bomber = 1,
+	)
+	shield_types = list(
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/shieldman = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/peasant = 4,
+		/mob/living/carbon/human/species/human/northern/peasant_rebel = 4,
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/shieldman = 2,
+		/mob/living/carbon/human/species/human/northern/peasant_rebel/bowman = 2,
+	)
+	elite_types = list(
+		/mob/living/simple_animal/hostile/retaliate/rogue/boar = 1,
+	)
+	completion_pool = list(
+		/obj/structure/haybale/artifact = 1,
+		/obj/item/twstrap/bombstrap/artifact/pyromaniac = 1,
+		/obj/item/rogueweapon/spear/artifact = 1,
+		/obj/item/rogueweapon/mace/cudgel/flanged/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/structure/haybale/artifact = 1,
+		/obj/item/reagent_containers/glass/bucket/artifact = 1,
+		/obj/item/reagent_containers/glass/souppe_pot = 1,
+		/obj/item/twstrap/bombstrap/artifact/pyromaniac = 1,
+		/obj/item/rogueweapon/halberd/bardiche/scythe/artifact = 1,
+	)
+
+/datum/dungeon_faction/freebooters
+	name = "freebooters"
+	faction_id = QUEST_FACTION_FREEBOOTER
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/freebooter_captain = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/freebooter = 2,
+		/mob/living/carbon/human/species/human/northern/freebooter/bruiser = 1,
+		/mob/living/carbon/human/species/human/northern/freebooter/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/freebooter/deckhand = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/freebooter/deckhand = 3,
+		/mob/living/carbon/human/species/human/northern/freebooter = 4,
+		/mob/living/carbon/human/species/human/northern/freebooter/bruiser = 2,
+		/mob/living/carbon/human/species/human/northern/freebooter/crossbowman = 2,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/freebooter/mate = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/sword/sabre/artifact = 1,
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
+		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
+		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/hardtack = 1,
+	)
+
+/datum/dungeon_faction/baothans
+	name = "Baothan cultists"
+	faction_id = QUEST_FACTION_BAOTHAN_CULT
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/deranged_knight/baotha = 1,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/baothan/knifeman = 1,
+		/mob/living/carbon/human/species/human/northern/baothan/spearman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/baothan = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/baothan = 2,
+		/mob/living/carbon/human/species/human/northern/baothan/knifeman = 4,
+		/mob/living/carbon/human/species/human/northern/baothan/spearman = 3,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/baothan/elite = 2,
+		/mob/living/carbon/human/species/human/northern/baothan/heretic = 1,
+	)
+	completion_pool = list(
+		/obj/item/rogueweapon/spear/artifact = 1,
+		/obj/item/rogueweapon/spear/partizan/artifact = 1,
+		/obj/item/rogueweapon/huntingknife/idagger/steel/parrying/artifact = 1,
+		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/clothing/mask/cigarette/rollie/zigar/artifact = 1,
+		/obj/item/reagent_containers/glass/bottle/waterskin/bound/artifact/drunkard = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/chocolate = 1,
+		/obj/item/reagent_containers/food/snacks/artifact/dragees = 1,
+		/obj/item/soap/artifact = 1,
+	)
+
+/datum/dungeon_faction/matthiosites
+	family = "matthiosites"
+	name = "Matthiosite cultists"
+	faction_id = QUEST_FACTION_MATTHIOSITE_CULT
+	boss_types = list(
+		/mob/living/carbon/human/species/human/northern/deranged_knight/matthios = 1,
+	)
+	extra_boss_types = list(
+		/mob/living/carbon/human/species/human/northern/wretch_free_blade/rogue = 1,
+	)
+	guard_types = list(
+		/mob/living/carbon/human/species/human/northern/matthiosite/thug = 2,
+		/mob/living/carbon/human/species/human/northern/matthiosite/cutpurse = 3,
+		/mob/living/carbon/human/species/human/northern/matthiosite = 3,
+		/mob/living/carbon/human/species/human/northern/matthiosite/crossbowman = 2,
+	)
+	boss_guard_types = list(
+		/mob/living/carbon/human/species/human/northern/matthiosite = 2,
+		/mob/living/carbon/human/species/human/northern/matthiosite/cutpurse = 1,
+		/mob/living/carbon/human/species/human/northern/matthiosite/crossbowman = 1,
+	)
+	mook_types = list(
+		/mob/living/carbon/human/species/human/northern/matthiosite/thug = 1,
+	)
+	elite_types = list(
+		/mob/living/carbon/human/species/human/northern/matthiosite/elite = 2,
+		/mob/living/carbon/human/species/human/northern/matthiosite/heretic = 1,
+	)
+	completion_pool = list(
+		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
+		/obj/item/clothing/suit/roguetown/armor/brigandine/heavy/artifact = 1,
+		/obj/item/clothing/gloves/roguetown/plate/artifact = 1,
+		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
+		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
+	)
+	utility_pool = list(
+		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/twstrap/bombstrap/artifact/smoke = 1,
+		/obj/item/lockpick/artifact = 1,
 	)
 
 /datum/dungeon_faction/highwaymen
@@ -542,4 +1136,10 @@
 		/obj/item/rogueweapon/stoneaxe/hurlbat/artifact = 1,
 		/obj/item/rogueweapon/huntingknife/throwingknife/steel/artifact = 1,
 		/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact = 1,
+	)
+	utility_pool = list(
+		/obj/item/storage/backpack/rogue/satchel/artifact = 1,
+		/obj/item/grapplinghook/artifact = 1,
+		/obj/item/twstrap/bombstrap/artifact/smoke = 1,
+		/obj/item/lockpick/artifact = 1,
 	)

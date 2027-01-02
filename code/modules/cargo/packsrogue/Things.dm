@@ -159,6 +159,11 @@
 	cost = 20
 	contains = list(/obj/item/mattcoin)
 
+/datum/supply_pack/rogue/Things/goldleech
+	name = "A GOLDLEECH"
+	cost = 15 //cheap, compact and less risky alternative to the bigger and better crown
+	contains = list(/obj/item/goldleech)
+
 /datum/supply_pack/rogue/Things/Dragonscale
 	name = "Dragonscale Necklace"
 	cost = 900

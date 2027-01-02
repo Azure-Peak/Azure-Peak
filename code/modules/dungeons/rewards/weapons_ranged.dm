@@ -78,3 +78,8 @@
 /obj/item/gun/ballistic/revolver/grenadelauncher/sling/artifact/ComponentInitialize()
 	. = ..()
 	AddComponent(/datum/component/artifact)
+
+/obj/item/gun/ballistic/revolver/grenadelauncher/bow/longbow/artifact/sheri
+	name = "Sheri"
+	desc = "A yumi, a Kazengunese longbow. But strangely enough, the text and runes engraved on it are Lingyuese in origin. For those who know Lingyuese, it reads:</br></br>Beneath the Allfather's shade,</br>we raise our bows to the sun.</br>Down falls the usurper's blaze,</br>and a new age is begun."
+	artifact_glow = ARTIFACT_GLOW_YELLOW

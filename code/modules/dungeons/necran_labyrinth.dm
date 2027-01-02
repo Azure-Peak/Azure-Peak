@@ -4,6 +4,7 @@
 	major = TRUE
 	area_types = list(/area/rogue/under/cave/scarymaze)
 	threat_bands_cleared = NECRAN_LABYRINTH_THREAT_BANDS
+	recommended_size = NECRAN_LABYRINTH_FELLOWSHIP_SIZE
 	clear_value = NECRAN_LABYRINTH_CLEAR_VALUE
 	artifact_rolls = NECRAN_LABYRINTH_ARTIFACT_ROLLS
 	global_gear_chance = NECRAN_LABYRINTH_GLOBAL_GEAR_CHANCE
@@ -18,28 +19,15 @@
 	stash_room_loot = NECRAN_LABYRINTH_STASH_ROOM_LOOT
 	stash_room_guards = NECRAN_LABYRINTH_STASH_ROOM_GUARDS
 	occupying_factions = list(
-		/datum/dungeon_faction/necran_labyrinth/matthiosian_knights = 40,
+		/datum/dungeon_faction/matthiosites/necran_labyrinth = 40,
 		/datum/dungeon_faction/zizites = 20,
-		/datum/dungeon_faction/madmen = 15,
-		/datum/dungeon_faction/drow = 15,
+		/datum/dungeon_faction/peasant_rebels = 15,
+		/datum/dungeon_faction/baothans = 15,
 		/datum/dungeon_faction/rogue_azurcaephans = 10,
 	)
 
-/datum/dungeon_faction/necran_labyrinth/matthiosian_knights
+/datum/dungeon_faction/matthiosites/necran_labyrinth
 	name = "Matthiosian knights"
-	boss_types = list(
-		/mob/living/carbon/human/species/human/northern/deranged_knight/matthios = 1,
-	)
-	extra_boss_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,
-	)
-	guard_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/dk_goon = 3,
-		/mob/living/carbon/human/species/human/northern/bog_deserters/better_gear/ambush = 2,
-	)
-	boss_guard_types = list(
-		/mob/living/carbon/human/species/human/northern/highwayman/dk_goon = 1,
-	)
 	valuables = list(
 		/obj/effect/spawner/lootdrop/crypt_relic_spawner = 4,
 		/obj/effect/spawner/lootdrop/crypt_treasure_spawner = 2,
@@ -54,19 +42,4 @@
 		/obj/effect/spawner/lootdrop/silver_weapon_spawner = 2,
 		/obj/effect/spawner/lootdrop/component_spawner/tier_3 = 2,
 		/obj/effect/spawner/lootdrop/helmet_spawner = 1,
-	)
-	mook_types = list(
-		/mob/living/carbon/human/species/human/northern/militia/deserter = 1,
-	)
-	elite_types = list(
-		/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/ambush = 3,
-		/mob/living/carbon/human/species/human/northern/mad_touched_treasure_hunter/archer/ambush = 1,
-		/mob/living/carbon/human/species/human/northern/highwayman/road_knight = 1,
-	)
-	completion_pool = list(
-		/obj/item/clothing/suit/roguetown/armor/plate/full/artifact = 1,
-		/obj/item/clothing/suit/roguetown/armor/brigandine/heavy/artifact = 1,
-		/obj/item/clothing/gloves/roguetown/plate/artifact = 1,
-		/obj/item/rogueweapon/greatsword/grenz/artifact = 1,
-		/obj/item/rogueweapon/sword/long/kriegmesser/artifact/great = 1,
 	)

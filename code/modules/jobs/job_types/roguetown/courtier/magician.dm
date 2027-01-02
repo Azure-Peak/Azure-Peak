@@ -122,6 +122,7 @@
 		/obj/item/reagent_containers/glass/bottle/rogue/healthpot,
 		/obj/item/rogueweapon/spellbook/grand,
 		/obj/item/rogueweapon/huntingknife/idagger/steel/silver/arcyne,
+		/obj/item/rogueweapon/scabbard/sheath/noble,
 		/obj/item/chalk
 	)
 	if(H.mind)

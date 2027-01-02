@@ -703,7 +703,7 @@
 
 	var/stat_value = get_caster_stat(living_owner)
 	if(stat_value > SPELL_SCALING_THRESHOLD)
-		var/diff = min(stat_value, SPELL_POSITIVE_SCALING_THRESHOLD) - SPELL_SCALING_THRESHOLD
+		var/diff = stat_value - SPELL_SCALING_THRESHOLD
 		new_cost -= base_cost * diff * FATIGUE_REDUCTION_PER_INT
 	else if(stat_value < SPELL_SCALING_THRESHOLD)
 		var/diff = SPELL_SCALING_THRESHOLD - stat_value
@@ -1921,7 +1921,7 @@
 	var/stat_value = get_caster_stat(user)
 	var/stat_label = get_stat_label()
 	if(stat_value > SPELL_SCALING_THRESHOLD)
-		var/diff = min(stat_value, SPELL_POSITIVE_SCALING_THRESHOLD) - SPELL_SCALING_THRESHOLD
+		var/diff = stat_value - SPELL_SCALING_THRESHOLD
 		var/stat_mod = base_cost * diff * FATIGUE_REDUCTION_PER_INT
 		breakdown += span_smallgreen("	[stat_label]: -[stat_mod]")
 	else if(stat_value < SPELL_SCALING_THRESHOLD)

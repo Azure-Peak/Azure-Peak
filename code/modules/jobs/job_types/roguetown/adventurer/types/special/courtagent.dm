@@ -99,6 +99,8 @@
 			..()
 
 /datum/job/roguetown/adventurer/courtagent/proc/give_zadcage(mob/living/carbon/human/H)
+	if(QDELETED(H) || !H.is_court_agent())
+		return
 	var/datum/component/storage/bag
 	var/obj/item/zadcage/cagent/cage = new /obj/item/zadcage/cagent(H.drop_location())
 	if(GLOB.hand_zadcote)
@@ -127,7 +129,15 @@
 	prefs["hand_file_notes"] = parsemarkdown(html_encode(raw_notes), H)
 	prefs["codename"] = tgui_input_text(H, "Do you have a codename?", "CODENAME", null, MAX_NAME_LEN)
 
+/mob/living/carbon/human/proc/is_court_agent()
+	for(var/agent_name in GLOB.court_agents)
+		if(GLOB.court_agents[agent_name] == src)
+			return TRUE
+	return FALSE
+
 /mob/living/carbon/human/proc/know_employer()
+	if(!is_court_agent())
+		return
 	if(!GLOB.court_spymaster.len)
 		to_chat(src, span_boldnotice("I currently have no spymaster."))
 	else

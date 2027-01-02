@@ -283,6 +283,8 @@
 		/datum/ai_planning_subtree/stamina_disengage,
 		/datum/ai_planning_subtree/leap_attack,
 		/datum/ai_planning_subtree/basic_melee_attack_subtree/human_npc,
+		/datum/ai_planning_subtree/find_weapon,
+		/datum/ai_planning_subtree/equip_item,
 	)
 
 /datum/ai_controller/human_npc/bomber

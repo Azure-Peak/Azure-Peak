@@ -88,7 +88,9 @@
 	C.flags_inv = C.adjust_inv_flags(flags_inv_open)
 	C.flags_cover = flags_cover_open
 	C.block2add = fov_open
-	C.icon_state = "[initial(C.icon_state)]_t"
+	var/base_state = C.get_base_icon_state()
+	var/open_state = "[base_state]_t"
+	C.icon_state = (C.look_icon_state && !icon_exists(C.icon, open_state)) ? base_state : open_state
 	toggled_open = TRUE
 
 /datum/component/adjustable_clothing/proc/toggle_closed(obj/item/clothing/C, forced = FALSE)
@@ -102,7 +104,7 @@
 	C.flags_inv = C.adjust_inv_flags(initial(C.flags_inv))
 	C.flags_cover = initial(C.flags_cover)
 	C.block2add = initial(C.block2add)
-	C.icon_state = "[initial(C.icon_state)]"
+	C.icon_state = C.get_base_icon_state()
 	toggled_open = FALSE
 
 /datum/component/adjustable_clothing/proc/update_inv(mob/living/carbon/human/H)

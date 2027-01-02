@@ -1,5 +1,0 @@
-author: "mumblemancer"
-delete-after: True
-changes:
-  - code_imp: "new bitflag for items! NO_RESKIN"
-  - code_imp: "removed several ancient bitflags"

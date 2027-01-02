@@ -5,9 +5,16 @@ SUBSYSTEM_DEF(triumphs)
 	flags = SS_NO_FIRE
 	init_order = INIT_ORDER_TRIUMPHS
 
-	// List of top ten for display in browser page on button click
+	// List of top twenty triumph holders
 	var/list/triumph_leaderboard = list()
 	var/triumph_leaderboard_positions_tracked = 21
+	/// Assoc list of ckeys with at least 3 hours of living playtime. Null until loaded, stays null without a database.
+	var/list/leaderboard_eligible_ckeys
+	var/triumph_average
+	var/pq_average
+	var/total_player_deaths
+	var/list/most_played_classes = list()
+	var/total_hours_lived
 
 	// A cache for triumphs
 	// Basically when client first hops in for the session we will cram their ckey in and retrieve from file
@@ -56,7 +63,7 @@ SUBSYSTEM_DEF(triumphs)
 	. = ..()
 
 	prep_the_triumphs_leaderboard()
-
+	addtimer(CALLBACK(src, PROC_REF(load_leaderboard_stats)), 10 SECONDS)
 
 	for(var/cur_path in subtypesof(/datum/triumph_buy))
 		var/datum/triumph_buy/cur_datum = new cur_path // We will do this
@@ -303,20 +310,93 @@ SUBSYSTEM_DEF(triumphs)
 // Display leaderboard browser popup
 /datum/controller/subsystem/triumphs/proc/show_triumph_leaderboard(client/C)
 
-	var/webpagu = "<B>CHAMPIONS OF AZURE</B><br>"
-	webpagu += "<hr><br>"
+	// PQ rank colors
+	var/static/list/position_colors = list(
+		"#0080FF", "#0C86FF", "#198CFF", "#0C70FF", "#0055FF",
+		"#0064F2", "#0073E6", "#008EF2", "#00AAFF", "#00BFFF",
+		"#00D5FF", "#00DDF2", "#00E6E6", "#00E6D2", "#00E6BF",
+		"#00D9A3", "#00CC88", "#00BF70", "#00B359", "#00B33C",
+	)
 
-	if(triumph_leaderboard.len)
-		var/position_number = 0
-		for(var/key in triumph_leaderboard)
-			position_number++
-			webpagu += "[position_number]. [key] - [triumph_leaderboard[key]]<br>"
-			if(position_number >= triumph_leaderboard_positions_tracked)
-				break
-	else
-		webpagu += "The hall of triumphs is quite empty, Yes?"
+	var/webpagu = "<body style='background: black; color: red;'><B>CHAMPIONS OF AZURE</B><br>"
+	webpagu += "<hr>"
 
-	C << browse(webpagu, "window=triumph_leaderboard;size=300x500")
+	var/position_number = 0
+	for(var/key in triumph_leaderboard)
+		if(leaderboard_eligible_ckeys && !leaderboard_eligible_ckeys[ckey(key)])
+			continue
+		position_number++
+		webpagu += "<span style='color: [position_colors[position_number]];'>[position_number]. [key] - [triumph_leaderboard[key]]</span><br>"
+		if(position_number >= length(position_colors))
+			break
+	if(!position_number)
+		webpagu += "The hall of triumphs is quite empty, Yes?<br>"
+
+	webpagu += "<hr><div style='color: white;'>"
+	webpagu += "Triumph average: <font color='red'>[isnull(triumph_average) ? "N/A" : triumph_average]</font><br>"
+	webpagu += "PQ average: <font color='red'>[isnull(pq_average) ? "N/A" : pq_average]</font><br>"
+	webpagu += "Total player deaths: <font color='red'>[isnull(total_player_deaths) ? "N/A" : total_player_deaths]</font><br>"
+	webpagu += "Total hours lived: <font color='red'>[isnull(total_hours_lived) ? "N/A" : num2text(total_hours_lived, 10)]</font><br>"
+	webpagu += "Most played classes:[length(most_played_classes) ? "" : " <font color='red'>N/A</font>"]<br>"
+	for(var/i in 1 to length(most_played_classes))
+		webpagu += "[i]. <font color='red'>[most_played_classes[i]]</font><br>"
+	webpagu += "<hr>"
+	webpagu += "<small>Only players with at least 3 hours of living playtime are eligible.</small></div></body>"
+
+	C << browse(webpagu, "window=triumph_leaderboard;size=260x625")
+
+/// Reads every eligible player's save files, so it runs once per round in the background.
+/datum/controller/subsystem/triumphs/proc/load_leaderboard_stats()
+	if(!SSdbcore.Connect())
+		return
+	var/datum/DBQuery/death_read = SSdbcore.NewQuery("SELECT COUNT(*) FROM [format_table_name("death")]")
+	if(death_read.Execute() && death_read.NextRow())
+		total_player_deaths = death_read.item[1]
+	qdel(death_read)
+
+	// Some old rows were saved with literal quotes around ckey and job. rust-g returns null for an uncast SUM()
+	var/datum/DBQuery/class_read = SSdbcore.NewQuery("SELECT TRIM(BOTH '''' FROM job) AS job_name, CAST(SUM(minutes) AS UNSIGNED) AS total FROM [format_table_name("role_time")] GROUP BY job_name ORDER BY total DESC")
+	if(class_read.Execute())
+		while(class_read.NextRow())
+			var/job_name = class_read.item[1]
+			if(job_name == EXP_TYPE_LIVING)
+				total_hours_lived = round(text2num(class_read.item[2]) / 60)
+			else if(length(most_played_classes) < 3 && SSjob.name_occupations[job_name]) // Skips ghost, admin and antag time
+				most_played_classes += job_name
+	qdel(class_read)
+
+	var/datum/DBQuery/playtime_read = SSdbcore.NewQuery(
+		"SELECT TRIM(BOTH '''' FROM ckey) AS player_ckey FROM [format_table_name("role_time")] WHERE job = :job OR job = :quoted_job GROUP BY player_ckey HAVING SUM(minutes) >= :minutes",
+		list("job" = EXP_TYPE_LIVING, "quoted_job" = "'[EXP_TYPE_LIVING]'", "minutes" = 180)
+	)
+	if(!playtime_read.Execute())
+		qdel(playtime_read)
+		return
+	var/list/eligible = list()
+	while(playtime_read.NextRow())
+		eligible[playtime_read.item[1]] = TRUE
+	qdel(playtime_read)
+
+	var/counted = 0
+	var/triumph_sum = 0
+	var/pq_sum = 0
+	for(var/player_ckey in eligible)
+		CHECK_TICK
+		var/player_pq
+		try
+			player_pq = get_playerquality(player_ckey)
+		catch // Unreadable PQ file
+			continue
+		// Not get_triumphs(), which would cache and save a file for everyone
+		var/list/stored = read_triumph_file("[triumph_save_dir(player_ckey)]triumphs.json")
+		triumph_sum += stored ? stored["triumph_count"] : get_legacy_triumph_value(player_ckey)
+		pq_sum += player_pq
+		counted++
+
+	leaderboard_eligible_ckeys = eligible
+	if(counted)
+		triumph_average = round(triumph_sum / counted, 0.1)
+		pq_average = round(pq_sum / counted, 0.1)
 
 // PREP THE BOARD
 /datum/controller/subsystem/triumphs/proc/prep_the_triumphs_leaderboard()
@@ -378,21 +458,6 @@ SUBSYSTEM_DEF(triumphs)
 
 // Sort what we got
 /datum/controller/subsystem/triumphs/proc/sort_leaderboard()
-	if(triumph_leaderboard.len > 1) // If we got more than one guy in here time to sort lol
-		var/list/sorted_list = list()
-		for(var/cache_key in triumph_leaderboard)
-			if(!sorted_list.len)
-				sorted_list[cache_key] = triumph_leaderboard[cache_key]
-
-			for(var/sorted_key in sorted_list)
-				if(sorted_list[sorted_key] < triumph_leaderboard[cache_key])
-					sorted_list.Insert(sorted_list.Find(sorted_key), cache_key)
-					sorted_list[cache_key] = triumph_leaderboard[cache_key]
-					break
-
-			if(sorted_list.Find(cache_key))
-				continue
-
-		triumph_leaderboard = sorted_list
+	sortTim(triumph_leaderboard, cmp = /proc/cmp_numeric_dsc, associative = TRUE)
 
 #undef TRIUMPH_LEADERBOARD_FILE

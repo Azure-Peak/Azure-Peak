@@ -14,6 +14,7 @@
 	var/maximum_capacity = 60 //arbitrary maximum amount of weight allowed in the cart before it says fuck off
 
 	var/arbitrary_living_creature_weight = 10 // The arbitrary weight for any thing of a mob and living variety
+	var/upgradeable = TRUE
 	var/upgrade_level = 0 // This is the carts upgrade level, capacity increases with upgrade level
 	/// Dense structures that may still be hauled in the cart (e.g. kegs).
 	var/list/cartloadable_structures = list(/obj/structure/fermentation_keg, /obj/structure/haybale)
@@ -177,6 +178,9 @@
 
 /obj/structure/handcart/attackby(obj/item/I, mob/user, params)
 	if(istype(I, /obj/item/cart_upgrade))
+		if(!upgradeable)
+			to_chat(user, span_warning("\The [src] has no need of a wheelbrace."))
+			return
 		var/obj/item/cart_upgrade/brace = I
 		if(brace.ulevel != upgrade_level + 1)
 			if(brace.ulevel <= upgrade_level)

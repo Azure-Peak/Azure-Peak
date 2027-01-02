@@ -815,9 +815,6 @@
 /turf/open/floor/rogue/cobble,
 /area/rogue/under/cave/underground_goblin_camp)
 "cT" = (
-/obj/effect/oneway/dungeon_fog{
-	dir = 4
-	},
 /obj/structure/bars/passage/steel/boss,
 /obj/item/restraints/legcuffs/beartrap/armed,
 /turf/open/floor/rogue/cobble,

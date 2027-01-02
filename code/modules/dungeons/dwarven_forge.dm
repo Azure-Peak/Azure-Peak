@@ -3,6 +3,7 @@
 	threat_region = THREAT_REGION_MOUNT_DECAP
 	area_types = list(/area/rogue/outdoors/mountains/decap/minotaurfort)
 	threat_bands_cleared = DWARVEN_FORGE_THREAT_BANDS
+	recommended_size = DWARVEN_FORGE_FELLOWSHIP_SIZE
 	clear_value = DWARVEN_FORGE_CLEAR_VALUE
 	boss_guards = DWARVEN_FORGE_BOSS_GUARDS
 	stash_rooms = DWARVEN_FORGE_STASH_ROOMS

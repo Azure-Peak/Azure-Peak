@@ -200,6 +200,7 @@
 	. = ..()
 	if(!.)
 		return
+	SStreasury.restart_goldleech_cooldown(src)
 	switch(job)
 		if("Grand Duke")
 			removeomen(OMEN_NOLORD)

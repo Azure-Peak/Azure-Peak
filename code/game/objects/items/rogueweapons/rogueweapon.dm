@@ -43,6 +43,7 @@
 	var/list/special_picks
 
 	var/malumblessed_w = FALSE
+	var/datum/weakref/npc_owner_ref
 
 	// whether this is actually a tool, like hoes and hammers, not a weapon proper. used to allow TRAIT_WEAPONLESS users to conduct repairs and such
 	var/is_tool = FALSE

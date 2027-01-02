@@ -135,6 +135,7 @@ GLOBAL_DATUM_INIT(dungeon_debug_panel, /datum/dungeon_debug_panel, new)
 			if(dungeon.reoccupy_pending)
 				return TRUE
 			deltimer(dungeon.reoccupy_timer)
+			dungeon.end_hold()
 			dungeon.on_reoccupy_due()
 			admin_log_fiscal("ended the reoccupy timer of dungeon [dungeon.name]", "Dungeon Debug Reoccupy")
 		if("report")

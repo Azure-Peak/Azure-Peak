@@ -27,6 +27,9 @@
 /obj/item/clothing/under/roguetown/tights/purple
 	color = CLOTHING_PURPLE
 
+/obj/item/clothing/under/roguetown/tights/magenta
+	color = CLOTHING_MAGENTA
+
 /obj/item/clothing/under/roguetown/tights/jester
 	desc = "Funny tights!"
 	color = "#1E3B20"

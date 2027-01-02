@@ -34,3 +34,15 @@
 	. = ..()
 	AddComponent(/datum/component/artifact)
 	AddComponent(/datum/component/bound_spell, /datum/action/cooldown/spell/recall_weapon/bound)
+
+/obj/item/rogueweapon/huntingknife/throwingknife/kazengun/artifact
+	name = "Tsubame"
+	desc = "An enchanted, returning eastern tossblade."
+	max_integrity = 300
+	sellprice = ARTIFACT_SELLPRICE_HIGH
+	artifact_glow = ARTIFACT_GLOW_SILVER
+
+/obj/item/rogueweapon/huntingknife/throwingknife/kazengun/artifact/ComponentInitialize()
+	. = ..()
+	AddComponent(/datum/component/artifact)
+	AddComponent(/datum/component/bound_spell, /datum/action/cooldown/spell/recall_weapon/bound)

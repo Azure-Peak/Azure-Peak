@@ -223,6 +223,7 @@
 /datum/npc_archetype/infamous/wretch/poacher
 	name = "Poacher"
 	job = "Poacher"
+	patron = NPC_MARTIAL_PATRONS
 	body = /datum/npc_body/northern_commoner/outlaw/ranger
 	stat_modifiers = list("perception" = 3, "speed" = 2, "willpower" = 2, "constitution" = 1)
 	player_statpack = /datum/statpack/mental/aware
@@ -444,16 +445,15 @@
 	)
 	loadouts = list(
 		/datum/npc_loadout/armor/light/wretch_heretic_spellfist,
-		list(
-			/datum/npc_loadout/weapon/pontifex/katar = 1,
-			/datum/npc_loadout/weapon/pontifex/knuckles = 1,
-		),
+		/datum/npc_loadout/weapon/pontifex/katar,
 		/datum/npc_loadout/kit/infamous_satchel/right,
 	)
 
 /datum/npc_archetype/infamous/wretch/rogue_mage
 	name = "Rogue Mage"
 	job = "Rogue Mage"
+	patron = NPC_MAGE_PATRONS
+	joins_cabal = FALSE
 	body = /datum/npc_body/northern_commoner/outlaw/duelist
 	stat_modifiers = list("intelligence" = 4, "perception" = 2, "willpower" = 1, "speed" = 1)
 	player_statpack = /datum/statpack/mental/augury

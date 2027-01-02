@@ -30,10 +30,13 @@
 	if(istype(grown, /obj/item/ammo_casing))
 		var/obj/item/ammo_casing/casing = grown
 		tracked = casing.BB
-	unused += tracked
-	RegisterSignal(tracked, COMSIG_PARENT_QDELETING, PROC_REF(on_used))
+	track(tracked)
 	on_grown?.Invoke(grown)
 	start_regrowth()
+
+/datum/component/conjured_supply/proc/track(atom/movable/tracked)
+	unused += tracked
+	RegisterSignal(tracked, COMSIG_PARENT_QDELETING, PROC_REF(on_used))
 
 /datum/component/conjured_supply/proc/start_regrowth()
 	if(QDELETED(parent) || length(unused) >= max_items)

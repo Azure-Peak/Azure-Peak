@@ -5,6 +5,7 @@
 	var/female_name_file
 	var/list/mixed_cultures
 	var/poser_chance = 5
+	var/poser_source = TRUE
 
 /datum/name_culture/proc/resolve_mix()
 	if(!length(mixed_cultures))
@@ -29,16 +30,41 @@
 	var/list/options = list()
 	for(var/part_type in GLOB.npc_parts)
 		var/datum/name_culture/other = GLOB.npc_parts[part_type]
-		if(!istype(other) || (other in own_cultures))
+		if(!istype(other) || !other.poser_source || (other in own_cultures))
 			continue
 		var/name_file = other.get_name_file(gender)
 		if(name_file)
 			options += name_file
 	return length(options) ? pick(options) : null
 
+/datum/name_culture/proc/roll_name_file(gender)
+	. = roll_poser_file(gender)
+	if(.)
+		return
+	var/datum/name_culture/culture = resolve_mix()
+	return culture?.get_name_file(gender)
+
 /datum/name_culture/aavnr
 	male_name_file = "strings/rt/names/human/aavnrm.txt"
 	female_name_file = "strings/rt/names/human/aavnrf.txt"
+
+/datum/name_culture/azurian
+	male_name_file = "strings/rt/names/human/humnorm.txt"
+	female_name_file = "strings/rt/names/human/humnorf.txt"
+	poser_chance = 0
+	poser_source = FALSE
+
+/datum/name_culture/celestial
+	male_name_file = "strings/rt/names/human/celestialm.txt"
+	female_name_file = "strings/rt/names/human/celestialf.txt"
+	poser_chance = 0
+	poser_source = FALSE
+
+/datum/name_culture/dwarven
+	male_name_file = "strings/rt/names/dwarf/dwarmm.txt"
+	female_name_file = "strings/rt/names/dwarf/dwarmf.txt"
+	poser_chance = 0
+	poser_source = FALSE
 
 /datum/name_culture/etrusca
 	mixed_cultures = list(
@@ -86,6 +112,16 @@
 	female_name_file = "strings/rt/names/human/otavaf.txt"
 
 /datum/name_culture/raneshen
+	mixed_cultures = list(
+		/datum/name_culture/raneshen_greek = 35,
+		/datum/name_culture/raneshen_ottoman = 65,
+	)
+
+/datum/name_culture/raneshen_greek
+	male_name_file = "strings/rt/names/human/raneshengreekm.txt"
+	female_name_file = "strings/rt/names/human/raneshengreekf.txt"
+
+/datum/name_culture/raneshen_ottoman
 	male_name_file = "strings/rt/names/human/raneshenm.txt"
 	female_name_file = "strings/rt/names/human/raneshenf.txt"
 

@@ -4,6 +4,7 @@
 	area_types = list(/area/rogue/under/underdark/north/foundry)
 	guard_spot_budget = MELTED_FOUNDRY_GUARD_SPOT_BUDGET
 	threat_bands_cleared = MELTED_FOUNDRY_THREAT_BANDS
+	recommended_size = MELTED_FOUNDRY_FELLOWSHIP_SIZE
 	clear_value = MELTED_FOUNDRY_CLEAR_VALUE
 	boss_guards = MELTED_FOUNDRY_BOSS_GUARDS
 	ghost_boss_guards = MELTED_FOUNDRY_GHOST_BOSS_GUARDS
@@ -15,7 +16,8 @@
 	stash_room_guards = MELTED_FOUNDRY_STASH_ROOM_GUARDS
 	occupying_factions = list(
 		/datum/dungeon_faction/melted_foundry/deadites/smith = 60,
-		/datum/dungeon_faction/drow = 40,
+		/datum/dungeon_faction/drow = 25,
+		/datum/dungeon_faction/rogue_dwarves = 15,
 	)
 
 /datum/dungeon_faction/melted_foundry/deadites

@@ -456,13 +456,7 @@
 
 	var/datum/component/storage/our_storage = copy.GetComponent(/datum/component/storage)
 	if(our_storage)
-		var/static/list/aesthetic_storages = typecacheof(list(
-			/datum/component/storage/concrete/roguetown/hat,
-			/datum/component/storage/concrete/roguetown/gloves,
-			/datum/component/storage/concrete/roguetown/neck,
-			/datum/component/storage/concrete/roguetown/armor,
-		))
-		var/aesthetic = is_type_in_typecache(our_storage, aesthetic_storages)
+		var/aesthetic = istype(our_storage, /datum/component/storage/concrete/roguetown/aesthetic)
 		for(var/obj/item/prefilled in copy.held_contents())
 			our_storage.remove_from_storage(prefilled, null)
 			qdel(prefilled)

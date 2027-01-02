@@ -24,8 +24,7 @@ GLOBAL_LIST_INIT(dungeon_room_lockboxes, list(
 
 GLOBAL_LIST_INIT(dungeon_lockbox_loot, list(
 	/obj/effect/spawner/lootdrop/random_gem = 4,
-	/obj/effect/spawner/lootdrop/roguetown/dungeon/money = 3,
-	/obj/effect/spawner/lootdrop/cheap_jewelry_spawner = 2,
+	/obj/effect/spawner/lootdrop/roguetown/dungeon/money = 1,
 	/obj/effect/spawner/lootdrop/valuable_jewelry_spawner = 1,
 ))
 
