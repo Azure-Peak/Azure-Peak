@@ -5,6 +5,7 @@
 		ADD_TRAIT(boss, TRAIT_ZOMBIE_IMMUNE, TRAIT_GENERIC)
 	living_bosses += WEAKREF(boss)
 	all_boss_refs += WEAKREF(boss)
+	fight_refs += WEAKREF(boss)
 	RegisterSignals(boss, list(COMSIG_MOB_DEATH, COMSIG_PARENT_QDELETING), PROC_REF(on_boss_death))
 	RegisterSignal(boss, COMSIG_ATOM_WAS_ATTACKED, PROC_REF(on_boss_attacked))
 	RegisterSignal(boss, COMSIG_LIVING_HEALTH_UPDATE, PROC_REF(on_boss_health_update))
@@ -57,6 +58,8 @@
 		return
 	var/list/shell = list()
 	for(var/turf/tile as anything in room)
+		for(var/obj/item/mapped in tile)
+			boss_room_clutter[WEAKREF(mapped)] = TRUE
 		for(var/turf/neighbor in range(1, tile))
 			shell[neighbor] = TRUE
 	for(var/turf/tile as anything in shell)
@@ -289,6 +292,7 @@
 		first = FALSE
 		budget -= initial_threat_point(mob_type)
 		var/mob/living/spawned = spawn_dungeon_mob(mob_type, get_fighter_spawn_point(spots, i), on_side2)
+		fight_refs += WEAKREF(spawned)
 		challenge?.hold_fighter(spawned)
 
 /datum/dungeon/proc/get_fighter_spawn_point(list/spots, index)

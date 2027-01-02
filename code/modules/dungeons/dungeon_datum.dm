@@ -64,6 +64,8 @@
 	var/datum/dungeon_challenge/challenge
 	var/datum/challenge_vote/dungeon/challenge_vote
 	var/list/spawned_refs = list()
+	var/list/fight_refs = list()
+	var/list/boss_room_clutter = list()
 	var/list/claimed_spawn_turfs = list()
 	var/queued_mobs = 0
 	var/queued_casters = 0
@@ -273,7 +275,7 @@
 /datum/dungeon/proc/get_holder_name()
 	return occupier2 ? "[occupier.name] vs [occupier2.name]" : occupier?.name
 
-/datum/dungeon/proc/populate(boss_type)
+/datum/dungeon/proc/spawn_bosses(boss_type)
 	occupation_count++
 	var/mob/living/boss = spawn_dungeon_mob(boss_type, boss_spawn)
 	register_boss(boss)
@@ -281,6 +283,9 @@
 	var/boss_type2 = boss_spawn2 ? occupier2?.pick_boss_type() : null
 	if(boss_type2)
 		register_boss(spawn_dungeon_mob(boss_type2, boss_spawn2, TRUE))
+
+/datum/dungeon/proc/populate(boss_type)
+	spawn_bosses(boss_type)
 	claimed_spawn_turfs.Cut()
 	queued_mobs = 0
 	queued_casters = 0
@@ -290,11 +295,14 @@
 	queue_mapped_mobs()
 	start_spawning()
 	state = DUNGEON_STATE_OCCUPIED
+	reset_levers(boss_levers + lock_levers)
+	ready_boss_fight()
+
+/datum/dungeon/proc/ready_boss_fight()
 	boss_fight_active = FALSE
 	fight_scale = 0
 	challenge_beaten = FALSE
 	set_fog(TRUE)
-	reset_boss_levers()
 	set_boss_gates_open(FALSE)
 	if(boss_waits)
 		hold_boss()
@@ -603,18 +611,22 @@
 		release_party()
 
 /datum/dungeon/proc/clear_spawned_mobs()
-	for(var/datum/weakref/spawned_ref as anything in spawned_refs)
-		var/mob/living/spawned = spawned_ref.resolve()
-		if(spawned && (spawned.stat != DEAD || !spawned.mind))
-			qdel(spawned)
+	delete_mobs(spawned_refs)
 	spawned_refs.Cut()
+	fight_refs.Cut()
+
+/datum/dungeon/proc/delete_mobs(list/mob_refs)
+	for(var/datum/weakref/mob_ref as anything in mob_refs)
+		var/mob/living/target = mob_ref.resolve()
+		if(target && (target.stat != DEAD || !target.mind))
+			qdel(target)
 
 /datum/dungeon/proc/set_fog(raised)
 	for(var/obj/effect/oneway/dungeon_fog/fog as anything in fog_walls)
 		fog.set_raised(raised)
 
-/datum/dungeon/proc/reset_boss_levers()
-	for(var/obj/structure/lever/dungeon/lever as anything in boss_levers + lock_levers)
+/datum/dungeon/proc/reset_levers(list/levers)
+	for(var/obj/structure/lever/dungeon/lever as anything in levers)
 		lever.reset_toggle()
 
 /datum/dungeon/proc/set_boss_gates_open(open)
