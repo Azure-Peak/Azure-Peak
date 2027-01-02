@@ -15,10 +15,6 @@ endmap
 map roguetest
 endmap
 
-map jagged_jaw
-	votable
-endmap
-
 map dun_world
 	default
 	votable

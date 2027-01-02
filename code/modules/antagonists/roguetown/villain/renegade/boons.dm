@@ -44,7 +44,7 @@
 	var/area/rogue/A = get_area(M)
 	if(!istype(A))
 		return FALSE
-	if(A.town_area || (A.type in list(/area/rogue/outdoors/beach, /area/rogue/outdoors/beach/grim)))
+	if(A.town_area || A.type == /area/rogue/outdoors/beach)
 		return TRUE
 	return istype(A, /area/rogue/outdoors/exposed/town) || istype(A, /area/rogue/under/town/sewer) || istype(A, /area/rogue/outdoors/exposed/under/sewer) || istype(A, /area/rogue/indoors/eventarea)
 
