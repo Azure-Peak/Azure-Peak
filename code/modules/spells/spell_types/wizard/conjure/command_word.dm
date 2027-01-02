@@ -372,18 +372,34 @@
 	addtimer(CALLBACK(src, PROC_REF(finish_taunt), summons.Copy(), dest), CONJURE_TAUNT_TELEGRAPH)
 	return TRUE
 
+/datum/action/cooldown/spell/command_word/proc/get_taunt_landing_turfs(turf/dest)
+	var/list/landing_turfs = list()
+	var/turf/origin = dest
+	for(var/i in 1 to 2)
+		if(!origin?.density || QDELETED(owner))
+			break
+		origin = get_step_towards(origin, owner)
+	if(!origin || origin.density)
+		return landing_turfs
+	for(var/turf/T in get_hear(2, origin))
+		if(!isopenturf(T) || istype(T, /turf/open/transparent/openspace))
+			continue
+		if(T.is_transition_turf() || T.is_blocked_turf(exclude_mobs = TRUE))
+			continue
+		landing_turfs += T
+	return landing_turfs
+
 /datum/action/cooldown/spell/command_word/proc/finish_taunt(list/summons, turf/dest)
 	if(!isturf(dest))
 		return
 	new /obj/effect/temp_visual/blink(dest)
 	playsound(dest, 'sound/magic/blink.ogg', 60, TRUE)
+	var/list/landing_turfs = get_taunt_landing_turfs(dest)
 	for(var/mob/living/summon in summons)
 		if(QDELETED(summon) || summon.stat == DEAD)
 			continue
-		if(!do_teleport(summon, dest, precision = 2, channel = TELEPORT_CHANNEL_MAGIC, forced = TRUE))
-			var/turf/landing = get_teleport_turf(dest, 2)
-			if(landing)
-				summon.forceMove(landing)
+		if(length(landing_turfs))
+			do_teleport(summon, pick(landing_turfs), precision = 0, channel = TELEPORT_CHANNEL_MAGIC, forced = TRUE)
 		summon.balloon_alert_to_viewers("<font color='#e0a020'>taunt!</font>")
 		summon.emote("warcry")
 		if(summon.ai_controller)

@@ -2,6 +2,7 @@
 #define BREACH_MODE_SINGLE 2
 #define DISPLACE_MODE_FETCH 1
 #define DISPLACE_MODE_REPEL 2
+#define PULSE_MODE_SELF 3
 
 /datum/action/cooldown/spell/breach
 	npc_min_range = 2
@@ -30,14 +31,17 @@
 	if(npc_target_stationary(victim))
 		. += 15
 
-/datum/action/cooldown/spell/kinetic_pulse/self_pulse
+/datum/action/cooldown/spell/kinetic_pulse
 	npc_max_range = 1
 	npc_escape = TRUE
 
-/datum/action/cooldown/spell/kinetic_pulse/self_pulse/npc_cast_target(atom/target)
+/datum/action/cooldown/spell/kinetic_pulse/npc_cast_target(atom/target)
 	return owner
 
-/datum/action/cooldown/spell/kinetic_pulse/self_pulse/npc_use_chance(atom/target)
+/datum/action/cooldown/spell/kinetic_pulse/npc_use_chance(atom/target)
+	if(current_mode != PULSE_MODE_SELF)
+		current_mode = PULSE_MODE_SELF
+		apply_mode()
 	var/list/area = get_impact_turfs(owner)
 	if(npc_allies_in(area))
 		return 0
@@ -100,3 +104,4 @@
 #undef BREACH_MODE_SINGLE
 #undef DISPLACE_MODE_FETCH
 #undef DISPLACE_MODE_REPEL
+#undef PULSE_MODE_SELF

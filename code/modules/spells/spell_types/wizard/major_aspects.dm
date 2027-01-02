@@ -36,7 +36,10 @@
 	)
 	variants = list(
 		"mastery" = list(
-			VARIANT_ADDITIVE =/datum/action/cooldown/spell/projectile/pyroclasm,
+			VARIANT_ADDITIVE = list(
+				/datum/action/cooldown/spell/projectile/fireball/barrage/greater,
+				/datum/action/cooldown/spell/projectile/pyroclasm,
+			),
 		),
 		"gefechtsgelehrter" = list(
 			VARIANT_ADDITIVE = /datum/action/cooldown/spell/fire_strike,
@@ -180,7 +183,7 @@
 		/datum/action/cooldown/spell/kinetic_pulse,
 		/datum/action/cooldown/spell/mass_displace,
 		/datum/action/cooldown/spell/kinetic_blast,
-		/datum/action/cooldown/spell/kinetic_pulse/self_pulse,
+		/datum/action/cooldown/spell/kinetic_bond,
 		/datum/action/cooldown/spell/projectile/fetch,
 		/datum/action/cooldown/spell/projectile/repel,
 		/datum/action/cooldown/spell/levitation,

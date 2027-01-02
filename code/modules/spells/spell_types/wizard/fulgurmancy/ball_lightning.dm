@@ -1,7 +1,7 @@
 /datum/action/cooldown/spell/projectile/ball_lightning
 	button_icon = 'icons/mob/actions/mage_fulgurmancy.dmi'
 	name = "Ball Lightning"
-	desc = "Release a slow ball of lightning that stops on the first obstacle or person in its path. It will zap the nearest two people within 2 paces of it, you included, except for the first 2 tiles of travel. When it stops, it will leave a lingering field of lightning that zaps the two nearest, caster included."
+	desc = "Release a slow ball of lightning that stops on the first obstacle or person in its path. It will zap the nearest two people within 1 pace of it, you included, except for the first 2 tiles of travel. When it stops, it will leave a lingering field of lightning that zaps the two nearest, caster included."
 	button_icon_state = "ball_lightning"
 	sound = 'sound/magic/lightning.ogg'
 	spell_color = GLOW_COLOR_LIGHTNING
@@ -38,8 +38,8 @@
 	. = list()
 	if(!start || !aim || start == aim)
 		return
-	var/radius = initial(ball.zap_radius)
 	var/turf/epicenter = get_turf_in_angle(Get_Angle(start, aim), start, reach) || aim
+	var/radius = initial(ball.zap_radius)
 	for(var/turf/T as anything in getline(start, epicenter))
 		if(T == start)
 			continue
@@ -80,7 +80,7 @@
 	flag = "fire"
 	var/zap_name = "Ball Lightning"
 	var/zap_damage = SPELL_DMG(20)
-	var/zap_radius = 2
+	var/zap_radius = 1
 	var/zap_targets = 2
 	var/caster_safe_distance = 2
 	var/zap_interval = 1 SECONDS
@@ -89,10 +89,23 @@
 	var/linger_interval = 0.5 SECONDS
 	var/linger_radius = 2
 	var/lingering = FALSE
+	var/rebounded = FALSE
+	var/turf/wall_stop
 	var/list/field
+	var/list/field_marks
+	var/settle_timer
+	var/pulse_timer
+	var/expire_timer
+
+/obj/projectile/magic/ball_lightning/Destroy()
+	end_linger()
+	last_zapped = null
+	wall_stop = null
+	return ..()
 
 /obj/projectile/magic/ball_lightning/Range()
-	discharge()
+	if(!rebounded)
+		discharge()
 	. = ..()
 	if(QDELETED(src) || lingering)
 		return
@@ -118,35 +131,77 @@
 /obj/projectile/magic/ball_lightning/proc/begin_linger()
 	if(lingering)
 		return TRUE
-	if(!get_turf(src))
+	if(rebounded || !get_turf(src))
 		return FALSE
 	lingering = TRUE
 	paused = TRUE
-	addtimer(CALLBACK(src, PROC_REF(settle)), 1)
+	settle_timer = addtimer(CALLBACK(src, PROC_REF(settle)), 1, TIMER_STOPPABLE)
 	return TRUE
 
+/obj/projectile/magic/ball_lightning/proc/end_linger()
+	deltimer(settle_timer)
+	deltimer(pulse_timer)
+	deltimer(expire_timer)
+	settle_timer = null
+	pulse_timer = null
+	expire_timer = null
+	QDEL_LIST(field_marks)
+	field = null
+	lingering = FALSE
+
 /obj/projectile/magic/ball_lightning/proc/settle()
+	settle_timer = null
+	if(wall_stop && loc != wall_stop)
+		forceMove(wall_stop)
 	var/turf/here = get_turf(src)
 	if(!here)
 		qdel(src)
 		return
 	field = list()
+	field_marks = list()
 	for(var/turf/T in get_hear(linger_radius, here))
 		if(T.density)
 			continue
 		field += T
-		new /obj/effect/temp_visual/telegraph/ball_lightning(T, linger_time)
-	QDEL_IN(src, linger_time)
+		field_marks += new /obj/effect/temp_visual/telegraph/ball_lightning(T, linger_time)
+	expire_timer = QDEL_IN_STOPPABLE(src, linger_time)
 	linger_pulse()
 
 /obj/projectile/magic/ball_lightning/proc/linger_pulse()
-	if(QDELETED(src))
+	if(QDELETED(src) || !lingering)
 		return
 	for(var/turf/T as anything in field)
 		for(var/mob/living/L in T)
 			SEND_SIGNAL(L, COMSIG_LIVING_HAZARD_UNDER, field)
 	discharge()
-	addtimer(CALLBACK(src, PROC_REF(linger_pulse)), linger_interval)
+	pulse_timer = addtimer(CALLBACK(src, PROC_REF(linger_pulse)), linger_interval, TIMER_STOPPABLE)
+
+/obj/projectile/magic/ball_lightning/on_guard_deflect(mob/living/defender, silent = FALSE)
+	var/atom/movable/caster = firer
+	var/was_lingering = lingering
+	. = ..()
+	if(QDELETED(src))
+		return
+	temporary_unstoppable_movement = FALSE
+	expose_caster_on_deflect = !was_lingering
+	rebounded = TRUE
+	end_linger()
+	paused = FALSE
+	last_projectile_move = world.time
+	time_offset = 0
+	permutated = list()
+	range = decayedRange
+	var/turf/spot = get_turf(src)
+	if(was_lingering && trajectory && spot)
+		trajectory.initialize_location(spot.x, spot.y, spot.z, 0, 0)
+	var/turf/here = get_turf(defender)
+	var/turf/there = get_turf(caster)
+	if(caster == defender || !here || !there || here == there || here.z != there.z)
+		return
+	original = caster
+	xo = there.x - here.x
+	yo = there.y - here.y
+	setAngle(Get_Angle(here, there))
 
 /obj/projectile/magic/ball_lightning/proc/discharge()
 	var/turf/here = get_turf(src)
@@ -210,6 +265,10 @@
 	if(isturf(target))
 		var/turf/T = target
 		T.fire_act(maxlevel = 1)
+		var/turf/open_side = get_turf(src)
+		if(open_side && !open_side.density && begin_linger())
+			wall_stop = open_side
+			return . || BULLET_ACT_HIT
 	else if(isatom(target))
 		var/atom/A = target
 		A.fire_act()

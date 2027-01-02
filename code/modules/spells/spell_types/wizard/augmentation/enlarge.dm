@@ -24,7 +24,7 @@
 
 	var/mob/living/carbon/target = cast_on
 	if(!shares_fellowship(H, target))
-		to_chat(H, span_warning("[target] is not of my fellowship!"))
+		to_chat(H, span_warning("[target] is not in my fellowship!"))
 		return FALSE
 
 	if(HAS_TRAIT(target, TRAIT_BIGGUY))

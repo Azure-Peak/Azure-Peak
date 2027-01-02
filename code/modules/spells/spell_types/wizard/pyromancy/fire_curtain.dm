@@ -4,6 +4,8 @@
 #define CURTAIN_THROWN_GRACE (2 SECONDS)
 #define CURTAIN_BURN_KEY "curtain_burn"
 #define CURTAIN_GRACE_KEY "curtain_grace"
+#define CURTAIN_WARY_KEY "curtain_wary"
+#define CURTAIN_COMMIT_KEY "curtain_commit"
 
 /datum/action/cooldown/spell/fire_curtain
 	button_icon = 'icons/mob/actions/mage_pyromancy.dmi'
@@ -80,6 +82,8 @@
 	return epicenter ? get_curtain_turfs(epicenter, owner.dir) : list()
 
 /datum/action/cooldown/spell/fire_curtain/proc/get_curtain_turfs(turf/center, facing)
+	for(var/i in 1 to round((curtain_depth - 1) / 2))
+		center = get_step(center, turn(facing, 180)) || center
 	var/list/row_turfs = list(center)
 	var/spread_dir1
 	var/spread_dir2
@@ -147,11 +151,13 @@
 	var/list/burn_times
 	var/datum/weakref/caster_ref
 	var/aim_zone
+	var/expires_at = 0
 
 /obj/effect/curtain_fire/Initialize(mapload, life, mob/living/new_caster, aimed_zone, maxlevel)
 	. = ..()
 	if(life)
 		lifetime = life
+	expires_at = world.time + lifetime
 	if(new_caster)
 		caster_ref = WEAKREF(new_caster)
 	aim_zone = aimed_zone
@@ -212,6 +218,73 @@
 	if(scorch)
 		apply_scorch_stack(L, scorch, hit_zone)
 	L.emote("pain", forced = TRUE)
+	scare(L)
+
+/obj/effect/curtain_fire/proc/scare(mob/living/L)
+	if(L.client || !L.ai_controller || world.time < L.mob_timers[CURTAIN_COMMIT_KEY])
+		return
+	L.mob_timers[CURTAIN_WARY_KEY] = max(L.mob_timers[CURTAIN_WARY_KEY] || 0, expires_at)
+	addtimer(CALLBACK(L, TYPE_PROC_REF(/mob/living, flee_curtain_fire)), L.npc_reaction_time(), TIMER_UNIQUE)
+
+/obj/effect/curtain_fire/CanPass(atom/movable/mover, turf/target)
+	. = ..()
+	if(. && isliving(mover))
+		var/mob/living/walker = mover
+		if(walker.shuns_curtain_fire() && !walker.trapped_in_curtain_fire())
+			return FALSE
+
+/obj/effect/curtain_fire/CanAStarPass(ID, to_dir, caller)
+	if(isliving(caller))
+		var/mob/living/walker = caller
+		if(walker.shuns_curtain_fire() && !(locate(/obj/effect/curtain_fire) in walker.loc))
+			return FALSE
+	return ..()
+
+/mob/living/proc/shuns_curtain_fire()
+	if(client || !ai_controller || stat != CONSCIOUS || throwing || pulledby)
+		return FALSE
+	return world.time < mob_timers[CURTAIN_WARY_KEY]
+
+/mob/living/proc/curtain_fire_exits()
+	. = list()
+	for(var/step_dir in GLOB.cardinals)
+		var/turf/candidate = get_step(src, step_dir)
+		if(check_dodge_turf(candidate) && !(locate(/obj/effect/curtain_fire) in candidate))
+			. += candidate
+
+/mob/living/proc/trapped_in_curtain_fire()
+	return (locate(/obj/effect/curtain_fire) in loc) && !length(curtain_fire_exits())
+
+/mob/living/proc/flee_curtain_fire()
+	if(!shuns_curtain_fire() || !(locate(/obj/effect/curtain_fire) in loc))
+		return
+	if(!(mobility_flags & MOBILITY_STAND) || !ai_controller.can_move())
+		return
+	var/datum/component/ranged_evade/evade = GetComponent(/datum/component/ranged_evade)
+	if(evade?.body_blocker(src))
+		return
+	var/list/exits = curtain_fire_exits()
+	if(!length(exits))
+		return
+	var/atom/target = ai_controller.blackboard[BB_BASIC_MOB_CURRENT_TARGET]
+	var/turf/way_out = pick(exits)
+	if(target)
+		for(var/turf/option as anything in exits)
+			if(get_dist(option, target) < get_dist(way_out, target))
+				way_out = option
+	AI_THINK(src, "FIRE: burned, stepping out of the flames")
+	var/step_delay = npc_walk_step(way_out)
+	if(step_delay && target)
+		addtimer(CALLBACK(src, TYPE_PROC_REF(/atom, face_atom), target), step_delay)
+
+/mob/living/proc/curtain_fire_provoked(atom/attacker)
+	if(!shuns_curtain_fire() || (locate(/obj/effect/curtain_fire) in loc))
+		return
+	if(attacker == src || !isliving(attacker) || get_dist(src, attacker) <= 1)
+		return
+	AI_THINK(src, "FIRE: struck from beyond reach, charging through the flames")
+	mob_timers[CURTAIN_COMMIT_KEY] = mob_timers[CURTAIN_WARY_KEY]
+	mob_timers[CURTAIN_WARY_KEY] = 0
 
 #undef CURTAIN_TICK_DAMAGE
 #undef CURTAIN_SCORCH_PER_TICK
@@ -219,3 +292,5 @@
 #undef CURTAIN_THROWN_GRACE
 #undef CURTAIN_BURN_KEY
 #undef CURTAIN_GRACE_KEY
+#undef CURTAIN_WARY_KEY
+#undef CURTAIN_COMMIT_KEY

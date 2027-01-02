@@ -348,7 +348,7 @@
 	if(ranged_mousepointer)
 		on_who.client?.mouse_pointer_icon = ranged_mousepointer
 		on_who.update_mouse_pointer()
-	build_all_button_icons(UPDATE_BUTTON_STATUS|UPDATE_BUTTON_BACKGROUND)
+	build_all_button_icons(UPDATE_BUTTON_STATUS|UPDATE_BUTTON_BACKGROUND|UPDATE_BUTTON_OVERLAY)
 	return TRUE
 
 /**
@@ -365,7 +365,7 @@
 	if(ranged_mousepointer)
 		on_who.client?.mouse_pointer_icon = initial(on_who.client?.mouse_pointer_icon)
 		on_who.update_mouse_pointer()
-	build_all_button_icons(UPDATE_BUTTON_STATUS|UPDATE_BUTTON_BACKGROUND)
+	build_all_button_icons(UPDATE_BUTTON_STATUS|UPDATE_BUTTON_BACKGROUND|UPDATE_BUTTON_OVERLAY)
 	return TRUE
 
 /datum/action/cooldown/process()

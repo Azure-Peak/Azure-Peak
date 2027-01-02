@@ -25,6 +25,7 @@
 	if(isliving(summoner))
 		summoner.add_summoned_minion(parent)
 	ADD_TRAIT(parent, TRAIT_CONJURED_SUMMON, REF(src))
+	ADD_TRAIT(parent, TRAIT_DARKVISION, REF(src))
 	RegisterSignal(parent, COMSIG_MOB_DEATH, PROC_REF(on_summon_death))
 	RegisterSignal(parent, COMSIG_MOVABLE_PRE_MOVE, PROC_REF(check_leash))
 	if(ishuman(parent))
@@ -58,6 +59,7 @@
 	if(!QDELETED(parent))
 		REMOVE_TRAIT(parent, TRAIT_CONJURED_SUMMON, REF(src))
 		var/mob/living/M = parent
+		REMOVE_TRAIT(parent, TRAIT_DARKVISION, REF(src))
 		M.remove_movespeed_modifier(CONJURE_UNTETHER_ID)
 	return ..()
 

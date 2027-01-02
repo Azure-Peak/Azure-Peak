@@ -11,9 +11,20 @@
 	associated_skill = /datum/skill/combat/arcyne
 	is_implement = TRUE
 
-/obj/item/rogueweapon/huntingknife/idagger/steel/ferramancy
-	name = "arcyne dagger"
-	desc = "A dagger of condensed arcyne energy, conjured from raw mana by a Ferramancer's will."
+/obj/item/rogueweapon/sword/long/ferramancy
+	name = "arcyne longsword"
+	desc = "A longsword of condensed arcyne energy, conjured from raw mana by a Ferramancer's will."
+	color = "#3b5bdb"
+	minstr = 0
+	unenchantable = TRUE
+	anvilrepair = null
+	smeltresult = null
+	associated_skill = /datum/skill/combat/arcyne
+	is_implement = TRUE
+
+/obj/item/rogueweapon/mace/steel/ferramancy
+	name = "arcyne mace"
+	desc = "A mace of condensed arcyne energy, conjured from raw mana by a Ferramancer's will."
 	color = "#3b5bdb"
 	minstr = 0
 	unenchantable = TRUE

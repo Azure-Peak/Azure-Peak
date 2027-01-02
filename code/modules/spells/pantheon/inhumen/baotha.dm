@@ -25,6 +25,8 @@
 	sound = 'sound/magic/heal.ogg' //i ain't got SHIT rn lowk chief
 	overlay_icon = 'icons/mob/actions/baothamiracles.dmi'
 	overlay_icon_state = "mood_happy"
+	base_overlay_icon_state = null
+	active_overlay_icon_state = null
 	click_to_activate = TRUE
 	self_cast_possible = TRUE
 	primary_resource_cost = SPELLCOST_MIRACLE

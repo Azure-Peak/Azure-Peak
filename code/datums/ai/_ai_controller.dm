@@ -517,6 +517,8 @@ have ways of interacting with a specific atom and control it. They posses a blac
 	SIGNAL_HANDLER
 	// Direct write - this fires on every hit on every AI mob, so it stays a bare assignment.
 	blackboard[BB_LAST_HIT_TIME] = world.time
+	if(isliving(source))
+		source.curtain_fire_provoked(attacker)
 	wake_for_combat()
 
 /datum/ai_controller/proc/wake_for_combat()
