@@ -369,10 +369,13 @@
 	name = "Gift - Harlotous Toga (Masc. Bodies Only)"
 	path = /obj/item/clothing/cloak/tabard/donator_squidqueen_harlottoga
 
+/datum/loadout_item/donator/universal/case
+	name = "Gift - Kit, Cased Satchel"
+	path = /obj/item/enchantingkit/donator_case
+
 /datum/loadout_item/donator/universal/lockwoodamulet
 	name = "Donator Item - Onyxa Amulet"
 	path = /obj/item/clothing/neck/roguetown/carved/onyxaamulet
-	ckeywhitelist = list("xlockwoodx")
 
 // --- GRENZEL REGIONAL ---
 
@@ -443,6 +446,10 @@
 /datum/loadout_item/donator/universal/regional/eastdoboold
 	name = "Gift - Regional, Old Dobo Robe"
 	path = /obj/item/clothing/suit/roguetown/armor/basiceast/mentorsuit/loadout
+
+/datum/loadout_item/donator/universal/regional/eastdobodecorated/unirobes
+	name = "Donator Clothing - Dyeable Yukata"
+	path = /obj/item/clothing/suit/roguetown/armor/basiceast/crafteast/loadout/unirobes
 
 // --- NALEDI / RANESHEN ---
 
@@ -778,7 +785,7 @@
 
 /datum/loadout_item/donator/stinketh/pike
 	name = "Donator Kit - Pike"
-	path = /obj/item/enchantingkit/stinketh_pike
+	path = /obj/item/enchantingkit/weapon/stinketh_pike
 	ckeywhitelist = list("stinkethstonketh")
 
 /datum/loadout_item/donator/drd
@@ -1214,7 +1221,7 @@
 	path = /obj/item/enchantingkit/donator_rivercadaver_tabis
 	ckeywhitelist = list("rivercadaver","poots13","nooriginality","helenmoder","oddbomber3768","waffai","castortroy23","persephoneq")
 
-/datum/loadout_item/donator/flybrokenwings_drowparasol
+/*/datum/loadout_item/donator/flybrokenwings_drowparasol
 	name = "Donator Item - Skikuldic Parasol"
 	path = /obj/item/rogueweapon/mace/donator_flybrokenwings_parasol
 	ckeywhitelist = list("flybrokenwings")
@@ -1247,11 +1254,36 @@
 /datum/loadout_item/donator/flybrokenwings_drowcloak
 	name = "Donator Item - Underdweller's Cloak"
 	path = /obj/item/clothing/cloak/poncho/donator_thisle
+	ckeywhitelist = list("flybrokenwings")*/ //Commented out by the original donator's request, as they're using other stuff right now.
+
+/datum/loadout_item/donator/flybrokenwings_declance
+	name = "Donator Kit - Decorated Lance"
+	path = /obj/item/enchantingkit/weapon/flybrokenwings_lance
 	ckeywhitelist = list("flybrokenwings")
 
-/datum/loadout_item/donator/flybrokenwings_case
-	name = "Gift - Kit, Cased Satchel"
-	path = /obj/item/enchantingkit/donator_case
+/datum/loadout_item/donator/flybrokenwings_declance //Basically two-for-one, slot-wise.
+	name = "Donator Kit - Blued Decorated Lance"
+	path = /obj/item/enchantingkit/weapon/flybrokenwings_lancealt
+	ckeywhitelist = list("flybrokenwings")
+
+/datum/loadout_item/donator/flybrokenwings_decsallet
+	name = "Donator Item - Decorated Sallet"
+	path = /obj/item/enchantingkit/flybrokenwings_decsallet
+	ckeywhitelist = list("flybrokenwings")
+
+/datum/loadout_item/donator/flybrokenwings_decbrigandine
+	name = "Donator Item - Decorated Brigandine"
+	path = /obj/item/enchantingkit/flybrokenwings_decbrigandine
+	ckeywhitelist = list("flybrokenwings")
+
+/datum/loadout_item/donator/flybrokenwings_decsaigacaparison
+	name = "Donator Item - Decorated Saiga Caparison"
+	path = /obj/item/caparison/flybrokenwings
+	ckeywhitelist = list("flybrokenwings")
+
+/datum/loadout_item/donator/flybrokenwings_decsaigaarmor
+	name = "Donator Item - Decorated Plate Barding"
+	path = /obj/item/clothing/barding/chain/flybrokenwings_armor
 	ckeywhitelist = list("flybrokenwings")
 
 /datum/loadout_item/donator/naman_lance
@@ -1562,21 +1594,7 @@
 	path = /obj/item/clothing/suit/roguetown/shirt/tunic/rosacoat/four
 	ckeywhitelist = list("teoti")
 
-/datum/loadout_item/donator/wazkatana
-	name = "Donator Kit - Shogyō Mujō"
-	path = /obj/item/enchantingkit/wazkatana
-	ckeywhitelist = list("limetease", "koruu")
-
-/datum/loadout_item/donator/limekatana
-	name = "Donator Kit - Sureiyā"
-	path = /obj/item/enchantingkit/limekatana
-	ckeywhitelist = list("limetease", "koruu")
-
-/datum/loadout_item/donator/universal/regional/eastdobodecorated/limerobes
+/datum/loadout_item/donator/limerobes
 	name = "Donator Clothing - Yukata"
-	path = /obj/item/clothing/suit/roguetown/armor/basiceast/crafteast/loadout/limerobes
+	path = /obj/item/clothing/cloak/eastcloak2/limerobes
 	ckeywhitelist = list("limetease", "koruu")
-
-/datum/loadout_item/donator/universal/regional/eastdobodecorated/unirobes
-	name = "Donator Clothing - Dyeable Yukata"
-	path = /obj/item/clothing/suit/roguetown/armor/basiceast/crafteast/loadout/unirobes

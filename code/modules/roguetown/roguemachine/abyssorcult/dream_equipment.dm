@@ -1,46 +1,46 @@
 /obj/item/clothing/suit/roguetown/shirt/robe/abyssor_painter //thanks to ket for other abyssor clothing sprites
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
 	name = "rainfall robe"
 	desc = "A long robe formed of many layers of thin, light fabric; designed not to become over-heavy \
 	while waterlogged. \
 	This robe is commonly worn by abyssorites that follow the path of the dream painter. \
 	Said to have been dyed with paints from his dream in a pattern that resembles rainfall."
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
-	icon_state = "rain"
-	icon = 'icons/roguetown/clothing/special/abyssor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/abyssor.dmi'
+	icon_state = "raincloak"
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
+	icon = 'icons/roguetown/clothing/object/cloaks.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
 	boobed = TRUE
 	color = null
 	r_sleeve_status = SLEEVE_NORMAL
 	l_sleeve_status = SLEEVE_NORMAL
 
 /obj/item/clothing/suit/roguetown/shirt/robe/abyssor_painter_sea
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
 	name = "sea robe"
 	desc = "A long robe formed of many layers of thin, light fabric; designed not to become over-heavy \
 	while waterlogged. \
 	This robe is commonly worn by abyssorites that follow the path of the dream painter. \
 	Said to have been dyed with paints from his dream in a pattern that resembles the waves of the great blue."
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
-	icon_state = "sea"
-	icon = 'icons/roguetown/clothing/special/abyssor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/abyssor.dmi'
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
+	icon_state = "seacloak"
+	icon = 'icons/roguetown/clothing/object/cloaks.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
 	boobed = TRUE
 	color = null
 	r_sleeve_status = SLEEVE_NORMAL
 	l_sleeve_status = SLEEVE_NORMAL
 
 /obj/item/clothing/suit/roguetown/shirt/robe/abyssor_leader
-	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
 	name = "sylveric robe"
 	desc = "A long robe formed of many layers of thin, light fabric; designed not to become over-heavy \
 	while waterlogged. \
 	This robe is commonly worn by exalted abyssorites that follow the path of the dream painter. \
 	Said to have been dyed with paints from his dream in a pattern that resembles the woes of His dream."
 	body_parts_covered = CHEST|GROIN|ARMS|LEGS|VITALS
+	slot_flags = ITEM_SLOT_ARMOR|ITEM_SLOT_SHIRT|ITEM_SLOT_CLOAK
 	icon_state = "leaderrobe"
-	icon = 'icons/roguetown/clothing/special/abyssor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/abyssor.dmi'
+	icon = 'icons/roguetown/clothing/object/cloaks.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/cloaks.dmi'
 	boobed = TRUE
 	color = null
 	r_sleeve_status = SLEEVE_NORMAL
@@ -54,8 +54,6 @@
 	color = null
 	icon_state = "silverhood"
 	item_state = "silverhood"
-	icon = 'icons/roguetown/clothing/special/abyssor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/abyssor.dmi'
 	body_parts_covered = NECK
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
 	dynamic_hair_suffix = ""
@@ -73,8 +71,6 @@
 	Or to hide a less than imposing, dashing dark elf that would undermine the painter's authority. \
 	It doesn't seem to be as sturdy as a dreamwalker's creations. \
 	Somehow it allows the wearer to view through it clearly, though the thin, flaky metal hardly seems protective as a result."
-	icon = 'icons/roguetown/clothing/special/abyssor.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/abyssor.dmi'
 	icon_state = "leaderhelm"
 	flags_inv = HIDEEARS|HIDEFACE|HIDEHAIR|HIDESNOUT
 	body_parts_covered = FULL_HEAD

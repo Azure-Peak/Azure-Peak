@@ -257,15 +257,19 @@
 			BP.dismember(skip_checks = TRUE) //You're going to gib, we don't care for armor.
 			sleep(0.5 SECONDS)
 
-////////OUTFITS////////
+// Vampyre Lord, Outfits.
+	// For something a bit more.. casual.
 /obj/item/clothing/suit/roguetown/shirt/vampire
-	slot_flags = ITEM_SLOT_SHIRT
 	name = "regal silks"
 	desc = "An ornate robe, meticulously weaved from crimson silk and studded with enchanted gilbranze buttons. A Lord's presentation is everything; and unlike the dull-blooded, you've had plenty of tyme to cultivate your flamboyance."
 	body_parts_covered = COVERAGE_ALL_BUT_ARMFEET
+	slot_flags = ITEM_SLOT_SHIRT
 	icon_state = "vrobe"
 	item_state = "vrobe"
 	resistance_flags = FIRE_PROOF | ACID_PROOF
+	icon = 'icons/roguetown/clothing/object/overwear.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/overwear.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_overwear.dmi'
 
 /obj/item/clothing/head/roguetown/vampire
 	name = "crown of darkness"
@@ -291,14 +295,14 @@
 	armor = ARMOR_PADDED
 	max_integrity = ARMOR_INT_LEG_LEATHER
 
-////////BROKEN////////
 /obj/item/clothing/suit/roguetown/armor/chainmail/iron/vampire
 	name = "regal maille"
 	desc = "An ornate aketon, woven from crimson silk and worn beneath a layer of enchanted gilbranze maille. Vheslyn and Zizo had both failed in their pursuits - yet, the ancient truths they left behind were more valuable than lyfe itself. It's time to show them all how a Lord truly gets it done."
 	icon_state = "vunder"
 	item_state = "vunder"
-	icon = 'icons/roguetown/clothing/shirts.dmi'
+	icon = 'icons/roguetown/clothing/object/shirts.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/shirts.dmi'
+	sleeved = 'icons/roguetown/clothing/onmob/sleeves/sleeves_shirts.dmi'
 	body_parts_covered = COVERAGE_TORSO
 	body_parts_inherent = FULL_BODY
 	armor_class = ARMOR_CLASS_HEAVY
@@ -315,12 +319,14 @@
 /obj/item/clothing/suit/roguetown/armor/chainmail/iron/vampire/get_examine_highlight_status() //best armor in the game, it shouldn't be worn lightly
 	return (..() || list(EXAMINEHIGHLIGHT_HERESYSEVERITY_VERYODD, HERESYDESC_VAMPIRE))
 
-////////VAMPYRELORD-EXCLUSIVE ARMORSET////////
+// Vampyre Lord, Armor.
+	// Best of the best in almost every way possible. Fitting for a villain, isn't it?
 /obj/item/clothing/suit/roguetown/armor/plate/vampire
-	slot_flags = ITEM_SLOT_ARMOR
 	name = "ancient ceremonial plate"
-	desc = "Enchanted gilbranze armor, bearing the heraldry of a fallen kingdom. Upon the cuirass remains a singular puncture, unable to be fully mended by even the finest blood magicks: that which invoked your torpor, oh-so-long ago."
+	desc = "Enchanted gilbranze armor, bearing the heraldry of a fallen kingdom. Upon the cuirass remains \
+	a singular puncture, unable to be fully mended by even the finest blood magicks: that which invoked your torpor, oh-so-long ago."
 	body_parts_covered = COVERAGE_ALL_BUT_HANDFEET
+	slot_flags = ITEM_SLOT_ARMOR
 	body_parts_inherent = FULL_BODY
 	icon_state = "vplate"
 	item_state = "vplate"

@@ -86,8 +86,8 @@
 
 	if(sleevetype)
 		var/icon/dismembered		= icon("icon"=icon, "icon_state"=t_color)
-		var/icon/r_mask				= icon("icon"='icons/roguetown/clothing/onmob/helpers/dismemberment.dmi', "icon_state"="r_[sleevetype]")
-		var/icon/l_mask				= icon("icon"='icons/roguetown/clothing/onmob/helpers/dismemberment.dmi', "icon_state"="l_[sleevetype]")
+		var/icon/r_mask				= icon("icon"='icons/roguetown/clothing/dismemberment.dmi', "icon_state"="r_[sleevetype]")
+		var/icon/l_mask				= icon("icon"='icons/roguetown/clothing/dismemberment.dmi', "icon_state"="l_[sleevetype]")
 		switch(sleeveindex)
 			if(1)
 				dismembered.Blend(r_mask, ICON_MULTIPLY)
@@ -301,7 +301,7 @@
 
 	if(wear_neck)
 		if(!(SLOT_NECK in check_obscured_slots()))
-			overlays_standing[NECK_LAYER] = wear_neck.build_worn_icon(default_layer = NECK_LAYER, default_icon_file = 'icons/roguetown/clothing/neck.dmi')
+			overlays_standing[NECK_LAYER] = wear_neck.build_worn_icon(default_layer = NECK_LAYER, default_icon_file = 'icons/roguetown/clothing/object/neck.dmi')
 		update_hud_neck(wear_neck)
 
 	apply_overlay(NECK_LAYER)

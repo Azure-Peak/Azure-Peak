@@ -5,26 +5,26 @@
 	name = "Dominion sword"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon_state = "dominion_sword"
-	icon = 'icons/obj/items/donor_weapons.dmi'
+	icon = 'icons/roguetown/weapons/special/donator32.dmi'
 
 /obj/item/rogueweapon/example/dominion_knife
 	name = "Dominion knife"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon_state = "dominion_knife"
-	icon = 'icons/obj/items/donor_weapons.dmi'
+	icon = 'icons/roguetown/weapons/special/donator32.dmi'
 
 /obj/item/rogueweapon/example/dominion_greatsword
 	name = "Dominion greatsword"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon_state = "dominion_greatsword"
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon = 'icons/roguetown/weapons/special/donator64.dmi'
 	bigboy = TRUE
 
 /obj/item/rogueweapon/example/dominion_shotel
 	name = "Dominion shotel"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Intricately carved from dark onyxa and imbued with the strength of steel through arcyne craft."
 	icon_state = "dominion_shotel"
-	icon = 'icons/obj/items/donor_weapons_64.dmi'
+	icon = 'icons/roguetown/weapons/special/donator64.dmi'
 	bigboy = TRUE
 	gripsprite = FALSE
 
@@ -32,4 +32,4 @@
 	name = "Dominion shield"
 	desc = "A sun-elven treasure, likely seized amid the rebellions in Raneshen. Amaranth wood with a swirling grain, fashioned into a rounded triangle with a geometer's precision."
 	icon_state = "dominion_shield"
-	icon = 'icons/obj/items/donor_weapons.dmi'
+	icon = 'icons/roguetown/weapons/special/donator32.dmi'

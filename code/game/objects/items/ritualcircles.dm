@@ -1529,10 +1529,10 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 			if(!do_after(user, 5 SECONDS))
 				return
 			var/list/helm_options = list(
-				"Avantyne Barbute" = image(icon = 'icons/roguetown/clothing/head.dmi', icon_state = "zizobarbute"),
-				"Avantyne Froggemund" = image(icon = 'icons/roguetown/clothing/head.dmi', icon_state = "zizofrogmouth"),
-				"Avantyne Volf-Plate" = image(icon = 'icons/roguetown/clothing/head.dmi', icon_state = "volfplate_avantyne"),
-				"Avantyne Bascinet" = image(icon = 'icons/roguetown/clothing/head.dmi', icon_state = "zizobascinet")
+				"Avantyne Barbute" = image(icon = 'icons/roguetown/clothing/object/helmets.dmi', icon_state = "zizobarbute"),
+				"Avantyne Froggemund" = image(icon = 'icons/roguetown/clothing/object/helmets.dmi', icon_state = "zizofrogmouth"),
+				"Avantyne Volf-Plate" = image(icon = 'icons/roguetown/clothing/object/helmets.dmi', icon_state = "volfplate_avantyne"),
+				"Avantyne Bascinet" = image(icon = 'icons/roguetown/clothing/object/helmets.dmi', icon_state = "zizobascinet")
 			)
 
 			var/helm_choice = show_radial_menu(user, src, helm_options, require_near = TRUE, tooltips = TRUE)
@@ -1540,8 +1540,8 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 				helm_choice = "Avantyne Barbute"
 
 			var/list/armor_options = list(
-				"Avantyne Half-Plate" = image(icon = 'icons/roguetown/clothing/armor.dmi', icon_state = "zizoplatechest_med"),
-				"Avantyne Full-Plate" = image(icon = 'icons/roguetown/clothing/armor.dmi', icon_state = "zizoplate")
+				"Avantyne Half-Plate" = image(icon = 'icons/roguetown/clothing/object/armor.dmi', icon_state = "zizoplatechest_med"),
+				"Avantyne Full-Plate" = image(icon = 'icons/roguetown/clothing/object/armor.dmi', icon_state = "zizoplate")
 			)
 
 			var/armor_choice = show_radial_menu(user, src, armor_options, require_near = TRUE, tooltips = TRUE)
@@ -1960,16 +1960,16 @@ More uniquely, her rites always cut out the light in the room, then proc. 10 sec
 			if(!do_after(user, 5 SECONDS))
 				return
 			var/list/helm_options = list(
-				"Vicious Helmet" = image(icon = 'icons/roguetown/clothing/head.dmi', icon_state = "graggarplatehelm"),
-				"Vicious Skullhelm" = image(icon = 'icons/roguetown/clothing/head.dmi', icon_state = "graggarplatehelm_heavy"),
+				"Vicious Helmet" = image(icon = 'icons/roguetown/clothing/object/helmets.dmi', icon_state = "graggarplatehelm"),
+				"Vicious Skullhelm" = image(icon = 'icons/roguetown/clothing/object/helmets.dmi', icon_state = "graggarplatehelm_heavy"),
 			)
 			var/helm_choice = show_radial_menu(user, src, helm_options, require_near = TRUE, tooltips = TRUE)
 			if(!helm_choice)
 				return
 
 			var/list/armor_options = list(
-				"Vicious Half-Plate" = image(icon = 'icons/roguetown/clothing/armor.dmi', icon_state = "graggarplate"),
-				"Vicious Full-Plate" = image(icon = 'icons/roguetown/clothing/armor.dmi', icon_state = "graggarplate_heavy"),
+				"Vicious Half-Plate" = image(icon = 'icons/roguetown/clothing/object/armor.dmi', icon_state = "graggarplate"),
+				"Vicious Full-Plate" = image(icon = 'icons/roguetown/clothing/object/armor.dmi', icon_state = "graggarplate_heavy"),
 			)
 			var/armor_choice = show_radial_menu(user, src, armor_options, require_near = TRUE, tooltips = TRUE)
 			if(!armor_choice)

@@ -44,7 +44,7 @@
 	name = "flowercrown"
 	desc = "A carefully woven crown of fresh flowers, yet to wilt. Headwear beloved \
 	by Eorans and all pining romantics."
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
 	alternate_worn_layer = 8.9 //On top of helmet
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK

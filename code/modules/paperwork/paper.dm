@@ -542,7 +542,7 @@
 /obj/item/smallDelivery
 	name = "package"
 	desc = ""
-	icon = 'icons/roguetown/clothing/storage.dmi'
+	icon = 'icons/roguetown/clothing/object/storage.dmi'
 	icon_state = "deliverypackage3"
 	item_state = "deliverypackage"
 	var/giftwrapped = 0

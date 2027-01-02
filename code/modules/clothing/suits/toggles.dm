@@ -116,7 +116,7 @@
 /obj/item/clothing/head/hooded
 	var/obj/item/clothing/connected_cloak
 	dynamic_hair_suffix = ""
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 
 /obj/item/clothing/head/hooded/Destroy()

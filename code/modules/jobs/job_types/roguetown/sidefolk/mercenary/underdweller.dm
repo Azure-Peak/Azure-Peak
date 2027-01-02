@@ -73,6 +73,8 @@
 	max_integrity = 250		//Slightly better integrity. Just because unique kettle. Plus class doesn't have much going for it traits-wise.
 	light_color = LIGHT_COLOR_ORANGE
 	light_system = MOVABLE_LIGHT
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 
 /obj/item/clothing/head/roguetown/helmet/kettle/minershelm/MiddleClick(mob/user)
 	if(.)

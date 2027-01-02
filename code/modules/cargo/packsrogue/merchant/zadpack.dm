@@ -56,7 +56,7 @@
 /obj/item/zadpack
 	name = "pack of trained zads"
 	desc = "A small crate of zads, well-trained and well-fed, ready for the cote. Strike it on a zadcote to restock the reserve."
-	icon = 'icons/roguetown/clothing/storage.dmi'
+	icon = 'icons/roguetown/clothing/object/storage.dmi'
 	icon_state = "deliverypackage3"
 	item_state = "deliverypackage"
 	w_class = WEIGHT_CLASS_NORMAL

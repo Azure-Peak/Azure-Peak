@@ -1,4 +1,6 @@
-// Hats not meant to have armor
+// Hats.
+	// Anything for the head. Generally* not intended to be armored.
+	// *Unless it's a snowflaked subtype. In which case; yeah, go berserk.
 /obj/item/clothing/head/roguetown/strawhat
 	name = "straw hat"
 	desc = "It's scratchy and rustic, but at least it keeps the sun off your head while you toil in the fields."
@@ -85,14 +87,6 @@
 	desc = "A hat worn by fishermen to protect from the sun."
 	icon_state = "fisherhat"
 	item_state = "fisherhat"
-	sewrepair = TRUE
-//	color = "#fbc588"
-	//dropshrink = 0.75
-
-/obj/item/clothing/head/roguetown/flathat
-	name = "flat hat"
-	icon_state = "flathat"
-	item_state = "flathat"
 	sewrepair = TRUE
 
 /obj/item/clothing/head/roguetown/explorerhat
@@ -196,10 +190,8 @@
 /obj/item/clothing/head/roguetown/chaperon/noble/court
 	name = "councillor's chaperon"
 	desc = "A noble's chaperon made for the courtiers of Azuria."
-	color = CLOTHING_AZURE
+	color = CLOTHING_AZURE //copies lord colors
 	detail_color = CLOTHING_WHITE
-
-//copies lord colors
 
 /obj/item/clothing/head/roguetown/chaperon/noble/court/Initialize(mapload)
 	. = ..()
@@ -264,7 +256,7 @@
 	name = "cap"
 	desc = "A light cap made of cloth, usually worn under a helmet."
 	slot_flags = ITEM_SLOT_MASK|ITEM_SLOT_HEAD //Meant to be worn under helmets pmuch
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi' //Overrides slot icon behavior
 	icon_state = "armingcap"
 	item_state = "armingcap"
@@ -287,7 +279,6 @@
 	desc = "A fancy cloth headdress."
 	icon_state = "tiyon"
 	sewrepair = TRUE
-
 
 /obj/item/clothing/head/roguetown/doublehennin
 	name = "dual hennin"
@@ -333,6 +324,403 @@
 	detail_color = CLOTHING_CHALK_WHITE
 	sewrepair = TRUE
 
+/obj/item/clothing/head/roguetown/inqhat
+	name = "inquisitorial hat"
+	desc = "A fine leather slouch, beplumed with a crimson feather and fitted with a hidden steel skull cap. It serves as a reminder that the Holy Otavan Inquisition triumphs in one avenue above all else - fashion. </br>\"To keep one's vision away from the heavens, and focused on the sin beneath the soil.\""
+	icon_state = "inqhat"
+	item_state = "inqhat"
+	max_integrity = 200
+	armor = ARMOR_LEATHER
+	body_parts_covered = HEAD|HAIR|EARS
+	sewrepair = TRUE
+	resistance_flags = FIRE_PROOF
+
+/obj/item/clothing/head/roguetown/inqhat/gravehat
+	name = "gravetender's hat"
+	desc = "A fine leather slouch fitted with a hidden steel skull cap. It serves as a reminder that Necra's grasp is never too far."
+	icon_state = "gravehat"
+	item_state = "gravehat"
+
+/obj/item/clothing/head/roguetown/reqhat
+	name = "serpent crown"
+	desc = ""
+	icon_state = "reqhat"
+	sellprice = 100
+	anvilrepair = /datum/skill/craft/armorsmithing
+
+/obj/item/clothing/head/roguetown/headdress
+	name = "nemes"
+	desc = "A foreign silk headdress."
+	icon_state = "headdress"
+	sewrepair = TRUE
+
+/obj/item/clothing/head/roguetown/headdress/alt
+	icon_state = "headdressalt"
+	sewrepair = TRUE
+
+/obj/item/clothing/head/roguetown/nun
+	name = "nun's veil"
+	desc = "A humble hat for the faithful."
+	icon_state = "nun"
+	sewrepair = TRUE
+
+/obj/item/clothing/head/roguetown/hennin
+	name = "hennin"
+	desc = "A hat typically worn by women in nobility."
+	icon_state = "hennin"
+	sellprice = 19
+	dynamic_hair_suffix = "+generic"
+	sewrepair = TRUE
+
+/obj/item/clothing/head/roguetown/bucklehat //lifeweb sprite
+	name = "folded hat"
+	desc = "A plain leather hat with decorative buckle. Made popular by the ne'er-do-wells of Etrusca."
+	icon_state = "bucklehat"
+	sewrepair = TRUE
+
+/obj/item/clothing/head/roguetown/duelhat //lifeweb sprite
+	name = "duelist's hat"
+	desc = "A feathered leather hat, to show them all your superiority."
+	icon_state = "duelhat"
+	sewrepair = TRUE
+	color = COLOR_ALMOST_BLACK
+	detail_tag = "_detail"
+	detail_color = COLOR_SILVER
+
+/obj/item/clothing/head/roguetown/duelisthat //vanderlin sprite
+	name = "dashing feathered hat"
+	desc = "A feathered leather hat, for a daring rogue."
+	icon_state = "duelisthat"
+	sewrepair = TRUE
+
+/obj/item/clothing/head/roguetown/duelisthat/aristocrat //different flavor, same thing
+	name = "noble's feathered hat"
+	desc = "A feathered leather hat, with silken inseams and a silver trim, to show them all your superiority."
+
+/obj/item/clothing/head/roguetown/flamboyant
+	name = "flamboyant hat"
+	desc = "A luxurious purple feathered hat with wide brim."
+	icon_state = "flamboyant"
+	item_state = "flamboyant"
+	sewrepair = TRUE
+	detail_tag = "_detail"
+	detail_color = CLOTHING_PURPLE
+
+/obj/item/clothing/head/roguetown/flamboyant/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/head/roguetown/flamboyant/update_icon()
+	. = ..()
+	refresh_detail_overlay()
+
+/obj/item/clothing/head/roguetown/wizhat
+	name = "wizard hat"
+	desc = "Used to distinguish dangerous wizards from senile old men."
+	icon_state = "wizardhat"
+	detail_tag = "_detail"
+	altdetail_tag = "_detailalt"
+	dynamic_hair_suffix = "+generic"
+	color = CLOTHING_MAGE_BLUE
+	detail_color = CLOTHING_GOLD
+	altdetail_color = CLOTHING_BROWN
+	sewrepair = TRUE
+	worn_offsets = list("x" = 0, "y" = 3)
+
+/obj/item/clothing/head/roguetown/wizhat/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/head/roguetown/wizhat/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+	if(get_altdetail_tag())
+		var/mutable_appearance/pic2 = mutable_appearance(icon, "[get_detail_state(icon_state)][altdetail_tag]")
+		pic2.appearance_flags = RESET_COLOR
+		if(get_altdetail_color())
+			pic2.color = get_altdetail_color()
+		add_overlay(pic2)
+
+/obj/item/clothing/head/roguetown/wizhat/red
+	color = CLOTHING_SCARLET
+
+/obj/item/clothing/head/roguetown/wizhat/yellow
+	color = CLOTHING_MAGE_YELLOW
+	detail_color = CLOTHING_WHITE
+
+/obj/item/clothing/head/roguetown/wizhat/green
+	color = CLOTHING_MAGE_GREEN
+
+/obj/item/clothing/head/roguetown/wizhat/black
+	color = CLOTHING_BLACK
+	detail_color = CLOTHING_WHITE
+
+/obj/item/clothing/head/roguetown/wizhat/gen
+	icon_state = "wizardhatgen"
+	detail_tag = "_detail"
+	altdetail_tag = ""
+	color = CLOTHING_PEASANT_BROWN
+	detail_color = CLOTHING_WHITE
+	altdetail_color = ""
+
+/obj/item/clothing/head/roguetown/wizhat/gen/wise
+	name = "wise hat"
+	sellprice = 100
+	desc = "Only the wisest of nimrods wear this."
+
+/obj/item/clothing/head/roguetown/wizhat/gen/wise/equipped(mob/user, slot)
+	. = ..()
+	if(!ishuman(user))
+		return
+	var/mob/living/carbon/wise = user
+	if(slot == SLOT_HEAD)
+		wise.change_stat(STATKEY_INT, 2, "wisehat")
+		to_chat(wise, span_green("I gain wisdom."))
+
+/obj/item/clothing/head/roguetown/wizhat/gen/wise/dropped(mob/user)
+	. = ..()
+	if(!ishuman(user))
+		return
+	var/mob/living/carbon/human/wise = user
+	if(wise.get_item_by_slot(SLOT_HEAD) == src)
+		to_chat(wise, span_red("I lose wisdom."))
+
+/obj/item/clothing/head/roguetown/shawl
+	name = "shawl"
+	desc = "Keeps the hair in check, and looks proper."
+	icon_state = "shawl"
+
+/obj/item/clothing/head/roguetown/turban
+	name = "turban"
+	desc = "A long, continuous strip of cloth that is wrapped around the top of a persons head. It is worn mostly in the southern reaches of Psydonia."
+	icon_state = "turban"
+
+/obj/item/clothing/head/roguetown/turban/naledi
+	color = CLOTHING_YELLOW_OCHRE
+
+/obj/item/clothing/head/roguetown/articap
+	name = "artificer's cap"
+	desc = "A sporting cap with a small gear adornment. Popular fashion amongst engineers."
+	icon_state = "articap"
+
+/obj/item/clothing/head/roguetown/brimmed
+	desc = "A simple brimmed hat that provides some relief from the sun."
+	icon_state = "brimmed"
+
+/obj/item/clothing/head/roguetown/wizhat/random/Initialize(mapload)
+	color = pick(CLOTHING_MAGE_GREEN, CLOTHING_SCARLET, CLOTHING_MAGE_BLUE, CLOTHING_BLACK)
+	..()
+
+/obj/item/clothing/head/roguetown/witchhat
+	name = "witch hat" // azure addition - random wizard hats
+	desc = "Fair is foul, and foul is fair; Hover through the fog and filthy air."
+	adjustable = CAN_CADJUST
+	icon_state = "witch"
+	item_state = "witch"
+	detail_tag = "_detail"
+	altdetail_tag = "_detailalt"
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	sewrepair = TRUE
+	color = CLOTHING_BLACK
+	detail_color = CLOTHING_BROWN
+
+/obj/item/clothing/head/roguetown/witchhat/ComponentInitialize()
+	..()
+	AddComponent(/datum/component/adjustable_clothing, null, null, null, 'sound/foley/cloth_wipe (1).ogg', null, UPD_HEAD)
+
+/obj/item/clothing/head/roguetown/witchhat/mageblue
+	color = CLOTHING_MAGE_BLUE
+
+/obj/item/clothing/head/roguetown/witchhat/old
+	name = "decrepit witch hat"
+	desc = "When shall we three meet again; in thunder lightning or in rain."
+	icon_state = "witchold"
+	item_state = "witchold"
+	detail_tag = ""
+	altdetail_tag = ""
+	color = CLOTHING_WHITE
+
+/obj/item/clothing/head/roguetown/archercap
+	name = "archer's cap"
+	desc = "For the merry men."
+	icon_state = "archercap"
+
+/obj/item/clothing/head/roguetown/physician
+	name = "doctor's hat"
+	desc = "My cure is most effective."
+	icon_state = "physhat"
+
+/obj/item/clothing/head/roguetown/helmet/tricorn
+	name = "tricorn"
+	desc = "A triangular hat with its brim turned in on itself. Quite a new-fangled design, but one gaining popularity \
+	among sailors in particular."
+	slot_flags = ITEM_SLOT_HEAD
+	body_parts_covered = HEAD|HAIR|EARS|NOSE
+	icon_state = "tricorn"
+	armor = ARMOR_PADDED_BAD
+	max_integrity = 100
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
+	anvilrepair = null
+	smeltresult = null
+	sewrepair = TRUE
+	blocksound = SOFTHIT
+	salvage_result = /obj/item/natural/hide/cured
+	salvage_amount = 1
+
+/obj/item/clothing/head/roguetown/helmet/tricorn/skull
+	desc = "It has a skull sewn onto it. A clear sign of piracy!"
+	icon_state = "tricorn_skull"
+
+/obj/item/clothing/head/roguetown/helmet/tricorn/lucky
+	name = "lucky tricorn"
+	desc = "A weathered tricorn that has seen many skirmishes. You'd feel lucky with this on your head."
+	armor = ARMOR_LEATHER
+
+/obj/item/clothing/head/roguetown/helmet/bandana
+	name = "bandana"
+	desc = "A simple triangular length of fabric, typically worn tied around the head as decoration, or to constrict \
+	long hair during intensive work."
+	body_parts_covered = HEAD|HAIR|EARS|NOSE
+	icon_state = "bandana"
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
+	armor = ARMOR_CLOTHING
+	slot_flags = ITEM_SLOT_HEAD
+	anvilrepair = null
+	smeltresult = null
+	sewrepair = TRUE
+	blocksound = SOFTHIT
+	salvage_result = /obj/item/natural/hide/cured
+	salvage_amount = 1
+
+/obj/item/clothing/head/roguetown/veiled
+	name = "nurse's veil"
+	desc = "A chirurgeon's bonnet, veiled with petal-stuffed linen. The stitchwork is often donned by the likes of wandering plague doctors and clerics; especially, those who're beholden to Pestra and Psydon."
+	icon_state = "veil"
+	item_state = "veil"
+	detail_tag = "_detail"
+	color = CLOTHING_WHITE
+	detail_color = CLOTHING_WHITE
+	flags_inv = HIDEHAIR|HIDEFACIALHAIR|HIDEFACE|HIDESNOUT|HIDEEARS
+	flags_cover = HEADCOVERSEYES
+	body_parts_covered = HEAD|HAIR|EARS|NECK|MOUTH|NOSE|EYES
+	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
+	adjustable = CAN_CADJUST
+	toggle_icon_state = TRUE
+	blocksound = SOFTHIT
+	max_integrity = 100
+	sewrepair = TRUE
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
+
+/obj/item/clothing/head/roguetown/veiled/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+/obj/item/clothing/head/roguetown/veiled/ComponentInitialize()
+	..()
+	AddComponent(/datum/component/adjustable_clothing, (NECK|HEAD|EARS|HAIR), (HIDEEARS|HIDEHAIR), null, 'sound/foley/equip/cloak (3).ogg', null, (UPD_HEAD|UPD_MASK))
+
+/obj/item/clothing/head/roguetown/veiled/loudmouth
+	name = "loudmouth's headcover"
+	desc = "Said to be worn by only the loudest and proudest. The mask is adjustable."
+	icon_state = "loudmouth"
+	item_state = "loudmouth"
+	color = CLOTHING_RED
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
+
+/obj/item/clothing/head/roguetown/maidhead
+	name = "maid headdress"
+	desc = "A decorative cloth headband clearly indicating the wearer as a maid."
+	icon_state = "maidhead"
+	item_state = "maidhead"
+
+/obj/item/clothing/head/roguetown/courtphysician
+	name = "sanguine hat"
+	desc = "A hat for keeping the splattered blood out of your face, for when your trade is required."
+	icon_state = "dochat1"
+	item_state = "dochat1"
+	detail_tag = "_detail"
+	detail_color = CLOTHING_RED
+	salvage_result = /obj/item/natural/silk
+	sewrepair = TRUE
+
+/obj/item/clothing/head/roguetown/courtphysician/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/head/roguetown/courtphysician/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+/obj/item/clothing/head/roguetown/courtphysician/female
+	name = "sanguine cap"
+	desc = "A cap for keeping the splattered blood out of your hair, for when your trade is required."
+	icon_state = "dochat2"
+	item_state = "dochat2"
+	detail_tag = "_detail"
+	detail_color = CLOTHING_RED
+
+/obj/item/clothing/head/roguetown/courtphysician/female/Initialize(mapload)
+	. = ..()
+	update_icon()
+
+/obj/item/clothing/head/roguetown/courtphysician/female/update_icon()
+	cut_overlays()
+	if(get_detail_tag())
+		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
+		pic.appearance_flags = RESET_COLOR
+		if(get_detail_color())
+			pic.color = get_detail_color()
+		add_overlay(pic)
+
+/obj/item/clothing/head/roguetown/maidband
+	name = "valorian maid headband"
+	desc = "A pleated cloth headband. It has gained widespread popularity from Valorian nobles travelling with their servants."
+	icon_state = "maidband"
+	body_parts_covered = NONE
+
+/obj/item/clothing/head/roguetown/rosa
+	name = "scarlet hat"
+	desc = "A finely crafted hat of silk and leather, adorned with rosas. It continues the tradition of wide brimmed Otavan hats."
+	icon_state = "rosahat2"
+	icon = 'icons/roguetown/clothing/special/special.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/special/special_onmob.dmi'
+
+/obj/item/clothing/head/roguetown/rosa/three
+	name = "velvet hat"
+	icon_state = "rosahat3"
+
+/obj/item/clothing/head/roguetown/rosa/four
+	name = "obsidian hat"
+	icon_state = "rosahat4"
+
+/obj/item/clothing/head/roguetown/rosa/five
+	name = "sable hat"
+	icon_state = "rosahat5"
+
+/obj/item/clothing/head/roguetown/rosa/six
+	name = "maroon cap"
+	icon_state = "rosahat6"
+
+// Headbands.
+	// For when you need to wage a one-man-crusade.
 /obj/item/clothing/head/roguetown/headband
 	name = "headband"
 	desc = "A simple headband to keep sweat out of your eyes."
@@ -451,431 +839,6 @@
 	desc = "A winding length of cloth, meticulously lined with heavy leather strips. Errant impacts are thwarted, yet not a degree of vision is impaired; valuable traits, for those who have taken the mantle of confronting monsters with overwhelming strength. </br>'..All it takes for evil to triumph is for good men to do nothing.'"
 	max_integrity = ARMOR_INT_HELMET_LEATHER //Far less durable than the Monk's variant. Remember that the Barbarian retrieves solid weapon skills and armor, even as a pugilist.
 
-/obj/item/clothing/head/roguetown/inqhat
-	name = "inquisitorial hat"
-	desc = "A fine leather slouch, beplumed with a crimson feather and fitted with a hidden steel skull cap. It serves as a reminder that the Holy Otavan Inquisition triumphs in one avenue above all else - fashion. </br>\"To keep one's vision away from the heavens, and focused on the sin beneath the soil.\""
-	icon_state = "inqhat"
-	item_state = "inqhat"
-	max_integrity = 200
-	armor = ARMOR_LEATHER
-	body_parts_covered = HEAD|HAIR|EARS
-	sewrepair = TRUE
-	resistance_flags = FIRE_PROOF
-
-/obj/item/clothing/head/roguetown/inqhat/gravehat
-	name = "gravetender's hat"
-	desc = "A fine leather slouch fitted with a hidden steel skull cap. It serves as a reminder that Necra's grasp is never too far."
-	icon_state = "gravehat"
-	item_state = "gravehat"
-
-/obj/item/clothing/head/roguetown/headband/red
-	color = CLOTHING_RED
-
-/obj/item/clothing/head/roguetown/priesthat
-	name = "priest's hat"
-	desc = ""
-	icon_state = "priest"
-	//dropshrink = 0
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	dynamic_hair_suffix = "+generic"
-	sellprice = 77
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	sewrepair = TRUE
-
-/obj/item/clothing/head/roguetown/priesthat/bishop
-	name = "bishop's hat"
-	desc = "Thine authority, divine; thine faith, unfettered."
-	icon_state = "bishop"
-
-/obj/item/clothing/head/roguetown/reqhat
-	name = "serpent crown"
-	desc = ""
-	icon_state = "reqhat"
-	sellprice = 100
-	anvilrepair = /datum/skill/craft/armorsmithing
-
-/obj/item/clothing/head/roguetown/headdress
-	name = "nemes"
-	desc = "A foreign silk headdress."
-	icon_state = "headdress"
-	sewrepair = TRUE
-
-/obj/item/clothing/head/roguetown/headdress/alt
-	icon_state = "headdressalt"
-	sewrepair = TRUE
-
-/obj/item/clothing/head/roguetown/nun
-	name = "nun's veil"
-	desc = "A humble hat for the faithful."
-	icon_state = "nun"
-	sewrepair = TRUE
-
-/obj/item/clothing/head/roguetown/hennin
-	name = "hennin"
-	desc = "A hat typically worn by women in nobility."
-	icon_state = "hennin"
-	sellprice = 19
-	dynamic_hair_suffix = "+generic"
-	sewrepair = TRUE
-
-/obj/item/clothing/head/roguetown/bucklehat //lifeweb sprite
-	name = "folded hat"
-	desc = "A plain leather hat with decorative buckle. Made popular by the ne'er-do-wells of Etrusca."
-	icon_state = "bucklehat"
-	sewrepair = TRUE
-
-/obj/item/clothing/head/roguetown/duelhat //lifeweb sprite
-	name = "duelist's hat"
-	desc = "A feathered leather hat, to show them all your superiority."
-	icon_state = "duelhat"
-	sewrepair = TRUE
-	color = COLOR_ALMOST_BLACK
-	detail_tag = "_detail"
-	detail_color = COLOR_SILVER
-
-/obj/item/clothing/head/roguetown/duelisthat //vanderlin sprite
-	name = "dashing feathered hat"
-	desc = "A feathered leather hat, for a daring rogue."
-	icon_state = "duelisthat"
-	sewrepair = TRUE
-
-/obj/item/clothing/head/roguetown/duelisthat/aristocrat //different flavor, same thing
-	name = "noble's feathered hat"
-	desc = "A feathered leather hat, with silken inseams and a silver trim, to show them all your superiority."
-
-/obj/item/clothing/head/roguetown/flamboyant
-	name = "flamboyant hat"
-	desc = "A luxurious purple feathered hat with wide brim."
-	icon_state = "flamboyant"
-	item_state = "flamboyant"
-	sewrepair = TRUE
-	detail_tag = "_detail"
-	detail_color = CLOTHING_PURPLE
-
-/obj/item/clothing/head/roguetown/flamboyant/Initialize(mapload)
-	. = ..()
-	update_icon()
-
-/obj/item/clothing/head/roguetown/flamboyant/update_icon()
-	. = ..()
-	refresh_detail_overlay()
-
-/obj/item/clothing/head/roguetown/wizhat
-	name = "wizard hat"
-	desc = "Used to distinguish dangerous wizards from senile old men."
-	icon_state = "wizardhat"
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/64x64/head.dmi'
-	bloody_icon = 'icons/effects/blood64.dmi'
-	detail_tag = "_detail"
-	altdetail_tag = "_detailalt"
-	dynamic_hair_suffix = "+generic"
-	color = CLOTHING_MAGE_BLUE
-	detail_color = CLOTHING_GOLD
-	altdetail_color = CLOTHING_BROWN
-	worn_x_dimension = 64
-	worn_y_dimension = 64
-	sewrepair = TRUE
-
-/obj/item/clothing/head/roguetown/wizhat/Initialize(mapload)
-	. = ..()
-	update_icon()
-
-/obj/item/clothing/head/roguetown/wizhat/update_icon()
-	cut_overlays()
-	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
-		pic.appearance_flags = RESET_COLOR
-		if(get_detail_color())
-			pic.color = get_detail_color()
-		add_overlay(pic)
-
-	if(get_altdetail_tag())
-		var/mutable_appearance/pic2 = mutable_appearance(icon, "[get_detail_state(icon_state)][altdetail_tag]")
-		pic2.appearance_flags = RESET_COLOR
-		if(get_altdetail_color())
-			pic2.color = get_altdetail_color()
-		add_overlay(pic2)
-
-/obj/item/clothing/head/roguetown/wizhat/red
-	color = CLOTHING_SCARLET
-
-/obj/item/clothing/head/roguetown/wizhat/yellow
-	color = CLOTHING_MAGE_YELLOW
-	detail_color = CLOTHING_WHITE
-
-/obj/item/clothing/head/roguetown/wizhat/green
-	color = CLOTHING_MAGE_GREEN
-
-/obj/item/clothing/head/roguetown/wizhat/black
-	color = CLOTHING_BLACK
-	detail_color = CLOTHING_WHITE
-
-/obj/item/clothing/head/roguetown/wizhat/gen
-	icon_state = "wizardhatgen"
-	detail_tag = "_detail"
-	altdetail_tag = ""
-	color = CLOTHING_PEASANT_BROWN
-	detail_color = CLOTHING_WHITE
-	altdetail_color = ""
-
-/obj/item/clothing/head/roguetown/wizhat/gen/wise
-	name = "wise hat"
-	sellprice = 100
-	desc = "Only the wisest of nimrods wear this."
-
-/obj/item/clothing/head/roguetown/wizhat/gen/wise/equipped(mob/user, slot)
-	. = ..()
-	if(!ishuman(user))
-		return
-	var/mob/living/carbon/wise = user
-	if(slot == SLOT_HEAD)
-		wise.change_stat(STATKEY_INT, 2, "wisehat")
-		to_chat(wise, span_green("I gain wisdom."))
-
-/obj/item/clothing/head/roguetown/wizhat/gen/wise/dropped(mob/user)
-	. = ..()
-	if(!ishuman(user))
-		return
-	var/mob/living/carbon/human/wise = user
-	if(wise.get_item_by_slot(SLOT_HEAD) == src)
-		wise.change_stat(STATKEY_INT, 0, "wisehat")
-		to_chat(wise, span_red("I lose wisdom."))
-
-/obj/item/clothing/head/roguetown/shawl
-	name = "shawl"
-	desc = "Keeps the hair in check, and looks proper."
-	icon_state = "shawl"
-
-/obj/item/clothing/head/roguetown/turban
-	name = "turban"
-	desc = "A long, continuous strip of cloth that is wrapped around the top of a persons head. It is worn mostly in the southern reaches of Psydonia."
-	icon_state = "turban"
-
-/obj/item/clothing/head/roguetown/turban/naledi
-	color = CLOTHING_YELLOW_OCHRE
-
-/obj/item/clothing/head/roguetown/articap
-	name = "artificer's cap"
-	desc = "A sporting cap with a small gear adornment. Popular fashion amongst engineers."
-	icon_state = "articap"
-
-/obj/item/clothing/head/roguetown/brimmed
-	desc = "A simple brimmed hat that provides some relief from the sun."
-	icon_state = "brimmed"
-
-// azure addition - random wizard hats
-
-/obj/item/clothing/head/roguetown/wizhat/random/Initialize(mapload)
-	color = pick(CLOTHING_MAGE_GREEN, CLOTHING_SCARLET, CLOTHING_MAGE_BLUE, CLOTHING_BLACK)
-	..()
-
-/obj/item/clothing/head/roguetown/witchhat
-	name = "witch hat"
-	desc = "Fair is foul, and foul is fair; Hover through the fog and filthy air."
-	adjustable = CAN_CADJUST
-	icon_state = "witch"
-	item_state = "witch"
-	detail_tag = "_detail"
-	altdetail_tag = "_detailalt"
-	icon = 'icons/roguetown/clothing/head.dmi'
-	sewrepair = TRUE
-	color = CLOTHING_BLACK
-	detail_color = CLOTHING_BROWN
-
-/obj/item/clothing/head/roguetown/witchhat/ComponentInitialize()
-	..()
-	AddComponent(/datum/component/adjustable_clothing, null, null, null, 'sound/foley/cloth_wipe (1).ogg', null, UPD_HEAD)
-
-/obj/item/clothing/head/roguetown/witchhat/mageblue
-	color = CLOTHING_MAGE_BLUE
-
-/obj/item/clothing/head/roguetown/witchhat/old
-	name = "decrepit witch hat"
-	desc = "When shall we three meet again; in thunder lightning or in rain."
-	icon_state = "witchold"
-	item_state = "witchold"
-	detail_tag = ""
-	altdetail_tag = ""
-	color = CLOTHING_WHITE
-
-/obj/item/clothing/head/roguetown/archercap
-	name = "archer's cap"
-	desc = "For the merry men."
-	icon_state = "archercap"
-
-/obj/item/clothing/head/roguetown/physician
-	name = "doctor's hat"
-	desc = "My cure is most effective."
-	icon_state = "physhat"
-
-
-/obj/item/clothing/head/roguetown/helmet/tricorn
-	slot_flags = ITEM_SLOT_HEAD
-	name = "tricorn"
-	desc = "A triangular hat with its brim turned in on itself. Quite a new-fangled design, but one gaining popularity \
-	among sailors in particular."
-	body_parts_covered = HEAD|HAIR|EARS|NOSE
-	icon_state = "tricorn"
-	armor = ARMOR_PADDED_BAD
-	max_integrity = 100
-	anvilrepair = null
-	smeltresult = null
-	sewrepair = TRUE
-	blocksound = SOFTHIT
-	salvage_result = /obj/item/natural/hide/cured
-	salvage_amount = 1
-
-
-/obj/item/clothing/head/roguetown/helmet/tricorn/skull
-	icon_state = "tricorn_skull"
-	desc = "It has a skull sewn onto it. A clear sign of piracy"
-
-/obj/item/clothing/head/roguetown/helmet/tricorn/lucky
-	name = "lucky tricorn"
-	desc = "A weathered tricorn that has seen many skirmishes. You'd feel lucky with this on your head."
-	armor = ARMOR_LEATHER
-
-/obj/item/clothing/head/roguetown/helmet/bandana
-	slot_flags = ITEM_SLOT_HEAD
-	name = "bandana"
-	desc = "A simple triangular length of fabric, typically worn tied around the head as decoration, or to constrict \
-	long hair during intensive work."
-	body_parts_covered = HEAD|HAIR|EARS|NOSE
-	icon_state = "bandana"
-	armor = ARMOR_CLOTHING
-	anvilrepair = null
-	smeltresult = null
-	sewrepair = TRUE
-	blocksound = SOFTHIT
-	salvage_result = /obj/item/natural/hide/cured
-	salvage_amount = 1
-
-/obj/item/clothing/head/roguetown/veiled
-	name = "nurse's veil"
-	desc = "A chirurgeon's bonnet, veiled with petal-stuffed linen. The stitchwork is often donned by the likes of wandering plague doctors and clerics; especially, those who're beholden to Pestra and Psydon."
-	icon_state = "veil"
-	item_state = "veil"
-	detail_tag = "_detail"
-	color = CLOTHING_WHITE
-	detail_color = CLOTHING_WHITE
-	flags_inv = HIDEHAIR|HIDEFACIALHAIR|HIDEFACE|HIDESNOUT|HIDEEARS
-	flags_cover = HEADCOVERSEYES
-	body_parts_covered = HEAD|HAIR|EARS|NECK|MOUTH|NOSE|EYES
-	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK
-	adjustable = CAN_CADJUST
-	toggle_icon_state = TRUE
-	blocksound = SOFTHIT
-	max_integrity = 100
-	sewrepair = TRUE
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
-
-/obj/item/clothing/head/roguetown/veiled/update_icon()
-	cut_overlays()
-	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
-		pic.appearance_flags = RESET_COLOR
-		if(get_detail_color())
-			pic.color = get_detail_color()
-		add_overlay(pic)
-
-/obj/item/clothing/head/roguetown/veiled/ComponentInitialize()
-	..()
-	AddComponent(/datum/component/adjustable_clothing, (NECK|HEAD|EARS|HAIR), (HIDEEARS|HIDEHAIR), null, 'sound/foley/equip/cloak (3).ogg', null, (UPD_HEAD|UPD_MASK))
-
-/obj/item/clothing/head/roguetown/veiled/loudmouth
-	name = "loudmouth's headcover"
-	desc = "Said to be worn by only the loudest and proudest. The mask is adjustable."
-	icon_state = "loudmouth"
-	item_state = "loudmouth"
-	color = CLOTHING_RED
-	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
-
-/obj/item/clothing/head/roguetown/maidhead
-	name = "maid headdress"
-	desc = "A decorative cloth headband clearly indicating the wearer as a maid."
-	icon_state = "maidhead"
-	item_state = "maidhead"
-	icon = 'icons/roguetown/clothing/special/maids.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/maids.dmi'
-	sleeved = 'icons/roguetown/clothing/special/onmob/maids.dmi'
-
-/obj/item/clothing/head/roguetown/courtphysician
-	name = "sanguine hat"
-	desc = "A hat for keeping the splattered blood out of your face, for when your trade is required."
-	icon_state = "dochat1"
-	item_state = "dochat1"
-	detail_tag = "_detail"
-	detail_color = CLOTHING_RED
-	icon = 'icons/roguetown/clothing/special/courtphys.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/courtphys.dmi'
-	salvage_result = /obj/item/natural/silk
-	sewrepair = TRUE
-
-/obj/item/clothing/head/roguetown/courtphysician/Initialize(mapload)
-	. = ..()
-	update_icon()
-
-/obj/item/clothing/head/roguetown/courtphysician/update_icon()
-	cut_overlays()
-	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
-		pic.appearance_flags = RESET_COLOR
-		if(get_detail_color())
-			pic.color = get_detail_color()
-		add_overlay(pic)
-
-/obj/item/clothing/head/roguetown/courtphysician/female
-	name = "sanguine cap"
-	desc = "A cap for keeping the splattered blood out of your hair, for when your trade is required."
-	icon_state = "dochat2"
-	item_state = "dochat2"
-	detail_tag = "_detail"
-	detail_color = CLOTHING_RED
-
-/obj/item/clothing/head/roguetown/courtphysician/female/Initialize(mapload)
-	. = ..()
-	update_icon()
-
-/obj/item/clothing/head/roguetown/courtphysician/female/update_icon()
-	cut_overlays()
-	if(get_detail_tag())
-		var/mutable_appearance/pic = mutable_appearance(icon, "[get_detail_state(icon_state)][detail_tag]")
-		pic.appearance_flags = RESET_COLOR
-		if(get_detail_color())
-			pic.color = get_detail_color()
-		add_overlay(pic)
-
-/obj/item/clothing/head/roguetown/maidband
-	name = "valorian maid headband"
-	desc = "A pleated cloth headband. It has gained widespread popularity from Valorian nobles travelling with their servants."
-	icon_state = "maidband"
-	body_parts_covered = NONE
-
-/obj/item/clothing/head/roguetown/rosa
-	name = "scarlet hat"
-	desc = "A finely crafted hat of silk and leather, adorned with rosas. It continues the tradition of wide brimmed Otavan hats."
-	icon_state = "rosahat2"
-	icon = 'icons/roguetown/clothing/special/rosewood.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/rosewood.dmi'
-
-/obj/item/clothing/head/roguetown/rosa/three
-	name = "velvet hat"
-	icon_state = "rosahat3"
-
-/obj/item/clothing/head/roguetown/rosa/four
-	name = "obsidian hat"
-	icon_state = "rosahat4"
-
-/obj/item/clothing/head/roguetown/rosa/five
-	name = "sable hat"
-	icon_state = "rosahat5"
-
-/obj/item/clothing/head/roguetown/rosa/six
-	name = "maroon cap"
-	icon_state = "rosahat6"
-
 /obj/item/clothing/head/roguetown/headband/fur
 	name = "fur headband"
 	desc = "A rough thick fur headband, worn by the more rugged folk."
@@ -883,3 +846,22 @@
 	item_state = "fur_headband"
 	body_parts_covered = HEAD|HAIR|EARS
 	salvage_result = /obj/item/natural/hide/cured
+
+/obj/item/clothing/head/roguetown/headband/red
+	color = CLOTHING_RED
+
+// Unique Hats.
+	// Pretty much anything else that doesn't fit in the preceding categories (or just hasn't been sorted yet. No shame there.)
+/obj/item/clothing/head/roguetown/priesthat
+	name = "priest's hat"
+	desc = ""
+	icon_state = "priest"
+	dynamic_hair_suffix = "+generic"
+	sellprice = 77
+	sewrepair = TRUE
+	worn_offsets = list("x" = 0, "y" = 3)
+
+/obj/item/clothing/head/roguetown/priesthat/bishop
+	name = "bishop's hat"
+	desc = "Thine authority, divine; thine faith, unfettered."
+	icon_state = "bishop"

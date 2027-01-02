@@ -357,7 +357,7 @@
 		var/obj/item/worn_belt = belt || beltr || beltl
 		if(worn_belt)
 			var/belt_state = findtext(worn_belt.icon_state, "black") ? "blackbelt" : "belt"
-			var/mutable_appearance/taur_belt_ov = mutable_appearance('icons/roguetown/clothing/onmob/64x32/saiga_barding.dmi', "[taur_belt.taur_clothing_category]_[belt_state]", -BELT_LAYER)
+			var/mutable_appearance/taur_belt_ov = mutable_appearance('icons/roguetown/clothing/special/saigagear_onmob.dmi', "[taur_belt.taur_clothing_category]_[belt_state]", -BELT_LAYER)
 			taur_belt_ov.pixel_x = taur_belt.offset_x
 			standing_front += taur_belt_ov
 
@@ -479,7 +479,7 @@
 
 	var/obj/item/bodypart/taur/taur_back = get_taur_tail()
 	if(taur_back?.taur_clothing_category && (istype(backr, /obj/item/storage) || istype(backl, /obj/item/storage)))
-		var/mutable_appearance/saddlebag_ov = mutable_appearance('icons/roguetown/clothing/onmob/64x32/saiga_barding.dmi', "[taur_back.taur_clothing_category]_bags", -BACK_LAYER)
+		var/mutable_appearance/saddlebag_ov = mutable_appearance('icons/roguetown/clothing/special/saigagear_onmob.dmi', "[taur_back.taur_clothing_category]_bags", -BACK_LAYER)
 		saddlebag_ov.pixel_x = taur_back.offset_x
 		overcloaks += saddlebag_ov
 		overlays_standing[BACK_LAYER] = overcloaks
@@ -496,7 +496,7 @@
 	if(!taur?.taur_clothing_category || !istype(cloak, /obj/item/clothing/cloak/tabard))
 		return null
 	var/list/taur_tabard_layers = list()
-	var/mutable_appearance/base_tabard_ov = mutable_appearance('icons/roguetown/clothing/onmob/64x32/saiga_barding.dmi', "[taur.taur_clothing_category]_tabard", -TABARD_LAYER)
+	var/mutable_appearance/base_tabard_ov = mutable_appearance('icons/roguetown/clothing/special/saigagear_onmob.dmi', "[taur.taur_clothing_category]_tabard", -TABARD_LAYER)
 	base_tabard_ov.pixel_x = taur.offset_x
 	if(cloak.color)
 		base_tabard_ov.color = cloak.color
@@ -504,7 +504,7 @@
 
 	var/pattern_tag = cloak.get_detail_tag()
 	if(pattern_tag && (pattern_tag in list("_spl", "_quad", "_box", "_dim")))
-		var/mutable_appearance/pattern_ov = mutable_appearance('icons/roguetown/clothing/onmob/64x32/saiga_barding.dmi', "[taur.taur_clothing_category]_tabard[pattern_tag]", -TABARD_LAYER)
+		var/mutable_appearance/pattern_ov = mutable_appearance('icons/roguetown/clothing/special/saigagear_onmob.dmi', "[taur.taur_clothing_category]_tabard[pattern_tag]", -TABARD_LAYER)
 		pattern_ov.pixel_x = taur.offset_x
 		pattern_ov.appearance_flags = RESET_COLOR
 		if(cloak.get_detail_color())

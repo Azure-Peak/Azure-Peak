@@ -72,7 +72,7 @@
 	desc = "Often used by wealthy courtesans and nobility to keep hair and clothing in place."
 	icon_state = "goldpin"
 	item_state = "goldpin"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
 	resistance_flags = FIRE_PROOF
 	slot_flags = ITEM_SLOT_HEAD|ITEM_SLOT_MASK|ITEM_SLOT_HIP
@@ -110,7 +110,7 @@
 	desc = "Often used by wealthy courtesans and nobility to keep hair and clothing in place. This one's silver - a rarity."
 	icon_state = "silverpin"
 	item_state = "silverpin"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
 	material = "silver"
 	is_silver = TRUE

@@ -157,8 +157,8 @@
 /obj/item/scomstone/garrison/hand
 	name = "handpin"
 	desc = "A unique crownstone, perfect for long days and short lives, both honor and burden."
-	icon = 'icons/roguetown/clothing/special/hand.dmi'
-	mob_overlay_icon = 'icons/roguetown/clothing/special/onmob/hand.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
+	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head_items.dmi'
 	icon_state = "handpin"
 
 /obj/item/scomstone/garrison/equipped(mob/living/user, slot)

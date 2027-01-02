@@ -1074,7 +1074,7 @@ Inquisitorial armory down here
 	desc = "A heavily spell-weaved padded sack intended to muffle the cries made within it. Due to the heaviness of the materials involved, application and removal of these is usually difficult for the untrained."
 	icon_state = "blackbag"
 	item_state = "blackbag"
-	icon = 'icons/roguetown/clothing/head.dmi'
+	icon = 'icons/roguetown/clothing/object/head.dmi'
 	mob_overlay_icon = 'icons/roguetown/clothing/onmob/head.dmi'
 	blocksound = SOFTHIT
 	break_sound = 'sound/foley/cloth_rip.ogg'

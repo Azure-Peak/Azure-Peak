@@ -1,12 +1,3 @@
-// Parent to donator_fluff_items.dm, and the root for all enchanting kit-related code.
-
-// Handles donator modkit code - basically akin to old Citadel/F13 modkit donator system. TL;DR - click the assigned modkit to the object type's parent, it'll change it into the child. Modkits, aka enchanting kits, are what you get.
-// In essence, this allows for someone to reskin a certain piece of equipment to whatever they see fit. Generally restricted to either Donator- or Triumph-centric items.|
-
-// Two things to note;
-	// Weapon-specific morphing elixirs are available under "enchantingkit/weapon". Make sure the resulting item(s) has "rogueweapon/example/[X]" as its path, or else the reskinning code'll screw up.
-	// Morphing elixirs with multiple target items always use the listed path closest to the item's own, so the order of target_items doesn't matter.
-
 /obj/item/enchantingkit
 	name = "morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item."
@@ -294,7 +285,7 @@
 /obj/item/heelkit
 	name = "heel-morphing elixir" // NOT ACTUALLY AN ENCHANTING KIT. Just wasn't sure where to put it, given its niche use.
 	desc = "A small container of special morphing dust, specially designed to add heels to any foot-garment lacking them. Arcyne innovations have now reached fashion, much to the dismay of Otavan heel-smiths."
-	icon = 'icons/obj/items/donor_objects.dmi'
+	icon = 'icons/roguetown/items/donator_objects.dmi'
 	icon_state = "enchanting_kit"
 	w_class = WEIGHT_CLASS_SMALL
 
@@ -668,7 +659,6 @@
 	exact_type = TRUE
 
 /obj/item/enchantingkit/donator_jacketed_gambeson_short
-	replaces_item = TRUE
 	name = "'Short Jacketed Gambeson' morphing elixr"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Padded Gambeson, Gambeson, or Light Gambeson.."
 	target_items = list(
@@ -678,9 +668,9 @@
 	)
 	result_item = null
 	custom_name = TRUE
+	replaces_item = TRUE
 
 /obj/item/enchantingkit/donator_jacketed_gambeson_long
-	replaces_item = TRUE
 	name = "'Long Jacketed Gambeson' morphing elixr"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Padded Gambeson, Gambeson, or Light Gambeson."
 	target_items = list(
@@ -690,6 +680,7 @@
 	)
 	result_item = null
 	custom_name = TRUE
+	replaces_item = TRUE
 
 /obj/item/enchantingkit/donator_universal_decapauldron
 	name = "'Decablessed Pauldrons' morphing elixir"
@@ -706,7 +697,6 @@
 	custom_name = TRUE
 
 /obj/item/enchantingkit/donator_case
-	replaces_item = TRUE
 	name = "'Cased Satchel' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Satchel, Backpack \
 	or Rucksack. Note that this will dissolve any items stored inside the chosen Satchel; make sure to empty it out, beforehand!"
@@ -716,6 +706,7 @@
 		/obj/item/storage/backpack/rogue/satchel			= /obj/item/storage/backpack/rogue/satchel/case
 	)
 	result_item = null
+	replaces_item = TRUE
 
 /obj/item/enchantingkit/donator_avantynehelm
 	name = "'Avantyne-Threaded Barbute' morphing elixir"
@@ -725,7 +716,6 @@
 	result_item = /obj/item/clothing/head/roguetown/helmet/heavy/barbute/avantyne
 
 /obj/item/enchantingkit/donator_rockhillarmet
-	replaces_item = TRUE
 	name = "'Knight-Errant's Armet' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Steel or Iron Knight's Armet."
 	target_items = list(
@@ -736,6 +726,7 @@
 	)
 	result_item = null
 	custom_name = TRUE
+	replaces_item = TRUE
 
 /obj/item/enchantingkit/donator_rockhillmaille
 	name = "'Jacketed Plate-And-Maille' morphing elixir"
@@ -815,11 +806,11 @@
 
 // Strudel
 /obj/item/enchantingkit/strudel1
-	replaces_item = TRUE
 	name = "'Grenzelhoft Mage Vest' morphing elixir"
 	target_items = list(/obj/item/clothing/suit/roguetown/shirt/robe,
 						/obj/item/clothing/suit/roguetown/shirt)
 	result_item = /obj/item/clothing/cloak/tabard/stabard/surcoat/sofiavest
+	replaces_item = TRUE
 
 /obj/item/enchantingkit/strudel2
 	replaces_item = TRUE
@@ -861,10 +852,10 @@
 	result_item = /obj/item/clothing/head/roguetown/helmet/sallet/visored/gilded
 
 /obj/item/enchantingkit/rebel_sabre
-	replaces_item = TRUE
 	name = "'Tribute' morphing elixir"
 	target_items = list(/obj/item/rogueweapon/sword/sabre)
 	result_item = /obj/item/rogueweapon/sword/sabre/tribute
+	replaces_item = TRUE
 
 // Bigfoot
 /obj/item/enchantingkit/bigfoot
@@ -1032,8 +1023,9 @@
 		/obj/item/rogueweapon/sword/sabre/steppesman
 	)
 	result_item = /obj/item/rogueweapon/example/stinketh_sabre
+	replaces_item = TRUE
 
-/obj/item/enchantingkit/stinketh_pike
+/obj/item/enchantingkit/weapon/stinketh_pike
 	name = "'Kindness of Ravens Standard' morphing elixir"
 	target_items = list(/obj/item/rogueweapon/spear/boar/frei/pike)
 	result_item = /obj/item/rogueweapon/spear/boar/frei/pike/stinketh
@@ -1226,7 +1218,6 @@
 	result_item = /obj/item/rogueweapon/example/euthanasia
 
 /obj/item/enchantingkit/donator_rivercadaver_tabis
-	replaces_item = TRUE
 	name = "'Tabis' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of some Leather Boots, Hardened \
 	Leather Boots, Psydonic Leather Boots, or Inquisitorial Boots."
@@ -1239,6 +1230,7 @@
 	)
 	result_item = null
 	exact_type = TRUE
+	replaces_item = TRUE
 
 // Nicksone
 /obj/item/enchantingkit/weapon/nicksonessang
@@ -1339,13 +1331,13 @@
 
 // LimeTease
 /obj/item/enchantingkit/limetease
-	replaces_item = TRUE
-	name = "'visored sallet - abyssor templar' morphing elixir"
+	name = "'abyssorite's visored sallet' morphing elixir"
 	target_items = list(
 		/obj/item/clothing/head/roguetown/helmet/sallet/visored					= /obj/item/clothing/head/roguetown/helmet/sallet/visored/limetease,
 		/obj/item/clothing/head/roguetown/helmet/heavy/abyssorgreathelm			= /obj/item/clothing/head/roguetown/helmet/heavy/abyssorgreathelm/limetease,
 	)
 	result_item = null
+	replaces_item = TRUE
 
 /obj/item/enchantingkit/limetease_swordspear
 	name = "'avantyne-threaded sword' morphing elixir"
@@ -1487,7 +1479,6 @@
 
 // Truill
 /obj/item/enchantingkit/truill_flowerblade
-	replaces_item = TRUE
 	name = "'Beflowered Longsword' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of an Enduring Longsword, a Psydonic Longsword, or an Anointed Longsword."
 	target_items = list(
@@ -1497,6 +1488,7 @@
 	)
 	result_item = null
 	exact_type = TRUE
+	replaces_item = TRUE
 
 // RhynnRhynn
 /obj/item/enchantingkit/rhynnrhynn_staff
@@ -1616,7 +1608,6 @@
 	exact_type = TRUE
 
 /obj/item/enchantingkit/hellpossum_apostle_helm
-	replaces_item = TRUE
 	name = "'Apostle's Heavy Burgeonet' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Pigface Bascinet, Hounskull Bascinet, Roundface Bascinet, or its Aventailed \
 	variant."
@@ -1630,7 +1621,6 @@
 	exact_type = TRUE
 
 /obj/item/enchantingkit/hellpossum_apostle_winghelm
-	replaces_item = TRUE
 	name = "'Apostle's Winged Burgeonet' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Pigface Bascinet, Hounskull Bascinet, or Roundface Bascinet."
 	target_items = list(
@@ -1640,15 +1630,16 @@
 	)
 	result_item = null
 	exact_type = TRUE
+	replaces_item = TRUE
 
 /obj/item/enchantingkit/hellpossum_apostle_wingsallet
-	replaces_item = TRUE
 	name = "'Apostle's Winged Sallet' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Visored Sallet."
 	target_items = list(
 		/obj/item/clothing/head/roguetown/helmet/sallet/visored
 	)
 	result_item = /obj/item/clothing/head/roguetown/helmet/sallet_winged
+	replaces_item = TRUE
 
 // RosySaturniidae
 /obj/item/enchantingkit/rosy/birdmask
@@ -1875,20 +1866,20 @@
 
 // Scidragon
 /obj/item/enchantingkit/sci_flame
-	replaces_item = TRUE
 	name = "'Flametongue' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Shamshir."
 	target_items = list(
 		/obj/item/rogueweapon/sword/sabre/shamshir = /obj/item/rogueweapon/sword/sabre/shamshir/dono_scidragon_flame
 	)
+	replaces_item = TRUE
 
 /obj/item/enchantingkit/sci_sand
-	replaces_item = TRUE
 	name = "'Sandlash' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Shamshir."
 	target_items = list(
 		/obj/item/rogueweapon/sword/sabre/shamshir = /obj/item/rogueweapon/sword/sabre/shamshir/dono_scidragon_sand
 	)
+	replaces_item = TRUE
 
 // Tamaya
 /obj/item/enchantingkit/weapon/forgefiend_wrench
@@ -1910,11 +1901,11 @@
 	result_item = /obj/item/rogueweapon/sword/long/ap/yoshi_estoc
 
 /obj/item/enchantingkit/limeastratahelm
-	replaces_item = TRUE
 	name = "The True Astratan Helmet"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of an Astratan Helmet."
 	target_items = list(/obj/item/clothing/head/roguetown/helmet/heavy/astratahelm)
 	result_item = /obj/item/clothing/head/roguetown/helmet/heavy/astratahelm/limeastratahelm
+	replaces_item = TRUE
 
 // Shaseng
 /obj/item/enchantingkit/weapon/dominion_sword
@@ -1985,7 +1976,6 @@
 	result_item = /obj/item/rogueweapon/example/dominion_shield
 
 /obj/item/enchantingkit/dominion_cestus
-	replaces_item = TRUE
 	name = "'Dominion Cestus' morphing elixir"
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of Weighted Bandages, Pugilistic Bandages, \
 	Leather Gloves, Hardened Leather Gloves, Chain Gauntlets, Plate Gauntlets, Steel Knuckles, Bronze Knuckles, Iron Knuckles, Silver Knuckles, or Blacksteel Knuckles."
@@ -2003,6 +1993,7 @@
 		/obj/item/clothing/gloves/roguetown/knuckles							= /obj/item/clothing/gloves/roguetown/knuckles/dominion_cestus
 	)
 	result_item = null
+	replaces_item = TRUE
 
 // TrueTerrydactyl
 /obj/item/enchantingkit/terry_rapier
@@ -2018,13 +2009,42 @@
 	target_items = list(/obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter)
 	result_item = /obj/item/rogueweapon/stoneaxe/woodcut/steel/woodcutter/chipped
 
-// Flybrokenwings, Revennui
+// Flybrokenwings
 /obj/item/enchantingkit/slagsword
-	replaces_item = TRUE
-	name = "'slag sword' morphing elixir"
+	name = "'slag sword' morphing elixir" // + Revennui, in this case.
 	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Longsword."
 	target_items = list(/obj/item/rogueweapon/sword/long = /obj/item/rogueweapon/sword/long/slagsword)
 	exact_type = TRUE
+	replaces_item = TRUE
+
+/obj/item/enchantingkit/weapon/flybrokenwings_lance
+	name = "'decorated lance' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Lance."
+	target_items = list(/obj/item/rogueweapon/spear/lance = /obj/item/rogueweapon/example/flybrokenwings_declance)
+	custom_name = TRUE
+
+/obj/item/enchantingkit/weapon/flybrokenwings_lancealt
+	name = "'blued decorated lance' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Lance."
+	target_items = list(/obj/item/rogueweapon/spear/lance = /obj/item/rogueweapon/example/flybrokenwings_declancealt)
+	custom_name = TRUE
+
+/obj/item/enchantingkit/flybrokenwings_decsallet
+	name = "'decorated sallet' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Visored Sallet."
+	target_items = list(/obj/item/clothing/head/roguetown/helmet/sallet/visored = /obj/item/clothing/head/roguetown/helmet/sallet/visored/flybrokenwings)
+	exact_type = TRUE
+	custom_name = TRUE
+
+/obj/item/enchantingkit/flybrokenwings_decbrigandine
+	name = "'decorated brigandine' morphing elixir"
+	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of either a Steel Cuirass, or a set of Brigandine."
+	target_items = list(
+		/obj/item/clothing/suit/roguetown/armor/plate/cuirass		= /obj/item/clothing/suit/roguetown/armor/plate/cuirass/flybrokenwings,
+		/obj/item/clothing/suit/roguetown/armor/brigandine			= /obj/item/clothing/suit/roguetown/armor/brigandine/flybrokenwings
+	)
+	result_item = null
+	custom_name = TRUE
 
 // No_Originality
 /obj/item/enchantingkit/donator_norgi_deccrossbow
@@ -2086,17 +2106,3 @@
 	target_items = list(/obj/item/rogueweapon/sword/long)
 	result_item = /obj/item/rogueweapon/sword/long/litepurple
 	custom_name = TRUE
-
-// LimeTease
-/obj/item/enchantingkit/wazkatana
-	name = "'Shogyō Mujō' morphing elixir"
-	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Ssangsudo."
-	target_items = list(/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo)
-	result_item = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/wazkatana
-
-// LimeTease
-/obj/item/enchantingkit/limekatana
-	name = "'Sureiyā' morphing elixir"
-	desc = "A small container of special morphing dust, perfect to make a specific item. It can be used to alter the appearance of a Ssangsudo."
-	target_items = list(/obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo)
-	result_item = /obj/item/rogueweapon/sword/long/kriegmesser/ssangsudo/limekatana

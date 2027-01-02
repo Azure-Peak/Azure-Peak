@@ -740,7 +740,7 @@ GLOBAL_LIST_INIT(hallucination_list, list(
 					target.halitem.icon_state = "uw1"
 					target.halitem.name = "!!!"
 				if(3) //crown
-					target.halitem.icon = 'icons/roguetown/clothing/head.dmi'
+					target.halitem.icon = 'icons/roguetown/clothing/object/head.dmi'
 					target.halitem.icon_state = "serpcrown"
 					target.halitem.name = "Crown of Azure Peak"
 				if(4) //clawl
