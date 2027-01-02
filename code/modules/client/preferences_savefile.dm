@@ -137,6 +137,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["menu_sounds"]		>> menu_sounds
 	S["menu_sound_set"]		>> menu_sound_set
 	S["ui_textures"]		>> ui_textures
+	S["tgui_texture"]		>> tgui_texture
 	S["ui_drawings"]		>> ui_drawings
 	S["statbrowser_theme"]	>> statbrowser_theme
 	S["vv_dark_mode"]		>> vv_dark_mode
@@ -247,6 +248,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	menu_sounds			= sanitize_bool(menu_sounds, TRUE)
 	menu_sound_set		= sanitize_inlist(menu_sound_set, GLOB.menu_sound_sets, "match")
 	ui_textures			= sanitize_bool(ui_textures, TRUE)
+	tgui_texture		= sanitize_inlist(tgui_texture, GLOB.tgui_textures, "default")
 	ui_drawings			= sanitize_bool(ui_drawings, TRUE)
 	statbrowser_theme	= sanitize_inlist(statbrowser_theme, GLOB.statbrowser_themes, "dark")
 	exp					= SANITIZE_LIST(exp)
@@ -343,6 +345,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["menu_sounds"], menu_sounds)
 	WRITE_FILE(S["menu_sound_set"], menu_sound_set)
 	WRITE_FILE(S["ui_textures"], ui_textures)
+	WRITE_FILE(S["tgui_texture"], tgui_texture)
 	WRITE_FILE(S["ui_drawings"], ui_drawings)
 	WRITE_FILE(S["statbrowser_theme"], statbrowser_theme)
 	WRITE_FILE(S["vv_dark_mode"], vv_dark_mode)
@@ -735,6 +738,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	S["nsfw_ooc_extra_img"]		>> nsfw_ooc_extra_img
 
 	S["examine_theme"]		>> examine_theme
+	S["examine_texture"]	>> examine_texture
 	S["textured_flavortext"]	>> textured_flavortext
 	S["textured_ooc_notes"]	>> textured_ooc_notes
 
@@ -825,6 +829,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	if(examine_theme in GLOB.retired_tgui_themes)
 		examine_theme = GLOB.retired_tgui_themes[examine_theme]
 	examine_theme	= sanitize_inlist_no_pick(examine_theme, GLOB.parchment_skins, initial(examine_theme))
+	examine_texture	= sanitize_inlist_no_pick(examine_texture, GLOB.tgui_textures, "default")
 	textured_flavortext	= sanitize_bool(textured_flavortext, FALSE)
 	textured_ooc_notes	= sanitize_bool(textured_ooc_notes, FALSE)
 	taur_type		= sanitize_inlist_no_pick(taur_type, pref_species.get_taur_list(), null)
@@ -1031,6 +1036,7 @@ SAVEFILE UPDATING/VERSIONING - 'Simplified', or rather, more coder-friendly ~Car
 	WRITE_FILE(S["song_artist"] , song_artist)
 	WRITE_FILE(S["song_title"] , song_title)
 	WRITE_FILE(S["examine_theme"] , examine_theme)
+	WRITE_FILE(S["examine_texture"] , examine_texture)
 	WRITE_FILE(S["textured_flavortext"] , textured_flavortext)
 	WRITE_FILE(S["textured_ooc_notes"] , textured_ooc_notes)
 	WRITE_FILE(S["voice_type"] , voice_type)

@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import { useBackend } from 'tgui/backend';
 import { Window } from 'tgui/layouts';
 import { SKINS } from 'tgui/layouts/skins';
-import { Button, Tooltip } from 'tgui-core/components';
+import { Button, Dropdown, Tooltip } from 'tgui-core/components';
 import { type BooleanLike, classes } from 'tgui-core/react';
 
 import {
@@ -20,10 +20,13 @@ type Theme = {
 
 type ThemePickerData = {
   themes: Theme[];
+  textures: Theme[];
   parchment_skin: string;
   ui_textures: BooleanLike;
+  tgui_texture: string;
   ui_drawings: BooleanLike;
   examine_theme: string;
+  examine_texture: string;
   textured_flavortext: BooleanLike;
   textured_ooc_notes: BooleanLike;
 };
@@ -83,20 +86,62 @@ const ThemeList = (props: ThemeListProps) => {
   );
 };
 
+type TextureRowProps = {
+  textures: Theme[];
+  selected: string;
+  disabled: boolean;
+  onPick: (key: string) => void;
+};
+
+const TextureRow = (props: TextureRowProps) => {
+  const { textures, selected, disabled, onPick } = props;
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+        padding: '2px 4px 4px',
+      }}
+    >
+      <span>Texture</span>
+      <div style={{ flex: '1 1 0', minWidth: 0 }}>
+        <Dropdown
+          width="100%"
+          disabled={disabled}
+          options={textures.map((texture) => ({
+            value: texture.key,
+            displayText: texture.name,
+          }))}
+          selected={selected}
+          displayText={
+            textures.find((texture) => texture.key === selected)?.name
+          }
+          onSelected={onPick}
+        />
+      </div>
+    </div>
+  );
+};
+
 export const ThemePicker = () => {
   const { act, data } = useBackend<ThemePickerData>();
   const {
     themes = [],
+    textures = [],
     parchment_skin,
     ui_textures,
+    tgui_texture,
     ui_drawings,
     examine_theme,
+    examine_texture,
     textured_flavortext,
     textured_ooc_notes,
   } = data;
 
   return (
-    <Window title="Themes" width={500} height={600}>
+    <Window title="Themes" width={500} height={640}>
       <Window.Content>
         <div
           style={{
@@ -119,6 +164,12 @@ export const ThemePicker = () => {
               className="Parchment__Sheet"
               style={{ flexShrink: 0, padding: '4px 8px' }}
             >
+              <TextureRow
+                textures={textures}
+                selected={tgui_texture}
+                disabled={!ui_textures}
+                onPick={(texture) => act('tgui_texture', { texture })}
+              />
               <Button.Checkbox
                 fluid
                 color="transparent"
@@ -161,6 +212,12 @@ export const ThemePicker = () => {
               ])}
               style={{ padding: '4px 8px' }}
             >
+              <TextureRow
+                textures={textures}
+                selected={examine_texture}
+                disabled={!ui_textures}
+                onPick={(texture) => act('examine_texture', { texture })}
+              />
               <Button.Checkbox
                 fluid
                 color="transparent"

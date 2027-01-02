@@ -229,20 +229,24 @@
 /datum/examine_panel/ui_data(mob/user)
 	// Examine theme override — use the viewed character's preference
 	var/char_examine_theme
+	var/char_examine_texture
 	var/textured_flavortext = FALSE
 	var/textured_ooc_notes = FALSE
 	if(ishuman(holder))
 		var/mob/living/carbon/human/holder_human = holder
 		char_examine_theme = holder_human.examine_theme
+		char_examine_texture = holder_human.examine_texture
 		textured_flavortext = holder_human.textured_flavortext
 		textured_ooc_notes = holder_human.textured_ooc_notes
 	else if(istype(holder, /mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form))
 		var/mob/living/simple_animal/hostile/retaliate/rogue/ooze_blob/pure_form/pure_ooze = holder
 		char_examine_theme = pure_ooze.examine_theme
+		char_examine_texture = pure_ooze.examine_texture
 		textured_flavortext = pure_ooze.textured_flavortext
 		textured_ooc_notes = pure_ooze.textured_ooc_notes
 	else if(pref)
 		char_examine_theme = pref.examine_theme
+		char_examine_texture = pref.examine_texture
 		textured_flavortext = pref.textured_flavortext
 		textured_ooc_notes = pref.textured_ooc_notes
 	// Validate — reject unknown keys, fall back to default
@@ -251,7 +255,7 @@
 
 	var/list/data = list(
 		"is_playing" = is_playing,
-		"examine_theme" = get_tgui_theme_id(char_examine_theme),
+		"examine_theme" = get_tgui_theme_id(char_examine_theme, char_examine_texture),
 		"textured_flavortext" = textured_flavortext,
 		"textured_ooc_notes" = textured_ooc_notes,
 	)

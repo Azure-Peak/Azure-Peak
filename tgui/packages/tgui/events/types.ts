@@ -24,6 +24,7 @@ type TguiWindow = {
   scale: BinaryIO;
   size: [number, number];
   textures?: BinaryIO;
+  texture?: string;
   drawings?: BinaryIO;
   theme: string;
 };

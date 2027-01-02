@@ -24,21 +24,28 @@ const SKIN_PREFIX = 'skin_';
 
 const resolveTheme = (theme: string, config: any) => {
   if (theme === 'parchment') {
-    return SKINS[config?.window?.parchment_skin]?.theme ?? 'parchment';
+    return {
+      name: SKINS[config?.window?.parchment_skin]?.theme ?? 'parchment',
+      texture: config?.window?.texture,
+    };
   }
   if (theme.startsWith(SKIN_PREFIX)) {
-    return SKINS[theme.slice(SKIN_PREFIX.length)]?.theme ?? 'parchment';
+    const [skin, texture] = theme.slice(SKIN_PREFIX.length).split(':');
+    return { name: SKINS[skin]?.theme ?? 'parchment', texture };
   }
-  return theme;
+  return { name: theme };
 };
 
 export function Layout(props: Props) {
   const { className, theme = 'skin_classic_black', children, ...rest } = props;
   const { config } = useBackend();
 
+  const { name, texture } = resolveTheme(theme, config);
   const themeClass = classes([
-    `theme-${resolveTheme(theme, config)}`,
-    config?.window?.textures === 0 && 'textures-off',
+    `theme-${name}`,
+    config?.window?.textures === 0
+      ? 'textures-off'
+      : texture && texture !== 'default' && `texture-${texture}`,
     config?.window?.drawings === 0 && 'drawings-off',
   ]);
 

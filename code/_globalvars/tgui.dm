@@ -18,6 +18,14 @@ GLOBAL_LIST_INIT(parchment_skins, list(
 	"azure_lingyue" = "Lingyue",
 ))
 
+GLOBAL_LIST_INIT(tgui_textures, list(
+	"default" = "Default",
+	"paper" = "Paper",
+	"leather" = "Leather",
+	"stone" = "Stone",
+	"wood" = "Wood",
+))
+
 GLOBAL_LIST_INIT(menu_sound_sets, list(
 	"match" = "Auto",
 	"stone" = "Stone",

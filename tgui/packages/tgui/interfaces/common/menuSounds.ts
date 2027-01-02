@@ -125,16 +125,24 @@ class MenuSoundPlayer {
   }
 }
 
+const TEXTURE_SOUNDS: Record<string, string | undefined> = {
+  paper: 'paper',
+  leather: 'leather',
+  stone: 'stone',
+  wood: 'book',
+};
+
 export const useClickSounds = () => {
   const { config } = useBackend();
   const sounds = config?.menu_sounds;
   const skin = config?.window?.parchment_skin;
+  const texture = config?.window?.texture ?? 'default';
 
   const enabled = !!sounds?.enabled;
   const volume = sounds?.volume ?? 0;
   const set =
     sounds?.set === 'match'
-      ? (SKINS[skin ?? '']?.sounds ?? 'book')
+      ? (TEXTURE_SOUNDS[texture] ?? SKINS[skin ?? '']?.sounds ?? 'book')
       : (sounds?.set ?? 'book');
 
   const player = useRef<MenuSoundPlayer | null>(null);

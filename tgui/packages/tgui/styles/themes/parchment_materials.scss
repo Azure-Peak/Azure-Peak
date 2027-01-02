@@ -104,6 +104,21 @@
   }
 }
 
+@each $texture,
+  $file
+    in (
+      'paper': 'parchment',
+      'leather': 'leather',
+      'stone': 'stone',
+      'wood': 'wood'
+    )
+{
+  .texture-#{$texture}:root,
+  .texture-#{$texture} .Window {
+    --p-grain: url('~tgui/assets/parchment/art_#{$file}_grain.png') !important;
+  }
+}
+
 .textures-off:root,
 .textures-off .Window {
   --p-grain: linear-gradient(transparent, transparent) !important;

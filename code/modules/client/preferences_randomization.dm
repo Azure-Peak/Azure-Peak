@@ -119,6 +119,7 @@
 	img_gallery = list()
 	nsfw_img_gallery = list()
 	examine_theme = initial(examine_theme)
+	examine_texture = initial(examine_texture)
 	textured_flavortext = FALSE
 	textured_ooc_notes = FALSE
 

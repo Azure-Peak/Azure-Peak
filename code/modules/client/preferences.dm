@@ -34,6 +34,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 	var/menu_sounds = TRUE
 	var/menu_sound_set = "match"
 	var/ui_textures = TRUE
+	var/tgui_texture = "default"
 	var/ui_drawings = TRUE
 	var/statbrowser_theme = "dark"
 	var/vv_dark_mode = TRUE
@@ -224,6 +225,7 @@ GLOBAL_LIST_EMPTY(chosen_names)
 
 	/// Per-character theme override for examine panel viewers
 	var/examine_theme = "classic_black"
+	var/examine_texture = "default"
 	var/textured_flavortext = FALSE
 	var/textured_ooc_notes = FALSE
 	var/datum/theme_picker/theme_picker
