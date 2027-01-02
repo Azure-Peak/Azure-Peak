@@ -3,13 +3,13 @@ import { useState } from 'react';
 import {
   Button,
   Dropdown,
-  Floating,
   Input,
   TextArea,
 } from 'tgui-core/components';
 
 import { useBackend } from '../backend';
 import { Window } from '../layouts';
+import { FormattingHelp } from './common/FormattingHelp';
 import {
   FONT_BODY,
   FONT_SMALL,
@@ -66,81 +66,12 @@ const SignaturePicker = (props: SignaturePickerProps) => {
   );
 };
 
-const FORMATTING_HELP: [string, string][] = [
-  ['# text', 'Defines a header.'],
-  ['|text|', 'Centers the text.'],
-  ['**text**', 'Makes the text bold.'],
-  ['*text*', 'Makes the text italic.'],
-  ['^text^', 'Increases the size of the text.'],
-  ['((text))', 'Decreases the size of the text.'],
-  ['%s', 'Inserts a signature of your name in a foolproof way.'],
-  [
-    '%f',
-    'Inserts an invisible field which lets you start typing from there. Useful for forms.',
-  ],
-  ['* item', 'An unordered list item.'],
-  ['  * item', 'An unordered list child item.'],
-  ['---', 'Adds a horizontal rule.'],
-  ['-=FFFFFFtext=-', 'Adds a specific colour to text.'],
-];
-
-const FormattingHelp = () => (
-  <div
-    className="Parchment__Sheet"
-    style={{
-      overflow: 'hidden',
-      fontFamily: SERIF,
-      fontSize: FONT_SMALL,
-      lineHeight: 1.3,
-      textAlign: 'left',
-      color: INK,
-    }}
-  >
-    <div className="Parchment__Rows">
-      {FORMATTING_HELP.map(([syntax, description]) => (
-        <div key={syntax} style={{ display: 'flex', padding: '1px 8px' }}>
-          <span
-            style={{
-              flex: '0 0 118px',
-              fontFamily: 'monospace',
-              whiteSpace: 'pre',
-            }}
-          >
-            {syntax}
-          </span>
-          <span style={{ flex: 1, minWidth: 0 }}>{description}</span>
-        </div>
-      ))}
-    </div>
-    <div style={{ padding: '6px 8px', color: INK_SOFT }}>
-      The From field signs the letter (or a package's wrapping note) with your
-      real name or your pen name. Anonymous letters go out unsigned. A pen name
-      is set in character setup and cannot be changed during the round.
-    </div>
-  </div>
-);
-
 const HELP_BUTTON = (
-  <div
-    style={{
-      position: 'fixed',
-      top: '2px',
-      right: '48px',
-      height: '32px',
-      display: 'flex',
-      alignItems: 'center',
-    }}
-  >
-    <Floating
-      hoverOpen
-      contentOffset={10}
-      placement="bottom-end"
-      content={<FormattingHelp />}
-      contentStyles={{ width: '364px' }}
-    >
-      <Button compact icon="question-circle" color="transparent" />
-    </Floating>
-  </div>
+  <FormattingHelp>
+    The From field signs the letter (or a package's wrapping note) with your
+    real name or your pen name. Anonymous letters go out unsigned. A pen name
+    is set in character setup and cannot be changed during the round.
+  </FormattingHelp>
 );
 
 const PAGE_STYLE: CSSProperties = {
@@ -187,15 +118,15 @@ const LetterForm = (props: LetterFormProps) => {
 
   return (
     <div className="Hermes__Form">
+      <div className="Hermes__Heading">
+        <span style={{ color: TITLE, fontWeight: 'bold' }}>{title}</span>
+        {!!status && (
+          <span style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
+            {status}
+          </span>
+        )}
+      </div>
       <div className="Parchment__Paper Hermes__Letter">
-        <div className="Hermes__Heading">
-          <span style={{ color: TITLE, fontWeight: 'bold' }}>{title}</span>
-          {!!status && (
-            <span style={{ color: INK_SOFT, fontSize: FONT_SMALL }}>
-              {status}
-            </span>
-          )}
-        </div>
         <div style={{ display: 'flex', gap: '6px' }}>
           <div style={{ flex: '1 1 0', minWidth: 0 }}>
             <Input
