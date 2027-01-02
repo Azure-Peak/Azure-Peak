@@ -313,7 +313,7 @@ const PIN_DIFFICULTIES = DIFFICULTIES.map((d) => d.toLowerCase());
 const difficultyPinClass = (difficulty: string) => {
   const key = difficulty.toLowerCase();
   return classes([
-    'ContractLedger__Pin',
+    'Parchment__Pin',
     PIN_DIFFICULTIES.includes(key) && `ContractLedger__Pin--${key}`,
   ]);
 };
@@ -905,7 +905,7 @@ const ContractCard = (props: {
     sizeRows?.length || 1,
   );
   return (
-    <div className="ContractLedger__Notice">
+    <div className="Parchment__Paper Parchment__Pinned ContractLedger__Notice">
       <div className={difficultyPinClass(c.difficulty)} />
       {stamps.length > 0 && (
         <div className="ContractLedger__Stamps">

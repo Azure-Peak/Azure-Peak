@@ -1,109 +1,27 @@
-@use '../themes/parchment_base' as *;
-
 // Difficulty-colored pin
-.ContractLedger__Pin {
-  position: absolute;
-  top: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 1px solid hsla(0, 0%, 0%, 0.4);
-  background-image: radial-gradient(
-    circle at 30% 30%,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0) 55%
-  );
-  box-shadow: 0 2px 3px hsla(0, 0%, 0%, 0.5);
-  z-index: 2;
-}
-
 .ContractLedger__Pin--easy {
-  background-color: hsl(120, 45%, 42%);
+  --pin: hsl(120, 45%, 42%);
 }
 .ContractLedger__Pin--medium {
-  background-color: hsl(44, 80%, 52%);
+  --pin: hsl(44, 80%, 52%);
 }
 .ContractLedger__Pin--hard {
-  background-color: hsl(0, 65%, 44%);
+  --pin: hsl(0, 65%, 44%);
 }
 .ContractLedger__Pin--notorious {
-  background-color: hsl(0, 100%, 20%);
+  --pin: hsl(0, 100%, 20%);
 }
 
 .ContractLedger__Pin--infamous {
-  background-color: hsl(280, 70%, 22%);
+  --pin: hsl(280, 70%, 22%);
 }
 
 .ContractLedger__Pin--incursion {
-  background-color: hsl(25, 90%, 30%);
+  --pin: hsl(25, 90%, 30%);
 }
 
 .ContractLedger__Notice {
-  --p-ink: #2e1c0c;
-  --p-ink-soft: #53391c;
-  --p-ink-faint: #6d5430;
-  --p-row-text: #2e1c0c;
-  --p-title: #4a2410;
-  --p-seal-red: #8b2020;
-  --p-seal-green: #2d5229;
-  --p-seal-amber: #604411;
-  --p-face-top: #efe4c8;
-  --p-face-bottom: #dccba2;
-  --p-pressed: #ccb683;
-  --p-edge: #a08555;
-  --p-groove-dark: rgba(120, 85, 30, 0.38);
-  --p-groove-light: rgba(255, 250, 232, 0.65);
-  --color-text: #2e1c0c;
-  @include paper-materials;
-  --p-button-face:
-    var(--p-grain), linear-gradient(var(--p-face-top), var(--p-face-bottom));
-  --p-button-edge: var(--p-edge);
-  --p-button-raised: var(--p-raised);
-
-  position: relative;
-  padding: 16px 12px 12px;
-  border: 1px solid #94784a;
-  background:
-    var(--p-grain),
-    radial-gradient(ellipse at 50% 0%, #f8f1dc 0%, #f0e8d0 40%, #ddcfac 100%);
-  box-shadow:
-    0 4px 10px rgba(0, 0, 0, 0.5),
-    inset 0 0 18px rgba(172, 121, 57, 0.18);
-  color: var(--p-ink);
-  text-shadow: none;
-  transition: transform 0.25s ease;
-
-  &:nth-child(3n + 1) {
-    transform: rotate(-1deg);
-  }
-
-  &:nth-child(3n + 2) {
-    transform: rotate(0.7deg);
-  }
-
-  &:nth-child(3n) {
-    transform: rotate(-0.4deg);
-  }
-
-  &:hover {
-    transform: none;
-    z-index: 5;
-  }
-
-  .Button.Button--color--transparent {
-    border-color: var(--p-edge) !important;
-    background: rgba(255, 250, 232, 0.6) !important;
-  }
-
-  .Button .Icon {
-    color: var(--p-ink);
-  }
-}
-
-.textures-off .ContractLedger__Notice {
-  --p-grain: linear-gradient(transparent, transparent);
+  --paper-padding: 16px 12px 12px;
 }
 
 .ContractLedger__Title {

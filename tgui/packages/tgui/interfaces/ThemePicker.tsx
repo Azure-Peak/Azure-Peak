@@ -22,6 +22,7 @@ type ThemePickerData = {
   themes: Theme[];
   parchment_skin: string;
   ui_textures: BooleanLike;
+  ui_drawings: BooleanLike;
   examine_theme: string;
   textured_flavortext: BooleanLike;
   textured_ooc_notes: BooleanLike;
@@ -88,13 +89,14 @@ export const ThemePicker = () => {
     themes = [],
     parchment_skin,
     ui_textures,
+    ui_drawings,
     examine_theme,
     textured_flavortext,
     textured_ooc_notes,
   } = data;
 
   return (
-    <Window title="Themes" width={500} height={560}>
+    <Window title="Themes" width={500} height={600}>
       <Window.Content>
         <div
           style={{
@@ -124,6 +126,14 @@ export const ThemePicker = () => {
                 onClick={() => act('ui_textures')}
               >
                 UI Textures
+              </Button.Checkbox>
+              <Button.Checkbox
+                fluid
+                color="transparent"
+                checked={!!ui_drawings}
+                onClick={() => act('ui_drawings')}
+              >
+                UI Drawings
               </Button.Checkbox>
             </div>
             <div

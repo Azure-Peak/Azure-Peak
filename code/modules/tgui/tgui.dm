@@ -286,6 +286,7 @@
 			"theme" = "parchment",
 			"parchment_skin" = user.client.prefs.parchment_skin,
 			"textures" = user.client.prefs.ui_textures,
+			"drawings" = user.client.prefs.ui_drawings,
 			"scale" = TRUE,
 		),
 		"menu_sounds" = list(

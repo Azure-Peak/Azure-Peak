@@ -1,3 +1,4 @@
+@use '../themes/parchment_base' as *;
 @use '../themes/parchment_mixins' as *;
 
 .Parchment {
@@ -229,14 +230,17 @@
   &__Figure {
     flex: 0 1000 170px;
     min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     margin-top: auto;
     container-type: size;
     pointer-events: none;
 
     &::before {
       content: '';
-      display: block;
-      height: 100%;
+      flex: none;
+      height: 130px;
       background: var(--p-loose-ink, var(--p-figure));
       -webkit-mask: var(--figure) center bottom / contain no-repeat;
       mask: var(--figure) center bottom / contain no-repeat;
@@ -379,6 +383,10 @@
     &--side {
       height: 110px;
       margin: 0;
+
+      &::before {
+        height: 100%;
+      }
     }
   }
 
@@ -421,10 +429,14 @@
   }
 }
 
-@container (max-height: 100px) {
+@container (max-height: 129.9px) {
   .Parchment__Figure:not(.Parchment__Figure--side)::before {
     display: none;
   }
+}
+
+.drawings-off .Parchment__Figure::before {
+  display: none;
 }
 
 [class*='theme-parchment']
@@ -435,4 +447,124 @@
   box-shadow: none;
   opacity: 0.6;
   color: var(--p-ink-faint) !important;
+}
+
+.Parchment__Paper {
+  --p-tint-min: 0.4;
+  --p-tint-max: 0.4;
+  --p-ink: #2e1c0c;
+  --p-ink-soft: #53391c;
+  --p-ink-faint: #6d5430;
+  --p-row-text: #2e1c0c;
+  --p-loose-ink: #53391c;
+  --p-loose-title: #4a2410;
+  --p-title: #4a2410;
+  --p-link: #8f1c17;
+  --p-warning: #654200;
+  --p-figure: #53391c;
+  --p-seal-red: #8b2020;
+  --p-seal-red-soft: #802e27;
+  --p-seal-green: #2d5229;
+  --p-seal-blue: #2e4977;
+  --p-seal-amber: #604411;
+  --p-badge-text: #f7eccb;
+  --p-bg: #f0e8d0;
+  --p-bg-deep: #e2d4b0;
+  --p-bg-shadow: #a88a50;
+  --p-button-bg: rgba(255, 250, 232, 0.6);
+  --p-tab-active-bg: rgba(200, 170, 100, 0.25);
+  --p-card-bg: rgba(255, 250, 232, 0.45);
+  --p-face-top: #efe4c8;
+  --p-face-bottom: #dccba2;
+  --p-pressed: #ccb683;
+  --p-edge: #a08555;
+  --p-groove-dark: rgba(120, 85, 30, 0.38);
+  --p-groove-light: rgba(255, 250, 232, 0.65);
+  --p-sheet: rgba(255, 250, 232, 0.35);
+  --p-sheet-stripe: rgba(110, 70, 20, 0.1);
+  --color-text: #2e1c0c;
+  @include paper-materials;
+  --p-button-face:
+    var(--p-grain), linear-gradient(var(--p-face-top), var(--p-face-bottom));
+  --p-button-edge: var(--p-edge);
+  --p-button-raised: var(--p-raised);
+  --p-tab-ink: var(--p-ink);
+  --p-tab-pressed: var(--p-grain) var(--p-pressed);
+  --p-tab-pressed-shadow:
+    inset 0 -2px 0 var(--p-link), inset 1px 1px 3px var(--p-groove-dark);
+  --p-toc-pressed-shadow: inset 3px 0 0 var(--p-link);
+  --p-card-face: var(--p-sheet);
+  --p-row-stripe: var(--p-sheet-stripe);
+  --p-field-sunken:
+    inset 1px 1px 3px var(--p-groove-dark), 1px 1px 0 var(--p-groove-light);
+
+  box-sizing: border-box;
+  padding: var(--paper-padding, 16px 18px);
+  border: 1px solid #94784a;
+  background:
+    var(--p-grain),
+    radial-gradient(ellipse at 50% 0%, #f8f1dc 0%, #f0e8d0 40%, #ddcfac 100%);
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.5),
+    inset 0 0 18px rgba(172, 121, 57, 0.18);
+  color: var(--p-ink);
+  text-shadow: none;
+
+  .textures-off & {
+    --p-grain: linear-gradient(transparent, transparent);
+  }
+
+  .Button.Button--color--transparent {
+    border-color: var(--p-edge) !important;
+    background: rgba(255, 250, 232, 0.6) !important;
+  }
+
+  .Button .Icon {
+    color: var(--p-ink);
+  }
+}
+
+.Parchment__Pinned {
+  position: relative;
+  transition: transform 0.25s ease;
+
+  &:nth-child(3n + 1) {
+    transform: rotate(calc(var(--tilt, 1) * -1deg));
+  }
+
+  &:nth-child(3n + 2) {
+    transform: rotate(calc(var(--tilt, 1) * 0.7deg));
+  }
+
+  &:nth-child(3n) {
+    transform: rotate(calc(var(--tilt, 1) * -0.4deg));
+  }
+
+  &:hover {
+    transform: none;
+    z-index: 5;
+  }
+}
+
+.Parchment__Pin {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  background-color: var(--pin, #b92727);
+  background-image: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+
+  &--gold {
+    --pin: #e7af22;
+  }
 }

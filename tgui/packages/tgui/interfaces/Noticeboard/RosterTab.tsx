@@ -24,7 +24,7 @@ export const RosterTab = ({ data }: TabProps) => {
     (roster?.dnd_count ?? 0);
 
   return (
-    <>
+    <div className="Parchment__Paper">
       <div
         style={{
           ...titleStyle,
@@ -78,7 +78,7 @@ export const RosterTab = ({ data }: TabProps) => {
       >
         Visit the Mercenary Statue for further contact.
       </div>
-    </>
+    </div>
   );
 };
 

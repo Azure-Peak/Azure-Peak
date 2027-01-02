@@ -35,6 +35,7 @@
 	return list(
 		"parchment_skin" = prefs.parchment_skin,
 		"ui_textures" = prefs.ui_textures,
+		"ui_drawings" = prefs.ui_drawings,
 		"examine_theme" = prefs.examine_theme,
 		"textured_flavortext" = prefs.textured_flavortext,
 		"textured_ooc_notes" = prefs.textured_ooc_notes,
@@ -56,6 +57,9 @@
 			prefs.save_preferences()
 		if("ui_textures")
 			prefs.ui_textures = !prefs.ui_textures
+			prefs.save_preferences()
+		if("ui_drawings")
+			prefs.ui_drawings = !prefs.ui_drawings
 			prefs.save_preferences()
 		if("examine_theme")
 			if(!(theme_key in GLOB.parchment_skins))

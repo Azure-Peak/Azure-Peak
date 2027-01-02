@@ -26,6 +26,10 @@
       pointer-events: none;
     }
 
+    .drawings-off &::after {
+      visibility: hidden;
+    }
+
     &__Plate {
       @include face;
       flex: none;

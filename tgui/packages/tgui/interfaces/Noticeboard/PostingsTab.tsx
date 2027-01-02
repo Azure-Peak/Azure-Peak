@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { type CSSProperties, useState } from 'react';
+import { classes } from 'tgui-core/react';
 
 import {
-  cardStyle,
   choiceButtonStyle,
   FONT_BODY,
   FONT_TITLE,
@@ -13,6 +13,7 @@ import {
   SEAL_AMBER,
   SEAL_RED,
   SERIF,
+  titleStyle,
 } from '../common/parchment';
 import {
   POSTING_TIER_LISTING,
@@ -27,10 +28,10 @@ const ROLE_MAX = 50;
 const TITLE_MAX = 50;
 const BODY_MAX = 500;
 
-const postingGridStyle: React.CSSProperties = {
+const postingGridStyle: CSSProperties = {
   display: 'grid',
   gridTemplateColumns: '1fr 1fr',
-  gap: 10,
+  gap: '18px 16px',
   alignItems: 'start',
 };
 
@@ -122,15 +123,15 @@ const PostingCard = ({
   const isListing = posting.tier === POSTING_TIER_LISTING;
   return (
     <div
-      style={{
-        ...cardStyle,
-        marginBottom: 0,
-        background: isListing
-          ? 'linear-gradient(rgba(200,170,100,0.18), rgba(200,170,100,0.18)), var(--p-card-face)'
-          : 'var(--p-card-face)',
-        borderColor: isListing ? INK_SOFT : INK_FAINT,
-      }}
+      className="Parchment__Paper Parchment__Pinned"
+      style={{ '--tilt': 0.5, padding: '14px 16px 10px' } as CSSProperties}
     >
+      <div
+        className={classes([
+          'Parchment__Pin',
+          isListing && 'Parchment__Pin--gold',
+        ])}
+      />
       <div style={{ display: 'flex', alignItems: 'baseline' }}>
         <div
           style={{
@@ -278,8 +279,8 @@ const PostingForm = ({
   };
 
   return (
-    <div className="Parchment__Sheet Parchment__Card">
-      <div className="Parchment__Header">Pin a Posting</div>
+    <div className="Parchment__Paper">
+      <div style={{ ...titleStyle, marginBottom: '8px' }}>Pin a Posting</div>
 
       {!!data.can_post_listing && (
         <div style={{ marginBottom: 10 }}>

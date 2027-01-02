@@ -86,7 +86,7 @@ export const AvisaTab = ({ data, act }: TabProps) => {
   const active = SECTIONS.find((s) => s.key === section) ?? SECTIONS[0];
 
   return (
-    <>
+    <div className="Parchment__Paper">
       <div
         style={{
           ...titleStyle,
@@ -141,7 +141,7 @@ export const AvisaTab = ({ data, act }: TabProps) => {
       {section === 'encampments' && <EncampmentsSection data={data} />}
       {section === 'events' && <EventsSection data={data} />}
       {section === 'assembly' && <AssemblySection act={act} />}
-    </>
+    </div>
   );
 };
 

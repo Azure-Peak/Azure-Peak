@@ -39,6 +39,7 @@ export function Layout(props: Props) {
   const themeClass = classes([
     `theme-${resolveTheme(theme, config)}`,
     config?.window?.textures === 0 && 'textures-off',
+    config?.window?.drawings === 0 && 'drawings-off',
   ]);
 
   useEffect(() => {
