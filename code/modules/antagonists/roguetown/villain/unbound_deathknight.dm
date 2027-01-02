@@ -129,6 +129,8 @@
 	H.adjust_skillrank(/datum/skill/misc/reading, 4, TRUE)
 	H.mind.AddSpell(new /datum/action/cooldown/spell/bonemend)
 
+	H.voice_pitch = 0.8 //evil laugh to aurafarm
+
 	beltl = /obj/item/rogueweapon/scabbard/sword
 	belt = /obj/item/storage/belt/rogue/leather
 	pants = /obj/item/clothing/under/roguetown/platelegs/blkknight/death

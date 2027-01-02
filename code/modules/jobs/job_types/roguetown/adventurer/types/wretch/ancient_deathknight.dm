@@ -96,6 +96,8 @@
 	features.add_questions(questions, defaults, validators, descriptions)
 	features.apply(H, ask_class_choices(H, questions, defaults, validators, descriptions))
 
+	H.voice_pitch = 0.9 //slightly more evil laugh to aurafarm
+
 /datum/class_choice/ancient_deathknight_helm
 	name = "Helm"
 	slot = "head"

@@ -2985,7 +2985,7 @@
 	alert_type = /atom/movable/screen/alert/status_effect/buff/sapper_exploding
 	duration = -1 //does it matter, we're gonna gib
 	status_type = STATUS_EFFECT_REFRESH
-	effectedstats = list(STATKEY_CON = -2) // Makes them, easier to decapitate and such, downside. THIS IS GOING TO FUCKING HURT IF THEY POP IT OFF!
+	effectedstats = list(STATKEY_CON = -3) // Makes them, easier to decapitate and such, downside. THIS IS GOING TO FUCKING HURT IF THEY POP IT OFF!
 	examine_text = "SUBJECTPRONOUN violently glows with POTENT magicka, they're going to explode!"
 	var/list/mobs_affected
 	var/obj/effect/dummy/lighting_obj/moblight/mob_light_obj

@@ -371,6 +371,8 @@ LICH SKELETONS
 
 	// Sapper-exclusive self-exploding spell
 	H.mind.AddSpell(new /obj/effect/proc_holder/spell/self/sapperbomb)
+	//uniquely, can always examine structure health
+	H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/engineeranalyze/zizo)
 
 	H.adjust_skillrank(/datum/skill/combat/swords, 1, TRUE)
 	H.adjust_skillrank(/datum/skill/combat/axes, 3, TRUE)
@@ -388,6 +390,7 @@ LICH SKELETONS
 	H.adjust_skillrank(/datum/skill/craft/masonry, 4, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/crafting, 4, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/sewing, 4, TRUE)
+	H.adjust_skillrank(/datum/skill/craft/tanning, 4, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/traps, 4, TRUE)
 	H.adjust_skillrank(/datum/skill/craft/blacksmithing, 3, TRUE) //Nessessities to work these better than virtue.
 	H.adjust_skillrank(/datum/skill/craft/armorsmithing, 3, TRUE)
@@ -403,7 +406,7 @@ LICH SKELETONS
 	armor = /obj/item/clothing/suit/roguetown/armor/leather/jacket/artijacket/lich
 	gloves = /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith/lich
 	neck = /obj/item/clothing/neck/roguetown/chaincoif/paalloy
-	shoes = /obj/item/clothing/shoes/roguetown/sandals/paalloy
+	shoes = /obj/item/clothing/shoes/roguetown/boots/leather/thigh/sapperlich
 	belt = /obj/item/storage/belt/rogue/leather //regular looks nicer
 
 	backl = /obj/item/storage/backpack/rogue/backpack
@@ -414,7 +417,8 @@ LICH SKELETONS
 		/obj/item/storage/belt/rogue/pouch/coins/aalloy = 1, //Hilarious
 		/obj/item/rogueweapon/chisel/bronze = 1,
 		/obj/item/rogueweapon/handsaw/bronze = 1,
-		/obj/item/dye_brush = 1
+		/obj/item/dye_brush = 1,
+		/obj/item/needle/aalloy = 1 //won't save anyone with this but you can craft with it
 	)
 
 	beltr = /obj/item/rogueweapon/stoneaxe/woodcut/steel/paaxe
@@ -542,21 +546,23 @@ LICH SKELETONS
 	H.STASTR = 16 //Zizo's strongest skeleton
 	H.STASPD = 5 //Slow as they come, lock in or get overwhelmed. Can't do much to dodgers. No ability to sprint
 	H.STACON = 9 //Rugged, but no sprinting vs other skeles so they need some leeway
-	H.STAWIL = 12 //Can't retreat, needs this to not die to stamchecks as easily
+	H.STAWIL = 13 //Can't retreat, needs this to not die to stamchecks as easily
 	H.STAINT = 14
 	H.STAPER = 14
+
+	H.cmode_music = 'sound/music/cmode/antag/combat_adonai.ogg' //ENDVRE THIS
 
 	ADD_TRAIT(H, TRAIT_HEAVYARMOR, TRAIT_GENERIC)
 	ADD_TRAIT(H, TRAIT_STRENGTH_UNCAPPED, TRAIT_GENERIC) //Unique perk, you can splash out a TON of damage.
 	ADD_TRAIT(H, TRAIT_NORUN, TRAIT_GENERIC) //You can't sprint at all, lock in. Mages/Archers will wipe you.
 
 	H.adjust_skillrank(/datum/skill/combat/swords, 3, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/shields, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/combat/whipsflails, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/combat/polearms, 3, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/shields, 3, TRUE)
+	H.adjust_skillrank(/datum/skill/combat/knives, 2, TRUE) //intentionally NOT able to dagger dash
 	H.adjust_skillrank(/datum/skill/combat/wrestling, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/combat/unarmed, 3, TRUE)
-	H.adjust_skillrank(/datum/skill/combat/knives, 3, TRUE)
 	H.adjust_skillrank(/datum/skill/misc/athletics, 5, TRUE)
 	//Again, their flaw is inability to escape, no climbing here.
 
@@ -570,12 +576,13 @@ LICH SKELETONS
 	mask = /obj/item/clothing/head/roguetown/roguehood/shalal/hijab/lich //Felt sovlful
 	armor = /obj/item/clothing/suit/roguetown/armor/plate/paalloy
 	shirt = /obj/item/clothing/suit/roguetown/armor/gambeson/heavy //So you can't just shatter them with a mace + fients super quickly, aim for the head
-	wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy
+	wrists = /obj/item/clothing/wrists/roguetown/bracers/paalloy/armharness //stands out
 	pants = /obj/item/clothing/under/roguetown/platelegs/paalloy
 	gloves = /obj/item/clothing/gloves/roguetown/plate/paalloy
 	neck = /obj/item/clothing/neck/roguetown/gorget/paalloy
 	shoes = /obj/item/clothing/shoes/roguetown/boots/paalloy
 	belt = /obj/item/storage/belt/rogue/leather/black
+	id = /obj/item/clothing/ring/aalloy
 
 	backl = /obj/item/storage/backpack/rogue/satchel/black
 
@@ -604,12 +611,13 @@ LICH SKELETONS
 			cloak = /obj/item/clothing/cloak/tabard/stabard/surcoat/lich
 		if("Black Tabard")
 			cloak = /obj/item/clothing/cloak/tabard/lich
-		if("Black Toga")
-			cloak = /obj/item/clothing/cloak/tabard/toga/lich
+		//no toga, meant to stand out
 
 	if(H.mind) //2 slot, irreplacable skeletons.
 		H.mind.AddSpell(new /datum/action/cooldown/spell/mending) //Gets replaced w/weaker version w/rituos armor, balances out.
 		H.mind.AddSpell(new /datum/action/cooldown/spell/bonemend)
+
+	H.voice_pitch = 0.8 //evil laugh to aurafarm
 
 	H.energy = H.max_energy
 
@@ -775,11 +783,14 @@ LICH SKELETONS
 	H.STAINT = 12 //acolyte-esc role, smarter than most skeletons
 	H.STAPER = 10
 
+	H.cmode_music = 'sound/music/combat_heretic.ogg' //Boring but its patron-specific
+
 	//No medium armor because avantyne half-plate exists and we do not want heretic ++
 
 	ADD_TRAIT(H, TRAIT_ARCYNE, TRAIT_GENERIC) //"we have rituos at home"
 	ADD_TRAIT(H, TRAIT_GRAVEROBBER, TRAIT_GENERIC) //Sovl Bonus from heretic
 	ADD_TRAIT(H, TRAIT_HERESIARCH, TRAIT_GENERIC) //Flavor, nothing to do w/ zurch, it solely means worse spire if you somehow get an abyssal dream shard (unstable one you throw)
+	ADD_TRAIT(H, TRAIT_WARLOCK, TRAIT_GENERIC) //Meant to suffer no casting penalties w/ staff
 
 	H.mind.setup_mage_aspects(list("mastery" = FALSE, "major" = 0, "minor" = 1, "utilities" = 4))
 	//Your "rituos", notably weaker than adv missionary as your tradeoff is being actually undead and untirable. Your minor aspect is a cantrip more than anything.
@@ -832,10 +843,12 @@ LICH SKELETONS
 
 	//Our offensive kit
 	H.mind.AddSpell(new /datum/action/cooldown/spell/projectile/divine_bolt/inhumen)
+	H.mind.AddSpell(new /datum/action/cooldown/spell/bonechill)
+	//intentionally lacks mending, we don't want them near-impossible to down.
 	H.mind.AddSpell(new /datum/action/cooldown/spell/raise_deadite) //SPREAD THE... ROT? turn-player-corpses-into-player-zombies spell. No skeleton mitosis please.
 	//Our Utility Spells
-	H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular)
-	//No bone chill, Zizo miracle heals all limbs which is strong enough as is + scales to bones. Lesser formations will be making a lot of those.
+	H.mind.AddSpell(new /obj/effect/proc_holder/spell/invoked/diagnose/secular/zizo)
+	//No diagnosis for structures however, that's the sapper's job.
 
 	var/datum/devotion/C = new /datum/devotion(H, H.patron)
 	C.grant_miracles(H, cleric_tier = CLERIC_T1, passive_gain = CLERIC_REGEN_MAJOR, devotion_limit = CLERIC_REQ_1, start_maxed = TRUE)	//Major acolyte-level regeneration, capped to T1 since Zizo miracles don't work w/ lich's skeleton spam
@@ -883,7 +896,7 @@ LICH SKELETONS
 /obj/item/clothing/head/roguetown/roguehood/lich_sectarian
 	name = "decrepit unholy hood"
 	desc = "A padded and reinforced hood of roughspun fabrics, silks and worn leather from beyond your lyfetime, splinted across creating a cocoon to shroud the face. It bares the sigil of the inverted Psycross upon its crest in defiance to the world.</br></br>‎<font color='FF0000'>..Should you stare too long into it, you could almost glimpse something staring back with eternal malice..</font>"
-	color = CLOTHING_BLACK
+	color = "#4D4D4D"
 	max_integrity = ARMOR_INT_HELMET_HARDLEATHER //to encourage keeping it
 	armor = ARMOR_LEATHER
 	icon_state = "monkhood" //placeholdery as fuck
@@ -917,6 +930,11 @@ LICH SKELETONS
 	desc = "A shirt of roughspun fabrics and leather from beyond your lyfetime, donned by those who are condemned to toil forevermore."
 	color = "#d6bbbb"
 
+/obj/item/clothing/shoes/roguetown/boots/leather/thigh/sapperlich
+	name = "ancient sapper boots"
+	desc = "Fancy leather boots inlined with rugged silks from beyond your lyfetime, padded upon the very toes with reinforced gilbranze plates. The dead may feel no pain, but that did not prevent a step against any worker's once-mortal nemesis; stubbing one's toe 'pon masonary brickwork and tables."
+	max_integrity = ARMOR_INT_SIDE_HARDLEATHER
+	armor = ARMOR_LEATHER
 
 /obj/item/clothing/gloves/roguetown/angle/grenzelgloves/blacksmith/lich
 	name = "decrepit forge gauntlets"
